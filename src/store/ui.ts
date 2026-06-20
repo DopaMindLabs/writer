@@ -1,4 +1,12 @@
 import { create } from 'zustand';
+import {
+  DEFAULT_EDITOR_FONT,
+  DEFAULT_EDITOR_SIZE,
+  sanitizeEditorFont,
+  sanitizeEditorSize,
+  type EditorFont,
+  type EditorSize,
+} from '@/lib/editorTypography';
 
 export type Theme = 'light' | 'dark' | 'hc-light' | 'hc-dark';
 export type InspectorMode = 'none' | 'icons' | 'expanded';
@@ -22,6 +30,8 @@ interface UIState {
   inspectorMode: InspectorMode;
   inspectorSection: InspectorSection;
   readingWidth: ReadingWidth;
+  editorFont: EditorFont;
+  editorSize: EditorSize;
   versionModalOpen: boolean;
   saveVersionOpen: boolean;
   diffMode: DiffMode;
@@ -44,6 +54,8 @@ interface UIState {
   toggleInspector: () => void;
   setInspectorSection: (section: InspectorSection) => void;
   setReadingWidth: (width: ReadingWidth) => void;
+  setEditorFont: (font: EditorFont) => void;
+  setEditorSize: (size: EditorSize) => void;
   setVersionModalOpen: (open: boolean) => void;
   setSaveVersionOpen: (open: boolean) => void;
   setDiffMode: (mode: DiffMode) => void;
@@ -75,6 +87,8 @@ type PersistedShape = Pick<
   | 'inspectorMode'
   | 'inspectorSection'
   | 'readingWidth'
+  | 'editorFont'
+  | 'editorSize'
   | 'diffMode'
 >;
 
@@ -139,6 +153,8 @@ const buildSnapshot = (
   inspectorMode: s.inspectorMode,
   inspectorSection: s.inspectorSection,
   readingWidth: s.readingWidth,
+  editorFont: s.editorFont,
+  editorSize: s.editorSize,
   diffMode: s.diffMode,
   ...overrides,
 });
@@ -165,6 +181,12 @@ const initialState = () => ({
   inspectorMode: sanitizeInspectorMode(persisted.inspectorMode),
   inspectorSection: sanitizeInspectorSection(persisted.inspectorSection),
   readingWidth: sanitizeReadingWidth(persisted.readingWidth),
+  editorFont: persisted.editorFont
+    ? sanitizeEditorFont(persisted.editorFont)
+    : DEFAULT_EDITOR_FONT,
+  editorSize: persisted.editorSize
+    ? sanitizeEditorSize(persisted.editorSize)
+    : DEFAULT_EDITOR_SIZE,
   versionModalOpen: false,
   saveVersionOpen: false,
   diffMode: sanitizeDiffMode(persisted.diffMode),
@@ -249,6 +271,14 @@ const createInspectorActions = (
   setReadingWidth: (readingWidth: ReadingWidth) => {
     set({ readingWidth });
     persist(snapshot({ readingWidth }));
+  },
+  setEditorFont: (editorFont: EditorFont) => {
+    set({ editorFont });
+    persist(snapshot({ editorFont }));
+  },
+  setEditorSize: (editorSize: EditorSize) => {
+    set({ editorSize });
+    persist(snapshot({ editorSize }));
   },
   setDiffMode: (diffMode: DiffMode) => {
     set({ diffMode });
