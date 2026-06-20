@@ -32,6 +32,7 @@ interface UIState {
   readingWidth: ReadingWidth;
   editorFont: EditorFont;
   editorSize: EditorSize;
+  editorSizeFollowsA11y: boolean;
   versionModalOpen: boolean;
   saveVersionOpen: boolean;
   diffMode: DiffMode;
@@ -56,6 +57,7 @@ interface UIState {
   setReadingWidth: (width: ReadingWidth) => void;
   setEditorFont: (font: EditorFont) => void;
   setEditorSize: (size: EditorSize) => void;
+  setEditorSizeFollowsA11y: (follow: boolean) => void;
   setVersionModalOpen: (open: boolean) => void;
   setSaveVersionOpen: (open: boolean) => void;
   setDiffMode: (mode: DiffMode) => void;
@@ -89,6 +91,7 @@ type PersistedShape = Pick<
   | 'readingWidth'
   | 'editorFont'
   | 'editorSize'
+  | 'editorSizeFollowsA11y'
   | 'diffMode'
 >;
 
@@ -155,6 +158,7 @@ const buildSnapshot = (
   readingWidth: s.readingWidth,
   editorFont: s.editorFont,
   editorSize: s.editorSize,
+  editorSizeFollowsA11y: s.editorSizeFollowsA11y,
   diffMode: s.diffMode,
   ...overrides,
 });
@@ -187,6 +191,10 @@ const initialState = () => ({
   editorSize: persisted.editorSize
     ? sanitizeEditorSize(persisted.editorSize)
     : DEFAULT_EDITOR_SIZE,
+  editorSizeFollowsA11y:
+    typeof persisted.editorSizeFollowsA11y === 'boolean'
+      ? persisted.editorSizeFollowsA11y
+      : true,
   versionModalOpen: false,
   saveVersionOpen: false,
   diffMode: sanitizeDiffMode(persisted.diffMode),
@@ -279,6 +287,10 @@ const createInspectorActions = (
   setEditorSize: (editorSize: EditorSize) => {
     set({ editorSize });
     persist(snapshot({ editorSize }));
+  },
+  setEditorSizeFollowsA11y: (editorSizeFollowsA11y: boolean) => {
+    set({ editorSizeFollowsA11y });
+    persist(snapshot({ editorSizeFollowsA11y }));
   },
   setDiffMode: (diffMode: DiffMode) => {
     set({ diffMode });

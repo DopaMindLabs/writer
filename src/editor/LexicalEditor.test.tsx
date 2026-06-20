@@ -29,6 +29,8 @@ describe('LexicalEditor collaborative mount', () => {
           mode="write"
           font="sans"
           size="base"
+          sizeScale={1}
+          followA11y
         />
       </div>,
     );
