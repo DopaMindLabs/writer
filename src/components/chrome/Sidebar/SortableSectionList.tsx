@@ -43,6 +43,7 @@ interface SortableSectionListProps {
   spaceId: string;
   activeDocId: string | null;
   onBrainSpace: boolean;
+  onMediaLibrary: boolean;
   notesCount: number;
   canManage: boolean;
   docHref: (docId: string) => string;
@@ -106,6 +107,7 @@ export const SortableSectionList = (props: SortableSectionListProps) => {
             spaceId={props.spaceId}
             activeDocId={props.activeDocId}
             onBrainSpace={props.onBrainSpace}
+            onMediaLibrary={props.onMediaLibrary}
             notesCount={props.notesCount}
             canManage={props.canManage}
             docHref={props.docHref}
