@@ -239,6 +239,7 @@ export const parseNoteRecord = (value: unknown): Note => {
     openedAt: readOptionalNumber(raw, 'openedAt', 'note'),
     layout: layout === undefined ? undefined : readEnum(raw, 'layout', NOTE_LAYOUTS, 'note'),
     typeVersion: readOptionalString(raw, 'typeVersion', 'note'),
+    mediaId: readOptionalString(raw, 'mediaId', 'note'),
   };
 };
 
