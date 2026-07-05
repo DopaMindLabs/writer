@@ -10,6 +10,7 @@ const IMPORT_TABLES = [
   db.docUpdates,
   db.notes,
   db.noteAttachments,
+  db.media,
   db.annotations,
   db.citations,
   db.connections,
@@ -65,6 +66,7 @@ const remapAnnex = (
 ): Pick<
   ParsedSpaceArchive,
   | 'attachments'
+  | 'media'
   | 'annotations'
   | 'citations'
   | 'connections'
@@ -78,6 +80,7 @@ const remapAnnex = (
     spaceId,
     noteId: mapId(ids, a.noteId),
   })),
+  media: archive.media.map((m) => ({ ...m, id: mapId(ids, m.id), spaceId })),
   annotations: archive.annotations.map((a) => ({
     ...a,
     id: mapId(ids, a.id),
@@ -132,6 +135,7 @@ const putRemapped = async (archive: ParsedSpaceArchive): Promise<void> => {
   await createDocs(archive.docs.map(intoPrivateRealm));
   await db.notes.bulkPut(archive.notes.map(intoPrivateRealm));
   await db.noteAttachments.bulkPut(archive.attachments.map(intoPrivateRealm));
+  await db.media.bulkPut(archive.media.map(intoPrivateRealm));
   await db.annotations.bulkPut(archive.annotations.map(intoPrivateRealm));
   await db.citations.bulkPut(archive.citations.map(intoPrivateRealm));
   await db.connections.bulkPut(archive.connections.map(intoPrivateRealm));
