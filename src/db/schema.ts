@@ -117,6 +117,8 @@ export interface Note {
   typeVersion?: string;
   /** Access-control realm; see {@link Space.realmId}. */
   realmId?: string;
+  /** Set on PDF source notes; points at a {@link MediaItem}. Unindexed. */
+  mediaId?: string;
 }
 
 export interface NoteAttachment {
