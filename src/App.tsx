@@ -39,6 +39,12 @@ const MediaLibraryScreen = lazy(() =>
   })),
 );
 
+const MediaViewerScreen = lazy(() =>
+  import('@/screens/space/MediaViewer').then((m) => ({
+    default: m.MediaViewerScreen,
+  })),
+);
+
 const RouteSuspenseFallback = () => {
   const { t } = useTranslation('app');
   return (
@@ -83,6 +89,14 @@ const router = createAppRouter([
         element: (
           <LazyRoute>
             <MediaLibraryScreen />
+          </LazyRoute>
+        ),
+      },
+      {
+        path: ROUTE_PATHS[RouteName.MediaView],
+        element: (
+          <LazyRoute>
+            <MediaViewerScreen />
           </LazyRoute>
         ),
       },
