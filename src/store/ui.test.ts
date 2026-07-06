@@ -12,6 +12,7 @@ describe('useUI store', () => {
         exportOpen: false,
         floatingToolbarEnabled: false,
         splitDividerPct: 50,
+        pdfHighlightColor: 'yellow',
       });
     });
   });
@@ -32,6 +33,7 @@ describe('useUI store', () => {
         editorSize: 'base',
         editorSizeFollowsA11y: true,
         diffMode: 'side-by-side',
+        pdfHighlightColor: 'yellow',
       },
     );
   });
@@ -77,6 +79,7 @@ describe('useUI store', () => {
         editorSize: 'base',
         editorSizeFollowsA11y: true,
         diffMode: 'side-by-side',
+        pdfHighlightColor: 'yellow',
       },
     );
     act(() => { useUI.getState().setFloatingToolbarEnabled(false); });
@@ -138,6 +141,7 @@ describe('useUI store', () => {
         editorSize: 'massive',
         editorSizeFollowsA11y: 'yes',
         diffMode: 'nonsense',
+        pdfHighlightColor: 'chartreuse',
       }),
     );
     vi.resetModules();
@@ -151,6 +155,15 @@ describe('useUI store', () => {
     expect(s.editorSize).toBe('base');
     expect(s.editorSizeFollowsA11y).toBe(true);
     expect(s.diffMode).toBe('side-by-side');
+    expect(s.pdfHighlightColor).toBe('yellow');
+  });
+
+  it('setPdfHighlightColor updates state and persists', () => {
+    act(() => { useUI.getState().setPdfHighlightColor('blue'); });
+    expect(useUI.getState().pdfHighlightColor).toBe('blue');
+    expect(
+      JSON.parse(window.localStorage.getItem('lorem-ui') ?? '{}').pdfHighlightColor,
+    ).toBe('blue');
   });
 
   it('editorFont and editorSize default to serif and base', () => {
