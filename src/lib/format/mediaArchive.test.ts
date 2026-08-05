@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '@/db/db';
 import { NoteKind, NoteState } from '@/db/schema';
 import { readSpaceSnapshot } from '@/lib/backup/buildSpaceMarkdownZip';
-import { FIXED_TIME, seedRichSpace } from '@/test/fixtures';
+import { FIXED_TIME, sampleMetadata, seedRichSpace } from '@/test/fixtures';
 import { buildSpaceArchive } from './buildSpaceArchive';
 import { parseSpaceArchive } from './parseSpaceArchive';
 import { importSpaceArchive } from './importSpaceArchive';
@@ -39,6 +39,7 @@ const seedMedia = async (): Promise<void> => {
     updatedAt: FIXED_TIME,
   });
   await db.notes.put({
+    ...sampleMetadata(),
     id: 'n3',
     spaceId: 's1',
     l: 40,

@@ -1,3 +1,7 @@
+import {
+  currentPrincipal,
+  newEntityMetadata,
+} from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { db } from '@/db/db';
 import { newId } from '@/lib/ids';
 import { invariant } from '@/lib/invariant';
@@ -26,11 +30,13 @@ export const filePdfToBrainSpace = async (input: {
 }): Promise<Note> => {
   invariant(input.spaceId.length > 0, 'filePdfToBrainSpace: spaceId required');
   invariant(input.mediaId.length > 0, 'filePdfToBrainSpace: mediaId required');
+  const principal = await currentPrincipal();
   return db.transaction('rw', db.media, db.notes, async () => {
     const item = await db.media.get(input.mediaId);
     invariant(item?.spaceId === input.spaceId, 'PDF unavailable in this space');
     const at = input.at ?? await readerPosition(input.spaceId);
     const note: Note = {
+      ...newEntityMetadata(input.spaceId, principal),
       id: newId(),
       spaceId: input.spaceId,
       l: Math.max(0, Math.round(at.l)),
