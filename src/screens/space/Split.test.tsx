@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { fireEvent } from '@testing-library/react';
+import { act, fireEvent } from '@testing-library/react';
 import { renderAtRoute, screen, waitFor } from '@/test/test-utils';
 import { db } from '@/db/db';
 import { FIXED_TIME, sampleMetadata, sampleSpace, serializedBody } from '@/test/fixtures';
@@ -58,6 +58,14 @@ const renderAt = (initialPath: string) =>
     initialEntries: [initialPath],
   });
 
+// The editor waits for its document seed independently of the lazy PDF pane.
+// Wait for both before checking the result of the pane's database query.
+const renderMediaSplit = async (target: string) => {
+  renderAt('/s/s1/d/d1/split?with=' + target);
+  await screen.findByTestId('editor-stub');
+  await act(vi.dynamicImportSettled);
+};
+
 describe('SplitScreen', () => {
   beforeEach(seed);
 
@@ -90,13 +98,13 @@ describe('SplitScreen', () => {
     });
 
     it('should render the library on the right when with=library', async () => {
-      renderAt('/s/s1/d/d1/split?with=library');
+      await renderMediaSplit('library');
       const library = await screen.findByTestId('media-library-surface');
       expect(library.parentElement).toHaveClass('overflow-y-auto');
     });
 
     it('should render the in-pane reader when with=media:<id>, keeping the left editor', async () => {
-      renderAt('/s/s1/d/d1/split?with=media:missing-media');
+      await renderMediaSplit('media:missing-media');
       // The pane resolves the id itself; a missing item shows the in-pane
       // missing state rather than navigating away — the split survives.
       expect(await screen.findByTestId('split-media-missing')).toBeInTheDocument();
@@ -111,8 +119,8 @@ describe('SplitScreen', () => {
         'split-right-pane-select',
       )) as HTMLSelectElement;
       expect(select).toHaveAttribute('aria-label', 'Right pane document');
-      // The candidate docs load asynchronously; wait for the option to appear
-      // before selecting it, or selectOptions can race an empty list.
+      // The doc list is a live query, so the select is on screen before it has
+      // any docs in it — picking one before then finds nothing to pick.
       await screen.findByRole('option', { name: 'Third Doc' });
       await userEvent.selectOptions(select, 'd3');
       await waitFor(() => { expect(select.value).toBe('d3'); });
