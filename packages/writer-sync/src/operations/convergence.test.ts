@@ -19,6 +19,16 @@ const header = (overrides: Partial<SyncOperationHeader>): SyncOperationHeader =>
 });
 
 describe('compareOperations', () => {
+  it('orders mixed-case identifiers by code unit on every device', () => {
+    const upper = header({ deviceId: asDeviceId('Iz') });
+    const lower = header({ deviceId: asDeviceId('ia') });
+    expect(compareOperations(upper, lower)).toBeLessThan(0);
+    expect(compareOperations(
+      header({ operationId: asOperationId('Iz') }),
+      header({ operationId: asOperationId('ia') }),
+    )).toBeLessThan(0);
+  });
+
   it('orders by hybrid logical time first', () => {
     const earlier = header({ logicalAt: { millis: 1000, counter: 0 } });
     const later = header({ logicalAt: { millis: 1000, counter: 1 } });

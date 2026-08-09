@@ -248,10 +248,27 @@ and `syncTombstones`:
    first time;
 2. journals the frame verbatim into `syncOperations`;
 3. materialises (`applied`, `superseded` or `tombstoned`);
-4. writes the `syncInbox` entry.
+4. writes the `syncInbox` entry, carrying the frame's origin device and logical
+   time alongside the result.
 
 Because the check and the write share a transaction, concurrent delivery of the
 same operation through two providers cannot both pass.
+
+The inbox is never pruned, and it is more than replay protection: its entries
+are the durable record of what this device has **seen** per scope and origin.
+Tied logical times are ordered by device ID and then operation ID in UTF-16
+code unit order, independent of the user's language. An incremental request
+carries the receiver's count through its mark. If the sender has seen more
+operations through that point, it answers from the start, using a full-state
+reply where available. This includes gaps before the mark in the same exchange.
+
+The catch-up scope manifest is built from that seen-set (the union of the
+retained journal and the inbox), never from the journal alone — compaction
+drops frames every peer holds, and a manifest built from what *survives* forgets
+whole origins, so a peer would re-author the scope as fresh full-state frames on
+every session, for ever. What a device has seen only grows, so the manifests of
+two converged devices agree — same marks, same counts on both sides — and the
+exchange goes quiet.
 
 > **Known gap carried into Stage 2A.** The journal grows without bound: Stage 1
 > never prunes `syncOperations`. `SyncTombstone.acknowledgedBy` is the seam for
