@@ -26,7 +26,17 @@ describe('safe vector validation', () => {
     expect(() => parseSafeVectorDocument(input)).toThrow();
   });
 
+  it.each([
+    ['10 20', 'command count'],
+    ['M1e999 0', 'non-finite number'],
+  ])('rejects malformed coordinates in %s', (d, reason) => {
+    const input = { ...valid, paths: [{ d, fill: '#fff' }] };
+    expect(() => parseSafeVectorDocument(input)).toThrow(reason);
+  });
+
   it('enforces configured path and byte ceilings', () => {
+    expect(() => parseSafeVectorDocument(valid, { maxPathBytes: 10 })).toThrow('path data');
+    expect(() => parseSafeVectorDocument(valid, { maxCommandsPerPath: 2 })).toThrow('command count');
     expect(() => parseSafeVectorDocument(valid, { maxPaths: 1, maxBytes: 1_000 })).toThrow(
       'path count',
     );
