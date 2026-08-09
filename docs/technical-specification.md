@@ -18,7 +18,7 @@
 
 **Who it's for.** Writers working on fiction, research, essays, or journals — including researchers who need to manage references.
 
-**Status.** Alpha. All data is stored locally in IndexedDB; there is no cloud sync. Clearing browser data deletes the user's work. The app is an installable PWA: the shell is cached by a service worker, so the app loads and works fully offline, with updates applied only on user confirmation.
+**Status.** Alpha. Data is stored locally in IndexedDB. Device pairing provides direct device-to-device sync, and encrypted cloud sync is in beta. Clearing browser data deletes anything not synced elsewhere. The app is an installable PWA: the shell is cached by a service worker, so the app loads and works fully offline, with updates applied only on user confirmation.
 
 **Tech stack.** React 19, Vite, TypeScript, Lexical (editor), Dexie (IndexedDB), Zustand (state), Tailwind, Radix UI primitives, Driver.js (tours), i18next (i18n).
 
