@@ -24,6 +24,7 @@ const UNSYNCED = [
   'syncInbox', 'syncTombstones', 'syncProviderBindings', 'syncScopeRebindings', 'syncPendingHistory',
   'trustedDevices',
   'spaces', 'sections', 'docs', 'notes', 'noteAttachments',
+  'writerNotebooks', 'writerNotebookPages', 'writerNotebookAssets',
   'citations', 'connections', 'palettes', 'annotations', 'revisions',
 ];
 
