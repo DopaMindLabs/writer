@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 import type { ProviderFactory } from '@/lib/collab/yjs/providerFactory';
 import { LexicalEditor } from './LexicalEditor';
+import type { EditorFont, EditorSize } from '@/lib/editorTypography';
 
 export type EditorMode = 'write' | 'focus' | 'read';
 
@@ -18,6 +19,10 @@ export interface EditorProps {
   persistedBody?: string;
   wordLimit?: number;
   charLimit?: number;
+  font: EditorFont;
+  size: EditorSize;
+  sizeScale: number;
+  followA11y: boolean;
 }
 
 export const Editor = (props: EditorProps) => {

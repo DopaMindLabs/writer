@@ -17,12 +17,12 @@ import { AccessibilityTab } from '@/components/settings/tabs/AccessibilityTab';
 import { DocInspectorTab } from '@/components/settings/tabs/DocInspectorTab';
 import { ExportImportTab } from '@/components/settings/tabs/ExportImportTab';
 import { LanguageTab } from '@/components/settings/tabs/LanguageTab';
+import { TypographyTab } from '@/components/settings/tabs/TypographyTab';
 import { AccountTab } from '@/components/settings/tabs/AccountTab';
 import { AboutTab } from '@/components/settings/tabs/AboutTab';
 import {
   GeneralPlaceholder,
   AppearancePlaceholder,
-  TypographyPlaceholder,
   ShortcutsPlaceholder,
   PalettesPlaceholder,
   CitationsPlaceholder,
@@ -59,6 +59,7 @@ type PlaceholderTabId = Exclude<
   | 'accessibility'
   | 'language'
   | 'export'
+  | 'typography'
   | 'account'
   | 'about'
 >;
@@ -69,7 +70,6 @@ const isTabId = (value: string | null): value is TabId =>
 const PLACEHOLDERS: Record<PlaceholderTabId, () => ReactElement> = {
   general: GeneralPlaceholder,
   appearance: AppearancePlaceholder,
-  typography: TypographyPlaceholder,
   shortcuts: ShortcutsPlaceholder,
   palettes: PalettesPlaceholder,
   citations: CitationsPlaceholder,
@@ -110,6 +110,7 @@ const renderSection = (id: TabId): ReactElement => {
   if (id === 'sync') return <SyncTab />;
   if (id === 'language') return <LanguageTab />;
   if (id === 'export') return <ExportImportTab />;
+  if (id === 'typography') return <TypographyTab />;
   if (id === 'account') return <AccountTab />;
   if (id === 'about') return <AboutTab />;
   return <PlaceholderTab id={id} />;

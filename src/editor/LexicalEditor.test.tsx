@@ -27,10 +27,16 @@ describe('LexicalEditor collaborative mount', () => {
           cursorsContainerRef={ref}
           onChange={() => Promise.resolve()}
           mode="write"
+          font="sans"
+          size="base"
+          sizeScale={1}
+          followA11y
         />
       </div>,
     );
 
-    expect(await screen.findByTestId('document-body')).toBeInTheDocument();
+    const body = await screen.findByTestId('document-body');
+    expect(body).toBeInTheDocument();
+    expect(body.closest('[data-editor-font]')).toHaveAttribute('data-editor-font', 'sans');
   });
 });

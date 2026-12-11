@@ -7,6 +7,7 @@ import { useCollab } from '@/hooks/useCollab';
 import { useDocCrdtReady } from '@/hooks/useDocCrdtReady';
 import { useDocReloadNonce } from '@/hooks/useDocReloadNonce';
 import { useEffectiveInspectorConfig } from '@/hooks/useDocInspectorConfig';
+import { useEffectiveEditorTypography } from '@/hooks/useEffectiveEditorTypography';
 import { useMountBaselineRevision } from '@/hooks/useMountBaselineRevision';
 import { captureAutoRevision } from '@/lib/revisions';
 import { cn } from '@/lib/utils';
@@ -30,6 +31,7 @@ const READING_WIDTH_MAX: Record<ReadingWidth, string> = {
 
 export const WriteSurface = ({ doc, mode, locked = false }: WriteSurfaceProps) => {
   const readingWidth = useUI((s) => s.readingWidth);
+  const typography = useEffectiveEditorTypography(doc);
   const collab = useCollab();
   const cursorsContainerRef = useRef<HTMLDivElement | null>(null);
   // Bumped when another tab resets this doc's CRDT state (e.g. backup restore),
@@ -97,6 +99,7 @@ export const WriteSurface = ({ doc, mode, locked = false }: WriteSurfaceProps) =
             persistedBody={doc.body}
             wordLimit={wordLimit}
             charLimit={charLimit}
+            {...typography}
             placeholder="Start writing…"
           />
         )}

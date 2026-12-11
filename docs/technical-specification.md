@@ -284,7 +284,7 @@ Tabbed user-wide preferences. The shell-header wordmark badge (`L`) links back t
 |-----|--------|----------|
 | **Editor** | Active | Floating-toolbar toggle (On / Off chips), persisted to `localStorage`. |
 | **Theme** | Active | Light · Dark · HC Light · HC Dark. Sets `data-theme` on `<html>`. |
-| **Typography** | Active | Prose / UI font settings (component present, see `Settings.test.tsx`). |
+| **Typography** | Active | Editor body **typeface** (Serif / Sans / Monospace) and **body size** (Small / Default / Large / Extra large), with a live preview. **Follow Accessibility text size** toggle (default on) composes the editor body size with the Accessibility tab's text-scale preference; turning it off decouples the editor body from a11y. Persisted to `localStorage`; defaults to Serif at Default. Per-document override available in the Document inspector → Info, with a *Use default* reset. Applies to the editor body only — not the UI, headings, or other reading surfaces. |
 | **Shortcuts** | Active | Keyboard reference. |
 | **Backups** | Active | Backup management. |
 | **Account** | Active | On-device account: an editable **display name** and a **presence colour** (five-hue picker). The name and colour label your cursor to collaborators — today across your own tabs on this device (see § 4.2). Stored locally only. A **gated encrypted cloud-sync beta** (§ 4.9.1) can appear at the bottom of this tab, hidden by default. |
