@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { LoremDB } from '@/db/LoremDB';
-import { createNotebookSdk } from 'writer-notebook/core';
+import { createNotebookSdk, SAFE_VECTOR_DOCUMENT_MIME } from 'writer-notebook/core';
 import { createWriterNotebookStore } from './writerNotebookStore';
 
 const makeSdk = (database: LoremDB, spaceId: string) => {
@@ -85,5 +85,70 @@ describe('Writer notebook store', () => {
       [first.id, 0],
       [third.id, 1],
     ]);
+  });
+});
+
+const pageInput = (notebookId: string) => {
+  const image = { blob: new Blob(['image'], { type: 'image/png' }), mime: 'image/png' };
+  return { notebookId, source: image, thumbnail: image, width: 10, height: 20 };
+};
+
+describe('persisted notebook edits', () => {
+  it('renames a notebook and persists page order across reopens', async () => {
+    const database = makeDb();
+    const sdk = makeSdk(database, 's1');
+    const book = await sdk.createNotebook('Draft');
+    await sdk.renameNotebook(book.id, '  Field notes  ');
+    const first = await sdk.addPage(pageInput(book.id));
+    const second = await sdk.addPage(pageInput(book.id));
+    const third = await sdk.addPage(pageInput(book.id));
+    await sdk.movePage(second.id, 0);
+    const reopened = makeSdk(database, 's1');
+    expect((await reopened.listNotebooks()).map(({ title }) => title)).toEqual(['Field notes']);
+    expect((await reopened.listPages(book.id)).map(({ id }) => id)).toEqual([second.id, first.id, third.id]);
+  });
+
+  it('replaces a vector in place and deletes only the selected notebook tree', async () => {
+    const database = makeDb();
+    const sdk = makeSdk(database, 's1');
+    const store = createWriterNotebookStore('s1', database);
+    const book = await sdk.createNotebook('Sketches');
+    const other = await sdk.createNotebook('Keep');
+    const page = await sdk.addPage(pageInput(book.id));
+    const retained = await sdk.addPage(pageInput(other.id));
+    const vectorisation = { engine: 'test', engineVersion: '1', preset: 'sketch', presetVersion: 1 };
+    const attach = (content: string) => sdk.attachVector({
+      pageId: page.id, vectorisation,
+      vector: { mime: SAFE_VECTOR_DOCUMENT_MIME, blob: new Blob([content], { type: SAFE_VECTOR_DOCUMENT_MIME }) },
+    });
+    const first = await attach('one');
+    const next = await attach('replacement');
+    expect(next.vectorAssetId).toBe(first.vectorAssetId);
+    expect(await store.getPage(page.id)).toMatchObject({ vectorisation });
+    expect(await store.getAsset(next.vectorAssetId ?? '')).toMatchObject({ kind: 'vector', size: 11 });
+    await sdk.deleteNotebook(book.id);
+    expect(await store.getPage(page.id)).toBeUndefined();
+    expect(await store.getAsset(next.vectorAssetId ?? '')).toBeUndefined();
+    expect(await store.getPage(retained.id)).toEqual(retained);
+    await sdk.deletePage(retained.id);
+    await sdk.deleteNotebook(other.id);
+    expect(await sdk.listNotebooks()).toEqual([]);
+  });
+
+  it('rejects invalid writes without adding page or asset rows', async () => {
+    const database = makeDb();
+    const sdk = makeSdk(database, 's1');
+    const book = await sdk.createNotebook('Photos');
+    const input = pageInput(book.id);
+    await expect(sdk.createNotebook(' ')).rejects.toThrow(RangeError);
+    await expect(sdk.renameNotebook('missing', 'New')).rejects.toThrow('Unknown notebook');
+    await expect(sdk.rotatePage('missing', 90)).rejects.toThrow('Unknown page');
+    await expect(sdk.addPage({ ...input, width: 0 })).rejects.toThrow(RangeError);
+    await expect(sdk.addPage({ ...input, source: { ...input.source, mime: 'text/plain' } })).rejects.toThrow(TypeError);
+    await expect(sdk.addPage({
+      ...input, thumbnail: { ...input.thumbnail, blob: new Blob([], { type: input.thumbnail.mime }) },
+    })).rejects.toThrow(RangeError);
+    expect(await sdk.listPages(book.id)).toEqual([]);
+    expect(await database.writerNotebookAssets.count()).toBe(0);
   });
 });
