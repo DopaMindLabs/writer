@@ -1,3 +1,4 @@
+import { TestMediaQueryList } from '@/test/TestMediaQueryList';
 import { act, render, renderHook } from '@testing-library/react';
 import { ThemeProvider } from './ThemeProvider';
 import { useTheme } from './theme-context';
@@ -53,18 +54,10 @@ describe('ThemeProvider', () => {
     const matchSpy = vi
       .spyOn(window, 'matchMedia')
       .mockImplementation((q: string) =>
-        ({
-          matches:
-            q === '(prefers-contrast: more)' ||
-            q === '(prefers-color-scheme: dark)',
-          media: q,
-          addEventListener: () => {},
-          removeEventListener: () => {},
-          addListener: () => {},
-          removeListener: () => {},
-          dispatchEvent: () => false,
-          onchange: null,
-        }),
+        new TestMediaQueryList(
+          q,
+          q === '(prefers-contrast: more)' || q === '(prefers-color-scheme: dark)',
+        ),
       );
     render(
       <ThemeProvider>
@@ -80,16 +73,7 @@ describe('ThemeProvider', () => {
     const matchSpy = vi
       .spyOn(window, 'matchMedia')
       .mockImplementation((q: string) =>
-        ({
-          matches: q === '(prefers-contrast: more)',
-          media: q,
-          addEventListener: () => {},
-          removeEventListener: () => {},
-          addListener: () => {},
-          removeListener: () => {},
-          dispatchEvent: () => false,
-          onchange: null,
-        }),
+        new TestMediaQueryList(q, q === '(prefers-contrast: more)'),
       );
     render(
       <ThemeProvider>
@@ -104,19 +88,7 @@ describe('ThemeProvider', () => {
     window.localStorage.setItem('lorem-ui', '{not-json');
     const matchSpy = vi
       .spyOn(window, 'matchMedia')
-      .mockImplementation(
-        () =>
-          ({
-            matches: false,
-            media: '',
-            addEventListener: () => {},
-            removeEventListener: () => {},
-            addListener: () => {},
-            removeListener: () => {},
-            dispatchEvent: () => false,
-            onchange: null,
-          }),
-      );
+      .mockImplementation((query) => new TestMediaQueryList(query));
     render(
       <ThemeProvider>
         <div />
