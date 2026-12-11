@@ -31,10 +31,11 @@ describe('useNotebookPageActions', () => {
     expect(selectPage).toHaveBeenCalledWith('p2');
     act(() => { result.current.rotate(); });
     await waitFor(async () => { expect((await db.writerNotebookPages.get('p1'))?.rotation).toBe(90); });
+    selectPage.mockClear();
     act(() => { result.current.deletePage(); });
-    await waitFor(async () => { expect(await db.writerNotebookPages.get('p1')).toBeUndefined(); });
-    expect(result.current.focusPageId).toBe('p2');
-    expect(selectPage).toHaveBeenLastCalledWith('p2');
+    await waitFor(() => { expect(result.current.focusPageId).toBe('p2'); });
+    expect(selectPage).toHaveBeenCalledExactlyOnceWith('p2');
+    expect(await db.writerNotebookPages.get('p1')).toBeUndefined();
   });
 
   it('requests focus for the add-photo action after deleting the final page', async () => {
@@ -73,4 +74,21 @@ it('moves the selected page in both directions and reports a stale selection', a
   await db.writerNotebookPages.delete('p1');
   act(() => { result.current.rotate(); });
   await waitFor(() => { expect(result.current.error).toContain('Unknown page'); });
+});
+
+it('leaves navigation and storage alone with no selected page', async () => {
+  const pages = [page('p1', 0)];
+  await seed(pages);
+  const selectPage = vi.fn();
+  const { result } = renderHook(() => useNotebookPageActions({
+    spaceId: 's1', pages, selected: undefined, selectPage,
+  }));
+  act(() => {
+    result.current.rotate();
+    result.current.moveEarlier();
+    result.current.deletePage();
+  });
+  expect(result.current.error).toBeNull();
+  expect(selectPage).not.toHaveBeenCalled();
+  expect(await db.writerNotebookPages.get('p1')).toEqual(pages[0]);
 });

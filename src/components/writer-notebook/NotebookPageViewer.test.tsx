@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event';
 import { serialiseSafeVectorDocument } from 'writer-notebook/core';
 import { render, screen } from '@/test/test-utils';
 import { NotebookPageViewer } from './NotebookPageViewer';
@@ -20,7 +21,9 @@ describe('NotebookPageViewer', () => {
     });
     render(<NotebookPageViewer blob={image} vectorBlob={vectorBlob} pageNumber={1} rotation={0} />);
     expect(await screen.findByRole('img', { name: 'Page 1 vector' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Original' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Vector' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('tab', { name: 'Original' }));
+    expect(screen.getByRole('img', { name: 'Page 1' })).toBeVisible();
+    await userEvent.click(screen.getByRole('tab', { name: 'Vector' }));
+    expect(screen.getByRole('img', { name: 'Page 1 vector' })).toBeVisible();
   });
 });

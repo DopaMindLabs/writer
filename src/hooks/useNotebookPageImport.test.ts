@@ -48,3 +48,14 @@ describe('useNotebookPageImport', () => {
     expect(processPageImageMock).toHaveBeenCalledTimes(2);
   });
 });
+
+it('reports image decoding failures and releases the import action', async () => {
+  processPageImageMock.mockRejectedValueOnce(new Error('Invalid image'));
+  const { result } = renderHook(() => useNotebookPageImport('s1', 'nb1'));
+  act(() => { result.current.importFiles([]); });
+  expect(processPageImageMock).not.toHaveBeenCalled();
+  act(() => { result.current.importFiles([new File(['bad'], 'bad.png')]); });
+  await waitFor(() => { expect(result.current.error).toBe('Invalid image'); });
+  expect(result.current.processing).toBe(false);
+  expect(await db.writerNotebookPages.count()).toBe(0);
+});
