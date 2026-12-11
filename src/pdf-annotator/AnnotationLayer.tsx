@@ -1,5 +1,5 @@
 import { AnnotationMark } from './AnnotationMark';
-import type { AnnotatorAnnotation } from '../core/types';
+import type { AnnotatorAnnotation } from './core/types';
 
 interface AnnotationLayerProps {
   annotations: AnnotatorAnnotation[];

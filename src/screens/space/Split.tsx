@@ -322,10 +322,12 @@ const SplitRightContent = ({
   if (rightIsLibrary)
     return (
       <Suspense fallback={null}>
-        <MediaLibrarySurface
-          spaceId={spaceId}
-          onOpenItem={(item) => { onSetPane(`${MEDIA_PANE_PREFIX}${item.id}`); }}
-        />
+        <div className="h-full min-h-0 overflow-y-auto">
+          <MediaLibrarySurface
+            spaceId={spaceId}
+            onOpenItem={(item) => { onSetPane(`${MEDIA_PANE_PREFIX}${item.id}`); }}
+          />
+        </div>
       </Suspense>
     );
   if (rightIsCitations) {

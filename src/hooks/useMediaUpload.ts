@@ -32,21 +32,26 @@ export const useMediaUpload = (
         setBusy(true);
         setRejected([]);
         const failures: string[] = [];
-        for (const file of files) {
-          const result = await validatePdfFile(file);
-          if (result.ok) {
-            const item = await addMediaItem({ spaceId, name: file.name, blob: file });
+        try {
+          for (const file of files) {
+            let item: MediaItem;
+            try {
+              const result = await validatePdfFile(file);
+              if (!result.ok) {
+                failures.push(t(`mediaLibrary.upload.reason.${result.reason}`, { name: file.name }));
+                continue;
+              }
+              item = await addMediaItem({ spaceId, name: file.name, blob: file });
+            } catch {
+              failures.push(t('mediaLibrary.upload.reason.failed', { name: file.name }));
+              continue;
+            }
             onUploaded?.(item);
-          } else {
-            failures.push(
-              t(`mediaLibrary.upload.reason.${result.reason}`, {
-                name: file.name,
-              }),
-            );
           }
+        } finally {
+          setRejected(failures);
+          setBusy(false);
         }
-        setRejected(failures);
-        setBusy(false);
       };
       void run();
     },

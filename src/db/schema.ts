@@ -1,6 +1,7 @@
 import type { HighlightColor } from '@/theme/tokens';
 import type { DocStatus } from '@/lib/docInspector/status';
 import type { EditorFont, EditorSize } from '@/lib/editorTypography';
+import type { PdfRect } from '@/pdf-annotator/core/types';
 
 export interface Space {
   id: string;
@@ -190,7 +191,7 @@ export interface Revision {
   realmId?: string;
 }
 
-export type BackupFormat = 'md-zip' | 'archive-v2';
+export type BackupFormat = 'md-zip' | 'archive-v3';
 
 export interface Backup {
   id: string;

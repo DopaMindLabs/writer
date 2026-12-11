@@ -39,6 +39,22 @@ const planSplit = (
   return { removed, trimmed };
 };
 
+// A single replacement can edit its note. A sweep across several marks must
+// carry every covered note forward, even when the new selection has a note.
+const mergedNote = (removed: PdfAnnotation[], input?: string): string | undefined => {
+  const explicit = input?.trim();
+  if (removed.length <= 1) {
+    if (explicit) return explicit;
+    return removed[0]?.note;
+  }
+  const notes = removed
+    .sort((a, b) => a.createdAt - b.createdAt)
+    .map((mark) => mark.note)
+    .filter(Boolean);
+  if (explicit) notes.unshift(explicit);
+  return notes.join('\n\n') || undefined;
+};
+
 export const addPdfHighlight = async (input: {
   mediaId: string;
   spaceId: string;
@@ -58,13 +74,7 @@ export const addPdfHighlight = async (input: {
   const existing = await db.pdfAnnotations.where('mediaId').equals(input.mediaId).toArray();
   const { removed, trimmed } = planSplit(existing, kind, input.capture.page, input.capture.rects);
 
-  // A fully-covered mark's note carries onto the new highlight, so recolouring an
-  // annotated highlight in place never drops its note; an explicit note wins.
-  const inheritedNote = removed
-    .filter((a) => a.note)
-    .sort((a, b) => b.createdAt - a.createdAt)[0]?.note;
-  const explicitNote = input.note?.trim();
-  const note = explicitNote && explicitNote.length > 0 ? explicitNote : inheritedNote;
+  const note = mergedNote(removed, input.note);
 
   const annotation: PdfAnnotation = {
     id: newId(),

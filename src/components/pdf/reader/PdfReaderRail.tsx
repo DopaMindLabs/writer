@@ -52,7 +52,7 @@ export const PdfReaderRail = ({
           onNavigateToPage={onNavigateToPage}
         />
       )}
-      <div className="relative z-10 flex flex-1 flex-col items-center gap-1 py-2">
+      <div className="pointer-events-none relative z-10 flex flex-1 flex-col items-center gap-1 py-2">
         {GLYPHS.map((glyph) => {
           const active = panel === glyph.key;
           return (
@@ -60,16 +60,16 @@ export const PdfReaderRail = ({
               key={glyph.key}
               type="button"
               data-testid={glyph.testId}
-              aria-label={label[glyph.key]}
               aria-pressed={active}
               onClick={() => {
                 onPanelChange(active ? null : glyph.key);
               }}
               className={cn(
-                'relative flex h-8 w-8 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink',
+                'pointer-events-auto relative flex h-8 w-8 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink',
                 active ? 'bg-ink text-paper' : 'text-ink-3 hover:text-ink',
               )}
             >
+              <span className="sr-only">{label[glyph.key]}</span>
               <Icon icon={glyph.icon} size="sm" />
               {glyph.key === 'highlights' && annotations.length > 0 && (
                 <Eyebrow
@@ -84,7 +84,7 @@ export const PdfReaderRail = ({
             </button>
           );
         })}
-        <div className="mt-auto">{overflowSlot}</div>
+        <div className="pointer-events-auto mt-auto">{overflowSlot}</div>
       </div>
     </div>
   );

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useRef, useEffect, useState } from 'react';
 import { SelectionStrip } from './SelectionStrip';
 import type { StripColor, SelectionStripLabels } from './stripLabels';
-import type { SelectionCapture } from '../core/types';
+import type { SelectionCapture } from './core/types';
 
 const COLORS: StripColor[] = [
   { id: 'yellow', swatchClassName: 'bg-hl-yellow', label: 'Yellow' },

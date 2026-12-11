@@ -29,7 +29,7 @@ export const MediaLibraryHeader = ({
         <TypographyH1 variant="compact" id="media-library-heading">
           {t('mediaLibrary.heading')}
         </TypographyH1>
-        <Eyebrow data-testid="media-library-counts" className="text-ink-4">
+        <Eyebrow data-testid="media-library-counts" className="text-ink-2">
           {t('mediaLibrary.list.counts', {
             pdfs: pdfCount,
             annotations: annotationCount,

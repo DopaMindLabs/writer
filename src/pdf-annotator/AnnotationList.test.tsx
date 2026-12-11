@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { AnnotationList } from './AnnotationList';
-import type { AnnotatorAnnotation } from '../core/types';
+import type { AnnotatorAnnotation } from './core/types';
 
 const mark = (overrides: Partial<AnnotatorAnnotation> = {}): AnnotatorAnnotation => ({
   id: 'h1',

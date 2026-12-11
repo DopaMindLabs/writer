@@ -67,8 +67,14 @@ if (typeof globalThis !== 'undefined' && !('IntersectionObserver' in globalThis)
   // observe (e.g. the thumbnail rail) from throwing. Tests that need to drive
   // visibility stub their own via vi.stubGlobal, which overrides this default.
   class NoopIntersectionObserver {
-    readonly root = null;
-    readonly rootMargin = '';
+    readonly callback: IntersectionObserverCallback;
+    readonly root: Element | Document | null;
+    readonly rootMargin: string;
+    constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+      this.callback = callback;
+      this.root = options?.root ?? null;
+      this.rootMargin = options?.rootMargin ?? '0px';
+    }
     readonly thresholds: readonly number[] = [];
     observe(): void {}
     unobserve(): void {}

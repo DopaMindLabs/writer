@@ -6,7 +6,7 @@ import { MediaSortMenu } from './MediaSortMenu';
 describe('MediaSortMenu', () => {
   it('shows the current order in the trigger', () => {
     renderWithProviders(<MediaSortMenu value="recent" onChange={vi.fn()} />);
-    expect(screen.getByTestId('media-library-sort')).toHaveTextContent('Sort: Recent');
+    expect(screen.getByTestId('media-library-sort')).toHaveAccessibleName('Sort: Recent');
   });
 
   it('changes the order from the menu', async () => {

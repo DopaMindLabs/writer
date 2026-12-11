@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { AnnotationListRow } from './AnnotationListRow';
-import type { AnnotatorAnnotation } from '../core/types';
+import type { AnnotatorAnnotation } from './core/types';
 
 const GROUP_HEADER = 'px-5 pb-1 pt-3.5 font-mono text-[10px] uppercase tracking-wider text-ink-2';
 

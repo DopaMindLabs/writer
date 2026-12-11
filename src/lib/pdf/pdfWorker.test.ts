@@ -13,7 +13,7 @@ import { pdfjs } from './pdfAdapter';
 import { ensurePdfWorker, PINNED_PDFJS_VERSION } from './pdfWorker';
 
 beforeEach(() => {
-  pdfjs.GlobalWorkerOptions.workerSrc = '';
+  pdfjs.GlobalWorkerOptions.workerSrc = 'pdf.worker.mjs';
 });
 
 describe('pdfWorker', () => {

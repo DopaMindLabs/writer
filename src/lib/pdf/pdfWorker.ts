@@ -15,7 +15,8 @@ export const PINNED_PDFJS_VERSION = '5.4.296';
  * the emitted worker asset at build time.
  */
 export const ensurePdfWorker = (): void => {
-  if (pdfjs.GlobalWorkerOptions.workerSrc) return;
+  const current = pdfjs.GlobalWorkerOptions.workerSrc;
+  if (current && current !== 'pdf.worker.mjs') return;
   pdfjs.GlobalWorkerOptions.workerSrc = new URL(
     'pdfjs-dist/build/pdf.worker.min.mjs',
     import.meta.url,

@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { markMediaOpened } from '@/lib/media';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { usePdfViewport } from '@/components/pdf/PdfViewer/usePdfViewport';
@@ -27,6 +29,11 @@ export const SplitMediaPane = ({
   const { t } = useTranslation('screens');
   const item = useMediaItem(mediaId);
   const view = usePdfViewport();
+  const loadedMediaId = item?.id;
+
+  useEffect(() => {
+    if (loadedMediaId) void markMediaOpened(loadedMediaId);
+  }, [loadedMediaId]);
 
   if (item === undefined) return null;
 

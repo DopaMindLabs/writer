@@ -32,6 +32,22 @@ beforeEach(() => {
 });
 
 describe('useMediaUpload', () => {
+  it('reports a failed save and continues with the next PDF', async () => {
+    mockPages(2);
+    const add = vi.spyOn(db.media, 'add').mockRejectedValueOnce(new Error('Quota'));
+    const { result } = renderHook(() => useMediaUpload('s1'), { wrapper: AllProviders });
+    try {
+      act(() => {
+        result.current.uploadFiles([pdfFile('first.pdf'), pdfFile('second.pdf')]);
+      });
+      await waitFor(() => { expect(result.current.busy).toBe(false); });
+      expect(result.current.rejected).toEqual(['first.pdf could not be uploaded.']);
+      expect(await db.media.count()).toBe(1);
+    } finally {
+      add.mockRestore();
+    }
+  });
+
   it('adds an accepted pdf and reports no rejections', async () => {
     mockPages(2);
     const { result } = renderHook(() => useMediaUpload('s1'), {

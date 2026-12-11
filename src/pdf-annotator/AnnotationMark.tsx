@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import { swatchRecipe, type SwatchVariants } from './swatchRecipe';
-import type { AnnotationKind, AnnotatorAnnotation, PdfRect } from '../core/types';
+import type { AnnotationKind, AnnotatorAnnotation, PdfRect } from './core/types';
 import type { CSSProperties } from 'react';
 
 const pct = (n: number): string => `${(n * 100).toString()}%`;

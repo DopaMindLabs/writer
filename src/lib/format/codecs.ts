@@ -26,7 +26,7 @@ import {
 import { PDF_MIME } from '@/data/media';
 
 /**
- * Record codecs for the space archive format (v2). Parsers treat their input
+ * Record codecs for the space archive format (v3). Parsers treat their input
  * as untrusted (archives can come from anywhere) and validate every field via
  * invariant() before constructing a clean record object.
  */

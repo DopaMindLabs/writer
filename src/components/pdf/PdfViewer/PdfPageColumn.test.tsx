@@ -23,6 +23,12 @@ describe('PdfPageColumn', () => {
     expect(wrappers.map((w) => w.getAttribute('data-page-number'))).toEqual(['1', '2', '3']);
   });
 
+  it('keeps distant jump targets without allocating a canvas for every page', () => {
+    renderWithProviders(<PdfPageColumn numPages={300} scale={2} />);
+    expect(screen.getAllByTestId('pdf-page')).toHaveLength(300);
+    expect(screen.getAllByTestId('fake-page').length).toBeLessThan(6);
+  });
+
   it('renders nothing before the page count is known', () => {
     renderWithProviders(<PdfPageColumn numPages={0} scale={1} />);
     expect(screen.queryByTestId('pdf-page')).not.toBeInTheDocument();

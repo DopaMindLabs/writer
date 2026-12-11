@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AnnotationMark } from './AnnotationMark';
-import type { AnnotatorAnnotation } from '../core/types';
+import type { AnnotatorAnnotation } from './core/types';
 
 const base: AnnotatorAnnotation = {
   id: 'h1',

@@ -1,4 +1,4 @@
-import type { AnnotatorAnnotation } from '../core/types';
+import type { AnnotatorAnnotation } from './core/types';
 
 const ROW = 'block w-full border-l-[3px] pl-[17px] pr-5 py-3 text-left';
 const QUOTE = 'block font-serif text-sm text-ink line-clamp-2';
@@ -27,7 +27,6 @@ export const AnnotationListRow = ({
     type="button"
     data-testid="annotation-row"
     data-annotation-id={annotation.id}
-    aria-label={annotation.quote.slice(0, 80)}
     className={`${ROW} ${colorBorderClassName(annotation.color)} ${
       annotation.note ? 'bg-paper-2' : ''
     }`}

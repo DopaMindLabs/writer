@@ -46,6 +46,16 @@ describe('usePdfScrollSync', () => {
     document.body.innerHTML = '';
   });
 
+  it('keeps a short page aligned to the top after a jump', async () => {
+    const root = buildScrollContainer(8);
+    Object.defineProperty(root, 'clientHeight', { value: 250 });
+    const onPageChange = vi.fn();
+    const scrollRef = { current: root };
+    renderHook(() => usePdfScrollSync({ scrollRef, numPages: 8, page: 1, onPageChange, enabled: true }));
+    await scrollTo(root, 100);
+    expect(onPageChange).toHaveBeenLastCalledWith(2);
+  });
+
   it('reports the page under the viewport midpoint as the active page', async () => {
     const root = buildScrollContainer(3);
     const scrollRef = createRef<HTMLElement>();
@@ -101,8 +111,19 @@ describe('usePdfScrollSync', () => {
       usePdfScrollSync({ scrollRef, numPages: 2, page: 1, onPageChange: vi.fn(), enabled: true }),
     );
 
-    result.current.scrollToPage(2);
-    expect(spy).toHaveBeenCalled();
+    const { documentElement } = document;
+    const previous = documentElement.getAttribute('data-motion');
+    try {
+      documentElement.setAttribute('data-motion', 'reduced');
+      result.current.scrollToPage(2);
+      expect(spy).toHaveBeenCalledWith({ block: 'start', behavior: 'auto' });
+      documentElement.setAttribute('data-motion', 'full');
+      result.current.scrollToPage(2);
+      expect(spy).toHaveBeenLastCalledWith({ block: 'start', behavior: 'smooth' });
+    } finally {
+      if (previous === null) documentElement.removeAttribute('data-motion');
+      else documentElement.setAttribute('data-motion', previous);
+    }
   });
 
   it('does no wiring while disabled', async () => {

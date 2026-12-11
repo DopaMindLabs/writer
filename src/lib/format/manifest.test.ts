@@ -48,20 +48,13 @@ describe('archive manifest', () => {
     expect(() => parseManifest(manifest)).toThrow(/Unsupported archive format/);
   });
 
-  it('reads a legacy v2 manifest (no v3 counts) as zero media and highlights', async () => {
-    const snapshot = await readSpaceSnapshot('s1');
-    const built = buildManifest(snapshot, WHEN);
-    const v2 = JSON.parse(JSON.stringify(built)) as {
-      formatVersion: number;
-      counts: Record<string, number>;
-    };
-    v2.formatVersion = 2;
-    delete v2.counts.media;
-    delete v2.counts.pdfAnnotations;
-    const parsed = parseManifest(v2);
-    expect(parsed.formatVersion).toBe(2);
-    expect(parsed.counts.media).toBe(0);
-    expect(parsed.counts.pdfAnnotations).toBe(0);
+  it('requires the current format and both PDF record counts', async () => {
+    const manifest = buildManifest(await readSpaceSnapshot('s1'), WHEN);
+    expect(() => parseManifest({ ...manifest, formatVersion: 2 })).toThrow(/Unsupported/);
+    for (const field of ['media', 'pdfAnnotations']) {
+      const counts = { ...manifest.counts, [field]: undefined };
+      expect(() => parseManifest({ ...manifest, counts })).toThrow(field);
+    }
   });
 
   it('rejects manifests with missing or malformed parts', () => {

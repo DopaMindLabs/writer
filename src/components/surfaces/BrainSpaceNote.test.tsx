@@ -349,6 +349,13 @@ describe('BrainSpaceNote', () => {
       expect(onPick).not.toHaveBeenCalled();
     });
 
+    it('opens the source PDF from a filed card', async () => {
+      const linked = { ...sampleNote, linkedDocId: undefined, mediaId: 'pdf1' };
+      renderNote(linked);
+      await userEvent.click(screen.getByRole('button', { name: 'Open linked PDF' }));
+      expect(navigateSpy).toHaveBeenCalledWith(`/s/${sampleSpace.id}/library/pdf1`);
+    });
+
     it('should navigate to the linked doc via useNavigate when the doc-link button is clicked', async () => {
       await db.docs.put(sampleDoc);
       const linked = { ...sampleNote, linkedDocId: sampleDoc.id };

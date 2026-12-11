@@ -1,6 +1,6 @@
 import { useEffect, type RefObject } from 'react';
-import { captureFromRects, resolveSelectionPage } from '../core/selection';
-import type { SelectionCapture } from '../core/types';
+import { captureFromRects, resolveSelectionPage } from './core/selection';
+import type { SelectionCapture } from './core/types';
 
 interface UseTextSelectionOptions {
   containerRef: RefObject<HTMLElement | null>;

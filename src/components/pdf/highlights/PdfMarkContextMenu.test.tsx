@@ -36,7 +36,9 @@ const makeAnnotator = (): PdfAnnotator => ({
 const renderMenu = (annotation: PdfAnnotation, annotator: PdfAnnotator) =>
   renderWithProviders(
     <PdfMarkContextMenu annotations={[annotation]} annotator={annotator}>
-      <AnnotationLayer annotations={[annotation]} page={1} getMarkLabel={() => 'mark'} />
+      <div data-testid="pdf-page">
+        <AnnotationLayer annotations={[annotation]} page={1} getMarkLabel={() => 'mark'} />
+      </div>
     </PdfMarkContextMenu>,
   );
 
@@ -73,6 +75,7 @@ describe('PdfMarkContextMenu', () => {
     openOnMark();
     fireEvent.click(await screen.findByTestId('mark-edit-note'));
     const input = await screen.findByTestId('strip-note-input');
+    expect(screen.getByTestId('pdf-page')).toContainElement(input);
     expect(input).toHaveValue('prior note');
     fireEvent.change(input, { target: { value: 'updated note' } });
     fireEvent.keyDown(input, { key: 'Enter' });

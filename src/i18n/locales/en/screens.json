@@ -856,6 +856,7 @@
       "addPicture": "Add picture",
       "addPictureCta": "add a picture",
       "openLinkedDoc": "Open linked document",
+      "openLinkedPdf": "Open linked PDF",
       "fetchedContent": "Fetched content",
       "openDetailsLabel": "Open details",
       "openDetailsTitle": "Open details panel",
@@ -1008,6 +1009,7 @@
       "action": "Add PDF",
       "busy": "Adding PDF…",
       "reason": {
+        "failed": "{{name}} could not be uploaded.",
         "mime": "{{name}} is not a PDF.",
         "size": "{{name}} is larger than the 50 MB limit.",
         "not-pdf": "{{name}} is not a valid PDF.",
@@ -1043,7 +1045,6 @@
       "filterAnnotated": "Annotated",
       "filterCited": "Cited",
       "citedUnavailable": "Needs citation links — not available yet.",
-      "sortLabel": "Sort the library",
       "sortValue": "Sort: {{value}}",
       "sortRecent": "Recent",
       "sortName": "Name",

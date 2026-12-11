@@ -22,7 +22,7 @@ import type {
 } from './schema';
 import type { EscrowRecord } from '@/lib/cloud/crypto/keys';
 import type { DeviceRecord } from '@/lib/cloud/devicePolicy';
-import { BASE_STORES, PDF_STORES } from './stores';
+import { STORES } from './stores';
 
 /**
  * Construction options for {@link LoremDB}. `cloud` opts the instance into the
@@ -63,12 +63,9 @@ export class LoremDB extends Dexie {
 
   constructor(name = 'lipsum', options: LoremDBOptions = {}) {
     super(name, options.addons ? { addons: options.addons } : undefined);
-    // version(1) is the shipped base schema; later versions only declare new or
-    // changed tables so existing installs upgrade without touching their data.
-    const base = options.cloud
-      ? { ...BASE_STORES, cloudCrypto: 'id', cloudDevices: 'id' }
-      : BASE_STORES;
-    this.version(1).stores(base);
-    this.version(2).stores(PDF_STORES);
+    const stores = options.cloud
+      ? { ...STORES, cloudCrypto: 'id', cloudDevices: 'id' }
+      : STORES;
+    this.version(1).stores(stores);
   }
 }

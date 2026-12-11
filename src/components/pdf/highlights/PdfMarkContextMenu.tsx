@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { ContextMenu, ContextMenuTrigger, ContextMenuContent } from '@/components/ui/context-menu';
 import { PdfMarkMenuContent } from './PdfMarkMenuContent';
@@ -58,6 +59,7 @@ export const PdfMarkContextMenu = ({
   children,
 }: PdfMarkContextMenuProps) => {
   const { t } = useTranslation('screens');
+  const [page, setPage] = useState<HTMLElement | null>(null);
   const [active, setActive] = useState<PdfAnnotation | null>(null);
   const [noteMark, setNoteMark] = useState<PdfAnnotation | null>(null);
 
@@ -67,6 +69,7 @@ export const PdfMarkContextMenu = ({
       event.stopPropagation();
       return;
     }
+    setPage(event.target instanceof Element ? event.target.closest('[data-testid="pdf-page"]') : null);
     setActive(annotations.find((a) => a.id === id) ?? null);
   };
 
@@ -97,7 +100,7 @@ export const PdfMarkContextMenu = ({
           </ContextMenuContent>
         </ContextMenu>
       </div>
-      {noteMark ? (
+      {noteMark && page ? createPortal(
         <PdfMarkNoteEditor
           mark={noteMark}
           onSave={(note) => {
@@ -107,7 +110,8 @@ export const PdfMarkContextMenu = ({
           onCancel={() => {
             setNoteMark(null);
           }}
-        />
+        />,
+        page,
       ) : null}
     </>
   );

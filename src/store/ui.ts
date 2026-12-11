@@ -7,6 +7,7 @@ import {
   type EditorFont,
   type EditorSize,
 } from '@/lib/editorTypography';
+import { HL_COLORS, type HighlightColor } from '@/theme/tokens';
 
 export type Theme = 'light' | 'dark' | 'hc-light' | 'hc-dark';
 export type InspectorMode = 'none' | 'icons' | 'expanded';

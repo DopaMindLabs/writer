@@ -102,6 +102,16 @@ describe('pdf-annotations facade', () => {
     expect(all[0].note).toBe('keep me');
   });
 
+  it('preserves every note when one selection replaces several marks', async () => {
+    const input = { mediaId: 'm1', spaceId: 's1', color: 'yellow' } as const;
+    await addPdfHighlight({ ...input, capture: at(SPAN), note: 'first' });
+    await addPdfHighlight({ ...input, capture: at(ELSEWHERE), note: 'second' });
+    await addPdfHighlight({ ...input, capture: at([...SPAN, ...ELSEWHERE]), note: 'summary' });
+    const all = await listPdfAnnotations('m1');
+    expect(all).toHaveLength(1);
+    expect(all[0].note?.split('\n\n').sort()).toEqual(['first', 'second', 'summary']);
+  });
+
   it('keeps an explicit note over the inherited one', async () => {
     await addPdfHighlight({ mediaId: 'm1', spaceId: 's1', capture: at(SPAN), color: 'yellow', note: 'old' });
     await addPdfHighlight({ mediaId: 'm1', spaceId: 's1', capture: at(SPAN), color: 'green', note: 'new' });

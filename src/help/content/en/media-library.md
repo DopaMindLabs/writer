@@ -31,6 +31,12 @@ and when you added it.
 
 ## Reading and highlighting
 
+Use **Open linked PDF** on a filed BrainSpace card to return to the reader.
+Long PDFs render pages as you scroll. Jump directly with the thumbnail rail.
+
+Highlighting across several existing highlights keeps their notes together as
+separate paragraphs. Open the PDF in split view to mark it as read there too.
+
 Open a PDF to read it. Select text on the page to highlight it, underline or
 strike it through, and attach notes — see
 [Annotations & highlights](annotations-and-highlights) for the full flow, the

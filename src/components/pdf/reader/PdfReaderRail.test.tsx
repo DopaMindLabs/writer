@@ -79,6 +79,10 @@ describe('PdfReaderRail', () => {
       />,
     );
     expect(screen.getByTestId('pdf-rail-tick')).toBeInTheDocument();
+    const glyph = screen.getByTestId('pdf-rail-highlights');
+    expect(glyph.parentElement).toHaveClass('pointer-events-none');
+    expect(glyph).toHaveClass('pointer-events-auto');
+    expect(glyph).toHaveAccessibleName('Highlights & notes 1');
     rerender(
       <PdfReaderRail
         panel="highlights"

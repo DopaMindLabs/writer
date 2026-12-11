@@ -3,7 +3,7 @@ import { SelectionStripNoteEditor } from './SelectionStripNoteEditor';
 import { SelectionStripRoster } from './SelectionStripRoster';
 import { useStripPosition, useStripDismissal } from './useStripChrome';
 import type { StripColor, SelectionStripLabels } from './stripLabels';
-import type { SelectionCapture } from '../core/types';
+import type { SelectionCapture } from './core/types';
 
 // Chassis copied from src/editor/plugins/FloatingToolbar.tsx (hard ban on
 // importing from src/editor/**). Keep this class string in sync with that file —

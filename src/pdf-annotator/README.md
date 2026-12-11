@@ -50,7 +50,7 @@ theme must define the token-backed ones. Classes emitted today:
 
 1. Add a `package.json` with `react` as a **peer** dependency and
    `class-variance-authority` + `clsx` as dependencies.
-2. Move `core/`, `react/` and `index.ts` verbatim — imports are already
+2. Move the module directory verbatim — imports are already
    relative, so nothing changes.
 3. Publish the package.
 4. Replace every `@/pdf-annotator` import in the host with the package name.

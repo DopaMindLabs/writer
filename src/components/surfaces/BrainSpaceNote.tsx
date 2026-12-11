@@ -356,11 +356,11 @@ const NoteHeader = ({
       </span>
       <span className="flex-1" />
       {canAddImage && <NoteAddImageButton note={note} onAddImages={onAddImages} />}
-      {note.linkedDocId && (
+      {(note.linkedDocId ?? note.mediaId) && (
         <IconButton
           icon={ExternalLink}
-          label={t('brainSpace.note.openLinkedDoc')}
-          title={t('brainSpace.note.openLinkedDoc')}
+          label={t(note.linkedDocId ? 'brainSpace.note.openLinkedDoc' : 'brainSpace.note.openLinkedPdf')}
+          title={t(note.linkedDocId ? 'brainSpace.note.openLinkedDoc' : 'brainSpace.note.openLinkedPdf')}
           onPointerDown={(e) => { e.stopPropagation(); }}
           onClick={onDocLinkClick}
           data-no-drag
@@ -869,8 +869,8 @@ const useNoteActions = (note: Note, spaceId: string) => {
 
   const onDocLinkClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!note.linkedDocId) return;
-    void navigate(routes.docWrite(spaceId, note.linkedDocId));
+    if (note.linkedDocId) void navigate(routes.docWrite(spaceId, note.linkedDocId));
+    else if (note.mediaId) void navigate(routes.mediaView(spaceId, note.mediaId));
   };
 
   const onContextMenu = (e: React.MouseEvent) => {

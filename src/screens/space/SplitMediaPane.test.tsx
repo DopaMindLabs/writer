@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen, waitFor } from '@/test/test-utils';
 import { db } from '@/db/db';
 import { PDF_MIME } from '@/data/media';
 import type { MediaItem } from '@/db/schema';
@@ -42,6 +42,9 @@ describe('SplitMediaPane', () => {
       <SplitMediaPane spaceId="s1" mediaId="m1" onBackToLibrary={onBack} />,
     );
     expect(await screen.findByTestId('split-media-pane')).toBeInTheDocument();
+    await waitFor(async () => {
+      expect((await db.media.get('m1'))?.openedAt).toBeGreaterThan(0);
+    });
     // The pane's bar is the reader toolbar: icon back + the thumbnail toggle.
     expect(screen.getByTestId('media-reader-toolbar')).toBeInTheDocument();
     expect(screen.getByTestId('pdf-thumbs-toggle')).toBeInTheDocument();

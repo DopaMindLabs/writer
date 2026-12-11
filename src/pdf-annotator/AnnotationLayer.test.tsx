@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { AnnotationLayer } from './AnnotationLayer';
-import type { AnnotatorAnnotation } from '../core/types';
+import type { AnnotatorAnnotation } from './core/types';
 
 const mark = (id: string, page: number): AnnotatorAnnotation => ({
   id,

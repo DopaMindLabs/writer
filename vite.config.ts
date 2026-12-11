@@ -117,7 +117,7 @@ export default defineConfig(({ command, mode }) => ({
     command === 'build'
       ? process.env.VITE_BASE ?? '/writer/'
       : process.env.VITE_BASE ?? '/',
-  plugins: [react(), pwaPlugin()],
+  plugins: [react(), pwaPlugin(), vercelHeaders()],
   resolve: {
     tsconfigPaths: true,
   },

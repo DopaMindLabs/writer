@@ -1,4 +1,4 @@
-import type { SelectionCapture } from '../core/types';
+import type { SelectionCapture } from './core/types';
 
 const GAP = 8;
 

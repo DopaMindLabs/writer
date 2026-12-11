@@ -47,6 +47,7 @@
 | 13 | **Tours / onboarding** | Driver.js guided tours; auto-trigger on first visit; replay from help menu; per-tour completion tracked in `localStorage`. |
 | 14 | **i18n** | i18next scaffolding (currently English-only; namespaces: `common`, `chrome`, `screens`, `app`, `templates`). |
 | 15 | **Install & offline (PWA)** | Installable progressive web app: manifest + icons, service-worker precache of the app shell (works fully offline), prompt-based updates via a global banner, and a silent persistent-storage request with a status row in Settings → Export / import. |
+| 16 | **PDF library & reader** | A per-space media library of uploaded PDFs — a searchable, filterable, date-grouped reading list with page-wide drop upload — and a reader with a quiet pager, zoom, a glyph rail, side panels, a thumbnail column, and text selection → highlights / underline / strikethrough / notes. File a PDF into the brain space from the reader or by dragging a row onto the canvas. |
 
 ---
 
@@ -708,8 +709,8 @@ note action. Applying a mark writes a `PdfAnnotation` (kind
 `highlight`/`underline`/`strikethrough`, page, fractional rects, quote, colour,
 optional note). Overlap is macOS-Preview-style: a new highlight claims the
 region it covers and trims same-kind marks underneath (recolouring part of a
-highlight splits it rather than wiping it); a fully-covered mark's note is
-inherited. Marks are pointer-transparent so selection starts and drags freely
+highlight splits it rather than wiping it); a selection covering several marks carries
+all of their notes forward as separate paragraphs. Marks are pointer-transparent so selection starts and drags freely
 over them; a right-click resolves to a mark by geometry and opens a context menu
 to recolour, edit the note, or remove it. The tint layer multiplies against the
 canvas as one isolated group, so overlapping tints never compound and text stays
@@ -724,9 +725,11 @@ accepts only that payload and drops the card at the point). The library is also
 available as a **right-pane option in [Split view](#44-split-view)**, beside a
 document.
 
+The reader keeps page anchors and renders nearby canvases. Note editors are positioned inside the marked page. Filed cards link to their PDF.
+
 **Deletion & archive.** Deleting a PDF (`deleteMediaCascade`) removes the item
 and its highlights and **detaches** referencing notes (they keep their text,
-lose the `mediaId`). The Markdown archive round-trips media records (with the
+lose the `mediaId`). The version 3 space archive requires media and annotation counts and round-trips media records (with the
 optional `openedAt`), their bytes, and highlights, remapping ids on import.
 
 **The pdf-annotator module.** The selection/overlap/rect maths lives in a

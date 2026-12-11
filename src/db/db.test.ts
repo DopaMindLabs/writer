@@ -6,7 +6,7 @@ import { EMPTY_LEXICAL_JSON } from '@/lib/docs/emptyBody';
 
 describe('LoremDB schema', () => {
   it('declares the current schema version', () => {
-    expect(db.verno).toBe(2);
+    expect(db.verno).toBe(1);
   });
 
   it('exposes every table, including docUpdates, media and pdfAnnotations', async () => {

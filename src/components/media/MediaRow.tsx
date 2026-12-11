@@ -41,7 +41,7 @@ export const MediaRow = ({ item, highlightCount, onOpen }: MediaRowProps) => {
         event.dataTransfer.setData(MEDIA_DND_TYPE, item.id);
         event.dataTransfer.effectAllowed = 'copy';
       }}
-      className="group relative flex items-center gap-4 border-b border-rule px-2 py-2.5 hover:bg-paper-2"
+      className="group relative flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-rule px-2 py-2.5 hover:bg-paper-2"
     >
       <span
         aria-hidden="true"
@@ -50,24 +50,24 @@ export const MediaRow = ({ item, highlightCount, onOpen }: MediaRowProps) => {
           fresh ? 'border-ink' : 'border-ink-3',
         )}
       />
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-40">
         <TypographyP variant="body" title={item.name} className="truncate text-ink">
           {item.name}
         </TypographyP>
       </div>
-      <Eyebrow className="w-20 shrink-0">
+      <Eyebrow className="w-20 shrink-0 text-ink-2">
         {t('mediaLibrary.card.pages', { count: item.pageCount })}
       </Eyebrow>
-      <Eyebrow className="w-20 shrink-0">{formatBytes(item.size)}</Eyebrow>
+      <Eyebrow className="w-20 shrink-0 text-ink-2">{formatBytes(item.size)}</Eyebrow>
       <Eyebrow
         data-testid="media-row-highlights"
-        className={cn('w-24 shrink-0', highlightCount > 0 ? 'text-ink' : 'text-ink-4')}
+        className={cn('w-24 shrink-0', highlightCount > 0 ? 'text-ink' : 'text-ink-2')}
       >
         {highlightCount > 0
           ? t('mediaLibrary.row.highlights', { count: highlightCount })
           : t('mediaLibrary.row.noHighlights')}
       </Eyebrow>
-      <Eyebrow className="w-20 shrink-0 text-right text-ink-4">
+      <Eyebrow className="w-20 shrink-0 text-right text-ink-2">
         {formatAdded(item.createdAt)}
       </Eyebrow>
 

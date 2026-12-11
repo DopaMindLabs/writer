@@ -3,7 +3,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { SelectionStrip } from './SelectionStrip';
 import { computeStripPosition } from './stripPosition';
 import type { SelectionStripLabels, StripColor } from './stripLabels';
-import type { SelectionCapture } from '../core/types';
+import type { SelectionCapture } from './core/types';
 
 const COLORS: StripColor[] = [
   { id: 'yellow', swatchClassName: 'bg-hl-yellow', label: 'Yellow' },

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useState, type RefObject } from 'react';
 import { computeStripPosition, type StripPosition } from './stripPosition';
-import type { SelectionCapture } from '../core/types';
+import type { SelectionCapture } from './core/types';
 
 /**
  * Measures the strip and positions it against the page box. Re-runs when the

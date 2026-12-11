@@ -90,9 +90,8 @@ describe('SplitScreen', () => {
 
     it('should render the library on the right when with=library', async () => {
       renderAt('/s/s1/d/d1/split?with=library');
-      expect(
-        await screen.findByTestId('media-library-surface'),
-      ).toBeInTheDocument();
+      const library = await screen.findByTestId('media-library-surface');
+      expect(library.parentElement).toHaveClass('overflow-y-auto');
     });
 
     it('should render the in-pane reader when with=media:<id>, keeping the left editor', async () => {

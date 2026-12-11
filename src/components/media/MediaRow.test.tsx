@@ -40,15 +40,17 @@ describe('MediaRow', () => {
       '3 highlights',
     );
     expect(row).toHaveTextContent('24 OCT');
+    expect(screen.getByText('24 OCT')).toHaveClass('text-ink-2');
+    expect(screen.getByText('thesis.pdf').parentElement).toHaveClass('min-w-0', 'flex-1', 'basis-40');
   });
 
-  it('renders a muted dash when there are no highlights', () => {
+  it('renders a readable dash when there are no highlights', () => {
     renderWithProviders(
       <MediaRow item={makeItem()} highlightCount={0} onOpen={vi.fn()} />,
     );
     const highlights = screen.getByTestId('media-row-highlights');
     expect(highlights).toHaveTextContent('—');
-    expect(highlights).toHaveClass('text-ink-4');
+    expect(highlights).toHaveClass('text-ink-2');
   });
 
   it('opens the viewer when the row is clicked', async () => {

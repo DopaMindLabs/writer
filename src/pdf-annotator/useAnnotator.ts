@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import type { AnnotationKind, SelectionCapture } from '../core/types';
+import type { AnnotationKind, SelectionCapture } from './core/types';
 
 /** The persistence operations the host binds to the annotator. */
 export interface AnnotatorCallbacks {

@@ -31,7 +31,6 @@ export const MediaSortMenu = ({ value, onChange }: MediaSortMenuProps) => {
         <button
           type="button"
           data-testid="media-library-sort"
-          aria-label={t('mediaLibrary.list.sortLabel')}
           className="flex items-center gap-1 text-ink-3 transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
         >
           <Eyebrow>{t('mediaLibrary.list.sortValue', { value: t(current.labelKey) })}</Eyebrow>

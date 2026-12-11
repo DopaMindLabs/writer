@@ -1,3 +1,4 @@
+import { motionReduced } from '@/theme/a11y-prefs';
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
 
 interface PdfScrollSyncInput {
@@ -24,15 +25,6 @@ const pageElement = (
 ): HTMLElement | null =>
   root?.querySelector<HTMLElement>(`[data-page-number="${String(page)}"]`) ?? null;
 
-// Honour the reader's motion preference: smooth by default, instant when the
-// user (or the test environment) asks for reduced motion — which also keeps a
-// jump deterministic rather than animated.
-const scrollBehaviour = (): ScrollBehavior =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ? 'auto'
-    : 'smooth';
-
 /**
  * The page occupying the viewport's vertical midpoint — the one being read. The
  * topmost page whose top has scrolled above the midpoint wins, which agrees with
@@ -43,6 +35,8 @@ const activePageFrom = (root: HTMLElement): number => {
   const midpoint = root.scrollTop + root.clientHeight / 2;
   let active = 1;
   for (const el of root.querySelectorAll<HTMLElement>('[data-page-number]')) {
+    // A thumbnail jump aligns its target to the top even when several pages fit.
+    if (Math.abs(el.offsetTop - root.scrollTop) <= 1) return Number(el.dataset.pageNumber);
     if (el.offsetTop <= midpoint) active = Number(el.dataset.pageNumber);
     else break;
   }
@@ -70,7 +64,7 @@ export const usePdfScrollSync = ({
     (target: number) => {
       pageElement(scrollRef.current, target)?.scrollIntoView({
         block: 'start',
-        behavior: scrollBehaviour(),
+        behavior: motionReduced() ? 'auto' : 'smooth',
       });
     },
     [scrollRef],
