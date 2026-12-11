@@ -1,6 +1,7 @@
 import type { HighlightColor } from '@/theme/tokens';
 import type { DocStatus } from '@/lib/docInspector/status';
 import type { EditorFont, EditorSize } from '@/lib/editorTypography';
+import type { ReplicatedEntityMetadata } from 'writer-sync/core';
 
 /**
  * Every synced content row carries {@link ReplicatedEntityMetadata}: a

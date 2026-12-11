@@ -183,7 +183,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     category: 'customization',
     featureArea: 'customization',
     keywords: ['theme', 'dark', 'typography', 'settings', 'preferences', 'editor'],
-    related: ['keyboard-shortcuts', 'your-data', 'your-account', 'editor-typography'],
+    related: ['keyboard-shortcuts', 'your-data', 'your-profile', 'editor-typography'],
   },
   {
     slug: 'editor-typography',

@@ -1,26 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { db } from '@/db/db';
+import { updateDocTypography } from '@/lib/docs';
 import type { Doc } from '@/db/schema';
 import { Button } from '@/components/ui/Button';
 import type { EditorFont, EditorSize } from '@/lib/editorTypography';
 import { useUI } from '@/store/ui';
 import { FontRow } from './EditorTypographyControl/FontRow';
 import { SizeRow } from './EditorTypographyControl/SizeRow';
-
-const setOverride = (
-  docId: string,
-  patch: Partial<Pick<Doc, 'editorFont' | 'editorSize'>>,
-): void => {
-  void db.docs.update(docId, { ...patch, updatedAt: Date.now() });
-};
-
-const clearOverrides = (docId: string): void => {
-  void db.docs.update(docId, {
-    editorFont: undefined,
-    editorSize: undefined,
-    updatedAt: Date.now(),
-  });
-};
 
 interface EditorTypographyControlProps {
   doc: Doc;
@@ -40,10 +25,10 @@ export const EditorTypographyControl = ({
   if (readOnly) return null;
 
   const handleFont = (font: EditorFont): void => {
-    setOverride(doc.id, { editorFont: font });
+    void updateDocTypography(doc.id, { editorFont: font });
   };
   const handleSize = (size: EditorSize): void => {
-    setOverride(doc.id, { editorSize: size });
+    void updateDocTypography(doc.id, { editorSize: size });
   };
 
   return (
@@ -56,7 +41,9 @@ export const EditorTypographyControl = ({
           <Button
             kind="ghost"
             size="sm"
-            onClick={() => { clearOverrides(doc.id); }}
+            onClick={() => {
+              void updateDocTypography(doc.id, { editorFont: undefined, editorSize: undefined });
+            }}
             data-testid="inspector-typography-reset"
           >
             {t('inspector.typography.useDefault')}

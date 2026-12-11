@@ -131,5 +131,8 @@
     "vitest": "^4.1.11",
     "workbox-build": "^7.4.1",
     "workbox-window": "^7.4.1"
-  }
+  },
+  "workspaces": [
+    "packages/*"
+  ]
 }
