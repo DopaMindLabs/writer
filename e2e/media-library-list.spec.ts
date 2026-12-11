@@ -34,9 +34,8 @@ const openFirstRow = async (page: Page): Promise<void> => {
 // Build a Range over the current page's first text-layer span and dispatch
 // pointerup — the documented Selection-API path (a headless drag does not select).
 const highlightFirstLine = async (page: Page): Promise<void> => {
-  await page.evaluate(() => {
-    const span = document.querySelector('.textLayer span');
-    if (!span?.firstChild) throw new Error('no text-layer span to select');
+  const firstText = page.locator('.textLayer span').filter({ hasText: /\S/ }).first();
+  await firstText.evaluate((span) => {
     const range = document.createRange();
     range.selectNodeContents(span);
     const selection = window.getSelection();
