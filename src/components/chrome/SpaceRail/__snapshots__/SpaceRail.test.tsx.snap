@@ -93,7 +93,7 @@ exports[`SpaceRail > renders rail with seeded spaces and active highlight 1`] = 
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-ellipsis-vertical h-4 w-4"
+        class="lucide lucide-ellipsis-vertical lucide-more-vertical h-4 w-4"
         fill="none"
         height="24"
         stroke="currentColor"

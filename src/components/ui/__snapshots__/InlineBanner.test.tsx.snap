@@ -48,7 +48,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-triangle-alert h-3.5 w-3.5 mt-0.5 shrink-0"
+        class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-3.5 w-3.5 mt-0.5 shrink-0"
         fill="none"
         height="24"
         stroke="currentColor"

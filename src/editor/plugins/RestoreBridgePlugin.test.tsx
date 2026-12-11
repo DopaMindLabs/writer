@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import type { ReactNode } from 'react';
 import { render, act } from '@testing-library/react';
 import type { LexicalEditor } from 'lexical';
-import { $getRoot } from 'lexical';
-import { LexicalComposer } from '@lexical/react/LexicalComposer';
+import { $getRoot, defineExtension } from 'lexical';
+import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionComposer';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import { getEditorHandle } from '@/lib/collab/editorRegistry';
 import { NO_FLUSH, type FlushResult } from '@/lib/collab/flush.types';
@@ -17,19 +17,17 @@ const CaptureEditor = ({ onReady }: { onReady: (e: LexicalEditor) => void }) => 
   return null;
 };
 
+const extension = defineExtension({
+  name: 'restore-bridge-test',
+  namespace: 'restore-bridge-test',
+  nodes: EDITOR_NODES,
+  $initialEditorState: null,
+});
+
 const withComposer = (ui: ReactNode) => (
-  <LexicalComposer
-    initialConfig={{
-      namespace: 'restore-bridge-test',
-      nodes: EDITOR_NODES,
-      editorState: null,
-      onError: (error: Error) => {
-        throw error;
-      },
-    }}
-  >
+  <LexicalExtensionComposer extension={extension} contentEditable={null}>
     {ui}
-  </LexicalComposer>
+  </LexicalExtensionComposer>
 );
 
 const readText = (editor: LexicalEditor): string =>

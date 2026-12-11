@@ -4,9 +4,10 @@ import {
   $createParagraphNode,
   $createTextNode,
   $getRoot,
+  defineExtension,
   type LexicalEditor,
 } from 'lexical';
-import { LexicalComposer } from '@lexical/react/LexicalComposer';
+import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionComposer';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import { createElement as h, createRef, type RefObject } from 'react';
 import type { SyncState, UserLogin } from 'dexie-cloud-addon';
@@ -330,20 +331,21 @@ describe('reconcilePulledDocs — with the real autosave flush', () => {
 
   /** The body the mounted editor emits for `text` — used as both the seed and
    *  the persisted baseline, so the two match by construction. */
-  const composerConfig = {
+  const extension = defineExtension({
+    name: 'writer/reconcile-test',
     namespace: 'lorem-editor',
     nodes: [...EDITOR_NODES],
     onError: (error: Error) => {
       throw error;
     },
-  };
+  });
 
   const editorBodyFor = (text: string): string => {
     let editor!: LexicalEditor;
     const { unmount } = render(
       h(
-        LexicalComposer,
-        { initialConfig: composerConfig },
+        LexicalExtensionComposer,
+        { extension, contentEditable: null },
         h(EditorProbe, { onReady: (e: LexicalEditor) => (editor = e) }),
       ),
     );
@@ -372,8 +374,8 @@ describe('reconcilePulledDocs — with the real autosave flush', () => {
     let editor!: LexicalEditor;
     const { unmount } = render(
       h(
-        LexicalComposer,
-        { initialConfig: composerConfig },
+        LexicalExtensionComposer,
+        { extension, contentEditable: null },
         h(EditorProbe, { onReady: (e: LexicalEditor) => (editor = e) }),
         h(AutosavePlugin, {
           onChange: async () => {},

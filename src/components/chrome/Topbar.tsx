@@ -131,7 +131,7 @@ const CitationsTrigger = ({
   const citeContent = focus ? (
     <Quote className="h-3.5 w-3.5" />
   ) : (
-    <span>{t('topbar.cite')}</span>
+    <span>{t('topbar.citations')}</span>
   );
   const citeBaseClass = focus
     ? 'hidden h-7 w-7 items-center justify-center rounded-md transition-colors md:inline-flex'

@@ -1,5 +1,6 @@
 import { useMemo, useRef, type RefObject } from 'react';
-import { LexicalComposer } from '@lexical/react/LexicalComposer';
+import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionComposer';
+import { defineExtension } from 'lexical';
 import { RichTextPlugin } from '@lexical/react/LexicalRichTextPlugin';
 import { ContentEditable } from '@lexical/react/LexicalContentEditable';
 import { CollaborationPlugin } from '@lexical/react/LexicalCollaborationPlugin';
@@ -54,8 +55,9 @@ export const LexicalEditor = ({
   // no-op so read-only mounts (no AutosavePlugin) simply report no pending edits.
   const flushRef = useRef<() => Promise<FlushResult>>(() => Promise.resolve(NO_FLUSH));
 
-  const initialConfig = useMemo(
-    () => ({
+  const extension = useMemo(
+    () => defineExtension({
+      name: 'writer/editor',
       namespace: 'lorem-editor',
       theme: editorTheme,
       editable: baseEditable,
@@ -64,7 +66,7 @@ export const LexicalEditor = ({
       },
       nodes: EDITOR_NODES,
       // Collaboration mode owns the initial state; the CRDT seed provides content.
-      editorState: null,
+      $initialEditorState: null,
     }),
     [baseEditable],
   );
@@ -80,7 +82,7 @@ export const LexicalEditor = ({
   );
 
   return (
-    <LexicalComposer initialConfig={initialConfig}>
+    <LexicalExtensionComposer extension={extension} contentEditable={null}>
       <LexicalCollaboration>
         <div className={surfaceClasses}>
           <RichTextPlugin
@@ -125,6 +127,6 @@ export const LexicalEditor = ({
           />
         </div>
       </LexicalCollaboration>
-    </LexicalComposer>
+    </LexicalExtensionComposer>
   );
 };

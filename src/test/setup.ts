@@ -1,3 +1,4 @@
+import { TestMediaQueryList } from './TestMediaQueryList';
 import './blob-polyfill';
 import '@testing-library/jest-dom/vitest';
 import 'fake-indexeddb/auto';
@@ -67,17 +68,7 @@ if (typeof window !== 'undefined') {
     matchMedia?: (q: string) => MediaQueryList;
   };
   if (!w.matchMedia) {
-    w.matchMedia = (query: string) =>
-      ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addEventListener: () => {},
-        removeEventListener: () => {},
-        addListener: () => {},
-        removeListener: () => {},
-        dispatchEvent: () => false,
-      });
+    w.matchMedia = (query) => new TestMediaQueryList(query);
   }
 
   if (!w.localStorage) {

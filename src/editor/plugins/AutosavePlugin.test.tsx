@@ -2,8 +2,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, render } from '@testing-library/react';
 import { createRef, type ReactNode, type RefObject } from 'react';
 import type { LexicalEditor } from 'lexical';
-import { $createParagraphNode, $createTextNode, $getRoot } from 'lexical';
-import { LexicalComposer } from '@lexical/react/LexicalComposer';
+import { $createParagraphNode, $createTextNode, $getRoot, defineExtension } from 'lexical';
+import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionComposer';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import { AutosavePlugin } from './AutosavePlugin';
 import { serializeState } from '@/editor/serialize';
@@ -15,18 +15,15 @@ const CaptureEditor = ({ onReady }: { onReady: (e: LexicalEditor) => void }) => 
   return null;
 };
 
+const extension = defineExtension({
+  name: 'autosave-test',
+  namespace: 'autosave-test',
+});
+
 const withComposer = (ui: ReactNode) => (
-  <LexicalComposer
-    initialConfig={{
-      namespace: 'autosave-test',
-      nodes: [],
-      onError: (error: Error) => {
-        throw error;
-      },
-    }}
-  >
+  <LexicalExtensionComposer extension={extension} contentEditable={null}>
     {ui}
-  </LexicalComposer>
+  </LexicalExtensionComposer>
 );
 
 const writeText = (text: string) => {

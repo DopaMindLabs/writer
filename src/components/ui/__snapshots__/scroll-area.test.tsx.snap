@@ -16,6 +16,7 @@ exports[`ScrollArea > renders with content 1`] = `
       style="overflow-x: hidden; overflow-y: scroll;"
     >
       <div
+        role="presentation"
         style="min-width: 100%; display: table;"
       >
         <div
