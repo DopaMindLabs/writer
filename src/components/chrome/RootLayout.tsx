@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom';
 import { SkipLink } from '@/components/ui/SkipLink';
 import { HelpPalette } from '@/components/help/HelpPalette';
 import { PwaUpdateBanner } from '@/components/chrome/PwaUpdateBanner';
+import { PeerLinkNotice } from '@/components/chrome/PeerLinkNotice';
 import { useGlobalShortcuts } from '@/hooks/useGlobalShortcuts';
 
 /**

@@ -19,7 +19,8 @@ import { DocInspectorTab } from '@/components/settings/tabs/DocInspectorTab';
 import { ExportImportTab } from '@/components/settings/tabs/ExportImportTab';
 import { LanguageTab } from '@/components/settings/tabs/LanguageTab';
 import { TypographyTab } from '@/components/settings/tabs/TypographyTab';
-import { AccountTab } from '@/components/settings/tabs/AccountTab';
+import { ProfileTab } from '@/components/settings/tabs/ProfileTab';
+import { CloudSyncTab } from '@/components/settings/tabs/CloudSyncTab';
 import { AboutTab } from '@/components/settings/tabs/AboutTab';
 import {
   GeneralPlaceholder,
@@ -64,7 +65,8 @@ type PlaceholderTabId = Exclude<
   | 'language'
   | 'export'
   | 'typography'
-  | 'account'
+  | 'cloudSync'
+  | 'profile'
   | 'about'
 >;
 
@@ -116,7 +118,8 @@ const renderSection = (id: TabId): ReactElement => {
   if (id === 'language') return <LanguageTab />;
   if (id === 'export') return <ExportImportTab />;
   if (id === 'typography') return <TypographyTab />;
-  if (id === 'account') return <AccountTab />;
+  if (id === 'cloudSync') return <CloudSyncTab />;
+  if (id === 'profile') return <ProfileTab />;
   if (id === 'about') return <AboutTab />;
   return <PlaceholderTab id={id} />;
 };

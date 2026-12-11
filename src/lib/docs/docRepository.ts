@@ -157,6 +157,18 @@ export const acceptPulledDocBody = async (
   await writeDocBodyBaseline(docId, body);
 };
 
+export const updateDocTypography = async (
+  docId: string,
+  patch: Partial<Pick<Doc, 'editorFont' | 'editorSize'>>,
+): Promise<void> => {
+  invariant(docId, 'updateDocTypography: docId is required');
+  await db.docs.update(docId, {
+    ...patch,
+    updatedAt: Date.now(),
+    ...touchedMetadataFields(await currentPrincipal()),
+  });
+};
+
 export const updateDocMeta = async (
   docId: string,
   meta: Partial<Doc['meta']>,
