@@ -2,7 +2,7 @@ import { isWorkshopSection } from '@/lib/sections';
 import type { Doc, Section } from '@/db/schema';
 import type { AddController, DragActivator } from './Sidebar.types';
 import { SectionHeader } from './SectionHeader';
-import { WorkshopLinks } from '../WorkshopLinks';
+import { WorkshopLinks } from '@/components/chrome/WorkshopLinks';
 import { SortableDocList } from './SortableDocList';
 import { MaybeAddInput } from './MaybeAddInput';
 import { SectionEmpty } from './SectionEmpty';

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { WorkshopLinks } from '../WorkshopLinks';
+import { WorkshopLinks } from '@/components/chrome/WorkshopLinks';
 
 export const WorkshopFallback = ({
   spaceId,
