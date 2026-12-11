@@ -52,3 +52,25 @@ describe('useNotebookPageActions', () => {
     await waitFor(() => { expect(result.current.focusAddAction).toBe(true); });
   });
 });
+
+it('moves the selected page in both directions and reports a stale selection', async () => {
+  const pages = [page('p1', 0), page('p2', 1)];
+  await seed(pages);
+  const selectPage = vi.fn();
+  const { result, rerender } = renderHook(
+    ({ rows }: { rows: WriterNotebookPage[] }) => useNotebookPageActions({
+      spaceId: 's1', pages: rows, selected: rows.find(({ id }) => id === 'p1'), selectPage,
+    }),
+    { initialProps: { rows: pages } },
+  );
+  act(() => { result.current.previous(); });
+  expect(selectPage).not.toHaveBeenCalled();
+  act(() => { result.current.moveLater(); });
+  await waitFor(async () => { expect((await db.writerNotebookPages.get('p1'))?.order).toBe(1); });
+  rerender({ rows: [pages[1], pages[0]] });
+  act(() => { result.current.moveEarlier(); });
+  await waitFor(async () => { expect((await db.writerNotebookPages.get('p1'))?.order).toBe(0); });
+  await db.writerNotebookPages.delete('p1');
+  act(() => { result.current.rotate(); });
+  await waitFor(() => { expect(result.current.error).toContain('Unknown page'); });
+});
