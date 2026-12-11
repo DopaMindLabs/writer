@@ -74,3 +74,20 @@ it('moves the selected page in both directions and reports a stale selection', a
   act(() => { result.current.rotate(); });
   await waitFor(() => { expect(result.current.error).toContain('Unknown page'); });
 });
+
+it('leaves navigation and storage alone with no selected page', async () => {
+  const pages = [page('p1', 0)];
+  await seed(pages);
+  const selectPage = vi.fn();
+  const { result } = renderHook(() => useNotebookPageActions({
+    spaceId: 's1', pages, selected: undefined, selectPage,
+  }));
+  act(() => {
+    result.current.rotate();
+    result.current.moveEarlier();
+    result.current.deletePage();
+  });
+  expect(result.current.error).toBeNull();
+  expect(selectPage).not.toHaveBeenCalled();
+  expect(await db.writerNotebookPages.get('p1')).toEqual(pages[0]);
+});

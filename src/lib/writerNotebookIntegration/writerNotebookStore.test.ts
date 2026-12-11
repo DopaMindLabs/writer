@@ -152,3 +152,24 @@ describe('persisted notebook edits', () => {
     expect(await database.writerNotebookAssets.count()).toBe(0);
   });
 });
+
+it('rejects mismatched page ownership and oversized assets before mutating stored rows', async () => {
+  const database = makeDb();
+  const sdk = makeSdk(database, 's1');
+  const book = await sdk.createNotebook('Sketches');
+  const page = await sdk.addPage(pageInput(book.id));
+  const store = createWriterNotebookStore('s1', database);
+  const asset = await store.getAsset(page.sourceAssetId);
+  if (!asset) throw new Error('Expected the source image');
+  const copy = { ...page, id: 'copy' };
+  await expect(store.insertPageBundle(copy, [asset])).rejects.toThrow('ownership');
+  await expect(store.replacePageOrder([{ ...page, notebookId: 'other' }])).rejects.toThrow('ownership');
+  await expect(store.insertPageBundle(copy, [{
+    ...asset, id: 'too-large', pageId: copy.id, size: Number.MAX_SAFE_INTEGER,
+  }])).rejects.toThrow('byte limit');
+  const foreign = createWriterNotebookStore('s2', database);
+  await expect(foreign.updateNotebook(book)).rejects.toThrow('Unknown notebook');
+  await expect(foreign.deletePageBundle(page.id)).rejects.toThrow('Unknown page');
+  await expect(store.getPage(copy.id)).resolves.toBeUndefined();
+  await expect(store.getPage(page.id)).resolves.toEqual(page);
+});
