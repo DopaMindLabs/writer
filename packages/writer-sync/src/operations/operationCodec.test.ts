@@ -58,7 +58,7 @@ describe('decodeFrame', () => {
 
   it('rejects a frame missing a header field', async () => {
     const { entityId, ...rest } = await frame();
-    void entityId;
+    expect(entityId).toBeDefined();
     expect(() => decodeFrame(rest)).toThrow(MalformedFrameError);
   });
 

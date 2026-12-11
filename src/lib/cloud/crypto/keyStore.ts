@@ -227,6 +227,9 @@ export const loadPendingEscrow = (): Promise<PendingEscrowRecord | null> =>
 export const clearPendingEscrow = (): Promise<void> =>
   keystoreService.clearPendingEscrow();
 
+const keyFor: (context: ScopeKeyContext) => CloudKeyRing | null = () =>
+  keystoreService.currentRing();
+
 /**
  * A synchronous view of the current key ring: `null` until a ring is loaded or
  * unlocked (the middleware's keyless pass-through covers that gap). `accountId`
@@ -241,12 +244,6 @@ export const clearPendingEscrow = (): Promise<void> =>
 export const deviceKeyProvider = {
   current: (): CloudKeyRing | null => keystoreService.currentRing(),
   accountId: (): string | null => keystoreService.currentAccountId(),
-  keyFor: (context: ScopeKeyContext): CloudKeyRing | null => {
-    // Stage 1: every scope resolves to the one account content key. The context
-    // is accepted (and exercised by the middleware tests) so per-scope keys are
-    // a change to this body alone.
-    void context;
-    return keystoreService.currentRing();
-  },
+  keyFor,
   hasAnyKey: (): boolean => keystoreService.currentRing() !== null,
 };

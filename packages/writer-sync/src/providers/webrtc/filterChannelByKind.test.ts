@@ -175,14 +175,13 @@ describe('filterChannelByKind', () => {
     // the other protocol lets it through, so a decoder refuses it out loud.
     const channel = fakeChannel();
     const kinds: (string | undefined)[] = [];
-    const view = filterChannelByKind({
+    filterChannelByKind({
       channel,
       accepts: (kind) => {
         kinds.push(kind);
         return false;
       },
     });
-    void view;
 
     channel.emit('message', bufferOf('not json'));
     channel.emit('message', bufferOf('{"v":1}'));
