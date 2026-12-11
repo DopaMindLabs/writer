@@ -81,7 +81,7 @@ exports[`BrainSpaceNote > snapshot > should match the snapshot across all varian
       >
         <svg
           aria-hidden="true"
-          class="lucide lucide-maximize2 lucide-maximize-2 h-3 w-3"
+          class="lucide lucide-maximize-2 h-3 w-3"
           fill="none"
           height="24"
           stroke="currentColor"

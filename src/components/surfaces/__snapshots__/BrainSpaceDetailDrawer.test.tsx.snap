@@ -203,7 +203,7 @@ exports[`BrainSpaceDetailDrawer > snapshot > should match the snapshot of the op
       >
         <svg
           aria-hidden="true"
-          class="lucide lucide-link2 lucide-link-2 h-3 w-3"
+          class="lucide lucide-link-horizontal lucide-link-2 h-3 w-3"
           fill="none"
           height="24"
           stroke="currentColor"
@@ -342,7 +342,7 @@ exports[`BrainSpaceDetailDrawer > snapshot > should match the snapshot of the op
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-trash2 lucide-trash-2 h-3 w-3"
+        class="lucide lucide-trash lucide-trash-2 h-3 w-3"
         fill="none"
         height="24"
         stroke="currentColor"

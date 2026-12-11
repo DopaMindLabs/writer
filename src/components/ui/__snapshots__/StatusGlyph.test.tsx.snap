@@ -35,7 +35,7 @@ exports[`StatusGlyph > snapshot > should match the snapshot across kinds and mon
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-triangle-alert h-3 w-3"
+        class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-3 w-3"
         fill="none"
         height="24"
         stroke="currentColor"

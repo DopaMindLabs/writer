@@ -5,12 +5,9 @@ import {
   $getSelection,
   $isRangeSelection,
   COMMAND_PRIORITY_HIGH,
-  COMMAND_PRIORITY_LOW,
   INDENT_CONTENT_COMMAND,
-  SELECTION_CHANGE_COMMAND,
 } from 'lexical';
 import { $isListItemNode, $isListNode } from '@lexical/list';
-import { mergeRegister } from '@lexical/utils';
 import {
   applyHeading,
   readActiveFormats,
@@ -101,49 +98,46 @@ const FloatingToolbarPluginImpl = () => {
   }, [editor, positionFromRect]);
 
   useEffect(() => {
-    return mergeRegister(
-      editor.registerCommand(
-        SELECTION_CHANGE_COMMAND,
-        () => {
-          showFromSelection();
-          return false;
-        },
-        COMMAND_PRIORITY_LOW,
-      ),
-      editor.registerCommand(
-        INDENT_CONTENT_COMMAND,
-        () => {
-          let block = false;
-          editor.getEditorState().read(() => {
-            const selection = $getSelection();
-            if (!$isRangeSelection(selection)) return;
-            const nodes = selection.getNodes();
-            for (const node of nodes) {
-              let listItem = node;
-              while (!$isListItemNode(listItem)) {
-                const parent = listItem.getParent();
-                if (!parent) break;
-                listItem = parent;
-              }
-              if (!$isListItemNode(listItem)) continue;
-              let depth = 0;
-              let current = listItem.getParent();
-              while (current) {
-                if ($isListNode(current)) depth += 1;
-                current = current.getParent();
-              }
-              if (depth >= MAX_LIST_DEPTH) {
-                block = true;
-                break;
-              }
+    document.addEventListener('selectionchange', showFromSelection);
+    return () => {
+      document.removeEventListener('selectionchange', showFromSelection);
+    };
+  }, [showFromSelection]);
+
+  useEffect(() => {
+    return editor.registerCommand(
+      INDENT_CONTENT_COMMAND,
+      () => {
+        let block = false;
+        editor.getEditorState().read(() => {
+          const selection = $getSelection();
+          if (!$isRangeSelection(selection)) return;
+          const nodes = selection.getNodes();
+          for (const node of nodes) {
+            let listItem = node;
+            while (!$isListItemNode(listItem)) {
+              const parent = listItem.getParent();
+              if (!parent) break;
+              listItem = parent;
             }
-          });
-          return block;
-        },
-        COMMAND_PRIORITY_HIGH,
-      ),
+            if (!$isListItemNode(listItem)) continue;
+            let depth = 0;
+            let current = listItem.getParent();
+            while (current) {
+              if ($isListNode(current)) depth += 1;
+              current = current.getParent();
+            }
+            if (depth >= MAX_LIST_DEPTH) {
+              block = true;
+              break;
+            }
+          }
+        });
+        return block;
+      },
+      COMMAND_PRIORITY_HIGH,
     );
-  }, [editor, showFromSelection]);
+  }, [editor]);
 
   useEffect(() => {
     const rootElement = editor.getRootElement();
