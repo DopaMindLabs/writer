@@ -83,7 +83,7 @@ describe('root transfer codec', () => {
 
   it('refuses a wrapper missing any of its three parts', () => {
     const { iv, ...incomplete } = wrapper();
-    void iv;
+    expect(iv).toBeDefined();
     const bytes = new TextEncoder().encode(
       JSON.stringify({
         v: ROOT_TRANSFER_VERSION,

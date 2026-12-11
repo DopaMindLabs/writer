@@ -1,5 +1,6 @@
 import Dexie, {
   type DBCore,
+  type DBCoreRangeType,
   type DBCoreAddRequest,
   type DBCoreDeleteRequest,
   type DBCoreMutateRequest,
@@ -53,7 +54,9 @@ import { tombstoneOf } from './tombstone';
  */
 
 type Row = UnknownRow;
-const DBCORE_RANGE_BETWEEN = 2;
+// Dexie exposes the range kind as an ambient const enum with no runtime export.
+// eslint-disable-next-line @typescript-eslint/no-unsafe-enum-assignment -- isolatedModules requires the numeric value here.
+const DBCORE_RANGE_BETWEEN: DBCoreRangeType.Range = 2;
 
 /**
  * This device's cryptographic identity: the attribution a frame carries and the
