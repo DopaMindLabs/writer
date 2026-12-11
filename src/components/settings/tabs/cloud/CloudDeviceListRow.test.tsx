@@ -63,7 +63,7 @@ describe('CloudDeviceListRow', () => {
   it('gives the free-slot button an accessible name that says whose slot it frees', () => {
     renderRow(entry());
     expect(
-      screen.getByRole('button', { name: /Free the slot held by Device 2/i }),
+      screen.getByRole('button', { name: /Free slot for Device 2/i }),
     ).toBeInTheDocument();
   });
 });
