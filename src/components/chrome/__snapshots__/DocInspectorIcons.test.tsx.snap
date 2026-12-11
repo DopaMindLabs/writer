@@ -118,7 +118,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-history h-3.5 w-3.5"
+        class="lucide lucide-rotate-ccw-clock lucide-history h-3.5 w-3.5"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -149,7 +149,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-ellipsis h-3.5 w-3.5"
+        class="lucide lucide-ellipsis lucide-more-horizontal h-3.5 w-3.5"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -330,7 +330,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-history h-3.5 w-3.5"
+        class="lucide lucide-rotate-ccw-clock lucide-history h-3.5 w-3.5"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -361,7 +361,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-ellipsis h-3.5 w-3.5"
+        class="lucide lucide-ellipsis lucide-more-horizontal h-3.5 w-3.5"
         fill="none"
         height="24"
         stroke="currentColor"

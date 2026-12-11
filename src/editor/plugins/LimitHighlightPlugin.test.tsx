@@ -1,21 +1,19 @@
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { LexicalComposer } from '@lexical/react/LexicalComposer';
+import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionComposer';
+import { defineExtension } from 'lexical';
 import { LimitHighlightPlugin } from './LimitHighlightPlugin';
 
+const extension = defineExtension({
+  name: 'limit-highlight-test',
+  namespace: 'limit-highlight-test',
+});
+
 const withComposer = (ui: ReactNode) => (
-  <LexicalComposer
-    initialConfig={{
-      namespace: 'limit-highlight-test',
-      nodes: [],
-      onError: (error: Error) => {
-        throw error;
-      },
-    }}
-  >
+  <LexicalExtensionComposer extension={extension} contentEditable={null}>
     {ui}
-  </LexicalComposer>
+  </LexicalExtensionComposer>
 );
 
 describe('LimitHighlightPlugin', () => {

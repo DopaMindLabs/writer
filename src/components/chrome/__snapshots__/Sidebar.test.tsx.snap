@@ -14,7 +14,7 @@ exports[`Sidebar > snapshot > should match the snapshot across all variants 1`] 
         data-tour="tour-sidebar-space-title"
       >
         <button
-          class="items-center justify-center gap-2 whitespace-nowrap rounded-none transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 block min-w-0 flex-1 cursor-text truncate text-left font-serif text-lg font-medium leading-tight tracking-tight text-ink"
+          class="items-center justify-center gap-2 rounded-none transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 block min-w-0 flex-1 cursor-text truncate text-left font-serif text-lg font-medium leading-tight tracking-tight text-ink"
           data-testid="sidebar-space-title"
           title="Rename space"
           type="button"
@@ -89,7 +89,7 @@ exports[`Sidebar > snapshot > should match the snapshot across all variants 1`] 
             tabindex="0"
           >
             <button
-              class="items-center justify-center gap-2 whitespace-nowrap rounded-none transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 block flex-1 truncate text-left font-mono font-normal uppercase tracking-[0.08em] cursor-text"
+              class="items-center justify-center gap-2 rounded-none transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 block flex-1 truncate text-left font-mono font-normal uppercase tracking-[0.08em] cursor-text"
               data-drag-through=""
               data-testid="sidebar-section-sec1-label"
               title="Rename (double-click)"
@@ -109,7 +109,7 @@ exports[`Sidebar > snapshot > should match the snapshot across all variants 1`] 
             >
               <svg
                 aria-hidden="true"
-                class="lucide lucide-ellipsis-vertical h-3 w-3"
+                class="lucide lucide-ellipsis-vertical lucide-more-vertical h-3 w-3"
                 fill="none"
                 height="24"
                 stroke="currentColor"
@@ -182,7 +182,7 @@ exports[`Sidebar > snapshot > should match the snapshot across all variants 1`] 
               >
                 <svg
                   aria-hidden="true"
-                  class="lucide lucide-ellipsis-vertical h-3 w-3"
+                  class="lucide lucide-ellipsis-vertical lucide-more-vertical h-3 w-3"
                   fill="none"
                   height="24"
                   stroke="currentColor"
