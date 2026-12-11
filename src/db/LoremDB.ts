@@ -65,7 +65,9 @@ export class LoremDB extends Dexie {
     super(name, options.addons ? { addons: options.addons } : undefined);
     // version(1) is the shipped base schema; later versions only declare new or
     // changed tables so existing installs upgrade without touching their data.
-    const base = options.cloud ? { ...BASE_STORES, cloudCrypto: 'id', cloudDevices: 'id' } : BASE_STORES;
+    const base = options.cloud
+      ? { ...BASE_STORES, cloudCrypto: 'id', cloudDevices: 'id' }
+      : BASE_STORES;
     this.version(1).stores(base);
     this.version(2).stores(PDF_STORES);
   }

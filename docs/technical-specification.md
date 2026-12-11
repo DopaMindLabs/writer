@@ -774,7 +774,7 @@ A single Zustand store (`useUI`) holds UI state. Persisted (via `localStorage`):
 
 ## 7. Test coverage matrix
 
-### 7.1 End-to-end (Playwright) — key specs (excerpt of the suite)
+### 7.1 End-to-end (Playwright) — 16 specs
 
 | Spec file | Feature area |
 |-----------|--------------|

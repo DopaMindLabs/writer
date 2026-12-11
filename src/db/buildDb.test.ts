@@ -193,8 +193,10 @@ describe('buildDb — cloud activation gates', () => {
 
     const names = cloudDb.tables.map((t) => t.name);
     expect(names).toEqual(expect.arrayContaining(['realms', 'members', 'roles']));
-    // Injected, not declared: the app's own schema stays at version 1.
-    expect(cloudDb.verno).toBe(1);
+    // Injected, not declared: the app's own schema stays at its declared version
+    // (2 — the base stores plus the version(2) PDF tables), with no extra
+    // version added for the addon's access-control tables.
+    expect(cloudDb.verno).toBe(2);
 
     await cloudDb.delete();
   });
