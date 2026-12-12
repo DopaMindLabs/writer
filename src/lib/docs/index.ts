@@ -4,6 +4,7 @@ export {
   createDocs,
   ensureDocCrdtSeeded,
   moveDoc,
+  prepareArchiveSeeds,
   renameDoc,
   restoreDocs,
   seedDocCrdt,

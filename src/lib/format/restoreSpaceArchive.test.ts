@@ -59,6 +59,16 @@ describe('restoreSpaceArchive', () => {
     await seedRichSpace();
   });
 
+  it('preserves current writing when a snapshot body cannot be seeded', async () => {
+    const blob = await buildSpaceArchive(await readSpaceSnapshot('s1'), WHEN);
+    const archive = await parseSpaceArchive(blob);
+    archive.docs[0].body = '{';
+    await mutateSpace();
+    const before = await readSpaceSnapshot('s1');
+    await expect(restoreSpaceArchive('s1', archive)).rejects.toThrow();
+    expect(comparable(await readSpaceSnapshot('s1'))).toEqual(comparable(before));
+  });
+
   it('restores every table to the archived state, byte-for-byte', async () => {
     const before = await readSpaceSnapshot('s1');
     const blob = await buildSpaceArchive(before, WHEN);

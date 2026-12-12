@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
 import { invariant } from '@/lib/invariant';
-import { restoreDocs, seedDocsCrdt, docBodyBaselineKey } from '@/lib/docs';
+import { restoreDocs, prepareArchiveSeeds, docBodyBaselineKey } from '@/lib/docs';
 import { collabSeedKey } from '@/lib/collab/seedKey';
 import { broadcastDocReload } from '@/lib/collab/docReloadChannel';
 import { createSpaceBackup } from '@/lib/backup/createSpaceBackup';
@@ -76,17 +76,14 @@ export const restoreSpaceArchive = async (
   const space = await db.spaces.get(spaceId);
   invariant(space, `Space not found: ${spaceId}`);
 
+  const writeSeeds = prepareArchiveSeeds(archive.docs);
   await createSpaceBackup(spaceId, { kind: 'snapshot', label: 'pre-restore' });
 
   await db.transaction('rw', RESTORE_TABLES, async () => {
     await deleteSpaceContent(spaceId);
     await putArchiveContent(archive);
+    await writeSeeds();
   });
-
-  // Re-seed CRDT state from the restored bodies after the transaction commits —
-  // seeding runs a headless editor and cannot run inside a Dexie transaction. The
-  // stale log and seed markers were cleared above, so trySeed plants a fresh seed.
-  await seedDocsCrdt(archive.docs);
 
   // Restore runs from a settings surface with no editor mounted, and the re-seed
   // starts a fresh CRDT lineage. Tell any tab that has one of these docs open to

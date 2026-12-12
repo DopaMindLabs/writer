@@ -55,13 +55,12 @@ anything; this is also the way to move a space between devices.
 Storage is local, so **regular backups are essential**. Export before clearing
 browser data, switching devices, or trying something new.
 
-## Before the next release
+## If an import fails
 
-The next release is on **23 August at 22:00 CEST**. Until then, the home
-screen shows a notification counting down the days remaining. A release can change
-how data is stored, so make sure a **local sync folder** is connected or a
-recent **backup** is exported before that date — data that lives only in this
-browser may otherwise be lost.
+Open the ZIP and look for `manifest.json`. Markdown-only exports are
+readable in a text editor. To restore a whole space, choose a Writer archive
+with a manifest. A failed import leaves your existing spaces intact and
+creates no partial copy. Keep the original ZIP while you check another backup.
 
 ## If the app fails to start
 

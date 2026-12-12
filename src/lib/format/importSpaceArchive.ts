@@ -1,12 +1,13 @@
 import { db } from '@/db/db';
 import { newId } from '@/lib/ids';
-import { createDocs, seedDocsCrdt } from '@/lib/docs';
+import { createDocs, prepareArchiveSeeds } from '@/lib/docs';
 import type { ParsedSpaceArchive } from './parseSpaceArchive';
 
 const IMPORT_TABLES = [
   db.spaces,
   db.sections,
   db.docs,
+  db.docUpdates,
   db.notes,
   db.noteAttachments,
   db.annotations,
@@ -150,11 +151,10 @@ export const importSpaceArchive = async (
   archive: ParsedSpaceArchive,
 ): Promise<{ spaceId: string }> => {
   const remapped = remapArchive(archive);
+  const writeSeeds = prepareArchiveSeeds(remapped.docs);
   await db.transaction('rw', IMPORT_TABLES, async () => {
     await putRemapped(remapped);
+    await writeSeeds();
   });
-  // Seed CRDT state after the write commits — seeding runs a headless editor and
-  // cannot execute inside the Dexie transaction.
-  await seedDocsCrdt(remapped.docs);
   return { spaceId: remapped.space.id };
 };
