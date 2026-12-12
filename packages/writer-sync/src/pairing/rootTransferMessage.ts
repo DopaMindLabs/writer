@@ -31,7 +31,7 @@ export const ROOT_TRANSFER_VERSION = 1;
 export const MAX_WRAPPED_BYTES = 4096;
 
 export type RootTransferMessage =
-  | { v: typeof ROOT_TRANSFER_VERSION; kind: 'holds-root' }
+  | { v: typeof ROOT_TRANSFER_VERSION; kind: 'holds-root'; keyId: string }
   | { v: typeof ROOT_TRANSFER_VERSION; kind: 'needs-root' }
   /**
    * This device has nothing left to say about keys. Sent after settling and
@@ -39,7 +39,7 @@ export type RootTransferMessage =
    * together — whatever follows on this channel belongs to the next protocol,
    * and a device still reading for keys would swallow it.
    */
-  | { v: typeof ROOT_TRANSFER_VERSION; kind: 'ready' }
+  | { v: typeof ROOT_TRANSFER_VERSION; kind: 'ready'; proof: string }
   | {
       v: typeof ROOT_TRANSFER_VERSION;
       kind: 'root';
@@ -89,6 +89,13 @@ const asRecord = (value: unknown): Record<string, unknown> =>
     ? (value as Record<string, unknown>)
     : refuse('a message must be an object');
 
+const decodeKeyId = (value: unknown): string => {
+  if (typeof value !== 'string' || value.length === 0 || value.length > 128) {
+    return refuse('a key announcement must name its key and epoch');
+  }
+  return value;
+};
+
 const decodeWrapper = (value: unknown): PairingRootWrapper => {
   const { ephemeralPublicJwk, iv, wrapped } = asRecord(value);
   if (typeof iv !== 'string' || typeof wrapped !== 'string') {
@@ -116,12 +123,16 @@ export const decodeRootTransferMessage = (bytes: Uint8Array): RootTransferMessag
   }
   const message = asRecord(parsed);
   if (message.v !== ROOT_TRANSFER_VERSION) refuse('an unsupported protocol version');
-  if (
-    message.kind === 'holds-root' ||
-    message.kind === 'needs-root' ||
-    message.kind === 'ready'
-  ) {
-    return { v: ROOT_TRANSFER_VERSION, kind: message.kind };
+  if (message.kind === 'needs-root') return { v: ROOT_TRANSFER_VERSION, kind: message.kind };
+  if (message.kind === 'ready') {
+    const { proof } = message;
+    if (typeof proof !== 'string' || !/^[A-Za-z0-9+/]{43}=$/u.test(proof)) {
+      return refuse('readiness requires a SHA-256 confirmation tag');
+    }
+    return { v: ROOT_TRANSFER_VERSION, kind: message.kind, proof };
+  }
+  if (message.kind === 'holds-root') {
+    return { v: ROOT_TRANSFER_VERSION, kind: message.kind, keyId: decodeKeyId(message.keyId) };
   }
   if (message.kind === 'root') {
     const { epoch } = message;

@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   TrustedDeviceStatus,
@@ -46,7 +46,6 @@ const recordFor = (
 });
 
 beforeEach(async () => {
-  await db.trustedDevices.clear();
   await deviceIdentityStore.forget();
 });
 
@@ -63,6 +62,8 @@ describe('useTrustedDevices', () => {
   });
 
   it('lists this principal’s devices oldest first, marking this one', async () => {
+    const previous = await deviceIdentityStore.load();
+    await deviceIdentityStore.forget();
     const here = String((await deviceIdentityStore.load()).deviceId);
     await db.trustedDevices.bulkPut([
       recordFor({
@@ -74,7 +75,15 @@ describe('useTrustedDevices', () => {
       recordFor({ deviceId: asDeviceId(here), displayName: 'This laptop' }),
     ]);
 
-    const { result } = renderHook(() => useTrustedDevices());
+    // Strict Mode cancels the first lookup. Let it finish after the live
+    // lookup to check that an old identity cannot change the device marker.
+    let finishPrevious!: () => void;
+    vi.spyOn(deviceIdentityStore, 'load').mockImplementationOnce(() =>
+      new Promise((resolve) => {
+        finishPrevious = () => { resolve(previous); };
+      }),
+    );
+    const { result } = renderHook(() => useTrustedDevices(), { reactStrictMode: true });
 
     await waitFor(() => {
       expect(result.current).toEqual([
@@ -96,6 +105,10 @@ describe('useTrustedDevices', () => {
         },
       ]);
     });
+
+    await act(async () => { finishPrevious(); });
+    expect(result.current?.filter((entry) => entry.isThisDevice).map((entry) => entry.deviceId))
+      .toEqual([here]);
   });
 
   it('keeps a removed device in the list rather than forgetting it', async () => {

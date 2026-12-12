@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { deviceIdFor } from 'writer-sync/crypto';
 import { deviceIdentityStore } from './deviceIdentityStore';
 
@@ -7,25 +7,25 @@ beforeEach(async () => {
 });
 
 describe('deviceIdentityStore', () => {
-  it('creates an identity on first use', async () => {
+  it('returns the same stored identity to concurrent first callers', async () => {
+    vi.resetModules();
+    const { deviceIdentityStore: otherTab } = await import('./deviceIdentityStore');
+    expect(otherTab).not.toBe(deviceIdentityStore);
+    const identities = await Promise.all([
+      deviceIdentityStore.load(), otherTab.load(), deviceIdentityStore.load(), otherTab.load(),
+    ]);
+    const current = await deviceIdentityStore.current();
+    expect(new Set(identities.map(({ deviceId }) => deviceId))).toEqual(new Set([current?.deviceId]));
+  });
+
+  it('creates a key pair and reuses the device ID derived from its public key', async () => {
     const identity = await deviceIdentityStore.load();
 
     expect(String(identity.deviceId).length).toBeGreaterThan(0);
     expect(identity.keys.privateKey.type).toBe('private');
     expect(identity.keys.publicKey.type).toBe('public');
-  });
-
-  it('returns the same device id on later calls', async () => {
-    const first = await deviceIdentityStore.load();
-    const second = await deviceIdentityStore.load();
-
-    expect(second.deviceId).toBe(first.deviceId);
-  });
-
-  it('derives the device id from the public key rather than minting it', async () => {
-    const identity = await deviceIdentityStore.load();
-
     await expect(deviceIdFor(identity.keys.publicKey)).resolves.toBe(identity.deviceId);
+    expect((await deviceIdentityStore.load()).deviceId).toBe(identity.deviceId);
   });
 
   it('keeps the signing key non-extractable', async () => {

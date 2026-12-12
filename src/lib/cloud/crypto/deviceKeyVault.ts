@@ -5,7 +5,8 @@ import type {
   DeviceKeyVault,
   PairingRootWrapper,
 } from 'writer-sync/crypto';
-import { deriveKeyRing } from './keys';
+import { deriveKeyRing, fingerprintsEqual, wrapRootSecret, type EscrowRecord } from './keys';
+import { encodeRecoveryCode } from './recoveryCode';
 import { deviceIdentityStore } from './deviceIdentityStore';
 import {
   DEVICE_RECORD,
@@ -157,12 +158,33 @@ const wrapForPairing = async (options: {
   };
 };
 
-const createDeviceKeyVault = (): DeviceKeyVault => {
+interface WriterKeyVault extends DeviceKeyVault {
+  protectPairedRoot: (options: {
+    principalId: PrincipalId;
+    ring: SyncKeyRing;
+    passphrase: string;
+    iterations: number;
+  }) => Promise<{ escrow: EscrowRecord; recoveryCode: string }>;
+}
+
+const createDeviceKeyVault = (): WriterKeyVault => {
   let database: DeviceVaultDb | null = null;
   const db = (): DeviceVaultDb => (database ??= new DeviceVaultDb());
 
   return {
     deviceId: () => currentDeviceId(),
+    protectPairedRoot: async ({ principalId, ring, passphrase, iterations }) => {
+      const row = await boundRow(db(), principalId);
+      invariant(row, 'cannot protect a missing paired root');
+      const root = await unwrapRoot(row);
+      try {
+        const wrapped = await wrapRootSecret(root, passphrase, iterations);
+        invariant(fingerprintsEqual(wrapped.fingerprint, ring.fingerprint), 'paired key mismatch');
+        return { escrow: { ...wrapped, epoch: ring.epoch }, recoveryCode: encodeRecoveryCode(root) };
+      } finally {
+        root.fill(0);
+      }
+    },
     hasRootSecret: async () => (await db().vault.get(DEVICE_RECORD)) !== undefined,
     storeRootSecret: (root, principalId) => wrapRootRow({ db: db(), root, principalId }),
     deriveScopeKey: async ({ epoch, principalId }) => {
@@ -198,7 +220,7 @@ const createDeviceKeyVault = (): DeviceKeyVault => {
 };
 
 /** The single vault instance for this device. */
-export const deviceKeyVault: DeviceKeyVault = createDeviceKeyVault();
+export const deviceKeyVault: WriterKeyVault = createDeviceKeyVault();
 
 /**
  * The joining half of the pairing exchange: derive the shared key from this

@@ -37,18 +37,6 @@ const seedDevices = async (ids: string[]): Promise<void> => {
   await registry().bulkPut(ids.map((id) => ({ id, joinedAt: now, lastSeenAt: now })));
 };
 
-/**
- * Write rows while the hook is mounted. The write is wrapped in `act` because the
- * live query re-emits into React state as a result of it; leaving that emission
- * outside `act` makes React warn and, worse, makes the assertion racy.
- */
-const writeRows = async (rows: DeviceRecord[]): Promise<void> => {
-  await act(async () => {
-    await registry().bulkPut(rows);
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  });
-};
-
 /** A row quiet for longer than the idle window: its slot is reclaimable. */
 const staleRow = (id: string): DeviceRecord => ({
   id,
@@ -72,39 +60,23 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
-  deviceLimitState.set(false);
+  act(() => { deviceLimitState.set(false); });
   delete (db as { cloud?: FakeCloud }).cloud;
   delete (db as { cloudDevices?: Table<DeviceRecord, string> }).cloudDevices;
   await registryDb.delete();
 });
 
 describe('useDeviceLimitBlocked', () => {
-  it('is false while the device is not signed-in-keyless', async () => {
-    withCloud('me');
-    await seedDevices(['a', 'b']);
-    const { result } = renderHook(() => useDeviceLimitBlocked(false, KeyEscrowPresence.Unknown));
-    expect(result.current).toBe(false);
-  });
-
-  it('blocks a further device once the registry is full', async () => {
+  it('blocks an extra device in a full registry only while signed in and keyless', async () => {
     withCloud('me');
     await seedDevices(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']);
-    const { result } = renderHook(() => useDeviceLimitBlocked(true, KeyEscrowPresence.Present));
+    const { result, rerender } = renderHook(
+      (keyless: boolean) => useDeviceLimitBlocked(keyless, KeyEscrowPresence.Present),
+      { initialProps: true },
+    );
     await waitFor(() => expect(result.current).toBe(true));
-  });
 
-  it('never blocks a device that is already registered', async () => {
-    withCloud('me');
-    await seedDevices(['me', 'b']);
-    const { result } = renderHook(() => useDeviceLimitBlocked(true, KeyEscrowPresence.Present));
-    // Give the liveQuery a tick to resolve; the value must stay false.
-    await waitFor(() => expect(result.current).toBe(false));
-  });
-
-  it('leaves a free slot open', async () => {
-    withCloud('me');
-    await seedDevices(['a']);
-    const { result } = renderHook(() => useDeviceLimitBlocked(true, KeyEscrowPresence.Present));
+    rerender(false);
     await waitFor(() => expect(result.current).toBe(false));
   });
 
@@ -114,28 +86,31 @@ describe('useDeviceLimitBlocked', () => {
     expect(result.current).toBe(true);
   });
 
-  it('frees a slot the moment a peer goes stale', async () => {
-    // The escape hatch. A keyless device cannot write, so it can neither prune a
-    // dead row nor revoke one — if they still counted, four discarded browser
-    // profiles would lock every future device out of the account for good.
+  // Start blocked so the hook's initial false value cannot satisfy the assertion.
+  it.each([
+    {
+      reason: 'this device is registered',
+      update: () => registry().put(liveRow('me')),
+    },
+    {
+      reason: 'a peer leaves',
+      update: () => registry().delete('d'),
+    },
+    {
+      reason: 'a peer goes stale',
+      update: () => registry().put(staleRow('d')),
+    },
+    {
+      reason: 'a peer is revoked',
+      update: () => registry().put({ ...liveRow('d'), revokedAt: Date.now() }),
+    },
+  ])('stops blocking when $reason', async ({ update }) => {
     withCloud('me');
     await seedDevices(['a', 'b', 'c', 'd']);
     const { result } = renderHook(() => useDeviceLimitBlocked(true, KeyEscrowPresence.Present));
     await waitFor(() => expect(result.current).toBe(true));
 
-    await writeRows([staleRow('d')]);
-
-    await waitFor(() => expect(result.current).toBe(false));
-  });
-
-  it('frees a slot the moment a peer is revoked', async () => {
-    withCloud('me');
-    await seedDevices(['a', 'b', 'c', 'd']);
-    const { result } = renderHook(() => useDeviceLimitBlocked(true, KeyEscrowPresence.Present));
-    await waitFor(() => expect(result.current).toBe(true));
-
-    await writeRows([{ ...liveRow('d'), revokedAt: Date.now() }]);
-
+    await act(async () => { await update(); });
     await waitFor(() => expect(result.current).toBe(false));
   });
 });

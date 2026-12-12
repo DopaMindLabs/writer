@@ -8,13 +8,25 @@ import type { SyncOperationHeader } from './operation.types';
  * winner from the same set of operations, whatever order providers delivered
  * them in — provider arrival order carries no meaning here.
  */
+/** The fields that order operations — a frame header, or any seen-record. */
+export type OperationOrder = Pick<
+  SyncOperationHeader,
+  'deviceId' | 'logicalAt' | 'operationId'
+>;
+
+// Protocol identifiers must sort identically under every system locale.
+const compareIds = (left: string, right: string): number => {
+  if (left === right) return 0;
+  return left < right ? -1 : 1;
+};
+
 export const compareOperations = (
-  a: SyncOperationHeader,
-  b: SyncOperationHeader,
+  a: OperationOrder,
+  b: OperationOrder,
 ): number =>
   compareTimestamps(a.logicalAt, b.logicalAt) ||
-  String(a.deviceId).localeCompare(String(b.deviceId)) ||
-  String(a.operationId).localeCompare(String(b.operationId));
+  compareIds(a.deviceId, b.deviceId) ||
+  compareIds(a.operationId, b.operationId);
 
 /** Whether `candidate` supersedes `incumbent` for the same entity. */
 export const supersedes = (

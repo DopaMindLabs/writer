@@ -32,11 +32,12 @@ import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { peerSessions } from './peerSessionRegistry';
 import { getJournalRetentionDaysFor } from './journalRetentionPreference';
 import { currentPrincipal } from './writerEntityMetadata';
-import { recordPeerAcknowledgement } from './materialization/acknowledgeDeletions';
-import { createWriterOperationStore } from './materialization/writerOperationStore';
-import { createWriterFullState } from './materialization/writerFullState';
-import { writerJournalDeps } from './materialization/writerJournalDeps';
-import { sweepUnappliedFrames } from './materialization/frameIngestion';
+import { recordPeerAcknowledgement } from './materialisation/acknowledgeDeletions';
+import { createWriterOperationStore } from './materialisation/writerOperationStore';
+import { seenOperations } from './materialisation/seenOperations';
+import { createWriterFullState } from './materialisation/writerFullState';
+import { writerJournalDeps } from './materialisation/writerJournalDeps';
+import { sweepUnappliedFrames } from './materialisation/frameIngestion';
 import { createAttachmentChunkStore } from './attachmentChunkStore';
 
 /**
@@ -46,14 +47,13 @@ import { createAttachmentChunkStore } from './attachmentChunkStore';
  */
 
 /**
- * Returns the scopes available for catch-up from the retained journal. Reading
- * the journal includes deleted scopes whose surviving state is a tombstone.
+ * Returns the scopes available for catch-up from both current frames and
+ * receipts, including attachments whose operation was compacted.
  */
 const accessibleScopeIds = async (db: LoremDB): Promise<string[]> => {
   if (!deviceKeyProvider.hasAnyKey()) return [];
-  const scopes = await db.syncOperations.orderBy('accessScopeId').uniqueKeys();
-  return scopes
-    .map(String)
+  const scopes = new Set((await seenOperations(db)).map((operation) => operation.accessScopeId));
+  return [...scopes]
     .filter(
       (accessScopeId) =>
         deviceKeyProvider.keyFor({
@@ -80,6 +80,8 @@ export interface AdoptedPeer {
    * root twice (`docs/pairing-protocol.md` §12).
    */
   secretHandover?: SecretHandoverSession;
+  /** A fresh pairing succeeds only after the registry write commits. */
+  onTrustSettled?: (trusted: boolean, failure?: PairingError) => void;
 }
 
 export interface PeerCatchUp {
@@ -111,6 +113,10 @@ const catchUpPorts = ({
   retentionDays,
 }: CatchUpPortsOptions): Omit<CatchUpPorts, 'send'> => ({
   journal: createWriterOperationStore(db),
+  // The manifest's source. Not the journal: compaction drops frames every peer
+  // holds, and a manifest that shrinks with them makes the peer re-author the
+  // scope as fresh frames on every session.
+  seenOperations: () => seenOperations(db),
   accessibleScopeIds: () => accessibleScopeIds(db),
   // Stage 1 derives one content key for every scope, so a device holding the
   // root secret can read any scope it is offered. Answering from the scopes it
@@ -148,6 +154,15 @@ const catchUpPorts = ({
   },
   onRejectedFrame: (frame, reason) => {
     appLogger.warn('refused a frame from a peer', {
+      operationId: frame.operationId,
+      reason,
+    });
+  },
+  // Storage refused a frame this device wanted. Named apart from a refusal
+  // because it is this device's problem, not the peer's, and because the peer
+  // is deliberately not told the frame landed.
+  onUnstoredFrame: (frame, reason) => {
+    appLogger.warn('could not store a frame from a peer', {
       operationId: frame.operationId,
       reason,
     });
@@ -333,7 +348,8 @@ const exchangeOverFor =
   };
 
 /** Let a pairing go without a trace, because it left none to clear up. */
-const discard = (runtime: PeerRuntime, peer: AdoptedPeer): void => {
+const discard = (runtime: PeerRuntime, peer: AdoptedPeer, failure?: unknown): void => {
+  peer.onTrustSettled?.(false, failure instanceof PairingError ? failure : undefined);
   runtime.sessions.delete(peer.session);
   peerSessions.remove(peer.session);
   peer.session.close();
@@ -368,6 +384,8 @@ const onHandedOver = async (
     discard(runtime, peer);
     return;
   }
+  if (!runtime.sessions.has(peer.session)) return;
+  peer.onTrustSettled?.(true);
   beginTrustedPhase(runtime, peer)(channel);
 };
 
@@ -392,7 +410,14 @@ const adoptPeer = async (runtime: PeerRuntime, peer: AdoptedPeer): Promise<void>
     discard(runtime, peer);
     throw error;
   }
+  const waiting = setTimeout(() => {
+    if (!sessions.has(peer.session)) return;
+    secretHandover.onExpired?.();
+    discard(runtime, peer);
+  }, Math.max(0, secretHandover.peer.expiresAt - Date.now()));
   openChannelOnce(peer.session, (channel) => {
+    clearTimeout(waiting);
+    if (!sessions.has(peer.session)) return;
     runPairingPhase({
       channel,
       handover: secretHandover,
@@ -404,7 +429,7 @@ const adoptPeer = async (runtime: PeerRuntime, peer: AdoptedPeer): Promise<void>
         appLogger.warn('a pairing ended without the root moving', {
           status: outcome.status,
         });
-        discard(runtime, peer);
+        discard(runtime, peer, outcome.status === 'failed' ? outcome.error : undefined);
       },
     });
   });

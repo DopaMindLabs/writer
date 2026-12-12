@@ -25,6 +25,15 @@ no server**. Use the camera, a photo or copied code text to complete the exchang
 9. Compare the six digits shown on both devices.
 10. If they match, select **The codes match** on both devices.
 
+Keep both tabs open until **Devices paired** appears on both screens. Writer
+checks that the two devices can read the same encrypted writing before saving
+the pairing. If Writer says the devices could not confirm the same encryption
+key, close the dialog on both devices. Each device keeps its own writing.
+Back up each one before changing encryption settings. If you have a cloud
+account, check that both devices are unlocked with the same account key.
+
+If you scan your own code, you can scan the other device’s code straight away.
+
 If you select **They have scanned it** too soon, select **Show the code again**.
 
 ## Check the six digits
@@ -70,8 +79,9 @@ does not relay changes to another device on your behalf.
 
 ## Remove or pair a device again
 
-Select **Remove** beside a device to stop accepting new connections from it.
-Writing already stored on that device remains there.
+Select **Remove** beside a device to stop syncing with it. If the device is
+connected, Writer disconnects it straight away and accepts nothing further from
+it. Writing already stored on that device remains there.
 
 To trust the same device again, pair it normally and confirm the six digits on
 both screens. If Writer says that a previously paired device has proved a

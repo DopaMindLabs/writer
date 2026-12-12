@@ -1,13 +1,9 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { db } from '@/db/db';
 import {
   getJournalRetentionDays,
   setJournalRetentionDays,
 } from './journalRetentionPreference';
-
-beforeEach(async () => {
-  await db.meta.delete('journalRetentionDays');
-});
 
 describe('journal retention preference', () => {
   it('defaults to thirty days when nothing is stored', async () => {

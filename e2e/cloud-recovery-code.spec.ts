@@ -1,5 +1,6 @@
 import { test, expect } from './_helpers';
-import { gotoFirstDoc } from './_helpers';
+import { pair } from './_pairing';
+import { gotoFirstDoc, openCoveredContext, reseedAndGoHome } from './_helpers';
 
 /**
  * Recovery by printed code, end to end in a real browser.
@@ -44,6 +45,28 @@ const recoverWith = async (
 };
 
 test.describe('recovery by printed code', () => {
+  test('a first cloud passphrase preserves writing sealed by pairing', async ({
+    page, browser, browserName,
+  }) => {
+    const second = await openCoveredContext(browser, browserName);
+    await reseedAndGoHome(page);
+    await second.goto('/#/');
+    await pair(page, second);
+    await expect(second.locator('[data-testid^="space-rail-space-"]').first())
+      .toBeVisible({ timeout: 30_000 });
+
+    await page.goto('/?cloud-sync=on#/settings?tab=cloudSync');
+    await expect(page.getByTestId('cloud-setup')).toBeVisible();
+    const code = await setUpEncryption(page);
+    expect(code).not.toHaveLength(0);
+    await page.getByTestId('cloud-forget').click();
+    await recoverWith(page, code);
+    await expect(page.getByTestId('cloud-forget')).toBeVisible();
+    await page.goto('/#/');
+    await expect(page.getByRole('link', { name: /Continue writing/i })).toBeVisible();
+    expect((await gotoFirstDoc(page)).docId).toBeTruthy();
+  });
+
   test('restores the key on a forgotten device and reopens sealed content', async ({
     page,
   }) => {

@@ -13,33 +13,24 @@ describe('MobileTabs', () => {
   });
 
   describe('rendering', () => {
-    it('should expose the mobile-tabs testid wrapper', () => {
+    it('shows document navigation with Write active and no split tab', () => {
       renderWithProviders(<MobileTabs spaceId="s1" docId="d1" />, {
         initialEntries: ['/s/s1/d/d1'],
       });
       expect(screen.getByTestId('mobile-tabs')).toBeInTheDocument();
-    });
+      expect(screen.queryByTestId('mobile-tabs-split')).not.toBeInTheDocument();
 
-    it('should render write/read/brain as links with computed hrefs when spaceId and docId are present', () => {
-      renderWithProviders(<MobileTabs spaceId="s1" docId="d1" />, {
-        initialEntries: ['/s/s1/d/d1'],
-      });
       const write = screen.getByTestId('mobile-tabs-write');
       expect(write.tagName).toBe('A');
       expect(write).toHaveAttribute('href', '/s/s1/d/d1');
+      expect(write).toHaveAttribute('aria-current', 'page');
       const read = screen.getByTestId('mobile-tabs-read');
       expect(read.tagName).toBe('A');
       expect(read).toHaveAttribute('href', '/s/s1/d/d1/read');
+      expect(read).not.toHaveAttribute('aria-current');
       const brain = screen.getByTestId('mobile-tabs-brain');
       expect(brain.tagName).toBe('A');
       expect(brain).toHaveAttribute('href', '/s/s1/brain-space');
-    });
-
-    it('should not render a split tab (mobile split is deferred to its own PR)', () => {
-      renderWithProviders(<MobileTabs spaceId="s1" docId="d1" />, {
-        initialEntries: ['/s/s1/d/d1'],
-      });
-      expect(screen.queryByTestId('mobile-tabs-split')).not.toBeInTheDocument();
     });
 
     it('should degrade read to a <button> when there is no docId; write falls back to /s/:spaceId', () => {
@@ -91,19 +82,6 @@ describe('MobileTabs', () => {
   });
 
   describe('active state', () => {
-    it('should mark write as aria-current on a doc route', () => {
-      renderWithProviders(<MobileTabs spaceId="s1" docId="d1" />, {
-        initialEntries: ['/s/s1/d/d1'],
-      });
-      expect(screen.getByTestId('mobile-tabs-write')).toHaveAttribute(
-        'aria-current',
-        'page',
-      );
-      expect(
-        screen.getByTestId('mobile-tabs-read').getAttribute('aria-current'),
-      ).toBeNull();
-    });
-
     it('should mark read as aria-current on a /read route', () => {
       renderWithProviders(<MobileTabs spaceId="s1" docId="d1" />, {
         initialEntries: ['/s/s1/d/d1/read'],

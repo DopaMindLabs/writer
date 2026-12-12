@@ -2,20 +2,6 @@ import { act } from '@testing-library/react';
 import { useUI } from './ui';
 
 describe('useUI store', () => {
-  beforeEach(() => {
-    window.localStorage.clear();
-    act(() => {
-      useUI.setState({
-        currentSpaceId: null,
-        currentDocId: null,
-        theme: 'light',
-        exportOpen: false,
-        floatingToolbarEnabled: false,
-        splitDividerPct: 50,
-      });
-    });
-  });
-
   it('setCurrentSpaceId updates state and persists theme + spaceId', () => {
     act(() => { useUI.getState().setCurrentSpaceId('s1'); });
     expect(useUI.getState().currentSpaceId).toBe('s1');

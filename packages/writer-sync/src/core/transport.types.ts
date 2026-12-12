@@ -15,6 +15,8 @@
  * updates.
  */
 export interface SyncTransport {
+  /** The authenticated remote device for a point-to-point channel. */
+  readonly peerDeviceId?: import('./ids').DeviceId;
   readonly sharesStore: boolean;
   /**
    * The largest message this bearer will carry, in bytes, when it has such a

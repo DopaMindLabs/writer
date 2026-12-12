@@ -23,53 +23,17 @@ describe('CloudSectionDialogs', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('opens the passphrase setup dialog when dialog is "setup"', async () => {
-    renderWithProviders(<CloudSectionDialogs {...baseProps({ dialog: 'setup' })} />);
-    expect(await screen.findByTestId('passphrase-input')).toBeInTheDocument();
-  });
-
-  it('opens the unlock dialog when dialog is "unlock"', async () => {
-    renderWithProviders(<CloudSectionDialogs {...baseProps({ dialog: 'unlock' })} />);
-    expect(await screen.findByTestId('passphrase-unlock-dialog')).toBeInTheDocument();
-  });
-
-  it('routes a setup-dialog close back through setDialog as "none"', async () => {
+  it.each([
+    ['setup', 'passphrase-input'],
+    ['unlock', 'passphrase-unlock-dialog'],
+    ['signInAck', 'cloud-signin-ack-dialog'],
+  ] as const)('opens the %s dialog and requests dismissal on Escape', async (dialog, id) => {
     const setDialog = vi.fn();
-    renderWithProviders(<CloudSectionDialogs {...baseProps({ dialog: 'setup', setDialog })} />);
-    await screen.findByTestId('passphrase-input');
-    await userEvent.keyboard('{Escape}');
-    await waitFor(() => {
-      expect(setDialog).toHaveBeenCalledWith('none');
-    });
-  });
+    renderWithProviders(<CloudSectionDialogs {...baseProps({ dialog, setDialog })} />);
 
-  it('routes an unlock-dialog close back through setDialog as "none"', async () => {
-    const setDialog = vi.fn();
-    renderWithProviders(<CloudSectionDialogs {...baseProps({ dialog: 'unlock', setDialog })} />);
-    await screen.findByTestId('passphrase-unlock-dialog');
+    expect(await screen.findByTestId(id)).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
-    await waitFor(() => {
-      expect(setDialog).toHaveBeenCalledWith('none');
-    });
-  });
-
-  it('opens the sign-in acknowledgement when dialog is "signInAck"', async () => {
-    renderWithProviders(
-      <CloudSectionDialogs {...baseProps({ dialog: 'signInAck' })} />,
-    );
-    expect(await screen.findByTestId('cloud-signin-ack-dialog')).toBeInTheDocument();
-  });
-
-  it('routes an acknowledgement close back through setDialog as "none"', async () => {
-    const setDialog = vi.fn();
-    renderWithProviders(
-      <CloudSectionDialogs {...baseProps({ dialog: 'signInAck', setDialog })} />,
-    );
-    await screen.findByTestId('cloud-signin-ack-dialog');
-    await userEvent.keyboard('{Escape}');
-    await waitFor(() => {
-      expect(setDialog).toHaveBeenCalledWith('none');
-    });
+    await waitFor(() => expect(setDialog).toHaveBeenCalledWith('none'));
   });
 
   it('shows the recovery code and clears it once acknowledged', async () => {

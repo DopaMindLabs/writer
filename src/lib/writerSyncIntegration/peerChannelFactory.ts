@@ -1,3 +1,4 @@
+import type { DeviceId } from 'writer-sync/core';
 import type { PeerChannelFactory } from 'writer-sync/providers/webrtc';
 import type { DataChannelLike } from 'writer-sync/providers/webrtc';
 import { peerSessions, type PeerSessionRegistry } from './peerSessionRegistry';
@@ -23,9 +24,15 @@ const labelFor = (options: { accessScopeId: string; channelId: string }): string
 
 export const createPeerChannelFactory = (
   registry: PeerSessionRegistry = peerSessions,
-): PeerChannelFactory => ({
-  open: async (options): Promise<DataChannelLike> => {
-    const peer = await registry.next();
-    return peer.session.openChannel(labelFor(options));
-  },
-});
+): PeerChannelFactory => {
+  const identities = new WeakMap<DataChannelLike, DeviceId>();
+  return {
+    peerFor: (channel) => identities.get(channel),
+    open: async (options): Promise<DataChannelLike> => {
+      const peer = await registry.next();
+      const channel = await peer.session.openChannel(labelFor(options));
+      identities.set(channel, peer.deviceId);
+      return channel;
+    },
+  };
+};

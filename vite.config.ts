@@ -2,7 +2,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
 const { version: appVersion } = JSON.parse(
@@ -81,7 +81,7 @@ const pwaPlugin = () =>
       ],
     },
     workbox: {
-      globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+      globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2,wasm}'],
       navigateFallback: 'index.html',
       // The single app chunk (Lexical + Yjs + React) is ~5.5 MB — above
       // Workbox's 2 MiB default. Offline is the point of the precache, so the
@@ -124,6 +124,8 @@ export default defineConfig(({ command, mode }) => ({
     port: 5173,
   },
   build: {
+    // Deployed font-src only permits same-origin URLs, including small subsets.
+    assetsInlineLimit: (path) => /\.woff2?$/i.test(path) ? false : undefined,
     sourcemap: process.env.VITE_E2E === '1',
   },
   preview: {
@@ -131,7 +133,6 @@ export default defineConfig(({ command, mode }) => ({
   },
   test: {
     globals: true,
-    environment: 'jsdom',
     // `virtual:pwa-register` exists only inside a vite-plugin-pwa build; unit
     // tests resolve it to a stub so the suite stays hermetic.
     alias: {
@@ -152,12 +153,28 @@ export default defineConfig(({ command, mode }) => ({
       VITE_DEVICE_STALE_SECONDS: '',
     },
     reporter: process.env.CI ? 'verbose' : 'default',
-    setupFiles: ['./src/test/setup.ts'],
     css: false,
-    include: [
-      'src/**/*.test.{ts,tsx}',
-      'packages/*/src/**/*.test.ts',
-      'packages/*/test/**/*.test.ts',
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'writer',
+          environment: 'jsdom',
+          setupFiles: ['./src/test/setup.ts'],
+          include: ['src/**/*.test.{ts,tsx}'],
+        },
+      },
+      // The standalone packages need neither the app database nor a browser.
+      ...readdirSync(new URL('./packages', import.meta.url), { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map(({ name }) => ({
+          extends: true,
+          test: {
+            name,
+            environment: 'node',
+            include: [`packages/${name}/{src,test}/**/*.test.ts`],
+          },
+        })),
     ],
     outputDiffLines: 50,
     clearMocks: true,
@@ -165,9 +182,13 @@ export default defineConfig(({ command, mode }) => ({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'json-summary'],
-      include: ['src/**/*.{ts,tsx}'],
+      // The app and every workspace package. A package measured nowhere is a
+      // package whose regressions reach a human before they reach CI.
+      include: ['src/**/*.{ts,tsx}', 'packages/*/src/**/*.{ts,tsx}'],
       exclude: [
         '**/*.d.ts',
+        'packages/*/src/**/*.test.{ts,tsx}',
+        'packages/*/src/**/*.types.ts',
         'src/db/schema.ts',
         'src/data/templates/types.ts',
         'src/main.tsx',
@@ -182,10 +203,10 @@ export default defineConfig(({ command, mode }) => ({
         'src/**/__snapshots__/**',
       ],
       thresholds: {
-        lines: 98,
-        statements: 97,
-        functions: 96,
-        branches: 91,
+        lines: 98.2,
+        statements: 97.09,
+        functions: 96.73,
+        branches: 92.01,
       },
     },
   },

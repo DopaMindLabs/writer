@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useReducer } from 'react';
-import { PairingState, type PairingSession } from 'writer-sync/pairing';
+import { PairingError, PairingState, type PairingSession } from 'writer-sync/pairing';
 import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
 import type { PeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUp';
 import {
@@ -61,8 +61,13 @@ const handOverSession = async (options: {
 }): Promise<boolean> => {
   const { catchUp, opened, onExpired } = options;
   const peer = opened?.adapter.parameters();
-  if (catchUp === null || !opened || !peer) return false;
+  if (catchUp === null || !opened || !peer) throw new Error('Pairing session unavailable');
+  let settleTrust: (trusted: boolean, failure?: PairingError) => void = () => undefined;
+  const trusted = new Promise<boolean | PairingError>((resolve) => {
+    settleTrust = (saved, failure) => { resolve(failure ?? saved); };
+  });
   await catchUp.adopt({
+    onTrustSettled: settleTrust,
     session: opened.session,
     deviceId: peer.deviceId,
     // What the root secret travels on. It goes with the session because this
@@ -81,6 +86,9 @@ const handOverSession = async (options: {
       },
     },
   });
+  const result = await trusted;
+  if (result instanceof PairingError) throw result;
+  if (!result) throw new Error('Pairing did not establish trust');
   return true;
 };
 
@@ -129,8 +137,6 @@ const confirmPairing = async (options: {
     const taken = await handOverSession({
       catchUp,
       opened: signaller,
-      // Expiry arrives after this promise has resolved — the transfer runs on
-      // its own — so it is reported here rather than thrown from adoption.
       onExpired: () => {
         expirePairing(machine, dispatch);
       },
@@ -138,7 +144,7 @@ const confirmPairing = async (options: {
     dispatch({ type: 'confirmed' });
     return taken;
   } catch (error) {
-    dispatch(failureActionFor(error));
+    if (machine.state() !== PairingState.Expired) dispatch(failureActionFor(error));
     return false;
   }
 };
@@ -182,12 +188,17 @@ export const usePairingExchange = ({
   );
 
   const confirm = useCallback((): void => {
+    const machine = session.current;
     void confirmPairing({
-      machine: session.current,
+      machine,
       signaller: signaller.current,
       catchUp,
-      dispatch,
-    }).then(markHandedOver);
+      dispatch: (action) => {
+        if (session.current === machine) dispatch(action);
+      },
+    }).then((taken) => {
+      if (session.current === machine) markHandedOver(taken);
+    });
   }, [catchUp, markHandedOver, signaller, session]);
 
   return { ...state, submitPayload, confirm };

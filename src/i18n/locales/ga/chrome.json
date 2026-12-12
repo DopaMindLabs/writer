@@ -5,8 +5,8 @@
   "sidebar": {
     "landmarkLabel": "Spás",
     "navLabel": "Doiciméid",
-    "shared": "ROINNTE",
-    "private": "PRÍOBHÁIDEACH · ÁITIÚIL",
+    "shared": "Roinnte",
+    "private": "Príobháideach · Áitiúil",
     "subtitleWithAge": "{{base}} · {{age}}",
     "ageNew": "nua",
     "ageDays": "{{count}}l",
@@ -30,10 +30,10 @@
     "theme": "Téama",
     "exitFocus": "Fág mód fócais",
     "enterFocus": "Téigh isteach i mód fócais",
-    "normal": "NORMÁLTA",
-    "focus": "FÓCAS",
-    "focusTitleNormal": "Normálta (⌘\\)",
-    "focusTitleFocus": "Fócas (⌘\\)",
+    "normal": "Normálta",
+    "focus": "Fócas",
+    "focusTitleNormal": "Normálta ({{shortcut}})",
+    "focusTitleFocus": "Fócas ({{shortcut}})",
     "findInDoc": "Aimsigh sa doiciméad",
     "inspector": "Cigire doiciméad",
     "themes": {
@@ -84,7 +84,6 @@
     "writingLabel": "Scríbhneoireacht",
     "themeLabel": "Téama",
     "focusLabel": "Mód fócais",
-    "focusHint": "⌘\\",
     "floatingToolbarLabel": "Barra uirlisí ar snámh",
     "readingWidthLabel": "Leithead léitheoireachta",
     "readingWidthHint": "Tomhas in aghaidh doiciméid",
@@ -102,20 +101,18 @@
       "hcLight": "AC geal",
       "hcDark": "AC dorcha"
     },
-    "helpKbd": "⌘?",
     "whatsNew": "Cad atá nua",
     "feedback": "Seol aiseolas…",
     "accessibility": "Inrochtaineacht",
     "about": "Maidir le",
     "helpLink": "lárionad cabhrach →",
     "fullSettings": "socruithe iomlána →",
-    "fullSettingsKbd": "⌘,",
     "off": "As",
     "on": "Ar",
     "tourCheckmark": "críochnaithe"
   },
   "spaceMenu": {
-    "thisSpace": "AN SPÁS SEO",
+    "thisSpace": "An Spás Seo",
     "rename": "Athainmnigh",
     "settings": "Socruithe",
     "backups": "Cúltacaí agus stair",
@@ -129,14 +126,14 @@
     "expand": "Leathnaigh cigire",
     "collapse": "Cuir cigire i leataobh",
     "tabs": {
-      "outline": "IMLÍNE",
+      "outline": "Imlíne",
       "info": "EOL",
-      "history": "STAIR",
-      "actions": "GNÍOMHAÍOCHTAÍ"
+      "history": "Stair",
+      "actions": "Gníomhaíochtaí"
     },
     "outline": {
-      "title": "IMLÍNE",
-      "sectionSummary": "{{count}} RANNA",
+      "title": "Imlíne",
+      "sectionSummary": "{{count}} ranna",
       "empty": "Níl ceannteidil ann fós. Cuir ceannteidil leis an gcáipéis chun a léarscáil a thógáil."
     },
     "info": {
@@ -165,8 +162,8 @@
       "unlock": "Díghlasáil chun eagarthóireachta"
     },
     "history": {
-      "title": "LEAGAIN",
-      "now": "ANOIS",
+      "title": "Leagain",
+      "now": "Anois",
       "full": "stair iomlán leaganacha →",
       "empty": "Gan leaganacha go fóill. Sábháiltear leaganacha go huathoibríoch agus tú ag scríobh.",
       "summary": "{{count}} leagan",
@@ -186,11 +183,10 @@
       "ageDays": "{{count}}l ó shin"
     },
     "actions": {
-      "label": "GNÍOMHAÍOCHTAÍ DOICIMÉID",
+      "label": "Gníomhaíochtaí Doiciméid",
       "rename": "Athainmnigh",
       "move": "Bog go rann…",
       "export": "Easpórtáil an doiciméad seo…",
-      "exportKbd": "⌘E",
       "print": "Priontáil…",
       "wordCount": "Staitisticí comhairimh focal",
       "trash": "Bog go bruscar"

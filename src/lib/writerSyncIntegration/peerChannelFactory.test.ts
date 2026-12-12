@@ -37,13 +37,15 @@ describe('createPeerChannelFactory', () => {
     const registry = createPeerSessionRegistry();
     registry.add({ session: sessionOpening(opened), deviceId: asDeviceId('peer-1') });
 
-    const channel = await createPeerChannelFactory(registry).open({
+    const factory = createPeerChannelFactory(registry);
+    const channel = await factory.open({
       accessScopeId: 'space-9',
       channelId: 'doc-updates',
     });
 
     // Both ends derive the same label from the same facts, or the receiving
     // device cannot route the channel to its purpose.
+    expect(factory.peerFor?.(channel)).toBe('peer-1');
     expect(opened).toEqual(['space-9/doc-updates']);
     expect((channel as unknown as { label: string }).label).toBe('space-9/doc-updates');
   });

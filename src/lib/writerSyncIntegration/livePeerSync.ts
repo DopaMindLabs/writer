@@ -12,7 +12,13 @@ import {
 import type { SyncTransport } from 'writer-sync/core';
 import type { LoremDB } from '@/db/LoremDB';
 import { appLogger } from '@/lib/appLogger';
-import { createAttachmentChunkStore } from './attachmentChunkStore';
+import {
+  createAttachmentChunkStore,
+  manifestForAttachment,
+} from './attachmentChunkStore';
+import { recordPeerAcknowledgement } from './materialisation/acknowledgeDeletions';
+import { createTrustedDeviceStore } from './trustedDeviceStore';
+import { peerSessions } from './peerSessionRegistry';
 
 /**
  * Sending this device's new work to the devices it is paired with, as it is
@@ -53,6 +59,12 @@ export interface LivePeerSyncOptions {
   providerId: string;
   /** This device's id, so its own work can be told from a peer's. */
   deviceId: () => Promise<string>;
+  /**
+   * Whether any peer is connected right now. Injected so a test needs no
+   * registry, and asked before a frame is handed to the link layer: asking for
+   * a transport when nothing is paired waits for a peer that may never arrive.
+   */
+  hasPeer?: () => boolean;
 }
 
 /**
@@ -115,6 +127,30 @@ const linkCache = (
   };
 };
 
+const receiveLiveMessage = async (options: {
+  db: LoremDB;
+  accessScopeId: AccessScopeId;
+  transport: SyncTransport;
+  attachments: AttachmentTransfer;
+  bytes: Uint8Array;
+}): Promise<void> => {
+  const { db, accessScopeId, transport, attachments, bytes } = options;
+  const message = decodeCatchUpMessage(bytes);
+  if (message.kind !== 'ack') {
+    await attachments.receive(message);
+    return;
+  }
+  const deviceId = transport.peerDeviceId;
+  if (!deviceId) return;
+  const registry = createTrustedDeviceStore(db);
+  for (const mark of message.acknowledgements) {
+    if (mark.accessScopeId !== accessScopeId) continue;
+    const frame = await db.syncOperations.get(String(mark.operationId));
+    if (frame?.accessScopeId !== accessScopeId || frame.deviceId !== mark.originDeviceId) continue;
+    await recordPeerAcknowledgement({ db, registry, acknowledgement: { ...mark, deviceId } });
+  }
+};
+
 const openLiveLink = async (options: {
   db: LoremDB;
   accessScopeId: AccessScopeId;
@@ -122,7 +158,7 @@ const openLiveLink = async (options: {
 }): Promise<LiveLink> => {
   const { db, accessScopeId } = options;
   const transport = await options.createTransport();
-  const store = createAttachmentChunkStore(db);
+  const store = createAttachmentChunkStore(db, { accessScopeId });
   const send = (message: CatchUpMessage): void => {
     transport.send(encodeCatchUpMessage(message));
   };
@@ -137,21 +173,29 @@ const openLiveLink = async (options: {
         : (message) => sendWhenReady(encodeCatchUpMessage(message)),
   });
   const off = transport.onMessage((bytes) => {
-    void attachments
-      .receive(decodeCatchUpMessage(bytes))
+    void receiveLiveMessage({ db, accessScopeId, transport, attachments, bytes })
       .catch((error: unknown) => {
-        appLogger.warn('receiving a live attachment message failed', error);
+        appLogger.warn('receiving a live peer message failed', error);
       });
   });
   return {
     transport,
     attachments,
     offerAttachment: async (attachmentId) => {
-      const manifests = await store.manifestsForScopes([accessScopeId]);
-      const selected = manifests.filter(
-        (manifest) => manifest.attachmentId === attachmentId,
-      );
-      if (selected.length > 0) attachments.offer(selected);
+      // Only this attachment's manifest. Manifesting the whole scope would let
+      // one partial or poisoned attachment block every offer in it — and its
+      // failure would surface as a frame-send failure, named after the wrong
+      // thing. A manifest that cannot be built is reported per attachment; the
+      // frame that prompted the offer has already crossed.
+      try {
+        const manifest = await manifestForAttachment({ db, attachmentId, accessScopeId });
+        if (manifest !== null) attachments.offer([manifest]);
+      } catch (error) {
+        appLogger.warn('attachment cannot be offered to the peer', {
+          attachmentId,
+          error,
+        });
+      }
     },
     close: () => {
       off();
@@ -177,7 +221,15 @@ export const startLivePeerSync = (options: LivePeerSyncOptions): (() => void) =>
     }),
   );
 
+  const hasPeer = options.hasPeer ?? (() => peerSessions.peers().length > 0);
+
   const send = async (frame: EncryptedSyncFrame): Promise<void> => {
+    // Nothing to send to. Asking for a link would park this continuation on a
+    // peer that may never arrive, holding the frame's ciphertext for as long as
+    // the page lives — one per save, on a device that is cloud-only or simply
+    // alone. The frame is journalled either way, and catch-up carries it to
+    // whoever connects next.
+    if (!hasPeer()) return;
     const link = await links.for(frame.accessScopeId);
     const bytes = encodeCatchUpMessage({
       v: CATCH_UP_PROTOCOL_VERSION,
@@ -196,7 +248,9 @@ export const startLivePeerSync = (options: LivePeerSyncOptions): (() => void) =>
       return;
     }
     link.transport.send(bytes);
-    if (frame.entityTable === 'noteAttachments') {
+    // A deletion names no content, and a scope move's withdrawal must not carry
+    // the attachment it moved away over the scope it left.
+    if (frame.entityTable === 'noteAttachments' && frame.kind === 'put') {
       await Dexie.ignoreTransaction(() => link.offerAttachment(frame.entityId));
     }
   };

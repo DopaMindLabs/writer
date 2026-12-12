@@ -98,8 +98,11 @@ const readySignaller = (script: SignallerScript = {}): FakeSignaller => {
         answered = true;
         return minted;
       },
-      acceptAnswer: script.onAcceptAnswer ?? (() => Promise.resolve(peerParameters())),
-      // The joiner learns the parameters by answering, not by being told.
+      acceptAnswer: async () => {
+        const parameters = await (script.onAcceptAnswer ?? (() => Promise.resolve(peerParameters())))();
+        answered = true;
+        return parameters;
+      },
       parameters: () => (answered ? peerParameters() : null),
       sessionPrivateKey: () => null,
     dispose: () => undefined,
@@ -111,13 +114,20 @@ const readySignaller = (script: SignallerScript = {}): FakeSignaller => {
   };
 };
 
+const successfulCatchUp: PeerCatchUp = {
+  adopt: async ({ onTrustSettled }) => { onTrustSettled?.(true); },
+  stop: () => undefined,
+};
+
 const renderDialog = (signaller: PairingSignaller = readySignaller()) =>
   renderWithProviders(
+    <PeerCatchUpContext.Provider value={successfulCatchUp}>
     <PairDeviceDialog
       open
       onOpenChange={vi.fn()}
       createSignaller={() => Promise.resolve(signaller)}
-    />,
+    />
+    </PeerCatchUpContext.Provider>,
   );
 
 /** The dialog with somewhere to hand a confirmed session — the adoption seam. */
@@ -369,6 +379,29 @@ describe('PairDeviceDialog, once its code has been read', () => {
 
     expect(await screen.findByTestId('pair-device-failed')).toBeInTheDocument();
     expect(screen.queryByTestId('pairing-verification-code')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    { error: undefined, banner: 'pair-device-failed' },
+    { error: new PairingError(PairingErrorCode.KeyConfirmationFailed), banner: 'pair-device-key-conflict' },
+  ])('waits for trust and reports $banner on failure', async ({ error, banner }) => {
+    const user = userEvent.setup();
+    const results: ((trusted: boolean, error?: PairingError) => void)[] = [];
+    renderDialogWithCatchUp({
+      adopt: async ({ onTrustSettled }) => {
+        if (onTrustSettled) results.push(onTrustSettled);
+      },
+      stop: () => undefined,
+    });
+    await screen.findByTestId('pairing-start-step');
+    await pastePayload(offer(), 'start');
+    await revealReply();
+    await user.click(screen.getByTestId('pairing-reply-shown'));
+    await screen.findByTestId('pairing-verification-code');
+    await user.click(screen.getByTestId('pairing-verification-confirm'));
+    expect(screen.queryByTestId('pair-device-complete')).not.toBeInTheDocument();
+    results[0](false, error);
+    expect(await screen.findByTestId(banner)).toBeInTheDocument();
   });
 
   it('does not declare devices paired when adoption refuses the identity', async () => {

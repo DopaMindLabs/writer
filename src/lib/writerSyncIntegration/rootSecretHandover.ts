@@ -8,7 +8,9 @@ import {
   type RootTransferPorts,
 } from 'writer-sync/pairing';
 import type { DataChannelLike } from 'writer-sync/providers/webrtc';
+import { fromBase64, toBase64 } from 'writer-sync/crypto';
 import type { DeviceId } from 'writer-sync/core';
+import { keyIdOf } from '@/lib/cloud/crypto/envelope';
 import { appLogger } from '@/lib/appLogger';
 import { deviceKeyVault, unwrapPairingRoot } from '@/lib/cloud/crypto/deviceKeyVault';
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
@@ -45,7 +47,7 @@ export interface RootSecretHandoverOptions {
 const adoptRoot = async (root: Uint8Array, epoch: number): Promise<void> => {
   try {
     await deviceKeyVault.storeRootSecret(root, await currentPrincipal());
-    await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(root, epoch) });
+    await saveDeviceKeyRing({ accountId: null, pairingOnly: true, ring: await deriveKeyRing(root, epoch) });
   } finally {
     // The root exists in this process for as long as it takes to store and
     // derive, and no longer.
@@ -71,6 +73,35 @@ const asBytes = (data: unknown): Uint8Array => {
   throw new TypeError('root secret transfer: a message carried no bytes');
 };
 
+const confirmationPorts = (
+  options: RootSecretHandoverOptions,
+  requireLiveSession: () => void,
+): Pick<RootTransferPorts, 'proveKey' | 'verifyKey'> => {
+  // The signer goes first, so a peer cannot reflect our own proof back to us.
+  const confirmation = (sender: DeviceId, recipient: DeviceId) => {
+    requireLiveSession();
+    const ring = deviceKeyProvider.current();
+    if (!ring) throw new Error('Cannot confirm a missing encryption key');
+    const data = new TextEncoder().encode(JSON.stringify([
+      sender, recipient, ring.epoch, toBase64(options.peer.transcript),
+    ]));
+    return { key: ring.confirmationKey, data };
+  };
+
+  return {
+    proveKey: async () => {
+      const { key, data } = confirmation(options.deviceId, options.peer.deviceId);
+      return toBase64(new Uint8Array(await crypto.subtle.sign('HMAC', key, data)));
+    },
+    verifyKey: async (proof) => {
+      const { key, data } = confirmation(options.peer.deviceId, options.deviceId);
+      const valid = await crypto.subtle.verify('HMAC', key, new Uint8Array(fromBase64(proof)), data);
+      requireLiveSession();
+      return valid && deviceKeyProvider.current()?.confirmationKey === key;
+    },
+  };
+};
+
 export const rootSecretHandoverPorts = (
   options: RootSecretHandoverOptions,
 ): Omit<RootTransferPorts, 'send'> => {
@@ -89,9 +120,13 @@ export const rootSecretHandoverPorts = (
   };
 
   return {
+    ...confirmationPorts(options, requireLiveSession),
     // Read through the resolver rather than the vault: what matters is whether
     // this device can actually seal a row right now, not whether bytes are stored.
-    holdsRoot: () => deviceKeyProvider.hasAnyKey(),
+    heldKeyId: () => {
+      const ring = deviceKeyProvider.current();
+      return ring ? String(ring.epoch) + ':' + keyIdOf(ring) : null;
+    },
 
     wrapForPeer: async () => {
       requireLiveSession();
@@ -148,14 +183,7 @@ export interface SecretHandoverSession {
   onExpired?: () => void;
 }
 
-/**
- * How long to wait before syncing anyway.
- *
- * A peer that never announces is one this device cannot help and cannot be
- * helped by — an interrupted confirmation, or a build that does not speak this
- * protocol. Waiting forever would leave a confirmed pairing that never syncs at
- * all, which is worse than syncing whatever both ends can already read.
- */
+/** A silent peer cannot confirm its key. End the pairing without saving trust. */
 export const TRANSFER_DEADLINE_MILLIS = 10_000;
 
 /** Distinguishes completed transfer from every terminal interruption. */
@@ -188,6 +216,17 @@ const outcomeFor = (error: unknown): RootHandoverOutcome =>
     ? { status: 'expired' }
     : { status: 'failed', error };
 
+/** A channel can become unwritable before the browser delivers its close event. */
+const sendOnChannel = (channel: DataChannelLike, onClose: () => void): RootTransferPorts['send'] =>
+  (message) => {
+    const bytes = encodeRootTransferMessage(message);
+    try {
+      channel.send(bytes.buffer as ArrayBuffer);
+    } catch {
+      onClose();
+    }
+  };
+
 /** Runs root transfer on a channel view, detaches listeners and reports one outcome. */
 export const runRootSecretHandover = (
   options: RunRootSecretHandoverOptions,
@@ -201,6 +240,7 @@ export const runRootSecretHandover = (
     clearTimeout(deadline);
     transfer.stop();
     channel.removeEventListener('message', onMessage);
+    channel.removeEventListener('close', onClose);
     if (outcome.status === 'completed') {
       options.onCompleted();
       return;
@@ -209,6 +249,11 @@ export const runRootSecretHandover = (
     // it can let the ephemeral key go.
     if (outcome.status === 'expired') session.onExpired?.();
     options.onAborted(outcome);
+  };
+
+  // A peer that rejects our key may close before its own announcement arrives.
+  const onClose = (): void => {
+    settle({ status: 'failed', error: new PairingError(PairingErrorCode.KeyConfirmationFailed) });
   };
 
   const transfer = startRootTransfer({
@@ -226,9 +271,7 @@ export const runRootSecretHandover = (
         settle(outcomeFor(error));
       },
     }),
-    send: (message) => {
-      channel.send(encodeRootTransferMessage(message).buffer as ArrayBuffer);
-    },
+    send: sendOnChannel(channel, onClose),
   });
 
   const onMessage = (event: MessageEvent<unknown>): void => {
@@ -248,6 +291,7 @@ export const runRootSecretHandover = (
   const deadline = setTimeout(() => {
     settle({ status: 'timed-out' });
   }, TRANSFER_DEADLINE_MILLIS);
+  channel.addEventListener('close', onClose);
   channel.addEventListener('message', onMessage);
   transfer.start();
   void transfer.settled().then(() => {

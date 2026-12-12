@@ -27,7 +27,9 @@ import type {
   SyncTombstone,
 } from 'writer-sync/operations';
 import type { SyncProviderBinding, TrustedDeviceRecord } from 'writer-sync/core';
-import { STORES } from './stores';
+import type { AccountDeviceIdentity } from '@/lib/writerSyncIntegration/accountDeviceIdentity.types';
+import type { ScopeRebindingReceipt } from '@/lib/writerSyncIntegration/materialisation/scopeRebinding.types';
+import { CLOUD_STORES, STORES } from './stores';
 
 /**
  * Construction options for {@link LoremDB}. `cloud` opts the instance into the
@@ -69,18 +71,25 @@ export class LoremDB extends Dexie {
   syncTombstones!: Table<SyncTombstone, [string, string]>;
   /** Local provider configuration per access scope. */
   syncProviderBindings!: Table<SyncProviderBinding, [string, string]>;
+  /** Completed scope moves; local receipts survive operation compaction. */
+  syncScopeRebindings!: Table<ScopeRebindingReceipt, string>;
+  /**
+   * Frames a standing deletion settles that could not be verified yet, kept
+   * apart from the journal so the deletion stays until they can be.
+   */
+  syncPendingHistory!: Table<EncryptedSyncFrame, string>;
   /** Peers this device has paired with — the authentication boundary. */
   trustedDevices!: Table<TrustedDeviceRecord, string>;
   /** Present only on cloud-enabled instances (`options.cloud`). */
   cloudCrypto!: Table<EscrowRecord, string>;
   /** Present only on cloud-enabled instances (`options.cloud`). */
   cloudDevices!: Table<DeviceRecord, string>;
+  /** Present only on cloud-enabled instances (`options.cloud`). */
+  accountDeviceIdentities!: Table<AccountDeviceIdentity, string>;
 
   constructor(name = 'lipsum', options: LoremDBOptions = {}) {
     super(name, options.addons ? { addons: options.addons } : undefined);
-    const cloudStores: Record<string, string> = options.cloud
-      ? { cloudCrypto: 'id', cloudDevices: 'id' }
-      : {};
+    const cloudStores: Record<string, string> = options.cloud ? CLOUD_STORES : {};
     // One declared version while Writer is pre-release — see the note on
     // {@link STORES}. New tables are added there, not behind a new version.
     this.version(1).stores({ ...STORES, ...cloudStores });

@@ -11,12 +11,20 @@ const SESSION = 'c2Vzc2lvbi1pZC0xMjM0';
 const payloadOf = (parts: number): string => 'a'.repeat(MAX_QR_CHUNK_BYTES * parts);
 
 describe('PairingCodeDisplay', () => {
-  it('renders the code with an accessible name saying what it is for', () => {
+  it('shows a single offer as a labelled image and copyable text without a pager', () => {
+    const payload = payloadOf(1);
     renderWithProviders(
-      <PairingCodeDisplay payload={payloadOf(1)} sessionId={SESSION} kind="offer" />,
+      <PairingCodeDisplay payload={payload} sessionId={SESSION} kind="offer" />,
     );
 
     expect(screen.getByRole('img', { name: 'Pairing code from this device' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Or copy this text to the other device')).toBe(
+      screen.getByTestId('pairing-code-payload'),
+    );
+    expect(screen.getByTestId('pairing-code-payload')).toHaveValue(
+      `W1:${SESSION}:1/1:${payload}`,
+    );
+    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument();
   });
 
   it('names an answer differently from an offer', () => {
@@ -25,21 +33,6 @@ describe('PairingCodeDisplay', () => {
     );
 
     expect(screen.getByRole('img', { name: 'Reply code from this device' })).toBeInTheDocument();
-  });
-
-  it('offers the symbol as selectable text so no camera is needed', () => {
-    // The text must be what the symbol encodes, prefix and all. The receiving
-    // side reads symbols, so handing over a bare payload would make the
-    // camera-free path the one path that cannot complete a pairing.
-    const payload = payloadOf(1);
-
-    renderWithProviders(
-      <PairingCodeDisplay payload={payload} sessionId={SESSION} kind="offer" />,
-    );
-
-    expect(screen.getByTestId('pairing-code-payload')).toHaveValue(
-      `W1:${SESSION}:1/1:${payload}`,
-    );
   });
 
   it('follows the pager, so the text and the symbol never disagree', async () => {
@@ -56,24 +49,6 @@ describe('PairingCodeDisplay', () => {
     await user.click(screen.getByRole('button', { name: 'Next' }));
 
     expect(copyable()).toContain(`W1:${SESSION}:2/2:`);
-  });
-
-  it('associates the payload field with its label', () => {
-    renderWithProviders(
-      <PairingCodeDisplay payload={payloadOf(1)} sessionId={SESSION} kind="offer" />,
-    );
-
-    expect(screen.getByLabelText('Or copy this text to the other device')).toBe(
-      screen.getByTestId('pairing-code-payload'),
-    );
-  });
-
-  it('shows no pager when the payload fits one symbol', () => {
-    renderWithProviders(
-      <PairingCodeDisplay payload={payloadOf(1)} sessionId={SESSION} kind="offer" />,
-    );
-
-    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument();
   });
 
   it('pages through a payload that needs several symbols', async () => {

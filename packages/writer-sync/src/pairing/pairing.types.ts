@@ -66,6 +66,8 @@ export enum PairingErrorCode {
    * id is key substitution, not reconnection.
    */
   TrustedKeyMismatch = 'trusted-key-mismatch',
+  /** The paired devices could not confirm one shared root and epoch. */
+  KeyConfirmationFailed = 'key-confirmation-failed',
   LocalConnectivity = 'local-connectivity',
   InvalidState = 'invalid-state',
   Cancelled = 'cancelled',

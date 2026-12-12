@@ -10,7 +10,6 @@ const orderOf = async (id: string) => (await db.sections.get(id))?.order;
 
 describe('reorderSection', () => {
   beforeEach(async () => {
-    await Promise.all(db.tables.map((t) => t.clear()));
     await putSection('a', 0);
     await putSection('b', 1);
     await putSection('c', 2);

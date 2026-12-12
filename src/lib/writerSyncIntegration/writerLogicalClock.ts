@@ -1,3 +1,4 @@
+import type { LoremDB } from '@/db/LoremDB';
 import { createHybridLogicalClock, type HybridLogicalClock } from 'writer-sync/core';
 
 /**
@@ -12,3 +13,9 @@ import { createHybridLogicalClock, type HybridLogicalClock } from 'writer-sync/c
  * timestamps that lose every conflict.
  */
 export const writerClock: HybridLogicalClock = createHybridLogicalClock();
+
+/** Only receipts reflect accepted writes. Unswept provider frames cannot set the clock. */
+export const restoreWriterClock = async (db: LoremDB): Promise<void> => {
+  const receipts = await db.syncInbox.toArray();
+  for (const { logicalAt } of receipts) writerClock.observe(logicalAt);
+};

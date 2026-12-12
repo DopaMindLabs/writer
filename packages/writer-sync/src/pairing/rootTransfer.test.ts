@@ -41,7 +41,9 @@ const harness = (options: {
     accepted,
     tick: () => pending?.(),
     ports: {
-      holdsRoot: () => held,
+      heldKeyId: () => held ? '2:shared' : null,
+      proveKey: () => Promise.resolve('verified'),
+      verifyKey: (proof) => Promise.resolve(proof === 'verified'),
       mintsFirst: () => options.mintsFirst ?? false,
       createRoot: () => {
         held = true;
@@ -50,6 +52,7 @@ const harness = (options: {
       },
       wrapForPeer: () => Promise.resolve({ wrapper: wrapper(), epoch: 2 }),
       acceptWrapper: (received) => {
+        held = true;
         accepted.push(received);
         return Promise.resolve();
       },
@@ -65,13 +68,46 @@ const harness = (options: {
   };
 };
 
-const READY = { v: ROOT_TRANSFER_VERSION, kind: 'ready' } as const;
+const READY = { v: ROOT_TRANSFER_VERSION, kind: 'ready', proof: 'verified' } as const;
 
 /** What this device said, ignoring the "nothing further" it repeats at the end. */
 const substance = (sent: readonly RootTransferMessage[]) =>
   sent.filter((message) => message.kind !== 'ready');
 
 describe('startRootTransfer', () => {
+  it('refuses a peer that echoes the public identifier as proof', async () => {
+    const device = harness({ holdsRoot: true });
+    const onError = vi.fn();
+    const transfer = startRootTransfer({ ...device.ports, onError });
+    transfer.start();
+    await transfer.receive({ ...READY, proof: '2:shared' });
+    expect(onError).toHaveBeenCalledOnce();
+    expect(device.accepted).toEqual([]);
+  });
+
+  it('rejects a different key announced by the peer', async () => {
+    const device = harness({ holdsRoot: true });
+    const onError = vi.fn();
+    const transfer = startRootTransfer({ ...device.ports, onError });
+    transfer.start();
+    await transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root', keyId: '2:other-key' });
+    expect(onError).toHaveBeenCalledOnce();
+    expect(device.sent.some((message) => message.kind === 'ready')).toBe(false);
+  });
+
+  it('creates one root for overlapping announcements', async () => {
+    const device = harness({ holdsRoot: false, mintsFirst: true });
+    const mint = vi.fn(async () => {
+      await Promise.resolve();
+      await device.ports.createRoot();
+    });
+    const transfer = startRootTransfer({ ...device.ports, createRoot: mint });
+    transfer.start();
+    await Promise.all([1, 2].map(() => transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'needs-root' })));
+    expect(mint).toHaveBeenCalledTimes(1);
+    expect(device.sent.filter(({ kind }) => kind === 'root')).toHaveLength(1);
+  });
+
   it('announces what this device holds as soon as it starts', () => {
     const withRoot = harness({ holdsRoot: true });
     const without = harness({ holdsRoot: false });
@@ -79,11 +115,11 @@ describe('startRootTransfer', () => {
     startRootTransfer(withRoot.ports).start();
     startRootTransfer(without.ports).start();
 
-    expect(withRoot.sent).toEqual([{ v: ROOT_TRANSFER_VERSION, kind: 'holds-root' }]);
+    expect(withRoot.sent).toEqual([{ v: ROOT_TRANSFER_VERSION, kind: 'holds-root', keyId: '2:shared' }]);
     expect(without.sent).toEqual([{ v: ROOT_TRANSFER_VERSION, kind: 'needs-root' }]);
   });
 
-  it('repeats its announcement until the peer has been heard', () => {
+  it('repeats its announcement until the peer has been heard', async () => {
     const device = harness({ holdsRoot: true });
     const transfer = startRootTransfer(device.ports);
     transfer.start();
@@ -92,7 +128,7 @@ describe('startRootTransfer', () => {
     device.tick();
     expect(device.sent).toHaveLength(3);
 
-    void transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root' });
+    await transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root', keyId: '2:shared' });
 
     // Both know where they stand, so what it repeats now is that it has
     // finished — until the peer says the same.
@@ -168,7 +204,7 @@ describe('startRootTransfer', () => {
     const transfer = startRootTransfer(device.ports);
     transfer.start();
 
-    await transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root' });
+    await transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root', keyId: '2:shared' });
     await transfer.receive(READY);
 
     await expect(transfer.settled()).resolves.toBe('not-needed');
@@ -216,7 +252,7 @@ describe('startRootTransfer', () => {
       handedOn = true;
     });
 
-    await transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root' });
+    await transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root', keyId: '2:shared' });
     await Promise.resolve();
 
     expect(handedOn).toBe(false);
@@ -255,6 +291,54 @@ describe('startRootTransfer', () => {
     expect(minted).not.toHaveBeenCalled();
     // Still announcing: the peer is about to mint and send.
     expect(device.sent.every((message) => message.kind === 'needs-root')).toBe(true);
+  });
+
+  it('checks a proof that arrives before installation against the newly installed key', async () => {
+    const device = harness({ holdsRoot: false });
+    const verifyKey = vi.fn(device.ports.verifyKey);
+    const transfer = startRootTransfer({ ...device.ports, verifyKey });
+    transfer.start();
+    await transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root', keyId: '2:shared' });
+    await transfer.receive(READY);
+    expect(verifyKey).not.toHaveBeenCalled();
+    await transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'root', epoch: 2, wrapper: wrapper() });
+    expect(verifyKey).toHaveBeenCalledWith(READY.proof);
+    await expect(transfer.settled()).resolves.toBe('received');
+  });
+
+  it('respects the minting order for requests received before starting', async () => {
+    for (const mintsFirst of [true, false]) {
+      const device = harness({ holdsRoot: false, mintsFirst });
+      const transfer = startRootTransfer(device.ports);
+      await transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'needs-root' });
+      transfer.start();
+      if (mintsFirst) {
+        await transfer.receive(READY);
+        await expect(transfer.settled()).resolves.toBe('sent');
+      }
+      expect(device.sent.some(({ kind }) => kind === 'root')).toBe(mintsFirst);
+      transfer.stop();
+    }
+  });
+
+  it('does not send a wrapped root after cancellation', async () => {
+    const device = harness({ holdsRoot: true });
+    const transfer = startRootTransfer(device.ports);
+    transfer.start();
+    const sealing = transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'needs-root' });
+    transfer.stop();
+    await sealing;
+    expect(device.sent.map(({ kind }) => kind)).toEqual(['holds-root']);
+  });
+
+  it('does not send a proof if cancelled while signing', async () => {
+    const device = harness({ holdsRoot: true });
+    const transfer = startRootTransfer(device.ports);
+    transfer.start();
+    const confirming = transfer.receive(READY);
+    transfer.stop();
+    await confirming;
+    expect(device.sent.map(({ kind }) => kind)).toEqual(['holds-root']);
   });
 
   it('stops announcing when it is stopped', () => {

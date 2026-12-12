@@ -1,31 +1,37 @@
+import { keyIdOf } from '@/lib/cloud/crypto/envelope';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { asDeviceId } from 'writer-sync/core';
 import type { PeerSession } from 'writer-sync/providers/webrtc';
 import type { DataChannelLike } from 'writer-sync/providers/webrtc';
 import {
   buildChunkManifest,
+  planCatchUp,
   CATCH_UP_PROTOCOL_VERSION,
   decodeCatchUpMessage,
   encodeCatchUpMessage,
   TRANSFER_CHUNK_BYTES,
   type CatchUpMessage,
 } from 'writer-sync/operations';
-import { toBase64Url } from 'writer-sync/crypto';
+import { generateDeviceIdentity, publicJwkOf, signFrame, toBase64Url } from 'writer-sync/crypto';
 import { TrustedDeviceStatus } from 'writer-sync/core';
 import { LoremDB } from '@/db/LoremDB';
 import { appLogger } from '@/lib/appLogger';
-import { NoteKind, NoteState } from '@/db/schema';
+import { NoteKind, NoteState, type Note } from '@/db/schema';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
-import { forgetDeviceKeyRing, saveDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
+import { deriveKeyRing, generateRootSecret, type CloudKeyRing } from '@/lib/cloud/crypto/keys';
+import { deviceKeyProvider, forgetDeviceKeyRing, saveDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
 import {
+  PairingErrorCode,
   decodeRootTransferMessage,
   encodeRootTransferMessage,
   type RootTransferMessage,
 } from 'writer-sync/pairing';
 import { createPeerCatchUp } from './peerCatchUp';
+import { makePutFrame } from './materialisation/writerOperationFactory';
+import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { TRANSFER_DEADLINE_MILLIS } from './rootSecretHandover';
 import { peerLinkStatus } from './peerLinkStatus';
+import { rootSecretHandoverPorts } from './rootSecretHandover';
 import { peerSessions } from './peerSessionRegistry';
 
 /**
@@ -208,11 +214,37 @@ const handoverFor = () => ({
     peerEphemeralPublicJwk: { kty: 'EC', crv: 'P-256', x: 'e', y: 'f' },
     transcript: new Uint8Array([9]),
     verificationCode: '048213',
-  expiresAt: Date.now() + 300_000,
+    expiresAt: Date.now() + 300_000,
   },
   sessionPrivateKey: null,
   deviceId: asDeviceId('this-device'),
 });
+
+const installLocalKey = async (): Promise<CloudKeyRing> => {
+  const ring = await deriveKeyRing(generateRootSecret(), 1);
+  await saveDeviceKeyRing({ ring, accountId: null });
+  return ring;
+};
+
+const peerReady = async (): Promise<RootTransferMessage> => {
+  const session = handoverFor();
+  const ports = rootSecretHandoverPorts({
+    ...session, deviceId: PEER, peer: { ...session.peer, deviceId: session.deviceId },
+  });
+  return { v: 1, kind: 'ready', proof: await ports.proveKey() };
+};
+
+const localKeyId = (): string => {
+  const ring = deviceKeyProvider.current();
+  if (!ring) throw new Error('test needs a held key');
+  return String(ring.epoch) + ':' + keyIdOf(ring);
+};
+
+const confirmMatchingRoot = async (wire: ReturnType<typeof rawWire>): Promise<void> => {
+  const keyId = localKeyId();
+  wire.deliverRoot({ v: 1, kind: 'holds-root', keyId });
+  wire.deliverRoot(await peerReady());
+};
 
 beforeEach(async () => {
   db = new LoremDB('peer-catch-up');
@@ -230,10 +262,7 @@ afterEach(async () => {
 
 /** A space this device holds a key for, with one row of content in it. */
 const seedScope = async (): Promise<void> => {
-  await saveDeviceKeyRing({
-    ring: await deriveKeyRing(generateRootSecret(), 1),
-    accountId: null,
-  });
+  await installLocalKey();
   await db.spaces.put({
     id: 's1',
     accessScopeId: 's1',
@@ -316,8 +345,14 @@ describe('createPeerCatchUp', () => {
     catchUp.stop();
   });
 
-  it('rebuilds current state for a peer with no starting point', async () => {
+  it('serves a compacted space to a new peer using only its advertised manifest', async () => {
     await seedScope();
+    await db.syncInbox.put({
+      accessScopeId: 's1', deviceId: asDeviceId('source'), operationId: asOperationId('op-s1'),
+      entityTable: 'spaces', entityId: 's1', logicalAt: { millis: 1000, counter: 0 },
+      result: 'applied', receivedAt: 1000,
+    });
+    expect(await db.syncOperations.count()).toBe(0);
     const wire = fakeChannel();
     const peer = fakeSession(wire.channel);
     const catchUp = createPeerCatchUp(db);
@@ -327,14 +362,11 @@ describe('createPeerCatchUp', () => {
       expect(wire.sent).toHaveLength(1);
     });
 
-    // A peer that has never synchronised cannot be answered from history — this
-    // device's journal holds nothing for the scope — so it is served the scope
-    // as it stands now rather than an empty reply that reads as "caught up".
-    wire.deliver({
-      v: CATCH_UP_PROTOCOL_VERSION,
-      kind: 'request',
-      requests: [{ accessScopeId: 's1', originDeviceId: PEER }],
-    });
+    const [offer] = wire.sent;
+    if (offer.kind !== 'manifest') throw new Error('Missing scope manifest');
+    const requests = planCatchUp({ local: [], remote: offer.manifests, canAccessScope: () => true });
+    expect(requests).toMatchObject([{ accessScopeId: 's1', originDeviceId: 'source' }]);
+    wire.deliver({ v: CATCH_UP_PROTOCOL_VERSION, kind: 'request', requests });
 
     await vi.waitFor(() => {
       const frames = wire.sent.filter((message) => message.kind === 'frames');
@@ -390,10 +422,7 @@ describe('createPeerCatchUp', () => {
     };
 
     beforeEach(async () => {
-      await saveDeviceKeyRing({
-        ring: await deriveKeyRing(generateRootSecret(), 1),
-        accountId: null,
-      });
+      await installLocalKey();
     });
 
     it('offers a scope whose rows are gone, so a deletion can travel', async () => {
@@ -514,13 +543,52 @@ describe('createPeerCatchUp', () => {
     catchUp.stop();
   });
 
+  it('reports a root conflict without changing the local key or trusting the other device', async () => {
+    const original = await installLocalKey();
+    const wire = rawWire();
+    const peer = fakeSession(wire.channel);
+    const catchUp = createPeerCatchUp(db);
+    const onTrustSettled = vi.fn();
+    const warn = vi.spyOn(appLogger, 'warn').mockImplementation(() => undefined);
+    try {
+      await catchUp.adopt({
+        session: peer.session, deviceId: PEER, secretHandover: handoverFor(), onTrustSettled,
+      });
+      wire.deliverRoot({ v: 1, kind: 'holds-root', keyId: '1:other' });
+      await vi.waitFor(() => {
+        expect(onTrustSettled).toHaveBeenCalledWith(
+          false, expect.objectContaining({ code: PairingErrorCode.KeyConfirmationFailed }),
+        );
+      });
+      expect(await db.trustedDevices.count()).toBe(0);
+      expect(deviceKeyProvider.current()).toBe(original);
+      expect(peerSessions.peers()).toEqual([]);
+    } finally {
+      warn.mockRestore();
+      catchUp.stop();
+    }
+  });
+
+  it('reports the trust result only when the root exchange and registry write finish', async () => {
+    await installLocalKey();
+    const wire = rawWire();
+    const peer = fakeSession(wire.channel);
+    const catchUp = createPeerCatchUp(db);
+    const onTrustSettled = vi.fn();
+    await catchUp.adopt({
+      session: peer.session, deviceId: PEER, secretHandover: handoverFor(), onTrustSettled,
+    });
+    expect(onTrustSettled).not.toHaveBeenCalled();
+    await confirmMatchingRoot(wire);
+    await vi.waitFor(() => expect(onTrustSettled).toHaveBeenCalledWith(true));
+    expect(await db.trustedDevices.get(String(PEER))).toBeDefined();
+    catchUp.stop();
+  });
+
   it('records the peer as trusted once the root has crossed, and not before', async () => {
     // Both devices hold key material, so the key conversation settles without a
     // root moving — the conversation still has to happen.
-    await saveDeviceKeyRing({
-      ring: await deriveKeyRing(generateRootSecret(), 1),
-      accountId: null,
-    });
+    await installLocalKey();
     const wire = rawWire();
     const peer = fakeSession(wire.channel);
     const catchUp = createPeerCatchUp(db);
@@ -535,8 +603,7 @@ describe('createPeerCatchUp', () => {
     // a crash cannot skip.
     expect(await db.trustedDevices.count()).toBe(0);
 
-    wire.deliverRoot({ v: 1, kind: 'holds-root' });
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    await confirmMatchingRoot(wire);
 
     await vi.waitFor(async () => {
       const record = await db.trustedDevices.get(String(PEER));
@@ -679,10 +746,7 @@ describe('createPeerCatchUp', () => {
   });
 
   it('commits once, and only then syncs and takes up scope channels', async () => {
-    await saveDeviceKeyRing({
-      ring: await deriveKeyRing(generateRootSecret(), 1),
-      accountId: null,
-    });
+    await installLocalKey();
     let written = 0;
     const count = (): void => {
       written += 1;
@@ -697,8 +761,7 @@ describe('createPeerCatchUp', () => {
       deviceId: PEER,
       secretHandover: handoverFor(),
     });
-    wire.deliverRoot({ v: 1, kind: 'holds-root' });
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    await confirmMatchingRoot(wire);
 
     await vi.waitFor(() => {
       expect(wire.kinds()).toContain('manifest');
@@ -711,10 +774,7 @@ describe('createPeerCatchUp', () => {
   });
 
   it('syncs nothing when the record cannot be written', async () => {
-    await saveDeviceKeyRing({
-      ring: await deriveKeyRing(generateRootSecret(), 1),
-      accountId: null,
-    });
+    await installLocalKey();
     const warn = vi.spyOn(appLogger, 'warn').mockImplementation(() => undefined);
     const refuse = (): never => {
       throw new Error('the registry refused this device');
@@ -729,8 +789,7 @@ describe('createPeerCatchUp', () => {
       deviceId: PEER,
       secretHandover: handoverFor(),
     });
-    wire.deliverRoot({ v: 1, kind: 'holds-root' });
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    await confirmMatchingRoot(wire);
 
     await vi.waitFor(() => {
       expect(warn).toHaveBeenCalledWith('recording a paired device failed', expect.anything());
@@ -926,7 +985,7 @@ describe('createPeerCatchUp', () => {
             peerEphemeralPublicJwk: { kty: 'EC', crv: 'P-256', x: 'e', y: 'f' },
             transcript: new Uint8Array([1, 2, 3]),
             verificationCode: '048213',
-  expiresAt: Date.now() + 300_000,
+            expiresAt: Date.now() + 300_000,
           },
           sessionPrivateKey: null,
           deviceId: asDeviceId('this-device'),
@@ -946,10 +1005,7 @@ describe('createPeerCatchUp', () => {
   });
 
   it('reactivates a revoked device only once the root has crossed', async () => {
-    await saveDeviceKeyRing({
-      ring: await deriveKeyRing(generateRootSecret(), 1),
-      accountId: null,
-    });
+    await installLocalKey();
     const now = Date.now();
     const key = { kty: 'EC', crv: 'P-256', x: 'x', y: 'y' };
     await db.trustedDevices.put({
@@ -979,8 +1035,7 @@ describe('createPeerCatchUp', () => {
     expect(held?.status).toBe(TrustedDeviceStatus.Revoked);
     expect(held?.revokedAt).toBe(now - 1_000);
 
-    wire.deliverRoot({ v: 1, kind: 'holds-root' });
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    await confirmMatchingRoot(wire);
 
     await vi.waitFor(async () => {
       const record = await db.trustedDevices.get(String(PEER));
@@ -1077,6 +1132,89 @@ describe('createPeerCatchUp', () => {
     catchUp.stop();
   });
 
+  it('refuses peer ingress to an identity that exists only in the account registry', async () => {
+    // Regression lock for the trust-boundary split (#224): the account
+    // registry authorises frames at shared materialisation, after a durable
+    // account provider authenticated the record. It is not a pairing — peer
+    // ingress keeps the QR-established registry as its only verifier, so an
+    // unpaired same-account device must still be refused at the live session.
+    const { createEncryptionMiddleware } = await import('@/lib/cloud/crypto/middleware');
+    const { createAccountDeviceIdentityStore } = await import(
+      './accountDeviceIdentityStore'
+    );
+    const { ACCOUNT_IDENTITY_SCOPE, accountDeviceIdentityId } = await import(
+      './accountDeviceIdentity.types'
+    );
+    const { deviceIdFor, generateDeviceIdentity, publicJwkOf } = await import(
+      'writer-sync/crypto'
+    );
+    const { makePutFrame, signAuthoredFrames } = await import(
+      './materialisation/writerOperationFactory'
+    );
+    const cloudDb = new LoremDB(`peer-catch-up-cloud-${crypto.randomUUID()}`, {
+      cloud: true,
+    });
+    const { deviceKeyProvider } = await import('@/lib/cloud/crypto/keyStore');
+    cloudDb.use(createEncryptionMiddleware(deviceKeyProvider));
+    await cloudDb.open();
+    const ring = await installLocalKey();
+
+    // A cloud-authorised, never-paired device with a fully valid record.
+    const keys = await generateDeviceIdentity();
+    const deviceId = await deviceIdFor(keys.publicKey);
+    await createAccountDeviceIdentityStore(cloudDb).put({
+      id: accountDeviceIdentityId(deviceId),
+      accessScopeId: ACCOUNT_IDENTITY_SCOPE,
+      deviceId,
+      publicIdentityJwk: await publicJwkOf(keys.publicKey),
+      authorisedAt: 1723000000000,
+    });
+    // Its frame is structurally perfect and correctly signed — the refusal can
+    // only be about trust, not about shape or hashes.
+    const row: Note = {
+      accessScopeId: 's1',
+      createdBy: asPrincipalId('me'),
+      updatedBy: asPrincipalId('me'),
+      mutationId: asOperationId('op-account-only'),
+      logicalUpdatedAt: { millis: 2000, counter: 0 },
+      id: 'n9',
+      spaceId: 's1',
+      l: 0,
+      t: 0,
+      w: 184,
+      h: 80,
+      kind: NoteKind.Note,
+      state: NoteState.User,
+      body: 'from-account-device',
+      createdAt: 2000,
+    };
+    const frame = (
+      await signAuthoredFrames(keys.privateKey, [
+        await makePutFrame({ ring, deviceId, entityTable: 'notes', row }),
+      ])
+    )[0];
+
+    const warn = vi.spyOn(appLogger, 'warn').mockImplementation(() => undefined);
+    const wire = fakeChannel();
+    const catchUp = createPeerCatchUp(cloudDb);
+    await catchUp.adopt({ session: fakeSession(wire.channel).session, deviceId });
+
+    wire.deliver({
+      v: CATCH_UP_PROTOCOL_VERSION,
+      kind: 'frames',
+      frames: [frame],
+      final: true,
+    });
+
+    await vi.waitFor(() => {
+      expect(warn).toHaveBeenCalled();
+    });
+    expect(warn.mock.calls[0]?.[0]).toBe('refused a frame from a peer');
+    expect(await cloudDb.syncOperations.get(String(frame.operationId))).toBeUndefined();
+    catchUp.stop();
+    await cloudDb.delete();
+  });
+
   it('syncs over a scope channel its peer opened, ignoring the control label', async () => {
     const peer = fakeSession();
     const catchUp = createPeerCatchUp(db);
@@ -1109,10 +1247,7 @@ describe('createPeerCatchUp', () => {
   it('hands the channel to the root transfer first, and syncs only after', async () => {
     // Both devices already hold key material, so nothing moves — the key
     // conversation is still had, and catch-up still waits for it to finish.
-    await saveDeviceKeyRing({
-      ring: await deriveKeyRing(generateRootSecret(), 1),
-      accountId: null,
-    });
+    await installLocalKey();
     // Raw capture: two protocols take turns on this channel, so one decoder
     // cannot read everything sent.
     const raw: Uint8Array[] = [];
@@ -1147,18 +1282,7 @@ describe('createPeerCatchUp', () => {
     await catchUp.adopt({
       session: peer.session,
       deviceId: PEER,
-      secretHandover: {
-        peer: {
-          deviceId: PEER,
-          publicIdentityJwk: { kty: 'EC', crv: 'P-256', x: 'x', y: 'y' },
-          peerEphemeralPublicJwk: { kty: 'EC', crv: 'P-256', x: 'e', y: 'f' },
-          transcript: new Uint8Array([9]),
-          verificationCode: '048213',
-  expiresAt: Date.now() + 300_000,
-        },
-        sessionPrivateKey: null,
-        deviceId: asDeviceId('this-device'),
-      },
+      secretHandover: handoverFor(),
     });
 
     // Key material first: what goes out is the transfer's announcement, and no
@@ -1178,8 +1302,8 @@ describe('createPeerCatchUp', () => {
       new Uint8Array(buffer).set(encoded);
       for (const listener of listeners) listener({ data: buffer } as MessageEvent<unknown>);
     };
-    deliver({ v: 1, kind: 'holds-root' });
-    deliver({ v: 1, kind: 'ready' });
+    deliver({ v: 1, kind: 'holds-root', keyId: localKeyId() });
+    deliver(await peerReady());
 
     const kindsSoFar = (): string[] =>
       raw.map((bytes) => {
@@ -1210,10 +1334,7 @@ describe('createPeerCatchUp', () => {
     // once and never repeated, so refusing it cost the exchange in that
     // direction for the life of the session — the device reported itself synced
     // and then never asked for anything.
-    await saveDeviceKeyRing({
-      ring: await deriveKeyRing(generateRootSecret(), 1),
-      accountId: null,
-    });
+    await installLocalKey();
     const wire = rawWire();
     const peer = fakeSession(wire.channel);
     const catchUp = createPeerCatchUp(db);
@@ -1234,8 +1355,7 @@ describe('createPeerCatchUp', () => {
       manifests: [],
     });
     // Now the key conversation finishes and catch-up takes the channel over.
-    wire.deliverRoot({ v: 1, kind: 'holds-root' });
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    await confirmMatchingRoot(wire);
 
     // The manifest is answered, late but answered: a request is this device
     // asking for what that manifest said the peer holds.
@@ -1250,10 +1370,7 @@ describe('createPeerCatchUp', () => {
     // back, and those repeats arrive after the faster one has handed the channel
     // to catch-up, whose decoder knows nothing of that word.
     const warn = vi.spyOn(appLogger, 'warn').mockImplementation(() => undefined);
-    await saveDeviceKeyRing({
-      ring: await deriveKeyRing(generateRootSecret(), 1),
-      accountId: null,
-    });
+    await installLocalKey();
     const wire = rawWire();
     const peer = fakeSession(wire.channel);
     const catchUp = createPeerCatchUp(db);
@@ -1266,13 +1383,12 @@ describe('createPeerCatchUp', () => {
     await vi.waitFor(() => {
       expect(wire.raw.length).toBeGreaterThan(0);
     });
-    wire.deliverRoot({ v: 1, kind: 'holds-root' });
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    await confirmMatchingRoot(wire);
     await vi.waitFor(() => {
       expect(wire.kinds()).toContain('manifest');
     });
 
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    wire.deliverRoot(await peerReady());
     // A refusal is reported from a rejected promise, so give it its turn before
     // concluding that none happened.
     await Promise.resolve();
@@ -1289,21 +1405,22 @@ describe('createPeerCatchUp', () => {
       content,
       chunkBytes: TRANSFER_CHUNK_BYTES,
     });
-    await db.syncOperations.put({
-      v: 1,
-      operationId: asOperationId('op-a1'),
-      accessScopeId: 's1',
-      entityTable: 'noteAttachments',
-      entityId: 'a1',
-      kind: 'put',
-      deviceId: PEER,
-      logicalAt: { millis: 1000, counter: 0 },
-      keyId: 'key-1',
-      epoch: 1,
-      payloadHash: 'hash',
-      payload: 'sealed',
-      signature: 'signed',
+    // Chunks are filed under the attachment's latest admitted operation, so the
+    // frame they belong to is a real one from the paired peer.
+    const peerKeys = await generateDeviceIdentity();
+    await createTrustedDeviceStore(db).trust({
+      deviceId: PEER, publicIdentityJwk: await publicJwkOf(peerKeys.publicKey),
+      principalId: asPrincipalId('me'), status: TrustedDeviceStatus.Active,
+      addedAt: 1000, lastSessionAt: 1000, displayName: 'Peer', acknowledgedOperations: {},
     });
+    const ring = await installLocalKey();
+    const row = {
+      id: 'a1', accessScopeId: 's1', createdBy: asPrincipalId('me'), updatedBy: asPrincipalId('me'),
+      mutationId: asOperationId('op-a1'), logicalUpdatedAt: { millis: 1000, counter: 0 },
+      blobRef: manifest,
+    };
+    const frame = await makePutFrame({ ring, deviceId: PEER, entityTable: 'noteAttachments', row });
+    await db.syncOperations.put({ ...frame, signature: await signFrame(peerKeys.privateKey, frame) });
 
     const firstWire = fakeChannel();
     const firstSession = fakeSession(firstWire.channel);

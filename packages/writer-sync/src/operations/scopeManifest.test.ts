@@ -134,6 +134,7 @@ describe('planCatchUp', () => {
         accessScopeId: 'scope-1',
         originDeviceId: 'device-a',
         after: { millis: 10, counter: 0 },
+        seenCount: 1,
       },
     ]);
   });
