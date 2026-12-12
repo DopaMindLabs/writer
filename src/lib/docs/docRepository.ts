@@ -24,6 +24,23 @@ export const seedDocCrdt = async (docId: string, body: string): Promise<void> =>
   await collabStore.trySeed(docId, seedFromLexicalJson(docId, body));
 };
 
+/**
+ * Build editor state before opening the archive transaction. The returned
+ * writer joins that transaction so a failed seed rolls back the rows too.
+ */
+export const prepareArchiveSeeds = (docs: readonly Pick<Doc, 'id' | 'body'>[]) => {
+  const seeds = docs.map(({ id, body }) => ({
+    id,
+    bytes: seedFromLexicalJson(id, body),
+  }));
+  return async (): Promise<void> => {
+    for (const { id, bytes } of seeds) {
+      const result = await collabStore.trySeed(id, bytes);
+      invariant(result === 'seeded', 'Unexpected existing document seed');
+    }
+  };
+};
+
 /** Seed a batch of freshly-written docs (bulk create/import). Transaction-free. */
 export const seedDocsCrdt = async (
   docs: readonly Pick<Doc, 'id' | 'body'>[],
