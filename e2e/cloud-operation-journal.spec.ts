@@ -333,7 +333,11 @@ test.describe('what the sweep refuses (real IndexedDB)', () => {
 
   test('applies nothing signed by a device it has never paired with', async ({ page }) => {
     const { note, spaceId } = await journalledNote(page);
-    const inboxBefore = (await readInbox(page)).length;
+    const refusals: string[] = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error') refusals.push(message.text());
+    });
+    expect((await readInbox(page)).some((entry) => entry.operationId === note.operationId)).toBe(true);
 
     // Same frame, claiming another author. Its signature can no longer be
     // checked against anything this device trusts.
@@ -344,13 +348,10 @@ test.describe('what the sweep refuses (real IndexedDB)', () => {
     });
     await sweepAgain(page, spaceId);
 
-    // The sweep did run: the frames this device authored are accepted on the
-    // way past, which is what makes the forged one's absence meaningful.
-    await expect
-      .poll(async () => (await readInbox(page)).length, {
-        message: 'the sweep never ran after the forged frame was planted',
-      })
-      .toBeGreaterThan(inboxBefore);
+    // Local writes already have receipts. Observe the actual refusal rather
+    // than waiting for a replay of accepted writes to grow the inbox.
+    await expect.poll(() => refusals.some((text) => /Rejected an inbound sync frame/.test(text)))
+      .toBe(true);
     const accepted = await readInbox(page);
     expect(accepted.some((entry) => entry.operationId === 'op-forged-author')).toBe(false);
   });

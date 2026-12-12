@@ -7,6 +7,7 @@ import {
 import { act, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, within } from '@/test/test-utils';
+import * as platform from '@/lib/shortcuts/platform';
 import { useUI, type InspectorSection } from '@/store/ui';
 import { db } from '@/db/db';
 import type { Doc, Revision } from '@/db/schema';
@@ -42,10 +43,7 @@ const seedDoc = (overrides: Partial<Doc> = {}): Promise<string> =>
   });
 
 describe('DocInspector', () => {
-  beforeEach(async () => {
-    await db.docs.clear();
-    await db.revisions.clear();
-    await db.docInspectorConfigs.clear();
+  beforeEach(() => {
     act(() => {
       useUI.getState().setInspectorMode('expanded');
       useUI.getState().setInspectorSection('outline');
@@ -133,7 +131,7 @@ describe('DocInspector', () => {
       expect(rows[2]).toHaveTextContent('Counting');
       expect(rows[2]).toHaveAttribute('data-level', '3');
       expect(pane).not.toHaveTextContent('Morning prose');
-      expect(pane).toHaveTextContent('3 SECTIONS');
+      expect(pane).toHaveTextContent('3 sections');
       expect(within(pane).queryByTestId('outline-empty')).toBeNull();
     });
 
@@ -147,7 +145,7 @@ describe('DocInspector', () => {
       expect(empty).toHaveTextContent(/no headings yet/i);
       expect(screen.queryAllByTestId('outline-row')).toHaveLength(0);
       expect(screen.getByTestId('doc-inspector-pane-outline')).toHaveTextContent(
-        '0 SECTIONS',
+        '0 sections',
       );
     });
 
@@ -586,7 +584,7 @@ describe('DocInspector', () => {
       ).toBeInTheDocument();
     });
 
-    it('should render the ActionsPane when section is "actions"', () => {
+    it('shows rename and trash in Actions and keeps version controls out', () => {
       act(() => {
         useUI.getState().setInspectorSection('actions');
       });
@@ -594,17 +592,21 @@ describe('DocInspector', () => {
       const pane = screen.getByTestId('doc-inspector-pane-actions');
       expect(pane).toHaveTextContent(/rename/i);
       expect(pane).toHaveTextContent(/trash/i);
-    });
-
-    it('should not show version actions in the actions pane', () => {
-      act(() => {
-        useUI.getState().setInspectorSection('actions');
-      });
-      renderWithProviders(<DocInspector docName="X" docId="d1" />);
       expect(screen.queryByTestId('action-save-version')).not.toBeInTheDocument();
       expect(
         screen.queryByTestId('action-version-history'),
       ).not.toBeInTheDocument();
+    });
+
+    it('shows the export shortcut for the running platform, not a fixed ⌘ glyph', () => {
+      vi.spyOn(platform, 'isApplePlatform').mockReturnValue(false);
+      act(() => {
+        useUI.getState().setInspectorSection('actions');
+      });
+      renderWithProviders(<DocInspector docName="X" docId="d1" />);
+      const pane = screen.getByTestId('doc-inspector-pane-actions');
+      expect(within(pane).getByText('Ctrl+E')).toBeInTheDocument();
+      expect(within(pane).queryByText(/⌘/)).not.toBeInTheDocument();
     });
   });
 

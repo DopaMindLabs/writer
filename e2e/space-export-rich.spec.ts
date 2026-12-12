@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import JSZip from 'jszip';
-import { test, expect } from './_helpers';
+import { test, expect, PNG_1PX } from './_helpers';
 import { reseedAndGoHome, getFirstSpaceIdFromHome } from './_helpers';
 
 const BIB = `@article{rx1, author = {Author, A.}, title = {First Ref}, year = {2020}}
@@ -10,9 +10,6 @@ const BIB = `@article{rx1, author = {Author, A.}, title = {First Ref}, year = {2
 test.beforeEach(async ({ page }) => {
   await reseedAndGoHome(page);
 });
-
-const PNG_1PX =
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M8AAAMBAQDJ/1eHAAAAAElFTkSuQmCC';
 
 const pngPayload = (name: string) => ({
   name,

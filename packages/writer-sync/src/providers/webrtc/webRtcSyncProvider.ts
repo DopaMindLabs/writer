@@ -46,6 +46,8 @@ const createObservable = <T>(initial: T) => {
 };
 
 export interface PeerChannelFactory {
+  /** Resolved by the session that opened this exact channel. */
+  peerFor?: (channel: DataChannelLike) => import('../../core/ids').DeviceId | undefined;
   /**
    * Open a channel for one scope and logical channel. Multiplexing by
    * `(accessScopeId, channelId)` is the caller's contract: one peer session
@@ -85,15 +87,15 @@ export const createWebRtcSyncProvider = (
       createTransport: async ({ accessScopeId, channelId }) => {
         const channel = await options.openChannel.open({ accessScopeId, channelId });
         const transport = createWebRtcTransport(channel);
-        // The closure notice travels with the transport: it is how a consumer
-        // holding one per scope learns to stop using a bearer that is gone. So
-        // does the ceiling, which is what a sender packs against.
+        // Everything the bearer offers travels on, and only `close` is taken
+        // over. Re-listing the capabilities here is how one gets dropped: the
+        // wrapper keeps the shape it was written against while the transport
+        // grows, and the sender that wanted paced writing quietly gets the
+        // bounded queue instead — which fails the session on the first large
+        // attachment.
         const tracked: SyncTransport = {
-          sharesStore: transport.sharesStore,
-          maxMessageBytes: transport.maxMessageBytes,
-          send: transport.send,
-          onMessage: transport.onMessage,
-          onClosed: transport.onClosed,
+          ...transport,
+          peerDeviceId: options.openChannel.peerFor?.(channel),
           close: () => {
             transports.delete(tracked);
             transport.close();

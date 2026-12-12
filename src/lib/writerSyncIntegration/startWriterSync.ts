@@ -3,10 +3,11 @@ import { db } from '@/db/db';
 import { appLogger } from '@/lib/appLogger';
 import { createWriterSyncCoordinator } from './createWriterSyncCoordinator';
 import { P2P_PROVIDER_ID } from './writerSyncConfiguration';
-import { startFrameIngestion } from './materialization/frameIngestion';
+import { startFrameIngestion } from './materialisation/frameIngestion';
 import { startLivePeerSync } from './livePeerSync';
-import { writerJournalIdentity } from './materialization/writerJournalDeps';
-import { compactJournal } from './materialization/compactJournal';
+import { writerJournalIdentity } from './materialisation/writerJournalDeps';
+import { compactJournal } from './materialisation/compactJournal';
+import { restoreWriterClock } from './writerLogicalClock';
 import { hydrateDeviceKeys } from './hydrateDeviceKeys';
 
 /**
@@ -37,6 +38,7 @@ export const startWriterSync = async (
     // must restore either — a provider's session start cannot, because a
     // pairing-only device configures no durable provider to run one.
     await hydrateDeviceKeys();
+    await restoreWriterClock(db);
     for (const provider of coordinator.providersWith('durableSync')) {
       stops.push(await provider.durableSync.start());
     }

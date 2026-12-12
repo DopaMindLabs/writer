@@ -28,6 +28,8 @@ import { broadcastKeyRingChange } from './keyRingChannel';
 export interface DeviceKeyRingRecord {
   accountId: string | null;
   ring: CloudKeyRing;
+  /** A paired root needs a passphrase before it can back a cloud account. */
+  pairingOnly?: boolean;
 }
 
 /** A held-back escrow together with the account it is bound to. */
@@ -72,7 +74,7 @@ const requireAccountId = (value: unknown, kind: string): string | null => {
 
 /** Map a stored ring row to a validated in-memory record (or `null` if absent). */
 const toRingRecord = (row: KeyRingRow | undefined): DeviceKeyRingRecord | null =>
-  row ? { accountId: requireAccountId(row.accountId, 'ring'), ring: row.ring } : null;
+  row ? { accountId: requireAccountId(row.accountId, 'ring'), ring: row.ring, pairingOnly: row.pairingOnly } : null;
 
 /** Map a stored escrow row to a validated record (or `null` if absent). */
 const toEscrowRecord = (row: EscrowRow | undefined): PendingEscrowRecord | null =>
@@ -93,6 +95,7 @@ interface KeystoreService {
   clearPendingEscrow: () => Promise<void>;
   currentRing: () => CloudKeyRing | null;
   currentAccountId: () => string | null;
+  pairingOnly: () => boolean;
 }
 
 /**
@@ -130,9 +133,9 @@ const createKeystoreService = (): KeystoreService => {
         ringListeners.delete(listener);
       };
     },
-    saveDeviceKeyRing: async ({ accountId, ring }) => {
-      await db().rings.put({ id: DEVICE, accountId, ring });
-      cached = { accountId, ring };
+    saveDeviceKeyRing: async (record) => {
+      await db().rings.put({ id: DEVICE, ...record });
+      cached = record;
       notifyRingChange();
       broadcastKeyRingChange('changed');
     },
@@ -143,8 +146,13 @@ const createKeystoreService = (): KeystoreService => {
     },
     bindDeviceKeyRing: async (accountId) => {
       if (cached?.accountId !== null) return;
-      await db().rings.update(DEVICE, { accountId });
+      await db().rings.update(DEVICE, { accountId, pairingOnly: false });
       cached = { accountId, ring: cached.ring };
+      // The claim is what makes account-gated work eligible — the account
+      // identity registrar will not publish under a ring that is not yet the
+      // signed-in account's. Announcing it lets that run now rather than
+      // waiting for the next settled sync round to notice the binding.
+      notifyRingChange();
     },
     forgetDeviceKeyRing: async () => {
       await db().rings.delete(DEVICE);
@@ -167,6 +175,7 @@ const createKeystoreService = (): KeystoreService => {
     },
     currentRing: () => cached?.ring ?? null,
     currentAccountId: () => cached?.accountId ?? null,
+    pairingOnly: () => cached?.pairingOnly === true,
   };
 };
 
@@ -242,6 +251,7 @@ const keyFor: (context: ScopeKeyContext) => CloudKeyRing | null = () =>
  * this resolution — never another middleware API change.
  */
 export const deviceKeyProvider = {
+  pairingOnly: (): boolean => keystoreService.pairingOnly(),
   current: (): CloudKeyRing | null => keystoreService.currentRing(),
   accountId: (): string | null => keystoreService.currentAccountId(),
   keyFor,

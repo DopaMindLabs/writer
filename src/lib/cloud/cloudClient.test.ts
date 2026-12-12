@@ -6,6 +6,7 @@ import {
   cloudSyncState,
   cloudUserInteraction,
   cloudCurrentUser,
+  cloudClientIdentity,
   cloudEscrowPresence,
   requestCloudSync,
   signInToCloud,
@@ -43,7 +44,7 @@ describe('cloudClient without a cloud database', () => {
     expect(phase).toBe('initial');
   });
 
-  it('user interaction and current user fall back to undefined', () => {
+  it('has no pending interaction, current user or client identity', () => {
     let interaction: unknown = 'unset';
     let user: unknown = 'unset';
     cloudUserInteraction().subscribe((v) => {
@@ -54,15 +55,13 @@ describe('cloudClient without a cloud database', () => {
     });
     expect(interaction).toBeUndefined();
     expect(user).toBeUndefined();
+    expect(cloudClientIdentity()).toBeNull();
   });
 
-  it('sign in and out resolve as no-ops', async () => {
+  it('treats sign-in, sync and sign-out as no-ops', async () => {
     await expect(signInToCloud()).resolves.toBeUndefined();
-    await expect(signOutOfCloud()).resolves.toBeUndefined();
-  });
-
-  it('a sync request resolves as a no-op', async () => {
     await expect(requestCloudSync()).resolves.toBeUndefined();
+    await expect(signOutOfCloud()).resolves.toBeUndefined();
   });
 });
 

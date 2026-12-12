@@ -28,10 +28,11 @@ const renderDoc = (
   );
 
 describe('SortableDoc', () => {
-  it('renders the document row without a dragging marker when idle', () => {
+  it('renders the manageable document with a grab surface and no active drag', () => {
     renderDoc();
     const wrapper = screen.getByTestId('sidebar-doc-d1-sortable');
     expect(wrapper).not.toHaveAttribute('data-dragging');
+    expect(wrapper).toHaveClass('cursor-grab');
     expect(screen.getByTestId('sidebar-doc-d1')).toHaveTextContent('Sample Doc');
   });
 
@@ -46,11 +47,6 @@ describe('SortableDoc', () => {
   it('marks the row active through its document link', () => {
     renderDoc({ active: true });
     expect(screen.getByTestId('sidebar-doc-d1-name')).toHaveClass('font-medium');
-  });
-
-  it('adds a grab surface when management is enabled', () => {
-    renderDoc({ canManage: true });
-    expect(screen.getByTestId('sidebar-doc-d1-sortable')).toHaveClass('cursor-grab');
   });
 
   it('omits the grab surface when management is disabled', () => {

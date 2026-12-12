@@ -1,7 +1,7 @@
 import { invariant } from '@/lib/invariant';
 import { db as appDb } from '@/db/db';
 import type { LoremDB } from '@/db/LoremDB';
-import { SYNCED_TABLES, CIPHER_FIELD } from './crypto/tableRules';
+import { CONTENT_TABLES, CIPHER_FIELD } from './crypto/tableRules';
 import {
   generateRootSecret,
   deriveKeyRing,
@@ -16,6 +16,7 @@ import { EscrowMissingError } from './crypto/errors';
 import type { CloudKeyRing } from './crypto/keys';
 import { encodeRecoveryCode, decodeRecoveryCode } from './crypto/recoveryCode';
 import {
+  deviceKeyProvider,
   saveDeviceKeyRing,
   forgetDeviceKeyRing,
   savePendingEscrow,
@@ -71,7 +72,7 @@ const dropResidualEscrow = async (db: LoremDB): Promise<void> => {
  * the addon queues them for the initial push.
  */
 export const sealExistingRows = async (db: LoremDB = appDb): Promise<void> => {
-  for (const table of SYNCED_TABLES) {
+  for (const table of CONTENT_TABLES) {
     const store = db.table<Row>(table);
     const plaintext = await store.filter((row) => !(CIPHER_FIELD in row)).toArray();
     if (plaintext.length > 0) await store.bulkPut(plaintext);
@@ -89,7 +90,7 @@ export const sealExistingRows = async (db: LoremDB = appDb): Promise<void> => {
 export const hasPlaintextSyncedRows = async (
   db: LoremDB = appDb,
 ): Promise<boolean> => {
-  for (const table of SYNCED_TABLES) {
+  for (const table of CONTENT_TABLES) {
     const plaintext = await db
       .table<Row>(table)
       .filter((row) => !(CIPHER_FIELD in row))
@@ -124,8 +125,19 @@ export const createCloudEncryption = async (
   // mismatch/adopt flow, never delete it here.
   const accountId = resolveAccountId(db);
   if (accountId === null) await dropResidualEscrow(db);
-  const master = generateRootSecret();
   const iterations = await calibrateIterations();
+  if (deviceKeyProvider.pairingOnly()) {
+    const ring = deviceKeyProvider.current();
+    invariant(ring && deviceKeyProvider.accountId() === null, 'expected a paired device key');
+    const { escrow, recoveryCode } = await deviceKeyVault.protectPairedRoot({
+      principalId: await currentPrincipal(), ring, passphrase, iterations,
+    });
+    invariant(deviceKeyProvider.current() === ring, 'device key changed during setup');
+    await savePendingEscrow({ accountId, escrow });
+    await saveDeviceKeyRing({ accountId, ring });
+    return recoveryCode;
+  }
+  const master = generateRootSecret();
   const escrow = await wrapRootSecret(master, passphrase, iterations);
   await savePendingEscrow({ accountId, escrow });
   await saveDeviceKeyRing({ accountId, ring: await deriveKeyRing(master, escrow.epoch) });
@@ -211,7 +223,7 @@ export const unlockCloudEncryption = async (
 const findSealedRow = async (
   db: LoremDB,
 ): Promise<{ ref: RowRef; row: Row } | null> => {
-  for (const table of SYNCED_TABLES) {
+  for (const table of CONTENT_TABLES) {
     const row = await db.table<Row>(table).filter((r) => CIPHER_FIELD in r).first();
     if (row) return { ref: { table, primaryKey: pkOf(db, table, row) }, row };
   }
@@ -262,7 +274,7 @@ const collectDecryptableRows = async (
   db: LoremDB,
 ): Promise<Map<string, Row[]>> => {
   const collected = new Map<string, Row[]>();
-  for (const table of SYNCED_TABLES) {
+  for (const table of CONTENT_TABLES) {
     const store = db.table<Row>(table);
     const keys = await store.toCollection().primaryKeys();
     const rows: Row[] = [];
@@ -333,7 +345,7 @@ export const adoptAccountKey = async (
 export const eraseSyncedContent = async (
   db: LoremDB = appDb,
 ): Promise<void> => {
-  for (const table of SYNCED_TABLES) {
+  for (const table of CONTENT_TABLES) {
     const store = db.table<Row>(table);
     const keys = await store.toCollection().primaryKeys();
     for (const key of keys) {

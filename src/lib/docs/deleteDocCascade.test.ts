@@ -49,29 +49,19 @@ const seedDocGraph = async (docId: string): Promise<void> => {
 
 describe('deleteDocCascade', () => {
   beforeEach(async () => {
-    await Promise.all(db.tables.map((t) => t.clear()));
     await seedDocGraph('d1');
     await seedDocGraph('d2');
   });
 
-  it('removes the doc and everything keyed to it', async () => {
+  it('removes the selected document and its related data while preserving its neighbour', async () => {
     await deleteDocCascade('d1');
 
     expect(await db.docs.get('d1')).toBeUndefined();
     expect(await db.annotations.where('docId').equals('d1').count()).toBe(0);
     expect(await db.revisions.where('docId').equals('d1').count()).toBe(0);
-  });
-
-  it('clears the collaborative CRDT state for the deleted doc', async () => {
-    await deleteDocCascade('d1');
-
     expect(await db.docUpdates.where('docId').equals('d1').count()).toBe(0);
     expect(await db.meta.get(collabSeedKey('d1'))).toBeUndefined();
     expect(await db.meta.get(docBodyBaselineKey('d1'))).toBeUndefined();
-  });
-
-  it('leaves other documents untouched', async () => {
-    await deleteDocCascade('d1');
 
     expect(await db.docs.get('d2')).toBeDefined();
     expect(await db.annotations.where('docId').equals('d2').count()).toBe(1);

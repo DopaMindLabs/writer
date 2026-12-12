@@ -1,5 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LoremDB } from '@/db/LoremDB';
+import { appLogger } from '@/lib/appLogger';
 import type { NoteAttachment } from '@/db/schema';
 import {
   forgetDeviceKeyRing,
@@ -15,21 +16,29 @@ import {
 import {
   generateDeviceIdentity,
   publicJwkOf,
+  toBase64,
   toBase64Url,
   type DeviceIdentityKeys,
 } from 'writer-sync/crypto';
 import {
   buildChunkManifest,
+  createAttachmentTransfer,
   TRANSFER_CHUNK_BYTES,
   type CatchUpMessage,
 } from 'writer-sync/operations';
-import { prepareFramePayload } from './materialization/attachmentFramePayload';
+import { prepareFramePayload } from './materialisation/attachmentFramePayload';
 import {
   makePutFrame,
   signAuthoredFrames,
-} from './materialization/writerOperationFactory';
+} from './materialisation/writerOperationFactory';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { createAttachmentChunkStore } from './attachmentChunkStore';
+
+// The real transfer, watched: a test can then reach the ports this store hands it.
+vi.mock('writer-sync/operations', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('writer-sync/operations')>();
+  return { ...actual, createAttachmentTransfer: vi.fn(actual.createAttachmentTransfer) };
+});
 
 const DEVICE_REMOTE = asDeviceId('remote-device');
 
@@ -80,7 +89,20 @@ const thinFrame = async () => {
   });
   // The sweep this store triggers attributes a frame before applying it.
   const [signed] = await signAuthoredFrames(remote.privateKey, [frame]);
-  return { frame: signed, chunks: prepared.chunks, ring };
+  return { frame: signed, chunks: prepared.chunks, ring, row: prepared.row };
+};
+
+/** The sealed attachment the chunks carry, joined back together. */
+const ciphertextOf = (chunks: readonly { bytes: string }[]): Uint8Array => {
+  const parts = chunks.map((chunk) =>
+    Uint8Array.from(atob(chunk.bytes), (character) => character.charCodeAt(0)));
+  const content = new Uint8Array(parts.reduce((total, part) => total + part.length, 0));
+  let offset = 0;
+  for (const part of parts) {
+    content.set(part, offset);
+    offset += part.length;
+  }
+  return content;
 };
 
 beforeEach(async () => {
@@ -106,13 +128,14 @@ afterEach(async () => {
 
 describe('createAttachmentChunkStore', () => {
   it('persists verified chunks so a new transfer requests only the gaps', async () => {
-    const content = bytesOf();
+    const { frame, chunks, ring } = await thinFrame();
+    await saveDeviceKeyRing({ accountId: null, ring });
+    const content = ciphertextOf(chunks);
     const manifest = await buildChunkManifest({
       attachmentId: 'a1',
       content,
       chunkBytes: TRANSFER_CHUNK_BYTES,
     });
-    const { frame } = await thinFrame();
     await db.syncOperations.put(frame);
     const adapter = createAttachmentChunkStore(db);
     const firstSent: CatchUpMessage[] = [];
@@ -161,20 +184,9 @@ describe('createAttachmentChunkStore', () => {
     const adapter = createAttachmentChunkStore(db);
     const sent: CatchUpMessage[] = [];
     const transfer = adapter.create({ send: (message) => { sent.push(message); } });
-    const content = new Uint8Array(
-      chunks.reduce((total, chunk) => total + atob(chunk.bytes).length, 0),
-    );
-    let offset = 0;
-    for (const chunk of chunks) {
-      const raw = Uint8Array.from(atob(chunk.bytes), (character) =>
-        character.charCodeAt(0),
-      );
-      content.set(raw, offset);
-      offset += raw.length;
-    }
     const manifest = await buildChunkManifest({
       attachmentId: 'a1',
-      content,
+      content: ciphertextOf(chunks),
       chunkBytes: TRANSFER_CHUNK_BYTES,
     });
 
@@ -223,5 +235,99 @@ describe('createAttachmentChunkStore', () => {
       chunkCount: 2,
     });
     expect(await adapter.manifestsForScopes(['other-scope'])).toEqual([]);
+  });
+
+  it('never serves a chunk that moved off the requesting link', async () => {
+    const { chunks } = await thinFrame();
+    await db.syncAttachmentChunks.bulkPut(chunks);
+    createAttachmentChunkStore(db, { accessScopeId: 's1' }).create({ send: () => undefined });
+    const ports = vi.mocked(createAttachmentTransfer).mock.lastCall?.[0];
+    const request = { attachmentId: 'a1', index: 0 };
+    expect(await ports?.readChunk(request)).toBeDefined();
+    await db.syncAttachmentChunks.put({ ...chunks[0], accessScopeId: 's2' });
+    expect(await ports?.readChunk(request)).toBeUndefined();
+  });
+
+  it('fetches a damaged chunk again even when its scope and index match', async () => {
+    const { frame, chunks, ring } = await thinFrame();
+    await saveDeviceKeyRing({ accountId: null, ring });
+    await db.syncOperations.put(frame);
+    await db.syncAttachmentChunks.bulkPut(chunks);
+    await db.syncAttachmentChunks.put({ ...chunks[0], bytes: toBase64(new Uint8Array([0])) });
+    const manifest = await buildChunkManifest({
+      attachmentId: 'a1', content: ciphertextOf(chunks), chunkBytes: TRANSFER_CHUNK_BYTES,
+    });
+    const sent: CatchUpMessage[] = [];
+    const transfer = createAttachmentChunkStore(db).create({ send: (message) => { sent.push(message); } });
+    await transfer.receive({ v: 1, kind: 'attachment-offer', cursor: 0, manifests: [manifest] });
+    expect(sent[0]).toMatchObject({ kind: 'attachment-request', indices: [0] });
+  });
+
+  it('keeps nothing from an offer that settles with every chunk already held', async () => {
+    const { frame, chunks, ring, row } = await thinFrame();
+    await saveDeviceKeyRing({ accountId: null, ring });
+    await db.syncOperations.put(frame);
+    await db.syncAttachmentChunks.bulkPut(chunks);
+    const manifest = await buildChunkManifest({
+      attachmentId: 'a1',
+      content: ciphertextOf(chunks),
+      chunkBytes: TRANSFER_CHUNK_BYTES,
+    });
+    const sent: CatchUpMessage[] = [];
+    const transfer = createAttachmentChunkStore(db).create({
+      send: (message) => { sent.push(message); },
+    });
+    const ports = vi.mocked(createAttachmentTransfer).mock.lastCall?.[0];
+
+    // Offered again and again, as a long-lived link names what both devices hold.
+    await transfer.receive({ v: 1, kind: 'attachment-offer', cursor: 0, manifests: [manifest] });
+    await transfer.receive({ v: 1, kind: 'attachment-offer', cursor: 1, manifests: [manifest] });
+    expect(sent).toEqual([
+      { v: 1, kind: 'attachment-offer-next', cursor: 1 },
+      { v: 1, kind: 'attachment-offer-next', cursor: 2 },
+    ]);
+
+    // A late chunk has no binding after the offer settles, even if a new frame arrives.
+    const [moved] = await signAuthoredFrames(remote.privateKey, [await makePutFrame({
+      ring, deviceId: DEVICE_REMOTE, entityTable: 'noteAttachments',
+      row: { ...row, accessScopeId: 's2', mutationId: asOperationId('op-a2'),
+        logicalUpdatedAt: { millis: 2000, counter: 0 } },
+    })]);
+    await db.syncOperations.put(moved);
+    await expect(ports?.saveChunk?.({ attachmentId: 'a1', index: 0, bytes: new Uint8Array([1]) }))
+      .rejects.toThrow(/accepted offer/);
+
+    expect((await db.syncAttachmentChunks.get(['a1', 0]))?.accessScopeId).toBe('s1');
+  });
+
+  it('skips an attachment whose chunks cannot form a manifest, keeping the rest', async () => {
+    // One partial or poisoned attachment must not block the whole catalogue —
+    // it is skipped by name, and every other attachment is still offered.
+    const warn = vi.spyOn(appLogger, 'warn').mockImplementation(() => undefined);
+    const { chunks } = await thinFrame();
+    await db.syncAttachmentChunks.bulkPut(chunks);
+    await db.noteAttachments.put(attachment(bytesOf()));
+    // A second attachment in the same scope with a hole where chunk 0 should be.
+    await db.noteAttachments.put({
+      ...attachment(bytesOf()),
+      id: 'a-poisoned',
+      noteId: 'n-poisoned',
+    });
+    await db.syncAttachmentChunks.put({
+      attachmentId: 'a-poisoned',
+      index: 1,
+      accessScopeId: 's1',
+      bytes: toBase64(new Uint8Array([1])),
+    });
+    const adapter = createAttachmentChunkStore(db);
+
+    const manifests = await adapter.manifestsForScopes(['s1']);
+
+    expect(manifests.map((manifest) => manifest.attachmentId)).toEqual(['a1']);
+    expect(warn).toHaveBeenCalledWith(
+      'attachment skipped from the offer catalogue',
+      expect.objectContaining({ attachmentId: 'a-poisoned' }),
+    );
+    warn.mockRestore();
   });
 });

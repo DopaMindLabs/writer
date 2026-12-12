@@ -18,7 +18,7 @@ const groups: NavTabGroup[] = [
 
 describe('NavTabs', () => {
   describe('rendering', () => {
-    it('should render the group headers in the desktop nav', () => {
+    it('renders desktop group headers and the same tabs in both strips', () => {
       renderWithProviders(
         <NavTabs groups={groups} active="editor" onSelect={() => {}} />,
       );
@@ -28,54 +28,26 @@ describe('NavTabs', () => {
       expect(screen.getByTestId('settings-tabs-group-1')).toHaveTextContent(
         'Data',
       );
-    });
 
-    it('should render each tab in both mobile and desktop strips', () => {
-      renderWithProviders(
-        <NavTabs groups={groups} active="editor" onSelect={() => {}} />,
-      );
-      expect(screen.getByTestId('settings-tab-general')).toHaveTextContent(
-        'General',
-      );
-      expect(screen.getByTestId('settings-tab-editor')).toHaveTextContent(
-        'Editor',
-      );
-      expect(screen.getByTestId('settings-tab-sync')).toHaveTextContent('Sync');
-
-      expect(
-        screen.getByTestId('settings-tab-mobile-general'),
-      ).toHaveTextContent('General');
-      expect(screen.getByTestId('settings-tab-mobile-editor')).toHaveTextContent(
-        'Editor',
-      );
-      expect(screen.getByTestId('settings-tab-mobile-sync')).toHaveTextContent(
-        'Sync',
-      );
+      for (const { tabs } of groups) {
+        for (const { id, label } of tabs) {
+          expect(screen.getByTestId('settings-tab-' + id)).toHaveTextContent(label);
+          expect(screen.getByTestId('settings-tab-mobile-' + id)).toHaveTextContent(label);
+        }
+      }
     });
   });
 
   describe('active state', () => {
-    it('should mark the active desktop tab with aria-current="page" and leave others unset', () => {
+    it('marks only the selected tab as current on desktop and mobile', () => {
       renderWithProviders(
         <NavTabs groups={groups} active="editor" onSelect={() => {}} />,
       );
-      expect(
-        screen.getByTestId('settings-tab-editor').getAttribute('aria-current'),
-      ).toBe('page');
-      expect(
-        screen.getByTestId('settings-tab-general').getAttribute('aria-current'),
-      ).toBeNull();
-    });
-
-    it('should mark the matching mobile tab with aria-current="page"', () => {
-      renderWithProviders(
-        <NavTabs groups={groups} active="editor" onSelect={() => {}} />,
-      );
-      expect(
-        screen
-          .getByTestId('settings-tab-mobile-editor')
-          .getAttribute('aria-current'),
-      ).toBe('page');
+      for (const prefix of ['settings-tab-', 'settings-tab-mobile-']) {
+        expect(screen.getByTestId(prefix + 'editor')).toHaveAttribute('aria-current', 'page');
+        expect(screen.getByTestId(prefix + 'general')).not.toHaveAttribute('aria-current');
+        expect(screen.getByTestId(prefix + 'sync')).not.toHaveAttribute('aria-current');
+      }
     });
   });
 

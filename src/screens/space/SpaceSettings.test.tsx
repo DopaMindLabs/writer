@@ -24,7 +24,7 @@ const renderAtSpaceSettings = (initialPath = '/s/s1/settings') => {
 
 describe('SpaceSettingsScreen', () => {
   describe('rendering', () => {
-    it('should render the General tab with the space name and tag by default', async () => {
+    it('opens General with the space name, tag and a link back to the space', async () => {
       await seedBasicSpace();
       renderAtSpaceSettings();
       expect(
@@ -34,6 +34,9 @@ describe('SpaceSettingsScreen', () => {
         'Test Space',
       );
       expect(screen.getByTestId('space-settings-tag-input')).toHaveValue('TST');
+      const spaceLink = await screen.findByTestId('space-rail-space-s1');
+      expect(spaceLink).toHaveAttribute('href', '/s/s1');
+      expect(spaceLink).toHaveTextContent('TST');
     });
 
     it('should show a loading placeholder when the space has not loaded yet', async () => {
@@ -51,14 +54,6 @@ describe('SpaceSettingsScreen', () => {
       expect(
         await screen.findByTestId('space-settings-loading'),
       ).toBeInTheDocument();
-    });
-
-    it('should render the world rail with the current space as the back affordance', async () => {
-      await seedBasicSpace();
-      renderAtSpaceSettings();
-      const spaceLink = await screen.findByTestId('space-rail-space-s1');
-      expect(spaceLink).toHaveAttribute('href', '/s/s1');
-      expect(spaceLink).toHaveTextContent('TST');
     });
   });
 
@@ -234,8 +229,12 @@ describe('SpaceSettingsScreen', () => {
   });
 
   describe('backups tab', () => {
-    it('should render with an empty history hint and a snapshot trigger', async () => {
+    it('creates the first snapshot and lists it in the empty backup history', async () => {
       await seedBasicSpace();
+      const user = userEvent.setup();
+      const clickSpy = vi
+        .spyOn(HTMLAnchorElement.prototype, 'click')
+        .mockImplementation(() => undefined);
       renderAtSpaceSettings('/s/s1/settings?tab=backups');
       const tab = await screen.findByTestId('space-settings-tab-backups');
       expect(tab).toHaveTextContent(/No snapshots yet/i);
@@ -244,18 +243,8 @@ describe('SpaceSettingsScreen', () => {
       expect(
         screen.getByTestId('space-settings-backups-file-restore-hint'),
       ).toHaveTextContent(/comes back as a new space/i);
-    });
 
-    it('should create a snapshot, write a Backups row, and show it in the history', async () => {
-      await seedBasicSpace();
-      const user = userEvent.setup();
-      const clickSpy = vi
-        .spyOn(HTMLAnchorElement.prototype, 'click')
-        .mockImplementation(() => undefined);
-      renderAtSpaceSettings('/s/s1/settings?tab=backups');
-      await user.click(
-        await screen.findByTestId('space-settings-backups-snapshot'),
-      );
+      await user.click(snapshot);
       await waitFor(async () => {
         expect(await db.backups.where('scope').equals('s1').count()).toBe(1);
       });
@@ -496,7 +485,7 @@ describe('SpaceSettingsScreen', () => {
   });
 
   describe('danger zone', () => {
-    it('should render the danger tab with the delete trigger', async () => {
+    it('shows the delete trigger in a dedicated Danger group', async () => {
       await seedBasicSpace();
       renderAtSpaceSettings('/s/s1/settings?tab=danger');
       expect(
@@ -505,12 +494,6 @@ describe('SpaceSettingsScreen', () => {
       expect(
         screen.getByTestId('space-settings-danger-delete-trigger'),
       ).toHaveTextContent(/delete this space/i);
-    });
-
-    it('should live in its own nav group, not stacked with the data tabs', async () => {
-      await seedBasicSpace();
-      renderAtSpaceSettings('/s/s1/settings?tab=danger');
-      await screen.findByTestId('space-settings-tab-danger');
       expect(
         screen.queryByTestId('space-settings-tab-backups'),
       ).not.toBeInTheDocument();
@@ -537,20 +520,7 @@ describe('SpaceSettingsScreen', () => {
       expect(confirmButton).toBeEnabled();
     });
 
-    it('should cancel the delete dialog without deleting the space', async () => {
-      await seedBasicSpace();
-      const user = userEvent.setup();
-      renderAtSpaceSettings('/s/s1/settings?tab=danger');
-      await user.click(
-        await screen.findByTestId('space-settings-danger-delete-trigger'),
-      );
-      await user.click(
-        screen.getByTestId('space-settings-delete-dialog-cancel'),
-      );
-      expect(await db.spaces.get('s1')).toBeDefined();
-    });
-
-    it('should clear the typed confirmation when the dialog is reopened', async () => {
+    it('keeps the space and clears the typed confirmation after cancellation', async () => {
       await seedBasicSpace();
       const user = userEvent.setup();
       renderAtSpaceSettings('/s/s1/settings?tab=danger');
@@ -564,6 +534,7 @@ describe('SpaceSettingsScreen', () => {
       await user.click(
         screen.getByTestId('space-settings-delete-dialog-cancel'),
       );
+      expect(await db.spaces.get('s1')).toBeDefined();
       await user.click(
         await screen.findByTestId('space-settings-danger-delete-trigger'),
       );

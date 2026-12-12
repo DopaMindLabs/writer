@@ -5,8 +5,8 @@
   "sidebar": {
     "landmarkLabel": "Space",
     "navLabel": "Documenten",
-    "shared": "GEDEELD",
-    "private": "PRIVÉ · LOKAAL",
+    "shared": "Gedeeld",
+    "private": "Privé · Lokaal",
     "subtitleWithAge": "{{base}} · {{age}}",
     "ageNew": "nieuw",
     "ageDays": "{{count}}d",
@@ -30,10 +30,10 @@
     "theme": "Thema",
     "exitFocus": "Focusmodus verlaten",
     "enterFocus": "Focusmodus openen",
-    "normal": "NORMAAL",
-    "focus": "FOCUS",
-    "focusTitleNormal": "Normaal (⌘\\)",
-    "focusTitleFocus": "Focus (⌘\\)",
+    "normal": "Normaal",
+    "focus": "Focus",
+    "focusTitleNormal": "Normaal ({{shortcut}})",
+    "focusTitleFocus": "Focus ({{shortcut}})",
     "findInDoc": "Zoeken in document",
     "inspector": "Documentinspector",
     "themes": {
@@ -84,7 +84,6 @@
     "writingLabel": "Schrijven",
     "themeLabel": "Thema",
     "focusLabel": "Focusmodus",
-    "focusHint": "⌘\\",
     "floatingToolbarLabel": "Zwevende werkbalk",
     "readingWidthLabel": "Leesbreedte",
     "readingWidthHint": "Per-document maat",
@@ -102,20 +101,18 @@
       "hcLight": "HC licht",
       "hcDark": "HC donker"
     },
-    "helpKbd": "⌘?",
     "whatsNew": "Wat is er nieuw",
     "feedback": "Feedback sturen…",
     "accessibility": "Toegankelijkheid",
     "about": "Over",
     "helpLink": "helpcentrum →",
     "fullSettings": "alle instellingen →",
-    "fullSettingsKbd": "⌘,",
     "off": "Uit",
     "on": "Aan",
     "tourCheckmark": "voltooid"
   },
   "spaceMenu": {
-    "thisSpace": "DEZE SPACE",
+    "thisSpace": "Deze Space",
     "rename": "Hernoemen",
     "settings": "Instellingen",
     "backups": "Back-ups en geschiedenis",
@@ -129,18 +126,18 @@
     "expand": "Inspector uitvouwen",
     "collapse": "Inspector inklappen",
     "tabs": {
-      "outline": "OVERZICHT",
-      "info": "INFO",
-      "history": "GESCHIEDENIS",
-      "actions": "ACTIES"
+      "outline": "Overzicht",
+      "info": "Info",
+      "history": "Geschiedenis",
+      "actions": "Acties"
     },
     "outline": {
-      "title": "OVERZICHT",
-      "sectionSummary": "{{count}} SECTIES",
+      "title": "Overzicht",
+      "sectionSummary": "{{count}} secties",
       "empty": "Nog geen koppen. Voeg koppen toe aan het document om de structuur op te bouwen."
     },
     "info": {
-      "title": "INFO",
+      "title": "Info",
       "words": "Woorden",
       "characters": "Tekens",
       "updated": "Bijgewerkt",
@@ -165,8 +162,8 @@
       "unlock": "Ontgrendelen om te bewerken"
     },
     "history": {
-      "title": "VERSIES",
-      "now": "NU",
+      "title": "Versies",
+      "now": "Nu",
       "full": "volledige versiegeschiedenis →",
       "empty": "Nog geen versies. Versies worden automatisch opgeslagen terwijl je schrijft.",
       "summary": "{{count}} versie",
@@ -186,11 +183,10 @@
       "ageDays": "{{count}}d geleden"
     },
     "actions": {
-      "label": "DOCUMENTACTIES",
+      "label": "Documentacties",
       "rename": "Hernoemen",
       "move": "Verplaatsen naar sectie…",
       "export": "Dit document exporteren…",
-      "exportKbd": "⌘E",
       "print": "Afdrukken…",
       "wordCount": "Woordtelling-statistieken",
       "trash": "Naar prullenbak"

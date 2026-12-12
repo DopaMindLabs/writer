@@ -1,3 +1,5 @@
+import type { SyncKeyRing } from 'writer-sync/crypto';
+
 /**
  * Cloud-sync key management. The root secret is 32 bytes of CSPRNG output; a
  * non-extractable AES-256-GCM content key is derived from it via HKDF, and the
@@ -41,13 +43,10 @@ export interface EscrowRecord {
   fingerprint: Uint8Array;
 }
 
-/** A derived, non-extractable AES-GCM content key plus its rotation epoch. */
-export interface CloudKeyRing {
-  epoch: number;
-  contentKey: CryptoKey;
-  /** Public one-way tag of the master this ring was derived from (see
-   *  {@link EscrowRecord.fingerprint}); safe to store and compare in the clear. */
-  fingerprint: Uint8Array;
+/** Device keys for encrypted rows and pairing. Both keys are non-extractable. */
+export interface CloudKeyRing extends SyncKeyRing {
+  /** Used only for mutual key confirmation during a fresh pairing. */
+  confirmationKey: CryptoKey;
 }
 
 export class WrongPassphraseError extends Error {
@@ -121,7 +120,19 @@ export const deriveKeyRing = async (
     ['encrypt', 'decrypt'],
   );
   const fingerprint = await deriveKeyFingerprint(master);
-  return { epoch, contentKey, fingerprint };
+  const confirmationKey = await crypto.subtle.deriveKey(
+    {
+      name: 'HKDF',
+      hash: 'SHA-256',
+      salt: new ArrayBuffer(0),
+      info: asBuffer(utf8('lipsum-pairing-confirmation-v1')),
+    },
+    base,
+    { name: 'HMAC', hash: 'SHA-256', length: 256 },
+    false,
+    ['sign', 'verify'],
+  );
+  return { epoch, contentKey, confirmationKey, fingerprint };
 };
 
 /** Time PBKDF2 on this device; return the iteration count for ~1s, floored. */

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
   TrustedDeviceStatus,
   asDeviceId,
@@ -28,10 +28,6 @@ const recordFor = (
 });
 
 const store = createTrustedDeviceStore(db);
-
-beforeEach(async () => {
-  await db.trustedDevices.clear();
-});
 
 describe('trust', () => {
   it('remembers a newly paired device', async () => {

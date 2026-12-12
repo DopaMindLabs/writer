@@ -386,7 +386,21 @@ disjoint from them.
 
 ## 11. Encrypted root-secret hand-over wrapper
 
-The initiator wraps the root secret for the joiner. The wire form already exists
+A device with a key announces its public fingerprint and rotation epoch in
+`holds-root`. A mismatch ends pairing without replacing either key. When
+neither side holds a root, the higher device id creates one. Repeated requests
+share that single creation and sealing attempt.
+
+Each device must also prove possession of the installed root, including when
+both devices already have a key. Derive a separate 256-bit HMAC key with
+HKDF-SHA-256 from the root, empty salt and UTF-8 info
+`lipsum-pairing-confirmation-v1`. Send the base64 HMAC-SHA-256 in `ready.proof`.
+The input is the UTF-8 JSON array `[senderDeviceId, recipientDeviceId, epoch,
+base64(transcript)]` without whitespace. Verify the peer's direction using the
+local epoch and authenticated transcript before committing trust. Expiry or
+failed verification aborts the pairing.
+
+The device holding the root wraps it for the other device. The wire form already exists
 as `PairingRootWrapper`:
 
 ```ts

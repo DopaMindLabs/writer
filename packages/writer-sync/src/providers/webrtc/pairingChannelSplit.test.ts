@@ -50,8 +50,15 @@ const sameRealm = (encoded: Uint8Array): ArrayBuffer => {
   return buffer;
 };
 
-const rootBytes = (kind: 'holds-root' | 'needs-root' | 'ready'): ArrayBuffer =>
-  sameRealm(encodeRootTransferMessage({ v: ROOT_TRANSFER_VERSION, kind }));
+const rootBytes = (kind: 'holds-root' | 'needs-root' | 'ready'): ArrayBuffer => {
+  const v = ROOT_TRANSFER_VERSION;
+  if (kind === 'ready') {
+    return sameRealm(encodeRootTransferMessage({ v, kind, proof: 'A'.repeat(43) + '=' }));
+  }
+  return sameRealm(encodeRootTransferMessage(kind === 'needs-root'
+    ? { v, kind }
+    : { v, kind, keyId: '1:shared' }));
+};
 
 const manifestBytes = (): ArrayBuffer =>
   sameRealm(

@@ -33,7 +33,7 @@ export type ExchangePhase =
  * Always one of a fixed set — never derived from error text, which may carry
  * peer-supplied content (threat model §5.11).
  */
-export type ExchangeFailureReason = 'too-large' | 'expired' | 'trusted-key-mismatch';
+export type ExchangeFailureReason = 'too-large' | 'expired' | 'trusted-key-mismatch' | 'key-confirmation-failed';
 
 export interface PairingExchangeState {
   phase: ExchangePhase;
@@ -76,6 +76,7 @@ export type PairingExchangeAction =
 const NAMED_FAILURES: Partial<Record<PairingErrorCode, ExchangeFailureReason>> = {
   [PairingErrorCode.OversizedPayload]: 'too-large',
   [PairingErrorCode.Expired]: 'expired',
+  [PairingErrorCode.KeyConfirmationFailed]: 'key-confirmation-failed',
   [PairingErrorCode.TrustedKeyMismatch]: 'trusted-key-mismatch',
 };
 

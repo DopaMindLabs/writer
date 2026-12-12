@@ -1,4 +1,5 @@
 import type { PairingRootWrapper } from '../crypto/keyVault.types';
+import { PairingError, PairingErrorCode } from './pairing.types';
 import { ROOT_TRANSFER_VERSION, type RootTransferMessage } from './rootTransferMessage';
 
 /**
@@ -22,8 +23,11 @@ export interface SealedRoot {
 }
 
 export interface RootTransferPorts {
-  /** Whether this device already holds key material. */
-  holdsRoot: () => boolean;
+  /** Public identifier of the held key and epoch, absent until installation. */
+  heldKeyId: () => string | null;
+  /** Confirm possession of the installed root for this session and direction. */
+  proveKey: () => Promise<string>;
+  verifyKey: (proof: string) => Promise<boolean>;
   /**
    * Whether this is the device to mint the root secret when neither holds one.
    *
@@ -65,12 +69,9 @@ export interface RootTransfer {
 interface Announcer {
   start: () => void;
   /** Change what is being repeated, and say it now. */
-  say: (refrain: Refrain) => void;
+  ready: (proof: string) => void;
   stop: () => void;
 }
-
-/** What this device is saying while it waits for the peer to catch up. */
-type Refrain = 'state' | 'ready';
 
 /** Says the same thing, again and again, until told to stop. */
 const createAnnouncer = (ports: RootTransferPorts): Announcer => {
@@ -81,17 +82,19 @@ const createAnnouncer = (ports: RootTransferPorts): Announcer => {
       clearTimeout(handle as ReturnType<typeof setTimeout>);
     });
   let handle: unknown = null;
-  let saying: Refrain = 'state';
+  let proof: string | null = null;
 
   const announce = (): void => {
-    if (saying === 'ready') {
-      ports.send({ v: ROOT_TRANSFER_VERSION, kind: 'ready' });
+    if (proof !== null) {
+      ports.send({ v: ROOT_TRANSFER_VERSION, kind: 'ready', proof });
       return;
     }
-    ports.send({
-      v: ROOT_TRANSFER_VERSION,
-      kind: ports.holdsRoot() ? 'holds-root' : 'needs-root',
-    });
+    const keyId = ports.heldKeyId();
+    if (keyId === null) {
+      ports.send({ v: ROOT_TRANSFER_VERSION, kind: 'needs-root' });
+      return;
+    }
+    ports.send({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root', keyId });
   };
 
   const stop = (): void => {
@@ -99,20 +102,17 @@ const createAnnouncer = (ports: RootTransferPorts): Announcer => {
     handle = null;
   };
 
+  // The send can synchronously close the channel. Arm the next timer first
+  // so stop() can always cancel it, including on the initial announcement.
   const repeat = (): void => {
-    handle = setTimer(() => {
-      announce();
-      repeat();
-    }, ANNOUNCE_INTERVAL_MILLIS);
+    handle = setTimer(repeat, ANNOUNCE_INTERVAL_MILLIS);
+    announce();
   };
 
   return {
-    start: () => {
-      announce();
-      repeat();
-    },
-    say: (refrain: Refrain) => {
-      saying = refrain;
+    start: repeat,
+    ready: (tag) => {
+      proof = tag;
       announce();
     },
     stop,
@@ -123,7 +123,7 @@ interface TransferState {
   started: boolean;
   peerNeedsRoot: boolean;
   /** The peer has said it has nothing further to say about keys. */
-  peerReady: boolean;
+  peerReady: string | null;
   /** What happened here, once it has; the exchange still awaits the peer. */
   outcome: RootTransferOutcome | null;
 }
@@ -131,63 +131,60 @@ interface TransferState {
 /** What one side of the exchange needs in order to answer a message. */
 interface TransferContext {
   ports: RootTransferPorts;
-  announcer: Announcer;
-  settle: (result: RootTransferOutcome) => void;
-  attempt: (work: () => Promise<void>, result: RootTransferOutcome) => Promise<void>;
+  attempt: (work: (() => Promise<void>) | null, result: RootTransferOutcome) => Promise<void>;
   sealForPeer: () => Promise<void>;
   /** Mint the root secret, then hand it straight to the peer that has none. */
   mintAndSeal: () => Promise<void>;
   /** Leave the conversation, but only once both ends have finished it. */
-  finishTogether: () => void;
+  finishTogether: () => Promise<void>;
   /** Mutable because these facts arrive from opposite directions in time. */
   state: TransferState;
 }
 
-/**
- * The peer has nothing further to say about keys.
- *
- * A peer that is ready has stopped saying what it holds — the two refrains
- * replace each other, so a device that missed the earlier ones would never
- * learn there was nothing to move, and would wait out a deadline over a
- * conversation both ends had in fact finished. It never asked for a root and
- * this device has one, so there is nothing either of them needs.
- */
-const takePeerReady = (context: TransferContext): void => {
-  const { ports, settle, state } = context;
-  state.peerReady = true;
-  if (state.outcome === null && ports.holdsRoot() && !state.peerNeedsRoot) {
-    settle('not-needed');
-    return;
+const takePeerReady = async (context: TransferContext, proof: string): Promise<void> => {
+  const { ports, state } = context;
+  // A peer can finish while this device is still installing the wrapper.
+  // Verify its proof only after our own key has been installed.
+  state.peerReady = proof;
+  if (state.outcome === null && ports.heldKeyId() !== null && !state.peerNeedsRoot) {
+    await context.attempt(null, 'not-needed');
+  } else {
+    await context.finishTogether();
   }
-  context.finishTogether();
 };
 
 const receiveMessage = async (
   context: TransferContext,
   message: RootTransferMessage,
 ): Promise<void> => {
-  const { ports, settle, attempt, sealForPeer, state } = context;
+  const { ports, attempt, sealForPeer, state } = context;
   if (message.kind === 'needs-root') {
     // A peer that confirmed first announced into a channel nobody was reading
     // yet. Remembering the request is what lets this device answer its repeat —
     // or answer at once, if it has since started.
     state.peerNeedsRoot = true;
     if (!state.started) return;
-    if (!ports.holdsRoot() && ports.mintsFirst()) await context.mintAndSeal();
-    else if (ports.holdsRoot()) await sealForPeer();
+    if (ports.heldKeyId() === null && ports.mintsFirst()) await context.mintAndSeal();
+    else if (ports.heldKeyId() !== null) await sealForPeer();
     return;
   }
   if (message.kind === 'ready') {
-    takePeerReady(context);
+    await takePeerReady(context, message.proof);
     return;
   }
   if (message.kind === 'holds-root') {
-    if (ports.holdsRoot()) settle('not-needed');
+    const local = ports.heldKeyId();
+    if (local === null) return;
+    if (local !== message.keyId) {
+      ports.onError?.(new PairingError(PairingErrorCode.KeyConfirmationFailed));
+      return;
+    }
+    await attempt(null, 'not-needed');
     return;
   }
   // An unasked-for root is refused: this device's rows are sealed under the key
   // it already has, and replacing it would orphan every one of them.
-  if (ports.holdsRoot()) return;
+  if (ports.heldKeyId() !== null) return;
   await attempt(
     () => ports.acceptWrapper({ wrapper: message.wrapper, epoch: message.epoch }),
     'received',
@@ -202,70 +199,69 @@ const createActions = (
   resolve: (outcome: RootTransferOutcome) => void,
 ) => {
   let finished = false;
+  const stopped = (): boolean => finished;
 
   /**
    * Hand the channel on, once neither end is still listening for keys. Sync
    * follows here with a decoder of its own, and a message sent to a device still
    * reading for keys is swallowed rather than repeated.
    */
-  const finishTogether = (): void => {
-    const result = state.outcome;
-    if (finished || result === null || !state.peerReady) return;
+  const stop = (): void => {
     finished = true;
     announcer.stop();
-    resolve(result);
   };
 
-  const settle = (result: RootTransferOutcome): void => {
-    if (finished || state.outcome !== null) return;
-    state.outcome = result;
-    // Nothing further to say about keys — but keep saying *that* until the peer
-    // agrees, so neither device leaves the conversation alone.
-    announcer.say('ready');
-    finishTogether();
+  const finishTogether = async (): Promise<void> => {
+    const result = state.outcome;
+    if (finished || result === null || state.peerReady === null) return;
+    stop();
+    try {
+      if (!await ports.verifyKey(state.peerReady)) {
+        throw new PairingError(PairingErrorCode.KeyConfirmationFailed);
+      }
+      resolve(result);
+    } catch (error) {
+      ports.onError?.(error);
+    }
   };
 
+  let busy = false;
   const attempt = async (
-    work: () => Promise<void>,
+    work: (() => Promise<void>) | null,
     result: RootTransferOutcome,
   ): Promise<void> => {
-    if (finished || state.outcome !== null) return;
+    if (busy || stopped() || state.outcome !== null) return;
+    busy = true;
     try {
-      await work();
-      settle(result);
+      await work?.();
+      const proof = await ports.proveKey();
+      if (stopped()) return;
+      state.outcome = result;
+      announcer.ready(proof);
+      await finishTogether();
     } catch (error) {
       ports.onError?.(error);
+    } finally {
+      busy = false;
     }
   };
 
-  const sealForPeer = (): Promise<void> =>
+  const sendRoot = async (): Promise<void> => {
+    const sealed = await ports.wrapForPeer();
+    if (!stopped()) ports.send({ v: ROOT_TRANSFER_VERSION, kind: 'root', ...sealed });
+  };
+
+  const sealForPeer = (): Promise<void> => attempt(sendRoot, 'sent');
+
+  // Hold the same guard through both stages. A retry after sealing failed
+  // finds the stored root and takes the send-only path.
+  const mintAndSeal = (): Promise<void> =>
     attempt(async () => {
-      const sealed = await ports.wrapForPeer();
-      ports.send({
-        v: ROOT_TRANSFER_VERSION,
-        kind: 'root',
-        wrapper: sealed.wrapper,
-        epoch: sealed.epoch,
-      });
+      await ports.createRoot();
+      await sendRoot();
     }, 'sent');
 
-  /**
-   * Mint the root secret, then hand it straight on. Minting is not wrapped in
-   * `attempt`: it is a step towards sending rather than an outcome of its own,
-   * and a device that created a root but failed to seal it must keep what it
-   * created — it is now the only copy.
-   */
-  const mintAndSeal = async (): Promise<void> => {
-    try {
-      await ports.createRoot();
-    } catch (error) {
-      ports.onError?.(error);
-      return;
-    }
-    await sealForPeer();
-  };
-
-  return { settle, attempt, sealForPeer, mintAndSeal, finishTogether };
+  return { stop, attempt, sealForPeer, mintAndSeal, finishTogether };
 };
 
 export const startRootTransfer = (ports: RootTransferPorts): RootTransfer => {
@@ -273,7 +269,7 @@ export const startRootTransfer = (ports: RootTransferPorts): RootTransfer => {
   const state: TransferState = {
     started: false,
     peerNeedsRoot: false,
-    peerReady: false,
+    peerReady: null,
     outcome: null,
   };
   let resolveOutcome: ((outcome: RootTransferOutcome) => void) | null = null;
@@ -284,18 +280,18 @@ export const startRootTransfer = (ports: RootTransferPorts): RootTransfer => {
   const actions = createActions(ports, announcer, state, (result) => {
     resolveOutcome?.(result);
   });
-  const context: TransferContext = { ports, announcer, state, ...actions };
+  const context: TransferContext = { ports, state, ...actions };
 
   return {
     start: () => {
       state.started = true;
       announcer.start();
       if (!state.peerNeedsRoot) return;
-      if (ports.holdsRoot()) void actions.sealForPeer();
+      if (ports.heldKeyId() !== null) void actions.sealForPeer();
       else if (ports.mintsFirst()) void actions.mintAndSeal();
     },
     receive: (message) => receiveMessage(context, message),
     settled: () => outcome,
-    stop: announcer.stop,
+    stop: actions.stop,
   };
 };

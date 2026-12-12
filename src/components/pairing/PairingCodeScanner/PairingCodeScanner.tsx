@@ -52,7 +52,10 @@ export const PairingCodeScanner = ({
       const next = collector.current.accept(symbol);
       setProblem(null);
       setProgress(next);
-      if (next.text !== null) onPayload(next.text);
+      if (next.text !== null) {
+        collector.current = createQrPartCollector();
+        onPayload(next.text);
+      }
     } catch (error) {
       setProblem(problemKey(error));
     }

@@ -98,7 +98,7 @@ describe('restoreSpaceArchive', () => {
     expect(comparable(await readSpaceSnapshot('s1'))).toEqual(comparable(before));
   });
 
-  it('restores every table to the archived state, byte-for-byte', async () => {
+  it('restores archived content with fresh mutation IDs for replication', async () => {
     const before = await readSpaceSnapshot('s1');
     const blob = await buildSpaceArchive(before, WHEN);
 
@@ -109,19 +109,10 @@ describe('restoreSpaceArchive', () => {
     expect(comparable(after)).toEqual(comparable(before));
     expect(await after.attachments[0].blob.text()).toBe(ATTACHMENT_BYTES);
     expect(await db.citations.get('cit-extra')).toBeUndefined();
-  });
-
-  it('remints every restored row so the restore replicates to other devices', async () => {
-    const before = await readSpaceSnapshot('s1');
-    const blob = await buildSpaceArchive(before, WHEN);
-
-    await mutateSpace();
-    await restoreSpaceArchive('s1', await parseSpaceArchive(blob));
 
     // Re-putting the archived mutation ids would be journalled as operations
     // the other devices have already accepted: they would discard the restored
     // rows as replays and keep the deletions that preceded them.
-    const after = await readSpaceSnapshot('s1');
     expect(after.space.mutationId).not.toBe(before.space.mutationId);
     for (const note of after.notes) {
       const archived = before.notes.find((candidate) => candidate.id === note.id);

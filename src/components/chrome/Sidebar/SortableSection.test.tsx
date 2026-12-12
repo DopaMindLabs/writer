@@ -51,76 +51,33 @@ const renderSection = (
   );
 
 describe('SortableSection', () => {
-  it('renders the section wrapper without a dragging marker when idle', () => {
+  it('shows the section and its documents without a drag marker while idle', () => {
     renderSection();
     expect(
       screen.getByTestId('sidebar-section-sec1-sortable'),
     ).not.toHaveAttribute('data-dragging');
-  });
-
-  it('renders its section header and documents', () => {
-    renderSection();
     expect(screen.getByTestId('sidebar-section-sec1-label')).toHaveTextContent(
       'Drafts',
     );
     expect(screen.getByTestId('sidebar-doc-d1')).toHaveTextContent('Sample Doc');
   });
 
-  it('wires the header as a drag surface when management is enabled', () => {
-    renderSection({ canManage: true });
-    expect(screen.getByTestId('sidebar-section-sec1-header')).toHaveClass(
-      'cursor-grab',
+  it.each([
+    { label: 'Drafts', canManage: true, draggable: true, droppable: true },
+    { label: 'Workshop', canManage: true, draggable: false, droppable: true },
+    { label: 'Drafts', canManage: false, draggable: false, droppable: false },
+  ])('sets drag and drop permissions for $label with canManage=$canManage', ({
+    label, canManage, draggable, droppable,
+  }) => {
+    renderSection({ sec: { ...sampleSection, label }, canManage });
+
+    const header = screen.getByTestId('sidebar-section-sec1-header');
+    expect(header.classList.contains('cursor-grab')).toBe(draggable);
+    expect(useSortableSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: sampleSection.id,
+        disabled: { draggable: !draggable, droppable: !droppable },
+      }),
     );
-  });
-
-  it('does not wire a drag surface when management is disabled', () => {
-    renderSection({ canManage: false });
-    expect(
-      screen.getByTestId('sidebar-section-sec1-header'),
-    ).not.toHaveClass('cursor-grab');
-  });
-
-  it('never wires a drag surface for the reserved Workshop section', () => {
-    renderSection({
-      canManage: true,
-      sec: { ...sampleSection, label: 'Workshop' },
-    });
-    expect(
-      screen.getByTestId('sidebar-section-sec1-header'),
-    ).not.toHaveClass('cursor-grab');
-  });
-
-  describe('sortable enablement', () => {
-    beforeEach(() => { useSortableSpy.mockClear(); });
-
-    it('is draggable and droppable for an ordinary manageable section', () => {
-      renderSection({ canManage: true });
-      expect(useSortableSpy).toHaveBeenCalledWith(
-        expect.objectContaining({
-          disabled: { draggable: false, droppable: false },
-        }),
-      );
-    });
-
-    it('keeps the Workshop droppable while never draggable', () => {
-      renderSection({
-        canManage: true,
-        sec: { ...sampleSection, label: 'Workshop' },
-      });
-      expect(useSortableSpy).toHaveBeenCalledWith(
-        expect.objectContaining({
-          disabled: { draggable: true, droppable: false },
-        }),
-      );
-    });
-
-    it('is neither draggable nor droppable when the template is locked', () => {
-      renderSection({ canManage: false });
-      expect(useSortableSpy).toHaveBeenCalledWith(
-        expect.objectContaining({
-          disabled: { draggable: true, droppable: true },
-        }),
-      );
-    });
   });
 });

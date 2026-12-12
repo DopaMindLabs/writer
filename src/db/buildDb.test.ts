@@ -21,7 +21,8 @@ const CLOUD_URL = 'https://spike.dexie.cloud';
 const UNSYNCED = [
   'settings', 'backups', 'syncs', 'syncConfigs',
   'docInspectorConfigs', 'meta', 'docUpdates', 'media', 'pdfAnnotations',
-  'syncInbox', 'syncTombstones', 'syncProviderBindings', 'trustedDevices',
+  'syncInbox', 'syncTombstones', 'syncProviderBindings', 'syncScopeRebindings', 'syncPendingHistory',
+  'trustedDevices',
   'spaces', 'sections', 'docs', 'notes', 'noteAttachments',
   'citations', 'connections', 'palettes', 'annotations', 'revisions',
 ];
@@ -99,6 +100,7 @@ describe('buildDb — cloud activation gates', () => {
     const names = db.tables.map((t) => t.name);
     expect(names).not.toContain('cloudCrypto');
     expect(names).not.toContain('cloudDevices');
+    expect(names).not.toContain('accountDeviceIdentities');
     expect(names).not.toContain('$docs_mutations');
     expect((db as { cloud?: unknown }).cloud).toBeUndefined();
     await db.delete();
@@ -147,10 +149,16 @@ describe('buildDb — cloud activation gates', () => {
     expect(names).toContain('cloudCrypto');
     // The device registry for the two-device beta limit syncs alongside it.
     expect(names).toContain('cloudDevices');
+    // The account device identity registry replicates as encrypted control data.
+    expect(names).toContain('accountDeviceIdentities');
     // The addon is active: it created the per-table mutation queues.
     expect(names).toContain('$docs_mutations');
-    expect((db as { cloud: { options: { unsyncedTables: string[] } } }).cloud.options
-      .unsyncedTables).toEqual(UNSYNCED);
+    const unsynced = (db as { cloud: { options: { unsyncedTables: string[] } } }).cloud
+      .options.unsyncedTables;
+    expect(unsynced).toEqual(UNSYNCED);
+    // Row-envelope encryption must not imply exclusion: the directly replicated
+    // encrypted registry stays synced.
+    expect(unsynced).not.toContain('accountDeviceIdentities');
 
     await db.delete();
   });
@@ -178,6 +186,25 @@ describe('buildDb — cloud activation gates', () => {
     expect(raw?.title).toBeUndefined();
 
     await db.delete();
+  });
+
+  it('keeps the local author and writing when enabling cloud after pairing', async () => {
+    const name = 'gate-pair-then-cloud';
+    const local = buildDb(name);
+    await local.meta.put({ key: 'profile', value: { authorId: 'original' } });
+    await local.table('docs').put({ id: 'keep', spaceId: 's', sectionId: 'x', updatedAt: 1 });
+    local.close();
+    enableCloud();
+    const enabled = buildDb(name);
+    try {
+      await enabled.open();
+      expect(enabled.name).toBe(name);
+      expect((await enabled.meta.get('profile'))?.value).toEqual({ authorId: 'original' });
+      expect((await enabled.docs.get('keep'))?.id).toBe('keep');
+      expect(await enabled.cloudCrypto.count()).toBe(0);
+    } finally {
+      await enabled.delete();
+    }
   });
 
   it('opting out (flag off) stays on the cloud schema and keeps rows', async () => {

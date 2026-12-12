@@ -90,28 +90,17 @@ const seedSpace = async (spaceId: string) => {
 
 describe('deleteSpaceCascade', () => {
   beforeEach(async () => {
-    await Promise.all(db.tables.map((table) => table.clear()));
     await seedSpace('s1');
     await seedSpace('s2');
   });
 
-  it('removes the space with its docs', async () => {
+  it('removes the selected space and its writing', async () => {
     await deleteSpaceCascade('s1');
 
     expect(await db.spaces.get('s1')).toBeUndefined();
     expect(await db.docs.get('doc-s1')).toBeUndefined();
-  });
-
-  it('purges the deleted space’s note attachments and doc revisions', async () => {
-    await deleteSpaceCascade('s1');
-
     expect(await db.noteAttachments.get('att-s1')).toBeUndefined();
     expect(await db.revisions.get('rev-s1')).toBeUndefined();
-  });
-
-  it('clears the deleted space’s CRDT log and seed markers', async () => {
-    await deleteSpaceCascade('s1');
-
     expect(await db.docUpdates.where('docId').equals('doc-s1').count()).toBe(0);
     expect(await db.meta.get(collabSeedKey('doc-s1'))).toBeUndefined();
     expect(await db.meta.get(docBodyBaselineKey('doc-s1'))).toBeUndefined();

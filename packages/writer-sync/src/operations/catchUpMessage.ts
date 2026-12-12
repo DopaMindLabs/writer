@@ -215,6 +215,7 @@ const decodeRequest = (value: unknown): CatchUpRequest => {
   return {
     accessScopeId: requireText(raw, 'accessScopeId'),
     originDeviceId: asDeviceId(requireText(raw, 'originDeviceId')),
+    seenCount: raw.seenCount === undefined ? undefined : requireCount(raw, 'seenCount'),
     after:
       raw.after === undefined || raw.after === null
         ? undefined

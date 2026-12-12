@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import dexieCloud from 'dexie-cloud-addon';
 import type { SyncState, UserLogin } from 'dexie-cloud-addon';
+import { deviceKeyVault } from './crypto/deviceKeyVault';
+import { currentPrincipal } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { LoremDB } from '@/db/LoremDB';
 import type { CloudObservable } from './cloudObservable';
 import { createEncryptionMiddleware } from './crypto/middleware';
@@ -10,6 +12,7 @@ import {
   clearPendingEscrow,
   savePendingEscrow,
   saveDeviceKeyRing,
+  loadDeviceKeyRing,
   loadPendingEscrow,
   onDeviceKeyRingChange,
 } from './crypto/keyStore';
@@ -97,6 +100,27 @@ describe('hasLocalSyncedData', () => {
 });
 
 describe('reconcileEscrow', () => {
+  it('protects the existing paired root when setting a first cloud passphrase', async () => {
+    const root = generateRootSecret();
+    const ring = await deriveKeyRing(root, 2);
+    await deviceKeyVault.storeRootSecret(root, await currentPrincipal());
+    await saveDeviceKeyRing({ accountId: null, pairingOnly: true, ring });
+    await loadDeviceKeyRing();
+    expect(deviceKeyProvider.pairingOnly()).toBe(true);
+    expect(await reconcileEscrow(db, () => true, 'acct-a')).toBe('deferred');
+    expect(Array.from(deviceKeyProvider.current()?.fingerprint ?? [])).toEqual(Array.from(ring.fingerprint));
+    expect(await deviceKeyVault.hasRootSecret()).toBe(true);
+    expect(keylessLockState.current()).toBe(true);
+
+    await createCloudEncryption('pw', db, () => 'acct-a');
+    expect(await reconcileEscrow(db, () => true, 'acct-a')).toBe('published');
+    const [escrow] = await db.cloudCrypto.toArray();
+    expect(Array.from(escrow.fingerprint)).toEqual(Array.from(ring.fingerprint));
+    expect(escrow.epoch).toBe(2);
+    expect(deviceKeyProvider.current()?.epoch).toBe(2);
+    expect(keylessLockState.current()).toBe(false);
+  });
+
   it('publishes the device escrow when the account has none and the pull is complete', async () => {
     await createCloudEncryption('pw', db);
     expect(await db.cloudCrypto.toArray()).toHaveLength(0);
@@ -285,6 +309,52 @@ describe('startEscrowReconciler', () => {
     user.emit({ userId: 'u1', isLoggedIn: true }); // same identity, no re-run
     await flush();
     expect(run).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the key when the user observable has not resolved a login yet', async () => {
+    // Every boot the addon publishes its user subject before it has restored
+    // the persisted login, so the first emission reads as signed-out. Treating
+    // that as an account switch deleted the device's key ring on every page
+    // load: the user unlocked, navigated, and was locked out again — observed
+    // on the live beta database, where the keystore row was gone and the panel
+    // reported "signed in without an encryption key".
+    const sync = syncStub();
+    const user = userStub();
+    const ring = await deriveKeyRing(generateRootSecret(), 1);
+    await saveDeviceKeyRing({ accountId: 'u1', ring });
+
+    startEscrowReconciler(sync.observable, asUserObservable(user), () =>
+      Promise.resolve(),
+    );
+    user.emit(undefined); // boot: no user resolved yet
+    await flush();
+
+    expect(deviceKeyProvider.current()).not.toBeNull();
+    expect(await loadDeviceKeyRing()).not.toBeNull();
+
+    // The real login then arrives and the key is still there to unlock with.
+    user.emit({ userId: 'u1', isLoggedIn: true });
+    await flush();
+    expect(deviceKeyProvider.current()).not.toBeNull();
+  });
+
+  it('discards key material bound to a different signed-in account', async () => {
+    const sync = syncStub();
+    const user = userStub();
+    const ring = await deriveKeyRing(generateRootSecret(), 1);
+    await saveDeviceKeyRing({ accountId: 'u1', ring });
+
+    startEscrowReconciler(sync.observable, asUserObservable(user), () =>
+      Promise.resolve(),
+    );
+    // A concrete *other* account: material minted for u1 must never seal u2's.
+    user.emit({ userId: 'u2', isLoggedIn: true });
+    await flush();
+
+    expect(deviceKeyProvider.current()).toBeNull();
+    await vi.waitFor(async () => {
+      expect(await loadDeviceKeyRing()).toBeNull();
+    });
   });
 
   it('serialises overlapping runs and reruns once for triggers during a run', async () => {

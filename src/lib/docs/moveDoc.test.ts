@@ -21,7 +21,6 @@ const sectionOf = async (id: string) => (await db.docs.get(id))?.sectionId;
 
 describe('moveDoc', () => {
   beforeEach(async () => {
-    await Promise.all(db.tables.map((t) => t.clear()));
     await putDoc('a', 'sec1', 0);
     await putDoc('b', 'sec1', 1);
     await putDoc('c', 'sec1', 2);

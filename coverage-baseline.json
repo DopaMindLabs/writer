@@ -1,9 +1,9 @@
 {
   "cap": 100,
   "e2e": {
-    "lines": 92,
-    "statements": 82,
-    "functions": 88,
-    "branches": 75
+    "lines": 92.1,
+    "statements": 85,
+    "functions": 88.8,
+    "branches": 77
   }
 }
