@@ -17,8 +17,8 @@ interface BootFailureWindow {
  * error is an implementation detail — the reset the screen offers reopens the
  * same database, and the spec turns the switch off for that.
  */
-const breakAppDbOpen = (page: Page): Promise<void> =>
-  page.addInitScript(
+const breakAppDbOpen = async (page: Page): Promise<void> => {
+  await page.addInitScript(
     ({ message }) => {
       const original = indexedDB.open.bind(indexedDB);
       (window as unknown as BootFailureWindow).__e2eBreakAppDb = true;
@@ -34,6 +34,7 @@ const breakAppDbOpen = (page: Page): Promise<void> =>
     },
     { message: BOOT_FAILURE_MESSAGE },
   );
+};
 
 const repairAppDbOpen = (page: Page): Promise<void> =>
   page.evaluate(() => {

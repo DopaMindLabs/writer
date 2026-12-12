@@ -156,8 +156,8 @@ const TOURS_STORAGE_KEY = 'lipsum-tours';
 const ALL_TOUR_IDS = ['welcome', 'writer', 'citations', 'brainspace'];
 
 /** Mark every guided tour seen, before the page this belongs to navigates. */
-export const completeTours = (page: Page): Promise<void> =>
-  page.addInitScript(
+export const completeTours = async (page: Page): Promise<void> => {
+  await page.addInitScript(
     ({ key, ids }) => {
       try {
         localStorage.setItem(key, JSON.stringify({ version: 1, completed: ids }));
@@ -167,6 +167,7 @@ export const completeTours = (page: Page): Promise<void> =>
     },
     { key: TOURS_STORAGE_KEY, ids: ALL_TOUR_IDS },
   );
+};
 
 /**
  * `vercel.json`'s CSP only applies to a real Vercel deployment, never to the

@@ -1,6 +1,6 @@
 import { operationReceipt } from './operationReceipt';
 import type { LoremDB } from '@/db/LoremDB';
-import type { SyncKeyRing } from 'writer-sync/crypto';
+import type { ScopeKeyResolver, SyncKeyRing } from 'writer-sync/crypto';
 import { assertAcceptableRemoteTime, compareTimestamps } from 'writer-sync/core';
 import { compareOperations, supersedes } from 'writer-sync/operations';
 import { verifyFrame } from 'writer-sync/operations';
@@ -57,12 +57,14 @@ interface ConflictContext {
 
 /** Only attachments can lose their ciphertext before the winning put lands.
  * Check the signature outside the IndexedDB transaction. */
-const pendingWinner = async (
-  db: LoremDB,
-  frame: EncryptedSyncFrame,
-  verifySignature: FrameVerifier,
-  ring: SyncKeyRing,
-): Promise<EncryptedSyncFrame | undefined> => {
+const pendingWinner = async (options: {
+  db: LoremDB;
+  frame: EncryptedSyncFrame;
+  verifySignature: FrameVerifier;
+  ring: SyncKeyRing;
+  resolver?: ScopeKeyResolver;
+}): Promise<EncryptedSyncFrame | undefined> => {
+  const { db, frame, verifySignature, ring, resolver } = options;
   if (!chunkedBlobFieldFor(frame.entityTable)) return undefined;
   const rows = await db.syncOperations.where('[entityTable+entityId]')
     .equals([frame.entityTable, frame.entityId]).toArray();
@@ -71,8 +73,17 @@ const pendingWinner = async (
     if (candidate.kind !== 'put') continue;
     const verified = await admittedFrame({ db, candidate, verifySignature });
     if (!verified) continue;
+    // A move seals the replacement in its destination scope. The source
+    // withdrawal's key need not be able to open that newer attachment.
+    const candidateRing = resolver && verified.accessScopeId !== frame.accessScopeId
+      ? resolver.keyFor({
+        accessScopeId: verified.accessScopeId, table: verified.entityTable,
+        primaryKey: verified.entityId, operation: 'read',
+      })
+      : ring;
+    if (!candidateRing) continue;
     try {
-      await openJournalledPut(ring, verified);
+      await openJournalledPut(candidateRing, verified);
       return verified;
     } catch {
       // An inconsistent or unreadable put cannot supersede a usable image.
@@ -227,6 +238,8 @@ export const applyInboundFrame = async (options: {
   db: LoremDB;
   frame: unknown;
   ring: SyncKeyRing;
+  /** Required when attachments in other scopes use distinct keys. */
+  resolver?: ScopeKeyResolver;
   /**
    * Who this device is willing to accept an operation from. Required rather
    * than defaulted: an ingestion path that forgot it would apply whatever a
@@ -255,7 +268,7 @@ export const applyInboundFrame = async (options: {
   const opened =
     frame.kind === 'put' ? await openJournalledPut(ring, frame) : null;
 
-  const pending = await pendingWinner(db, frame, options.verifySignature, ring);
+  const pending = await pendingWinner({ ...options, frame });
   const commit = async (skipLosing: boolean): Promise<MaterialiseResult> =>
     commitFrame({
       db, frame, table, pending,

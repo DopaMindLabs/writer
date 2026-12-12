@@ -377,7 +377,7 @@ describe('a moved attachment on the devices that sync it', () => {
   const verifySignature = (candidate: EncryptedSyncFrame) =>
     verifyFrameSignature(keys.publicKey, candidate);
   const applyOn = (target: LoremDB, frame: EncryptedSyncFrame) => applyInboundFrame({
-    db: target, frame, ring: rings.get(frame.accessScopeId)!, verifySignature,
+    db: target, frame, ring: rings.get(frame.accessScopeId)!, resolver, verifySignature,
   });
 
   /**

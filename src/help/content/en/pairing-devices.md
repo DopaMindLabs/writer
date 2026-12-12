@@ -67,6 +67,8 @@ a device is away catch up the next time the devices connect.
 
 Large imports and images may take longer to arrive. Keep both devices connected
 while they transfer. You can keep writing while earlier images catch up.
+If you moved an image between spaces while offline, look for it in the new
+space once both devices have caught up.
 
 Closing or reloading the paired tab ends the connection. If a device disconnects,
 select **Dismiss** to close the notice and keep writing, or **Open device sync**

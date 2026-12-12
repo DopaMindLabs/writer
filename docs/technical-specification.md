@@ -867,6 +867,12 @@ wired into the app.
   **Reconnect**, a fresh exchange — the transport is gone and no channel remains
   to renegotiate over. The trust record persists and both devices already hold
   the root secret, so **no second key handover** occurs.
+- **What a device has seen.** A catch-up summary counts each operation once.
+  A saved receipt still counts after compaction. A journal entry without a
+  receipt must pass the same checks as an incoming edit, including matching
+  the decrypted row to its signed metadata. A rejected edit cannot advance
+  the summary and hide a valid earlier change. When an image moves between
+  spaces, the receiver checks its replacement with the destination space's key.
 - **What a device may ask for.** A peer's manifest is filtered by whether this
   device *could decrypt* a scope, which is not the same question as which scopes
   it already holds. Stage 1 derives one content key for every scope, so a device
