@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useReducer } from 'react';
-import { PairingState, type PairingSession } from 'writer-sync/pairing';
+import { PairingError, PairingState, type PairingSession } from 'writer-sync/pairing';
 import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
 import type { PeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUp';
 import {
@@ -62,8 +62,10 @@ const handOverSession = async (options: {
   const { catchUp, opened, onExpired } = options;
   const peer = opened?.adapter.parameters();
   if (catchUp === null || !opened || !peer) throw new Error('Pairing session unavailable');
-  let settleTrust: (trusted: boolean) => void = () => undefined;
-  const trusted = new Promise<boolean>((resolve) => { settleTrust = resolve; });
+  let settleTrust: (trusted: boolean, failure?: PairingError) => void = () => undefined;
+  const trusted = new Promise<boolean | PairingError>((resolve) => {
+    settleTrust = (saved, failure) => { resolve(failure ?? saved); };
+  });
   await catchUp.adopt({
     onTrustSettled: settleTrust,
     session: opened.session,
@@ -84,7 +86,9 @@ const handOverSession = async (options: {
       },
     },
   });
-  if (!(await trusted)) throw new Error('Pairing did not establish trust');
+  const result = await trusted;
+  if (result instanceof PairingError) throw result;
+  if (!result) throw new Error('Pairing did not establish trust');
   return true;
 };
 

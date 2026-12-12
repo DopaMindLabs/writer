@@ -81,7 +81,7 @@ export interface AdoptedPeer {
    */
   secretHandover?: SecretHandoverSession;
   /** A fresh pairing succeeds only after the registry write commits. */
-  onTrustSettled?: (trusted: boolean) => void;
+  onTrustSettled?: (trusted: boolean, failure?: PairingError) => void;
 }
 
 export interface PeerCatchUp {
@@ -348,8 +348,8 @@ const exchangeOverFor =
   };
 
 /** Let a pairing go without a trace, because it left none to clear up. */
-const discard = (runtime: PeerRuntime, peer: AdoptedPeer): void => {
-  peer.onTrustSettled?.(false);
+const discard = (runtime: PeerRuntime, peer: AdoptedPeer, failure?: unknown): void => {
+  peer.onTrustSettled?.(false, failure instanceof PairingError ? failure : undefined);
   runtime.sessions.delete(peer.session);
   peerSessions.remove(peer.session);
   peer.session.close();
@@ -429,7 +429,7 @@ const adoptPeer = async (runtime: PeerRuntime, peer: AdoptedPeer): Promise<void>
         appLogger.warn('a pairing ended without the root moving', {
           status: outcome.status,
         });
-        discard(runtime, peer);
+        discard(runtime, peer, outcome.status === 'failed' ? outcome.error : undefined);
       },
     });
   });

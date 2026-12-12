@@ -183,14 +183,7 @@ export interface SecretHandoverSession {
   onExpired?: () => void;
 }
 
-/**
- * How long to wait before syncing anyway.
- *
- * A peer that never announces is one this device cannot help and cannot be
- * helped by — an interrupted confirmation, or a build that does not speak this
- * protocol. Waiting forever would leave a confirmed pairing that never syncs at
- * all, which is worse than syncing whatever both ends can already read.
- */
+/** A silent peer cannot confirm its key. End the pairing without saving trust. */
 export const TRANSFER_DEADLINE_MILLIS = 10_000;
 
 /** Distinguishes completed transfer from every terminal interruption. */
@@ -223,6 +216,17 @@ const outcomeFor = (error: unknown): RootHandoverOutcome =>
     ? { status: 'expired' }
     : { status: 'failed', error };
 
+/** A channel can become unwritable before the browser delivers its close event. */
+const sendOnChannel = (channel: DataChannelLike, onClose: () => void): RootTransferPorts['send'] =>
+  (message) => {
+    const bytes = encodeRootTransferMessage(message);
+    try {
+      channel.send(bytes.buffer as ArrayBuffer);
+    } catch {
+      onClose();
+    }
+  };
+
 /** Runs root transfer on a channel view, detaches listeners and reports one outcome. */
 export const runRootSecretHandover = (
   options: RunRootSecretHandoverOptions,
@@ -236,6 +240,7 @@ export const runRootSecretHandover = (
     clearTimeout(deadline);
     transfer.stop();
     channel.removeEventListener('message', onMessage);
+    channel.removeEventListener('close', onClose);
     if (outcome.status === 'completed') {
       options.onCompleted();
       return;
@@ -244,6 +249,11 @@ export const runRootSecretHandover = (
     // it can let the ephemeral key go.
     if (outcome.status === 'expired') session.onExpired?.();
     options.onAborted(outcome);
+  };
+
+  // A peer that rejects our key may close before its own announcement arrives.
+  const onClose = (): void => {
+    settle({ status: 'failed', error: new PairingError(PairingErrorCode.KeyConfirmationFailed) });
   };
 
   const transfer = startRootTransfer({
@@ -261,9 +271,7 @@ export const runRootSecretHandover = (
         settle(outcomeFor(error));
       },
     }),
-    send: (message) => {
-      channel.send(encodeRootTransferMessage(message).buffer as ArrayBuffer);
-    },
+    send: sendOnChannel(channel, onClose),
   });
 
   const onMessage = (event: MessageEvent<unknown>): void => {
@@ -283,6 +291,7 @@ export const runRootSecretHandover = (
   const deadline = setTimeout(() => {
     settle({ status: 'timed-out' });
   }, TRANSFER_DEADLINE_MILLIS);
+  channel.addEventListener('close', onClose);
   channel.addEventListener('message', onMessage);
   transfer.start();
   void transfer.settled().then(() => {

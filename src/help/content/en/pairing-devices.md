@@ -27,8 +27,10 @@ no server**. Use the camera, a photo or copied code text to complete the exchang
 
 Keep both tabs open until **Devices paired** appears on both screens. Writer
 checks that the two devices can read the same encrypted writing before saving
-the pairing. If they use different encryption keys, pairing stops and each
-device keeps its own writing. Back up each device before changing its settings.
+the pairing. If Writer says the devices could not confirm the same encryption
+key, close the dialog on both devices. Each device keeps its own writing.
+Back up each one before changing encryption settings. If you have a cloud
+account, check that both devices are unlocked with the same account key.
 
 If you scan your own code, you can scan the other device’s code straight away.
 

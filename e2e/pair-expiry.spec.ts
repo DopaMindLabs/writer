@@ -141,6 +141,28 @@ const confirmPastTheWindow = async (showing: Page, reading: Page): Promise<void>
   });
 };
 
+test('independent encryption keys leave both devices unpaired and their writing readable', async ({
+  page, browser, browserName,
+}) => {
+  test.setTimeout(120_000);
+  const peer = await openCoveredContext(browser, browserName);
+  for (const device of [page, peer]) {
+    await device.goto('/?cloud-sync=on&reseed=1#/settings?tab=cloudSync');
+    await holdAnAccountKey(device);
+  }
+  await walkToVerification(page, peer);
+  await page.getByTestId('pairing-verification-confirm').click();
+  await peer.getByTestId('pairing-verification-confirm').click();
+  for (const device of [page, peer]) {
+    await expect(device.getByTestId('pair-device-key-conflict')).toContainText(
+      'encryption key', { timeout: EXPIRY_TIMEOUT },
+    );
+    expect(await trustRecords(device)).toEqual([]);
+    await device.goto('/#/');
+    await expect(device.getByRole('link', { name: /Continue writing/i })).toBeVisible();
+  }
+});
+
 test('a pairing confirmed too late transfers nothing and leaves no trust', async ({
   page,
   browser,

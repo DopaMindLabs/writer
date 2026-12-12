@@ -381,9 +381,12 @@ describe('PairDeviceDialog, once its code has been read', () => {
     expect(screen.queryByTestId('pairing-verification-code')).not.toBeInTheDocument();
   });
 
-  it('waits for the trust write and shows a failed handover', async () => {
+  it.each([
+    { error: undefined, banner: 'pair-device-failed' },
+    { error: new PairingError(PairingErrorCode.KeyConfirmationFailed), banner: 'pair-device-key-conflict' },
+  ])('waits for trust and reports $banner on failure', async ({ error, banner }) => {
     const user = userEvent.setup();
-    const results: ((trusted: boolean) => void)[] = [];
+    const results: ((trusted: boolean, error?: PairingError) => void)[] = [];
     renderDialogWithCatchUp({
       adopt: async ({ onTrustSettled }) => {
         if (onTrustSettled) results.push(onTrustSettled);
@@ -397,8 +400,8 @@ describe('PairDeviceDialog, once its code has been read', () => {
     await screen.findByTestId('pairing-verification-code');
     await user.click(screen.getByTestId('pairing-verification-confirm'));
     expect(screen.queryByTestId('pair-device-complete')).not.toBeInTheDocument();
-    results[0](false);
-    expect(await screen.findByTestId('pair-device-failed')).toBeInTheDocument();
+    results[0](false, error);
+    expect(await screen.findByTestId(banner)).toBeInTheDocument();
   });
 
   it('does not declare devices paired when adoption refuses the identity', async () => {

@@ -308,7 +308,10 @@ const fakeChannel = () => {
   const sent: RootTransferMessage[] = [];
   return {
     sent,
-    listenerCount: () => (listeners.get('message') ?? []).length,
+    listenerCount: () => [...listeners.values()].flat().length,
+    disconnect: () => {
+      for (const listener of listeners.get('close') ?? []) listener(new MessageEvent('close'));
+    },
     /** Deliver as the peer would: bytes on the wire. */
     deliver: (data: unknown) => {
       for (const listener of listeners.get('message') ?? []) {
@@ -389,6 +392,31 @@ describe('runRootSecretHandover', () => {
     });
     // Catch-up reads this channel next with a decoder of its own; a listener
     // left behind would report every sync message as an unreadable transfer.
+    expect(wire.listenerCount()).toBe(0);
+  });
+
+  it.each(['close', 'send'] as const)('ends verification on a channel %s failure', async (event) => {
+    const wire = fakeChannel();
+    const onCompleted = vi.fn();
+    const onAborted = vi.fn();
+    if (event === 'send') {
+      vi.spyOn(wire.channel, 'send').mockImplementation(() => {
+        throw new DOMException('Closed', 'InvalidStateError');
+      });
+    }
+    runRootSecretHandover({
+      channel: wire.channel,
+      session: {
+        peer: await peerFor(new Uint8Array([3, 5])),
+        sessionPrivateKey: ephemeral.privateKey, deviceId: HERE,
+      },
+      onCompleted, onAborted,
+    });
+    wire.disconnect();
+    expect(onCompleted).not.toHaveBeenCalled();
+    expect(onAborted.mock.calls).toMatchObject([[
+      { status: 'failed', error: { code: PairingErrorCode.KeyConfirmationFailed } },
+    ]]);
     expect(wire.listenerCount()).toBe(0);
   });
 

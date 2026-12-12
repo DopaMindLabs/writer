@@ -640,7 +640,9 @@ wired into the app.
 - **Key agreement.** A completed scan releases its collection immediately.
   Duplicate requests share a single key creation attempt. The two devices must
   prove they hold the same root secret at the same epoch for this pairing
-  session, even when both already hold keys. An unrelated key is never replaced.
+  session, even when both already hold keys. If confirmation fails, the
+  dialog identifies the encryption key conflict and advises backing up both
+  devices. Each device retains its own key and writing.
   **Devices paired** appears only after the trust record commits.
 - **Trust is committed in two phases.** Confirming the digits authenticates the
   peer in memory only. Nothing is written to `trustedDevices`, the session is not

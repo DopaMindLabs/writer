@@ -44,6 +44,10 @@ export const PairDeviceDialogBody = ({ exchange, scanner }: PairDeviceDialogBody
     const named = {
       'too-large': { testId: 'pair-device-too-large', copy: 'settings.pairing.tooLarge' },
       expired: { testId: 'pair-device-expired', copy: 'settings.pairing.expired' },
+      'key-confirmation-failed': {
+        testId: 'pair-device-key-conflict',
+        copy: 'settings.pairing.keyConfirmationFailed',
+      },
       'trusted-key-mismatch': {
         testId: 'pair-device-key-mismatch',
         copy: 'settings.pairing.keyMismatch',

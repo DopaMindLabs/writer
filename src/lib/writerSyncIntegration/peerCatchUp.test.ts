@@ -21,6 +21,7 @@ import { asOperationId, asPrincipalId } from 'writer-sync/core';
 import { deriveKeyRing, generateRootSecret, type CloudKeyRing } from '@/lib/cloud/crypto/keys';
 import { deviceKeyProvider, forgetDeviceKeyRing, saveDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
 import {
+  PairingErrorCode,
   decodeRootTransferMessage,
   encodeRootTransferMessage,
   type RootTransferMessage,
@@ -540,6 +541,32 @@ describe('createPeerCatchUp', () => {
       expect(wire.sent).toEqual([{ v: 1, kind: 'manifest', manifests: [] }]);
     });
     catchUp.stop();
+  });
+
+  it('reports a root conflict without changing the local key or trusting the other device', async () => {
+    const original = await installLocalKey();
+    const wire = rawWire();
+    const peer = fakeSession(wire.channel);
+    const catchUp = createPeerCatchUp(db);
+    const onTrustSettled = vi.fn();
+    const warn = vi.spyOn(appLogger, 'warn').mockImplementation(() => undefined);
+    try {
+      await catchUp.adopt({
+        session: peer.session, deviceId: PEER, secretHandover: handoverFor(), onTrustSettled,
+      });
+      wire.deliverRoot({ v: 1, kind: 'holds-root', keyId: '1:other' });
+      await vi.waitFor(() => {
+        expect(onTrustSettled).toHaveBeenCalledWith(
+          false, expect.objectContaining({ code: PairingErrorCode.KeyConfirmationFailed }),
+        );
+      });
+      expect(await db.trustedDevices.count()).toBe(0);
+      expect(deviceKeyProvider.current()).toBe(original);
+      expect(peerSessions.peers()).toEqual([]);
+    } finally {
+      warn.mockRestore();
+      catchUp.stop();
+    }
   });
 
   it('reports the trust result only when the root exchange and registry write finish', async () => {

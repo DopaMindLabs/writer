@@ -638,6 +638,7 @@
       "creating": "Preparing this device's code…",
       "failed": "This device could not prepare a pairing code. Close this and try again.",
       "expired": "That code has expired. Close this on both devices and start again — a fresh code only takes a moment.",
+      "keyConfirmationFailed": "Pairing stopped because the devices could not confirm the same encryption key. Each device has kept its writing. Check the connection and try again. Back up both devices before changing encryption settings.",
       "keyMismatch": "This device could not verify the other one: it is a device you have paired with before, but it proved a different identity. Do not pair it again — remove it from the device list, and if you did not expect this, be careful about what network you are on.",
       "openLabel": "Pair another device",
       "openHint": "Show a code your other device can scan, so the two can sync directly.",

@@ -1,4 +1,5 @@
 import type { PairingRootWrapper } from '../crypto/keyVault.types';
+import { PairingError, PairingErrorCode } from './pairing.types';
 import { ROOT_TRANSFER_VERSION, type RootTransferMessage } from './rootTransferMessage';
 
 /**
@@ -101,18 +102,15 @@ const createAnnouncer = (ports: RootTransferPorts): Announcer => {
     handle = null;
   };
 
+  // The send can synchronously close the channel. Arm the next timer first
+  // so stop() can always cancel it, including on the initial announcement.
   const repeat = (): void => {
-    handle = setTimer(() => {
-      announce();
-      repeat();
-    }, ANNOUNCE_INTERVAL_MILLIS);
+    handle = setTimer(repeat, ANNOUNCE_INTERVAL_MILLIS);
+    announce();
   };
 
   return {
-    start: () => {
-      announce();
-      repeat();
-    },
+    start: repeat,
     ready: (tag) => {
       proof = tag;
       announce();
@@ -178,7 +176,7 @@ const receiveMessage = async (
     const local = ports.heldKeyId();
     if (local === null) return;
     if (local !== message.keyId) {
-      ports.onError?.(new Error('The paired devices hold different encryption keys'));
+      ports.onError?.(new PairingError(PairingErrorCode.KeyConfirmationFailed));
       return;
     }
     await attempt(null, 'not-needed');
@@ -219,7 +217,7 @@ const createActions = (
     stop();
     try {
       if (!await ports.verifyKey(state.peerReady)) {
-        throw new Error('The peer did not confirm the installed encryption key');
+        throw new PairingError(PairingErrorCode.KeyConfirmationFailed);
       }
       resolve(result);
     } catch (error) {
