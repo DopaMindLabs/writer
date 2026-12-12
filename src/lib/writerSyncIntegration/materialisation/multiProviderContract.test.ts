@@ -6,7 +6,7 @@ import {
   type Note,
   type NoteAttachment,
 } from '@/db/schema';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+import { deriveKeyRing, generateRootSecret, type CloudKeyRing } from '@/lib/cloud/crypto/keys';
 import { saveDeviceKeyRing, forgetDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
 import {
   TrustedDeviceStatus,
@@ -18,7 +18,6 @@ import {
   generateDeviceIdentity,
   publicJwkOf,
   type DeviceIdentityKeys,
-  type SyncKeyRing,
 } from 'writer-sync/crypto';
 import {
   TRANSFER_CHUNK_BYTES,
@@ -48,7 +47,7 @@ import { UntrustedFrameError, applyInboundFrame } from './writerOperationMateria
 const DEVICE_REMOTE = asDeviceId('remote-device');
 
 let db: LoremDB;
-let ring: SyncKeyRing;
+let ring: CloudKeyRing;
 /** The remote device's identity, as a pairing would have left it recorded. */
 let remote: DeviceIdentityKeys;
 

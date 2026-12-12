@@ -1,3 +1,4 @@
+import { operationReceipt } from './operationReceipt';
 import Dexie, {
   type DBCore,
   type DBCoreRangeType,
@@ -75,17 +76,6 @@ export interface OperationJournalDeps {
   identity: () => Promise<JournalIdentity>;
 }
 
-/**
- * Whether the transaction applies explicitly prepared frames. Inbound
- * materialisation and scope moves include both content tables and `syncInbox`,
- * committing their own frames and acceptance records. The transaction scope
- * suppresses duplicate journalling, including under concurrency.
- */
-const isMaterialisationTx = (trans: DBCoreTransaction): boolean =>
-  (
-    trans as { objectStoreNames?: { contains(name: string): boolean } }
-  ).objectStoreNames?.contains('syncInbox') === true;
-
 /** Resolve the write-context ring for one row of `table` (sync, may be null). */
 const ringFor = (options: {
   table: DBCoreTable;
@@ -107,15 +97,23 @@ const ringFor = (options: {
 /** Append frames to `syncOperations` within the live transaction, if any. */
 const writeFrames = async (options: {
   syncOps: DBCoreTable;
+  inbox: DBCoreTable;
   trans: DBCoreTransaction;
   frames: EncryptedSyncFrame[];
 }): Promise<void> => {
   if (options.frames.length === 0) return;
-  await options.syncOps.mutate({
+  const stored = await options.syncOps.mutate({
     type: 'put',
     trans: options.trans,
     values: options.frames,
   });
+  invariant(stored.numFailures === 0, 'could not store local operation frames');
+  const result = await options.inbox.mutate({
+    type: 'put',
+    trans: options.trans,
+    values: options.frames.map((frame) => operationReceipt(frame, 'applied')),
+  });
+  invariant(result.numFailures === 0, 'could not store local operation receipts');
 };
 
 /** Append already-sealed attachment chunks within the live transaction. */
@@ -280,6 +278,7 @@ const inTx = <T,>(work: Promise<T>): Promise<T> => Dexie.waitFor(work);
 const journalPut = async (options: {
   table: DBCoreTable;
   syncOps: DBCoreTable;
+  inbox: DBCoreTable;
   syncTombstones: DBCoreTable;
   syncChunks?: DBCoreTable;
   resolver: ScopeKeyResolver;
@@ -316,7 +315,7 @@ const journalPut = async (options: {
     (frame, i): frame is EncryptedSyncFrame =>
       frame !== null && !(i in response.failures),
   );
-  await writeFrames({ syncOps, trans: req.trans, frames: journalled });
+  await writeFrames({ syncOps, inbox: options.inbox, trans: req.trans, frames: journalled });
   await clearTombstones({
     syncTombstones,
     trans: req.trans,
@@ -359,6 +358,7 @@ const deleteChunks = async (options: {
 const journalDelete = async (options: {
   table: DBCoreTable;
   syncOps: DBCoreTable;
+  inbox: DBCoreTable;
   syncTombstones: DBCoreTable;
   syncChunks?: DBCoreTable;
   resolver: ScopeKeyResolver;
@@ -399,7 +399,7 @@ const journalDelete = async (options: {
       row && !(index in response.failures) ? [String(row.id)] : [],
     ),
   });
-  await writeFrames({ syncOps, trans: req.trans, frames });
+  await writeFrames({ syncOps, inbox: options.inbox, trans: req.trans, frames });
   await writeTombstones({ syncTombstones, trans: req.trans, frames });
   return response;
 };
@@ -407,6 +407,7 @@ const journalDelete = async (options: {
 const journalMutate = (options: {
   table: DBCoreTable;
   syncOps: DBCoreTable;
+  inbox: DBCoreTable;
   syncTombstones: DBCoreTable;
   syncChunks?: DBCoreTable;
   deps: OperationJournalDeps;
@@ -416,7 +417,6 @@ const journalMutate = (options: {
   const { table, syncOps, syncTombstones, syncChunks, deps, identity, req } = options;
   if (req.type === 'deleteRange') return table.mutate(req);
   if (
-    isMaterialisationTx(req.trans) ||
     isSyncApplied(req.trans) ||
     isInternalBlobTx(req.trans)
   ) {
@@ -424,6 +424,7 @@ const journalMutate = (options: {
   }
   const shared = {
     table,
+    inbox: options.inbox,
     syncOps,
     syncTombstones,
     syncChunks,
@@ -446,7 +447,8 @@ const widenStores = (
   if (!stores.some((store) => journalled.has(store))) return stores;
   // Deletion state commits with the deletion that produced it, so the scope a
   // journalled write runs in has to reach it.
-  const widened = withStore(withStore(stores, 'syncOperations'), 'syncTombstones');
+  const journal = withStore(stores, 'syncOperations');
+  const widened = withStore(withStore(journal, 'syncTombstones'), 'syncInbox');
   return stores.some((store) => chunked.has(store))
     ? withStore(widened, 'syncAttachmentChunks')
     : widened;
@@ -472,26 +474,34 @@ export const createOperationJournalMiddleware = (
         (table) => chunkedBlobFieldFor(table) !== undefined,
       ),
     );
+    // Materialisation and scope moves explicitly include the inbox. Remember
+    // that intent before widening ordinary writes to record local receipts.
+    const applying = new WeakSet<DBCoreTransaction>();
     let device: JournalIdentity | null = null;
     const identity = async (): Promise<JournalIdentity> =>
       (device ??= await deps.identity());
     return {
       ...down,
-      transaction: (stores, mode, options) =>
-        down.transaction(
+      transaction: (stores, mode, options) => {
+        const transaction = down.transaction(
           mode === 'readwrite'
             ? widenStores(stores, journalled, chunked)
             : stores,
           mode,
           options,
-        ),
+        );
+        if (stores.includes('syncInbox')) applying.add(transaction);
+        return transaction;
+      },
       table: (name: string) => {
         const table = down.table(name);
         if (!journalled.has(name)) return table;
         return {
           ...table,
-          mutate: (req: DBCoreMutateRequest) =>
-            journalMutate({
+          mutate: (req: DBCoreMutateRequest) => {
+            if (applying.has(req.trans)) return table.mutate(req);
+            return journalMutate({
+              inbox: down.table('syncInbox'),
               table,
               syncOps: down.table('syncOperations'),
               syncTombstones: down.table('syncTombstones'),
@@ -501,7 +511,8 @@ export const createOperationJournalMiddleware = (
               deps,
               identity,
               req,
-            }),
+            });
+          },
         };
       },
     };

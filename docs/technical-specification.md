@@ -491,6 +491,9 @@ cloud code paths, no cloud UI, and the schema is identical to the base app.
   space creation is disabled while a lock holds; a submit that still races the lock is caught and
   mapped to the same notice (`CloudKeyError` → locked, anything else → a generic failure), so a
   refused write is never an unhandled rejection.
+- **Cloud setup after pairing.** A paired device sets a passphrase before signing
+  in. The vault wraps the existing root and preserves its key epoch. An empty
+  account waits for setup and leaves the paired device’s local key intact.
 - **Ordering.** The first device (with unencrypted writing) stays on passphrase-before-sign-in
   — sign-in is turned back until its writing is sealed. A **clean** device (no plaintext synced
   rows) may sign in first and then unlock/adopt the account key; while it is signed-in-keyless
@@ -634,6 +637,11 @@ wired into the app.
 - **Verification gate.** Both devices hold at the same gate and complete only on
   an explicit human confirmation that the six digits match. Nothing is
   transferred on authentication alone.
+- **Key agreement.** A completed scan releases its collection immediately.
+  Duplicate requests share a single key creation attempt. The two devices must
+  prove they hold the same root secret at the same epoch for this pairing
+  session, even when both already hold keys. An unrelated key is never replaced.
+  **Devices paired** appears only after the trust record commits.
 - **Trust is committed in two phases.** Confirming the digits authenticates the
   peer in memory only. Nothing is written to `trustedDevices`, the session is not
   published to the P2P provider, no scope channel is taken up and catch-up does
@@ -1058,7 +1066,7 @@ Settings → Export / import accepts structured archives. Markdown-only ZIPs rem
 The app is an installable progressive web app.
 
 - **Manifest & icons.** A web app manifest (`name: LIpsum Writer`, `display: standalone`, relative `start_url`/`scope`/`id` so both deploy bases work) with path-only SVG icons using the upright Source Serif 4 `L`: standard, maskable, and monochrome variants. PNG fallbacks are provided at 192/512, 512 maskable, and 180 apple-touch sizes. `theme-color` metas follow the light/dark colour scheme (paper/ink tokens).
-- **Offline shell.** A generated service worker (Workbox `generateSW` via `vite-plugin-pwa`) precaches the full build — scripts, styles, fonts, icons — with an `index.html` navigation fallback. Data was already local (IndexedDB), so once the shell is cached the whole app works offline. No runtime caching rules exist: Dexie Cloud traffic always passes through to the network.
+- **Offline shell.** A generated service worker (Workbox `generateSW` via `vite-plugin-pwa`) precaches the full build — scripts, styles, same-origin font files, the WebAssembly QR decoder and icons — with an `index.html` navigation fallback. Data was already local (IndexedDB), so once the shell is cached the whole app works offline. No runtime caching rules exist: Dexie Cloud traffic always passes through to the network.
 - **Prompted updates.** `registerType: 'prompt'` — a new build is never activated silently. When an update is waiting, a global `InlineBanner` (`role="status"`, testid `pwa-update-banner`) appears above every route: "A new version is available" with a **Reload** action. Only that action activates the waiting worker and reloads the tab. The banner is driven by the `pwaUpdateState` signal; the dev/E2E boot param `?pwa-update=1` forces it headlessly (stripped from the URL, hash route preserved).
 - **Storage protection.** Boot silently calls `navigator.storage.persist()`. The outcome is reported read-only in **Settings → Export / import → Storage protection** as *Protected* / *Best effort* / *Not supported in this browser* (testid `settings-storage-protection`).
 - **Boot wiring.** `useAppBoot` registers the service worker and requests persistence before the cloud session starts; both are no-ops where unsupported and in dev builds.

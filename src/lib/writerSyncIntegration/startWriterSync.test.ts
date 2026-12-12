@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createSyncCoordinator } from 'writer-sync/core';
+import { db } from '@/db/db';
+import { writerClock } from './writerLogicalClock';
+import { asDeviceId, asOperationId, compareTimestamps, createSyncCoordinator } from 'writer-sync/core';
 import type { SyncProvider } from 'writer-sync/core';
 import { appLogger } from '@/lib/appLogger';
 import { compactJournal } from './materialisation/compactJournal';
@@ -55,6 +57,22 @@ const realtimeOnlyProvider = (id: string): SyncProvider => ({
 const coordinatorOf = (...providers: SyncProvider[]) => createSyncCoordinator({ providers });
 
 describe('startWriterSync', () => {
+  it('restores accepted logical time before the first local edit', async () => {
+    const logicalAt = { millis: Date.now() + 60_000, counter: 7 };
+    const operationId = asOperationId('clock-at-restart');
+    await db.syncInbox.put({
+      operationId, logicalAt, accessScopeId: 's1', deviceId: asDeviceId('remote'),
+      entityTable: 'notes', entityId: 'n1', receivedAt: Date.now(), result: 'applied',
+    });
+    const stop = await startWriterSync(coordinatorOf());
+    try {
+      expect(compareTimestamps(writerClock.now(), logicalAt)).toBeGreaterThan(0);
+    } finally {
+      stop();
+      await db.syncInbox.delete(String(operationId));
+    }
+  });
+
   it('hydrates this device’s key ring before any provider starts', async () => {
     // A device acquires key material two ways: by minting a root secret, or by
     // being handed the root secret over a pairing. Only the first used to

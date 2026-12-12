@@ -16,6 +16,8 @@ import {
   createAttachmentChunkStore,
   manifestForAttachment,
 } from './attachmentChunkStore';
+import { recordPeerAcknowledgement } from './materialisation/acknowledgeDeletions';
+import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { peerSessions } from './peerSessionRegistry';
 
 /**
@@ -125,6 +127,30 @@ const linkCache = (
   };
 };
 
+const receiveLiveMessage = async (options: {
+  db: LoremDB;
+  accessScopeId: AccessScopeId;
+  transport: SyncTransport;
+  attachments: AttachmentTransfer;
+  bytes: Uint8Array;
+}): Promise<void> => {
+  const { db, accessScopeId, transport, attachments, bytes } = options;
+  const message = decodeCatchUpMessage(bytes);
+  if (message.kind !== 'ack') {
+    await attachments.receive(message);
+    return;
+  }
+  const deviceId = transport.peerDeviceId;
+  if (!deviceId) return;
+  const registry = createTrustedDeviceStore(db);
+  for (const mark of message.acknowledgements) {
+    if (mark.accessScopeId !== accessScopeId) continue;
+    const frame = await db.syncOperations.get(String(mark.operationId));
+    if (frame?.accessScopeId !== accessScopeId || frame.deviceId !== mark.originDeviceId) continue;
+    await recordPeerAcknowledgement({ db, registry, acknowledgement: { ...mark, deviceId } });
+  }
+};
+
 const openLiveLink = async (options: {
   db: LoremDB;
   accessScopeId: AccessScopeId;
@@ -132,7 +158,7 @@ const openLiveLink = async (options: {
 }): Promise<LiveLink> => {
   const { db, accessScopeId } = options;
   const transport = await options.createTransport();
-  const store = createAttachmentChunkStore(db);
+  const store = createAttachmentChunkStore(db, { accessScopeId });
   const send = (message: CatchUpMessage): void => {
     transport.send(encodeCatchUpMessage(message));
   };
@@ -147,10 +173,9 @@ const openLiveLink = async (options: {
         : (message) => sendWhenReady(encodeCatchUpMessage(message)),
   });
   const off = transport.onMessage((bytes) => {
-    void attachments
-      .receive(decodeCatchUpMessage(bytes))
+    void receiveLiveMessage({ db, accessScopeId, transport, attachments, bytes })
       .catch((error: unknown) => {
-        appLogger.warn('receiving a live attachment message failed', error);
+        appLogger.warn('receiving a live peer message failed', error);
       });
   });
   return {

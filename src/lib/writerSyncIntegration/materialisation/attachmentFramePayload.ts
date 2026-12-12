@@ -1,8 +1,12 @@
 import type { SyncAttachmentChunk } from '@/db/schema';
+import type { LoremDB } from '@/db/LoremDB';
+import { contentOf } from './attachmentCiphertext';
 import { invariant } from '@/lib/invariant';
 import { keyIdOf } from '@/lib/cloud/crypto/envelope';
 import { chunkedBlobFieldFor } from '@/lib/writerSyncIntegration/writerTablePolicy';
 import {
+  openAttachmentContent,
+  type AttachmentContentBinding,
   sealAttachmentContent,
   toBase64,
   type SyncKeyRing,
@@ -41,6 +45,27 @@ const chunkRows = (options: {
     ),
   }));
 
+/** Preserve the ciphertext already promised to peers for an unchanged attachment. */
+const retainedContent = async (options: {
+  db: LoremDB;
+  ring: SyncKeyRing;
+  binding: AttachmentContentBinding;
+  content: Uint8Array;
+}): Promise<Uint8Array | null> => {
+  const { db, ring, binding, content } = options;
+  const rows = await db.syncAttachmentChunks.where('attachmentId').equals(binding.entityId).toArray();
+  if (!rows.length || rows.some((row) => row.accessScopeId !== binding.accessScopeId)) return null;
+  try {
+    const sealed = contentOf(rows);
+    const opened = await openAttachmentContent({ ring, binding, sealed });
+    return opened.length === content.length && opened.every((byte, i) => byte === content[i])
+      ? sealed : null;
+  } catch {
+    // Partial, damaged or rotated ciphertext cannot represent the current blob.
+    return null;
+  }
+};
+
 /**
  * Replace a configured binary field with a manifest over ciphertext.
  *
@@ -48,6 +73,7 @@ const chunkRows = (options: {
  * are already encrypted and safe for any provider to carry verbatim.
  */
 export const prepareFramePayload = async (options: {
+  rebuildFrom?: LoremDB;
   entityTable: string;
   row: JournalledRow;
   ring: SyncKeyRing;
@@ -60,17 +86,18 @@ export const prepareFramePayload = async (options: {
     blob instanceof Blob,
     () => `${entityTable}.${blobField} must be a Blob before framing`,
   );
-  const sealed = await sealAttachmentContent({
-    ring,
-    binding: {
-      accessScopeId: row.accessScopeId,
-      entityTable,
-      entityId: row.id,
-      keyId: keyIdOf(ring),
-      epoch: ring.epoch,
-    },
-    content: new Uint8Array(await blob.arrayBuffer()),
-  });
+  const binding = {
+    accessScopeId: row.accessScopeId,
+    entityTable,
+    entityId: row.id,
+    keyId: keyIdOf(ring),
+    epoch: ring.epoch,
+  };
+  const content = new Uint8Array(await blob.arrayBuffer());
+  const retained = options.rebuildFrom
+    ? await retainedContent({ db: options.rebuildFrom, ring, binding, content })
+    : null;
+  const sealed = retained ?? await sealAttachmentContent({ ring, binding, content });
   const manifest = await buildChunkManifest({
     attachmentId: row.id,
     content: sealed,
@@ -86,7 +113,7 @@ export const prepareFramePayload = async (options: {
   );
   return {
     row: framedRow,
-    chunks: chunkRows({
+    chunks: retained ? [] : chunkRows({
       accessScopeId: row.accessScopeId,
       attachmentId: row.id,
       content: sealed,

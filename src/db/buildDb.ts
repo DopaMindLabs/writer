@@ -71,6 +71,9 @@ export const buildDb = (name = 'lipsum'): LoremDB => {
   const db = new LoremDB(name, { addons: [dexieCloud], cloud: true });
   db.cloud.configure({
     databaseUrl,
+    // Preserve the local profile, paired key binding and writing when this
+    // device first opts into cloud. The addon otherwise opens a second database.
+    nameSuffix: false,
     requireAuth: false,
     customLoginGui: true,
     socialAuth: false,

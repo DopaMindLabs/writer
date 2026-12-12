@@ -233,6 +233,17 @@ describe('createWriterFullState', () => {
     await expect(fullState()('s1')).rejects.toBeInstanceOf(MissingRetainedDeleteError);
   });
 
+  it('keeps ciphertext promised in an earlier full-state reply', async () => {
+    await db.noteAttachments.put(attachment());
+    const [first] = await fullState()('s1');
+    const before = await db.syncAttachmentChunks.toArray();
+    const [again] = await fullState()('s1');
+    const reference = await openOperationPayload(ring, first, first.payload);
+
+    expect((await openOperationPayload(ring, again, again.payload)).blobRef).toEqual(reference.blobRef);
+    expect(await db.syncAttachmentChunks.toArray()).toEqual(before);
+  });
+
   it('rebuilds attachment rows as thin frames and persists their chunks', async () => {
     await db.noteAttachments.put(attachment());
 

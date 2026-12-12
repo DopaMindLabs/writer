@@ -854,7 +854,7 @@ describe('createEncryptionMiddleware — transaction lifetime safety', () => {
   // Never dereferenced: every fake row below carries no cipher envelope, so
   // openRow's pass-through branch returns it untouched without touching the ring.
   const fakeRing = {} as CloudKeyRing;
-  const provider: ScopeKeyResolver = { keyFor: () => fakeRing, hasAnyKey: () => fakeRing !== null };
+  const provider: ScopeKeyResolver = { keyFor: () => fakeRing, hasAnyKey: () => true };
   const primaryKey = { extractKey: (v: { id: string }) => v.id };
 
   const wrap = (overrides: Partial<DBCoreTable>): DBCoreTable => {

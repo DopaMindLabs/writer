@@ -85,6 +85,7 @@ export const hasLocalSyncedData = async (
  *  mismatch — the shared tail of the `published`/`matched` outcomes. */
 const claimForAccount = async (accountId: string | null): Promise<void> => {
   if (accountId !== null) await bindDeviceKeyRing(accountId);
+  keylessLockState.set(false);
   keyMismatchState.set(false);
 };
 
@@ -100,6 +101,12 @@ const reconcileAbsentServerEscrow = async (
   db: LoremDB,
   accountId: string | null,
 ): Promise<EscrowReconcileResult | 'compare'> => {
+  // A paired device has already sealed writing. Losing that root or minting a
+  // replacement would leave the writing unreadable. Wait for passphrase setup.
+  if (deviceKeyProvider.pairingOnly()) {
+    keylessLockState.set(accountId !== null);
+    return 'deferred';
+  }
   const result = await publishPendingEscrow(db, accountId);
   if (result === 'published') {
     await claimForAccount(accountId);

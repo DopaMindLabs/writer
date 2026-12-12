@@ -1,6 +1,5 @@
-import type { CloudKeyRing } from './keys';
 import { CIPHER_FIELD } from './tableRules';
-import { tagBinary, untagBinary, toBase64, fromBase64 } from 'writer-sync/crypto';
+import { tagBinary, untagBinary, toBase64, fromBase64, type SyncKeyRing } from 'writer-sync/crypto';
 
 /**
  * The encrypted payload stored on a sealed row under {@link CIPHER_FIELD}.
@@ -69,7 +68,7 @@ const asBuffer = (bytes: Uint8Array): ArrayBuffer =>
   ) as ArrayBuffer;
 
 /** The public key id for a ring — its fingerprint, as base64. */
-export const keyIdOf = (ring: CloudKeyRing): string => toBase64(ring.fingerprint);
+export const keyIdOf = (ring: SyncKeyRing): string => toBase64(ring.fingerprint);
 
 /**
  * Context binding: a decrypt whose envelope version, key id, epoch, access
@@ -118,7 +117,7 @@ const scopeOf = (row: Record<string, unknown>): string => {
 
 /** Encrypt every non-plaintext field into `$lipsumCipher`; keep plaintext fields. */
 export const sealRow = async (
-  ring: CloudKeyRing,
+  ring: SyncKeyRing,
   ref: RowRef,
   row: Record<string, unknown>,
   rules: ReadonlySet<string>,
@@ -178,7 +177,7 @@ const isV2Envelope = (value: unknown): value is CipherEnvelopeV2 => {
 
 /** Decrypt `$lipsumCipher` back into fields; rows without it pass through. */
 export const openRow = async (
-  ring: CloudKeyRing,
+  ring: SyncKeyRing,
   ref: RowRef,
   row: Record<string, unknown>,
 ): Promise<Record<string, unknown>> => {

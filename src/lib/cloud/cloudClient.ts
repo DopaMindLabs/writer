@@ -191,7 +191,8 @@ export const signInToCloud = async (): Promise<void> => {
   // passphrase-before-sign-in so that writing is sealed before it can sync —
   // signing in now would let the addon push it in the clear. A clean device
   // (no plaintext synced rows) may sign in first and unlock afterwards.
-  if (deviceKeyProvider.current() === null && (await hasPlaintextSyncedRows())) {
+  if (deviceKeyProvider.pairingOnly() ||
+      (deviceKeyProvider.current() === null && (await hasPlaintextSyncedRows()))) {
     throw new KeylessSignInBlockedError();
   }
   await api.login();

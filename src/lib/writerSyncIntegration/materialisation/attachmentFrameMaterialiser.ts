@@ -51,7 +51,7 @@ const countField = (row: Record<string, unknown>, field: string): number => {
   return value;
 };
 
-const manifestOf = (value: unknown): AttachmentChunkManifest => {
+export const manifestOf = (value: unknown): AttachmentChunkManifest => {
   const row = recordOf(value);
   const hashes = row.chunkHashes;
   invariant(

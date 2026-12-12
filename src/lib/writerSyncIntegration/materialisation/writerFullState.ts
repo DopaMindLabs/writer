@@ -51,6 +51,7 @@ const rowsInScope = async (
 };
 
 interface ScopeFramesOptions {
+  db: LoremDB;
   ring: SyncKeyRing;
   deviceId: JournalIdentity['deviceId'];
   entityTable: string;
@@ -63,6 +64,7 @@ interface ScopeFrames {
 }
 
 const framesForRows = async ({
+  db,
   ring,
   deviceId,
   entityTable,
@@ -71,7 +73,7 @@ const framesForRows = async ({
   const frames: EncryptedSyncFrame[] = [];
   const chunks: SyncAttachmentChunk[] = [];
   for (const row of rows) {
-    const prepared = await prepareFramePayload({ entityTable, row, ring });
+    const prepared = await prepareFramePayload({ entityTable, row, ring, rebuildFrom: db });
     frames.push(
       await makePutFrame({
         ring,
@@ -150,6 +152,7 @@ export const createWriterFullState =
       });
       if (ring === null) continue;
       const prepared = await framesForRows({
+        db,
         ring,
         deviceId,
         entityTable,

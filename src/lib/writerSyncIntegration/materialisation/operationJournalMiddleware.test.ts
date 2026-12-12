@@ -27,6 +27,8 @@ import {
   verifyFrame,
   type AttachmentChunkManifest,
 } from 'writer-sync/operations';
+import { materialiseAttachmentFrame } from './attachmentFrameMaterialiser';
+import { createWriterFullState } from './writerFullState';
 import { createOperationJournalMiddleware } from './operationJournalMiddleware';
 import { makePutFrame } from './writerOperationFactory';
 import { applyInboundFrame } from './writerOperationMaterialiser';
@@ -142,6 +144,15 @@ describe('operation journal middleware', () => {
     expect(frame.epoch).toBe(1);
     const payload = await openOperationPayload(ring, frame, frame.payload);
     expect(payload).toMatchObject({ id: 'n1', body: 'hello' });
+  });
+
+  it('keeps the order and scope of a local edit after compaction', async () => {
+    const row = note();
+    await db.notes.put(row);
+    await db.syncOperations.clear();
+    expect(await db.syncInbox.get(String(row.mutationId))).toMatchObject({
+      result: 'applied', deviceId: DEVICE_LOCAL, logicalAt: row.logicalUpdatedAt, accessScopeId: 's1',
+    });
   });
 
   it('journals a fresh frame when an update mints a new mutation id', async () => {
@@ -344,6 +355,25 @@ describe('operation journal middleware', () => {
       TRANSFER_CHUNK_BYTES,
       manifest.totalBytes - TRANSFER_CHUNK_BYTES,
     ]);
+  });
+
+  it('can open both the journalled and rebuilt image against the same stored chunks', async () => {
+    await db.noteAttachments.put(attachment());
+    const [original] = await db.syncOperations.toArray();
+    const rebuild = createWriterFullState({
+      db, resolver,
+      identity: async () => ({ deviceId: DEVICE_LOCAL, privateKey: identityKeys.privateKey }),
+    });
+    const [rebuilt] = await rebuild('s1');
+    for (const frame of [original, rebuilt]) {
+      const row = await openOperationPayload(ring, frame, frame.payload);
+      const restored = await materialiseAttachmentFrame({ db, ring, frame, row });
+      if (!(restored.blob instanceof Blob)) throw new Error('Missing restored image');
+      const actual = new Uint8Array(await restored.blob.arrayBuffer());
+      const expected = attachmentBytes();
+      expect(actual.length).toBe(expected.length);
+      expect(actual.every((byte, index) => byte === expected[index])).toBe(true);
+    }
   });
 
   it('rolls back the attachment, its thin frame and its chunks together', async () => {

@@ -4,12 +4,11 @@ import {
   expect,
   getFirstSpaceIdFromHome,
   openCoveredContext,
+  PNG_1PX,
   reseedAndGoHome,
   test,
 } from './_helpers';
 
-const PNG_1PX =
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M8AAAMBAQDJ/1eHAAAAAElFTkSuQmCC';
 const IMAGE_BYTES = 300 * 1024;
 const SYNC_TIMEOUT = 30_000;
 

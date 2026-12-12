@@ -3,8 +3,8 @@ import type { AccessScopeId } from '../core/providers.types';
 /**
  * Provider-neutral key material for sealing and opening rows: a rotation epoch,
  * a non-extractable AES-256-GCM content key, and the public one-way fingerprint
- * that names the key (`keyId`). Structurally identical to the cloud layer's
- * `CloudKeyRing`, so the existing key store satisfies it without a cast.
+ * that names the key (`keyId`). Pairing confirmation is separate from row
+ * encryption and never required by a scope resolver.
  */
 export interface SyncKeyRing {
   epoch: number;

@@ -31,6 +31,14 @@ const paste = async (symbol: string): Promise<void> => {
 };
 
 describe('PairingCodeScanner', () => {
+  it('accepts a new session after a completed scan', async () => {
+    const onPayload = vi.fn<(payload: string) => void>();
+    renderWithProviders(<PairingCodeScanner onPayload={onPayload} />);
+    await paste(symbolsFor('own')[0]);
+    await paste(symbolsFor('peer', 'c2Vzc2lvbi1pZC01Njc4')[0]);
+    expect(onPayload.mock.calls).toEqual([['own'], ['peer']]);
+  });
+
   it('hands on a single-symbol payload', async () => {
     const onPayload = vi.fn<(payload: string) => void>();
     renderWithProviders(<PairingCodeScanner onPayload={onPayload} />);

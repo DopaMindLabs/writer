@@ -1,3 +1,4 @@
+import { operationReceipt } from './operationReceipt';
 import type { LoremDB } from '@/db/LoremDB';
 import type { SyncKeyRing } from 'writer-sync/crypto';
 import { openOperationPayload } from 'writer-sync/crypto';
@@ -12,6 +13,8 @@ import { materialiseAttachmentFrame } from './attachmentFrameMaterialiser';
 import { hasLogicalTime } from './journalledRow';
 import { tombstoneOf } from './tombstone';
 import {
+  admittedFrame,
+  readableFrames,
   UntrustedFrameError,
   requireJournalledTable,
   type JournalledTable,
@@ -46,41 +49,49 @@ export { DisallowedOperationTableError, UntrustedFrameError } from './frameAdmis
  * - the frame stored in the journal is the immutable ciphertext as received.
  */
 
-const journalWinner = async (
+interface ConflictContext {
+  db: LoremDB;
+  frame: EncryptedSyncFrame;
+  table: JournalledTable;
+  pending: EncryptedSyncFrame | undefined;
+}
+
+/** Only attachments can lose their ciphertext before the winning put lands.
+ * Check the signature outside the IndexedDB transaction. */
+const pendingWinner = async (
   db: LoremDB,
   frame: EncryptedSyncFrame,
+  verifySignature: FrameVerifier,
 ): Promise<EncryptedSyncFrame | undefined> => {
-  const rivals = await db.syncOperations
-    .where('[entityTable+entityId]')
-    .equals([frame.entityTable, frame.entityId])
-    .toArray();
-  return rivals.sort(compareOperations).at(-1);
+  if (!chunkedBlobFieldFor(frame.entityTable)) return undefined;
+  const rows = await db.syncOperations.where('[entityTable+entityId]')
+    .equals([frame.entityTable, frame.entityId]).toArray();
+  for (const candidate of readableFrames(rows).sort(compareOperations).reverse()) {
+    if (compareOperations(candidate, frame) <= 0) break;
+    if (candidate.kind !== 'put') continue;
+    const verified = await admittedFrame({ db, candidate, verifySignature });
+    if (verified) return verified;
+  }
+  return undefined;
 };
 
-/**
- * Whether a strictly later put has already been applied here. Its frame may be
- * journalled, or compacted away once every peer held it, leaving only the saved
- * row's logical time. That time is kept in the clear, and a cursor read passes
- * the encryption middleware by, so no content is decrypted to learn it. An
- * exact tie is left to the journal: the row does not record its author.
- */
-const laterPutApplied = async (options: {
-  db: LoremDB;
-  frame: EncryptedSyncFrame;
-  table: JournalledTable;
-}): Promise<boolean> => {
-  const { db, frame, table } = options;
-  const winner = await journalWinner(db, frame);
-  if (winner && compareOperations(winner, frame) > 0 && winner.kind === 'put') return true;
+const laterPutApplied = async (options: ConflictContext): Promise<boolean> => {
+  const { db, frame, table, pending } = options;
+  if (pending) {
+    const current = await db.syncOperations.get(String(pending.operationId));
+    if (current?.signature === pending.signature && current.payloadHash === pending.payloadHash) return true;
+  }
   const saved = await table.where(':id').equals(frame.entityId).filter(hasLogicalTime).first();
-  return saved !== undefined && compareTimestamps(saved.logicalUpdatedAt, frame.logicalAt) > 0;
+  if (!saved) return false;
+  const order = compareTimestamps(saved.logicalUpdatedAt, frame.logicalAt);
+  if (order !== 0) return order > 0;
+  if (typeof saved.mutationId !== 'string') return false;
+  const receipt = await db.syncInbox.get(saved.mutationId);
+  return receipt?.result === 'applied' && receipt.entityId === frame.entityId &&
+    receipt.entityTable === frame.entityTable && compareOperations(receipt, frame) > 0;
 };
 
-const applyDelete = async (options: {
-  db: LoremDB;
-  frame: EncryptedSyncFrame;
-  table: JournalledTable;
-}): Promise<MaterialiseResult> => {
+const applyDelete = async (options: ConflictContext): Promise<MaterialiseResult> => {
   const { db, frame, table } = options;
   if (await laterPutApplied(options)) {
     // This deletion lost. Removing the row here would let provider arrival
@@ -117,11 +128,7 @@ interface PutVerdict {
 }
 
 /** What a put would do to local state, decided before its content is needed. */
-const putVerdict = async (options: {
-  db: LoremDB;
-  frame: EncryptedSyncFrame;
-  table: JournalledTable;
-}): Promise<PutVerdict> => {
+const putVerdict = async (options: ConflictContext): Promise<PutVerdict> => {
   const { db, frame } = options;
   const tombstone = await db.syncTombstones.get([frame.entityTable, frame.entityId]);
   if (tombstone && !supersedes(frame, { ...frame, ...tombstone })) {
@@ -134,14 +141,11 @@ const putVerdict = async (options: {
   return { result: 'applied', tombstone };
 };
 
-const applyPut = async (options: {
-  db: LoremDB;
-  frame: EncryptedSyncFrame;
-  table: JournalledTable;
+const applyPut = async (options: ConflictContext & {
   row: Record<string, unknown> | null;
 }): Promise<MaterialiseResult> => {
   const { db, frame, table, row } = options;
-  const { result, tombstone } = await putVerdict({ db, frame, table });
+  const { result, tombstone } = await putVerdict(options);
   if (result !== 'applied') return result;
   // Content is assembled only for a put expected to win; the caller assembles
   // it for one that was losing then and wins now.
@@ -160,10 +164,7 @@ const applyPut = async (options: {
  * operation or a deletion writes nothing, so it is settled without the
  * ciphertext it named rather than waiting for chunks no device still holds.
  */
-const contentFor = async (options: {
-  db: LoremDB;
-  frame: EncryptedSyncFrame;
-  table: JournalledTable;
+const contentFor = async (options: ConflictContext & {
   ring: SyncKeyRing;
   row: Record<string, unknown>;
   /** False once the put has been found winning after all: assemble regardless. */
@@ -179,13 +180,10 @@ const contentFor = async (options: {
  * Journal, apply and stamp one admitted frame in one transaction. An accepted
  * operation id replays as its recorded result without touching state.
  */
-const commitFrame = (options: {
-  db: LoremDB;
-  frame: EncryptedSyncFrame;
-  table: JournalledTable;
+const commitFrame = (options: ConflictContext & {
   row: Record<string, unknown> | null;
 }): Promise<MaterialiseResult> => {
-  const { db, frame, table, row } = options;
+  const { db, frame, table } = options;
   return db.transaction(
     'rw',
     [table, db.syncOperations, db.syncInbox, db.syncTombstones],
@@ -197,18 +195,9 @@ const commitFrame = (options: {
       await db.syncOperations.put(frame);
       const result =
         frame.kind === 'delete'
-          ? await applyDelete({ db, frame, table })
-          : await applyPut({ db, frame, table, row });
-      await db.syncInbox.put({
-        operationId: frame.operationId,
-        accessScopeId: frame.accessScopeId,
-        deviceId: frame.deviceId,
-        logicalAt: frame.logicalAt,
-        entityTable: frame.entityTable,
-        entityId: frame.entityId,
-        result,
-        receivedAt: frame.logicalAt.millis,
-      });
+          ? await applyDelete(options)
+          : await applyPut(options);
+      await db.syncInbox.put(operationReceipt(frame, result));
       return result;
     },
   );
@@ -258,10 +247,11 @@ export const applyInboundFrame = async (options: {
   const opened =
     frame.kind === 'put' ? await openOperationPayload(ring, frame, frame.payload) : null;
 
+  const pending = await pendingWinner(db, frame, options.verifySignature);
   const commit = async (skipLosing: boolean): Promise<MaterialiseResult> =>
     commitFrame({
-      db, frame, table,
-      row: opened === null ? null : await contentFor({ db, frame, table, ring, row: opened, skipLosing }),
+      db, frame, table, pending,
+      row: opened === null ? null : await contentFor({ db, frame, table, pending, ring, row: opened, skipLosing }),
     });
   let result: MaterialiseResult;
   try {

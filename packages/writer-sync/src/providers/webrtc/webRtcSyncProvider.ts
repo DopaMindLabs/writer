@@ -46,6 +46,8 @@ const createObservable = <T>(initial: T) => {
 };
 
 export interface PeerChannelFactory {
+  /** Resolved by the session that opened this exact channel. */
+  peerFor?: (channel: DataChannelLike) => import('../../core/ids').DeviceId | undefined;
   /**
    * Open a channel for one scope and logical channel. Multiplexing by
    * `(accessScopeId, channelId)` is the caller's contract: one peer session
@@ -93,6 +95,7 @@ export const createWebRtcSyncProvider = (
         // attachment.
         const tracked: SyncTransport = {
           ...transport,
+          peerDeviceId: options.openChannel.peerFor?.(channel),
           close: () => {
             transports.delete(tracked);
             transport.close();

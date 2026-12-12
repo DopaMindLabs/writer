@@ -348,6 +348,40 @@ describe('two-database operation convergence (hermetic)', () => {
     expect(await dbB.syncTombstones.count()).toBe(0);
   });
 
+  it.each(['put', 'delete'])('keeps the winning put after compaction against a tied %s', async (kind) => {
+    const winner = await makePutFrame({ ring, deviceId: DEVICE_B, entityTable: 'notes', row: note() });
+    await applyInboundFrame({ db: dbB, frame: winner, ring, verifySignature: acceptAnyAuthor });
+    await dbB.syncOperations.clear();
+    const frame = kind === 'put'
+      ? await makePutFrame({ ring, deviceId: DEVICE_A, entityTable: 'notes',
+          row: note({ body: 'lost', mutationId: asOperationId('op-lost') }) })
+      : { ...makeDeleteFrame({ ring, deviceId: DEVICE_A, entityTable: 'notes',
+          entityId: 'n1', accessScopeId: 's1' }), logicalAt: winner.logicalAt };
+
+    expect(await applyInboundFrame({ db: dbB, frame, ring, verifySignature: acceptAnyAuthor }))
+      .toBe('superseded');
+    expect((await dbB.notes.get('n1'))?.body).toBe('hello');
+  });
+
+  it('ignores a later rival that fails admission', async () => {
+    const frame = await makePutFrame({ ring, deviceId: DEVICE_A, entityTable: 'notes', row: note() });
+    const rival = await makePutFrame({ ring, deviceId: DEVICE_B, entityTable: 'notes',
+      row: note({ mutationId: asOperationId('untrusted'), logicalUpdatedAt: { millis: 3000, counter: 1 } }) });
+    await dbB.syncOperations.put(rival);
+    const verifySignature = async (item: EncryptedSyncFrame) => item.deviceId === DEVICE_A;
+
+    expect(await applyInboundFrame({ db: dbB, frame, ring, verifySignature })).toBe('applied');
+    expect((await dbB.notes.get('n1'))?.body).toBe('hello');
+    const deletion = {
+      ...makeDeleteFrame({
+        ring, deviceId: DEVICE_A, entityTable: 'notes', entityId: 'n1', accessScopeId: 's1',
+      }),
+      logicalAt: { millis: 2000, counter: 1 },
+    };
+    expect(await applyInboundFrame({ db: dbB, frame: deletion, ring, verifySignature })).toBe('applied');
+    expect(await dbB.notes.get('n1')).toBeUndefined();
+  });
+
   it('keeps the later of two deletes as the tombstone', async () => {
     await journalledPut({ db: dbA, ring, deviceId: DEVICE_A, entityTable: 'notes', row: note() });
     await shipAll(dbA, dbB);
@@ -566,7 +600,8 @@ describe('two-database operation convergence (hermetic)', () => {
     ).rejects.toBeInstanceOf(RemoteClockDriftError);
     expect(await dbB.notes.get('n1')).toBeDefined();
     expect(await dbB.syncTombstones.count()).toBe(0);
-    expect(await dbB.syncInbox.count()).toBe(0);
+    expect(await dbB.syncInbox.get(String(forged.operationId))).toBeUndefined();
+    expect(await dbB.syncInbox.count()).toBe(1);
   });
 
   it('refuses a delete naming a table outside the journalled set', async () => {

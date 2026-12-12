@@ -47,14 +47,13 @@ import { createAttachmentChunkStore } from './attachmentChunkStore';
  */
 
 /**
- * Returns the scopes available for catch-up from the retained journal. Reading
- * the journal includes deleted scopes whose surviving state is a tombstone.
+ * Returns the scopes available for catch-up from both current frames and
+ * receipts, including attachments whose operation was compacted.
  */
 const accessibleScopeIds = async (db: LoremDB): Promise<string[]> => {
   if (!deviceKeyProvider.hasAnyKey()) return [];
-  const scopes = await db.syncOperations.orderBy('accessScopeId').uniqueKeys();
-  return scopes
-    .map(String)
+  const scopes = new Set((await seenOperations(db)).map((operation) => operation.accessScopeId));
+  return [...scopes]
     .filter(
       (accessScopeId) =>
         deviceKeyProvider.keyFor({
@@ -81,6 +80,8 @@ export interface AdoptedPeer {
    * root twice (`docs/pairing-protocol.md` §12).
    */
   secretHandover?: SecretHandoverSession;
+  /** A fresh pairing succeeds only after the registry write commits. */
+  onTrustSettled?: (trusted: boolean) => void;
 }
 
 export interface PeerCatchUp {
@@ -348,6 +349,7 @@ const exchangeOverFor =
 
 /** Let a pairing go without a trace, because it left none to clear up. */
 const discard = (runtime: PeerRuntime, peer: AdoptedPeer): void => {
+  peer.onTrustSettled?.(false);
   runtime.sessions.delete(peer.session);
   peerSessions.remove(peer.session);
   peer.session.close();
@@ -382,6 +384,8 @@ const onHandedOver = async (
     discard(runtime, peer);
     return;
   }
+  if (!runtime.sessions.has(peer.session)) return;
+  peer.onTrustSettled?.(true);
   beginTrustedPhase(runtime, peer)(channel);
 };
 
@@ -406,7 +410,14 @@ const adoptPeer = async (runtime: PeerRuntime, peer: AdoptedPeer): Promise<void>
     discard(runtime, peer);
     throw error;
   }
+  const waiting = setTimeout(() => {
+    if (!sessions.has(peer.session)) return;
+    secretHandover.onExpired?.();
+    discard(runtime, peer);
+  }, Math.max(0, secretHandover.peer.expiresAt - Date.now()));
   openChannelOnce(peer.session, (channel) => {
+    clearTimeout(waiting);
+    if (!sessions.has(peer.session)) return;
     runPairingPhase({
       channel,
       handover: secretHandover,

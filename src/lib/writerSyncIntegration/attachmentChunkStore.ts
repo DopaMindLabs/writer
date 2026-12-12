@@ -1,13 +1,18 @@
+import { contentOf } from './materialisation/attachmentCiphertext';
 import type { LoremDB } from '@/db/LoremDB';
 import type { SyncAttachmentChunk } from '@/db/schema';
 import { appLogger } from '@/lib/appLogger';
 import { invariant } from '@/lib/invariant';
-import { fromBase64, toBase64 } from 'writer-sync/crypto';
+import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
+import { manifestOf } from './materialisation/attachmentFrameMaterialiser';
+import { fromBase64, openOperationPayload, toBase64, type ScopeKeyResolver } from 'writer-sync/crypto';
 import {
   buildChunkManifest,
   compareOperations,
   createAttachmentTransfer,
   TRANSFER_CHUNK_BYTES,
+  verifyChunk,
+  type AttachmentChunkManifest,
   type CatchUpAttachments,
   type EncryptedSyncFrame,
 } from 'writer-sync/operations';
@@ -40,25 +45,67 @@ const latestFrameFor = async (
   return admitted.sort(compareOperations).at(-1);
 };
 
-/**
- * The chunk indices held for the attachment's latest operation. Rows sealed for
- * another scope are an earlier operation's ciphertext — a moved attachment's
- * source — so they are fetched again rather than counted as held.
- */
+interface ChunkStoreOptions {
+  resolver?: ScopeKeyResolver;
+  accessScopeId?: string;
+}
+
+interface Binding {
+  accessScopeId: string;
+  manifest: AttachmentChunkManifest;
+}
+
+const sameManifest = (expected: AttachmentChunkManifest, offered: AttachmentChunkManifest): boolean =>
+  expected.attachmentId === offered.attachmentId &&
+  expected.contentHash === offered.contentHash &&
+  expected.chunkBytes === offered.chunkBytes &&
+  expected.totalBytes === offered.totalBytes &&
+  expected.chunkCount === offered.chunkCount &&
+  expected.chunkHashes.every((hash, index) => hash === offered.chunkHashes[index]);
+
+const bindingFor = async (
+  db: LoremDB,
+  manifest: AttachmentChunkManifest,
+  options: ChunkStoreOptions,
+): Promise<Binding | null> => {
+  const { attachmentId } = manifest;
+  const frame = await latestFrameFor(db, attachmentId);
+  if (frame?.kind !== 'put') return null;
+  const { accessScopeId } = frame;
+  if (options.accessScopeId !== undefined && options.accessScopeId !== accessScopeId) return null;
+  const ring = (options.resolver ?? deviceKeyProvider).keyFor({
+    accessScopeId, table: 'noteAttachments', primaryKey: attachmentId, operation: 'read',
+  });
+  if (!ring) return null;
+  try {
+    const row = await openOperationPayload(ring, frame, frame.payload);
+    const expected = manifestOf(row.blobRef);
+    if (row.id !== attachmentId || !sameManifest(expected, manifest)) return null;
+    return { accessScopeId, manifest: expected };
+  } catch {
+    // An unreadable or malformed reference cannot authorise a transfer.
+    return null;
+  }
+};
+
 const heldChunkIndices = async (
   db: LoremDB,
-  attachmentId: string,
-  latest: EncryptedSyncFrame | undefined,
+  binding: Binding | undefined,
 ): Promise<ReadonlySet<number>> => {
-  const rows = await db.syncAttachmentChunks
-    .where('attachmentId')
-    .equals(attachmentId)
-    .toArray();
-  const current =
-    latest === undefined
-      ? rows
-      : rows.filter((row) => row.accessScopeId === latest.accessScopeId);
-  return new Set(current.map((row) => row.index));
+  invariant(binding, 'chunk lookup requires an accepted offer');
+  const { accessScopeId, manifest } = binding;
+  const rows = await db.syncAttachmentChunks.where('attachmentId').equals(manifest.attachmentId).toArray();
+  const held = new Set<number>();
+  for (const row of rows) {
+    if (row.accessScopeId !== accessScopeId) continue;
+    try {
+      await verifyChunk({ manifest, index: row.index, bytes: fromBase64(row.bytes) });
+      held.add(row.index);
+    } catch {
+      // A stale or damaged chunk is a gap to fetch again.
+    }
+  }
+  return held;
 };
 
 const groupsOf = (
@@ -71,23 +118,6 @@ const groupsOf = (
     groups.set(row.attachmentId, held);
   }
   return groups;
-};
-
-const contentOf = (rows: readonly SyncAttachmentChunk[]): Uint8Array => {
-  const ordered = [...rows].sort((left, right) => left.index - right.index);
-  ordered.forEach((row, index) => {
-    invariant(row.index === index, 'attachment chunks are not contiguous');
-  });
-  const chunks = ordered.map((row) => fromBase64(row.bytes));
-  const content = new Uint8Array(
-    chunks.reduce((total, chunk) => total + chunk.length, 0),
-  );
-  let offset = 0;
-  for (const chunk of chunks) {
-    content.set(chunk, offset);
-    offset += chunk.length;
-  }
-  return content;
 };
 
 const manifestsForScopes = async (
@@ -104,9 +134,11 @@ const manifestsForScopes = async (
   const attachments = await db.noteAttachments.bulkGet(attachmentIds);
   const manifests = await Promise.all(
     attachmentIds.map(async (attachmentId, index) => {
-      if (attachments[index] === undefined) return null;
+      const attachment = attachments[index];
+      if (!attachment || !accessScopeIds.includes(attachment.accessScopeId)) return null;
       const chunks = groups.get(attachmentId);
       invariant(chunks, 'attachment chunk group disappeared');
+      if (chunks.some((row) => row.accessScopeId !== attachment.accessScopeId)) return null;
       // Skipped by name rather than thrown: one partial or poisoned attachment
       // must not block the whole catalogue.
       try {
@@ -164,7 +196,7 @@ export const manifestForAttachment = async (options: {
  * merely wakes the ordinary frame sweep; that one inbox-guarded path remains
  * responsible for opening the ciphertext and creating the domain Blob.
  */
-export const createAttachmentChunkStore = (db: LoremDB): CatchUpAttachments => ({
+export const createAttachmentChunkStore = (db: LoremDB, options: ChunkStoreOptions = {}): CatchUpAttachments => ({
   manifestsForScopes: (accessScopeIds) =>
     manifestsForScopes(db, accessScopeIds),
   create: (sends) => {
@@ -176,23 +208,24 @@ export const createAttachmentChunkStore = (db: LoremDB): CatchUpAttachments => (
     // which binds afresh and fetches again whatever the superseded one labelled.
     // A binding lasts until its offer settles, whatever became of it: one
     // already held starts no transfer, and a long-lived link offers many.
-    const bound = new Map<string, Promise<EncryptedSyncFrame | undefined>>();
-    const bind = (attachmentId: string) => {
-      const latest = latestFrameFor(db, attachmentId);
-      bound.set(attachmentId, latest);
-      return latest;
-    };
+    const bound = new Map<string, Binding>();
     return createAttachmentTransfer({
       ...sends,
-      heldChunkIndices: async (attachmentId) =>
-        heldChunkIndices(db, attachmentId, await bind(attachmentId)),
+      acceptManifest: async (manifest) => {
+        const binding = await bindingFor(db, manifest, options);
+        if (!binding) return false;
+        bound.set(manifest.attachmentId, binding);
+        return true;
+      },
+      heldChunkIndices: (attachmentId) => heldChunkIndices(db, bound.get(attachmentId)),
       readChunk: async ({ attachmentId, index }) => {
         const row = await db.syncAttachmentChunks.get([attachmentId, index]);
+        if (options.accessScopeId !== undefined && row?.accessScopeId !== options.accessScopeId) return undefined;
         return row === undefined ? undefined : fromBase64(row.bytes);
       },
       saveChunk: async ({ attachmentId, index, bytes }) => {
-        const latest = await (bound.get(attachmentId) ?? bind(attachmentId));
-        invariant(latest, () => `attachment ${attachmentId} has no operation frame`);
+        const latest = bound.get(attachmentId);
+        invariant(latest, () => `attachment ${attachmentId} has no accepted offer`);
         await db.syncAttachmentChunks.put({
           attachmentId,
           index,

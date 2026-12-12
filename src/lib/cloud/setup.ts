@@ -16,6 +16,7 @@ import { EscrowMissingError } from './crypto/errors';
 import type { CloudKeyRing } from './crypto/keys';
 import { encodeRecoveryCode, decodeRecoveryCode } from './crypto/recoveryCode';
 import {
+  deviceKeyProvider,
   saveDeviceKeyRing,
   forgetDeviceKeyRing,
   savePendingEscrow,
@@ -124,8 +125,19 @@ export const createCloudEncryption = async (
   // mismatch/adopt flow, never delete it here.
   const accountId = resolveAccountId(db);
   if (accountId === null) await dropResidualEscrow(db);
-  const master = generateRootSecret();
   const iterations = await calibrateIterations();
+  if (deviceKeyProvider.pairingOnly()) {
+    const ring = deviceKeyProvider.current();
+    invariant(ring && deviceKeyProvider.accountId() === null, 'expected a paired device key');
+    const { escrow, recoveryCode } = await deviceKeyVault.protectPairedRoot({
+      principalId: await currentPrincipal(), ring, passphrase, iterations,
+    });
+    invariant(deviceKeyProvider.current() === ring, 'device key changed during setup');
+    await savePendingEscrow({ accountId, escrow });
+    await saveDeviceKeyRing({ accountId, ring });
+    return recoveryCode;
+  }
+  const master = generateRootSecret();
   const escrow = await wrapRootSecret(master, passphrase, iterations);
   await savePendingEscrow({ accountId, escrow });
   await saveDeviceKeyRing({ accountId, ring: await deriveKeyRing(master, escrow.epoch) });

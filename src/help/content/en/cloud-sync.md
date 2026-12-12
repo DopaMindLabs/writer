@@ -20,7 +20,9 @@ For direct sync on the same local network with no account and no server, see
 
 ## Set up your first device
 
-Do this once, on the device that already has your writing.
+Do this once, on the device that already has your writing. If you have paired
+devices, set up a passphrase before signing in. Writer protects the key you
+already use for pairing, so your existing writing stays readable.
 
 1. Open **Settings → Cloud sync (beta)**.
 2. Select **Set up encryption**.

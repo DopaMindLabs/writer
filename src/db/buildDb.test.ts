@@ -188,6 +188,25 @@ describe('buildDb — cloud activation gates', () => {
     await db.delete();
   });
 
+  it('keeps the local author and writing when enabling cloud after pairing', async () => {
+    const name = 'gate-pair-then-cloud';
+    const local = buildDb(name);
+    await local.meta.put({ key: 'profile', value: { authorId: 'original' } });
+    await local.table('docs').put({ id: 'keep', spaceId: 's', sectionId: 'x', updatedAt: 1 });
+    local.close();
+    enableCloud();
+    const enabled = buildDb(name);
+    try {
+      await enabled.open();
+      expect(enabled.name).toBe(name);
+      expect((await enabled.meta.get('profile'))?.value).toEqual({ authorId: 'original' });
+      expect((await enabled.docs.get('keep'))?.id).toBe('keep');
+      expect(await enabled.cloudCrypto.count()).toBe(0);
+    } finally {
+      await enabled.delete();
+    }
+  });
+
   it('opting out (flag off) stays on the cloud schema and keeps rows', async () => {
     enableCloud();
     const cloudDb = buildDb('gate-optout');

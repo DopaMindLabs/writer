@@ -81,7 +81,7 @@ const pwaPlugin = () =>
       ],
     },
     workbox: {
-      globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+      globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2,wasm}'],
       navigateFallback: 'index.html',
       // The single app chunk (Lexical + Yjs + React) is ~5.5 MB — above
       // Workbox's 2 MiB default. Offline is the point of the precache, so the
@@ -124,6 +124,8 @@ export default defineConfig(({ command, mode }) => ({
     port: 5173,
   },
   build: {
+    // Deployed font-src only permits same-origin URLs, including small subsets.
+    assetsInlineLimit: (path) => /\.woff2?$/i.test(path) ? false : undefined,
     sourcemap: process.env.VITE_E2E === '1',
   },
   preview: {

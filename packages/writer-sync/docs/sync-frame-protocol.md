@@ -220,7 +220,10 @@ Rules the materialiser enforces (`writerOperationMaterialiser.ts`):
 - The saved row keeps its logical time after compaction drops the frame that
   wrote it. A put or delete older than that time returns `superseded`, so a frame
   arriving late cannot overwrite or remove newer content the journal no longer
-  holds. An exact tie is left to the journal: the row does not record its author.
+  holds. Every local edit and accepted remote operation commits a receipt in
+  the same transaction. The saved mutation id locates the receipt, whose
+  device and operation ids break ties after compaction. Only an admitted
+  attachment put can supersede an earlier one before its content arrives.
 - A delete records a tombstone, and the **latest** deletion is kept — an older
   delete arriving afterwards must not rewrite the tombstone a later put is
   compared against.
@@ -232,7 +235,8 @@ Rules the materialiser enforces (`writerOperationMaterialiser.ts`):
   and never re-encrypted, so this device can serve it onward to another provider
   unchanged.
 
-**Clock merging.** An accepted frame's logical time merges into this device's
+**Clock merging.** Boot restores the clock from committed receipts before the
+editor opens. An accepted frame's logical time merges into this device's
 clock, so the next local edit is stamped after everything the device has seen —
 without it, a device whose wall clock lags loses every conflict until the clock
 catches up. Merging is bounded by `MAX_OBSERVED_DRIFT_MILLIS` (five minutes): a
@@ -506,10 +510,11 @@ history per chunk; an operation journalled mid-transfer is picked up by the next
 offer. The binding is released when its offer settles, including an offer whose
 chunks were all held and that started no transfer. A catch-up reply
 journals its frames before it offers attachments, so the moved frame is known when
-its chunks arrive. Chunks are still identified by attachment id and index alone:
-a device that has journalled the move without yet receiving the moved ciphertext
-can accept a pre-move chunk set from a peer that has not seen the move, and holds
-the wrong ciphertext until the transfer identifies chunk sets by content hash.
+its chunks arrive. Before requesting any chunks, the receiver opens
+the admitted put and compares the entire offered manifest with its authenticated
+blob reference. An older offer is declined. Each stored chunk must match both
+the scope and the corresponding hash to count as held. Live links check their
+scope again when reading each chunk.
 
 Both scope keys must be available for every journalled content table before
 reading state: the encryption middleware hides rows it cannot open, a resolver may

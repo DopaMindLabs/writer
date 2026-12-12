@@ -3,6 +3,10 @@ import type { Browser, BrowserContext, ConsoleMessage, Page } from '@playwright/
 import { addCoverageReport } from 'monocart-reporter';
 import axe from 'axe-core';
 
+/** One grey pixel with a valid IDAT length and checksum for strict PNG decoders. */
+export const PNG_1PX =
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+
 // Extra pages (e.g. a second collaborating tab) opened during a test. They are
 // instrumented for coverage here and flushed in the autoCoverage teardown so
 // their line hits reach the ratchet — the default fixture only tracks `page`.

@@ -33,13 +33,20 @@ const createDeviceIdentityStore = () => {
   const create = async (): Promise<DeviceIdentity> => {
     const keys = await generateDeviceIdentity();
     const deviceId = await deviceIdFor(keys.publicKey);
-    await db().identity.put({
-      id: DEVICE_RECORD,
-      deviceId: String(deviceId),
-      privateKey: keys.privateKey,
-      publicKey: keys.publicKey,
+    // Generate outside the transaction, then let the first tab to store its
+    // identity win. All later callers must use the same persistent signing key.
+    const vault = db();
+    return vault.transaction('rw', vault.identity, async () => {
+      const current = await stored();
+      if (current) return current;
+      await vault.identity.put({
+        id: DEVICE_RECORD,
+        deviceId: String(deviceId),
+        privateKey: keys.privateKey,
+        publicKey: keys.publicKey,
+      });
+      return { deviceId, keys };
     });
-    return { deviceId, keys };
   };
 
   const stored = async (): Promise<DeviceIdentity | null> => {

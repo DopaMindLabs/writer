@@ -99,7 +99,7 @@ describe('scope moves through persistence middleware', () => {
     expect(await db.syncInbox.toArray()).toEqual(expect.arrayContaining([
       expect.objectContaining({ operationId: frame.operationId, result: 'applied' }),
       expect.objectContaining({ operationId: withdrawal.operationId, result: 'superseded' }),
-      expect.objectContaining({ operationId: row.mutationId, result: 'superseded' }),
+      expect.objectContaining({ operationId: row.mutationId, result: 'applied' }),
     ]));
     expect(await db.syncInbox.count()).toBe(3);
     expect(await db.syncScopeRebindings.get('move-a-b')).toMatchObject({
@@ -273,10 +273,10 @@ describe('scope moves through persistence middleware', () => {
     // Every peer acknowledged the destination frame; the source scope's history remains.
     await db.syncOperations.where({ accessScopeId: 'b' }).delete();
 
-    // The sweep hands every journal frame without a receipt to the materialiser.
+    // Replay returns the original result without writing the source again.
     expect(await applyInboundFrame({ db, frame: source, ring: rings.get('a')!,
       verifySignature: (candidate) => verifyFrameSignature(keys.publicKey, candidate) }))
-      .toBe('superseded');
+      .toBe('applied');
     expect((await db.notes.get(row.id))?.accessScopeId).toBe('b');
   });
 
@@ -398,7 +398,7 @@ describe('a moved attachment on the devices that sync it', () => {
     const attachmentId = chunks[0].attachmentId;
     const manifest = await buildChunkManifest({ attachmentId, content, chunkBytes: TRANSFER_CHUNK_BYTES });
     const sent: CatchUpMessage[] = [];
-    const transfer = createAttachmentChunkStore(target).create({ send: (message) => { sent.push(message); } });
+    const transfer = createAttachmentChunkStore(target, { resolver }).create({ send: (message) => { sent.push(message); } });
     await transfer.receive({
       v: CATCH_UP_PROTOCOL_VERSION, kind: 'attachment-offer', cursor: 0, manifests: [manifest],
     });
@@ -424,6 +424,18 @@ describe('a moved attachment on the devices that sync it', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it('declines the source ciphertext after a move before requesting destination chunks', async () => {
+    await db.noteAttachments.put(attachment());
+    const stale = await db.syncAttachmentChunks.toArray();
+    await rescopeFrames(move());
+    const fresh = await db.syncAttachmentChunks.toArray();
+    await peer.syncOperations.bulkPut(await db.syncOperations.toArray());
+
+    expect(await deliverChunks(peer, stale)).toEqual([]);
+    expect(await peer.syncAttachmentChunks.count()).toBe(0);
+    expect(await deliverChunks(peer, fresh)).toHaveLength(fresh.length);
   });
 
   it('labels arriving chunks by an admitted operation, never a forged later one', async () => {
@@ -468,9 +480,9 @@ describe('a moved attachment on the devices that sync it', () => {
     const source = await db.syncOperations.get(String(row.mutationId));
     expect(await rescopeFrames(move())).toBe(1);
 
-    // Authored here, so only the move's receipt keeps the sweep from retrying it.
-    expect(await db.syncInbox.get(String(row.mutationId))).toMatchObject({ result: 'superseded' });
-    expect(await applyOn(db, source!)).toBe('superseded');
+    // The original receipt survives the move and prevents replay.
+    expect(await db.syncInbox.get(String(row.mutationId))).toMatchObject({ result: 'applied' });
+    expect(await applyOn(db, source!)).toBe('applied');
     expect((await db.noteAttachments.get(row.id))?.accessScopeId).toBe('b');
   });
 

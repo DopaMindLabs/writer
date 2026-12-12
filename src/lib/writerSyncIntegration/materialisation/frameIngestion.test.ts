@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LoremDB } from '@/db/LoremDB';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+import { deriveKeyRing, generateRootSecret, type CloudKeyRing } from '@/lib/cloud/crypto/keys';
 import {
   saveDeviceKeyRing,
   forgetDeviceKeyRing,
@@ -112,7 +112,7 @@ const docFrame = async (ring: SyncKeyRing, overrides: Partial<Doc> = {}) =>
     }),
   );
 
-const keyedRing = async (): Promise<SyncKeyRing> => {
+const keyedRing = async (): Promise<CloudKeyRing> => {
   const ring = await deriveKeyRing(generateRootSecret(), 1);
   await saveDeviceKeyRing({ accountId: null, ring });
   return ring;

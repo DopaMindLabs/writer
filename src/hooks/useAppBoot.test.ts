@@ -107,6 +107,8 @@ describe('useAppBoot', () => {
     );
 
     const { unmount } = renderHook(() => useAppBoot());
+    // Clock restoration reads IndexedDB before the cloud session starts.
+    await waitFor(() => expect(startCloudSession).toHaveBeenCalledTimes(1));
     unmount();
     await act(async () => {
       finishBoot();

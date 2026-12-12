@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import dexieCloud from 'dexie-cloud-addon';
 import type { SyncState, UserLogin } from 'dexie-cloud-addon';
+import { deviceKeyVault } from './crypto/deviceKeyVault';
+import { currentPrincipal } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { LoremDB } from '@/db/LoremDB';
 import type { CloudObservable } from './cloudObservable';
 import { createEncryptionMiddleware } from './crypto/middleware';
@@ -98,6 +100,27 @@ describe('hasLocalSyncedData', () => {
 });
 
 describe('reconcileEscrow', () => {
+  it('protects the existing paired root when setting a first cloud passphrase', async () => {
+    const root = generateRootSecret();
+    const ring = await deriveKeyRing(root, 2);
+    await deviceKeyVault.storeRootSecret(root, await currentPrincipal());
+    await saveDeviceKeyRing({ accountId: null, pairingOnly: true, ring });
+    await loadDeviceKeyRing();
+    expect(deviceKeyProvider.pairingOnly()).toBe(true);
+    expect(await reconcileEscrow(db, () => true, 'acct-a')).toBe('deferred');
+    expect(Array.from(deviceKeyProvider.current()?.fingerprint ?? [])).toEqual(Array.from(ring.fingerprint));
+    expect(await deviceKeyVault.hasRootSecret()).toBe(true);
+    expect(keylessLockState.current()).toBe(true);
+
+    await createCloudEncryption('pw', db, () => 'acct-a');
+    expect(await reconcileEscrow(db, () => true, 'acct-a')).toBe('published');
+    const [escrow] = await db.cloudCrypto.toArray();
+    expect(Array.from(escrow.fingerprint)).toEqual(Array.from(ring.fingerprint));
+    expect(escrow.epoch).toBe(2);
+    expect(deviceKeyProvider.current()?.epoch).toBe(2);
+    expect(keylessLockState.current()).toBe(false);
+  });
+
   it('publishes the device escrow when the account has none and the pull is complete', async () => {
     await createCloudEncryption('pw', db);
     expect(await db.cloudCrypto.toArray()).toHaveLength(0);

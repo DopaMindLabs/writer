@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { deviceIdFor } from 'writer-sync/crypto';
 import { deviceIdentityStore } from './deviceIdentityStore';
 
@@ -7,6 +7,17 @@ beforeEach(async () => {
 });
 
 describe('deviceIdentityStore', () => {
+  it('returns the same stored identity to concurrent first callers', async () => {
+    vi.resetModules();
+    const { deviceIdentityStore: otherTab } = await import('./deviceIdentityStore');
+    expect(otherTab).not.toBe(deviceIdentityStore);
+    const identities = await Promise.all([
+      deviceIdentityStore.load(), otherTab.load(), deviceIdentityStore.load(), otherTab.load(),
+    ]);
+    const current = await deviceIdentityStore.current();
+    expect(new Set(identities.map(({ deviceId }) => deviceId))).toEqual(new Set([current?.deviceId]));
+  });
+
   it('creates an identity on first use', async () => {
     const identity = await deviceIdentityStore.load();
 

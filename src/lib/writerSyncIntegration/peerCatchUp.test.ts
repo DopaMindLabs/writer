@@ -1,9 +1,11 @@
+import { keyIdOf } from '@/lib/cloud/crypto/envelope';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { asDeviceId } from 'writer-sync/core';
 import type { PeerSession } from 'writer-sync/providers/webrtc';
 import type { DataChannelLike } from 'writer-sync/providers/webrtc';
 import {
   buildChunkManifest,
+  planCatchUp,
   CATCH_UP_PROTOCOL_VERSION,
   decodeCatchUpMessage,
   encodeCatchUpMessage,
@@ -17,7 +19,7 @@ import { appLogger } from '@/lib/appLogger';
 import { NoteKind, NoteState, type Note } from '@/db/schema';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
-import { forgetDeviceKeyRing, saveDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
+import { deviceKeyProvider, forgetDeviceKeyRing, saveDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
 import {
   decodeRootTransferMessage,
   encodeRootTransferMessage,
@@ -28,6 +30,7 @@ import { makePutFrame } from './materialisation/writerOperationFactory';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { TRANSFER_DEADLINE_MILLIS } from './rootSecretHandover';
 import { peerLinkStatus } from './peerLinkStatus';
+import { rootSecretHandoverPorts } from './rootSecretHandover';
 import { peerSessions } from './peerSessionRegistry';
 
 /**
@@ -216,6 +219,20 @@ const handoverFor = () => ({
   deviceId: asDeviceId('this-device'),
 });
 
+const peerReady = async (): Promise<RootTransferMessage> => {
+  const session = handoverFor();
+  const ports = rootSecretHandoverPorts({
+    ...session, deviceId: PEER, peer: { ...session.peer, deviceId: session.deviceId },
+  });
+  return { v: 1, kind: 'ready', proof: await ports.proveKey() };
+};
+
+const localKeyId = (): string => {
+  const ring = deviceKeyProvider.current();
+  if (!ring) throw new Error('test needs a held key');
+  return String(ring.epoch) + ':' + keyIdOf(ring);
+};
+
 beforeEach(async () => {
   db = new LoremDB('peer-catch-up');
   await db.open();
@@ -318,8 +335,14 @@ describe('createPeerCatchUp', () => {
     catchUp.stop();
   });
 
-  it('rebuilds current state for a peer with no starting point', async () => {
+  it('serves a compacted space to a new peer using only its advertised manifest', async () => {
     await seedScope();
+    await db.syncInbox.put({
+      accessScopeId: 's1', deviceId: asDeviceId('source'), operationId: asOperationId('op-s1'),
+      entityTable: 'spaces', entityId: 's1', logicalAt: { millis: 1000, counter: 0 },
+      result: 'applied', receivedAt: 1000,
+    });
+    expect(await db.syncOperations.count()).toBe(0);
     const wire = fakeChannel();
     const peer = fakeSession(wire.channel);
     const catchUp = createPeerCatchUp(db);
@@ -329,14 +352,11 @@ describe('createPeerCatchUp', () => {
       expect(wire.sent).toHaveLength(1);
     });
 
-    // A peer that has never synchronised cannot be answered from history — this
-    // device's journal holds nothing for the scope — so it is served the scope
-    // as it stands now rather than an empty reply that reads as "caught up".
-    wire.deliver({
-      v: CATCH_UP_PROTOCOL_VERSION,
-      kind: 'request',
-      requests: [{ accessScopeId: 's1', originDeviceId: PEER }],
-    });
+    const [offer] = wire.sent;
+    if (offer.kind !== 'manifest') throw new Error('Missing scope manifest');
+    const requests = planCatchUp({ local: [], remote: offer.manifests, canAccessScope: () => true });
+    expect(requests).toMatchObject([{ accessScopeId: 's1', originDeviceId: 'source' }]);
+    wire.deliver({ v: CATCH_UP_PROTOCOL_VERSION, kind: 'request', requests });
 
     await vi.waitFor(() => {
       const frames = wire.sent.filter((message) => message.kind === 'frames');
@@ -516,6 +536,23 @@ describe('createPeerCatchUp', () => {
     catchUp.stop();
   });
 
+  it('reports the trust result only when the root exchange and registry write finish', async () => {
+    await saveDeviceKeyRing({ ring: await deriveKeyRing(generateRootSecret(), 1), accountId: null });
+    const wire = rawWire();
+    const peer = fakeSession(wire.channel);
+    const catchUp = createPeerCatchUp(db);
+    const onTrustSettled = vi.fn();
+    await catchUp.adopt({
+      session: peer.session, deviceId: PEER, secretHandover: handoverFor(), onTrustSettled,
+    });
+    expect(onTrustSettled).not.toHaveBeenCalled();
+    wire.deliverRoot({ v: 1, kind: 'holds-root', keyId: localKeyId() });
+    wire.deliverRoot(await peerReady());
+    await vi.waitFor(() => expect(onTrustSettled).toHaveBeenCalledWith(true));
+    expect(await db.trustedDevices.get(String(PEER))).toBeDefined();
+    catchUp.stop();
+  });
+
   it('records the peer as trusted once the root has crossed, and not before', async () => {
     // Both devices hold key material, so the key conversation settles without a
     // root moving — the conversation still has to happen.
@@ -537,8 +574,8 @@ describe('createPeerCatchUp', () => {
     // a crash cannot skip.
     expect(await db.trustedDevices.count()).toBe(0);
 
-    wire.deliverRoot({ v: 1, kind: 'holds-root' });
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    wire.deliverRoot({ v: 1, kind: 'holds-root', keyId: localKeyId() });
+    wire.deliverRoot(await peerReady());
 
     await vi.waitFor(async () => {
       const record = await db.trustedDevices.get(String(PEER));
@@ -699,8 +736,8 @@ describe('createPeerCatchUp', () => {
       deviceId: PEER,
       secretHandover: handoverFor(),
     });
-    wire.deliverRoot({ v: 1, kind: 'holds-root' });
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    wire.deliverRoot({ v: 1, kind: 'holds-root', keyId: localKeyId() });
+    wire.deliverRoot(await peerReady());
 
     await vi.waitFor(() => {
       expect(wire.kinds()).toContain('manifest');
@@ -731,8 +768,8 @@ describe('createPeerCatchUp', () => {
       deviceId: PEER,
       secretHandover: handoverFor(),
     });
-    wire.deliverRoot({ v: 1, kind: 'holds-root' });
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    wire.deliverRoot({ v: 1, kind: 'holds-root', keyId: localKeyId() });
+    wire.deliverRoot(await peerReady());
 
     await vi.waitFor(() => {
       expect(warn).toHaveBeenCalledWith('recording a paired device failed', expect.anything());
@@ -981,8 +1018,8 @@ describe('createPeerCatchUp', () => {
     expect(held?.status).toBe(TrustedDeviceStatus.Revoked);
     expect(held?.revokedAt).toBe(now - 1_000);
 
-    wire.deliverRoot({ v: 1, kind: 'holds-root' });
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    wire.deliverRoot({ v: 1, kind: 'holds-root', keyId: localKeyId() });
+    wire.deliverRoot(await peerReady());
 
     await vi.waitFor(async () => {
       const record = await db.trustedDevices.get(String(PEER));
@@ -1264,8 +1301,8 @@ describe('createPeerCatchUp', () => {
       new Uint8Array(buffer).set(encoded);
       for (const listener of listeners) listener({ data: buffer } as MessageEvent<unknown>);
     };
-    deliver({ v: 1, kind: 'holds-root' });
-    deliver({ v: 1, kind: 'ready' });
+    deliver({ v: 1, kind: 'holds-root', keyId: localKeyId() });
+    deliver(await peerReady());
 
     const kindsSoFar = (): string[] =>
       raw.map((bytes) => {
@@ -1320,8 +1357,8 @@ describe('createPeerCatchUp', () => {
       manifests: [],
     });
     // Now the key conversation finishes and catch-up takes the channel over.
-    wire.deliverRoot({ v: 1, kind: 'holds-root' });
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    wire.deliverRoot({ v: 1, kind: 'holds-root', keyId: localKeyId() });
+    wire.deliverRoot(await peerReady());
 
     // The manifest is answered, late but answered: a request is this device
     // asking for what that manifest said the peer holds.
@@ -1352,13 +1389,13 @@ describe('createPeerCatchUp', () => {
     await vi.waitFor(() => {
       expect(wire.raw.length).toBeGreaterThan(0);
     });
-    wire.deliverRoot({ v: 1, kind: 'holds-root' });
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    wire.deliverRoot({ v: 1, kind: 'holds-root', keyId: localKeyId() });
+    wire.deliverRoot(await peerReady());
     await vi.waitFor(() => {
       expect(wire.kinds()).toContain('manifest');
     });
 
-    wire.deliverRoot({ v: 1, kind: 'ready' });
+    wire.deliverRoot(await peerReady());
     // A refusal is reported from a rejected promise, so give it its turn before
     // concluding that none happened.
     await Promise.resolve();
@@ -1383,13 +1420,14 @@ describe('createPeerCatchUp', () => {
       principalId: asPrincipalId('me'), status: TrustedDeviceStatus.Active,
       addedAt: 1000, lastSessionAt: 1000, displayName: 'Peer', acknowledgedOperations: {},
     });
-    const frame = await makePutFrame({
-      ring: await deriveKeyRing(generateRootSecret(), 1), deviceId: PEER, entityTable: 'noteAttachments',
-      row: {
-        id: 'a1', accessScopeId: 's1', createdBy: asPrincipalId('me'), updatedBy: asPrincipalId('me'),
-        mutationId: asOperationId('op-a1'), logicalUpdatedAt: { millis: 1000, counter: 0 },
-      },
-    });
+    const ring = await deriveKeyRing(generateRootSecret(), 1);
+    await saveDeviceKeyRing({ ring, accountId: null });
+    const row = {
+      id: 'a1', accessScopeId: 's1', createdBy: asPrincipalId('me'), updatedBy: asPrincipalId('me'),
+      mutationId: asOperationId('op-a1'), logicalUpdatedAt: { millis: 1000, counter: 0 },
+      blobRef: manifest,
+    };
+    const frame = await makePutFrame({ ring, deviceId: PEER, entityTable: 'noteAttachments', row });
     await db.syncOperations.put({ ...frame, signature: await signFrame(peerKeys.privateKey, frame) });
 
     const firstWire = fakeChannel();

@@ -1,8 +1,5 @@
-import { test, expect } from './_helpers';
+import { test, expect, PNG_1PX } from './_helpers';
 import { reseedAndGoHome, getFirstSpaceIdFromHome } from './_helpers';
-
-const PNG_1PX =
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M8AAAMBAQDJ/1eHAAAAAElFTkSuQmCC';
 
 const pngPayload = (name: string) => ({
   name,

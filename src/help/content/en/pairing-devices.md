@@ -25,6 +25,13 @@ no server**. Use the camera, a photo or copied code text to complete the exchang
 9. Compare the six digits shown on both devices.
 10. If they match, select **The codes match** on both devices.
 
+Keep both tabs open until **Devices paired** appears on both screens. Writer
+checks that the two devices can read the same encrypted writing before saving
+the pairing. If they use different encryption keys, pairing stops and each
+device keeps its own writing. Back up each device before changing its settings.
+
+If you scan your own code, you can scan the other device’s code straight away.
+
 If you select **They have scanned it** too soon, select **Show the code again**.
 
 ## Check the six digits

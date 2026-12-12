@@ -3,6 +3,7 @@ import {
   asDeviceId,
   asOperationId,
   asPrincipalId,
+  TrustedDeviceStatus,
   type SyncCoordinator,
 } from 'writer-sync/core';
 import { toBase64 } from 'writer-sync/crypto';
@@ -76,6 +77,7 @@ const fakeCoordinator = (transportCeiling?: number) => {
                 });
                 return Promise.resolve({
                   sharesStore: false,
+                  peerDeviceId: asDeviceId(THERE),
                   maxMessageBytes: transportCeiling,
                   send: (bytes: Uint8Array) => {
                     sent.push({
@@ -189,6 +191,30 @@ describe('startLivePeerSync', () => {
           message: { v: 1, kind: 'frames', frames: [frameOf()], final: true },
         },
       ]);
+    });
+    stop();
+  });
+
+  it('credits a live receipt to the channel peer and only for that scope and origin', async () => {
+    await db.trustedDevices.put({
+      deviceId: asDeviceId(THERE), principalId: asPrincipalId('me'), status: TrustedDeviceStatus.Active,
+      publicIdentityJwk: { kty: 'EC' }, addedAt: 1, displayName: 'peer', acknowledgedOperations: {},
+    });
+    const peer = fakeCoordinator();
+    const stop = start(peer);
+    const frame = frameOf();
+    await db.syncOperations.put(frame);
+    await vi.waitFor(() => expect(peer.sent).toHaveLength(1));
+    const mark = { accessScopeId: frame.accessScopeId, originDeviceId: frame.deviceId,
+      operationId: frame.operationId };
+    peer.receive('space-1', { v: 1, kind: 'ack', acknowledgements: [
+      { ...mark, accessScopeId: 'space-2' },
+      { ...mark, originDeviceId: asDeviceId('someone-else') },
+      mark,
+    ] });
+    await vi.waitFor(async () => {
+      expect((await db.trustedDevices.get(THERE))?.acknowledgedOperations)
+        .toEqual({ 'space-1': { [HERE]: frame.operationId } });
     });
     stop();
   });

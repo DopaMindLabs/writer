@@ -514,6 +514,11 @@ AES-GCM key for a pairing peer — which is what lets Stage 2A QR pairing delive
 to a new device with no passphrase or recovery code, and `deriveScopeKey()` is the seam
 through which per-scope keys later arrive.
 
+When pairing supplies a root, the device marks the ring as awaiting a cloud
+passphrase. Setup uses the vault to wrap that same root and record its current
+epoch. This preserves existing ciphertext and lets the recovery code reopen it.
+An empty account cannot trigger deletion of a root held through pairing.
+
 The device's derived key ring is persisted in a **dedicated, never-synced Dexie
 database** (`lipsum-cloud-keystore`, `src/lib/cloud/crypto/keyStore.ts`) rather than a
 `cloudKeystore` table inside the main application database. The `CryptoKey`s therefore
@@ -716,9 +721,9 @@ the file holds no secrets.
   2. The server's actually-stored bytes — P2's `$<table>_mutations` assertion is the
      strongest client-side proxy.
   3. Invite-list enforcement — server-side configuration.
-  4. First-activation migration of a large *existing* local database into the cloud
-     schema relies on the addon's own reconciliation, which fake-indexeddb does not
-     reproduce faithfully; confirm it in a real browser via the manual protocol.
+  4. First activation keeps the local database name (`nameSuffix: false`) so
+     the paired author and sealed writing stay together. The recovery-code
+     browser test covers this transition. Repeat it with a large project.
   5. Cross-device **editor** reconciliation (§5) — a body edited on device A reaching the
      mounted editor on device B — needs two real synced devices; the unit suite proves the
      detection/resolution logic against simulated databases, not a live pull.

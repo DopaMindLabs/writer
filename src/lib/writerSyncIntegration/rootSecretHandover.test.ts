@@ -1,3 +1,4 @@
+import { keyIdOf } from '@/lib/cloud/crypto/envelope';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { asDeviceId } from 'writer-sync/core';
 import {
@@ -59,6 +60,12 @@ const peerFor = async (
   expiresAt,
 });
 
+const localKeyId = (): string => {
+  const ring = deviceKeyProvider.current();
+  if (!ring) throw new Error('test needs a held key');
+  return String(ring.epoch) + ':' + keyIdOf(ring);
+};
+
 beforeEach(async () => {
   ephemeral = await generatePairingEphemeral();
   root = generateRootSecret();
@@ -72,6 +79,24 @@ afterEach(async () => {
 });
 
 describe('rootSecretHandoverPorts', () => {
+  it('binds confirmation to the secret, direction, transcript and epoch', async () => {
+    const peer = await peerFor(new Uint8Array([5, 6]));
+    const local = { peer, sessionPrivateKey: ephemeral.privateKey, deviceId: HERE };
+    const remote = { ...local, deviceId: peer.deviceId, peer: { ...peer, deviceId: HERE } };
+    const ports = rootSecretHandoverPorts(local);
+    const proof = await rootSecretHandoverPorts(remote).proveKey();
+    expect(await ports.verifyKey(proof)).toBe(true);
+    expect(await ports.verifyKey(await ports.proveKey())).toBe(false);
+    const next = rootSecretHandoverPorts({ ...local, peer: await peerFor(new Uint8Array([5, 7])) });
+    expect(await next.verifyKey(proof)).toBe(false);
+    await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(root, EPOCH + 1) });
+    expect(await ports.verifyKey(proof)).toBe(false);
+    await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(generateRootSecret(), EPOCH) });
+    expect(await ports.verifyKey(proof)).toBe(false);
+    await forgetDeviceKeyRing();
+    await expect(ports.proveKey()).rejects.toThrow();
+  });
+
   it('holds a root exactly when this device can seal a row', async () => {
     const transcript = new Uint8Array([1, 2, 3, 4]);
     const ports = rootSecretHandoverPorts({
@@ -80,13 +105,13 @@ describe('rootSecretHandoverPorts', () => {
       deviceId: HERE,
     });
 
-    expect(ports.holdsRoot()).toBe(true);
+    expect(ports.heldKeyId()).toBe(localKeyId());
 
     await forgetDeviceKeyRing();
 
     // Stored bytes are not the question — whether a row can be sealed right now
     // is, and that is what the peer is being told.
-    expect(ports.holdsRoot()).toBe(false);
+    expect(ports.heldKeyId()).toBeNull();
   });
 
   it('seals the root at the epoch its ring derives with', async () => {
@@ -120,6 +145,7 @@ describe('rootSecretHandoverPorts', () => {
 
     expect(deviceKeyProvider.hasAnyKey()).toBe(true);
     expect(deviceKeyProvider.current()?.epoch).toBe(EPOCH);
+    expect(deviceKeyProvider.pairingOnly()).toBe(true);
     expect(await deviceKeyVault.hasRootSecret()).toBe(true);
   });
 
@@ -134,11 +160,11 @@ describe('rootSecretHandoverPorts', () => {
       deviceId: HERE,
     });
 
-    expect(ports.holdsRoot()).toBe(false);
+    expect(ports.heldKeyId()).toBeNull();
 
     await ports.createRoot();
 
-    expect(ports.holdsRoot()).toBe(true);
+    expect(ports.heldKeyId()).toBe(localKeyId());
     expect(await deviceKeyVault.hasRootSecret()).toBe(true);
   });
 
@@ -214,7 +240,7 @@ describe('rootSecretHandoverPorts', () => {
       });
       // Authenticated and connected well within the window; the human compared
       // the codes long after it closed.
-      expect(ports.holdsRoot()).toBe(true);
+      expect(ports.heldKeyId()).toBe(localKeyId());
       reading = EXPIRES_AT + 1;
 
       await expect(ports.wrapForPeer()).rejects.toMatchObject({
@@ -326,6 +352,16 @@ const bytesOf = (message: RootTransferMessage): ArrayBuffer => {
   return buffer;
 };
 
+const peerReady = async (seed: number): Promise<RootTransferMessage> => {
+  const peer = await peerFor(new Uint8Array([seed, seed]));
+  const ports = rootSecretHandoverPorts({
+    deviceId: peer.deviceId,
+    peer: { ...peer, deviceId: HERE },
+    sessionPrivateKey: null,
+  });
+  return { v: 1, kind: 'ready', proof: await ports.proveKey() };
+};
+
 describe('runRootSecretHandover', () => {
   it('settles once both peers are ready, and leaves the channel to the next protocol', async () => {
     // This device holds a root (beforeEach); a peer that also holds one means
@@ -345,8 +381,8 @@ describe('runRootSecretHandover', () => {
 
     expect(wire.sent.some((message) => message.kind === 'holds-root')).toBe(true);
 
-    wire.deliver(bytesOf({ v: 1, kind: 'holds-root' }));
-    wire.deliver(bytesOf({ v: 1, kind: 'ready' }));
+    wire.deliver(bytesOf({ v: 1, kind: 'holds-root', keyId: localKeyId() }));
+    wire.deliver(bytesOf(await peerReady(3)));
 
     await vi.waitFor(() => {
       expect(onCompleted).toHaveBeenCalledTimes(1);
@@ -354,6 +390,39 @@ describe('runRootSecretHandover', () => {
     // Catch-up reads this channel next with a decoder of its own; a listener
     // left behind would report every sync message as an unreadable transfer.
     expect(wire.listenerCount()).toBe(0);
+  });
+
+  it('aborts on a reflected confirmation and preserves the local key', async () => {
+    const warn = vi.spyOn(appLogger, 'warn').mockImplementation(() => undefined);
+    const wire = fakeChannel();
+    const onCompleted = vi.fn();
+    const onAborted = vi.fn();
+    const original = deviceKeyProvider.current();
+    try {
+      runRootSecretHandover({
+        channel: wire.channel,
+        session: {
+          peer: await peerFor(new Uint8Array([8])),
+          sessionPrivateKey: ephemeral.privateKey, deviceId: HERE,
+        },
+        onCompleted, onAborted,
+      });
+      wire.deliver(bytesOf({ v: 1, kind: 'holds-root', keyId: localKeyId() }));
+      await vi.waitFor(() => {
+        expect(wire.sent.at(-1)?.kind).toBe('ready');
+      });
+      const reply = wire.sent.find(({ kind }) => kind === 'ready');
+      if (!reply) throw new Error('No local key confirmation');
+      wire.deliver(bytesOf(reply));
+      await vi.waitFor(() => {
+        expect(onAborted).toHaveBeenCalledWith(expect.objectContaining({ status: 'failed' }));
+      });
+      expect(onCompleted).not.toHaveBeenCalled();
+      expect(deviceKeyProvider.current()).toBe(original);
+      expect(wire.listenerCount()).toBe(0);
+    } finally {
+      warn.mockRestore();
+    }
   });
 
   it('takes bytes however the browser delivers them', async () => {
@@ -372,9 +441,9 @@ describe('runRootSecretHandover', () => {
 
     // A channel delivers ArrayBuffer, a typed-array view, or text, depending
     // on the browser and the sender; all three carry the same message.
-    wire.deliver(bytesOf({ v: 1, kind: 'holds-root' }));
-    wire.deliver(new DataView(bytesOf({ v: 1, kind: 'ready' })));
-    wire.deliver(JSON.stringify({ v: 1, kind: 'ready' }));
+    wire.deliver(bytesOf({ v: 1, kind: 'holds-root', keyId: localKeyId() }));
+    wire.deliver(new DataView(bytesOf(await peerReady(4))));
+    wire.deliver(JSON.stringify(await peerReady(4)));
 
     await vi.waitFor(() => {
       expect(onCompleted).toHaveBeenCalledTimes(1);
@@ -398,8 +467,8 @@ describe('runRootSecretHandover', () => {
       });
 
       wire.deliver(42); // not bytes at all
-      wire.deliver(bytesOf({ v: 1, kind: 'holds-root' }));
-      wire.deliver(bytesOf({ v: 1, kind: 'ready' }));
+      wire.deliver(bytesOf({ v: 1, kind: 'holds-root', keyId: localKeyId() }));
+      wire.deliver(bytesOf(await peerReady(5)));
 
       await vi.waitFor(() => {
         expect(onCompleted).toHaveBeenCalledTimes(1);

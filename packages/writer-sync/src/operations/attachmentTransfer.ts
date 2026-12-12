@@ -53,6 +53,8 @@ export class StalledAttachmentTransferError extends Error {
 }
 
 export interface AttachmentTransferPorts {
+  /** Check the offer against the operation this device is waiting for. */
+  acceptManifest?: (manifest: AttachmentChunkManifest) => Promise<boolean>;
   /**
    * Write, resolving once the bearer has taken it. Serving chunks uses this so
    * the holder moves at the channel's pace; without it a legal request of 256
@@ -210,6 +212,10 @@ const consider = async (
 ): Promise<void> => {
   const { ports, inFlight } = context;
   if (inFlight.has(manifest.attachmentId)) return;
+  if (ports.acceptManifest && !(await ports.acceptManifest(manifest))) {
+    settle(context, manifest.attachmentId);
+    return;
+  }
   const have = await ports.heldChunkIndices(manifest.attachmentId);
   const missing = missingChunkIndices({ manifest, have });
   // Nothing to fetch: this one is settled the moment it is offered.

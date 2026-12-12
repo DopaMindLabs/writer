@@ -8,6 +8,7 @@ import { admitRebindingSnapshot } from './scopeRebindingAdmission';
 import {
   readRebindingSnapshot, scopeEntityKey, scopeRebindingTables,
 } from './scopeRebindingSnapshot';
+import { operationReceipt } from './operationReceipt';
 import { tombstoneOf } from './tombstone';
 import type {
   PreparedScopeEntity, RebindingSnapshot, ScopeRebindingOptions, ScopeRebindingReceipt, ScopeTransition,
@@ -20,17 +21,6 @@ export class ScopeRebindingChangedError extends Error {
     this.name = 'ScopeRebindingChangedError';
   }
 }
-
-/** The inbox entry recording what this device did with an operation. */
-const receiptOf = (
-  frame: EncryptedSyncFrame,
-  result: SyncInboxEntry['result'],
-): SyncInboxEntry => ({
-  operationId: frame.operationId, accessScopeId: frame.accessScopeId,
-  deviceId: frame.deviceId, logicalAt: frame.logicalAt,
-  entityTable: frame.entityTable, entityId: frame.entityId,
-  result, receivedAt: frame.logicalAt.millis,
-});
 
 /** The frames the move authored for one entity, in the order they take effect. */
 const authoredFrames = ({ withdrawal, frame }: PreparedScopeEntity): EncryptedSyncFrame[] =>
@@ -57,8 +47,8 @@ const commitEntity = async (options: {
   }
   // The withdrawal is overtaken here by the put that follows it.
   await db.syncInbox.bulkAdd([
-    ...(withdrawal ? [receiptOf(withdrawal, 'superseded')] : []),
-    receiptOf(frame, 'applied'),
+    ...(withdrawal ? [operationReceipt(withdrawal, 'superseded')] : []),
+    operationReceipt(frame, 'applied'),
   ]);
 };
 
@@ -77,7 +67,7 @@ const settledHistory = (
   return snapshot.history.flatMap((frame): SyncInboxEntry[] => {
     const deleted = deletedBy.get(scopeEntityKey(frame));
     if (deleted === undefined || accepted.has(String(frame.operationId))) return [];
-    return [receiptOf(frame, deleted && frame.kind === 'put' ? 'tombstoned' : 'superseded')];
+    return [operationReceipt(frame, deleted && frame.kind === 'put' ? 'tombstoned' : 'superseded')];
   });
 };
 

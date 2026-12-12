@@ -1,3 +1,4 @@
+import { operationReceipt } from './operationReceipt';
 import type { LoremDB } from '@/db/LoremDB';
 import { newId } from '@/lib/ids';
 import { asOperationId, type DeviceId } from 'writer-sync/core';
@@ -123,11 +124,13 @@ export const journalledPut = async (
     [
       options.db.table(options.entityTable),
       options.db.syncOperations,
+      options.db.syncInbox,
       options.db.syncTombstones,
     ],
     async () => {
       await options.db.table(options.entityTable).put(options.row);
       await options.db.syncOperations.put(frame);
+      await options.db.syncInbox.put(operationReceipt(frame, 'applied'));
       // Writing the row again contradicts the deletion this device recorded for
       // it; leaving the tombstone would have the rebuild describe both.
       await options.db.syncTombstones.delete([options.entityTable, options.row.id]);
@@ -151,11 +154,13 @@ export const journalledDelete = async (
     [
       options.db.table(options.entityTable),
       options.db.syncOperations,
+      options.db.syncInbox,
       options.db.syncTombstones,
     ],
     async () => {
       await options.db.table(options.entityTable).delete(options.entityId);
       await options.db.syncOperations.put(frame);
+      await options.db.syncInbox.put(operationReceipt(frame, 'applied'));
       await options.db.syncTombstones.put(tombstoneOf(frame));
     },
   );

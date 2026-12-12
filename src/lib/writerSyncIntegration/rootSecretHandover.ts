@@ -8,7 +8,9 @@ import {
   type RootTransferPorts,
 } from 'writer-sync/pairing';
 import type { DataChannelLike } from 'writer-sync/providers/webrtc';
+import { fromBase64, toBase64 } from 'writer-sync/crypto';
 import type { DeviceId } from 'writer-sync/core';
+import { keyIdOf } from '@/lib/cloud/crypto/envelope';
 import { appLogger } from '@/lib/appLogger';
 import { deviceKeyVault, unwrapPairingRoot } from '@/lib/cloud/crypto/deviceKeyVault';
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
@@ -45,7 +47,7 @@ export interface RootSecretHandoverOptions {
 const adoptRoot = async (root: Uint8Array, epoch: number): Promise<void> => {
   try {
     await deviceKeyVault.storeRootSecret(root, await currentPrincipal());
-    await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(root, epoch) });
+    await saveDeviceKeyRing({ accountId: null, pairingOnly: true, ring: await deriveKeyRing(root, epoch) });
   } finally {
     // The root exists in this process for as long as it takes to store and
     // derive, and no longer.
@@ -71,6 +73,35 @@ const asBytes = (data: unknown): Uint8Array => {
   throw new TypeError('root secret transfer: a message carried no bytes');
 };
 
+const confirmationPorts = (
+  options: RootSecretHandoverOptions,
+  requireLiveSession: () => void,
+): Pick<RootTransferPorts, 'proveKey' | 'verifyKey'> => {
+  // The signer goes first, so a peer cannot reflect our own proof back to us.
+  const confirmation = (sender: DeviceId, recipient: DeviceId) => {
+    requireLiveSession();
+    const ring = deviceKeyProvider.current();
+    if (!ring) throw new Error('Cannot confirm a missing encryption key');
+    const data = new TextEncoder().encode(JSON.stringify([
+      sender, recipient, ring.epoch, toBase64(options.peer.transcript),
+    ]));
+    return { key: ring.confirmationKey, data };
+  };
+
+  return {
+    proveKey: async () => {
+      const { key, data } = confirmation(options.deviceId, options.peer.deviceId);
+      return toBase64(new Uint8Array(await crypto.subtle.sign('HMAC', key, data)));
+    },
+    verifyKey: async (proof) => {
+      const { key, data } = confirmation(options.peer.deviceId, options.deviceId);
+      const valid = await crypto.subtle.verify('HMAC', key, new Uint8Array(fromBase64(proof)), data);
+      requireLiveSession();
+      return valid && deviceKeyProvider.current()?.confirmationKey === key;
+    },
+  };
+};
+
 export const rootSecretHandoverPorts = (
   options: RootSecretHandoverOptions,
 ): Omit<RootTransferPorts, 'send'> => {
@@ -89,9 +120,13 @@ export const rootSecretHandoverPorts = (
   };
 
   return {
+    ...confirmationPorts(options, requireLiveSession),
     // Read through the resolver rather than the vault: what matters is whether
     // this device can actually seal a row right now, not whether bytes are stored.
-    holdsRoot: () => deviceKeyProvider.hasAnyKey(),
+    heldKeyId: () => {
+      const ring = deviceKeyProvider.current();
+      return ring ? String(ring.epoch) + ':' + keyIdOf(ring) : null;
+    },
 
     wrapForPeer: async () => {
       requireLiveSession();

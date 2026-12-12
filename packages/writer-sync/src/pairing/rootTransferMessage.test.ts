@@ -26,10 +26,19 @@ const roundTrip = (message: RootTransferMessage): RootTransferMessage =>
 
 describe('root transfer codec', () => {
   it('carries a device that already holds key material', () => {
-    expect(roundTrip({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root' })).toEqual({
+    expect(roundTrip({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root', keyId: '2:shared' })).toEqual({
       v: ROOT_TRANSFER_VERSION,
-      kind: 'holds-root',
+      kind: 'holds-root', keyId: '2:shared',
     });
+  });
+
+  it('requires a full confirmation tag before accepting readiness', () => {
+    const ready = { v: ROOT_TRANSFER_VERSION, kind: 'ready', keyId: '2:shared' };
+    const encode = (message: unknown) => new TextEncoder().encode(JSON.stringify(message));
+    expect(() => decodeRootTransferMessage(encode(ready))).toThrow();
+    expect(() => decodeRootTransferMessage(encode({ ...ready, proof: 'short' }))).toThrow();
+    const proven = { v: ROOT_TRANSFER_VERSION, kind: 'ready', proof: 'A'.repeat(43) + '=' } as const;
+    expect(roundTrip(proven)).toEqual(proven);
   });
 
   it('carries a device that needs key material', () => {
@@ -57,6 +66,18 @@ describe('root transfer codec', () => {
     });
   });
 
+  it('rejects malformed announcements and wrappers at the wire boundary', () => {
+    const v = ROOT_TRANSFER_VERSION;
+    for (const message of [
+      null,
+      { v, kind: 'holds-root', keyId: '' },
+      { v, kind: 'root', epoch: 1, wrapper: { ...wrapper(), ephemeralPublicJwk: null } },
+    ]) {
+      const bytes = new TextEncoder().encode(JSON.stringify(message));
+      expect(() => decodeRootTransferMessage(bytes)).toThrow();
+    }
+  });
+
   it('refuses a root that names no epoch', () => {
     // Guessing it would derive a key that decrypts nothing, which looks exactly
     // like a peer that has no writing to send.
@@ -68,7 +89,7 @@ describe('root transfer codec', () => {
   });
 
   it('refuses a message from a protocol version it does not speak', () => {
-    const bytes = new TextEncoder().encode(JSON.stringify({ v: 2, kind: 'holds-root' }));
+    const bytes = new TextEncoder().encode(JSON.stringify({ v: 2, kind: 'holds-root', keyId: '2:shared' }));
 
     expect(() => decodeRootTransferMessage(bytes)).toThrow();
   });
