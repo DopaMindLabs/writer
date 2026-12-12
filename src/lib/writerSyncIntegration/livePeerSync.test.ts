@@ -195,6 +195,38 @@ describe('startLivePeerSync', () => {
     stop();
   });
 
+  it('forwards a sibling tab’s committed edits through the tab that owns the connection', async () => {
+    const sibling = new LoremDB(db.name);
+    await sibling.open();
+    const connected = fakeCoordinator();
+    const editor = fakeCoordinator();
+    const stop = start(connected);
+    const stopEditor = startLivePeerSync({
+      db: sibling, coordinator: editor.coordinator, providerId: PROVIDER,
+      deviceId: async () => HERE, hasPeer: () => false,
+    });
+    try {
+      await sibling.syncOperations.put(frameOf({
+        operationId: asOperationId('foreign'), deviceId: asDeviceId(THERE),
+      }));
+      await expect(sibling.transaction('rw', sibling.syncOperations, async () => {
+        await sibling.syncOperations.put(frameOf({ operationId: asOperationId('aborted') }));
+        throw new Error('cancelled');
+      })).rejects.toThrow('cancelled');
+      await sibling.syncOperations.put(frameOf());
+      await vi.waitFor(() => {
+        expect(connected.sent.map(({ message }) => message)).toEqual([
+          { v: 1, kind: 'frames', frames: [frameOf()], final: true },
+        ]);
+      });
+      expect(editor.created).toEqual([]);
+    } finally {
+      stopEditor();
+      stop();
+      sibling.close();
+    }
+  });
+
   it('credits a live receipt to the channel peer and only for that scope and origin', async () => {
     await db.trustedDevices.put({
       deviceId: asDeviceId(THERE), principalId: asPrincipalId('me'), status: TrustedDeviceStatus.Active,

@@ -1,5 +1,5 @@
 import { test, expect } from './_helpers';
-import { openCoveredContext, reseedAndGoHome } from './_helpers';
+import { openCoveredContext, openCoveredPage, reseedAndGoHome } from './_helpers';
 import { pair } from './_pairing';
 
 /**
@@ -74,4 +74,14 @@ test('writing done after pairing reaches the other device too', async ({
   await expect(
     second.locator('[data-testid^="space-rail-space-"]'),
   ).toHaveCount(2, { timeout: SYNC_TIMEOUT });
+
+  // A separate editing tab uses the connection the pairing tab still holds.
+  const sibling = await openCoveredPage(page.context(), browserName);
+  await sibling.goto('/#/new');
+  await sibling.getByTestId('templates-name-input').fill('From another tab');
+  await sibling.getByTestId('templates-submit').click();
+  await sibling.waitForURL(/#\/s\//);
+  await expect(second.locator('[data-testid^="space-rail-space-"]')).toHaveCount(3, {
+    timeout: SYNC_TIMEOUT,
+  });
 });
