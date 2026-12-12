@@ -1185,6 +1185,11 @@ of the browser library. The packaged window allows only the local Writer
 origin and blocks pop-ups. Its only application command is `save_export`,
 scoped to the main window.
 
+Closing the Mac window with Command-W or the red close button hides it.
+The mounted editor can finish pending writes. When the Dock requests a
+reopen with no visible windows, Writer shows and focuses the same window.
+Command-Q retains its standard application quit behaviour.
+
 The shared editor produces the ZIP or BibTeX bytes. Browsers download them.
 On macOS, the native Save panel chooses the destination. The command accepts
 a suggested filename with a `.zip` or `.bib` extension and rejects paths.

@@ -39,19 +39,24 @@ makes no distribution or notarisation arrangements.
 2. Confirm that Home and the welcome tour load. Dismiss the tour and use
    Option-Tab to reach the skip link, or Tab if full keyboard navigation is
    enabled. Start a space, type a distinctive sentence and wait for autosave.
-3. Quit with Command-Q. Reopen offline and choose **Continue writing**.
-   Confirm that the sentence is intact and that editing still works.
-4. Check **Settings**. Export and import controls should be present. Device
+3. Type another sentence and immediately press Command-W. Click Writer in
+   the Dock. Check that the same window and document return, with the last
+   edit intact. Repeat with the red close button. Confirm that reopening
+   leaves keyboard focus in Writer and creates no second window.
+4. Quit with Command-Q after autosave. Reopen offline and choose **Continue
+   writing**. Confirm that both sentences are intact. Repeat with VoiceOver
+   and check that the document and its controls remain accessible.
+5. Check **Settings**. Export and import controls should be present. Device
    sync, Cloud sync and the browser update prompt should be absent.
-5. Check the browser separately with `npm run build` and `npm run preview`.
+6. Check the browser separately with `npm run build` and `npm run preview`.
    Confirm that the new Mac draft is private to the application.
-6. In **Space Settings → Backups**, choose **Snapshot now**. Cancel the
+7. In **Space Settings → Backups**, choose **Snapshot now**. Cancel the
    Save dialogue. Check that the draft and the new History row remain and
    that no ZIP was written. Use the row's **Download** button to save a ZIP.
-7. Import that ZIP in the browser via **Settings → Export / import**. Check
+8. Import that ZIP in the browser via **Settings → Export / import**. Check
    the document, a revision and an image. Export a copy back to the app and
    check that the original space is unchanged.
-8. Export a reference containing accented characters from **Citations**.
+9. Export a reference containing accented characters from **Citations**.
    Check the saved BibTeX file. If a save fails, use the keyboard to dismiss
    the alert and try another folder.
 
