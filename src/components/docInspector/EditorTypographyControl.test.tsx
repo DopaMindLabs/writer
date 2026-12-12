@@ -19,8 +19,6 @@ const baseDoc: Doc = {
 };
 
 beforeEach(async () => {
-  localStorage.clear();
-  await db.docs.clear();
   await db.docs.put(baseDoc);
   useUI.setState({ editorFont: 'serif', editorSize: 'base' });
 });

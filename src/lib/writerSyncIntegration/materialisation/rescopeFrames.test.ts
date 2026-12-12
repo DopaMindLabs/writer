@@ -243,7 +243,7 @@ describe('rescopeFrames', () => {
       scopes: { from: 'space-b', to: 'space-a' } })).rejects.toThrow(/request id/);
   });
 
-  it('re-encrypts a moved frame so the destination scope can open it', async () => {
+  it('re-encrypts the moved frame so only the destination key opens it', async () => {
     await enqueuePut(note());
 
     expect(
@@ -271,6 +271,9 @@ describe('rescopeFrames', () => {
       mutationId: moved.operationId,
       logicalUpdatedAt: moved.logicalAt,
     });
+    await expect(
+      openOperationPayload(scopeKeys.get('space-a')!, moved, moved.payload),
+    ).rejects.toThrow();
   });
 
   it('re-authors a moved frame so its signature verifies against this device', async () => {
@@ -280,16 +283,6 @@ describe('rescopeFrames', () => {
     const moved = await movedFrame();
     expect(moved.deviceId).toBe(THIS_DEVICE);
     expect(await verifyFrameSignature(identityKeys.publicKey, moved)).toBe(true);
-  });
-
-  it('leaves the moved frame unopenable under the source key', async () => {
-    await enqueuePut(note());
-    await rescopeFrames({ requestId: 'move-a-b', db, resolver, identity, scopes: { from: 'space-a', to: 'space-b' } });
-
-    const moved = await movedFrame();
-    await expect(
-      openOperationPayload(scopeKeys.get('space-a')!, moved, moved.payload),
-    ).rejects.toThrow();
   });
 
   it('materialises a moved frame into the destination scope', async () => {

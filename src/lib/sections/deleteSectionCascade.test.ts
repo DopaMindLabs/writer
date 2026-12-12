@@ -53,7 +53,6 @@ const putSection = (over: Partial<Section> & Pick<Section, 'id' | 'label'>) =>
 
 describe('deleteSectionCascade', () => {
   beforeEach(async () => {
-    await Promise.all(db.tables.map((t) => t.clear()));
     // Target section with a subsection; each holds one document.
     await putSection({ id: 'sec1', label: 'Drafts', order: 0 });
     await putSection({ id: 'sec1a', label: 'Ideas', parentSectionId: 'sec1', order: 0 });
@@ -66,29 +65,20 @@ describe('deleteSectionCascade', () => {
     await putSection({ id: 'sec-ws', label: 'Workshop', order: 2 });
   });
 
-  it('removes the section, its subsections, and all their documents', async () => {
+  it('deletes only the selected subtree and its document data', async () => {
     await deleteSectionCascade('sec1');
 
     expect(await db.sections.get('sec1')).toBeUndefined();
     expect(await db.sections.get('sec1a')).toBeUndefined();
-    expect(await db.docs.get('d1')).toBeUndefined();
-    expect(await db.docs.get('d-sub')).toBeUndefined();
-  });
-
-  it('cascades each document’s annotations, revisions, and CRDT state', async () => {
-    await deleteSectionCascade('sec1');
 
     for (const docId of ['d1', 'd-sub']) {
+      expect(await db.docs.get(docId)).toBeUndefined();
       expect(await db.annotations.where('docId').equals(docId).count()).toBe(0);
       expect(await db.revisions.where('docId').equals(docId).count()).toBe(0);
       expect(await db.docUpdates.where('docId').equals(docId).count()).toBe(0);
       expect(await db.meta.get(collabSeedKey(docId))).toBeUndefined();
       expect(await db.meta.get(docBodyBaselineKey(docId))).toBeUndefined();
     }
-  });
-
-  it('leaves sibling sections and their documents untouched', async () => {
-    await deleteSectionCascade('sec1');
 
     expect(await db.sections.get('sec2')).toBeDefined();
     expect(await db.docs.get('d2')).toBeDefined();

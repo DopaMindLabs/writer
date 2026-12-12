@@ -213,22 +213,26 @@ describe('operation journal middleware', () => {
     expect(await db.syncTombstones.get(['notes', 'n1'])).toBeUndefined();
   });
 
-  it('records no tombstone for a keyless delete it does not journal', async () => {
+  it('records neither operations nor tombstones for keyless writes', async () => {
     holder.ring = null;
     await db.notes.put(note());
     await db.notes.delete('n1');
+    expect(await db.syncOperations.count()).toBe(0);
 
     // No frame was authored, so there is no deletion to serve or defend — and a
     // tombstone naming an operation that does not exist would fail the rebuild.
     expect(await db.syncTombstones.count()).toBe(0);
   });
 
-  it('signs the put frames it journals with this device’s identity key', async () => {
+  it('verifies the device signature on a put and rejects a changed entity ID', async () => {
     await db.notes.put(note());
 
     const [frame] = await db.syncOperations.toArray();
     expect(frame.signature).not.toBe('');
     await expect(verifyFrameSignature(identityKeys.publicKey, frame)).resolves.toBe(true);
+    await expect(
+      verifyFrameSignature(identityKeys.publicKey, { ...frame, entityId: 'n2' }),
+    ).resolves.toBe(false);
   });
 
   it('signs the delete frames it journals', async () => {
@@ -242,23 +246,6 @@ describe('operation journal middleware', () => {
     await expect(verifyFrameSignature(identityKeys.publicKey, deletion)).resolves.toBe(
       true,
     );
-  });
-
-  it('signs over the sealed payload, so an altered frame no longer verifies', async () => {
-    await db.notes.put(note());
-
-    const [frame] = await db.syncOperations.toArray();
-    await expect(
-      verifyFrameSignature(identityKeys.publicKey, { ...frame, entityId: 'n2' }),
-    ).resolves.toBe(false);
-  });
-
-  it('journals nothing while the device is keyless', async () => {
-    holder.ring = null;
-    await db.notes.put(note());
-    await db.notes.delete('n1');
-
-    expect(await db.syncOperations.count()).toBe(0);
   });
 
   it('backfills frames when the unlock re-seal re-puts keyless rows', async () => {

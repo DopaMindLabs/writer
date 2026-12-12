@@ -3,9 +3,7 @@ import './blob-polyfill';
 import '@testing-library/jest-dom/vitest';
 import 'fake-indexeddb/auto';
 import '@/i18n';
-import { afterEach, beforeEach, expect } from 'vitest';
-import { cleanup } from '@testing-library/react';
-import { db } from '@/db/db';
+import { beforeEach, expect } from 'vitest';
 import { useUI } from '@/store/ui';
 
 const initialUIState = useUI.getState();
@@ -90,12 +88,18 @@ if (typeof window !== 'undefined') {
   }
 }
 
-afterEach(() => {
-  cleanup();
-});
+// Only import the app database if a previous test created storage. Check the
+// catalogue, since closing a connection does not remove its data.
+const resetAppDatabase = async (): Promise<void> => {
+  const databases = await indexedDB.databases();
+  if (databases.length === 0) return;
+  const { db } = await import('@/db/db');
+  if (!databases.some(({ name }) => name === db.name)) return;
+  await Promise.all(db.tables.map((table) => table.clear()));
+};
 
 beforeEach(async () => {
-  await Promise.all(db.tables.map((t) => t.clear()));
+  await resetAppDatabase();
   useUI.setState(initialUIState, true);
   window.localStorage.clear();
 });

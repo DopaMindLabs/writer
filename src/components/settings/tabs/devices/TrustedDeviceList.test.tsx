@@ -96,21 +96,11 @@ describe('TrustedDeviceList', () => {
     expect(onRemove).toHaveBeenCalledExactlyOnceWith('peer-2');
   });
 
-  it('states what removal cannot do, before the user removes anything', () => {
+  it('explains what removal leaves on the device and how to restore sync', () => {
     renderWithProviders(<TrustedDeviceList devices={[device()]} onRemove={vi.fn()} />);
 
-    expect(screen.getByTestId('trusted-devices-removal-note')).toHaveTextContent(
-      /cannot reach back and erase the writing already on it/i,
-    );
-  });
-
-  it('says how removal is undone, beside what it cannot do', () => {
-    // The remedy lives where the removal decision is made: a fresh pairing,
-    // digits confirmed on both screens, restores sync for the same identity.
-    renderWithProviders(<TrustedDeviceList devices={[device()]} onRemove={vi.fn()} />);
-
-    expect(screen.getByTestId('trusted-devices-removal-note')).toHaveTextContent(
-      /pairing the device afresh .* restores sync/i,
-    );
+    const note = screen.getByTestId('trusted-devices-removal-note');
+    expect(note).toHaveTextContent(/cannot reach back and erase the writing already on it/i);
+    expect(note).toHaveTextContent(/pairing the device afresh .* restores sync/i);
   });
 });

@@ -43,10 +43,7 @@ const seedDoc = (overrides: Partial<Doc> = {}): Promise<string> =>
   });
 
 describe('DocInspector', () => {
-  beforeEach(async () => {
-    await db.docs.clear();
-    await db.revisions.clear();
-    await db.docInspectorConfigs.clear();
+  beforeEach(() => {
     act(() => {
       useUI.getState().setInspectorMode('expanded');
       useUI.getState().setInspectorSection('outline');
@@ -587,7 +584,7 @@ describe('DocInspector', () => {
       ).toBeInTheDocument();
     });
 
-    it('should render the ActionsPane when section is "actions"', () => {
+    it('shows rename and trash in Actions and keeps version controls out', () => {
       act(() => {
         useUI.getState().setInspectorSection('actions');
       });
@@ -595,6 +592,10 @@ describe('DocInspector', () => {
       const pane = screen.getByTestId('doc-inspector-pane-actions');
       expect(pane).toHaveTextContent(/rename/i);
       expect(pane).toHaveTextContent(/trash/i);
+      expect(screen.queryByTestId('action-save-version')).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId('action-version-history'),
+      ).not.toBeInTheDocument();
     });
 
     it('shows the export shortcut for the running platform, not a fixed ⌘ glyph', () => {
@@ -606,17 +607,6 @@ describe('DocInspector', () => {
       const pane = screen.getByTestId('doc-inspector-pane-actions');
       expect(within(pane).getByText('Ctrl+E')).toBeInTheDocument();
       expect(within(pane).queryByText(/⌘/)).not.toBeInTheDocument();
-    });
-
-    it('should not show version actions in the actions pane', () => {
-      act(() => {
-        useUI.getState().setInspectorSection('actions');
-      });
-      renderWithProviders(<DocInspector docName="X" docId="d1" />);
-      expect(screen.queryByTestId('action-save-version')).not.toBeInTheDocument();
-      expect(
-        screen.queryByTestId('action-version-history'),
-      ).not.toBeInTheDocument();
     });
   });
 

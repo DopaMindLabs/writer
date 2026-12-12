@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import {
   getCompleted,
   isCompleted,
@@ -11,10 +11,6 @@ import {
 } from './storage';
 
 describe('tours/storage', () => {
-  beforeEach(() => {
-    window.localStorage.clear();
-  });
-
   it('returns an empty list when nothing has been persisted yet', () => {
     expect(getCompleted()).toEqual([]);
     expect(isCompleted('welcome')).toBe(false);

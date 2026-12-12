@@ -23,7 +23,7 @@ const setup = (
 };
 
 describe('DocLink', () => {
-  it('links to the document and shows its name and empty-count glyph', () => {
+  it('shows the document link, empty count and row menu', () => {
     setup();
     const link = screen.getByTestId(`sidebar-doc-${sampleDoc.id}`);
     expect(link).toHaveAttribute('href', '/s/s1/d/d1');
@@ -33,10 +33,6 @@ describe('DocLink', () => {
     expect(
       screen.getByTestId(`sidebar-doc-${sampleDoc.id}-count`),
     ).toHaveTextContent('◌');
-  });
-
-  it('renders the row overflow menu', () => {
-    setup();
     expect(
       screen.getByTestId(`sidebar-doc-${sampleDoc.id}-menu`),
     ).toBeInTheDocument();

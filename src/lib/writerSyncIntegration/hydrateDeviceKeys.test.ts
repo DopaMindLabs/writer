@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 const loadDeviceKeyRing = vi.fn(() => Promise.resolve(null));
 
@@ -12,10 +12,6 @@ vi.mock('@/lib/appLogger', () => ({
 
 import { appLogger } from '@/lib/appLogger';
 import { hydrateDeviceKeys } from './hydrateDeviceKeys';
-
-beforeEach(() => {
-  vi.clearAllMocks();
-});
 
 describe('hydrateDeviceKeys', () => {
   it('restores the stored ring whatever route delivered it', async () => {

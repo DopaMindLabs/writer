@@ -27,7 +27,7 @@ const openAddDoc = async (user: User, sectionId: string): Promise<void> => {
 
 describe('Sidebar', () => {
   describe('rendering', () => {
-    it('should render the space title and a seeded doc link', async () => {
+    it('shows the space, document and top-level section without subsection headers', async () => {
       await seedBasicSpace();
       renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
         initialEntries: ['/s/s1/d/d1'],
@@ -39,13 +39,10 @@ describe('Sidebar', () => {
       });
       const docLink = await screen.findByTestId('sidebar-doc-d1');
       expect(docLink).toHaveTextContent('Sample Doc');
-    });
 
-    it('should render the top-level section header but not the subsection header', async () => {
-      await seedBasicSpace();
-      renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
-        initialEntries: ['/s/s1/d/d1'],
-      });
+      expect(screen.queryByTestId('sidebar-nav-home')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('sidebar-nav-about')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('sidebar-nav-github')).not.toBeInTheDocument();
       expect(
         await screen.findByTestId('sidebar-section-sec1-label'),
       ).toHaveTextContent('Drafts');
@@ -105,39 +102,20 @@ describe('Sidebar', () => {
         screen.queryByTestId('sidebar-space-menu-trigger'),
       ).not.toBeInTheDocument();
     });
-
-    it('should not render the legacy bottom nav (home/about/github) — these moved to Quick Settings + Space menu', async () => {
-      await seedBasicSpace();
-      renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
-        initialEntries: ['/s/s1/d/d1'],
-      });
-      await screen.findByTestId('sidebar-space-title');
-      expect(screen.queryByTestId('sidebar-nav-home')).not.toBeInTheDocument();
-      expect(screen.queryByTestId('sidebar-nav-about')).not.toBeInTheDocument();
-      expect(screen.queryByTestId('sidebar-nav-github')).not.toBeInTheDocument();
-    });
   });
 
   describe('space menu trigger', () => {
-    it('should render a hover-revealed Space menu trigger in the header', async () => {
+    it('opens settings, backup and delete links from the hover trigger', async () => {
       await seedBasicSpace();
+      const user = userEvent.setup();
       renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
         initialEntries: ['/s/s1/d/d1'],
       });
       const trigger = await screen.findByTestId('sidebar-space-menu-trigger');
       expect(trigger.className).toMatch(/opacity-0/);
       expect(trigger.className).toMatch(/group-hover:opacity-100/);
-    });
 
-    it('should open the space menu popover with Settings, Backups, and Delete entries when clicked', async () => {
-      await seedBasicSpace();
-      const user = userEvent.setup();
-      renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
-        initialEntries: ['/s/s1/d/d1'],
-      });
-      await user.click(
-        await screen.findByTestId('sidebar-space-menu-trigger'),
-      );
+      await user.click(trigger);
       await screen.findByTestId('space-menu-popover');
       expect(
         screen.getByTestId('space-menu-popover-settings'),
@@ -148,19 +126,6 @@ describe('Sidebar', () => {
       expect(
         screen.getByTestId('space-menu-popover-delete'),
       ).toHaveAttribute('href', '/s/s1/settings?tab=danger');
-    });
-
-    it('should hide the Space menu trigger while renaming the space', async () => {
-      await seedBasicSpace();
-      const user = userEvent.setup();
-      renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
-        initialEntries: ['/s/s1/d/d1'],
-      });
-      await user.click(await screen.findByTestId('sidebar-space-title'));
-      await screen.findByTestId('sidebar-space-title-input');
-      expect(
-        screen.queryByTestId('sidebar-space-menu-trigger'),
-      ).not.toBeInTheDocument();
     });
   });
 
@@ -173,6 +138,9 @@ describe('Sidebar', () => {
       });
       await user.click(await screen.findByTestId('sidebar-space-title'));
       const input = await screen.findByTestId('sidebar-space-title-input');
+      expect(
+        screen.queryByTestId('sidebar-space-menu-trigger'),
+      ).not.toBeInTheDocument();
       await user.clear(input);
       await user.type(input, 'New Name{enter}');
       await waitFor(async () => {
@@ -222,19 +190,6 @@ describe('Sidebar', () => {
   });
 
   describe('add doc', () => {
-    it('should open an add-doc input when + on a section is clicked', async () => {
-      await seedBasicSpace();
-      const user = userEvent.setup();
-      renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
-        initialEntries: ['/s/s1/d/d1'],
-      });
-      await openAddDoc(user, 'sec1');
-      const input = await screen.findByTestId(
-        'sidebar-section-sec1-add-input',
-      );
-      expect(input).toHaveAttribute('placeholder', 'Doc name (Enter to create)');
-    });
-
     it('should commit a new doc to Dexie on Enter', async () => {
       await seedBasicSpace();
       const beforeCount = await db.docs.count();
@@ -246,6 +201,7 @@ describe('Sidebar', () => {
       const input = await screen.findByTestId(
         'sidebar-section-sec1-add-input',
       );
+      expect(input).toHaveAttribute('placeholder', 'Doc name (Enter to create)');
       await user.clear(input);
       await user.type(input, 'New chapter{enter}');
       await waitFor(async () => {
@@ -515,7 +471,7 @@ describe('Sidebar', () => {
       expect(link).toHaveTextContent('Sample Doc');
     });
 
-    it('should switch the row to the inline rename input from the Rename menu item', async () => {
+    it('focuses the current doc name and saves the menu rename on Enter', async () => {
       const user = userEvent.setup();
       await seedBasicSpace();
       renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
@@ -526,17 +482,6 @@ describe('Sidebar', () => {
       const input = await screen.findByTestId('sidebar-doc-d1-rename-input');
       expect(input).toHaveValue('Sample Doc');
       expect(input).toHaveFocus();
-    });
-
-    it('should rename the doc and update the row on Enter', async () => {
-      const user = userEvent.setup();
-      await seedBasicSpace();
-      renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
-        initialEntries: ['/s/s1/d/d1'],
-      });
-      await user.click(await screen.findByTestId('sidebar-doc-d1-menu'));
-      await user.click(await screen.findByTestId('sidebar-doc-d1-rename'));
-      const input = await screen.findByTestId('sidebar-doc-d1-rename-input');
       await user.clear(input);
       await user.type(input, 'Chapter one{Enter}');
       await waitFor(async () => {
@@ -603,7 +548,7 @@ describe('Sidebar', () => {
   });
 
   describe('rename section via double-click', () => {
-    it('should open an inline rename input on double-click of the section label', async () => {
+    it('opens the section name on double-click and saves on Enter', async () => {
       await seedBasicSpace();
       const user = userEvent.setup();
       renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
@@ -615,20 +560,6 @@ describe('Sidebar', () => {
         'sidebar-section-sec1-rename-input',
       );
       expect(input).toHaveValue('Drafts');
-    });
-
-    it('should commit the rename to Dexie on Enter', async () => {
-      await seedBasicSpace();
-      const user = userEvent.setup();
-      renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
-        initialEntries: ['/s/s1/d/d1'],
-      });
-      await user.dblClick(
-        await screen.findByTestId('sidebar-section-sec1-label'),
-      );
-      const input = await screen.findByTestId(
-        'sidebar-section-sec1-rename-input',
-      );
       await user.clear(input);
       await user.type(input, 'Renamed{enter}');
       await waitFor(async () => {
@@ -680,7 +611,7 @@ describe('Sidebar', () => {
   });
 
   describe('rename doc via double-click', () => {
-    it('should open an inline rename input on double-click of the doc link', async () => {
+    it('opens the doc name on double-click and saves on Enter', async () => {
       await seedBasicSpace();
       const user = userEvent.setup();
       renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
@@ -689,16 +620,6 @@ describe('Sidebar', () => {
       await user.dblClick(await screen.findByTestId('sidebar-doc-d1'));
       const input = await screen.findByTestId('sidebar-doc-d1-rename-input');
       expect(input).toHaveValue('Sample Doc');
-    });
-
-    it('should commit the rename to Dexie on Enter', async () => {
-      await seedBasicSpace();
-      const user = userEvent.setup();
-      renderWithProviders(<Sidebar spaceId="s1" activeDocId="d1" />, {
-        initialEntries: ['/s/s1/d/d1'],
-      });
-      await user.dblClick(await screen.findByTestId('sidebar-doc-d1'));
-      const input = await screen.findByTestId('sidebar-doc-d1-rename-input');
       await user.clear(input);
       await user.type(input, 'Inline rename{enter}');
       await waitFor(async () => {
@@ -770,24 +691,6 @@ describe('Sidebar', () => {
   });
 
   describe('add section', () => {
-    it('should render the add-section trigger when the template allows extra sections', async () => {
-      await db.spaces.put({ ...sampleSpace, template: 'blank' });
-      await db.sections.put({
-        ...sampleMetadata(),
-        id: 'sec-notes',
-        spaceId: 's1',
-        parentSectionId: null,
-        label: 'Notes',
-        order: 0,
-      });
-      renderWithProviders(<Sidebar spaceId="s1" activeDocId={null} />, {
-        initialEntries: ['/s/s1'],
-      });
-      expect(
-        await screen.findByTestId('sidebar-add-section-trigger'),
-      ).toBeInTheDocument();
-    });
-
     it('should hide the add-section trigger by default and reveal it on hover of the row', async () => {
       await db.spaces.put({ ...sampleSpace, template: 'blank' });
       await db.sections.put({
@@ -827,7 +730,7 @@ describe('Sidebar', () => {
       ).toBeInTheDocument();
     });
 
-    it('should open an input when the add-section trigger is clicked', async () => {
+    it('adds a section at the next order when its name is submitted', async () => {
       await db.spaces.put({ ...sampleSpace, template: 'blank' });
       await db.sections.put({
         ...sampleMetadata(),
@@ -849,26 +752,6 @@ describe('Sidebar', () => {
         'placeholder',
         'Section name (Enter to create)',
       );
-    });
-
-    it('should commit a new section to Dexie on Enter at the next order', async () => {
-      await db.spaces.put({ ...sampleSpace, template: 'blank' });
-      await db.sections.put({
-        ...sampleMetadata(),
-        id: 'sec-notes',
-        spaceId: 's1',
-        parentSectionId: null,
-        label: 'Notes',
-        order: 0,
-      });
-      const user = userEvent.setup();
-      renderWithProviders(<Sidebar spaceId="s1" activeDocId={null} />, {
-        initialEntries: ['/s/s1'],
-      });
-      await user.click(
-        await screen.findByTestId('sidebar-add-section-trigger'),
-      );
-      const input = await screen.findByTestId('sidebar-add-section-input');
       await user.type(input, 'Inbox{enter}');
       await waitFor(async () => {
         const sections = await db.sections

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { MILLIS_PER_DAY } from 'writer-sync/operations';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';
 import { generateDeviceIdentity, publicJwkOf, signFrame } from 'writer-sync/crypto';
@@ -77,15 +77,6 @@ const tombstone = (acknowledgedBy: string[]) => ({
   deviceId: asDeviceId(ORIGIN),
   logicalAt: { millis: NOW - MILLIS_PER_DAY, counter: 0 },
   acknowledgedBy,
-});
-
-beforeEach(async () => {
-  await db.syncOperations.clear();
-  await db.syncInbox.clear();
-  await db.syncTombstones.clear();
-  await db.syncPendingHistory.clear();
-  await db.trustedDevices.clear();
-  await db.meta.delete('journalRetentionDays');
 });
 
 describe('compactJournal', () => {

@@ -71,27 +71,17 @@ afterEach(() => {
 
 describe('BrainSpaceDetailDrawer', () => {
   describe('rendering', () => {
-    it('should render the drawer with the note title input populated', async () => {
+    it('opens the note with its title, body and current connection count', async () => {
       await seedTwoConnectedNotes();
       renderCanvas();
       await screen.findByTestId('brain-note-n2');
       openDetailNote(SECOND_NOTE.id);
       const drawer = await screen.findByTestId('brain-detail-drawer');
       expect(drawer).toBeInTheDocument();
-      const title = screen.getByTestId(
-        'brain-detail-drawer-title',
-      ) as HTMLInputElement;
-      expect(title.value).toBe('Hero');
+      expect(screen.getByTestId('brain-detail-drawer-title')).toHaveValue('Hero');
       expect(
         screen.getByTestId('brain-detail-drawer-body'),
       ).toBeInTheDocument();
-    });
-
-    it('should render the incoming/outgoing connection count in the heading', async () => {
-      await seedTwoConnectedNotes();
-      renderCanvas();
-      await screen.findByTestId('brain-note-n2');
-      openDetailNote(SECOND_NOTE.id);
       const heading = await screen.findByTestId(
         'brain-detail-drawer-connections-heading',
       );
@@ -200,29 +190,7 @@ describe('BrainSpaceDetailDrawer', () => {
   });
 
   describe('linked doc', () => {
-    it('should persist linkedDocId when a doc is chosen', async () => {
-      await seedTwoConnectedNotes();
-      await db.docs.put(sampleDoc);
-      const user = userEvent.setup();
-      renderCanvas();
-      await screen.findByTestId('brain-note-n2');
-      openDetailNote(SECOND_NOTE.id);
-      const select = (await screen.findByTestId(
-        'brain-detail-drawer-linked-doc',
-      )) as HTMLSelectElement;
-      await waitFor(() =>
-        expect(
-          Array.from(select.options).some((o) => o.value === sampleDoc.id),
-        ).toBe(true),
-      );
-      await user.selectOptions(select, sampleDoc.id);
-      await waitFor(async () => {
-        const fresh = await db.notes.get(SECOND_NOTE.id);
-        expect(fresh?.linkedDocId).toBe(sampleDoc.id);
-      });
-    });
-
-    it('should clear linkedDocId when "— No linked doc —" is selected', async () => {
+    it('persists the selected document and clears the link when deselected', async () => {
       await seedTwoConnectedNotes();
       await db.docs.put(sampleDoc);
       const user = userEvent.setup();
@@ -245,6 +213,7 @@ describe('BrainSpaceDetailDrawer', () => {
       fireEvent.change(select, { target: { value: '' } });
       await waitFor(async () => {
         const r = await db.notes.get(SECOND_NOTE.id);
+        expect(r).toBeDefined();
         expect(r?.linkedDocId == null).toBe(true);
       });
     });
@@ -266,7 +235,7 @@ describe('BrainSpaceDetailDrawer', () => {
       });
     });
 
-    it('should render an Open button that closes the drawer when clicked', async () => {
+    it('closes the drawer and navigates to the linked document on Open', async () => {
       await db.spaces.put(sampleSpace);
       await db.docs.put(sampleDoc);
       await db.notes.bulkPut([
@@ -281,25 +250,6 @@ describe('BrainSpaceDetailDrawer', () => {
       expect(open).toHaveTextContent(/open/i);
       await user.click(open);
       await waitFor(() => expect(useUI.getState().detailNoteId).toBeNull());
-    });
-
-    it('should navigate to the linked doc via useNavigate when Open is clicked', async () => {
-      await db.spaces.put(sampleSpace);
-      await db.docs.put(sampleDoc);
-      await db.notes.bulkPut([
-        sampleNote,
-        { ...SECOND_NOTE, linkedDocId: sampleDoc.id },
-      ]);
-      const user = userEvent.setup();
-      renderCanvas();
-      await screen.findByTestId('brain-note-n2');
-      openDetailNote(SECOND_NOTE.id);
-      const openBtn = await screen.findByTestId(
-        'brain-detail-drawer-open',
-        {},
-        { timeout: 5000 },
-      );
-      await user.click(openBtn);
       await waitFor(() =>
         expect(navigateSpy).toHaveBeenCalledWith(
           `/s/${sampleSpace.id}/d/${sampleDoc.id}`,
