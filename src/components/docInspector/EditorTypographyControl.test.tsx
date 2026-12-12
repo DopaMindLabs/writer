@@ -4,9 +4,11 @@ import { renderWithProviders } from '@/test/test-utils';
 import { EditorTypographyControl } from './EditorTypographyControl';
 import { db } from '@/db/db';
 import type { Doc } from '@/db/schema';
+import { sampleMetadata } from '@/test/fixtures';
 import { useUI } from '@/store/ui';
 
 const baseDoc: Doc = {
+  ...sampleMetadata('s1'),
   id: 'doc-1',
   spaceId: 's1',
   sectionId: 'sec1',
@@ -53,6 +55,8 @@ describe('EditorTypographyControl', () => {
     await waitFor(async () => {
       const fresh = await db.docs.get(baseDoc.id);
       expect(fresh?.editorFont).toBe('mono');
+      expect(fresh?.mutationId).not.toBe(baseDoc.mutationId);
+      expect(fresh?.logicalUpdatedAt).not.toEqual(baseDoc.logicalUpdatedAt);
     });
   });
 
@@ -62,6 +66,8 @@ describe('EditorTypographyControl', () => {
     await waitFor(async () => {
       const fresh = await db.docs.get(baseDoc.id);
       expect(fresh?.editorSize).toBe('xl');
+      expect(fresh?.mutationId).not.toBe(baseDoc.mutationId);
+      expect(fresh?.logicalUpdatedAt).not.toEqual(baseDoc.logicalUpdatedAt);
     });
   });
 
@@ -89,6 +95,8 @@ describe('EditorTypographyControl', () => {
       const fresh = await db.docs.get(overridden.id);
       expect(fresh?.editorFont).toBeUndefined();
       expect(fresh?.editorSize).toBeUndefined();
+      expect(fresh?.mutationId).not.toBe(baseDoc.mutationId);
+      expect(fresh?.logicalUpdatedAt).not.toEqual(baseDoc.logicalUpdatedAt);
     });
   });
 });

@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import { invariant } from '@/lib/invariant';
+import type { ScopeKeyContext } from 'writer-sync/crypto';
 import type { CloudKeyRing, EscrowRecord } from './keys';
 import { broadcastKeyRingChange } from './keyRingChannel';
 
@@ -48,8 +49,9 @@ class KeystoreDb extends Dexie {
   pendingEscrows!: Table<EscrowRow, string>;
   constructor() {
     super('lipsum-cloud-keystore');
-    this.version(1).stores({ rings: 'id' });
-    this.version(2).stores({ rings: 'id', pendingEscrows: 'id' });
+    // One declared version while Writer is pre-release, matching the app schema
+    // (see the note on `STORES` in `@/db/stores`).
+    this.version(1).stores({ rings: 'id', pendingEscrows: 'id' });
   }
 }
 
@@ -225,13 +227,23 @@ export const loadPendingEscrow = (): Promise<PendingEscrowRecord | null> =>
 export const clearPendingEscrow = (): Promise<void> =>
   keystoreService.clearPendingEscrow();
 
+const keyFor: (context: ScopeKeyContext) => CloudKeyRing | null = () =>
+  keystoreService.currentRing();
+
 /**
- * A synchronous view of the current key ring for the DBCore middleware: `null`
- * until a ring is loaded or unlocked (the middleware's keyless pass-through
- * covers that gap). `accountId` exposes the cached ring's binding synchronously,
- * so the identity-change guard can compare it the instant sign-in changes.
+ * A synchronous view of the current key ring: `null` until a ring is loaded or
+ * unlocked (the middleware's keyless pass-through covers that gap). `accountId`
+ * exposes the cached ring's binding synchronously, so the identity-change guard
+ * can compare it the instant sign-in changes.
+ *
+ * `keyFor` makes this the Stage 1 `ScopeKeyResolver`: it receives the full
+ * per-row context (access scope, table, primary key, operation) but resolves
+ * every scope to the one account content key. Per-scope keys are a change to
+ * this resolution — never another middleware API change.
  */
 export const deviceKeyProvider = {
   current: (): CloudKeyRing | null => keystoreService.currentRing(),
   accountId: (): string | null => keystoreService.currentAccountId(),
+  keyFor,
+  hasAnyKey: (): boolean => keystoreService.currentRing() !== null,
 };

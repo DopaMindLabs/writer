@@ -116,7 +116,7 @@
     "help": "Help & shortcuts",
     "whatsNew": "What's new",
     "accessibility": "Accessibility",
-    "account": "Account",
+    "profile": "Profile",
     "contact": "Contact"
   },
   "quickSettings": {
@@ -148,7 +148,7 @@
     "helpKbd": "⌘?",
     "whatsNew": "What's new",
     "feedback": "Send feedback…",
-    "account": "Account",
+    "profile": "Profile",
     "accessibility": "Accessibility",
     "about": "About",
     "helpLink": "help center →",
@@ -291,5 +291,10 @@
     "title": "A new version is available",
     "body": "Reload to switch to the latest version. Your writing stays on this device and is not affected.",
     "action": "Reload"
+  },
+  "peerLink": {
+    "droppedTitle": "A paired device is no longer connected",
+    "droppedBody": "Your writing is safe on this device. Devices connect directly, so bringing it back needs a code on both screens again \u2014 no keys change hands a second time.",
+    "droppedAction": "Open device sync"
   }
 }

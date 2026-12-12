@@ -26,7 +26,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "prepare": "husky",
-    "commit": "cz"
+    "commit": "cz",
+    "test:package": "TZ=UTC vitest run --project writer-sync"
   },
   "config": {
     "commitizen": {
@@ -130,5 +131,8 @@
     "vitest": "^4.1.11",
     "workbox-build": "^7.4.1",
     "workbox-window": "^7.4.1"
-  }
+  },
+  "workspaces": [
+    "packages/*"
+  ]
 }

@@ -100,7 +100,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       'presence',
       'cursor',
     ],
-    related: ['writing-and-editing', 'version-history', 'your-account'],
+    related: ['writing-and-editing', 'version-history', 'your-profile'],
   },
   {
     slug: 'doc-inspector',
@@ -183,7 +183,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     category: 'customization',
     featureArea: 'customization',
     keywords: ['theme', 'dark', 'typography', 'settings', 'preferences', 'editor'],
-    related: ['keyboard-shortcuts', 'your-data', 'your-account', 'editor-typography'],
+    related: ['keyboard-shortcuts', 'your-data', 'your-profile', 'editor-typography'],
   },
   {
     slug: 'editor-typography',
@@ -203,7 +203,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     related: ['customization-and-settings', 'accessibility'],
   },
   {
-    slug: 'your-account',
+    slug: 'your-profile',
     category: 'customization',
     featureArea: 'customization',
     keywords: [
@@ -267,7 +267,29 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       'device limit',
       'sign out',
     ],
-    related: ['your-data', 'your-account', 'working-in-multiple-tabs'],
+    related: ['your-data', 'your-profile', 'working-in-multiple-tabs'],
+  },
+  {
+    slug: 'pairing-devices',
+    category: 'data',
+    featureArea: 'data',
+    keywords: [
+      'pair',
+      'pairing',
+      'qr',
+      'qr code',
+      'scan',
+      'camera',
+      'verification code',
+      'six digits',
+      'local network',
+      'peer to peer',
+      'direct sync',
+      'another device',
+      'remove device',
+      'pair again',
+    ],
+    related: ['cloud-sync', 'your-profile', 'working-in-multiple-tabs'],
   },
   {
     slug: 'install-and-offline',
