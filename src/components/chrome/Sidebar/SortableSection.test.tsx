@@ -34,9 +34,12 @@ const baseProps = (): ComponentProps<typeof SortableSection> => ({
   onBrainSpace: false,
   onMediaLibrary: false,
   notesCount: 0,
+  notebooks: [],
+  activeNotebookId: null,
   canManage: true,
   docHref: (id: string) => `/s/s1/d/${id}`,
   startAdd: vi.fn(),
+  onAddNotebook: vi.fn(),
   add: idleAdd(),
 });
 

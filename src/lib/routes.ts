@@ -13,6 +13,7 @@ export enum RouteName {
   MediaLibrary = 'mediaLibrary',
   MediaView = 'mediaView',
   Citations = 'citations',
+  WriterNotebook = 'writerNotebook',
   Help = 'help',
   HelpArticle = 'helpArticle',
 }
@@ -32,6 +33,7 @@ export const ROUTE_PATHS: Record<RouteName, string> = {
   [RouteName.MediaLibrary]: '/s/:spaceId/library',
   [RouteName.MediaView]: '/s/:spaceId/library/:mediaId',
   [RouteName.Citations]: '/s/:spaceId/citations',
+  [RouteName.WriterNotebook]: '/s/:spaceId/notebooks/:notebookId',
   [RouteName.Help]: '/help',
   [RouteName.HelpArticle]: '/help/:slug',
 };
@@ -54,6 +56,8 @@ export const routes = {
   mediaView: (spaceId: string, mediaId: string) =>
     `/s/${spaceId}/library/${mediaId}`,
   citations: (spaceId: string) => `/s/${spaceId}/citations`,
+  writerNotebook: (spaceId: string, notebookId: string) =>
+    `/s/${encodeURIComponent(spaceId)}/notebooks/${encodeURIComponent(notebookId)}`,
   help: () => '/help',
   helpArticle: (slug: string, anchor?: string) =>
     `/help/${slug}${anchor ? `#${anchor}` : ''}`,

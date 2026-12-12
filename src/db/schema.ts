@@ -2,6 +2,7 @@ import type { HighlightColor } from '@/theme/tokens';
 import type { DocStatus } from '@/lib/docInspector/status';
 import type { EditorFont, EditorSize } from '@/lib/editorTypography';
 import type { ReplicatedEntityMetadata } from 'writer-sync/core';
+import type { Notebook, NotebookAsset, NotebookPage } from 'writer-notebook/core';
 import type { PdfRect } from '@/pdf-annotator/core/types';
 
 /**
@@ -125,6 +126,18 @@ export interface NoteAttachment extends ReplicatedEntityMetadata {
   size: number;
   blob: Blob;
   createdAt: number;
+}
+
+export interface WriterNotebook extends Notebook, ReplicatedEntityMetadata {
+  spaceId: string;
+}
+
+export interface WriterNotebookPage extends NotebookPage, ReplicatedEntityMetadata {
+  spaceId: string;
+}
+
+export interface WriterNotebookAsset extends NotebookAsset, ReplicatedEntityMetadata {
+  spaceId: string;
 }
 
 /**

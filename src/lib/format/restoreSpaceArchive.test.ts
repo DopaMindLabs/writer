@@ -46,6 +46,11 @@ const comparable = (snapshot: SpaceSnapshot): unknown => {
     connections: snapshot.connections.map(content),
     palettes: snapshot.palettes.map(content),
     revisions: snapshot.revisions.map(content),
+    writerNotebooks: snapshot.writerNotebooks.map(content),
+    writerNotebookPages: snapshot.writerNotebookPages.map(content),
+    writerNotebookAssets: snapshot.writerNotebookAssets.map((asset) =>
+      content({ ...asset, blob: undefined }),
+    ),
   };
 };
 
@@ -108,6 +113,7 @@ describe('restoreSpaceArchive', () => {
     const after = await readSpaceSnapshot('s1');
     expect(comparable(after)).toEqual(comparable(before));
     expect(await after.attachments[0].blob.text()).toBe(ATTACHMENT_BYTES);
+    expect(await after.writerNotebookAssets[0].blob.text()).toBe('source-image');
     expect(await db.citations.get('cit-extra')).toBeUndefined();
 
     // Re-putting the archived mutation ids would be journalled as operations

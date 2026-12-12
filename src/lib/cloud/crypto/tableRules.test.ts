@@ -53,17 +53,13 @@ describe('tableRules', () => {
     expect(connections.has('toNoteId')).toBe(true);
   });
 
-  it('lists the ten journalled content tables as domain content', () => {
-    expect([...CONTENT_TABLES]).toHaveLength(10);
+  it('lists the thirteen journalled content tables as domain content', () => {
+    expect([...CONTENT_TABLES]).toHaveLength(13);
     expect(CONTENT_TABLES).toContain('noteAttachments');
+    expect(CONTENT_TABLES).toContain('writerNotebooks');
+    expect(CONTENT_TABLES).toContain('writerNotebookPages');
+    expect(CONTENT_TABLES).toContain('writerNotebookAssets');
     expect(CONTENT_TABLES).not.toContain('backups');
-  });
-
-  it('does not sync or encrypt the media or pdfAnnotations tables', () => {
-    expect(isEncryptedTable('media')).toBe(false);
-    expect(isEncryptedTable('pdfAnnotations')).toBe(false);
-    expect(CONTENT_TABLES).not.toContain('media');
-    expect(CONTENT_TABLES).not.toContain('pdfAnnotations');
   });
 
   it('keeps routing metadata plaintext so providers can route without a key', () => {
@@ -117,5 +113,12 @@ describe('encryption coverage vs content lifecycle', () => {
     expect(fields.has('deviceId')).toBe(false);
     expect(fields.has('publicIdentityJwk')).toBe(false);
     expect(fields.has('authorisedAt')).toBe(false);
+  });
+
+  it('does not sync or encrypt the media or pdfAnnotations tables', () => {
+    expect(isEncryptedTable('media')).toBe(false);
+    expect(isEncryptedTable('pdfAnnotations')).toBe(false);
+    expect(CONTENT_TABLES).not.toContain('media');
+    expect(CONTENT_TABLES).not.toContain('pdfAnnotations');
   });
 });

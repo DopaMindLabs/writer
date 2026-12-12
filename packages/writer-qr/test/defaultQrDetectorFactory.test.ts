@@ -86,15 +86,14 @@ describe('defaultQrDetectorFactory', () => {
   it('releases the bitmap even when decoding finds nothing', async () => {
     installPlatformDetector([]);
     const close = vi.fn();
-    globals.createImageBitmap = (source: ImageBitmapSource) => {
-      expect(source).toBeInstanceOf(Blob);
-      return Promise.resolve({ width: 1, height: 1, close });
-    };
+    const createBitmap = vi.fn().mockResolvedValue({ width: 1, height: 1, close });
+    globals.createImageBitmap = createBitmap;
 
     const detector = await defaultQrDetectorFactory().create();
     const photograph = new Blob([new Uint8Array([1])], { type: 'image/png' });
 
     expect(await detector.detect(photograph as unknown as ImageBitmapSource)).toEqual([]);
+    expect(createBitmap).toHaveBeenCalledWith(photograph);
     expect(close).toHaveBeenCalledTimes(1);
   });
 });
