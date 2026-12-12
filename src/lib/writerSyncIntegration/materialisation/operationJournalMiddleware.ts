@@ -13,7 +13,8 @@ import Dexie, {
 } from 'dexie';
 import type { SyncAttachmentChunk } from '@/db/schema';
 import { invariant } from '@/lib/invariant';
-import type { DeviceId } from 'writer-sync/core';
+import { compareTimestamps, type DeviceId, type HybridLogicalTimestamp } from 'writer-sync/core';
+import { writerClock } from '@/lib/writerSyncIntegration/writerLogicalClock';
 import type {
   ScopeKeyResolver,
   SyncKeyRing,
@@ -58,6 +59,39 @@ type Row = UnknownRow;
 // Dexie exposes the range kind as an ambient const enum with no runtime export.
 // eslint-disable-next-line @typescript-eslint/no-unsafe-enum-assignment -- isolatedModules requires the numeric value here.
 const DBCORE_RANGE_BETWEEN: DBCoreRangeType.Range = 2;
+
+/** Reading the newest accepted timestamp in this transaction serialises a
+ * local edit with inbound commits from other tabs, including after compaction. */
+const observeCommittedTime = async (
+  inbox: DBCoreTable,
+  trans: DBCoreTransaction,
+): Promise<HybridLogicalTimestamp | undefined> => {
+  const index = inbox.schema.getIndexByKeyPath(['logicalAt.millis', 'logicalAt.counter']);
+  invariant(index, 'operation journal: missing receipt time index');
+  const cursor = await inbox.openCursor({
+    trans, reverse: true, values: false,
+    query: { index, range: { type: DBCORE_RANGE_BETWEEN, lower: [Dexie.minKey], upper: [Dexie.maxKey] } },
+  });
+  if (!cursor) return undefined;
+  const [millis, counter] = cursor.key as [number, number];
+  const latest = { millis, counter };
+  writerClock.observe(latest);
+  return latest;
+};
+
+/** The stored row and signed payload must carry the very same time. */
+const orderLocalPuts = (
+  req: DBCoreAddRequest | DBCorePutRequest,
+  latest: HybridLogicalTimestamp | undefined,
+): DBCoreAddRequest | DBCorePutRequest => {
+  if (!latest) return req;
+  const values = (req.values as readonly Row[]).map((row) =>
+    isJournalledRow(row) && compareTimestamps(row.logicalUpdatedAt, latest) <= 0
+      ? { ...row, logicalUpdatedAt: writerClock.now() }
+      : row,
+  );
+  return { ...req, values };
+};
 
 /**
  * This device's cryptographic identity: the attribution a frame carries and the
@@ -285,15 +319,16 @@ const journalPut = async (options: {
   identity: () => Promise<JournalIdentity>;
   req: DBCoreAddRequest | DBCorePutRequest;
 }): Promise<DBCoreMutateResponse> => {
-  const { table, syncOps, syncTombstones, syncChunks, resolver, identity, req } = options;
-  const rows = req.values as readonly Row[];
+  const { table, syncOps, syncTombstones, syncChunks, resolver, identity } = options;
+  const rows = options.req.values as readonly Row[];
   const rings = rows.map((row, i) =>
-    ringFor({ table, resolver, row, fallbackKey: req.keys?.[i] }),
+    ringFor({ table, resolver, row, fallbackKey: options.req.keys?.[i] }),
   );
   // Keyless rows journal nothing; with no ring at all there must be no async
   // detour either (`Dexie.waitFor` inside a nested transaction commits it
   // prematurely), so the write passes straight through.
-  if (rings.every((ring) => ring === null)) return table.mutate(req);
+  if (rings.every((ring) => ring === null)) return table.mutate(options.req);
+  const req = orderLocalPuts(options.req, await observeCommittedTime(options.inbox, options.req.trans));
   const prepared = await inTx(
     identity().then(async (device) => {
       const built = await putFrames({
@@ -377,6 +412,7 @@ const journalDelete = async (options: {
     });
     return response;
   }
+  await observeCommittedTime(options.inbox, req.trans);
   const device = await inTx(identity());
   const rows = (await table.getMany({
     trans: req.trans,

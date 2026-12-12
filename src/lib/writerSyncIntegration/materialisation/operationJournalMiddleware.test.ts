@@ -10,7 +10,7 @@ import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
 import { keyIdOf } from '@/lib/cloud/crypto/envelope';
 import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
 import { hasPlaintextSyncedRows, sealExistingRows } from '@/lib/cloud/setup';
-import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
+import { asDeviceId, asOperationId, asPrincipalId, compareTimestamps } from 'writer-sync/core';
 import type {
   ScopeKeyResolver,
   SyncKeyRing,
@@ -127,6 +127,35 @@ afterEach(async () => {
 });
 
 describe('operation journal middleware', () => {
+  it('orders a sibling tab’s edit after an accepted future timestamp even after compaction', async () => {
+    const receivingTab = new LoremDB(db.name);
+    receivingTab.use(createEncryptionMiddleware(resolver, () => 'none'));
+    await receivingTab.open();
+    try {
+      const ahead = { millis: Date.now() + 240_000, counter: 7 };
+      const row = note({ logicalUpdatedAt: ahead, mutationId: asOperationId('peer-put') });
+      const frame = await makePutFrame({ ring, deviceId: DEVICE_REMOTE, entityTable: 'notes', row });
+      await applyInboundFrame({ db: receivingTab, frame, ring, verifySignature: acceptAnyAuthor });
+      await receivingTab.syncOperations.clear();
+
+      // The editing tab has its own wall clock and has not seen a notification.
+      const mutationId = asOperationId('sibling-edit');
+      await db.notes.update(row.id, {
+        body: 'edited in the second tab', mutationId, logicalUpdatedAt: { millis: Date.now(), counter: 0 },
+      });
+      const edit = await db.syncOperations.get(mutationId);
+      if (!edit) throw new Error('missing sibling edit');
+      expect(compareTimestamps(edit.logicalAt, ahead)).toBeGreaterThan(0);
+      expect((await db.notes.get(row.id))?.logicalUpdatedAt).toEqual(edit.logicalAt);
+      expect(await openOperationPayload(ring, edit, edit.payload)).toMatchObject({
+        logicalUpdatedAt: edit.logicalAt, body: 'edited in the second tab',
+      });
+      expect(await verifyFrameSignature(identityKeys.publicKey, edit)).toBe(true);
+    } finally {
+      receivingTab.close();
+    }
+  });
+
   it('journals a verifiable put frame for a keyed write', async () => {
     const row = note();
     await db.notes.put(row);

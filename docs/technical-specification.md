@@ -902,6 +902,12 @@ wired into the app.
   authored are sent — one that arrived from a peer is already held there. The
   message is the same `frames` message catch-up speaks, so a receiver verifies,
   journals and materialises it by exactly the path everything else takes.
+  After a local commit, other tabs in the same profile receive its operation ID
+  over a database-specific broadcast channel. A tab with an active peer reads
+  that operation from the journal and checks the author before sending it.
+  Local writes check the latest accepted logical time in the shared inbox
+  within the write transaction, so an already-open tab can edit or delete
+  content received by another tab even when the peer's clock runs ahead.
 - **An arrived document reaches the screen.** Materialising a frame updates a
   row, and every surface but one refreshes itself from there. A document is the
   exception: its editor renders from the CRDT log, which is local-only and which

@@ -11,7 +11,7 @@
 export const STORES: Record<string, string> = {
   syncOperations: 'operationId, accessScopeId, [entityTable+entityId]',
   syncAttachmentChunks: '[attachmentId+index], attachmentId, accessScopeId',
-  syncInbox: 'operationId, [entityTable+entityId]',
+  syncInbox: 'operationId, [entityTable+entityId], [logicalAt.millis+logicalAt.counter]',
   syncTombstones: '[entityTable+entityId], accessScopeId',
   syncProviderBindings: '[scopeId+providerInstanceId], scopeId',
   syncScopeRebindings: 'requestId',

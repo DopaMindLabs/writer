@@ -61,8 +61,9 @@ device showing the code. The other device tells you which symbol to scan next.
 
 ## After pairing
 
-The devices sync while Writer is open on both. Changes made while a device is
-away catch up the next time the devices connect.
+Keep the tab you paired open on each device. You can write in another tab of
+the same browser profile and those changes will also sync. Changes made while
+a device is away catch up the next time the devices connect.
 
 Closing or reloading a tab ends the connection. If a device disconnects,
 select **Dismiss** to close the notice and keep writing, or **Open device sync**
