@@ -63,8 +63,8 @@ describe('useAppBoot', () => {
     expect(result.current.error).toBeNull();
   });
 
-  it('registers the service worker and requests storage persistence at boot', async () => {
-    const { result } = renderHook(() => useAppBoot());
+  it('registers the service worker and requests storage persistence on web boot', async () => {
+    const { result } = renderHook(() => useAppBoot(undefined, registerPwa));
     await waitFor(() => {
       expect(result.current.ready).toBe(true);
     });

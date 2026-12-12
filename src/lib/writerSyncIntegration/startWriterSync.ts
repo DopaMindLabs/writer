@@ -46,16 +46,18 @@ export const startWriterSync = async (
     if (durable) {
       stops.push(startFrameIngestion({ db, syncComplete: durable.syncComplete }));
     }
-    // Catch-up carries what a peer missed when a connection opens; this carries
-    // what this device writes while one is already open.
-    stops.push(
-      startLivePeerSync({
-        db,
-        coordinator,
-        providerId: P2P_PROVIDER_ID,
-        deviceId: async () => String((await writerJournalIdentity()).deviceId),
-      }),
-    );
+    if (coordinator.capability(P2P_PROVIDER_ID, 'realtime')) {
+      // Catch-up carries what a peer missed when a connection opens; this carries
+      // what this device writes while one is already open.
+      stops.push(
+        startLivePeerSync({
+          db,
+          coordinator,
+          providerId: P2P_PROVIDER_ID,
+          deviceId: async () => String((await writerJournalIdentity()).deviceId),
+        }),
+      );
+    }
   } catch (error) {
     teardown();
     throw error;

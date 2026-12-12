@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@/i18n';
+import { registerPwa } from '@/lib/pwa/registerPwa';
 import { App } from '@/App';
 import { installPeerLinkSeam } from '@/lib/writerSyncIntegration/peerLinkSeam';
 import '@/fonts';
@@ -15,6 +16,6 @@ if (!rootEl) throw new Error('#root not found');
 
 createRoot(rootEl).render(
   <StrictMode>
-    <App />
+    <App registerPwa={registerPwa} />
   </StrictMode>,
 );
