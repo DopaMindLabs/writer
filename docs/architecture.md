@@ -10,13 +10,15 @@
 ### Application entries and boot sequence
 
 The web entry (`src/main.tsx`) supplies service worker registration and uses
-the default Writer Sync configuration. Shared modules stay independent
-of the application entry.
+the default Writer Sync configuration. The [macOS application](../desktop/README.md)
+builds from `desktop/ui/main.tsx` with an empty provider list. It owns its
+Tauri window, embedded assets and permissions. Shared modules import neither
+application entry.
 
 1. `App` creates one coordinator from the selected configuration.
 2. `useAppBoot` runs the optional web registration, requests storage
    persistence and starts `startWriterSync`.
-3. The app restores device keys and the logical clock. Durable
+3. Both applications restore device keys and the logical clock. Durable
    providers start their sessions. The default durable provider enables frame
    ingestion. Peer updates start only when the configured peer provider offers
    realtime transport. Journal compaction runs in the background.

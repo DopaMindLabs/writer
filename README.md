@@ -28,6 +28,13 @@ npm run dev
 
 The dev server starts at http://localhost:5173.
 
+## macOS prototype
+
+The [desktop application](desktop/README.md) shares the editor and stores its
+own local library. Use `npm run desktop:dev` on a Mac to try it or
+`npm run desktop:build` to create the app bundle. The web build runs independently
+with Node.js and npm.
+
 ## Scripts
 
 - `npm run dev` — start the Vite dev server

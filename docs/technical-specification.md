@@ -1172,9 +1172,26 @@ The web application is an installable progressive web app.
 - **Offline shell.** A generated service worker (Workbox `generateSW` via `vite-plugin-pwa`) precaches the full build — scripts, styles, same-origin font files, the WebAssembly QR decoder and icons — with an `index.html` navigation fallback. Data was already local (IndexedDB), so once the shell is cached the whole app works offline. No runtime caching rules exist: Dexie Cloud traffic always passes through to the network.
 - **Prompted updates.** `registerType: 'prompt'` — a new build is never activated silently. When an update is waiting, a global `InlineBanner` (`role="status"`, testid `pwa-update-banner`) appears above every route: "A new version is available" with a **Reload** action. Only that action activates the waiting worker and reloads the tab. The banner is driven by the `pwaUpdateState` signal; the dev/E2E boot param `?pwa-update=1` forces it headlessly (stripped from the URL, hash route preserved).
 - **Storage protection.** Boot silently calls `navigator.storage.persist()`. The outcome is reported read-only in **Settings → Export / import → Storage protection** as *Protected* / *Best effort* / *Not supported in this browser* (testid `settings-storage-protection`).
-- **Boot wiring.** The web entry passes `registerPwa` to `useAppBoot`. Registration runs only in production where supported. The app requests persistent storage where available before starting the configured providers.
+- **Boot wiring.** The web entry passes `registerPwa` to `useAppBoot`. Registration runs only in production where supported. Both applications request persistent storage where available before starting their configured providers.
 
 *Covered by:* `updateState.test.ts`, `registerPwa.test.ts`, `persistentStorage.test.ts`, `usePwaUpdate.test.ts`, `useStoragePersistence.test.ts`, `useAppBoot.test.ts`, `PwaUpdateBanner.test.tsx`, `RootLayout.test.tsx`, `StoragePersistenceRow.test.tsx`, `ExportImportTab.test.tsx`, `devBootParams.test.ts`; e2e: `pwa.spec.ts`, `pwa-update-banner.spec.ts`.
+
+### 4.17 macOS desktop prototype
+
+The [Tauri 2 application](../desktop/README.md) bundles its own HTML and
+TypeScript entry, local fonts and shared Writer screens. It can start with
+no previous web visit, account or network. Its WebKit storage is independent
+of the browser library. The packaged window allows only the local Writer
+origin and blocks pop-ups. The app grants no native commands to the UI.
+
+An empty sync provider list keeps local key loading, journal maintenance and
+editing active. Home omits pairing and Settings omits Device sync and Cloud
+sync. Direct links to either unavailable tab show Editor. The desktop app
+has no web manifest, service worker or automatic browser updates.
+
+*Covered by* `localStartup.test.tsx`, `desktop/tests/startup.spec.ts` and the
+navigation tests in `desktop/src/main.rs`. Follow the Mac verification steps
+before relying on persistence across app launches.
 
 ---
 

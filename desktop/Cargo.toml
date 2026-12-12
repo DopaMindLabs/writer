@@ -1,0 +1,11 @@
+[package]
+name = "lipsum-writer"
+version = "0.6.0-alpha"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }

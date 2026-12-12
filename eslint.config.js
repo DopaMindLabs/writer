@@ -8,6 +8,9 @@ export default tseslint.config(
   {
     ignores: [
       'dist/**',
+      'desktop/dist/**',
+      'desktop/gen/**',
+      'desktop/target/**',
       'coverage/**',
       'e2e-coverage/**',
       'playwright-report/**',

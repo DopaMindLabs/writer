@@ -1,8 +1,11 @@
 # Your data
 
-This app is **local-first**: your writing starts in the browser on your device,
-and the app works offline. Data leaves the device only when you choose an export
-or sync option.
+Your writing starts on this device and you can work offline. In the web app,
+each browser profile has its own library.
+
+The Mac desktop prototype has a separate local library. Opening the same
+project name in the browser does not connect the two copies. Keep a backup
+outside the app. The sync options below apply to the web app.
 
 ## At a glance
 
