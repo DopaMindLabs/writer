@@ -45,6 +45,15 @@ makes no distribution or notarisation arrangements.
    sync, Cloud sync and the browser update prompt should be absent.
 5. Check the browser separately with `npm run build` and `npm run preview`.
    Confirm that the new Mac draft is private to the application.
+6. In **Space Settings → Backups**, choose **Snapshot now**. Cancel the
+   Save dialogue. Check that the draft and the new History row remain and
+   that no ZIP was written. Use the row's **Download** button to save a ZIP.
+7. Import that ZIP in the browser via **Settings → Export / import**. Check
+   the document, a revision and an image. Export a copy back to the app and
+   check that the original space is unchanged.
+8. Export a reference containing accented characters from **Citations**.
+   Check the saved BibTeX file. If a save fails, use the keyboard to dismiss
+   the alert and try another folder.
 
 Record the macOS and WebKit versions, processor and results. An automated UI
 test can check the compiled assets. Only a Mac run verifies the installed app,
@@ -61,14 +70,17 @@ cargo test --locked --manifest-path desktop/Cargo.toml --features tauri/custom-p
 ```
 
 The UI tests serve the compiled files over loopback. The draft test blocks
-requests to other origins. The Rust tests check allowed navigation during
-development and in the packaged app.
+requests to other origins. Export tests simulate the Save response in a
+fresh persistent profile. The Rust tests cover navigation, suggested names
+and file replacement. Use the Mac checks above to exercise the system panel.
 
 ## Application boundaries
 
 - The macOS app owns its UI entry, window, navigation policy and bundle. It
-  accepts no remote pages, opens no extra windows and grants no native commands
-  to frontend code. External links cannot open other sites in this prototype.
+  accepts no remote pages and opens no extra web windows. Only the main
+  window can call `save_export`. The app takes bytes and a suggested ZIP or
+  BibTeX name from the UI. The system Save panel supplies the destination.
+  The UI has no general filesystem permission.
 - The stable bundle identifier is `com.dopamindlabs.lipsumwriter`. Keep it and
   the packaged origin `tauri://localhost` stable across upgrades to preserve
   access to the existing WebKit data store.

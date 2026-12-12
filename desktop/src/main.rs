@@ -1,3 +1,5 @@
+mod export;
+
 use tauri::{webview::NewWindowResponse, Url, WebviewWindowBuilder};
 
 fn is_writer_url(url: &Url) -> bool {
@@ -14,6 +16,7 @@ fn is_writer_url(url: &Url) -> bool {
 
 fn main() {
     tauri::Builder::default()
+        .invoke_handler(tauri::generate_handler![export::save_export])
         .setup(|app| {
             let config = &app.config().app.windows[0];
             WebviewWindowBuilder::from_config(app, config)?

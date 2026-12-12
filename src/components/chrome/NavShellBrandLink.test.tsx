@@ -18,7 +18,7 @@ describe('NavShellBrandLink', () => {
       <NavShellBrandLink isSpace space={sampleSpace} />,
     );
     const link = screen.getByRole('link', {
-      name: `Open ${sampleSpace.name}`,
+      name: `Open ${sampleSpace.tag} — ${sampleSpace.name}`,
     });
     expect(link).toHaveAttribute('href', routes.spaceWrite(sampleSpace.id));
     expect(link).toHaveTextContent(sampleSpace.tag);

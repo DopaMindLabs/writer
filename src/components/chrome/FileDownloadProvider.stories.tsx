@@ -1,0 +1,33 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from '@/components/ui/Button';
+import { useFileDownload } from '@/lib/fileDownloadContext';
+import { FileDownloadProvider } from './FileDownloadProvider';
+
+const ExportButton = () => {
+  const download = useFileDownload();
+  return (
+    <Button onClick={() => { void download(new Blob(['Draft']), 'draft.zip'); }}>
+      Export
+    </Button>
+  );
+};
+
+const meta = {
+  title: 'Chrome/FileDownloadProvider',
+  component: FileDownloadProvider,
+  parameters: { a11y: { test: 'error' } },
+  args: { children: <ExportButton />, save: () => Promise.resolve(true) },
+} satisfies Meta<typeof FileDownloadProvider>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Saved: Story = {};
+export const Cancelled: Story = { args: { save: () => Promise.resolve(false) } };
+export const WriteFailed: Story = {
+  args: { save: () => Promise.reject(new Error('Disk full')) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Export' }));
+    await canvas.findByRole('alert');
+  },
+};
