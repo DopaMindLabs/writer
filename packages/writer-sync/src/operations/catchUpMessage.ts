@@ -53,6 +53,8 @@ export interface AttachmentChunkPayload {
 }
 
 export type CatchUpMessage =
+  /** The session has drained one batch. This never acknowledges an operation. */
+  | { v: typeof CATCH_UP_PROTOCOL_VERSION; kind: 'frames-next' }
   | { v: typeof CATCH_UP_PROTOCOL_VERSION; kind: 'manifest'; manifests: ScopeManifest[] }
   | { v: typeof CATCH_UP_PROTOCOL_VERSION; kind: 'request'; requests: CatchUpRequest[] }
   | {
@@ -121,6 +123,7 @@ const CATCH_UP_KIND_TABLE = {
   'attachment-chunk': true,
   'attachment-unavailable': true,
   frames: true,
+  'frames-next': true,
   ack: true,
 } satisfies Record<CatchUpMessage['kind'], true>;
 
@@ -340,6 +343,8 @@ const decodeBody = (raw: Record<string, unknown>): CatchUpMessage => {
         kind: 'request',
         requests: requireArray(raw.requests, 'requests', MAX_REQUESTS).map(decodeRequest),
       };
+    case 'frames-next':
+      return { v, kind: 'frames-next' };
     case 'frames':
       return {
         v,

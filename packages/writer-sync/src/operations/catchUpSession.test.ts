@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { createWebRtcTransport, type DataChannelLike } from '../providers/webrtc/webRtcTransport';
 import type { SyncTransport } from '../core/transport.types';
 import { InboundRateLimitError } from '../providers/webrtc/inboundLimiter';
 import type { EncryptedSyncFrame } from './operation.types';
@@ -107,6 +108,52 @@ const idsOf = (frames: readonly EncryptedSyncFrame[]): string[] =>
   frames.map((frame) => String(frame.operationId)).sort();
 
 describe('two devices catching up', () => {
+  it('drains simultaneous replies larger than either receive queue over WebRTC', async () => {
+    const closed = vi.fn();
+    const makeChannel = () => {
+      const messages = new Set<(event: MessageEvent<unknown>) => void>();
+      const channel: DataChannelLike = {
+        label: 'catch-up', readyState: 'open', bufferedAmount: 0, bufferedAmountLowThreshold: 0,
+        send: () => undefined, close: closed,
+        addEventListener: (type, listener) => { if (type === 'message') messages.add(listener); },
+        removeEventListener: (type, listener) => { if (type === 'message') messages.delete(listener); },
+      };
+      return { channel, deliver: (data: ArrayBuffer) => {
+        for (const listener of messages) listener(new MessageEvent('message', { data }));
+      } };
+    };
+    const left = makeChannel();
+    const right = makeChannel();
+    left.channel.send = right.deliver;
+    right.channel.send = left.deliver;
+    const payload = 'a'.repeat(200 * 1024);
+    const payloadHash = await hashPayload(payload);
+    const history = (device: string) => Promise.all(Array.from({ length: 60 }, async (_, i) => ({
+      ...await frameOf({ id: device + String(i), millis: i + 1, device }), payload, payloadHash,
+    })));
+    const a = await history('a');
+    const b = await history('b');
+    const expected = idsOf([...a, ...b]);
+    const onError = vi.fn();
+    const acknowledged = vi.fn();
+    const connect = (channel: DataChannelLike, frames: EncryptedSyncFrame[]) => startCatchUpSession({
+      transport: createWebRtcTransport(channel), onError,
+      ports: portsFor({ journal: arrayStore(frames), recordPeerAcknowledgement: acknowledged }),
+    });
+    const first = connect(left.channel, a);
+    const second = connect(right.channel, b);
+    await Promise.all([first.opened, second.opened]);
+    await vi.waitFor(() => {
+      expect(acknowledged.mock.calls.length === 2 || onError.mock.calls.length > 0).toBe(true);
+    }, { timeout: 5000 });
+    expect(onError).not.toHaveBeenCalled();
+    expect(closed).not.toHaveBeenCalled();
+    expect(idsOf(a)).toEqual(expected);
+    expect(idsOf(b)).toEqual(expected);
+    first.stop();
+    second.stop();
+  });
+
   it('converges on every operation either of them held', async () => {
     const onlyOnA = await frameOf({ id: 'op-a1', millis: 10, device: 'device-a' });
     const onlyOnB = await frameOf({ id: 'op-b1', millis: 20, device: 'device-b' });
@@ -247,6 +294,40 @@ describe('startCatchUpSession', () => {
       expect(onError).toHaveBeenCalledTimes(1);
     });
     session.stop();
+  });
+
+  it.each(['stop', 'overlap'])('releases a paused response on %s without sending the tail', async (end) => {
+    const [local, remote] = linkedTransports();
+    const onError = vi.fn();
+    const sent: string[] = [];
+    remote.onMessage((bytes) => sent.push(decodeCatchUpMessage(bytes).kind));
+    const frames = await Promise.all(['one', 'two'].map((id, i) =>
+      frameOf({ id, millis: i + 1, device: 'a' })));
+    const session = startCatchUpSession({
+      transport: { ...local, maxMessageBytes: 480 },
+      ports: portsFor({ journal: arrayStore(frames) }), onError,
+    });
+    await session.opened;
+    const request = encodeCatchUpMessage({
+      v: 1, kind: 'request', requests: [{ accessScopeId: 'scope-1', originDeviceId: asDeviceId('a') }],
+    });
+    // A next-batch signal sent before the request cannot authorise a later batch.
+    const next = encodeCatchUpMessage({ v: 1, kind: 'frames-next' });
+    remote.send(next);
+    remote.send(request);
+    await vi.waitFor(() => expect(sent).toEqual(['manifest', 'frames']));
+    if (end === 'overlap') {
+      remote.send(request);
+      await vi.waitFor(() => expect(onError).toHaveBeenCalledWith(
+        expect.objectContaining({ message: 'Overlapping catch-up requests' }),
+      ));
+    } else {
+      session.stop();
+    }
+    remote.send(next);
+    await settled();
+    expect(sent).toEqual(['manifest', 'frames']);
+    expect(onError).toHaveBeenCalledTimes(end === 'overlap' ? 1 : 0);
   });
 
   it('handles messages in arrival order, however long one takes', async () => {

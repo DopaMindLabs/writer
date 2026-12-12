@@ -65,6 +65,7 @@ Keep the tab you paired open on each device. You can write in another tab of
 the same browser profile and those changes will also sync. Changes made while
 a device is away catch up the next time the devices connect.
 
+If you edited on both devices while offline, each one sends its changes in batches.
 Large imports and images may take longer to arrive. Keep both devices connected
 while they transfer. You can keep writing while earlier images catch up.
 If you moved an image between spaces while offline, look for it in the new

@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import type { LoremDB } from '../src/db/LoremDB';
 import { test, expect } from './_helpers';
 import { openCoveredContext, openCoveredPage, reseedAndGoHome } from './_helpers';
@@ -16,6 +17,28 @@ import { pair } from './_pairing';
 
 /** Key transfer, then catch-up, then materialisation — all across a connection. */
 const SYNC_TIMEOUT = 30_000;
+
+const keys = Array.from({ length: 80 }, (_, i) => 'bulk' + String(i)).sort();
+
+const importReferences = async (tab: Page): Promise<string> => {
+  const spaceId = new URL(tab.url()).hash.split('/')[2];
+  await tab.goto(`/#/s/${spaceId}/citations`);
+  await tab.getByTestId('citations-add-toggle').click();
+  const entries = keys.map((key) =>
+    `@article{${key}, author={Writer}, title={Entry ${key}}, year={2026}}`);
+  await tab.getByTestId('citations-manual-add-input').fill(entries.join('\n'));
+  await tab.getByTestId('citations-manual-add-submit').click();
+  await expect(tab.getByTestId('citations-status')).toContainText(/imported 80 citations/i);
+  return spaceId;
+};
+
+const expectReferences = async (tab: Page, spaceId: string): Promise<void> => {
+  await expect.poll(() => tab.evaluate(async (id) => {
+    const { db } = window as unknown as { db: LoremDB };
+    const rows = await db.citations.where('spaceId').equals(id).toArray();
+    return rows.map(({ key }) => key).sort();
+  }, spaceId), { timeout: SYNC_TIMEOUT }).toEqual(keys);
+};
 
 test('a paired device receives writing the other one already had', async ({
   page,
@@ -88,17 +111,35 @@ test('writing done after pairing reaches the other device too', async ({
 
   // More than the transport queue can hold as individual messages. A single
   // BibTeX import commits all of these edits on the sibling tab.
-  const spaceId = new URL(sibling.url()).hash.split('/')[2];
-  await sibling.goto(`/#/s/${spaceId}/citations`);
-  await sibling.getByTestId('citations-add-toggle').click();
-  const entries = Array.from({ length: 80 }, (_, i) =>
-    `@article{bulk${String(i)}, author={Writer}, title={Entry ${String(i)}}, year={2026}}`);
-  await sibling.getByTestId('citations-manual-add-input').fill(entries.join('\n'));
-  await sibling.getByTestId('citations-manual-add-submit').click();
-  await expect(sibling.getByTestId('citations-status')).toContainText(/imported 80 citations/i);
-  await expect.poll(() => second.evaluate(async (id) => {
-    const { db } = window as unknown as { db: LoremDB };
-    const rows = await db.citations.where('spaceId').equals(id).toArray();
-    return rows.map(({ key }) => key).sort();
-  }, spaceId), { timeout: SYNC_TIMEOUT }).toEqual(entries.map((_, i) => 'bulk' + String(i)).sort());
+  const spaceId = await importReferences(sibling);
+  await expectReferences(second, spaceId);
+});
+
+test('both devices receive every batch when each imported references while disconnected', async ({
+  page, browser, browserName,
+}) => {
+  test.setTimeout(120_000);
+  const second = await openCoveredContext(browser, browserName);
+  await reseedAndGoHome(page);
+  await second.goto('/#/');
+  await pair(page, second);
+  await expect(second.locator('[data-testid^="space-rail-space-"]').first()).toBeVisible({
+    timeout: SYNC_TIMEOUT,
+  });
+  // Disconnect before either import. Each response exceeds the 64-frame
+  // protocol limit and needs the other side to keep reading while sending.
+  await Promise.all([page.reload(), second.reload()]);
+  const createBibliography = async (tab: Page, name: string) => {
+    await tab.goto('/#/new');
+    await tab.getByTestId('templates-name-input').fill(name);
+    await tab.getByTestId('templates-submit').click();
+    await tab.waitForURL(/#\/s\//);
+    return importReferences(tab);
+  };
+  const [firstId, secondId] = await Promise.all([
+    createBibliography(page, 'Left library'), createBibliography(second, 'Right library'),
+  ]);
+  expect(firstId).not.toBe(secondId);
+  await pair(page, second);
+  await Promise.all([expectReferences(page, secondId), expectReferences(second, firstId)]);
 });

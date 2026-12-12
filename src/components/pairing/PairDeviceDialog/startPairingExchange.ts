@@ -46,8 +46,11 @@ const gatherOffer = async (
     sessionId: signaller.sessionId,
     expiresAt: Date.now() + SESSION_TTL_MILLIS,
   });
+  // Scanning an offer closes the initiator before opening a joiner in
+  // the same dialog. Encoding can also finish after that handover.
+  if (isDismissed() || signaller.closed()) return;
   const payload = await encodePairingPayload(offer);
-  if (isDismissed()) return;
+  if (isDismissed() || signaller.closed()) return;
   machine.apply('payload-ready');
   dispatch({ type: 'offer-ready', payload, sessionId: offer.sessionId });
 };
@@ -62,8 +65,9 @@ export const startPairingExchange = async (
   options: StartExchangeOptions,
 ): Promise<StartedExchange | null> => {
   const { role, createSignaller, isDismissed, adopt, dispatch } = options;
+  let signaller: PairingSignaller | undefined;
   try {
-    const signaller = await createSignaller();
+    signaller = await createSignaller();
     // Dismissed while opening: close what was opened rather than leaving a
     // connection behind for the garbage collector to maybe notice.
     if (isDismissed()) {
@@ -75,13 +79,14 @@ export const startPairingExchange = async (
     adopt(signaller, machine);
     if (role === 'initiator') {
       await gatherOffer({ signaller, machine, isDismissed, dispatch });
+      if (isDismissed() || signaller.closed()) return null;
     }
     return { signaller, machine };
   } catch (error) {
     // The reason is for developers: a pairing failure must never put
     // peer-supplied text on screen (threat model §5.11). The one exception is
     // a payload too large to encode, which is named — retrying cannot shrink it.
-    if (!isDismissed()) dispatch(failureActionFor(error));
+    if (!isDismissed() && !signaller?.closed()) dispatch(failureActionFor(error));
     return null;
   }
 };

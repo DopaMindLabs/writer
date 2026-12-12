@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { buildDb } from '@/db/buildDb';
 import type { LoremDB } from '@/db/LoremDB';
 import type { Space } from '@/db/schema';
-import type { DexieRow } from '@/lib/cloud/dexieRow';
+import { createSpaceRealm, dropSpaceRealm } from './spaceRealm';
 import { CLOUD_FLAG_KEY } from '@/lib/cloud/flag';
 import { invariant, InvariantError } from '@/lib/invariant';
 import { ScopeRole } from 'writer-sync/core';
@@ -24,14 +24,14 @@ let db: LoremDB;
 let consoleError: ReturnType<typeof vi.spyOn>;
 let consoleWarn: ReturnType<typeof vi.spyOn>;
 
-const SHARED_REALM = 'rlm-shared';
+let sharedRealm: string;
 
 const seedSpaces = async (): Promise<void> => {
-  const rows: DexieRow<Space>[] = [
+  const rows: Space[] = [
     {
       ...sampleMetadata('shared'),
       id: 'shared', tag: 'SHR', name: 'Shared', shared: false, template: 'blank',
-      createdAt: 1, updatedAt: 1, realmId: SHARED_REALM,
+      createdAt: 1, updatedAt: 1,
     },
     {
       ...sampleMetadata('private'),
@@ -93,6 +93,8 @@ beforeEach(async () => {
   db.cloud.options.disableWebSocket = true;
   db.cloud.options.blobMode = 'lazy';
   await seedSpaces();
+  vi.spyOn(db.cloud, 'currentUserId', 'get').mockReturnValue('user-a');
+  sharedRealm = await createSpaceRealm('shared', db);
 });
 
 afterEach(async () => {
@@ -110,6 +112,18 @@ afterEach(async () => {
   localStorage.clear();
 });
 
+it('uses the created realm throughout membership and stops after unsharing', async () => {
+  const spaceId = 'shared';
+  const email = 'reader@example.com';
+  const memberId = await addSpaceMember({ spaceId, email, role: ScopeRole.Viewer, db });
+  await setSpaceMemberRole({ spaceId, memberId, role: ScopeRole.Editor, db });
+  expect(await listSpaceMembers(spaceId, db)).toMatchObject([{ id: memberId, email, role: ScopeRole.Editor }]);
+  await removeSpaceMember(spaceId, memberId, db);
+  expect(await listSpaceMembers(spaceId, db)).toEqual([]);
+  await dropSpaceRealm(spaceId, db);
+  await expect(listSpaceMembers(spaceId, db)).rejects.toThrow('Space is not shared');
+});
+
 describe('addSpaceMember', () => {
   it('records a grant on the space realm as an invitation', async () => {
     const id = await addSpaceMember({
@@ -117,7 +131,7 @@ describe('addSpaceMember', () => {
     });
 
     const row = await db.members.get(id);
-    expect(row?.realmId).toBe(SHARED_REALM);
+    expect(row?.realmId).toBe(sharedRealm);
     expect(row?.email).toBe('writer@example.com');
     expect(row?.roles).toEqual([ScopeRole.Editor]);
     // `invite` is what turns the row into an invitation the recipient can accept.
@@ -180,7 +194,7 @@ describe('listSpaceMembers', () => {
 
   it('reads a member with no recorded role as a viewer, the least a grant can mean', async () => {
     await db.members.add({
-      id: db.members.newId(), realmId: SHARED_REALM, email: 'bare@example.com',
+      id: db.members.newId(), realmId: sharedRealm, email: 'bare@example.com',
     });
 
     const [member] = await listSpaceMembers('shared', db);
@@ -194,7 +208,7 @@ describe('listSpaceMembers', () => {
 
   it('reads a role name outside the contract as a viewer — synced state is untrusted', async () => {
     await db.members.add({
-      id: db.members.newId(), realmId: SHARED_REALM, email: 'legacy@example.com',
+      id: db.members.newId(), realmId: sharedRealm, email: 'legacy@example.com',
       roles: ['manager'],
     });
 
@@ -205,7 +219,7 @@ describe('listSpaceMembers', () => {
 
   it('reads several recognised roles as the least privileged of them', async () => {
     await db.members.add({
-      id: db.members.newId(), realmId: SHARED_REALM, email: 'both@example.com',
+      id: db.members.newId(), realmId: sharedRealm, email: 'both@example.com',
       roles: [ScopeRole.Owner, ScopeRole.Editor],
     });
 
@@ -216,7 +230,7 @@ describe('listSpaceMembers', () => {
 
   it('ignores unrecognised names alongside a recognised role', async () => {
     await db.members.add({
-      id: db.members.newId(), realmId: SHARED_REALM, email: 'mixed@example.com',
+      id: db.members.newId(), realmId: sharedRealm, email: 'mixed@example.com',
       roles: ['manager', ScopeRole.Owner],
     });
 

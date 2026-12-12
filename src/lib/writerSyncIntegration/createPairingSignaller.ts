@@ -42,6 +42,8 @@ export interface PairingSignaller {
    * both.
    */
   session: PeerSession;
+  /** A closed exchange has lost ownership of the dialog, even if it is still open. */
+  closed: () => boolean;
   /** Tear the connection down. Safe to call more than once. */
   close: () => void;
 }
@@ -60,6 +62,7 @@ const createSignallerFactory = () => {
       createConnection: options.createConnection ?? createBrowserPeerConnection,
     });
 
+    let closed = false;
     return {
       adapter: createQrSignallingAdapter({
         identity: identity.keys,
@@ -69,7 +72,10 @@ const createSignallerFactory = () => {
       deviceId: identity.deviceId,
       sessionId: toBase64Url(crypto.getRandomValues(new Uint8Array(SESSION_ID_BYTES))),
       session,
+      closed: () => closed,
       close: () => {
+        if (closed) return;
+        closed = true;
         session.close();
       },
     };

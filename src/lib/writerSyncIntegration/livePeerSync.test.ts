@@ -197,9 +197,7 @@ describe('startLivePeerSync', () => {
 
     await db.syncOperations.put(frameOf());
     await db.syncOperations.put(frameOf({ operationId: asOperationId('op-2') }));
-    await vi.waitFor(() => {
-      expect(db.syncOperations.count()).resolves.toBe(2);
-    });
+    await expect(db.syncOperations.count()).resolves.toBe(2);
 
     // The frames are journalled; catch-up carries them to whoever connects.
     expect(peer.created).toEqual([]);

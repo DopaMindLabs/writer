@@ -34,6 +34,7 @@ describe('pairing and catch-up message kinds', () => {
       'attachment-request',
       'attachment-unavailable',
       'frames',
+      'frames-next',
       'manifest',
       'request',
     ]);

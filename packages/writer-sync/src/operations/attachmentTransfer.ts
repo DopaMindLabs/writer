@@ -467,6 +467,7 @@ export const createAttachmentTransfer = (
         case 'manifest':
         case 'request':
         case 'frames':
+        case 'frames-next':
         case 'ack':
           return;
       }

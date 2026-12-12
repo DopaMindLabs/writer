@@ -789,6 +789,8 @@ describe('createCatchUpExchange on a peer acknowledgement', () => {
       operationId: asOperationId('op-1'),
     };
 
+    await exchange.receive({ v: 1, kind: 'frames-next' });
+    expect(acknowledged).toEqual([]);
     await exchange.receive({ v: 1, kind: 'ack', acknowledgements: [ack] });
 
     expect(acknowledged).toEqual([ack]);

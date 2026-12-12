@@ -270,13 +270,19 @@ carries the receiver's count through its mark. If the sender has seen more
 operations through that point, it answers from the start, using a full-state
 reply where available. This includes gaps before the mark in the same exchange.
 
-The catch-up scope manifest is built from that seen-set (the union of the
-retained journal and the inbox), never from the journal alone — compaction
-drops frames every peer holds, and a manifest built from what *survives* forgets
-whole origins, so a peer would re-author the scope as fresh full-state frames on
-every session, for ever. What a device has seen only grows, so the manifests of
-two converged devices agree — same marks, same counts on both sides — and the
-exchange goes quiet.
+The manifest counts an operation once. Its saved inbox receipt takes
+precedence and survives compaction. A journal entry without a receipt counts
+only after admission, including signature and clock checks. A put must also
+decrypt to a row matching its signed metadata. This prevents a rejected entry
+from hiding valid earlier work.
+
+Each session allows one outbound catch-up reply at a time and keeps processing
+incoming batches while it sends. After processing a non-final batch, the
+receiver sends `frames-next` on the same ordered channel. The sender waits
+for this signal before sending another batch. Signals received before there
+is a batch in flight do not accumulate. Closing the session releases a waiting
+sender. Overlapping requests end the session. Only `ack` records durable
+progress for compaction. A `frames-next` signal grants no such permission.
 
 A host that releases a deletion (`releasableTombstones`) records, in the same
 transaction and before the tombstone and its delete frame go, an inbox entry for

@@ -4,7 +4,9 @@ import {
   type CatchUpExchange,
   type CatchUpPorts,
 } from './catchUpExchange';
-import { decodeCatchUpMessage, encodeCatchUpMessage } from './catchUpMessage';
+import {
+  CATCH_UP_PROTOCOL_VERSION, decodeCatchUpMessage, encodeCatchUpMessage, type CatchUpMessage,
+} from './catchUpMessage';
 
 /**
  * Bind a {@link CatchUpExchange} to a transport: encode what it sends, decode
@@ -23,9 +25,9 @@ import { decodeCatchUpMessage, encodeCatchUpMessage } from './catchUpMessage';
  * asynchronous, and a callback that started a promise per message let a later
  * batch overtake an earlier one still verifying or writing — resetting the
  * acknowledgement map before the frames it covered had been admitted. Each
- * message therefore waits on the whole of the one before it, decode included.
- * Ordering is kept in one place rather than by delays or locks inside the
- * handlers, which would have to be right in every one of them.
+ * inbound batch therefore waits for the preceding one to finish. A request
+ * starts one independent outbound reply so that two devices can drain each
+ * other's batches while both are sending.
  *
  * **Waiting is not free.** Ordering means every message that arrives while one
  * is being handled is *retained*, and a bearer's rate limit bounds a rate, not
@@ -93,30 +95,63 @@ const createQueueBudget = () => {
   };
 };
 
-/**
- * The exchange's writes, over one bearer: everything says itself immediately,
- * and what can wait for room waits — which is what stops a page of chunks
- * outrunning the outbox in front of the channel.
- */
-const writesOver = (transport: SyncTransport): Pick<CatchUpPorts, 'send' | 'sendWhenReady'> => {
-  const whenReady = transport.sendWhenReady?.bind(transport);
+/** Transport capacity only measures the local outbox. Wait for the peer to
+ * journal each non-final batch before offering it another. An unsolicited
+ * signal cannot be saved up, and stopping releases a suspended producer. */
+const sessionWrites = (transport: SyncTransport) => {
+  let resume: (() => void) | undefined;
+  let closed = false;
+  const send = (message: CatchUpMessage): void => {
+    if (!closed) transport.send(encodeCatchUpMessage(message));
+  };
+  const sendWhenReady = async (message: CatchUpMessage): Promise<void> => {
+    if (closed) return;
+    const drained = message.kind === 'frames' && !message.final
+      ? new Promise<void>((resolve) => { resume = resolve; })
+      : undefined;
+    try {
+      if (transport.sendWhenReady) await transport.sendWhenReady(encodeCatchUpMessage(message));
+      else send(message);
+      if (drained) await drained;
+    } finally {
+      if (drained) resume = undefined;
+    }
+  };
   return {
-    send: (message) => {
-      transport.send(encodeCatchUpMessage(message));
+    send, sendWhenReady,
+    next: () => resume?.(),
+    stop: () => {
+      closed = true;
+      resume?.();
     },
-    sendWhenReady:
-      whenReady === undefined
-        ? undefined
-        : (message) => whenReady(encodeCatchUpMessage(message)),
   };
 };
 
-const exchangeOn = (transport: SyncTransport, ports: Omit<CatchUpPorts, 'send'>) =>
-  createCatchUpExchange({
-    ...ports,
-    maxMessageBytes: transport.maxMessageBytes,
-    ...writesOver(transport),
-  });
+const sessionReceiver = (options: {
+  exchange: CatchUpExchange;
+  writes: ReturnType<typeof sessionWrites>;
+  fail: (error: unknown) => void;
+  receiveOnly?: boolean;
+}) => {
+  const { exchange, writes, fail } = options;
+  let replying = false;
+  return async (message: CatchUpMessage): Promise<void> => {
+    if (message.kind === 'frames-next') return writes.next();
+    if (options.receiveOnly && (message.kind === 'manifest' || message.kind === 'request')) return;
+    if (message.kind === 'request') {
+      // Only one reply can own the next-batch signal. Never retain a list of
+      // deferred requests outside the session queue.
+      if (replying) throw new Error('Overlapping catch-up requests');
+      replying = true;
+      void exchange.receive(message).catch(fail).finally(() => { replying = false; });
+      return;
+    }
+    await exchange.receive(message);
+    if (message.kind === 'frames' && !message.final) {
+      writes.send({ v: CATCH_UP_PROTOCOL_VERSION, kind: 'frames-next' });
+    }
+  };
+};
 
 export const startCatchUpSession = (options: {
   transport: SyncTransport;
@@ -127,11 +162,13 @@ export const startCatchUpSession = (options: {
 }): CatchUpSession => {
   const { transport, ports, onError } = options;
 
-  const exchange = exchangeOn(transport, ports);
+  const writes = sessionWrites(transport);
+  const exchange = createCatchUpExchange({
+    ...ports, maxMessageBytes: transport.maxMessageBytes,
+    send: writes.send, sendWhenReady: writes.sendWhenReady,
+  });
 
-  const report = (error: unknown): void => {
-    onError?.(error);
-  };
+  const report = (error: unknown): void => onError?.(error);
 
   const queue = createQueueBudget();
   let stopped = false;
@@ -140,16 +177,20 @@ export const startCatchUpSession = (options: {
   const stop = (): void => {
     if (stopped) return;
     stopped = true;
+    writes.stop();
     off();
     offClosed?.();
   };
 
   /** End the session on something it cannot carry on through. */
   const fail = (error: unknown): void => {
+    if (stopped) return;
     report(error);
     stop();
     transport.close();
   };
+
+  const receive = sessionReceiver({ exchange, writes, fail, receiveOnly: options.receiveOnly });
 
   const off = transport.onMessage((bytes) => {
     if (stopped) return;
@@ -163,23 +204,12 @@ export const startCatchUpSession = (options: {
     const owned = bytes.slice();
     tail = tail
       .then(async () => {
-        // The session can end while this message waits its turn — a message
-        // ahead of it failed, or the bearer closed under it. Whether it may be
-        // handled is therefore decided here and not on arrival: the exchange
-        // carries state across the batches of one reply, and admitting a batch
-        // after the session ended would run it against state that a failure
-        // left half-updated, or against a transport that is already gone.
+        // A previous batch or the transport may have failed since this
+        // message was queued. Never continue from a partial exchange.
         if (stopped) return;
-        const message = decodeCatchUpMessage(owned);
-        if (options.receiveOnly && (message.kind === 'manifest' || message.kind === 'request')) return;
-        await exchange.receive(message);
+        await receive(decodeCatchUpMessage(owned));
       })
-      .catch((error: unknown) => {
-        // A peer whose session has failed is told by the connection going away
-        // rather than by silence — once, for the message that failed.
-        if (stopped) return;
-        fail(error);
-      })
+      .catch(fail)
       .finally(() => {
         queue.release(owned.byteLength);
       });
