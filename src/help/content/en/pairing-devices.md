@@ -64,7 +64,11 @@ device showing the code. The other device tells you which symbol to scan next.
 The devices sync while Writer is open on both. Changes made while a device is
 away catch up the next time the devices connect.
 
-Closing or reloading a tab ends the connection. To connect again:
+Closing or reloading a tab ends the connection. If a device disconnects,
+select **Dismiss** to close the notice and keep writing, or **Open device sync**
+to see which device disconnected. You can check its status later in Settings.
+
+To connect again:
 
 1. Open Writer on both devices.
 2. Go to **Settings → Device sync**.

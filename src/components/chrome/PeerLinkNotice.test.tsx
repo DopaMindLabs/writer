@@ -95,6 +95,31 @@ describe('PeerLinkNotice', () => {
     // Reconnecting needs both devices and a fresh code; this device cannot do it
     // alone, so the honest action is to go where that can be started.
     expect(screen.getByTestId('where')).toHaveTextContent('/settings?tab=deviceSync');
+    expect(screen.queryByTestId('peer-link-notice')).not.toBeInTheDocument();
+  });
+
+  it('dismisses the warning without clearing device status or silencing a later loss', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<PeerLinkNotice />);
+    dropTheLink();
+    const dismiss = screen.getByRole('button', { name: 'Dismiss' });
+    dismiss.focus();
+    await user.keyboard('{Enter}');
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(peerLinkStatus.current()[PEER]).toBe('dropped');
+
+    const other = asDeviceId('peer-2');
+    act(() => {
+      peerLinkStatus.observe(PEER, 'interrupted');
+      peerLinkStatus.observe(other, 'connected');
+    });
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    act(() => { peerLinkStatus.observe(other, 'interrupted'); });
+    expect(screen.getByRole('status')).toBeVisible();
+    act(() => { peerLinkStatus.observe(other, 'connected'); });
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    dropTheLink();
+    expect(screen.getByRole('status')).toBeVisible();
   });
 
   it('goes quiet again once the device is back', () => {

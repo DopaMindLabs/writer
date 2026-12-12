@@ -858,7 +858,10 @@ wired into the app.
   `useSyncStatus` reads `durableSync`, which P2P does not offer. A row shows its
   state as a `StatusBadge` (*Not connected* at rest, glyphless; *Disconnected*
   for a link lost mid-session); that loss also raises one app-wide notice (`NoticeDock` → `InlineBanner`, `role="status"`, out of flow,
-  no dialog, no focus taken). Its action opens the device list; the row offers
+  no dialog, no focus taken). **Dismiss** clears the notice with a 44 × 44 pixel
+  target so controls beneath it remain reachable on a phone. **Open device sync**
+  clears the notice and opens the device list. Both leave the disconnected badge
+  intact. Losing another connection raises a fresh notice. The row offers
   **Reconnect**, a fresh exchange — the transport is gone and no channel remains
   to renegotiate over. The trust record persists and both devices already hold
   the root secret, so **no second key handover** occurs.

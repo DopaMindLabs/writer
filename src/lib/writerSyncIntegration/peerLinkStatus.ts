@@ -42,12 +42,19 @@ const nextFor = (
 
 /** The record of truth; the snapshot below is derived from it on every change. */
 const held = new Map<string, DeviceLinkState>();
+// A dismissed disconnect still belongs in the device list. Track outstanding
+// notices separately so losing another peer can raise a fresh warning.
+const pendingDrops = new Set<string>();
 let states: DeviceLinkStates = {};
 const listeners = new Set<() => void>();
 
+const notify = (): void => {
+  for (const listener of [...listeners]) listener();
+};
+
 const publish = (): void => {
   states = Object.fromEntries(held);
-  for (const listener of [...listeners]) listener();
+  notify();
 };
 
 export const peerLinkStatus = {
@@ -59,12 +66,19 @@ export const peerLinkStatus = {
   current: (): DeviceLinkStates => states,
   /** Whether any device was connected and is not any more. */
   dropped: (): boolean => Object.values(states).includes('dropped'),
+  hasPendingDrop: (): boolean => pendingDrops.size > 0,
+  dismissNotice: (): void => {
+    pendingDrops.clear();
+    notify();
+  },
   /** Record what a session reported about one device's link. */
   observe: (deviceId: DeviceId, observed: PeerLinkState): void => {
     const key = String(deviceId);
     const previous = held.get(key);
     const next = nextFor(observed, previous);
     if (next === previous) return;
+    if (next === 'dropped') pendingDrops.add(key);
+    else pendingDrops.delete(key);
     if (next === undefined) held.delete(key);
     else held.set(key, next);
     publish();
@@ -79,6 +93,7 @@ export const peerLinkStatus = {
   /** Drop everything remembered. For tests, and for a signed-out account. */
   reset: (): void => {
     held.clear();
+    pendingDrops.clear();
     publish();
   },
 };
