@@ -458,6 +458,9 @@ export const createCatchUpExchange = (ports: CatchUpPorts): CatchUpExchange => {
           return answer(ports, attachments, message.requests);
         case 'frames':
           return ingest(message);
+        case 'frames-next':
+          // Session flow control never advances the durable read position.
+          return;
         case 'ack':
           await Promise.all(message.acknowledgements.map(ports.recordPeerAcknowledgement));
           return;

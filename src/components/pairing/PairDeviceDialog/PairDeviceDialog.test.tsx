@@ -15,6 +15,9 @@ import {
 import type { PairingSignaller } from '@/lib/writerSyncIntegration/createPairingSignaller';
 import type { PeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUp';
 import { PeerCatchUpContext } from '@/lib/writerSyncIntegration/peerCatchUpContext';
+import { initialExchangeState, pairingExchangeReducer, type PairingExchangeAction } from './pairingExchangeReducer';
+import { startPairingExchange } from './startPairingExchange';
+import { answerScannedOffer } from './takeScannedPayload';
 import { PairDeviceDialog } from './PairDeviceDialog';
 
 /**
@@ -61,10 +64,6 @@ const peerParameters = (): AuthenticatedPeerParameters => ({
   expiresAt: Date.now() + 300_000,
 });
 
-interface FakeSignaller extends PairingSignaller {
-  closed: () => boolean;
-}
-
 interface SignallerScript {
   onAcceptAnswer?: () => Promise<AuthenticatedPeerParameters>;
   onAcceptOffer?: () => Promise<PairingAnswer>;
@@ -84,7 +83,7 @@ const idlePeerSession = () => ({
   close: () => undefined,
 });
 
-const readySignaller = (script: SignallerScript = {}): FakeSignaller => {
+const readySignaller = (script: SignallerScript = {}): PairingSignaller => {
   let closed = false;
   let answered = false;
   return {
@@ -445,6 +444,40 @@ describe('PairDeviceDialog, when it is the device that read a code', () => {
     expect(
       screen.queryByRole('img', { name: 'Pairing code from this device' }),
     ).not.toBeInTheDocument();
+  });
+
+  it.each(['resolve', 'reject'])('keeps the scanned session when the old offer ends with %s', async (outcome) => {
+    const initial = readySignaller();
+    const joiner = readySignaller();
+    let finish = (): void => undefined;
+    initial.adapter.createOffer = () => new Promise<PairingOffer>((resolve, reject) => {
+      finish = () => {
+        if (outcome === 'reject') reject(new Error('Closed while gathering'));
+        else resolve(offer());
+      };
+    });
+    let state = initialExchangeState;
+    const adopt = vi.fn();
+    const options = {
+      adopt, isDismissed: () => false,
+      dispatch: (action: PairingExchangeAction) => { state = pairingExchangeReducer(state, action); },
+    };
+    const gathering = startPairingExchange({
+      ...options, role: 'initiator', createSignaller: async () => initial,
+    });
+    await vi.waitFor(() => expect(adopt).toHaveBeenCalledTimes(1));
+    await answerScannedOffer({
+      ...options, previous: initial, createSignaller: async () => joiner,
+      payload: await encodePairingPayload(offer()),
+    });
+    expect(initial.closed()).toBe(true);
+    expect(state).toMatchObject({ role: 'joiner', phase: 'awaiting-confirmation' });
+    const confirming = state;
+    finish();
+    await gathering;
+    expect(state).toBe(confirming);
+    expect(adopt).toHaveBeenLastCalledWith(joiner, expect.anything());
+    expect(joiner.closed()).toBe(false);
   });
 
   it('shows no code on the screen the scan itself lands on', async () => {

@@ -35,6 +35,7 @@ const idlePeerSession = () => ({
 
 const signaller = (): PairingSignaller => ({
   sessionId: SESSION,
+  closed: () => false,
   deviceId: asDeviceId('bG9jYWwtZGV2aWNlLTAw'),
   session: idlePeerSession(),
   adapter: {

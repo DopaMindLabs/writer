@@ -1,10 +1,9 @@
 import { db as appDb } from '@/db/db';
 import type { LoremDB } from '@/db/LoremDB';
-import type { Space } from '@/db/schema';
 import { invariant } from '@/lib/invariant';
 import type { ScopeMember } from 'writer-sync/core';
 import { ScopeRole } from 'writer-sync/core';
-import type { DexieRow } from './dexieRow';
+import { DEXIE_CLOUD_PROVIDER_ID } from './dexieCloudProviderId';
 import { isShared, privateRealmOf } from './spaceRealm';
 
 /**
@@ -33,12 +32,12 @@ import { isShared, privateRealmOf } from './spaceRealm';
 
 /** The realm a space is shared into, or a refusal if it is not shared. */
 const sharedRealmOf = async (spaceId: string, db: LoremDB): Promise<string> => {
-  // Realm binding lives on the persisted adapter row, never the domain type.
-  const space: DexieRow<Space> | undefined = await db.spaces.get(spaceId);
+  // The domain row stays in its original realm. Grant membership only in
+  // the realm bound to this scope by this provider.
+  const space = await db.spaces.get(spaceId);
   invariant(space, `Unknown space: ${spaceId}`);
-  const { realmId } = space;
-  // The addon stamps every row with the owner's private realm, so "not shared"
-  // is that value rather than an absent field.
+  const binding = await db.syncProviderBindings.get([spaceId, DEXIE_CLOUD_PROVIDER_ID]);
+  const realmId = binding?.externalScopeId;
   invariant(
     realmId !== undefined && isShared(realmId, privateRealmOf(db)),
     `Space is not shared, so it has no realm to grant access to: ${spaceId}`,

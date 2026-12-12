@@ -100,6 +100,9 @@ describe('createPairingSignaller', () => {
     const connection = fakeConnection();
     const signaller = await createPairingSignaller({ createConnection: () => connection });
 
+    expect(signaller.closed()).toBe(false);
+    signaller.close();
+    expect(signaller.closed()).toBe(true);
     signaller.close();
 
     expect(connection.closed()).toBe(true);

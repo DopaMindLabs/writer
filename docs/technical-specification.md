@@ -663,6 +663,9 @@ wired into the app.
   sealed, the ephemeral key is discarded, the channel closes, and the dialog
   reads *expired*. Nothing was recorded, so a device the user had removed is
   still removed and one that was already trusted is untouched.
+- **Switching roles.** Scanning the other device's offer closes the local
+  offer. Neither a late success nor a late failure of that offer can replace
+  the active session's verification screen.
 - **Reading a code.** Three paths, offered together: the **live camera**, an
   **uploaded photograph**, or **pasted text**. The camera is offered first
   because it is the only one that works between a desktop and a phone unaided,
@@ -775,8 +778,11 @@ wired into the app.
   and the byte budget the transport advertises, so no message outgrows the
   channel; a frame too large for any message even alone is skipped and
   reported rather than allowed to kill the reply, and a send failure mid-reply
-  never withholds the final marker the acknowledgement depends on. Verified
-  frames are appended to the journal and materialised by the
+  never withholds the final marker the acknowledgement depends on. Each
+  session keeps reading while its outbound reply is in progress. After
+  processing a non-final batch it sends `frames-next` to invite the next batch.
+  That signal never confirms storage or advances compaction. Only the final
+  acknowledgement records progress. Verified frames are appended to the journal and materialised by the
   same inbox-guarded sweep every provider shares, so an operation arriving by two
   providers still applies exactly once. Attachments transfer in the same
   conversation, but never as an oversized frame: the raw `noteAttachments.blob`
