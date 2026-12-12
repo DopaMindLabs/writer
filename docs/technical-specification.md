@@ -711,7 +711,13 @@ wired into the app.
   for** sets how long journalled operations are kept: 7 / 30 / 90 days or 1 year,
   default **30 days**, stored in `meta` (`journalRetentionDays`, malformed values
   read as the default). The journal is compacted once per sync boot, off the boot
-  path (best-effort, logged on failure). A frame is dropped once **every
+  path (best-effort, logged on failure). Cloud profiles keep the current
+  revision of each entity for each scope and key, including signed deletions.
+  An unpaired device must be able to recover from the journal alone. Cleanup
+  needs an applied replacement that the account can authenticate and decrypt.
+  It checks both journal entries again in the deletion transaction. Removing
+  the last paired device leaves cloud deletions in place.
+  On peer-only profiles a frame is dropped once **every
   currently-trusted device has acknowledged it**, or once the window has elapsed —
   whichever comes first, so a device that never returns cannot hold the journal
   open. With no trusted device paired, the window governs alone. Acknowledgements

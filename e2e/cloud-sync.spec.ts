@@ -186,6 +186,44 @@ test.describe('cloud sync key conflict', () => {
     return account;
   };
 
+  test('keeps the current cloud writing after old revisions expire', async ({ page }) => {
+    await existingAccount(page);
+    // Publishing the escrow and authorising the signing device are separate
+    // transactions. A fresh profile needs both before it can read the edit.
+    await expect.poll(() => page.evaluate(() =>
+      (window as unknown as { db: LoremDB }).db.accountDeviceIdentities.count(),
+    )).toBe(1);
+    const readHistory = () => page.evaluate(async () => {
+      const { db } = window as unknown as { db: LoremDB };
+      return (await db.syncOperations.toArray()).map(({ entityTable, entityId, operationId }) =>
+        ({ entityTable, entityId, operationId }));
+    });
+    const initial = await readHistory();
+    const space = initial.find(({ entityTable }) => entityTable === 'spaces');
+    const doc = initial.find(({ entityTable }) => entityTable === 'docs');
+    if (!space || !doc) throw new Error('Expected seeded writing in the cloud journal');
+    await page.goto(`/?cloud-sync=on&cloud-devices=registrar#/s/${space.entityId}/settings`);
+    const name = page.getByTestId('space-settings-name-input');
+    await name.fill('Kept for over a year');
+    await name.press('Enter');
+    const updates = async () => (await readHistory()).filter((frame) =>
+      frame.entityTable === 'spaces' && frame.entityId === space.entityId &&
+      frame.operationId !== space.operationId);
+    await expect.poll(updates).toHaveLength(1);
+    const [renamed] = await updates();
+
+    // On the next boot even the most recent revision is outside the window.
+    await page.clock.install({ time: new Date(Date.now() + 400 * 86_400_000) });
+    await page.goto(signedIn);
+    await expect(page.getByTestId('cloud-section')).toBeVisible();
+    await expect.poll(readHistory).not.toContainEqual(space);
+    const remaining = await readHistory();
+    expect(remaining).toContainEqual(renamed);
+    expect(remaining).toContainEqual(doc);
+    await page.goto(`/#/s/${space.entityId}/settings`);
+    await expect(name).toHaveValue('Kept for over a year');
+  });
+
   test('adopts the account key after a retry and keeps local writing across reload', async ({
     page, browser, browserName,
   }) => {

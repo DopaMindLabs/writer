@@ -3,6 +3,7 @@ import { releasableTombstones } from 'writer-sync/operations';
 import type { LoremDB } from '@/db/LoremDB';
 import { currentPrincipal } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
+import { hasAccountIdentityTable } from './accountDeviceIdentityStore';
 import { disconnectPeerSession } from './disconnectPeerSession';
 import {
   keepPendingHistory,
@@ -46,6 +47,13 @@ export const removeTrustedDevice = async (options: {
   const { db, deviceId } = options;
   const at = options.at ?? Date.now();
   const registry = createTrustedDeviceStore(db);
+  // A paired device is not the last possible reader of a cloud journal.
+  // An offline account device still needs the durable deletion.
+  if (hasAccountIdentityTable(db)) {
+    await registry.revoke({ deviceId, at });
+    disconnectPeerSession({ deviceId, registry: options.sessions });
+    return;
+  }
   // Read before the transaction opens: the principal is not this transaction's
   // to wait on, and the registry's own writes join it from inside.
   const principalId = await currentPrincipal();
