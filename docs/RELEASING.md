@@ -24,6 +24,21 @@ Three workflows handle deployment. They have single, non-overlapping purposes.
 | **Deploy from tag** | [deploy.yml](../.github/workflows/deploy.yml) | Manual (`workflow_dispatch`) | You need to rebuild and republish an existing tag (e.g. Pages got corrupted, infra change). |
 | **Rollback** | [rollback.yml](../.github/workflows/rollback.yml) | Manual (`workflow_dispatch`) | You need to revert Pages to a previous tag's archived build, without rebuilding. |
 
+## Moving from alpha to beta
+
+The prerelease strategy increments an existing suffix, including an alpha
+suffix. For the first beta, include the following trailer on the merge commit
+that promotes `develop` to `main` if the squash commit has lost it.
+
+```text
+Release-As: 0.7.0-beta.1
+```
+
+Check the proposed version on the generated release PR before merging. Omit
+the trailer on subsequent releases so the beta sequence advances automatically.
+Confirm the production branch and deployment target in Vercel before promotion.
+The Pages rollback below only restores the Pages host.
+
 ## Creating a release branch
 
 1. Make sure `develop` is green ([Tests workflow](../.github/workflows/e2e.yml) passing).
