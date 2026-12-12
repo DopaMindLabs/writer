@@ -256,9 +256,9 @@ The per-space navigation column.
 - **Drag announcements:** dnd-kit's default id-based live region is hidden (portaled into an `aria-hidden` host so its `role="status"` never collides with the app's status announcers); a labelled `aria-live` announcer narrates each drag ("Picked up…", "Moved … to …") for assistive technology.
 - **Brain space link:** routes to `/s/:spaceId/brain-space`; shows the unsorted-note count and highlights when active.
 - **Footer:** Home, About, GitHub links.
-- **Mobile:** replaced by a hamburger button in the topbar that opens the same content (the SpaceRail plus the sidebar) in a dialog drawer. The drawer closes when the user taps a destination.
+- **Mobile:** replaced by a hamburger button in the topbar that opens the same content (the SpaceRail plus the sidebar) in a dialog drawer. The drawer closes when the user taps a destination. During an inline document rename, **Escape** restores the original name and keeps the drawer open. A second **Escape** closes the drawer.
 
-*Covered by:* `mobile-nav.spec.ts`, `split-and-sidebar.spec.ts`, `sidebar-sections.spec.ts`, `sidebar-section-delete.spec.ts`, `sidebar-reorder.spec.ts`, `doc-move-section.spec.ts`, `Sidebar.test.tsx`, `DocSectionSubmenu.test.tsx`, `MobileNavDrawer.test.tsx`.
+*Covered by:* `mobile-nav.spec.ts`, `doc-rename-mobile.spec.ts`, `split-and-sidebar.spec.ts`, `sidebar-sections.spec.ts`, `sidebar-section-delete.spec.ts`, `sidebar-reorder.spec.ts`, `doc-move-section.spec.ts`, `Sidebar.test.tsx`, `DocSectionSubmenu.test.tsx`, `MobileNavDrawer.test.tsx`.
 
 ---
 

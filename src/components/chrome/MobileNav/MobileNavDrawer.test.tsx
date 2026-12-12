@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event';
 import {
   renderWithProviders,
   screen,
@@ -32,6 +33,28 @@ describe('MobileNavDrawer', () => {
     );
     await openAfterMount();
     expect(await screen.findByText('Sample Doc')).toBeInTheDocument();
+  });
+
+  it('lets Escape cancel an inline rename before it closes the drawer', async () => {
+    const user = userEvent.setup();
+    await seedBasicSpace();
+    renderWithProviders(<MobileNavDrawer spaceId="s1" activeDocId="d1" />, {
+      initialEntries: ['/s/s1/d/d1'],
+    });
+    await openAfterMount();
+    await user.click(await screen.findByTestId('sidebar-doc-d1-menu'));
+    await user.click(await screen.findByTestId('sidebar-doc-d1-rename'));
+    const input = await screen.findByTestId('sidebar-doc-d1-rename-input');
+    expect(input).toHaveFocus();
+    await user.clear(input);
+    await user.keyboard('Discarded{Escape}');
+
+    expect(screen.getByRole('dialog', { name: 'Navigation' })).toBeVisible();
+    expect(screen.getByTestId('sidebar-doc-d1-name')).toHaveTextContent('Sample Doc');
+    expect((await db.docs.get('d1'))?.name).toBe('Sample Doc');
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('closes on Escape', async () => {

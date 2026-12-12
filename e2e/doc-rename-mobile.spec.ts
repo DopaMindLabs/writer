@@ -66,4 +66,8 @@ test('escaping the inline rename leaves the doc name unchanged', async ({
   await expect(input).toHaveCount(0);
   await expect(row).toHaveText(originalName);
   await expect(drawer).toBeVisible();
+
+  await page.keyboard.press('Escape');
+  await expect(drawer).toBeHidden();
+  await expect(page.getByTestId('topbar-doc-name')).toHaveText(originalName);
 });
