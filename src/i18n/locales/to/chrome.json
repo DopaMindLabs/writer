@@ -5,8 +5,8 @@
   "sidebar": {
     "landmarkLabel": "Vāhā",
     "navLabel": "Ngaahi tohi",
-    "shared": "FETUKUTUKU",
-    "private": "FAKAMANINGA · FONUA",
+    "shared": "Fetukutuku",
+    "private": "Fakamaninga · Fonua",
     "subtitleWithAge": "{{base}} · {{age}}",
     "ageNew": "foʻou",
     "ageDays": "{{count}}ʻa",
@@ -30,10 +30,10 @@
     "theme": "Kaveinga",
     "exitFocus": "Mavahe mei he founga fakatokangaʻi",
     "enterFocus": "Hū ki he founga fakatokangaʻi",
-    "normal": "FAKAFOʻOFOʻOU",
-    "focus": "FAKATOKANGAʻI",
-    "focusTitleNormal": "Fakafoʻofoʻou (⌘\\)",
-    "focusTitleFocus": "Fakatokangaʻi (⌘\\)",
+    "normal": "Fakafoʻofoʻou",
+    "focus": "Fakatokangaʻi",
+    "focusTitleNormal": "Fakafoʻofoʻou ({{shortcut}})",
+    "focusTitleFocus": "Fakatokangaʻi ({{shortcut}})",
     "findInDoc": "Kumi ʻi he tohi",
     "inspector": "Fakatonutonu tohi",
     "themes": {
@@ -84,7 +84,6 @@
     "writingLabel": "Tohi",
     "themeLabel": "Kaveinga",
     "focusLabel": "Founga fakatokangaʻi",
-    "focusHint": "⌘\\",
     "floatingToolbarLabel": "Peniti meʻangāue tāpula",
     "readingWidthLabel": "Lahi ʻo e lau",
     "readingWidthHint": "Fakafuofua taki taha tohi",
@@ -102,20 +101,18 @@
       "hcLight": "HC maama",
       "hcDark": "HC fakapoʻuli"
     },
-    "helpKbd": "⌘?",
     "whatsNew": "Ko e hā ʻa e foʻou",
     "feedback": "ʻOmai fakamatala…",
     "accessibility": "Hū ki ai",
     "about": "Fekauʻaki",
     "helpLink": "senita tokoni →",
     "fullSettings": "fokotuʻutuʻu kotoa →",
-    "fullSettingsKbd": "⌘,",
     "off": "Tāpuni",
     "on": "Fakaʻata",
     "tourCheckmark": "ʻosi"
   },
   "spaceMenu": {
-    "thisSpace": "KO E VĀHĀ KO ʻENI",
+    "thisSpace": "Ko E Vāhā Ko ʻeni",
     "rename": "Toe fakahingoa",
     "settings": "Fokotuʻutuʻu",
     "backups": "Ngaahi tā mo e hisitōlia",
@@ -129,18 +126,18 @@
     "expand": "Fakalahi fakatonutonu",
     "collapse": "Fakaiti fakatonutonu",
     "tabs": {
-      "outline": "FAKAMATALA",
-      "info": "FAKAMATALA",
-      "history": "HISITŌLIA",
-      "actions": "NGAAHI NGĀUE"
+      "outline": "Fakamatala",
+      "info": "Fakamatala",
+      "history": "Hisitōlia",
+      "actions": "Ngaahi Ngāue"
     },
     "outline": {
-      "title": "FAKAMATALA",
-      "sectionSummary": "{{count}} NGAAHI KONGA",
+      "title": "Fakamatala",
+      "sectionSummary": "{{count}} ngaahi konga",
       "empty": "ʻIkai ha ngaahi ʻulungāanga. Fakaʻaongaʻi ha ngaahi ʻulungāanga ki he tohi ke langa hono fotunga."
     },
     "info": {
-      "title": "FAKAMATALA",
+      "title": "Fakamatala",
       "words": "Ngaahi foʻi lea",
       "characters": "Ngaahi mataʻitohi",
       "updated": "Fakafoʻou",
@@ -165,8 +162,8 @@
       "unlock": "Veteʻi ke fakalelei"
     },
     "history": {
-      "title": "NGAAHI HIKI",
-      "now": "TAIMI NI",
+      "title": "Ngaahi Hiki",
+      "now": "Taimi Ni",
       "full": "hisitōlia kakato ʻo e ngaahi hiki →",
       "empty": "ʻIkai ha hiki he taimi ni. ʻOku tauhi fakaʻate ʻa e ngaahi hiki ʻi hoʻo tohi.",
       "summary": "{{count}} hiki",
@@ -186,11 +183,10 @@
       "ageDays": "{{count}}ʻa kuoʻosi"
     },
     "actions": {
-      "label": "NGAAHI NGĀUE TOHI",
+      "label": "Ngaahi Ngāue Tohi",
       "rename": "Toe fakahingoa",
       "move": "Hiki ki he konga…",
       "export": "ʻAve atu ʻa e tohi ko ʻeni…",
-      "exportKbd": "⌘E",
       "print": "Pulusi…",
       "wordCount": "Fakamatala lau ʻo e foʻi lea",
       "trash": "Hiki ki he ʻotu veve"

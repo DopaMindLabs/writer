@@ -5,8 +5,8 @@
   "sidebar": {
     "landmarkLabel": "Nafasi",
     "navLabel": "Hati",
-    "shared": "IMESHIRIKIWA",
-    "private": "BINAFSI · LOKALI",
+    "shared": "Imeshirikiwa",
+    "private": "Binafsi · Lokali",
     "subtitleWithAge": "{{base}} · {{age}}",
     "ageNew": "mpya",
     "ageDays": "{{count}}sk",
@@ -30,10 +30,10 @@
     "theme": "Mandhari",
     "exitFocus": "Toka kwenye hali ya umakini",
     "enterFocus": "Ingia kwenye hali ya umakini",
-    "normal": "KAWAIDA",
-    "focus": "UMAKINI",
-    "focusTitleNormal": "Kawaida (⌘\\)",
-    "focusTitleFocus": "Umakini (⌘\\)",
+    "normal": "Kawaida",
+    "focus": "Umakini",
+    "focusTitleNormal": "Kawaida ({{shortcut}})",
+    "focusTitleFocus": "Umakini ({{shortcut}})",
     "findInDoc": "Tafuta katika hati",
     "inspector": "Mkaguzi wa hati",
     "themes": {
@@ -84,7 +84,6 @@
     "writingLabel": "Uandishi",
     "themeLabel": "Mandhari",
     "focusLabel": "Hali ya umakini",
-    "focusHint": "⌘\\",
     "floatingToolbarLabel": "Upau wa vifaa unaoelea",
     "readingWidthLabel": "Upana wa kusoma",
     "readingWidthHint": "Kipimo kwa hati",
@@ -102,20 +101,18 @@
       "hcLight": "HC mwanga",
       "hcDark": "HC giza"
     },
-    "helpKbd": "⌘?",
     "whatsNew": "Habari mpya",
     "feedback": "Tuma maoni…",
     "accessibility": "Upatikanaji",
     "about": "Kuhusu",
     "helpLink": "kituo cha msaada →",
     "fullSettings": "mipangilio yote →",
-    "fullSettingsKbd": "⌘,",
     "off": "Imezimwa",
     "on": "Imewashwa",
     "tourCheckmark": "imekamilika"
   },
   "spaceMenu": {
-    "thisSpace": "NAFASI HII",
+    "thisSpace": "Nafasi Hii",
     "rename": "Pa jina jipya",
     "settings": "Mipangilio",
     "backups": "Nakala rudufu na historia",
@@ -129,18 +126,18 @@
     "expand": "Panua mkaguzi",
     "collapse": "Kunja mkaguzi",
     "tabs": {
-      "outline": "MUHTASARI",
-      "info": "INFO",
-      "history": "HISTORIA",
-      "actions": "VITENDO"
+      "outline": "Muhtasari",
+      "info": "Info",
+      "history": "Historia",
+      "actions": "Vitendo"
     },
     "outline": {
-      "title": "MUHTASARI",
-      "sectionSummary": "{{count}} SEHEMU",
+      "title": "Muhtasari",
+      "sectionSummary": "{{count}} sehemu",
       "empty": "Bado hakuna vichwa vya habari. Ongeza vichwa vya habari kwenye hati ili kuunda muhtasari wake."
     },
     "info": {
-      "title": "INFO",
+      "title": "Info",
       "words": "Maneno",
       "characters": "Herufi",
       "updated": "Imesasishwa",
@@ -165,8 +162,8 @@
       "unlock": "Fungua kuhariri"
     },
     "history": {
-      "title": "MATOLEO",
-      "now": "SASA",
+      "title": "Matoleo",
+      "now": "Sasa",
       "full": "historia kamili ya matoleo →",
       "empty": "Bado hakuna matoleo. Matoleo huhifadhiwa kiotomatiki unapoandika.",
       "summary": "{{count}} toleo",
@@ -186,11 +183,10 @@
       "ageDays": "{{count}}sk zilizopita"
     },
     "actions": {
-      "label": "VITENDO VYA HATI",
+      "label": "Vitendo Vya Hati",
       "rename": "Pa jina jipya",
       "move": "Hamishia kwenye sehemu…",
       "export": "Hamisha hati hii…",
-      "exportKbd": "⌘E",
       "print": "Chapa…",
       "wordCount": "Takwimu za kuhesabu maneno",
       "trash": "Hamishia kwenye takataka"

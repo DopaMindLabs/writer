@@ -5,8 +5,8 @@
   "sidebar": {
     "landmarkLabel": "Utrymme",
     "navLabel": "Dokument",
-    "shared": "DELAT",
-    "private": "PRIVAT · LOKALT",
+    "shared": "Delat",
+    "private": "Privat · Lokalt",
     "subtitleWithAge": "{{base}} · {{age}}",
     "ageNew": "nytt",
     "ageDays": "{{count}}d",
@@ -30,10 +30,10 @@
     "theme": "Tema",
     "exitFocus": "Avsluta fokusläge",
     "enterFocus": "Aktivera fokusläge",
-    "normal": "NORMAL",
-    "focus": "FOKUS",
-    "focusTitleNormal": "Normal (⌘\\)",
-    "focusTitleFocus": "Fokus (⌘\\)",
+    "normal": "Normal",
+    "focus": "Fokus",
+    "focusTitleNormal": "Normal ({{shortcut}})",
+    "focusTitleFocus": "Fokus ({{shortcut}})",
     "findInDoc": "Sök i dokumentet",
     "inspector": "Dokumentinspektör",
     "themes": {
@@ -84,7 +84,6 @@
     "writingLabel": "Skrivande",
     "themeLabel": "Tema",
     "focusLabel": "Fokusläge",
-    "focusHint": "⌘\\",
     "floatingToolbarLabel": "Flytande verktygsfält",
     "readingWidthLabel": "Läsbredd",
     "readingWidthHint": "Mått per dokument",
@@ -102,20 +101,18 @@
       "hcLight": "HK ljust",
       "hcDark": "HK mörkt"
     },
-    "helpKbd": "⌘?",
     "whatsNew": "Nyheter",
     "feedback": "Skicka feedback…",
     "accessibility": "Tillgänglighet",
     "about": "Om",
     "helpLink": "hjälpcenter →",
     "fullSettings": "alla inställningar →",
-    "fullSettingsKbd": "⌘,",
     "off": "Av",
     "on": "På",
     "tourCheckmark": "klar"
   },
   "spaceMenu": {
-    "thisSpace": "DETTA UTRYMME",
+    "thisSpace": "Detta Utrymme",
     "rename": "Byt namn",
     "settings": "Inställningar",
     "backups": "Säkerhetskopior och historik",
@@ -129,18 +126,18 @@
     "expand": "Expandera inspektören",
     "collapse": "Komprimera inspektören",
     "tabs": {
-      "outline": "DISPOSITION",
-      "info": "INFO",
-      "history": "HISTORIK",
-      "actions": "ÅTGÄRDER"
+      "outline": "Disposition",
+      "info": "Info",
+      "history": "Historik",
+      "actions": "Åtgärder"
     },
     "outline": {
-      "title": "DISPOSITION",
-      "sectionSummary": "{{count}} SEKTIONER",
+      "title": "Disposition",
+      "sectionSummary": "{{count}} sektioner",
       "empty": "Inga rubriker ännu. Lägg till rubriker i dokumentet för att bygga dess disposition."
     },
     "info": {
-      "title": "INFO",
+      "title": "Info",
       "words": "Ord",
       "characters": "Tecken",
       "updated": "Uppdaterad",
@@ -165,8 +162,8 @@
       "unlock": "Lås upp för att redigera"
     },
     "history": {
-      "title": "VERSIONER",
-      "now": "NU",
+      "title": "Versioner",
+      "now": "Nu",
       "full": "fullständig versionshistorik →",
       "empty": "Inga versioner ännu. Versioner sparas automatiskt medan du skriver.",
       "summary": "{{count}} version",
@@ -186,11 +183,10 @@
       "ageDays": "för {{count}}d sedan"
     },
     "actions": {
-      "label": "DOKUMENTÅTGÄRDER",
+      "label": "Dokumentåtgärder",
       "rename": "Byt namn",
       "move": "Flytta till sektion…",
       "export": "Exportera detta dokument…",
-      "exportKbd": "⌘E",
       "print": "Skriv ut…",
       "wordCount": "Ordräkningsstatistik",
       "trash": "Flytta till papperskorgen"

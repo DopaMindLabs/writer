@@ -5,8 +5,8 @@
   "sidebar": {
     "landmarkLabel": "Χώρος",
     "navLabel": "Έγγραφα",
-    "shared": "ΚΟΙΝΟΧΡΗΣΤΟ",
-    "private": "ΙΔΙΩΤΙΚΟ · ΤΟΠΙΚΟ",
+    "shared": "Κοινοχρηστο",
+    "private": "Ιδιωτικο · Τοπικο",
     "subtitleWithAge": "{{base}} · {{age}}",
     "ageNew": "νέο",
     "ageDays": "{{count}}μ",
@@ -30,10 +30,10 @@
     "theme": "Θέμα",
     "exitFocus": "Έξοδος από κατάσταση εστίασης",
     "enterFocus": "Είσοδος σε κατάσταση εστίασης",
-    "normal": "ΚΑΝΟΝΙΚΟ",
-    "focus": "ΕΣΤΙΑΣΗ",
-    "focusTitleNormal": "Κανονικό (⌘\\)",
-    "focusTitleFocus": "Εστίαση (⌘\\)",
+    "normal": "Κανονικο",
+    "focus": "Εστιαση",
+    "focusTitleNormal": "Κανονικό ({{shortcut}})",
+    "focusTitleFocus": "Εστίαση ({{shortcut}})",
     "findInDoc": "Εύρεση στο έγγραφο",
     "inspector": "Επιθεωρητής εγγράφου",
     "themes": {
@@ -84,7 +84,6 @@
     "writingLabel": "Γραφή",
     "themeLabel": "Θέμα",
     "focusLabel": "Κατάσταση εστίασης",
-    "focusHint": "⌘\\",
     "floatingToolbarLabel": "Πλωτή γραμμή εργαλείων",
     "readingWidthLabel": "Πλάτος ανάγνωσης",
     "readingWidthHint": "Μέτρο ανά έγγραφο",
@@ -102,20 +101,18 @@
       "hcLight": "ΥΑ φωτεινό",
       "hcDark": "ΥΑ σκούρο"
     },
-    "helpKbd": "⌘?",
     "whatsNew": "Τι νέο υπάρχει",
     "feedback": "Αποστολή σχολίων…",
     "accessibility": "Προσβασιμότητα",
     "about": "Σχετικά",
     "helpLink": "κέντρο βοήθειας →",
     "fullSettings": "όλες οι ρυθμίσεις →",
-    "fullSettingsKbd": "⌘,",
     "off": "Ανενεργό",
     "on": "Ενεργό",
     "tourCheckmark": "ολοκληρώθηκε"
   },
   "spaceMenu": {
-    "thisSpace": "ΑΥΤΟΣ Ο ΧΩΡΟΣ",
+    "thisSpace": "Αυτος Ο Χωρος",
     "rename": "Μετονομασία",
     "settings": "Ρυθμίσεις",
     "backups": "Αντίγραφα ασφαλείας και ιστορικό",
@@ -129,18 +126,18 @@
     "expand": "Επέκταση επιθεωρητή",
     "collapse": "Σύμπτυξη επιθεωρητή",
     "tabs": {
-      "outline": "ΠΕΡΙΓΡΑΜΜΑ",
-      "info": "ΠΛΗΡ",
-      "history": "ΙΣΤΟΡΙΚΟ",
-      "actions": "ΕΝΕΡΓΕΙΕΣ"
+      "outline": "Περιγραμμα",
+      "info": "Πληρ",
+      "history": "Ιστορικο",
+      "actions": "Ενεργειες"
     },
     "outline": {
-      "title": "ΠΕΡΙΓΡΑΜΜΑ",
-      "sectionSummary": "{{count}} ΕΝΟΤΗΤΕΣ",
+      "title": "Περιγραμμα",
+      "sectionSummary": "{{count}} ενοτητες",
       "empty": "Δεν υπάρχουν ακόμη επικεφαλίδες. Προσθέστε επικεφαλίδες στο έγγραφο για να δημιουργήσετε τη διάρθρωσή του."
     },
     "info": {
-      "title": "ΠΛΗΡ",
+      "title": "Πληρ",
       "words": "Λέξεις",
       "characters": "Χαρακτήρες",
       "updated": "Ενημερώθηκε",
@@ -165,8 +162,8 @@
       "unlock": "Ξεκλείδωμα για επεξεργασία"
     },
     "history": {
-      "title": "ΕΚΔΟΣΕΙΣ",
-      "now": "ΤΩΡΑ",
+      "title": "Εκδοσεις",
+      "now": "Τωρα",
       "full": "πλήρες ιστορικό εκδόσεων →",
       "empty": "Δεν υπάρχουν ακόμα εκδόσεις. Οι εκδόσεις αποθηκεύονται αυτόματα ενώ γράφεις.",
       "summary": "{{count}} έκδοση",
@@ -186,11 +183,10 @@
       "ageDays": "πριν {{count}}μ"
     },
     "actions": {
-      "label": "ΕΝΕΡΓΕΙΕΣ ΕΓΓΡΑΦΟΥ",
+      "label": "Ενεργειες Εγγραφου",
       "rename": "Μετονομασία",
       "move": "Μετακίνηση σε ενότητα…",
       "export": "Εξαγωγή αυτού του εγγράφου…",
-      "exportKbd": "⌘E",
       "print": "Εκτύπωση…",
       "wordCount": "Στατιστικά καταμέτρησης λέξεων",
       "trash": "Μετακίνηση στον κάδο"

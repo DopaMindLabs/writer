@@ -65,6 +65,7 @@ describe('catch-up message round trip', () => {
           accessScopeId: 'scope-1',
           originDeviceId: asDeviceId('device-a'),
           after: { millis: 10, counter: 2 },
+          seenCount: 3,
         },
         { accessScopeId: 'scope-2', originDeviceId: asDeviceId('device-b') },
       ],
