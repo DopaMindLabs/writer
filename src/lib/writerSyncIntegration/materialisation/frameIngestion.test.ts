@@ -35,6 +35,8 @@ import {
 import { TRANSFER_CHUNK_BYTES, type EncryptedSyncFrame } from 'writer-sync/operations';
 import type { Doc } from '@/db/schema';
 import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
+import { removeTrustedDevice } from '@/lib/writerSyncIntegration/removeTrustedDevice';
+import * as frameAdmission from './frameAdmission';
 import { prepareFramePayload } from './attachmentFramePayload';
 import {
   makeDeleteFrame,
@@ -46,6 +48,7 @@ import { applyInboundFrame } from './writerOperationMaterialiser';
 import { writerJournalIdentity } from './writerJournalDeps';
 import { runUnderSyncApplyLock } from '@/lib/reconcile';
 import { refreshInboundDocs } from './inboundDocRefresh';
+import { compactJournal } from './compactJournal';
 import { sweepUnappliedFrames } from './frameIngestion';
 
 /**
@@ -443,6 +446,128 @@ describe('sweepUnappliedFrames', () => {
 
     afterEach(async () => {
       await cloudDb.delete();
+    });
+
+    it('restores current writing on an unpaired device after cloud history has aged out', async () => {
+      const ring = await keyedRing();
+      await publishIdentity();
+      const documents = await signAuthoredFrames(device.keys.privateKey, await Promise.all([
+        doc(),
+        doc({ id: 'd2', mutationId: asOperationId('draft'), body: 'first version' }),
+        doc({ id: 'd2', mutationId: asOperationId('revision'), body: 'latest version',
+          logicalUpdatedAt: { millis: 2000, counter: 0 } }),
+      ].map((row) => makePutFrame({ ring, deviceId: device.deviceId, entityTable: 'docs', row }))));
+      await cloudDb.syncOperations.bulkPut([...documents, await accountFrame(ring)]);
+      expect(await sweepUnappliedFrames(cloudDb)).toBe(4);
+      // These timestamps are well outside even the longest retention setting.
+      await compactJournal(cloudDb);
+      const retained = await cloudDb.syncOperations.toArray();
+      expect(retained.map((frame) => frame.operationId).sort()).toEqual(['op-d1', 'op-n1', 'revision']);
+
+      // A new profile receives only replicated data. No peer, local inbox,
+      // materialised rows or source-frame cache can repair a missing operation.
+      const fresh = new LoremDB('fresh-cloud-profile', { cloud: true });
+      fresh.use(createEncryptionMiddleware(deviceKeyProvider));
+      try {
+        await fresh.open();
+        await fresh.accountDeviceIdentities.bulkPut(await cloudDb.accountDeviceIdentities.toArray());
+        await fresh.syncOperations.bulkPut(retained);
+        await forgetDeviceKeyRing();
+        expect(await sweepUnappliedFrames(fresh)).toBe(0);
+        await compactJournal(fresh);
+        await saveDeviceKeyRing({ accountId: 'account', ring });
+        expect(await sweepUnappliedFrames(fresh)).toBe(3);
+        expect((await fresh.docs.get('d1'))?.body).toBe('from-remote');
+        expect((await fresh.docs.get('d2'))?.body).toBe('latest version');
+        expect((await fresh.notes.get('n1'))?.body).toBe('from-remote');
+        expect(await fresh.trustedDevices.count()).toBe(0);
+      } finally {
+        await fresh.delete();
+      }
+    });
+
+    it('does not drop an accepted edit for a newer unverified journal row', async () => {
+      const ring = await keyedRing();
+      await publishIdentity();
+      const current = await accountFrame(ring);
+      await cloudDb.syncOperations.put(current);
+      expect(await sweepUnappliedFrames(cloudDb)).toBe(1);
+      const pending = await accountFrame(ring, {
+        mutationId: asOperationId('later'), logicalUpdatedAt: { millis: 9000, counter: 0 },
+      });
+      await cloudDb.syncOperations.put({ ...pending, signature: '' });
+      await compactJournal(cloudDb);
+      expect(await cloudDb.syncOperations.get(String(current.operationId))).toEqual(current);
+    });
+
+    it('keeps the previous revision until the next author is verifiable by a fresh account', async () => {
+      const ring = await keyedRing();
+      await publishIdentity();
+      const first = await accountFrame(ring);
+      const author = await mintDevice();
+      await createTrustedDeviceStore(cloudDb).trust({
+        deviceId: author.deviceId, publicIdentityJwk: author.jwk,
+        principalId: asPrincipalId('me'), addedAt: 1, lastSessionAt: 1,
+        displayName: 'Paired only', status: TrustedDeviceStatus.Active,
+        acknowledgedOperations: {},
+      });
+      device = author;
+      const second = await accountFrame(ring, {
+        mutationId: asOperationId('newer'), logicalUpdatedAt: { millis: 3000, counter: 0 },
+      });
+      await cloudDb.syncOperations.bulkPut([first, second]);
+      expect(await sweepUnappliedFrames(cloudDb)).toBe(2);
+      expect((await compactJournal(cloudDb)).operations).toBe(0);
+      await publishIdentity();
+      await forgetDeviceKeyRing();
+      expect((await compactJournal(cloudDb)).operations).toBe(0);
+      await saveDeviceKeyRing({ accountId: 'account', ring });
+      expect((await compactJournal(cloudDb)).operations).toBe(1);
+      expect(await cloudDb.syncOperations.toArray()).toEqual([second]);
+    });
+
+    it('retains the cloud deletion after removing the last paired device', async () => {
+      const ring = await keyedRing();
+      await publishIdentity();
+      await createTrustedDeviceStore(cloudDb).trust({
+        deviceId: DEVICE_REMOTE, publicIdentityJwk: await publicJwkOf(remote.publicKey),
+        principalId: asPrincipalId('me'), addedAt: 1, lastSessionAt: 1,
+        displayName: 'Paired', status: TrustedDeviceStatus.Active, acknowledgedOperations: {},
+      });
+      const [deletion] = await signAuthoredFrames(device.keys.privateKey, [makeDeleteFrame({
+        ring, deviceId: device.deviceId, entityTable: 'notes', entityId: 'n1', accessScopeId: 's1',
+      })]);
+      await cloudDb.syncOperations.bulkPut([await accountFrame(ring), deletion]);
+      expect(await sweepUnappliedFrames(cloudDb)).toBe(2);
+      await removeTrustedDevice({ db: cloudDb, deviceId: DEVICE_REMOTE });
+      expect((await cloudDb.trustedDevices.get(String(DEVICE_REMOTE)))?.status)
+        .toBe(TrustedDeviceStatus.Revoked);
+      expect(await compactJournal(cloudDb)).toEqual({ operations: 1, tombstones: 0 });
+      expect(await cloudDb.syncOperations.toArray()).toEqual([deletion]);
+      expect(await cloudDb.syncTombstones.get(['notes', 'n1'])).toBeDefined();
+    });
+
+    it('keeps a recoverable copy when the verified successor disappears during cleanup', async () => {
+      const ring = await keyedRing();
+      await publishIdentity();
+      const first = await accountFrame(ring);
+      const other = await accountFrame(ring, {
+        mutationId: asOperationId('newer'), logicalUpdatedAt: { millis: 4000, counter: 0 },
+      });
+      await cloudDb.syncOperations.bulkPut([first, other]);
+      expect(await sweepUnappliedFrames(cloudDb)).toBe(2);
+      const admit = frameAdmission.admittedFrame;
+      const race = vi.spyOn(frameAdmission, 'admittedFrame').mockImplementationOnce(async (input) => {
+        const verified = await admit(input);
+        await cloudDb.syncOperations.delete(String(other.operationId));
+        return verified;
+      });
+      try {
+        expect((await compactJournal(cloudDb)).operations).toBe(0);
+        expect(await cloudDb.syncOperations.toArray()).toEqual([first]);
+      } finally {
+        race.mockRestore();
+      }
     });
 
     it('leaves an operation waiting until its author’s identity replicates', async () => {

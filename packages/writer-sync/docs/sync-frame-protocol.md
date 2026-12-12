@@ -284,7 +284,15 @@ is a batch in flight do not accumulate. Closing the session releases a waiting
 sender. Overlapping requests end the session. Only `ack` records durable
 progress for compaction. A `frames-next` signal grants no such permission.
 
-A host that releases a deletion (`releasableTombstones`) records, in the same
+Cloud profiles replicate journal deletions. A new profile receives neither
+materialised writing nor a peer's inbox. Each scope and key therefore keeps
+the latest state of each entity, including deletions, across retention windows
+and removal of paired devices. An older recorded revision may be discarded
+only when an applied successor has a signature the account registry verifies
+and a readable payload for a put. Both frames must still match in the write
+transaction. Pending rows await a later sweep.
+
+A peer-only host that releases a deletion (`releasableTombstones`) records, in the same
 transaction and before the tombstone and its delete frame go, an inbox entry for
 every retained operation of that entity at or before the deletion that the inbox
 has not recorded: the deletion `applied`, an older `put` `tombstoned`, an older

@@ -18,6 +18,10 @@ For direct sync on the same local network with no account and no server, see
 - The **Sync** row shows health; **Up to date** means everything is in step.
 - Keep your **recovery code** — it is the only way back if every device forgets the passphrase.
 
+The **Keep sync history for** setting applies to older changes. You can still
+open your current writing on a new device even if you last edited it more
+than a year ago. Cloud sync also remembers deletions when you remove a paired device.
+
 ## Set up your first device
 
 Do this once, on the device that already has your writing. If you have paired

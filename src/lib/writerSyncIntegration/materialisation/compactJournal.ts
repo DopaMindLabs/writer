@@ -6,7 +6,9 @@ import {
 } from 'writer-sync/operations';
 import { TrustedDeviceStatus, type OperationId } from 'writer-sync/core';
 import type { LoremDB } from '@/db/LoremDB';
-import { getJournalRetentionDays } from '@/lib/writerSyncIntegration/journalRetentionPreference';
+import { hasAccountIdentityTable } from '@/lib/writerSyncIntegration/accountDeviceIdentityStore';
+import { compactCloudHistory } from './compactCloudHistory';
+import { getJournalRetentionDaysFor } from '@/lib/writerSyncIntegration/journalRetentionPreference';
 import { currentPrincipal } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { readableFrames } from './frameAdmission';
 import { owedWithdrawals } from './owedWithdrawals';
@@ -18,7 +20,8 @@ import {
 } from './releaseDeletions';
 
 /**
- * Compact the operation journal: drop the frames every trusted peer already
+ * A cloud journal keeps its current state for future devices. Peer-only
+ * journals drop the frames every trusted peer already
  * holds, plus those that have aged out of the retention window, and retire the
  * tombstones every trusted peer has acknowledged. A scope move's withdrawal has
  * no tombstone to hold it, so it is never aged out: only every peer holding it
@@ -87,14 +90,15 @@ export const compactJournal = async (
   db: LoremDB,
   now: () => number = () => Date.now(),
 ): Promise<JournalCompaction> => {
-  const retentionDays = await getJournalRetentionDays();
+  const retentionDays = await getJournalRetentionDaysFor(db);
   const peers = await activePeers(db);
   const retention = { retentionDays, now: now() };
 
   // Tombstones go first, and what survives them decides what the journal may
   // drop: a delete frame is released by its tombstone, never by the window.
   const tombstones = await db.syncTombstones.toArray();
-  const releasable = releasableTombstones(tombstones, peers);
+  const durable = hasAccountIdentityTable(db);
+  const releasable = durable ? [] : releasableTombstones(tombstones, peers);
   const released = new Set(releasable.map((tombstone) => String(tombstone.operationId)));
 
   // Only a row that decodes has an age and an order to judge. One that does not
@@ -110,6 +114,10 @@ export const compactJournal = async (
     ),
     keptUntilHeld: withdrawals.map(({ operationId }) => operationId),
   });
+
+  if (durable) {
+    return { operations: await compactCloudHistory(db, frames, compactable), tombstones: 0 };
+  }
 
   // One transaction for both halves: a tombstone released without its frame
   // leaves a deletion no rebuild can serve, and a frame dropped without its

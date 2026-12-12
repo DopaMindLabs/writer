@@ -97,7 +97,7 @@ export const admittedFrame = async (options: {
 };
 
 /** Whether an inbox entry records this frame's operation, author, entity, scope and time. */
-const recordsFrame = (entry: SyncInboxEntry, frame: EncryptedSyncFrame): boolean =>
+export const recordsFrame = (entry: SyncInboxEntry, frame: EncryptedSyncFrame): boolean =>
   String(entry.operationId) === String(frame.operationId) &&
   String(entry.deviceId) === String(frame.deviceId) &&
   entry.entityTable === frame.entityTable &&
