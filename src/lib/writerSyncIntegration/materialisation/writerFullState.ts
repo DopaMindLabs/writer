@@ -4,6 +4,7 @@ import type { EncryptedSyncFrame } from 'writer-sync/operations';
 import type { LoremDB } from '@/db/LoremDB';
 import type { SyncAttachmentChunk } from '@/db/schema';
 import { journalledTables } from '@/lib/writerSyncIntegration/writerTablePolicy';
+import { keyIdOf } from '@/lib/cloud/crypto/envelope';
 import { readableFrames } from './frameAdmission';
 import { isJournalledRow, type JournalledRow } from './journalledRow';
 import { owedWithdrawals } from './owedWithdrawals';
@@ -60,6 +61,7 @@ interface ScopeFramesOptions {
 
 interface ScopeFrames {
   frames: EncryptedSyncFrame[];
+  originals: EncryptedSyncFrame[];
   chunks: SyncAttachmentChunk[];
 }
 
@@ -72,7 +74,17 @@ const framesForRows = async ({
 }: ScopeFramesOptions): Promise<ScopeFrames> => {
   const frames: EncryptedSyncFrame[] = [];
   const chunks: SyncAttachmentChunk[] = [];
-  for (const row of rows) {
+  const originals: EncryptedSyncFrame[] = [];
+  const sources = await db.syncSourceFrames.bulkGet(rows.map((row) => [entityTable, row.id]));
+  for (const [index, row] of rows.entries()) {
+    // Re-signing a peer's put here would give its operation a different
+    // tie-breaker. Relay exactly what the original author signed.
+    const source = sources[index];
+    if (source?.operationId === row.mutationId && source.accessScopeId === row.accessScopeId &&
+        source.keyId === keyIdOf(ring)) {
+      originals.push(source);
+      continue;
+    }
     const prepared = await prepareFramePayload({ entityTable, row, ring, rebuildFrom: db });
     frames.push(
       await makePutFrame({
@@ -84,7 +96,7 @@ const framesForRows = async ({
     );
     chunks.push(...prepared.chunks);
   }
-  return { frames, chunks };
+  return { frames, chunks, originals };
 };
 
 /** A tombstone whose signed delete frame the journal no longer holds. */
@@ -136,6 +148,7 @@ export const createWriterFullState =
     if (!resolver.hasAnyKey()) return [];
     const { deviceId, privateKey } = await identity();
     const built: EncryptedSyncFrame[] = [];
+    const originals: EncryptedSyncFrame[] = [];
     const chunks: SyncAttachmentChunk[] = [];
 
     for (const entityTable of journalledTables()) {
@@ -159,6 +172,7 @@ export const createWriterFullState =
         rows,
       });
       built.push(...prepared.frames);
+      originals.push(...prepared.originals);
       chunks.push(...prepared.chunks);
     }
 
@@ -166,5 +180,5 @@ export const createWriterFullState =
     if (chunks.length > 0) await db.syncAttachmentChunks.bulkPut(chunks);
     // Deletions travel beside the rows that survive, and a scope whose rows
     // were all deleted answers with deletions alone rather than with nothing.
-    return [...signed, ...(await retainedDeletes(db, accessScopeId))];
+    return [...signed, ...originals, ...(await retainedDeletes(db, accessScopeId))];
   };

@@ -1,7 +1,6 @@
 import { operationReceipt } from './operationReceipt';
 import type { LoremDB } from '@/db/LoremDB';
 import type { SyncKeyRing } from 'writer-sync/crypto';
-import { openOperationPayload } from 'writer-sync/crypto';
 import { assertAcceptableRemoteTime, compareTimestamps } from 'writer-sync/core';
 import { compareOperations, supersedes } from 'writer-sync/operations';
 import { verifyFrame } from 'writer-sync/operations';
@@ -10,7 +9,7 @@ import type { EncryptedSyncFrame, SyncTombstone } from 'writer-sync/operations';
 import { writerClock } from '@/lib/writerSyncIntegration/writerLogicalClock';
 import { chunkedBlobFieldFor } from '@/lib/writerSyncIntegration/writerTablePolicy';
 import { materialiseAttachmentFrame } from './attachmentFrameMaterialiser';
-import { hasLogicalTime } from './journalledRow';
+import { hasLogicalTime, openJournalledPut } from './journalledRow';
 import { tombstoneOf } from './tombstone';
 import {
   admittedFrame,
@@ -62,6 +61,7 @@ const pendingWinner = async (
   db: LoremDB,
   frame: EncryptedSyncFrame,
   verifySignature: FrameVerifier,
+  ring: SyncKeyRing,
 ): Promise<EncryptedSyncFrame | undefined> => {
   if (!chunkedBlobFieldFor(frame.entityTable)) return undefined;
   const rows = await db.syncOperations.where('[entityTable+entityId]')
@@ -70,7 +70,13 @@ const pendingWinner = async (
     if (compareOperations(candidate, frame) <= 0) break;
     if (candidate.kind !== 'put') continue;
     const verified = await admittedFrame({ db, candidate, verifySignature });
-    if (verified) return verified;
+    if (!verified) continue;
+    try {
+      await openJournalledPut(ring, verified);
+      return verified;
+    } catch {
+      // An inconsistent or unreadable put cannot supersede a usable image.
+    }
   }
   return undefined;
 };
@@ -107,6 +113,7 @@ const applyDelete = async (options: ConflictContext): Promise<MaterialiseResult>
     await db.syncTombstones.put(tombstone);
   }
   await table.delete(frame.entityId);
+  await db.syncSourceFrames.delete([frame.entityTable, frame.entityId]);
   return 'applied';
 };
 
@@ -154,6 +161,7 @@ const applyPut = async (options: ConflictContext & {
     await db.syncTombstones.delete([frame.entityTable, frame.entityId]);
   }
   await table.put(row);
+  await db.syncSourceFrames.put(frame);
   return 'applied';
 };
 
@@ -186,7 +194,7 @@ const commitFrame = (options: ConflictContext & {
   const { db, frame, table } = options;
   return db.transaction(
     'rw',
-    [table, db.syncOperations, db.syncInbox, db.syncTombstones],
+    [table, db.syncOperations, db.syncInbox, db.syncTombstones, db.syncSourceFrames],
     async () => {
       const prior = await db.syncInbox.get(String(frame.operationId));
       if (prior) return prior.result;
@@ -245,9 +253,9 @@ export const applyInboundFrame = async (options: {
   // rejected it stood still.
   assertAcceptableRemoteTime(frame.logicalAt, options.now ?? (() => Date.now()));
   const opened =
-    frame.kind === 'put' ? await openOperationPayload(ring, frame, frame.payload) : null;
+    frame.kind === 'put' ? await openJournalledPut(ring, frame) : null;
 
-  const pending = await pendingWinner(db, frame, options.verifySignature);
+  const pending = await pendingWinner(db, frame, options.verifySignature, ring);
   const commit = async (skipLosing: boolean): Promise<MaterialiseResult> =>
     commitFrame({
       db, frame, table, pending,

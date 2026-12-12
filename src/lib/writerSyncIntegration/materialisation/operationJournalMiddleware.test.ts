@@ -137,6 +137,7 @@ describe('operation journal middleware', () => {
       const frame = await makePutFrame({ ring, deviceId: DEVICE_REMOTE, entityTable: 'notes', row });
       await applyInboundFrame({ db: receivingTab, frame, ring, verifySignature: acceptAnyAuthor });
       await receivingTab.syncOperations.clear();
+      expect(await db.syncSourceFrames.get(['notes', row.id])).toEqual(frame);
 
       // The editing tab has its own wall clock and has not seen a notification.
       const mutationId = asOperationId('sibling-edit');
@@ -145,6 +146,7 @@ describe('operation journal middleware', () => {
       });
       const edit = await db.syncOperations.get(mutationId);
       if (!edit) throw new Error('missing sibling edit');
+      expect(await db.syncSourceFrames.get(['notes', row.id])).toBeUndefined();
       expect(compareTimestamps(edit.logicalAt, ahead)).toBeGreaterThan(0);
       expect((await db.notes.get(row.id))?.logicalUpdatedAt).toEqual(edit.logicalAt);
       expect(await openOperationPayload(ring, edit, edit.payload)).toMatchObject({

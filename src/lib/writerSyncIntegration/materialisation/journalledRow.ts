@@ -1,3 +1,7 @@
+import { invariant } from '@/lib/invariant';
+import { compareTimestamps } from 'writer-sync/core';
+import { openOperationPayload, type SyncKeyRing } from 'writer-sync/crypto';
+import type { EncryptedSyncFrame } from 'writer-sync/operations';
 import type { HybridLogicalTimestamp, ReplicatedEntityMetadata } from 'writer-sync/core';
 
 /**
@@ -42,3 +46,18 @@ export const isJournalledRow = (row: UnknownRow): row is JournalledRow =>
   typeof row.updatedBy === 'string' &&
   typeof row.mutationId === 'string' &&
   isTimestamp(row.logicalUpdatedAt);
+
+/** The materialised row must describe exactly the operation we admitted. */
+export const openJournalledPut = async (
+  ring: SyncKeyRing,
+  frame: EncryptedSyncFrame,
+): Promise<JournalledRow> => {
+  const row = await openOperationPayload(ring, frame, frame.payload);
+  invariant(
+    isJournalledRow(row) && row.id === frame.entityId &&
+    row.accessScopeId === frame.accessScopeId && row.mutationId === frame.operationId &&
+    compareTimestamps(row.logicalUpdatedAt, frame.logicalAt) === 0,
+    'decrypted metadata differs from the signed operation',
+  );
+  return row;
+};

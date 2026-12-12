@@ -4,7 +4,8 @@ import {
   CATCH_UP_PROTOCOL_VERSION,
   decodeCatchUpMessage,
   encodeCatchUpMessage,
-  fitsMessageBudget,
+  MAX_FRAMES_PER_MESSAGE,
+  packFrames,
   type AttachmentTransfer,
   type CatchUpMessage,
   type EncryptedSyncFrame,
@@ -38,9 +39,6 @@ import { peerSessions } from './peerSessionRegistry';
  * connection restating what both ends already hold.
  */
 
-/** One channel per scope, named for what it carries. */
-const OPERATIONS_CHANNEL = 'operations';
-
 const afterCurrentTransaction = (): Promise<void> => {
   const transaction = Dexie.currentTransaction;
   if (!transaction.active) return Promise.resolve();
@@ -73,7 +71,7 @@ export interface LivePeerSyncOptions {
  */
 interface LiveLink {
   transport: SyncTransport;
-  attachments: AttachmentTransfer;
+  write: (bytes: Uint8Array) => Promise<void>;
   offerAttachment: (attachmentId: string) => Promise<void>;
   close: () => void;
 }
@@ -151,6 +149,22 @@ const receiveLiveMessage = async (options: {
   }
 };
 
+/**
+ * Share one queue across live frames, attachment offers and chunks. Concurrent
+ * waiters could otherwise all wake up on the same low-buffer notification.
+ */
+const orderedWriter = (transport: SyncTransport) => {
+  let tail = Promise.resolve();
+  return (bytes: Uint8Array): Promise<void> => {
+    const written = tail.then(async () => {
+      if (transport.sendWhenReady) await transport.sendWhenReady(bytes);
+      else transport.send(bytes);
+    });
+    tail = written.catch(() => undefined);
+    return written;
+  };
+};
+
 const openLiveLink = async (options: {
   db: LoremDB;
   accessScopeId: AccessScopeId;
@@ -159,18 +173,15 @@ const openLiveLink = async (options: {
   const { db, accessScopeId } = options;
   const transport = await options.createTransport();
   const store = createAttachmentChunkStore(db, { accessScopeId });
-  const send = (message: CatchUpMessage): void => {
-    transport.send(encodeCatchUpMessage(message));
-  };
-  const sendWhenReady = transport.sendWhenReady?.bind(transport);
+  const write = orderedWriter(transport);
+  const sendWhenReady = (message: CatchUpMessage) => write(encodeCatchUpMessage(message));
   const attachments = store.create({
-    send,
-    // The live link writes one frame at a time as rows are journalled; serving
-    // a page of chunks over it still waits on the bearer.
-    sendWhenReady:
-      sendWhenReady === undefined
-        ? undefined
-        : (message) => sendWhenReady(encodeCatchUpMessage(message)),
+    send: (message) => {
+      void sendWhenReady(message).catch((error: unknown) => {
+        appLogger.warn('sending a live attachment message failed', error);
+      });
+    },
+    sendWhenReady,
   });
   const off = transport.onMessage((bytes) => {
     void receiveLiveMessage({ db, accessScopeId, transport, attachments, bytes })
@@ -180,7 +191,7 @@ const openLiveLink = async (options: {
   });
   return {
     transport,
-    attachments,
+    write,
     offerAttachment: async (attachmentId) => {
       // Only this attachment's manifest. Manifesting the whole scope would let
       // one partial or poisoned attachment block every offer in it — and its
@@ -209,7 +220,7 @@ const openLiveLink = async (options: {
 const observeLocalFrames = (
   options: LivePeerSyncOptions,
   hasPeer: () => boolean,
-  send: (frame: EncryptedSyncFrame) => Promise<void>,
+  send: (scope: AccessScopeId, frames: EncryptedSyncFrame[]) => Promise<void>,
 ): (() => void) => {
   const { db } = options;
   let active = true;
@@ -220,27 +231,43 @@ const observeLocalFrames = (
     appLogger.warn('sending a frame to a peer failed', error);
   };
 
-  const forward = async (frame: EncryptedSyncFrame, local: boolean): Promise<void> => {
+  const forward = async (rows: readonly (EncryptedSyncFrame | undefined)[], local: boolean): Promise<void> => {
     const here = await options.deviceId();
-    if (!active || String(frame.deviceId) !== here) return;
-    if (local) channel?.postMessage(String(frame.operationId));
-    await send(frame);
+    if (!active) return;
+    const groups = new Map<AccessScopeId, EncryptedSyncFrame[]>();
+    for (const frame of rows) {
+      if (!frame || String(frame.deviceId) !== here) continue;
+      const group = groups.get(frame.accessScopeId) ?? [];
+      group.push(frame);
+      groups.set(frame.accessScopeId, group);
+    }
+    for (const [scope, frames] of groups) {
+      if (local) channel?.postMessage(frames.map((frame) => String(frame.operationId)));
+      if (hasPeer()) void send(scope, frames).catch(reportFailure);
+    }
   };
 
   if (channel) {
     channel.onmessage = ({ data }: MessageEvent<unknown>) => {
-      if (typeof data !== 'string' || !hasPeer()) return;
-      void db.syncOperations.get(data).then(async (frame) => {
-        if (frame) await forward(frame, false);
-      }).catch(reportFailure);
+      if (!hasPeer() || !Array.isArray(data) || !data.every((id) => typeof id === 'string')) return;
+      void db.syncOperations.bulkGet(data).then((rows) => forward(rows, false)).catch(reportFailure);
     };
   }
 
+  // Dexie runs independent completion handlers in reverse order. Collect
+  // creating hooks in write order and forward once per committed transaction.
+  const commits = new WeakMap<object, EncryptedSyncFrame[]>();
   const onCreated = (_key: unknown, frame: EncryptedSyncFrame): void => {
-    // Capture the active transaction synchronously. An aborted operation must
-    // reach neither a sibling tab nor the peer.
+    const transaction = Dexie.currentTransaction;
+    const batch = commits.get(transaction);
+    if (batch) {
+      batch.push(frame);
+      return;
+    }
+    const frames = [frame];
+    commits.set(transaction, frames);
     void afterCurrentTransaction()
-      .then(() => forward(frame, true), () => undefined)
+      .then(() => forward(frames, true), () => undefined)
       .catch(reportFailure);
   };
   db.syncOperations.hook('creating', onCreated);
@@ -260,45 +287,41 @@ export const startLivePeerSync = (options: LivePeerSyncOptions): (() => void) =>
     openLiveLink({
       db,
       accessScopeId,
-      createTransport: () =>
+      createTransport: async () =>
         realtime.createTransport({
           accessScopeId,
-          channelId: OPERATIONS_CHANNEL,
+          // A separate physical channel per direction keeps the attachment
+          // cursor private to this sender, even for simultaneous first edits.
+          channelId: 'live-' + await options.deviceId(),
         }),
     }),
   );
 
   const hasPeer = options.hasPeer ?? (() => peerSessions.peers().length > 0);
 
-  const send = async (frame: EncryptedSyncFrame): Promise<void> => {
-    // Nothing to send to. Asking for a link would park this continuation on a
-    // peer that may never arrive, holding the frame's ciphertext for as long as
-    // the page lives — one per save, on a device that is cloud-only or simply
-    // alone. The frame is journalled either way, and catch-up carries it to
-    // whoever connects next.
-    if (!hasPeer()) return;
-    const link = await links.for(frame.accessScopeId);
-    const bytes = encodeCatchUpMessage({
-      v: CATCH_UP_PROTOCOL_VERSION,
-      kind: 'frames',
-      frames: [frame],
-      final: true,
+  const send = async (scope: AccessScopeId, frames: EncryptedSyncFrame[]): Promise<void> => {
+    const link = await links.for(scope);
+    const { batches, oversized } = packFrames({
+      frames, maxBytes: link.transport.maxMessageBytes, maxFrames: MAX_FRAMES_PER_MESSAGE,
     });
-    // A frame the bearer cannot carry is skipped with its name in the log, not
-    // thrown at the transport: catch-up meets the same ceiling, so this frame
-    // does not cross the peer link at all until it is thinned.
-    if (!fitsMessageBudget(bytes.byteLength, link.transport.maxMessageBytes)) {
+    for (const frame of oversized) {
       appLogger.warn('live frame exceeds the transport ceiling, not sent', {
         operationId: String(frame.operationId),
-        byteLength: bytes.byteLength,
+        byteLength: encodeCatchUpMessage({
+          v: CATCH_UP_PROTOCOL_VERSION, kind: 'frames', frames: [frame], final: true,
+        }).byteLength,
       });
-      return;
     }
-    link.transport.send(bytes);
-    // A deletion names no content, and a scope move's withdrawal must not carry
-    // the attachment it moved away over the scope it left.
-    if (frame.entityTable === 'noteAttachments' && frame.kind === 'put') {
-      await Dexie.ignoreTransaction(() => link.offerAttachment(frame.entityId));
+    for (const batch of batches) {
+      if (!batch.length) continue;
+      await link.write(encodeCatchUpMessage({
+        v: CATCH_UP_PROTOCOL_VERSION, kind: 'frames', frames: batch, final: true,
+      }));
+      for (const frame of batch) {
+        if (frame.entityTable === 'noteAttachments' && frame.kind === 'put') {
+          await Dexie.ignoreTransaction(() => link.offerAttachment(frame.entityId));
+        }
+      }
     }
   };
 

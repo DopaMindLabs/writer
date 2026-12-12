@@ -299,12 +299,18 @@ const commitTrust = async (
 /** Adopts peer-opened scope channels after trust has been committed. */
 const listenForScopeChannels = (
   peer: AdoptedPeer,
-  exchangeOver: (channel: DataChannelLike) => void,
+  exchangeOver: (channel: DataChannelLike, live?: boolean) => void,
 ): void => {
   peer.session.onAnyChannel((channel) => {
     if (channel.label === CONTROL_CHANNEL) return;
+    // onAnyChannel announces locally opened channels too. Their attachment
+    // catalogue already belongs to livePeerSync. Only receive on the reverse
+    // direction, and leave the manifest exchange on the control channel.
+    const purpose = channel.label.slice(channel.label.lastIndexOf('/') + 1);
+    const live = purpose.startsWith('live-');
+    if (live && purpose !== 'live-' + String(peer.deviceId)) return;
     whenOpen(channel, () => {
-      exchangeOver(channel);
+      exchangeOver(channel, live);
     });
   });
 };
@@ -334,10 +340,11 @@ interface PeerRuntime {
 
 const exchangeOverFor =
   (runtime: PeerRuntime, peer: AdoptedPeer) =>
-  (channel: DataChannelLike): void => {
+  (channel: DataChannelLike, live = false): void => {
     const { db, registry, retentionDays, exchanges } = runtime;
     exchanges.add(
       startCatchUpSession({
+        receiveOnly: live,
         transport: createWebRtcTransport(channel),
         ports: catchUpPorts({ db, peer, registry, retentionDays }),
         onError: (error: unknown) => {

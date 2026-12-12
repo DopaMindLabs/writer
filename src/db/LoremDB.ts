@@ -65,6 +65,8 @@ export class LoremDB extends Dexie {
   docInspectorConfigs!: Table<DocInspectorConfig, string>;
   /** The append-only operation journal — immutable encrypted frames. */
   syncOperations!: Table<EncryptedSyncFrame, string>;
+  /** One signed inbound winner per entity, independent of transport history. */
+  syncSourceFrames!: Table<EncryptedSyncFrame, [string, string]>;
   /** Bounded pieces of already-sealed attachment ciphertext. */
   syncAttachmentChunks!: Table<SyncAttachmentChunk, [string, number]>;
   /** Accepted operation ids and their materialisation result. */

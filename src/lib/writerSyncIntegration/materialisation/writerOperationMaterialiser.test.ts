@@ -17,12 +17,16 @@ import {
 } from 'writer-sync/core';
 import { newEntityMetadata } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import {
+  generateDeviceIdentity,
+  sealOperationPayload,
+  verifyFrameSignature,
   fromBase64,
   toBase64,
   type SyncKeyRing,
 } from 'writer-sync/crypto';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';
 import {
+  hashPayload,
   ChunkIntegrityError,
   FramePayloadMismatchError,
   TRANSFER_CHUNK_BYTES,
@@ -34,6 +38,7 @@ import {
 } from './frameAdmission';
 import { createWriterFrameVerifier } from './writerFrameVerifier';
 import {
+  signAuthoredFrames,
   journalledDelete,
   journalledPut,
   makeDeleteFrame,
@@ -150,6 +155,30 @@ afterEach(async () => {
 });
 
 describe('two-database operation convergence (hermetic)', () => {
+  it('rejects a signed row inconsistent with its routing or logical time before any write', async () => {
+    const keys = await generateDeviceIdentity();
+    const row = note();
+    const header = await makePutFrame({ ring, deviceId: DEVICE_A, entityTable: 'notes', row });
+    const verifySignature = (frame: EncryptedSyncFrame) => verifyFrameSignature(keys.publicKey, frame);
+    for (const mismatch of [
+      { logicalUpdatedAt: { millis: Date.now() + MAX_OBSERVED_DRIFT_MILLIS + 1, counter: 0 } },
+      { logicalUpdatedAt: { ...header.logicalAt, counter: 1 } },
+      { id: 'another' }, { accessScopeId: 'other' }, { mutationId: 'other' },
+    ]) {
+      const payload = await sealOperationPayload(ring, header, { ...row, ...mismatch });
+      const [frame] = await signAuthoredFrames(keys.privateKey, [{
+        ...header, payload, payloadHash: await hashPayload(payload),
+      }]);
+      expect(await verifySignature(frame)).toBe(true);
+      await expect(applyInboundFrame({ db: dbB, frame, ring, verifySignature })).rejects.toThrow(/metadata/);
+    }
+    expect(await dbB.notes.count()).toBe(0);
+    expect(await dbB.syncInbox.count()).toBe(0);
+    expect(await dbB.syncOperations.count()).toBe(0);
+    const [frame] = await signAuthoredFrames(keys.privateKey, [header]);
+    expect(await applyInboundFrame({ db: dbB, frame, ring, verifySignature })).toBe('applied');
+  });
+
   it('converges a put across databases and applies it at most once', async () => {
     const row = note();
     await journalledPut({ db: dbA, ring, deviceId: DEVICE_A, entityTable: 'notes', row });
@@ -228,6 +257,8 @@ describe('two-database operation convergence (hermetic)', () => {
     });
     await shipAll(dbA, dbB);
     expect(await dbB.notes.get('n1')).toBeUndefined();
+
+    expect(await dbB.syncSourceFrames.get(['notes', 'n1'])).toBeUndefined();
 
     // A stale put (older logical time than the delete) arrives late through
     // another provider — it must not resurrect the note on either side.

@@ -339,6 +339,7 @@ const removeRetiredContent = async (db: LoremDB, keyId: string): Promise<void> =
   const operations = await db.syncOperations.where('keyId').equals(keyId).primaryKeys();
   const chunks = await db.syncAttachmentChunks.where('keyId').equals(keyId).primaryKeys();
   await db.syncOperations.bulkDelete(operations);
+  await db.syncSourceFrames.where('keyId').equals(keyId).delete();
   await db.syncAttachmentChunks.bulkDelete(chunks);
   await db.syncPendingHistory.filter((frame) => frame.keyId === keyId).delete();
   // Cursor filters see the stored envelope, as in sealExistingRows. Leave
@@ -362,7 +363,7 @@ export const eraseSyncedContent = async (
   // cannot author new delete frames under the replacement key.
   const replaced = await db.transaction('rw', [
     db.cloudCrypto, db.syncOperations, db.syncAttachmentChunks, db.syncPendingHistory,
-    db.syncInbox, ...CONTENT_TABLES.map((table) => db.table(table)),
+    db.syncInbox, db.syncSourceFrames, ...CONTENT_TABLES.map((table) => db.table(table)),
   ], async () => {
     const existing = await db.cloudCrypto.get(ESCROW_ID);
     if (!existing && !pending) return false;

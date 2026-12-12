@@ -55,6 +55,7 @@ describe('LoremDB schema', () => {
         'syncProviderBindings',
         'syncPendingHistory',
         'syncScopeRebindings',
+        'syncSourceFrames',
         'syncTombstones',
         'syncs',
         'syncConfigs',

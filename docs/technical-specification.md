@@ -798,16 +798,17 @@ wired into the app.
   verifies and opens into the domain `Blob`. Dexie Cloud replicates the same
   bounded ciphertext as `syncAttachmentChunks` rows, so cloud and WebRTC carry
   one provider-neutral thin-frame contract.
-- **Rebuilding a scope.** A request with no starting point, or one reaching
-  behind this device's compaction cutoff, cannot be answered from history — the
-  frames are gone — so the scope is described as it stands now: one freshly
-  signed `put` frame per journalled row, indistinguishable from a journalled
-  frame, so the receiver needs no second way to apply it, plus the scope's
-  retained deletions as the frames their authors signed rather than replacements
-  minted here. Absence describes nothing, so a scope whose every row was deleted
-  answers with deletions rather than with silence. This is not the backup path,
-  which exports a snapshot for a human. A scope this device holds no key for is
-  not rebuilt: one it cannot seal for is one it cannot serve.
+- **Rebuilding a scope.** A new or returning peer can request current rows and
+  retained deletions when the journal has been compacted. Each received row's
+  entity ID, scope, mutation ID and logical timestamp must agree with the signed
+  operation before the row can be saved or acknowledged in the local inbox.
+  The local `syncSourceFrames` table keeps the signed winning put for a received
+  row. Rebuilding sends that original frame so the same device wins a tie on
+  every route. The receiving peer independently verifies the author. A local
+  edit or deletion retires the saved frame. Account reset removes any saved
+  frames under the retired key. Locally authored rows can be signed again here.
+  The sender includes retained deletions even if no live rows remain. It skips
+  scopes whose key it lacks.
 - **Root-secret handover.** A device paired for the first time holds no key
   material, so it could decrypt nothing it was sent. After confirmation — never
   on connectivity alone — each device announces whether it holds a root, and the
@@ -925,13 +926,12 @@ wired into the app.
   it already shows what it typed. Convergence remains whole-document
   last-writer-wins; merging concurrent edits needs the CRDT itself to cross the
   peer link, which is still not wired.
-  A device accepts any channel its peer opens, which is how it receives work in a
-  scope it never writes to and so never asks for a channel for. Both directions
-  are covered by `pair-sync.spec.ts`. A transport is made once per scope and
-  kept, so it is only ever written to while it can carry something: a frame
-  journalled before the channel has finished connecting waits for it to open, and
-  a bearer that goes away is given up rather than written into — the channel
-  leaves its session, the link is dropped, and the next frame opens a fresh one.
+  Each direction uses a separate live channel per scope. The control channel
+  exchanges catch-up manifests. Each live sender owns its image catalogue and
+  cursor. Edits from one transaction travel together in commit order, split
+  into batches under the message size and count limits. Frames, offers and
+  chunks wait in turn for capacity on that channel. If the connection drops,
+  the next write opens a fresh link.
   Pairing a device again replaces whatever session was registered for it, which
   is what lets a device carry live work again after a connection dropped. A frame
   that misses the peer either way stays journalled, and catch-up carries it.

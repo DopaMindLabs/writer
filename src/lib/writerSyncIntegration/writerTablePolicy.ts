@@ -139,6 +139,7 @@ export const WRITER_TABLE_POLICIES: readonly WriterTablePolicy[] = [
     operationJournal: false,
   },
   localOnly('syncInbox'),
+  localOnly('syncSourceFrames'),
   localOnly('syncTombstones'),
   localOnly('syncProviderBindings'),
   localOnly('syncScopeRebindings'),

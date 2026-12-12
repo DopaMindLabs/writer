@@ -111,20 +111,23 @@ const writesOver = (transport: SyncTransport): Pick<CatchUpPorts, 'send' | 'send
   };
 };
 
+const exchangeOn = (transport: SyncTransport, ports: Omit<CatchUpPorts, 'send'>) =>
+  createCatchUpExchange({
+    ...ports,
+    maxMessageBytes: transport.maxMessageBytes,
+    ...writesOver(transport),
+  });
+
 export const startCatchUpSession = (options: {
   transport: SyncTransport;
+  /** A live sender owns the only catalogue on this directional channel. */
+  receiveOnly?: boolean;
   ports: Omit<CatchUpPorts, 'send'>;
   onError?: (error: unknown) => void;
 }): CatchUpSession => {
   const { transport, ports, onError } = options;
 
-  const exchange = createCatchUpExchange({
-    ...ports,
-    // The bearer's ceiling travels with its send: replies are packed against
-    // the same budget the transport will enforce.
-    maxMessageBytes: transport.maxMessageBytes,
-    ...writesOver(transport),
-  });
+  const exchange = exchangeOn(transport, ports);
 
   const report = (error: unknown): void => {
     onError?.(error);
@@ -167,7 +170,9 @@ export const startCatchUpSession = (options: {
         // after the session ended would run it against state that a failure
         // left half-updated, or against a transport that is already gone.
         if (stopped) return;
-        await exchange.receive(decodeCatchUpMessage(owned));
+        const message = decodeCatchUpMessage(owned);
+        if (options.receiveOnly && (message.kind === 'manifest' || message.kind === 'request')) return;
+        await exchange.receive(message);
       })
       .catch((error: unknown) => {
         // A peer whose session has failed is told by the connection going away
@@ -191,7 +196,7 @@ export const startCatchUpSession = (options: {
 
   return {
     exchange,
-    opened: exchange.start().catch(report),
+    opened: options.receiveOnly ? Promise.resolve() : exchange.start().catch(report),
     stop,
   };
 };

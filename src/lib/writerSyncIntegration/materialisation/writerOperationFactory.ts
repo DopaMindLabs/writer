@@ -125,11 +125,13 @@ export const journalledPut = async (
       options.db.table(options.entityTable),
       options.db.syncOperations,
       options.db.syncInbox,
+      options.db.syncSourceFrames,
       options.db.syncTombstones,
     ],
     async () => {
       await options.db.table(options.entityTable).put(options.row);
       await options.db.syncOperations.put(frame);
+      await options.db.syncSourceFrames.delete([frame.entityTable, frame.entityId]);
       await options.db.syncInbox.put(operationReceipt(frame, 'applied'));
       // Writing the row again contradicts the deletion this device recorded for
       // it; leaving the tombstone would have the rebuild describe both.
@@ -155,11 +157,13 @@ export const journalledDelete = async (
       options.db.table(options.entityTable),
       options.db.syncOperations,
       options.db.syncInbox,
+      options.db.syncSourceFrames,
       options.db.syncTombstones,
     ],
     async () => {
       await options.db.table(options.entityTable).delete(options.entityId);
       await options.db.syncOperations.put(frame);
+      await options.db.syncSourceFrames.delete([frame.entityTable, frame.entityId]);
       await options.db.syncInbox.put(operationReceipt(frame, 'applied'));
       await options.db.syncTombstones.put(tombstoneOf(frame));
     },
