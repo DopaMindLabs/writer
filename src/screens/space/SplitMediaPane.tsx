@@ -27,7 +27,7 @@ export const SplitMediaPane = ({
   onBackToLibrary,
 }: SplitMediaPaneProps) => {
   const { t } = useTranslation('screens');
-  const item = useMediaItem(mediaId);
+  const item = useMediaItem(mediaId, spaceId);
   const view = usePdfViewport();
   const loadedMediaId = item?.id;
 

@@ -43,7 +43,6 @@ export const PdfReaderToggle = ({
           field === 'thumbs' ? { thumbs: !value } : { railHidden: !value },
         );
       }}
-      className="hidden md:inline-flex"
     />
   );
 };

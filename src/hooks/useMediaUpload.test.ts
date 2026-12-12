@@ -61,6 +61,8 @@ describe('useMediaUpload', () => {
     });
     expect(result.current.rejected).toEqual([]);
     expect(result.current.busy).toBe(false);
+    expect(getDocument).toHaveBeenCalledTimes(1);
+    expect((await db.media.toArray())[0].pageCount).toBe(2);
   });
 
   it('collects a rejection message for a non-pdf and adds nothing', async () => {

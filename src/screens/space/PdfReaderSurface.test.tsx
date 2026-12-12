@@ -1,10 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 vi.mock('@/lib/pdf/pdfAdapter', async () => {
   const React = await import('react');
   return {
-    pdfjs: { GlobalWorkerOptions: { workerSrc: '' } },
+    pdfjs: {
+      GlobalWorkerOptions: { workerSrc: '' },
+      getDocument: () => ({ promise: Promise.resolve({ numPages: 1 }), destroy: async () => undefined }),
+    },
     Document: ({
       file,
       onLoadSuccess,
@@ -74,6 +78,15 @@ beforeEach(async () => {
 });
 
 describe('PdfReaderSurface', () => {
+  it('reports a failed filing without leaving the reader or creating a broken card', async () => {
+    renderWithProviders(<PdfReaderSurface spaceId="s1" item={item} view={viewWith(2)} />);
+    await userEvent.click(screen.getByTestId('pdf-rail-overflow'));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Add to BrainSpace' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not add this PDF to BrainSpace');
+    expect(await db.notes.count()).toBe(0);
+    expect(screen.getByTestId('pdf-viewer')).toBeVisible();
+  });
+
   it('renders the viewer, the pager and the rail by default', async () => {
     renderWithProviders(<PdfReaderSurface spaceId="s1" item={item} view={viewWith(2)} />);
     expect(await screen.findByTestId('fake-page')).toBeInTheDocument();

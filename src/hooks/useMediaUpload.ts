@@ -41,7 +41,9 @@ export const useMediaUpload = (
                 failures.push(t(`mediaLibrary.upload.reason.${result.reason}`, { name: file.name }));
                 continue;
               }
-              item = await addMediaItem({ spaceId, name: file.name, blob: file });
+              item = await addMediaItem({
+                spaceId, name: file.name, blob: file, pageCount: result.pageCount,
+              });
             } catch {
               failures.push(t('mediaLibrary.upload.reason.failed', { name: file.name }));
               continue;

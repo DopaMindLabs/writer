@@ -9,12 +9,8 @@ interface PdfPageColumnProps {
 }
 
 /**
- * The continuous page column: every page mounted top-to-bottom in one scroll
- * flow, so reading is a scroll rather than a page-at-a-time flip. Each page keeps
- * its own wrapper (`data-page-number`), text layer and overlay slot, so the
- * highlight layer projects per page and the scroll-sync observer can read which
- * page is in view. Composed from {@link PdfPageView} so a single page stays the
- * one unit that owns page geometry.
+ * Every page keeps a scroll target. PdfPageView mounts the canvas, text layer
+ * and annotations only when that target approaches the reader viewport.
  */
 export const PdfPageColumn = ({
   numPages,

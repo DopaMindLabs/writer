@@ -24,6 +24,7 @@ describe('PdfReaderToggle', () => {
       />,
     );
     const button = screen.getByTestId('pdf-thumbs-toggle');
+    expect(button).not.toHaveClass('hidden');
     expect(button).toHaveAttribute('aria-pressed', 'false');
     await userEvent.click(button);
     expect(button).toHaveAttribute('aria-pressed', 'true');
@@ -42,6 +43,7 @@ describe('PdfReaderToggle', () => {
       />,
     );
     const button = screen.getByTestId('pdf-rail-toggle');
+    expect(button).not.toHaveClass('hidden');
     // Default railHidden=false → the rail is shown → pressed.
     expect(button).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(button);

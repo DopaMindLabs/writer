@@ -25,16 +25,11 @@ const pageElement = (
 ): HTMLElement | null =>
   root?.querySelector<HTMLElement>(`[data-page-number="${String(page)}"]`) ?? null;
 
-/**
- * The page occupying the viewport's vertical midpoint — the one being read. The
- * topmost page whose top has scrolled above the midpoint wins, which agrees with
- * a jump (scrolling a page to the top puts it across the midpoint) so explicit
- * navigation is never overridden by the observation it triggers.
- */
+/** Only the outer wrappers have offsets relative to the reader scroll box. */
 const activePageFrom = (root: HTMLElement): number => {
   const midpoint = root.scrollTop + root.clientHeight / 2;
   let active = 1;
-  for (const el of root.querySelectorAll<HTMLElement>('[data-page-number]')) {
+  for (const el of root.querySelectorAll<HTMLElement>('[data-testid="pdf-page"]')) {
     // A thumbnail jump aligns its target to the top even when several pages fit.
     if (Math.abs(el.offsetTop - root.scrollTop) <= 1) return Number(el.dataset.pageNumber);
     if (el.offsetTop <= midpoint) active = Number(el.dataset.pageNumber);
@@ -43,14 +38,46 @@ const activePageFrom = (root: HTMLElement): number => {
   return active;
 };
 
-/**
- * Two-way scroll ⇄ page sync for the continuous reader. A scroll listener reports
- * the page under the viewport midpoint as the active one (so the pager, crumb and
- * thumbnails follow the scroll), while `scrollToPage` drives the inverse — a
- * thumbnail click, pager tap or key jump scrolls that page into view. The
- * last-reported page is tracked so a scroll-driven change never re-triggers a
- * scroll, and the midpoint rule keeps the two directions in agreement.
- */
+/** The last few pages can share a destination when several fit at once. */
+const atDestination = (root: HTMLElement, target: HTMLElement): boolean => {
+  const top = Math.min(target.offsetTop, root.scrollHeight - root.clientHeight);
+  return Math.abs(root.scrollTop - top) <= 1;
+};
+
+const observeScroll = (
+  root: HTMLElement,
+  jump: RefObject<HTMLElement | null>,
+  report: (page: number) => void,
+) => {
+  let frame = 0;
+  const update = (settled: boolean) => {
+    if (jump.current) {
+      const reached = atDestination(root, jump.current);
+      if (!reached && !settled) return;
+      jump.current = null;
+      if (reached) return;
+    }
+    report(activePageFrom(root));
+  };
+  const onScroll = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => { update(false); });
+  };
+  const onScrollEnd = () => {
+    if (!jump.current) return;
+    cancelAnimationFrame(frame);
+    update(true);
+  };
+  root.addEventListener('scroll', onScroll, { passive: true });
+  root.addEventListener('scrollend', onScrollEnd);
+  return () => {
+    root.removeEventListener('scroll', onScroll);
+    root.removeEventListener('scrollend', onScrollEnd);
+    cancelAnimationFrame(frame);
+  };
+};
+
+/** Preserve explicit navigation through a smooth scroll, including a clamped end position. */
 export const usePdfScrollSync = ({
   scrollRef,
   numPages,
@@ -59,10 +86,15 @@ export const usePdfScrollSync = ({
   enabled,
 }: PdfScrollSyncInput): PdfScrollSync => {
   const lastReportedRef = useRef(page);
+  const jump = useRef<HTMLElement | null>(null);
 
   const scrollToPage = useCallback(
     (target: number) => {
-      pageElement(scrollRef.current, target)?.scrollIntoView({
+      const root = scrollRef.current;
+      const element = pageElement(root, target);
+      if (!root || !element) return;
+      jump.current = atDestination(root, element) ? null : element;
+      element.scrollIntoView({
         block: 'start',
         behavior: motionReduced() ? 'auto' : 'smooth',
       });
@@ -73,28 +105,14 @@ export const usePdfScrollSync = ({
   useEffect(() => {
     const root = scrollRef.current;
     if (!enabled || !root || numPages === 0) return;
-    let frame = 0;
-    const report = () => {
-      const active = activePageFrom(root);
+    return observeScroll(root, jump, (active) => {
       if (active !== lastReportedRef.current) {
         lastReportedRef.current = active;
         onPageChange?.(active);
       }
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(report);
-    };
-    root.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      root.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(frame);
-    };
+    });
   }, [enabled, numPages, scrollRef, onPageChange]);
 
-  // An external jump (thumbnail, pager, key) sets `page` to something the scroll
-  // has not settled on; scroll it into view. A scroll-driven change keeps `page`
-  // and `lastReported` in step, so this never fights the user's own scrolling.
   useEffect(() => {
     if (page === lastReportedRef.current) return;
     lastReportedRef.current = page;

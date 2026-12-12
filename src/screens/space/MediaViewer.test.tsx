@@ -95,6 +95,15 @@ describe('MediaViewerScreen', () => {
     expect(screen.queryByTestId('pdf-viewer')).not.toBeInTheDocument();
   });
 
+  it('does not open a PDF owned by another space', async () => {
+    await db.spaces.put(sampleSpace);
+    await db.media.put({ ...sampleMedia, spaceId: 'other' });
+    renderViewer('m1');
+    expect(await screen.findByTestId('media-viewer-missing')).toBeInTheDocument();
+    expect(screen.queryByText(sampleMedia.name)).not.toBeInTheDocument();
+    expect((await db.media.get('m1'))?.openedAt).toBeUndefined();
+  });
+
   it('redirects home when a route param is missing', () => {
     const { queryByTestId } = renderAtRoute(<MediaViewerScreen />, {
       path: '/library',

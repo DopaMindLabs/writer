@@ -17,13 +17,18 @@ beforeEach(() => {
 });
 
 describe('pdfWorker', () => {
-  it('pinned version matches the runtime pdfjs version', () => {
-    // Read the installed pdfjs-dist version directly rather than pdfjs.version,
-    // which is unreadable in jsdom. PA.1 asserts a single lockfile entry, so this
-    // is the version react-pdf resolves; a lone Dependabot bump fails here.
+  it('resolves the same pinned PDF.js build for React-PDF and the worker', () => {
     const req = createRequire(import.meta.url);
-    const pkg = req('pdfjs-dist/package.json') as { version: string };
-    expect(pkg.version).toBe(PINNED_PDFJS_VERSION);
+    const reader = createRequire(req.resolve('react-pdf'));
+    const manifest = 'pdfjs-dist/package.json';
+    expect(reader.resolve(manifest)).toBe(req.resolve(manifest));
+    expect(req(manifest)).toMatchObject({ version: PINNED_PDFJS_VERSION });
+  });
+
+  it('uses the bundled worker even when the adapter sets a different default', () => {
+    pdfjs.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.mjs';
+    ensurePdfWorker();
+    expect(pdfjs.GlobalWorkerOptions.workerSrc).toMatch(/\/pdf\.worker\.min\.mjs$/);
   });
 
   it('ensurePdfWorker sets a same-origin module worker url once', () => {

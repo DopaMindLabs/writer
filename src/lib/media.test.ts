@@ -70,15 +70,23 @@ describe('validatePdfFile', () => {
 
   it('accepts a valid pdf', async () => {
     mockPages(1);
-    expect(await validatePdfFile(pdfFile())).toEqual({ ok: true });
+    expect(await validatePdfFile(pdfFile())).toEqual({ ok: true, pageCount: 1 });
   });
 });
 
 describe('media facade', () => {
+  it('refuses an invalid page count before writing the file', async () => {
+    const item = { spaceId: 's1', name: 'empty.pdf', blob: pdfBlob(), pageCount: 0 };
+    await expect(addMediaItem(item)).rejects.toThrow('Invalid PDF page count');
+    expect(await db.media.count()).toBe(0);
+  });
+
   it('addMediaItem stores blob, size and page count', async () => {
     mockPages(4);
-    const blob = pdfBlob();
-    const item = await addMediaItem({ spaceId: 's1', name: 'Paper.pdf', blob });
+    const blob = pdfFile();
+    const result = await validatePdfFile(blob);
+    if (!result.ok) throw new Error('Expected a valid PDF');
+    const item = await addMediaItem({ spaceId: 's1', name: 'Paper.pdf', blob, pageCount: result.pageCount });
     expect(item.pageCount).toBe(4);
     expect(item.size).toBe(blob.size);
     expect(item.mime).toBe(PDF_MIME);
@@ -97,8 +105,7 @@ describe('media facade', () => {
   });
 
   it('deleteMediaCascade removes the item and highlights and detaches notes', async () => {
-    mockPages(1);
-    const item = await addMediaItem({ spaceId: 's1', name: 'a.pdf', blob: pdfBlob() });
+    const item = await addMediaItem({ spaceId: 's1', name: 'a.pdf', blob: pdfBlob(), pageCount: 1 });
     await db.pdfAnnotations.add({
       id: 'h1', mediaId: item.id, spaceId: 's1', kind: 'highlight', page: 1,
       rects: [{ x: 0, y: 0, w: 0.1, h: 0.1 }], quote: 'q', color: 'yellow',
@@ -120,8 +127,7 @@ describe('media facade', () => {
 
 describe('markMediaOpened', () => {
   it('stamps openedAt without touching updatedAt', async () => {
-    mockPages(2);
-    const item = await addMediaItem({ spaceId: 's1', name: 'a.pdf', blob: pdfBlob() });
+    const item = await addMediaItem({ spaceId: 's1', name: 'a.pdf', blob: pdfBlob(), pageCount: 2 });
     expect(item.openedAt).toBeUndefined();
 
     await markMediaOpened(item.id);

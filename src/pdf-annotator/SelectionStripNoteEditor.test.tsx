@@ -42,4 +42,13 @@ describe('SelectionStripNoteEditor', () => {
     );
     expect(screen.getByTestId('strip-note-input')).toHaveValue('prior note');
   });
+
+  it('lets Shift+Enter add a line break and ignores Enter during text composition', () => {
+    const onSave = vi.fn();
+    render(<SelectionStripNoteEditor {...base} onSave={onSave} onCancel={vi.fn()} />);
+    const field = screen.getByRole('textbox', { name: 'Add a note…' });
+    expect(fireEvent.keyDown(field, { key: 'Enter', shiftKey: true })).toBe(true);
+    expect(fireEvent.keyDown(field, { key: 'Enter', isComposing: true })).toBe(true);
+    expect(onSave).not.toHaveBeenCalled();
+  });
 });

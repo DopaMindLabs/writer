@@ -1,9 +1,10 @@
 import { useCallback, type DragEvent, type RefObject } from 'react';
-import { useUI } from '@/store/ui';
-import { filePdfToBrainSpace } from '@/lib/brain/filePdfToBrainSpace';
+import { usePdfFiling } from './usePdfFiling';
 import { MEDIA_DND_TYPE } from '@/data/dnd';
 
 export interface CanvasPdfDrop {
+  failed: boolean;
+  dismiss: () => void;
   onDragOver: (event: DragEvent<HTMLElement>) => void;
   onDrop: (event: DragEvent<HTMLElement>) => void;
 }
@@ -34,7 +35,7 @@ export const useCanvasPdfDrop = (
   spaceId: string,
   scrollRef: RefObject<HTMLDivElement | null>,
 ): CanvasPdfDrop => {
-  const focusNote = useUI((s) => s.focusNote);
+  const { file, failed, dismiss } = usePdfFiling(spaceId);
 
   const onDragOver = useCallback((event: DragEvent<HTMLElement>) => {
     if (Array.from(event.dataTransfer.types).includes(MEDIA_DND_TYPE)) {
@@ -48,12 +49,10 @@ export const useCanvasPdfDrop = (
       if (!mediaId) return;
       event.preventDefault();
       const at = dropOrigin(event, scrollRef.current);
-      void filePdfToBrainSpace({ spaceId, mediaId, at }).then((note) => {
-        focusNote(note.id);
-      });
+      void file(mediaId, at);
     },
-    [spaceId, scrollRef, focusNote],
+    [file, scrollRef],
   );
 
-  return { onDragOver, onDrop };
+  return { onDragOver, onDrop, failed, dismiss };
 };

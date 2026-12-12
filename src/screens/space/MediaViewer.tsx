@@ -23,7 +23,7 @@ export const MediaViewerScreen = () => {
   const [searchParams] = useSearchParams();
   const focused = searchParams.get('focus') === '1';
   const space = useSpace(spaceId);
-  const item = useMediaItem(mediaId);
+  const item = useMediaItem(mediaId, spaceId);
   const lastDocId = useUI((s) => s.currentDocId);
   const setCurrentSpaceId = useUI((s) => s.setCurrentSpaceId);
   const view = usePdfViewport();

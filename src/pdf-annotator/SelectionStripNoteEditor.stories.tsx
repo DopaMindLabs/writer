@@ -29,4 +29,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {};
+export const Saving: Story = {
+  args: { saving: true, saveHint: 'Saving…', cancelHint: '', initialValue: 'A prior note' },
+};
 export const WithExistingNote: Story = { args: { initialValue: 'a prior note' } };
+export const MergedNotes: Story = { args: { initialValue: 'First note\n\nSecond note' } };

@@ -13,6 +13,7 @@ import { routes } from '@/lib/routes';
 
 interface PdfReaderOverflowMenuProps {
   spaceId: string;
+  onFilePdf: () => Promise<boolean>;
   canZoomIn: boolean;
   canZoomOut: boolean;
   onZoomIn: () => void;
@@ -20,13 +21,9 @@ interface PdfReaderOverflowMenuProps {
   onResetZoom: () => void;
 }
 
-/**
- * The rail's ⋯ overflow: where zoom lives now that the standing toolbar is gone
- * (the D1 repair), plus a jump back to the library. It never carries a show/hide
- * action — panel and rail visibility belong to the rail glyphs and the topbar.
- */
 export const PdfReaderOverflowMenu = ({
   spaceId,
+  onFilePdf,
   canZoomIn,
   canZoomOut,
   onZoomIn,
@@ -35,6 +32,9 @@ export const PdfReaderOverflowMenu = ({
 }: PdfReaderOverflowMenuProps) => {
   const { t } = useTranslation('screens');
   const navigate = useNavigate();
+  const file = async () => {
+    if (await onFilePdf()) await navigate(routes.brainSpace(spaceId));
+  };
 
   return (
     <DropdownMenu>
@@ -57,6 +57,9 @@ export const PdfReaderOverflowMenu = ({
           {t('pdfReader.menu.resetZoom')}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => { void file(); }}>
+          {t('pdfReader.menu.addToBrainSpace')}
+        </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() => {
             void navigate(routes.mediaLibrary(spaceId));

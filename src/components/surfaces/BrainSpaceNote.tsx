@@ -22,7 +22,9 @@ import {
 import { db } from '@/db/db';
 import { deleteNoteWithCascade } from '@/db/seed';
 import { useUI } from '@/store/ui';
+import { BrainSpacePdfSource } from './BrainSpacePdfSource';
 import {
+  NoteKind,
   NoteLayout,
   NoteState,
   type Note,
@@ -356,11 +358,11 @@ const NoteHeader = ({
       </span>
       <span className="flex-1" />
       {canAddImage && <NoteAddImageButton note={note} onAddImages={onAddImages} />}
-      {(note.linkedDocId ?? note.mediaId) && (
+      {note.linkedDocId && (
         <IconButton
           icon={ExternalLink}
-          label={t(note.linkedDocId ? 'brainSpace.note.openLinkedDoc' : 'brainSpace.note.openLinkedPdf')}
-          title={t(note.linkedDocId ? 'brainSpace.note.openLinkedDoc' : 'brainSpace.note.openLinkedPdf')}
+          label={t('brainSpace.note.openLinkedDoc')}
+          title={t('brainSpace.note.openLinkedDoc')}
           onPointerDown={(e) => { e.stopPropagation(); }}
           onClick={onDocLinkClick}
           data-no-drag
@@ -870,7 +872,6 @@ const useNoteActions = (note: Note, spaceId: string) => {
   const onDocLinkClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (note.linkedDocId) void navigate(routes.docWrite(spaceId, note.linkedDocId));
-    else if (note.mediaId) void navigate(routes.mediaView(spaceId, note.mediaId));
   };
 
   const onContextMenu = (e: React.MouseEvent) => {
@@ -1112,6 +1113,9 @@ const NoteCard = ({
       onOpenDetail={actions.onOpenDetail}
       onDocLinkClick={actions.onDocLinkClick}
     />
+    {(note.kind === NoteKind.Pdf || note.mediaId) && (
+      <BrainSpacePdfSource spaceId={note.spaceId} mediaId={note.mediaId} />
+    )}
     <NoteCardContent
       note={note}
       caps={view.caps}

@@ -1,13 +1,31 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { db } from '@/db/db';
+import { samplePdf } from '@/test/mediaFixture';
 import { NoteKind } from '@/db/schema';
 import { filePdfToBrainSpace } from './filePdfToBrainSpace';
 
 beforeEach(async () => {
   await Promise.all(db.tables.map((table) => table.clear()));
+  await db.media.put(samplePdf);
 });
 
 describe('filePdfToBrainSpace', () => {
+  it('refuses missing sources and PDFs from other spaces without creating a card', async () => {
+    const at = { l: 12, t: 10 };
+    await expect(filePdfToBrainSpace({ mediaId: 'missing', spaceId: 's1', at })).rejects.toThrow('unavailable');
+    await expect(filePdfToBrainSpace({ mediaId: 'm1', spaceId: 'other', at })).rejects.toThrow('unavailable');
+    expect(await db.notes.count()).toBe(0);
+  });
+
+  it('staggers cards added from the reader without copying local PDF names into synced notes', async () => {
+    const first = await filePdfToBrainSpace({ spaceId: 's1', mediaId: 'm1' });
+    const second = await filePdfToBrainSpace({ spaceId: 's1', mediaId: 'm1' });
+    expect(first.l).toBeGreaterThan(0);
+    expect(second.l).toBeGreaterThan(first.l);
+    expect(first.title).toBeUndefined();
+    expect(first.body).toBe('');
+  });
+
   it('creates a pdf card anchored to the media at the drop point', async () => {
     const note = await filePdfToBrainSpace({
       spaceId: 's1',

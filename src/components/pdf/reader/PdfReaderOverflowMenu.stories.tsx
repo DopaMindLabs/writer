@@ -9,6 +9,7 @@ const meta = {
   component: PdfReaderOverflowMenu,
   args: {
     spaceId: 's1',
+    onFilePdf: async () => true,
     canZoomIn: true,
     canZoomOut: true,
     onZoomIn: noop,

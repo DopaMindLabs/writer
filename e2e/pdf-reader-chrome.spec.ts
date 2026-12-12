@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { PDFDocument } from 'pdf-lib';
 import { test, expect } from './_helpers';
 import {
   reseedAndGoHome,
@@ -38,13 +39,13 @@ const openViewer = async (page: Page, file: string): Promise<void> => {
  * Selection helper (shared with pdf-annotation-strip): a real headless drag over
  * pdf.js's transparent text-layer glyphs does not select, so build a Range over
  * a page's first span and dispatch `pointerup` — the identical Selection-API path
- * the drag would drive. `pageNumber` picks which mounted page's text layer to
- * select, since the continuous reader keeps every page's text layer in the DOM.
+ * the drag would drive. Find the text layer inside its numbered wrapper since
+ * distant pages release their canvases and text layers.
  */
 const select = async (page: Page, pageNumber = 1): Promise<void> => {
   await page.evaluate((n) => {
-    const layer = document.querySelectorAll('.textLayer')[n - 1];
-    const span = layer?.querySelector('span');
+    const wrapper = document.querySelectorAll('[data-testid="pdf-page"]')[n - 1];
+    const span = wrapper?.querySelector('.textLayer span');
     if (!span?.firstChild) throw new Error('no text-layer span to select');
     const range = document.createRange();
     range.selectNodeContents(span);
@@ -95,6 +96,75 @@ test('pager navigates and folds under the thumbnails', async ({ page }) => {
   await expect(page.getByTestId('pdf-thumb-pager')).toContainText('2 / 2');
 });
 
+test('keyboard navigation in a narrow reader respects reduced motion and renders thumbnails', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await gotoLibrary(page);
+  await openViewer(page, TWO_PAGE_PDF);
+  const reader = page.getByTestId('pdf-scroll');
+  await reader.press('ArrowRight');
+  await expect(page.getByTestId('pdf-pager')).toContainText('2 / 2');
+  await expect(pdfPage(page).last()).toBeInViewport();
+  await expect(page.getByTestId('pdf-thumbs-toggle')).toBeVisible();
+  await expect(page.getByTestId('pdf-rail-toggle')).toBeVisible();
+  await page.getByTestId('pdf-thumbs-toggle').press('Enter');
+  const first = page.getByTestId('pdf-thumb-1');
+  await expect(first.getByAltText('')).toBeVisible();
+  await first.press('Enter');
+  await expect(first).toHaveAttribute('aria-current', 'page');
+  await expect(pdfPage(page).first()).toBeInViewport();
+  await page.getByTestId('pdf-thumbs-toggle').press('Enter');
+  await expect(page.getByTestId('pdf-thumb-rail')).toHaveCount(0);
+});
+
+test('one failed preview leaves subsequent thumbnails and navigation usable', async ({ page }) => {
+  await gotoLibrary(page);
+  await openViewer(page, TWO_PAGE_PDF);
+  // Simulate a browser failing to encode one preview canvas under memory pressure.
+  await page.evaluate(() => {
+    const encode = HTMLCanvasElement.prototype.toDataURL;
+    HTMLCanvasElement.prototype.toDataURL = function (...args) {
+      if (this.isConnected) return encode.apply(this, args);
+      HTMLCanvasElement.prototype.toDataURL = encode;
+      throw new DOMException('Canvas unavailable', 'InvalidStateError');
+    };
+  });
+  await page.getByTestId('pdf-thumbs-toggle').click();
+  const second = page.getByTestId('pdf-thumb-2');
+  await expect(second.getByAltText('')).toBeVisible();
+  await expect(page.getByTestId('pdf-thumb-1').getByAltText('')).toHaveCount(0);
+  await second.click();
+  await expect(second).toHaveAttribute('aria-current', 'page');
+  await page.getByTestId('pdf-thumbs-toggle').click();
+  await page.getByTestId('pdf-thumbs-toggle').click();
+  await expect(page.getByTestId('pdf-thumb-1').getByAltText('')).toBeVisible();
+});
+
+test('closing the preview column during a file read leaves it usable on reopening', async ({ page }) => {
+  await gotoLibrary(page);
+  await openViewer(page, TWO_PAGE_PDF);
+  // Keep the first read pending until the reader closes the column.
+  await page.evaluate(() => {
+    const read = Blob.prototype.arrayBuffer;
+    Blob.prototype.arrayBuffer = async function () {
+      Blob.prototype.arrayBuffer = read;
+      await new Promise<void>((resolve) => {
+        window.addEventListener('finish-test-read', () => { resolve(); }, { once: true });
+        document.body.dataset.readingPreview = 'true';
+      });
+      return read.call(this);
+    };
+  });
+  const toggle = page.getByTestId('pdf-thumbs-toggle');
+  await toggle.click();
+  await expect(page.locator('body')).toHaveAttribute('data-reading-preview', 'true');
+  await toggle.click();
+  await expect(page.getByTestId('pdf-thumb-rail')).toHaveCount(0);
+  await page.evaluate(() => { window.dispatchEvent(new Event('finish-test-read')); });
+  await toggle.click();
+  await expect(page.getByTestId('pdf-thumb-1').getByAltText('')).toBeVisible();
+});
+
 test('rail glyph opens the highlights panel with a count', async ({ page }) => {
   await gotoLibrary(page);
   await openViewer(page, TINY_PDF);
@@ -129,6 +199,27 @@ test('panel row jumps to the page and focuses the mark', async ({ page }) => {
   await page.getByTestId('annotation-row').click();
   await expect(page.getByTestId('pdf-pager')).toContainText('2 / 2');
   await expect(page.getByTestId('pdf-highlight-mark')).toBeFocused();
+});
+
+test('the highlights panel restores focus on a distant page after its canvas was released', async ({ page }) => {
+  await gotoLibrary(page);
+  const book = await PDFDocument.create();
+  for (let n = 1; n <= 10; n += 1) {
+    book.addPage([612, 792]).drawText(`Section ${String(n)}`, { x: 40, y: 680 });
+  }
+  await page.getByTestId('media-upload-input').setInputFiles({
+    name: 'sections.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await book.save()),
+  });
+  await page.getByRole('button', { name: 'Open sections.pdf' }).click();
+  await expect(pdfPage(page).first()).toContainText('Section 1');
+  await makeHighlight(page);
+  await page.getByTestId('pdf-scroll').evaluate((el) => { el.scrollTop = el.scrollHeight; });
+  const mark = page.getByTestId('pdf-highlight-mark');
+  await expect(mark).toHaveCount(0);
+  await page.getByTestId('pdf-rail-highlights').click();
+  await page.getByTestId('annotation-row').press('Enter');
+  await expect(mark).toBeFocused();
+  await expect(mark).toBeInViewport();
 });
 
 test('info panel lists the file facts', async ({ page }) => {

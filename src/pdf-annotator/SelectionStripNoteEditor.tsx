@@ -11,6 +11,7 @@ export interface SelectionStripNoteEditorProps {
   /** "↵ SAVE". */
   saveHint: string;
   initialValue?: string;
+  saving?: boolean;
   onSave: (note: string) => void;
   /** Escape returns to the plain strip (not full dismissal). */
   onCancel: () => void;
@@ -18,8 +19,7 @@ export interface SelectionStripNoteEditorProps {
 
 /**
  * The note editor the selection strip grows into — the same chassis, taller:
- * a header (current colour dot + mono micro-caps eyebrow), a single-line italic
- * serif input, and a footer of cancel/save hints. `Enter` saves, `Escape`
+ * a header, a multiline field and a footer of cancel/save hints. `Enter` saves, `Escape`
  * cancels. Focus moves into the input on open. No i18n, no design-system
  * imports: every label is passed in.
  */
@@ -30,18 +30,20 @@ export const SelectionStripNoteEditor = ({
   cancelHint,
   saveHint,
   initialValue = '',
+  saving = false,
   onSave,
   onCancel,
 }: SelectionStripNoteEditorProps) => {
   const [value, setValue] = useState(initialValue);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
-    if (event.key === 'Enter') {
+  const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>): void => {
+    if (saving || event.nativeEvent.isComposing) return;
+    if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
       onSave(value);
     } else if (event.key === 'Escape') {
@@ -61,9 +63,11 @@ export const SelectionStripNoteEditor = ({
           {eyebrow}
         </span>
       </div>
-      <input
+      <textarea
         ref={inputRef}
-        type="text"
+        readOnly={saving}
+        rows={2}
+        aria-label={placeholder}
         value={value}
         placeholder={placeholder}
         onChange={(event) => {
@@ -71,7 +75,7 @@ export const SelectionStripNoteEditor = ({
         }}
         onKeyDown={onKeyDown}
         data-testid="strip-note-input"
-        className="min-w-[250px] border-0 border-b border-rule bg-transparent px-0 py-1 font-serif text-sm italic text-ink outline-none"
+        className="w-[250px] max-w-full min-w-0 resize-none border-0 border-b border-rule bg-transparent px-0 py-1 font-serif text-sm italic text-ink focus-visible:outline-1 focus-visible:outline-ink"
       />
       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ink-2">
         <span>{cancelHint}</span>

@@ -31,16 +31,12 @@ and when you added it.
 
 ## Reading and highlighting
 
-Use **Open linked PDF** on a filed BrainSpace card to return to the reader.
-Long PDFs render pages as you scroll. Jump directly with the thumbnail rail.
+Open a PDF to mark it as read, including in Split view. Long PDFs load pages
+as you scroll. Use the thumbnail button beside the back arrow to show or
+hide page previews, even on a narrow screen. Choose a preview to jump to a page.
 
-Highlighting across several existing highlights keeps their notes together as
-separate paragraphs. Open the PDF in split view to mark it as read there too.
-
-Open a PDF to read it. Select text on the page to highlight it, underline or
-strike it through, and attach notes — see
-[Annotations & highlights](annotations-and-highlights) for the full flow, the
-Highlights & notes panel, and the page thumbnails.
+Select text to highlight it, underline it, strike it through or attach a note.
+See [Annotations & highlights](annotations-and-highlights) for details.
 
 Need the whole width? The **focus toggle** in the top bar folds the side rails
 away — click it again to bring them back.
@@ -54,15 +50,18 @@ without leaving your document.
 
 ## Filing into a brain space
 
-Filing a PDF into a [brain space](brainspace) is **optional**. Add it from the
-reader, or **drag a library row onto the brain-space canvas** to drop it there
-as a source card.
+In the reader, choose **More → Add to BrainSpace**. The canvas opens with a
+source card showing the filename. You can also drag a library row onto the
+[BrainSpace canvas](brainspace) to place the card where you drop it.
+Choose **Open linked PDF** on the card to return to the reader.
+
+PDFs and their annotations stay on this device. To take them with you, export
+a space archive and import it on the other device.
 
 ## Removing a PDF
 
 Use a row's **⋮** menu to delete a PDF. Deleting removes the PDF and its
-highlights. Any notes that referenced it keep their text but lose the link to
-the source.
+highlights. BrainSpace cards keep your text and show **PDF unavailable**.
 
 ## Related
 

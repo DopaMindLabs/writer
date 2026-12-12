@@ -19,7 +19,6 @@ const pdfBlob = (): Blob =>
 const blob = pdfBlob();
 
 interface FakeDoc {
-  destroy: ReturnType<typeof vi.fn>;
   getPage: ReturnType<typeof vi.fn>;
   renderCalls: number[];
   resolveNext: () => void;
@@ -33,7 +32,6 @@ const makeDoc = (): FakeDoc => {
   return {
     renderCalls,
     resolveNext: () => pending.shift()?.(),
-    destroy: vi.fn().mockResolvedValue(undefined),
     getPage: vi.fn((page: number) =>
       Promise.resolve({
         getViewport: ({ scale }: { scale: number }) => ({
@@ -68,10 +66,16 @@ beforeEach(() => {
   stubCanvas({});
 });
 
+const loadDocument = (promise: Promise<FakeDoc>) => {
+  const destroy = vi.fn().mockResolvedValue(undefined);
+  getDocument.mockReturnValue({ promise, destroy });
+  return destroy;
+};
+
 describe('usePdfThumbnails', () => {
   it('renders one page at a time in request order and caches each url', async () => {
     const doc = makeDoc();
-    getDocument.mockReturnValue({ promise: Promise.resolve(doc) });
+    loadDocument(Promise.resolve(doc));
 
     const { result } = renderHook(() => usePdfThumbnails(blob, { width: 64 }));
 
@@ -96,7 +100,7 @@ describe('usePdfThumbnails', () => {
 
   it('renders a page once no matter how often it is requested', async () => {
     const doc = makeDoc();
-    getDocument.mockReturnValue({ promise: Promise.resolve(doc) });
+    loadDocument(Promise.resolve(doc));
 
     const { result } = renderHook(() => usePdfThumbnails(blob, { width: 64 }));
     act(() => {
@@ -111,7 +115,7 @@ describe('usePdfThumbnails', () => {
 
   it('never renders a page that was not requested', async () => {
     const doc = makeDoc();
-    getDocument.mockReturnValue({ promise: Promise.resolve(doc) });
+    loadDocument(Promise.resolve(doc));
     renderHook(() => usePdfThumbnails(blob, { width: 64 }));
     // Give the load a chance to settle; nothing was requested, so nothing renders.
     await waitFor(() => expect(doc.getPage).not.toHaveBeenCalled());
@@ -119,7 +123,7 @@ describe('usePdfThumbnails', () => {
 
   it('skips a page when the canvas has no 2d context', async () => {
     const doc = makeDoc();
-    getDocument.mockReturnValue({ promise: Promise.resolve(doc) });
+    loadDocument(Promise.resolve(doc));
     stubCanvas(null);
 
     const { result } = renderHook(() => usePdfThumbnails(blob, { width: 64 }));
@@ -131,26 +135,34 @@ describe('usePdfThumbnails', () => {
 
   it('destroys the document on unmount', async () => {
     const doc = makeDoc();
-    getDocument.mockReturnValue({ promise: Promise.resolve(doc) });
+    const destroy = loadDocument(Promise.resolve(doc));
     const { result, unmount } = renderHook(() => usePdfThumbnails(blob, { width: 64 }));
     act(() => { result.current.requestPage(1); });
     await waitFor(() => expect(doc.getPage).toHaveBeenCalled());
     unmount();
-    expect(doc.destroy).toHaveBeenCalledTimes(1);
+    expect(destroy).toHaveBeenCalledTimes(1);
   });
 
   it('destroys a document that resolves after unmount', async () => {
     const doc = makeDoc();
     let release: (d: FakeDoc) => void = () => undefined;
-    getDocument.mockReturnValue({
-      promise: new Promise<FakeDoc>((resolve) => { release = resolve; }),
-    });
+    const destroy = loadDocument(new Promise<FakeDoc>((resolve) => { release = resolve; }));
     const { unmount } = renderHook(() => usePdfThumbnails(blob, { width: 64 }));
+    await waitFor(() => expect(getDocument).toHaveBeenCalledOnce());
     unmount();
+    expect(destroy).toHaveBeenCalledOnce();
     await act(async () => {
       release(doc);
       await Promise.resolve();
     });
-    expect(doc.destroy).toHaveBeenCalledTimes(1);
+    expect(destroy).toHaveBeenCalledTimes(1);
+    expect(doc.getPage).not.toHaveBeenCalled();
+  });
+
+  it('does not start a worker when closed before the bytes arrive', async () => {
+    const { unmount } = renderHook(() => usePdfThumbnails(blob, { width: 64 }));
+    unmount();
+    await act(async () => { await blob.arrayBuffer(); });
+    expect(getDocument).not.toHaveBeenCalled();
   });
 });

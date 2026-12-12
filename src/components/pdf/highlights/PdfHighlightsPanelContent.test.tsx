@@ -51,6 +51,37 @@ describe('PdfHighlightsPanelContent', () => {
     mark.remove();
   });
 
+  it('focuses a mark when its page overlay mounts, unless the user has moved on', async () => {
+    await db.pdfAnnotations.add(highlight());
+    const page = document.createElement('div');
+    page.dataset.testid = 'pdf-page';
+    page.dataset.pageNumber = '4';
+    const mark = document.createElement('button');
+    mark.dataset.highlightId = 'h1';
+    document.body.appendChild(page);
+    try {
+      renderWithProviders(<PdfHighlightsPanelContent mediaId="m1" />);
+      const row = await screen.findByTestId('annotation-row');
+      row.focus();
+      fireEvent.click(row);
+      // The jump begins before the distant page enters the render window.
+      await new Promise((resolve) => { requestAnimationFrame(resolve); });
+      page.appendChild(mark);
+      await waitFor(() => { expect(mark).toHaveFocus(); });
+      mark.remove();
+      row.focus();
+      fireEvent.click(row);
+      const other = document.createElement('button');
+      page.appendChild(other);
+      other.focus();
+      page.appendChild(mark);
+      await new Promise((resolve) => { requestAnimationFrame(resolve); });
+      expect(other).toHaveFocus();
+    } finally {
+      page.remove();
+    }
+  });
+
   it('renders the footer slot', async () => {
     await db.pdfAnnotations.add(highlight());
     renderWithProviders(

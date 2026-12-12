@@ -21,11 +21,11 @@ beforeEach(() => {
 describe('usePdfAnnotator', () => {
   it('a capture only stashes; nothing is persisted yet', async () => {
     const { result } = renderHook(() => usePdfAnnotator({ mediaId: 'm1', spaceId: 's1' }));
-    act(() => {
+    await act(async () => {
       result.current.handleCapture(capture());
+      expect(await db.pdfAnnotations.count()).toBe(0);
     });
     expect(result.current.capture).not.toBeNull();
-    expect(await db.pdfAnnotations.count()).toBe(0);
   });
 
   it('apply persists the chosen kind and colour and clears the stash', async () => {
@@ -59,8 +59,8 @@ describe('usePdfAnnotator', () => {
     const { result } = renderHook(() => usePdfAnnotator({ mediaId: 'm1', spaceId: 's1' }));
     await act(async () => {
       await result.current.apply({ kind: 'highlight', color: 'blue' });
+      expect(await db.pdfAnnotations.count()).toBe(0);
     });
-    expect(await db.pdfAnnotations.count()).toBe(0);
   });
 
   it('remove, recolour and set-note drive the facade', async () => {

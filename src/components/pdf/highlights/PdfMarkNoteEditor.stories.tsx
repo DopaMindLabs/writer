@@ -22,7 +22,7 @@ const meta = {
   tags: ['!autodocs'],
   title: 'Pdf/PdfMarkNoteEditor',
   component: PdfMarkNoteEditor,
-  args: { mark, onSave: noop, onCancel: noop },
+  args: { mark, onSave: async () => undefined, onCancel: noop },
   parameters: { layout: 'padded' },
   decorators: [
     (Story) => (
@@ -37,4 +37,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {};
+export const FailedSave: Story = {
+  args: { onSave: async () => { throw new Error('Storage full'); } },
+};
+export const BottomRight: Story = {
+  args: { mark: { ...mark, rects: [{ x: 0.9, y: 0.95, w: 0.09, h: 0.03 }] } },
+};
 export const WithExistingNote: Story = { args: { mark: { ...mark, note: 'a prior note' } } };

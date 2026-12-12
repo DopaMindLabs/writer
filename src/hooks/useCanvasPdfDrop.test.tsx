@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { useRef } from 'react';
 import { render, fireEvent, waitFor } from '@testing-library/react';
 import { db } from '@/db/db';
+import { samplePdf } from '@/test/mediaFixture';
 import { NoteKind } from '@/db/schema';
 import { MEDIA_DND_TYPE } from '@/data/dnd';
 import { useCanvasPdfDrop } from './useCanvasPdfDrop';
@@ -10,7 +11,9 @@ const Harness = ({ spaceId }: { spaceId: string }) => {
   const ref = useRef<HTMLDivElement>(null);
   const drop = useCanvasPdfDrop(spaceId, ref);
   return (
-    <div ref={ref} data-testid="canvas" onDragOver={drop.onDragOver} onDrop={drop.onDrop} />
+    <div ref={ref} data-testid="canvas" onDragOver={drop.onDragOver} onDrop={drop.onDrop}>
+      {drop.failed && <button onClick={drop.dismiss}>Dismiss</button>}
+    </div>
   );
 };
 
@@ -22,9 +25,18 @@ const mediaDrag = (mediaId: string, clientX = 40, clientY = 30) => ({
 
 beforeEach(async () => {
   await Promise.all(db.tables.map((table) => table.clear()));
+  await db.media.put(samplePdf);
 });
 
 describe('useCanvasPdfDrop', () => {
+  it('rejects a drop from another space and lets the user dismiss the error', async () => {
+    const { getByTestId, findByRole, queryByRole } = render(<Harness spaceId="s2" />);
+    fireEvent.drop(getByTestId('canvas'), mediaDrag('m1'));
+    fireEvent.click(await findByRole('button', { name: 'Dismiss' }));
+    expect(queryByRole('button')).not.toBeInTheDocument();
+    expect(await db.notes.count()).toBe(0);
+  });
+
   it('files a dropped media id as a pdf card at the drop point', async () => {
     const { getByTestId } = render(<Harness spaceId="s1" />);
     fireEvent.drop(getByTestId('canvas'), mediaDrag('m1'));

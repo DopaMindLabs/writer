@@ -35,6 +35,13 @@ beforeEach(async () => {
 });
 
 describe('SplitMediaPane', () => {
+  it('does not display or mark a PDF from another space as read', async () => {
+    await db.media.put({ ...item, spaceId: 'other' });
+    renderWithProviders(<SplitMediaPane spaceId="s1" mediaId="m1" onBackToLibrary={vi.fn()} />);
+    expect(await screen.findByTestId('split-media-missing')).toBeInTheDocument();
+    expect((await db.media.get('m1'))?.openedAt).toBeUndefined();
+  });
+
   it('renders the reader under the same grey toolbar as the full reader', async () => {
     await db.media.put(item);
     const onBack = vi.fn();

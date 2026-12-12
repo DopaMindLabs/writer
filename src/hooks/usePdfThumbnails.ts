@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { pdfjs } from '@/lib/pdf/pdfAdapter';
 import { ensurePdfWorker } from '@/lib/pdf/pdfWorker';
+import { appLogger } from '@/lib/appLogger';
 import { clonePdfBytes } from '@/lib/pdf/pdfBytes';
 
 type LoadingTask = ReturnType<typeof pdfjs.getDocument>;
@@ -63,7 +64,9 @@ const createThumbEngine = (
     rendering = true;
     void renderThumb(doc, page, width())
       .then((url) => { if (url && alive) setThumb(page, url); })
-      .catch(() => undefined)
+      .catch(() => {
+        if (alive) appLogger.warn('Could not render a PDF thumbnail');
+      })
       .finally(() => { rendering = false; if (alive) pump(); });
   };
 
@@ -77,7 +80,6 @@ const createThumbEngine = (
     ready: (next) => { doc = next; pump(); },
     destroy: () => {
       alive = false;
-      void doc?.destroy();
       doc = null;
       queue.length = 0;
       requested.clear();
@@ -111,17 +113,23 @@ export const usePdfThumbnails = (
       (page, url) => { setThumbs((prev) => ({ ...prev, [page]: url })); },
     );
     engineRef.current = engine;
-    let cancelled = false;
+    let task: LoadingTask | undefined;
     ensurePdfWorker();
-    blob
-      .arrayBuffer()
-      .then((buffer) => pdfjs.getDocument({ data: clonePdfBytes(buffer) }).promise)
-      .then((doc) => { if (cancelled) void doc.destroy(); else engine.ready(doc); })
-      .catch(() => undefined);
+    const load = async () => {
+      const buffer = await blob.arrayBuffer();
+      if (engineRef.current !== engine) return;
+      task = pdfjs.getDocument({ data: clonePdfBytes(buffer) });
+      const doc = await task.promise;
+      if (engineRef.current === engine) engine.ready(doc);
+    };
+    void load().catch(() => {
+      if (engineRef.current === engine) appLogger.warn('Could not load PDF thumbnails');
+    });
     return () => {
-      cancelled = true;
       engine.destroy();
       engineRef.current = null;
+      // PDF.js owns the worker through its loading task, including while parsing.
+      void task?.destroy().catch(() => { appLogger.warn('Could not release the PDF thumbnail worker'); });
     };
   }, [blob]);
 

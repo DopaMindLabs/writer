@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { test, expect } from './_helpers';
 import {
   reseedAndGoHome,
@@ -40,6 +41,19 @@ test('uploads a pdf and shows its row', async ({ page }) => {
   await expect(page.getByText('tiny.pdf')).toBeVisible();
   await expect(rows(page)).toHaveCount(1);
   await expect(page.getByTestId('media-library-empty')).toBeHidden();
+});
+
+test('a file with a false PDF extension does not prevent other uploads', async ({ page }) => {
+  await gotoLibrary(page);
+  await page.getByTestId('media-upload-input').setInputFiles([
+    { name: 'first.pdf', mimeType: 'application/pdf', buffer: readFileSync(TINY_PDF) },
+    { name: 'renamed.pdf', mimeType: 'application/pdf', buffer: Buffer.from('Plain text') },
+    { name: 'last.pdf', mimeType: 'application/pdf', buffer: readFileSync('e2e/fixtures/two-page.pdf') },
+  ]);
+  await expect(page.getByTestId('media-upload-reject-banner')).toContainText('renamed.pdf');
+  await expect(rows(page)).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'Open first.pdf' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open last.pdf' })).toBeVisible();
 });
 
 test('rejects a corrupt pdf with a warning', async ({ page }) => {

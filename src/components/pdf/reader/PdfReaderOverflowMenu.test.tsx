@@ -1,11 +1,12 @@
 import { describe, it, expect, vi } from 'vitest';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { act, renderWithProviders, screen } from '@/test/test-utils';
 import userEvent from '@testing-library/user-event';
 import { PdfReaderOverflowMenu } from './PdfReaderOverflowMenu';
 
 const setup = (overrides: Partial<Parameters<typeof PdfReaderOverflowMenu>[0]> = {}) => {
   const props = {
     spaceId: 's1',
+    onFilePdf: vi.fn(async () => false),
     canZoomIn: true,
     canZoomOut: true,
     onZoomIn: vi.fn(),
@@ -22,6 +23,15 @@ const open = async () => {
 };
 
 describe('PdfReaderOverflowMenu', () => {
+  it('offers keyboard filing into BrainSpace', async () => {
+    const props = setup();
+    await open();
+    const file = await screen.findByRole('menuitem', { name: 'Add to BrainSpace' });
+    act(() => { file.focus(); });
+    await userEvent.keyboard('{Enter}');
+    expect(props.onFilePdf).toHaveBeenCalledOnce();
+  });
+
   it('offers zoom and open-library actions, never a show/hide action', async () => {
     setup();
     await open();

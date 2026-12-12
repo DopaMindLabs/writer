@@ -16,6 +16,7 @@ import {
 } from '@/hooks/useNoteAttachments';
 import { useConnections } from '@/hooks/useConnections';
 import { useCanvasPdfDrop } from '@/hooks/useCanvasPdfDrop';
+import { InlineBanner } from '@/components/ui/InlineBanner';
 import { useSpace } from '@/hooks/useSpaces';
 import { useUI } from '@/store/ui';
 import { getTemplate } from '@/data/templates';
@@ -299,6 +300,7 @@ const CanvasScroll = ({
 );
 
 export const BrainSpaceCanvas = ({ spaceId }: BrainSpaceCanvasProps) => {
+  const { t } = useTranslation('screens');
   const notes = useNotes(spaceId);
   const connections = useConnections(spaceId);
   const space = useSpace(spaceId);
@@ -356,6 +358,11 @@ export const BrainSpaceCanvas = ({ spaceId }: BrainSpaceCanvasProps) => {
       />
 
       {pendingFrom && <CanvasPendingHint />}
+      {pdfDrop.failed && (
+        <InlineBanner className="relative z-10" role="alert" kind="error" dismissible onDismiss={pdfDrop.dismiss}>
+          {t('brainSpace.canvas.pdfFailed')}
+        </InlineBanner>
+      )}
 
       <BrainSpaceDetailDrawer spaceId={spaceId} />
     </div>

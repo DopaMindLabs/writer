@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderWithProviders, screen, fireEvent, waitFor } from '@/test/test-utils';
 import { AnnotationLayer } from '@/pdf-annotator';
 import type { PdfAnnotation } from '@/db/schema';
@@ -48,7 +48,15 @@ const openOnMark = (): HTMLElement => {
   return button;
 };
 
+beforeEach(() => {
+  vi.stubGlobal('ResizeObserver', class {
+    observe = vi.fn();
+    disconnect = vi.fn();
+  });
+});
+
 afterEach(() => {
+  vi.unstubAllGlobals();
   document.body.innerHTML = '';
 });
 
@@ -80,6 +88,26 @@ describe('PdfMarkContextMenu', () => {
     fireEvent.change(input, { target: { value: 'updated note' } });
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(annotator.setNote).toHaveBeenCalledWith('h1', 'updated note');
+    await waitFor(() => { expect(input).not.toBeInTheDocument(); });
+  });
+
+  it('keeps the draft until the save succeeds and allows retry after a write failure', async () => {
+    const annotator = makeAnnotator();
+    vi.mocked(annotator.setNote).mockRejectedValueOnce(new Error('Storage full'));
+    renderMenu(mark({ note: 'prior note' }), annotator);
+    openOnMark();
+    fireEvent.click(await screen.findByTestId('mark-edit-note'));
+    const input = await screen.findByTestId('strip-note-input');
+    fireEvent.change(input, { target: { value: 'draft' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(input).toHaveAttribute('readonly');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not save');
+    expect(input).toHaveValue('draft');
+    expect(input).not.toHaveAttribute('readonly');
+    fireEvent.keyDown(input, { key: 'Enter' });
+    await waitFor(() => { expect(input).not.toBeInTheDocument(); });
+    expect(annotator.setNote).toHaveBeenCalledTimes(2);
+    expect(annotator.setNote).toHaveBeenLastCalledWith('h1', 'draft');
   });
 
   it('clears the note when an empty note is saved', async () => {
@@ -91,6 +119,20 @@ describe('PdfMarkContextMenu', () => {
     fireEvent.change(input, { target: { value: '' } });
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(annotator.setNote).toHaveBeenCalledWith('h1', '');
+    await waitFor(() => { expect(input).not.toBeInTheDocument(); });
+  });
+
+  it('keeps paragraph breaks when the notes of several highlights are edited', async () => {
+    const annotator = makeAnnotator();
+    const note = 'One paragraph\n\nAnother paragraph';
+    renderMenu(mark({ note }), annotator);
+    openOnMark();
+    fireEvent.click(await screen.findByTestId('mark-edit-note'));
+    const input = await screen.findByRole('textbox', { name: /Add a note/i });
+    expect(input).toHaveValue(note);
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(annotator.setNote).toHaveBeenCalledWith('h1', note);
+    await waitFor(() => { expect(input).not.toBeInTheDocument(); });
   });
 
   it('opens from a focused mark (the keyboard menu key emits a contextmenu event)', async () => {

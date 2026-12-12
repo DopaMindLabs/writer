@@ -1,5 +1,8 @@
 import { useUI, DEFAULT_PDF_READER_PREF, type PdfReaderPanel } from '@/store/ui';
 import { usePdfAnnotations } from '@/hooks/usePdfAnnotations';
+import { useTranslation } from 'react-i18next';
+import { usePdfFiling } from '@/hooks/usePdfFiling';
+import { InlineBanner } from '@/components/ui/InlineBanner';
 import { MIN_SCALE, MAX_SCALE, type PdfViewport } from '@/components/pdf/PdfViewer/usePdfViewport';
 import { PdfReaderRail } from '@/components/pdf/reader/PdfReaderRail';
 import { PdfReaderPanelHost } from '@/components/pdf/reader/PdfReaderPanelHost';
@@ -23,6 +26,8 @@ interface PdfReaderSurfaceProps {
  * focus mode every piece of side chrome folds away so the page owns the room.
  */
 export const PdfReaderSurface = ({ spaceId, item, view, focused = false }: PdfReaderSurfaceProps) => {
+  const { t } = useTranslation('screens');
+  const filing = usePdfFiling(spaceId);
   const pref = useUI((s) => s.pdfReaderPrefs[item.id] ?? DEFAULT_PDF_READER_PREF);
   const setPref = useUI((s) => s.setPdfReaderPref);
   const annotations = usePdfAnnotations(item.id);
@@ -30,7 +35,12 @@ export const PdfReaderSurface = ({ spaceId, item, view, focused = false }: PdfRe
   const showRail = !pref.railHidden && !focused;
 
   return (
-    <div className="flex min-h-0 flex-1 bg-paper">
+    <div className="relative flex min-h-0 flex-1 bg-paper">
+      {filing.failed && (
+        <InlineBanner className="absolute inset-x-0 top-0 z-20" role="alert" kind="error" dismissible onDismiss={filing.dismiss}>
+          {t('brainSpace.canvas.pdfFailed')}
+        </InlineBanner>
+      )}
       {showThumbs && (
         <PdfThumbRail
           blob={item.blob}
@@ -63,6 +73,7 @@ export const PdfReaderSurface = ({ spaceId, item, view, focused = false }: PdfRe
           overflowSlot={
             <PdfReaderOverflowMenu
               spaceId={spaceId}
+              onFilePdf={() => filing.file(item.id)}
               canZoomIn={view.scale < MAX_SCALE}
               canZoomOut={view.scale > MIN_SCALE}
               onZoomIn={view.zoomIn}

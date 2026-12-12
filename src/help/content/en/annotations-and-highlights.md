@@ -35,7 +35,10 @@ mark up your writing.
 - **Select text on the page** to summon the selection strip. Pick a colour to
   highlight, or choose **underline** or **strikethrough** for a lighter mark.
 - **Add a note** from the strip to attach your thinking to the passage.
+  Press **Shift+Enter** for a new line, **Enter** to save or **Escape** to cancel.
+  Highlighting across several marks keeps their notes as separate paragraphs.
 - **Right-click an existing mark** to recolour it, edit its note, or remove it.
+  If saving an edit fails, your draft stays open. Press **Enter** to try again.
   Re-highlighting the same text recolours the mark in place and keeps its note.
 - Open the **Highlights & notes** panel from the reader's rail to see every mark
   in the document; select a row to jump to that page and focus the mark.

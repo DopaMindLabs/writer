@@ -40,6 +40,7 @@ export const PdfDocumentView = ({
   return (
     <Document
       file={file}
+      suspense={false}
       loading={null}
       error={null}
       noData={null}

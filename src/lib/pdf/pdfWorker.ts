@@ -6,7 +6,7 @@ import { pdfjs } from './pdfAdapter';
  * production. `pdfWorker.test.ts` asserts the installed version matches this
  * constant, so a lone dependency bump fails the build.
  */
-export const PINNED_PDFJS_VERSION = '5.4.296';
+export const PINNED_PDFJS_VERSION = '6.5.438';
 
 /**
  * Configures the pdfjs worker from a same-origin bundled asset, satisfying the
@@ -14,11 +14,10 @@ export const PINNED_PDFJS_VERSION = '5.4.296';
  * document load. Vite rewrites the `new URL(..., import.meta.url)` reference to
  * the emitted worker asset at build time.
  */
+const workerUrl = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).href;
+
 export const ensurePdfWorker = (): void => {
-  const current = pdfjs.GlobalWorkerOptions.workerSrc;
-  if (current && current !== 'pdf.worker.mjs') return;
-  pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-    'pdfjs-dist/build/pdf.worker.min.mjs',
-    import.meta.url,
-  ).toString();
+  if (pdfjs.GlobalWorkerOptions.workerSrc !== workerUrl) {
+    pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+  }
 };

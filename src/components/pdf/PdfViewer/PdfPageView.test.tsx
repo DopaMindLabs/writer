@@ -16,6 +16,10 @@ import { renderWithProviders, screen } from '@/test/test-utils';
 import { PdfPageView } from './PdfPageView';
 
 describe('PdfPageView', () => {
+  it('reserves the scaled page box while a nearby canvas is still loading', () => {
+    renderWithProviders(<PdfPageView page={1} numPages={30} scale={0.5} />);
+    expect(screen.getByTestId('pdf-page')).toHaveStyle({ width: '306px', height: '396px' });
+  });
   it('labels the page wrapper and renders the page at scale', () => {
     renderWithProviders(<PdfPageView page={2} numPages={4} scale={1.5} />);
     const wrapper = screen.getByTestId('pdf-page');

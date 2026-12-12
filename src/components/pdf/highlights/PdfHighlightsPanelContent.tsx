@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnnotationList, borderRecipe, type AnnotatorAnnotation } from '@/pdf-annotator';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -8,16 +8,47 @@ import type { HighlightColor } from '@/theme/tokens';
 
 interface PdfHighlightsPanelContentProps {
   mediaId: string;
-  /** Moves the viewer to a page; the reader supplies this in Stage PG. */
   onNavigateToPage?: (page: number) => void;
-  /** Task PD.4 fills this with the "+ add to brain space" action. */
   footerSlot?: ReactNode;
 }
+
+type Target = Pick<AnnotatorAnnotation, 'page' | 'id'>;
+
+/** A distant page keeps its wrapper, but its marks mount only as it approaches. */
+const useMarkFocus = () => {
+  const [target, setTarget] = useState<Target>();
+  useEffect(() => {
+    if (!target) return;
+    const page = document.querySelector(`[data-testid="pdf-page"][data-page-number="${String(target.page)}"]`);
+    const focusMark = () => {
+      const marks = (page ?? document).querySelectorAll<HTMLElement>('[data-highlight-id]');
+      const mark = Array.from(marks).find((el) => el.dataset.highlightId === target.id);
+      mark?.focus();
+      return Boolean(mark);
+    };
+    if (focusMark() || !page) return;
+    const observer = new MutationObserver(() => {
+      if (focusMark()) stop();
+    });
+    const stop = () => {
+      observer.disconnect();
+      document.removeEventListener('focusin', stop);
+      document.removeEventListener('pointerdown', stop);
+      document.removeEventListener('keydown', stop);
+    };
+    observer.observe(page, { childList: true, subtree: true });
+    document.addEventListener('focusin', stop);
+    document.addEventListener('pointerdown', stop);
+    document.addEventListener('keydown', stop);
+    return stop;
+  }, [target]);
+  return setTarget;
+};
 
 /**
  * The Highlights & notes panel body: the quiet grouped list plus an empty state,
  * bound to the live annotations. Activating a row moves the reader to that page
- * and focuses the mark. Stage PG mounts this inside the reader rail's panel.
+ * and focuses the mark.
  */
 export const PdfHighlightsPanelContent = ({
   mediaId,
@@ -26,14 +57,11 @@ export const PdfHighlightsPanelContent = ({
 }: PdfHighlightsPanelContentProps) => {
   const { t } = useTranslation('screens');
   const annotations = usePdfAnnotations(mediaId);
+  const focusMark = useMarkFocus();
 
-  const onActivate = (annotation: AnnotatorAnnotation): void => {
-    onNavigateToPage?.(annotation.page);
-    requestAnimationFrame(() => {
-      document
-        .querySelector<HTMLElement>(`[data-highlight-id="${annotation.id}"]`)
-        ?.focus();
-    });
+  const onActivate = ({ page, id }: AnnotatorAnnotation): void => {
+    onNavigateToPage?.(page);
+    focusMark({ page, id });
   };
 
   return (

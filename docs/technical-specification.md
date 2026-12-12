@@ -630,6 +630,8 @@ space in the Markdown archive.
 annotation-layer stylesheets, so the text layer is a transparent, selectable
 overlay rather than opaque glyphs below the canvas). The worker is configured
 in `pdfWorker.ts` from a same-origin bundled asset (CSP `worker-src 'self'`).
+The app and worker use the same pinned PDF.js version. Workbox precaches the
+module worker so a first PDF can open offline after app installation.
 pdf.js detaches the buffer it is handed, so every consumer receives a fresh
 `clonePdfBytes` copy of a retained master, never the master.
 
@@ -646,8 +648,9 @@ a card grid:
   is present but inert (aria-disabled, tooltip) because citation links do not
   exist yet. **Sort** is Recent (default) / Name / Pages; only Recent is grouped
   by date (Today / Earlier this week / month, with the year when not current).
-- **Upload** validates each file (PDF mime, ≤ 50 MB, `%PDF` magic, parseable);
-  rejects surface an `InlineBanner`. Files can be added by the button or by
+- **Upload** validates each file (PDF MIME, ≤ 50 MB, `%PDF` magic, parseable)
+  and saves the page count from that single parse. Rejections appear in an
+  `InlineBanner`. Files can be added by the button or by
   **dropping them anywhere on the library page** (a dashed overlay appears while
   dragging); both paths share one `useMediaUpload` controller and one banner.
 - Filtering, sorting and grouping are pure (`src/lib/media/libraryView.ts`); the
@@ -659,16 +662,17 @@ a card grid:
   reader renders in-pane (`with=media:<id>`) with a back affordance to the list
   (§ 4.4).
 
-**The reader.** Opening a PDF (`/s/:spaceId/library/:mediaId`) marks it opened
+**The reader.** The full and split readers only open PDFs belonging to the
+current space. Opening a PDF (`/s/:spaceId/library/:mediaId`) marks it opened
 (`markMediaOpened` stamps `openedAt`, clearing it from Unread) and shows the
 quiet reader chrome:
 
-0. **Continuous scroll** — every page is mounted top-to-bottom in one scroll
-   column, so reading is a scroll rather than a page-at-a-time flip. The **active
-   page** (what the pager, crumb and thumbnails track) is the page under the
-   viewport midpoint, updated as the reader scrolls; a jump (pager, thumbnail,
-   key, or a highlight row) scrolls that page to the top. Page jumps honour the
-   motion preference — instant under reduced motion, smooth otherwise.
+0. **Continuous scroll** keeps a scaled box for every page. For documents over
+   four pages, only pages near the reader viewport keep their full canvases.
+   The pager, crumb and thumbnails follow the page at the viewport midpoint
+   or aligned with its top. A jump from a control, key or highlight keeps the
+   requested page selected even when the last pages share a scroll position.
+   Jumps are instant under reduced motion and smooth otherwise.
 1. No standing toolbar — navigation and zoom live in the chrome, not a bar.
 2. A floating **pager** (`n / m`, prev/next) centred at the foot of the page,
    tracking the scroll position; prev/next scroll to the adjacent page.
@@ -678,8 +682,9 @@ quiet reader chrome:
    Info glyph, each opening its side panel; while no panel is open, highlight
    **ticks** run down the rail, proportional to each mark's position, and
    navigate on click.
-5. The **Highlights & notes** panel lists every mark grouped by page; selecting
-   a row jumps to that page and focuses the mark.
+5. The **Highlights & notes** panel groups marks by page. Selecting a row jumps
+   to its page and focuses the mark as soon as it appears. Moving focus
+   elsewhere cancels the pending focus change.
 6. The **Info** panel lists the file facts (name, pages, size, added, highlight
    count).
 7. A **thumbnail column** renders page thumbnails lazily (only visible pages,
@@ -696,7 +701,7 @@ quiet reader chrome:
    use (the side-panel affordance carries one icon everywhere; on the reader it
    drives the vertical glyph rail). A **secondary grey toolbar** beneath it
    carries the **back** link (un-underlined icon) and the page-thumbnail
-   toggle.
+   toggle. The thumbnail and panel toggles remain available on narrow screens.
 10. **Focus mode** (`?focus=1`, driven by the focus toggle and held across a
     reload) folds away every piece of side chrome — the space rail, the
     thumbnail column, the side panel and the glyph rail — so the page owns the
@@ -714,18 +719,19 @@ all of their notes forward as separate paragraphs. Marks are pointer-transparent
 over them; a right-click resolves to a mark by geometry and opens a context menu
 to recolour, edit the note, or remove it. The tint layer multiplies against the
 canvas as one isolated group, so overlapping tints never compound and text stays
-legible.
+legible. The note editor stays within the visible part of the marked page.
+**Shift+Enter** inserts a line break, **Enter** saves and **Escape** cancels.
+An existing note stays open until the write succeeds. A write failure keeps
+the draft and offers a retry.
 
 **PDF source notes & filing.** Filing a PDF into a [brain space](#45-brain-space-visual-note-canvas)
 is optional. A PDF card is a `Note` of kind `pdf` anchored to the media item via
-`mediaId`, created through the single `filePdfToBrainSpace` facade — from the
-reader, or by **dragging a library row onto the brain-space canvas** (the row
-carries its media id on an `application/x-lipsum-media-id` drag type; the canvas
-accepts only that payload and drops the card at the point). The library is also
-available as a **right-pane option in [Split view](#44-split-view)**, beside a
-document.
-
-The reader keeps page anchors and renders nearby canvases. Note editors are positioned inside the marked page. Filed cards link to their PDF.
+`mediaId`. **More → Add to BrainSpace** opens the canvas after filing. Dragging
+a library row onto the canvas creates the card at the drop point using the
+`application/x-lipsum-media-id` payload. Both paths use `filePdfToBrainSpace` to
+check the source belongs to this space and create the note in one transaction.
+A failed save shows a dismissible alert. Cards look up the filename locally
+and offer **Open linked PDF**. Missing sources show **PDF unavailable**.
 
 **Deletion & archive.** Deleting a PDF (`deleteMediaCascade`) removes the item
 and its highlights and **detaches** referencing notes (they keep their text,

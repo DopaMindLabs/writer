@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { ContextMenu, ContextMenuTrigger, ContextMenuContent } from '@/components/ui/context-menu';
+import { useDeferredMenuAction } from '@/components/chrome/useDeferredMenuAction';
 import { PdfMarkMenuContent } from './PdfMarkMenuContent';
 import { PdfMarkNoteEditor } from './PdfMarkNoteEditor';
 import { swatchRecipe, type StripColor } from '@/pdf-annotator';
@@ -61,7 +62,8 @@ export const PdfMarkContextMenu = ({
   const { t } = useTranslation('screens');
   const [page, setPage] = useState<HTMLElement | null>(null);
   const [active, setActive] = useState<PdfAnnotation | null>(null);
-  const [noteMark, setNoteMark] = useState<PdfAnnotation | null>(null);
+  const [editor, setEditor] = useState<{ mark: PdfAnnotation; page: HTMLElement } | null>(null);
+  const deferred = useDeferredMenuAction();
 
   const guard = (event: React.MouseEvent): void => {
     const id = markFromEvent(event.target) ?? markFromPoint(event, annotations);
@@ -86,32 +88,31 @@ export const PdfMarkContextMenu = ({
           <ContextMenuTrigger asChild>
             <div className="contents">{children}</div>
           </ContextMenuTrigger>
-          <ContextMenuContent data-testid="pdf-mark-menu">
+          <ContextMenuContent data-testid="pdf-mark-menu" onCloseAutoFocus={deferred.onCloseAutoFocus}>
             {active ? (
               <PdfMarkMenuContent
                 mark={active}
                 colors={colors}
                 annotator={annotator}
                 onEditNote={() => {
-                  setNoteMark(active);
+                  if (page) deferred.defer(() => { setEditor({ mark: active, page }); });
                 }}
               />
             ) : null}
           </ContextMenuContent>
         </ContextMenu>
       </div>
-      {noteMark && page ? createPortal(
+      {editor ? createPortal(
         <PdfMarkNoteEditor
-          mark={noteMark}
-          onSave={(note) => {
-            void annotator.setNote(noteMark.id, note);
-            setNoteMark(null);
+          key={editor.mark.id}
+          mark={editor.mark}
+          onSave={async (note) => {
+            await annotator.setNote(editor.mark.id, note);
+            setEditor((current) => current === editor ? null : current);
           }}
-          onCancel={() => {
-            setNoteMark(null);
-          }}
+          onCancel={() => { setEditor(null); }}
         />,
-        page,
+        editor.page,
       ) : null}
     </>
   );

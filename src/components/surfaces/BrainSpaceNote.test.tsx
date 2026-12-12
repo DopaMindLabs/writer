@@ -3,6 +3,7 @@ import { fireEvent, renderAtRoute, screen, waitFor } from '@/test/test-utils';
 import { db } from '@/db/db';
 import { useUI } from '@/store/ui';
 import { sampleDoc, sampleNote, sampleSpace } from '@/test/fixtures';
+import { samplePdf } from '@/test/mediaFixture';
 import { NoteKind, NoteState, type Note } from '@/db/schema';
 import {
   useNoteAttachmentsBySpace,
@@ -350,10 +351,19 @@ describe('BrainSpaceNote', () => {
     });
 
     it('opens the source PDF from a filed card', async () => {
-      const linked = { ...sampleNote, linkedDocId: undefined, mediaId: 'pdf1' };
+      await db.media.put({ ...samplePdf, id: 'pdf1' });
+      const linked = { ...sampleNote, kind: NoteKind.Pdf, mediaId: 'pdf1' };
       renderNote(linked);
+      expect(await screen.findByText('Paper.pdf')).toBeVisible();
       await userEvent.click(screen.getByRole('button', { name: 'Open linked PDF' }));
       expect(navigateSpy).toHaveBeenCalledWith(`/s/${sampleSpace.id}/library/pdf1`);
+    });
+
+    it('keeps the card text and shows the missing source after detachment', async () => {
+      renderNote({ ...sampleNote, kind: NoteKind.Pdf });
+      expect(await screen.findByText('PDF unavailable')).toBeVisible();
+      expect(screen.getByText('Hello')).toBeVisible();
+      expect(screen.queryByRole('button', { name: 'Open linked PDF' })).not.toBeInTheDocument();
     });
 
     it('should navigate to the linked doc via useNavigate when the doc-link button is clicked', async () => {

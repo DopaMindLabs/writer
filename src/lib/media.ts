@@ -10,7 +10,7 @@ import { sniffPdfMagic, countPdfPages } from '@/lib/pdf/pdfBytes';
  * the facade stays presentation-free.
  */
 export type PdfValidationResult =
-  | { ok: true }
+  | { ok: true; pageCount: number }
   | { ok: false; reason: 'mime' | 'size' | 'not-pdf' | 'corrupt' };
 
 export const validatePdfFile = async (
@@ -18,26 +18,25 @@ export const validatePdfFile = async (
 ): Promise<PdfValidationResult> => {
   if (!isPdfMime(file.type)) return { ok: false, reason: 'mime' };
   if (file.size > MAX_PDF_BYTES) return { ok: false, reason: 'size' };
-  const blob = new Blob([await file.arrayBuffer()], { type: PDF_MIME });
-  if (!(await sniffPdfMagic(blob))) return { ok: false, reason: 'not-pdf' };
+  if (!(await sniffPdfMagic(file))) return { ok: false, reason: 'not-pdf' };
   try {
-    await countPdfPages(blob);
+    return { ok: true, pageCount: await countPdfPages(file) };
   } catch {
     // A parse failure is the signal we want: report it as a corrupt file rather
     // than propagating the pdfjs error to the caller.
     return { ok: false, reason: 'corrupt' };
   }
-  return { ok: true };
 };
 
 export const addMediaItem = async (input: {
   spaceId: string;
   name: string;
   blob: Blob;
+  pageCount: number;
 }): Promise<MediaItem> => {
   invariant(input.spaceId.length > 0, 'addMediaItem: spaceId required');
   invariant(input.name.length > 0, 'addMediaItem: name required');
-  const pageCount = await countPdfPages(input.blob);
+  invariant(Number.isSafeInteger(input.pageCount) && input.pageCount > 0, 'Invalid PDF page count');
   const now = Date.now();
   const item: MediaItem = {
     id: newId(),
@@ -45,7 +44,7 @@ export const addMediaItem = async (input: {
     name: input.name,
     mime: PDF_MIME,
     size: input.blob.size,
-    pageCount,
+    pageCount: input.pageCount,
     blob: input.blob,
     createdAt: now,
     updatedAt: now,

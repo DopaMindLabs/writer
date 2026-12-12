@@ -847,6 +847,7 @@
   },
   "brainSpace": {
     "canvas": {
+      "pdfFailed": "Could not add this PDF to BrainSpace. Check that the file is in this space’s library and try again.",
       "emptyTitle": "start dumping",
       "emptyHint": "pick a card type below",
       "pendingHint": "shift-click another note to connect · esc to cancel"
@@ -857,6 +858,7 @@
       "addPictureCta": "add a picture",
       "openLinkedDoc": "Open linked document",
       "openLinkedPdf": "Open linked PDF",
+      "pdfUnavailable": "PDF unavailable",
       "fetchedContent": "Fetched content",
       "openDetailsLabel": "Open details",
       "openDetailsTitle": "Open details panel",
@@ -1097,6 +1099,8 @@
     "noteEyebrow": "P.{{page}} · HIGHLIGHT + NOTE",
     "noteCancelHint": "ESC CANCELS",
     "noteSaveHint": "↵ SAVE",
+    "noteSaving": "Saving…",
+    "noteSaveFailed": "Could not save your note. Press Enter to try again.",
     "notePlaceholder": "Add a note…"
   },
   "pdfMarkMenu": {
@@ -1140,6 +1144,7 @@
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
       "resetZoom": "Reset zoom",
+      "addToBrainSpace": "Add to BrainSpace",
       "openLibrary": "Open library"
     },
     "zoom": {
