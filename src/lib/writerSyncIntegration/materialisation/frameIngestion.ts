@@ -63,7 +63,7 @@ const sweepUnappliedFramesLocked = async (db: LoremDB): Promise<number> => {
     const accepted = await db.syncInbox.get(String(frame.operationId));
     if (accepted) continue;
     try {
-      const result = await applyInboundFrame({ db, frame, ring, verifySignature });
+      const result = await applyInboundFrame({ db, frame, ring, resolver: deviceKeyProvider, verifySignature });
       applied += 1;
       if (frame.entityTable === 'docs' && frame.kind === 'put' && result === 'applied') {
         touched.push({ entityId: frame.entityId, deviceId: frame.deviceId });

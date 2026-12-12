@@ -191,8 +191,8 @@ const PAD_CHARACTERS = 3200;
  * DEFLATE-compressed before it is split, and repetitive padding would compress
  * away to nothing without ever reaching a second symbol.
  */
-const advertiseAnOversizedDescription = (page: Page): Promise<void> =>
-  page.addInitScript((count: number) => {
+const advertiseAnOversizedDescription = async (page: Page): Promise<void> => {
+  await page.addInitScript((count: number) => {
     // xorshift32, kept in 32-bit lanes: a multiplicative generator overflows
     // JavaScript's integer precision and decays into a repeating sequence,
     // which would compress away and never reach a second symbol.
@@ -225,6 +225,7 @@ const advertiseAnOversizedDescription = (page: Page): Promise<void> =>
       },
     });
   }, PAD_CHARACTERS);
+};
 
 test('a code too long for one symbol is carried across in parts', async ({
   page,

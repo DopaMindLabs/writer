@@ -1,30 +1,27 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { LoremDB } from '@/db/LoremDB';
-import { asDeviceId, asOperationId } from 'writer-sync/core';
+import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
+import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+import { forgetDeviceKeyRing, saveDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
+import { signFrame } from 'writer-sync/crypto';
+import { makePutFrame } from './writerOperationFactory';
+import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
 import type { EncryptedSyncFrame, SyncInboxEntry } from 'writer-sync/operations';
 import { seenOperations } from './seenOperations';
 
 let db: LoremDB;
 
-const frameOf = (options: {
-  id: string;
-  millis: number;
-  device?: string;
-}): EncryptedSyncFrame => ({
-  v: 1,
-  operationId: asOperationId(options.id),
-  accessScopeId: 'scope-1',
-  entityTable: 'notes',
-  entityId: `entity-${options.id}`,
-  kind: 'put',
-  deviceId: asDeviceId(options.device ?? 'device-a'),
-  logicalAt: { millis: options.millis, counter: 0 },
-  keyId: 'key-1',
-  epoch: 1,
-  payloadHash: 'hash',
-  payload: 'sealed',
-  signature: 'signed',
-});
+const frameOf = async (options: { id: string; millis: number }): Promise<EncryptedSyncFrame> => {
+  const ring = await deriveKeyRing(generateRootSecret(), 1);
+  await saveDeviceKeyRing({ ring, accountId: null });
+  const { deviceId, keys } = await deviceIdentityStore.load();
+  const frame = await makePutFrame({ ring, deviceId, entityTable: 'notes', row: {
+    id: `entity-${options.id}`, accessScopeId: 'scope-1',
+    createdBy: asPrincipalId('me'), updatedBy: asPrincipalId('me'),
+    mutationId: asOperationId(options.id), logicalUpdatedAt: { millis: options.millis, counter: 0 },
+  } });
+  return { ...frame, signature: await signFrame(keys.privateKey, frame) };
+};
 
 const inboxEntryOf = (options: {
   id: string;
@@ -47,6 +44,8 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
+  await forgetDeviceKeyRing();
+  await deviceIdentityStore.forget();
   await db.delete();
 });
 
@@ -67,7 +66,7 @@ describe('seenOperations', () => {
   });
 
   it('covers a frame journalled but not yet swept into the inbox', async () => {
-    await db.syncOperations.put(frameOf({ id: 'op-unswept', millis: 200 }));
+    await db.syncOperations.put(await frameOf({ id: 'op-unswept', millis: 200 }));
 
     const seen = await seenOperations(db);
 
@@ -75,12 +74,22 @@ describe('seenOperations', () => {
   });
 
   it('names an operation once however many records hold it', async () => {
-    await db.syncOperations.put(frameOf({ id: 'op-both', millis: 300 }));
+    await db.syncOperations.put(await frameOf({ id: 'op-both', millis: 300 }));
     await db.syncInbox.put(inboxEntryOf({ id: 'op-both', millis: 300 }));
 
     const seen = await seenOperations(db);
 
-    expect(seen).toHaveLength(1);
+    expect(seen).toMatchObject([{ deviceId: 'device-a', operationId: 'op-both' }]);
+  });
+
+  it('omits unsigned, unreadable and malformed journal rows without receipts', async () => {
+    const signed = await frameOf({ id: 'wrong-key', millis: 200 });
+    const unsigned = await frameOf({ id: 'unsigned', millis: 210 });
+    await db.syncOperations.bulkPut([
+      signed, { ...unsigned, signature: '' },
+      { ...unsigned, operationId: asOperationId('corrupt'), payloadHash: 'invalid' },
+    ]);
+    expect(await seenOperations(db)).toEqual([]);
   });
 
   it('drops an inbox row that cannot order its operation', async () => {
@@ -109,7 +118,7 @@ describe('seenOperations', () => {
       receivedAt: 50,
     } as SyncInboxEntry;
     await db.syncInbox.put(legacy);
-    await db.syncOperations.put(frameOf({ id: 'op-legacy', millis: 50 }));
+    await db.syncOperations.put(await frameOf({ id: 'op-legacy', millis: 50 }));
 
     const seen = await seenOperations(db);
 

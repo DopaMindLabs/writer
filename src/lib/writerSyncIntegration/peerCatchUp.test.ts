@@ -5,6 +5,7 @@ import type { PeerSession } from 'writer-sync/providers/webrtc';
 import type { DataChannelLike } from 'writer-sync/providers/webrtc';
 import {
   buildChunkManifest,
+  buildScopeManifests,
   planCatchUp,
   CATCH_UP_PROTOCOL_VERSION,
   decodeCatchUpMessage,
@@ -27,7 +28,9 @@ import {
   type RootTransferMessage,
 } from 'writer-sync/pairing';
 import { createPeerCatchUp } from './peerCatchUp';
-import { makePutFrame } from './materialisation/writerOperationFactory';
+import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
+import { sweepUnappliedFrames } from './materialisation/frameIngestion';
+import { makeDeleteFrame, makePutFrame } from './materialisation/writerOperationFactory';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { TRANSFER_DEADLINE_MILLIS } from './rootSecretHandover';
 import { peerLinkStatus } from './peerLinkStatus';
@@ -346,6 +349,47 @@ describe('createPeerCatchUp', () => {
     catchUp.stop();
   });
 
+  it('requests the real edit even when a rejected, newer edit claims the same author', async () => {
+    const ring = await installLocalKey();
+    const keys = await generateDeviceIdentity();
+    await createTrustedDeviceStore(db).trust({
+      deviceId: PEER, publicIdentityJwk: await publicJwkOf(keys.publicKey),
+      principalId: asPrincipalId('me'), status: TrustedDeviceStatus.Active,
+      addedAt: 1000, lastSessionAt: 1000, displayName: 'Peer', acknowledgedOperations: {},
+    });
+    const author = async (id: string, millis: number) => {
+      const row = {
+        id: 'n1', accessScopeId: 's1', createdBy: asPrincipalId('me'), updatedBy: asPrincipalId('me'),
+        mutationId: asOperationId(id), logicalUpdatedAt: { millis, counter: 0 }, body: id,
+      };
+      const frame = await makePutFrame({ ring, deviceId: PEER, entityTable: 'notes', row });
+      return { ...frame, signature: await signFrame(keys.privateKey, frame) };
+    };
+    const future = await author('future', Date.now() + 86_400_000);
+    const valid = await author('valid', 1000);
+    await db.syncOperations.put(future);
+    const rejected = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const wire = fakeChannel();
+    const catchUp = createPeerCatchUp(db);
+    try {
+      expect(await sweepUnappliedFrames(db)).toBe(0);
+      expect(await db.syncInbox.get('future')).toBeUndefined();
+      await catchUp.adopt({ session: fakeSession(wire.channel).session, deviceId: PEER });
+      await vi.waitFor(() => expect(wire.sent[0]?.kind).toBe('manifest'));
+      wire.deliver({ v: 1, kind: 'manifest', manifests: buildScopeManifests([valid]) });
+      await vi.waitFor(() => expect(wire.sent[1]).toMatchObject({
+        kind: 'request', requests: [{ accessScopeId: 's1', originDeviceId: PEER }],
+      }));
+      wire.deliver({ v: 1, kind: 'frames', frames: [valid], final: true });
+      await vi.waitFor(async () => expect((await db.notes.get('n1'))?.body).toBe('valid'));
+      expect(await db.syncOperations.get('future')).toBeDefined();
+      expect(await db.syncInbox.get('future')).toBeUndefined();
+    } finally {
+      rejected.mockRestore();
+      catchUp.stop();
+    }
+  });
+
   it('serves a compacted space to a new peer using only its advertised manifest', async () => {
     await seedScope();
     await db.syncInbox.put({
@@ -390,21 +434,20 @@ describe('createPeerCatchUp', () => {
       operationId: string;
       millis?: number;
     }): Promise<void> => {
-      await db.syncOperations.put({
-        v: 1,
-        operationId: asOperationId(options.operationId),
-        accessScopeId: options.accessScopeId,
-        entityTable: 'spaces',
-        entityId: options.entityId,
-        kind: options.kind,
-        deviceId: asDeviceId('this-device'),
-        logicalAt: { millis: options.millis ?? 1000, counter: 0 },
-        keyId: 'key-1',
-        epoch: 1,
-        payloadHash: 'hash',
-        payload: 'sealed',
-        signature: 'signed',
-      });
+      const { deviceId, keys } = await deviceIdentityStore.load();
+      const ring = deviceKeyProvider.current();
+      if (!ring) throw new Error('test needs a held key');
+      const inputs = { ring, deviceId, entityTable: 'spaces' };
+      const operationId = asOperationId(options.operationId);
+      const logicalAt = { millis: options.millis ?? 1000, counter: 0 };
+      const { accessScopeId, entityId } = options;
+      const frame = options.kind === 'delete'
+        ? { ...makeDeleteFrame({ ...inputs, accessScopeId, entityId }), operationId, logicalAt }
+        : await makePutFrame({ ...inputs, row: {
+          id: entityId, accessScopeId, createdBy: asPrincipalId('me'), updatedBy: asPrincipalId('me'),
+          mutationId: operationId, logicalUpdatedAt: logicalAt,
+        } });
+      await db.syncOperations.put({ ...frame, signature: await signFrame(keys.privateKey, frame) });
     };
 
     const scopesOffered = async (): Promise<string[]> => {
@@ -511,13 +554,13 @@ describe('createPeerCatchUp', () => {
     });
 
     it('offers nothing at all while the device holds no key', async () => {
-      await forgetDeviceKeyRing();
       await journal({
         accessScopeId: 's1',
         entityId: 's1',
         kind: 'put',
         operationId: 'op-s1',
       });
+      await forgetDeviceKeyRing();
 
       expect(await scopesOffered()).toEqual([]);
     });

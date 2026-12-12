@@ -1,4 +1,8 @@
 import type { LoremDB } from '@/db/LoremDB';
+import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
+import { admittedFrame } from './frameAdmission';
+import { openJournalledPut } from './journalledRow';
+import { createWriterFrameVerifier } from './writerFrameVerifier';
 import type { SeenOperation, SyncInboxEntry } from 'writer-sync/operations';
 
 /**
@@ -7,8 +11,8 @@ import type { SeenOperation, SyncInboxEntry } from 'writer-sync/operations';
  *
  * The union of two records, deduplicated by operation id:
  *
- * - the retained journal, which also covers frames journalled but not yet
- *   swept into the inbox;
+ * - verified journal entries awaiting the next sweep. A rejected entry must
+ *   never raise a peer's high-water mark or inflate its count;
  * - the inbox, which is never pruned and so still names every operation whose
  *   frame compaction has dropped.
  *
@@ -46,17 +50,34 @@ export const seenOperations = async (db: LoremDB): Promise<SeenOperation[]> => {
     db.syncInbox.toArray() as Promise<StoredInboxEntry[]>,
   ]);
   const seen = new Map<string, SeenOperation>();
-  for (const frame of frames) {
-    seen.set(String(frame.operationId), {
-      accessScopeId: frame.accessScopeId,
-      deviceId: frame.deviceId,
-      operationId: frame.operationId,
-      logicalAt: frame.logicalAt,
-    });
-  }
   for (const entry of entries) {
     const ordered = asSeen(entry);
     if (ordered !== null) seen.set(String(entry.operationId), ordered);
+  }
+
+  // Only an inbox receipt survives compaction or a subsequent revocation.
+  // A provider can write to the journal directly, so check everything else
+  // by the same rules as ingestion before telling a peer we already have it.
+  const verifySignature = createWriterFrameVerifier(db);
+  for (const candidate of frames) {
+    if (seen.has(String(candidate.operationId))) continue;
+    const frame = await admittedFrame({ db, candidate, verifySignature });
+    if (!frame) continue;
+    const ring = deviceKeyProvider.keyFor({
+      accessScopeId: frame.accessScopeId, table: frame.entityTable,
+      primaryKey: frame.entityId, operation: 'read',
+    });
+    if (!ring) continue;
+    if (frame.kind === 'put') {
+      try {
+        await openJournalledPut(ring, frame);
+      } catch {
+        // The signature alone cannot establish that the row matches its header.
+        continue;
+      }
+    }
+    const { accessScopeId, deviceId, operationId, logicalAt } = frame;
+    seen.set(String(operationId), { accessScopeId, deviceId, operationId, logicalAt });
   }
   return [...seen.values()];
 };

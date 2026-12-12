@@ -1,6 +1,7 @@
+import type { LoremDB } from '../src/db/LoremDB';
 import type { Page } from '@playwright/test';
 import { test, expect } from './_helpers';
-import { openCoveredContext, reseedAndGoHome } from './_helpers';
+import { openCoveredContext, openCoveredPage, reseedAndGoHome } from './_helpers';
 import { pair } from './_pairing';
 
 /**
@@ -11,11 +12,8 @@ import { pair } from './_pairing';
  * both devices already hold writing, both add to it, and one takes something
  * away, which is the shape of a real session rather than a first pairing.
  *
- * Both devices stay connected throughout, so what is proven is the live path:
- * a row journalled on one device reaching the other as it is written. Reconciling
- * the same work through *catch-up* — the devices apart while it happens, then
- * brought back together — needs a session torn down and rebuilt mid-test, and is
- * not covered here.
+ * Disconnecting before a rename also exercises the case where a delayed
+ * operation arrives just as a writer removes a device.
  */
 
 /** Key transfer, then catch-up, then materialisation — all across a connection. */
@@ -159,6 +157,60 @@ test('removing the last device lets go of the deletions kept for it', async ({
       message: 'removing the last device did not release its deletion state',
     })
     .toBe(0);
+});
+
+test('an offline rename cannot restore a deleted space when its device is removed', async ({
+  page, browser, browserName,
+}) => {
+  const second = await openCoveredContext(browser, browserName);
+  await reseedAndGoHome(page);
+  await second.goto('/#/');
+  await pair(page, second);
+  const id = await addSpace(page, 'Shared draft');
+  const tile = `space-rail-space-${id}`;
+  await expect(second.getByTestId(tile)).toBeVisible({ timeout: SYNC_TIMEOUT });
+
+  // Reload ends the live connection. The second device writes while offline.
+  await second.reload();
+  await second.goto(`/#/s/${id}/settings`);
+  const name = second.getByTestId('space-settings-name-input');
+  await expect(name).toHaveValue('Shared draft');
+  await name.fill('Offline draft');
+  await name.press('Enter');
+  const readRename = () => second.evaluate(async (spaceId) => {
+    const { db } = window as unknown as { db: LoremDB };
+    const space = await db.spaces.get(spaceId);
+    if (space?.name !== 'Offline draft') return undefined;
+    return db.syncOperations.get(String(space.mutationId));
+  }, id);
+  await expect.poll(readRename).toBeDefined();
+  const rename = await readRename();
+  if (!rename) throw new Error('Missing signed space rename');
+
+  await deleteSpace(page, id, 'Shared draft');
+  await expect(page.getByTestId(tile)).toHaveCount(0);
+  await page.goto('/#/settings?tab=deviceSync');
+  await expect.poll(() => heldDeletions(page)).toBeGreaterThan(0);
+  // A durable provider can deliver an older signed edit between sweeps.
+  // Removing the final device must settle it before retiring the deletion.
+  await page.evaluate(async (frame) => {
+    const { db } = window as unknown as { db: LoremDB };
+    await db.syncOperations.put(frame);
+  }, rename);
+  await page.locator('[data-testid^="trusted-device-remove-"]').first().click();
+  await expect(page.getByText('Removed', { exact: true })).toBeVisible();
+  await expect.poll(() => heldDeletions(page)).toBe(0);
+  const settled = await page.evaluate(async (operationId) => {
+    const { db } = window as unknown as { db: LoremDB };
+    return (await db.syncInbox.get(operationId))?.result;
+  }, rename.operationId);
+  expect(settled).toBe('tombstoned');
+  await expect(page.getByTestId(tile)).toHaveCount(0);
+  // A new tab boots ingestion again from the retained journal.
+  const reopened = await openCoveredPage(page.context(), browserName);
+  await reopened.goto('/#/settings?tab=deviceSync');
+  await expect(spaceRail(reopened).first()).toBeVisible();
+  await expect(reopened.getByTestId(tile)).toHaveCount(0);
 });
 
 test('a deletion the other device has confirmed is compacted away', async ({

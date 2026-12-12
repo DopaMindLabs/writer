@@ -1,5 +1,6 @@
 import type { LoremDB } from '../src/db/LoremDB';
-import { test, expect, openCoveredContext } from './_helpers';
+import type { Page } from '@playwright/test';
+import { test, expect, openCoveredContext, openCoveredPage } from './_helpers';
 import { reseedAndGoHome, gotoFirstDoc, expectNoA11yViolations } from './_helpers';
 
 const PASSPHRASE = 'a-strong-passphrase';
@@ -7,14 +8,14 @@ const PASSPHRASE = 'a-strong-passphrase';
 const STRUCTURE_ONLY = { disableRules: ['color-contrast'] };
 
 /** Tick the evaluation-account acknowledgement so sign-in can proceed. */
-const acknowledgeSignIn = async (page: import('@playwright/test').Page) => {
+const acknowledgeSignIn = async (page: Page) => {
   await expect(page.getByTestId('cloud-signin-ack-dialog')).toBeVisible();
   await page.getByTestId('cloud-signin-ack-checkbox').click();
   await page.getByTestId('cloud-signin-ack-continue').click();
 };
 
 /** Set up encryption so sign-in becomes available (passphrase before sign-in). */
-const setUpEncryption = async (page: import('@playwright/test').Page) => {
+const setUpEncryption = async (page: Page) => {
   await page.getByTestId('cloud-setup').click();
   await page.getByTestId('passphrase-input').fill(PASSPHRASE);
   await page.getByTestId('passphrase-confirm').fill(PASSPHRASE);
@@ -165,12 +166,10 @@ test.describe('cloud sync beta gating', () => {
 });
 
 test.describe('cloud sync key conflict', () => {
-  test('replaces a foreign account key without erasing the new profile’s writing', async ({
-    page, browser, browserName,
-  }) => {
-    const original = await openCoveredContext(browser, browserName);
-    const setup = '/?cloud-sync=on&reseed=1#/settings?tab=cloudSync';
-    const signedIn = '/?cloud-sync=on&cloud-devices=registrar#/settings?tab=cloudSync';
+  const setup = '/?cloud-sync=on&reseed=1#/settings?tab=cloudSync';
+  const signedIn = '/?cloud-sync=on&cloud-devices=registrar#/settings?tab=cloudSync';
+
+  const existingAccount = async (original: Page) => {
     await original.goto(setup);
     await setUpEncryption(original);
     await original.goto(signedIn);
@@ -184,7 +183,62 @@ test.describe('cloud sync key conflict', () => {
       return { escrow, frame };
     });
     expect(account.frame).toBeDefined();
+    return account;
+  };
 
+  test('adopts the account key after a retry and keeps local writing across reload', async ({
+    page, browser, browserName,
+  }) => {
+    const account = await existingAccount(await openCoveredContext(browser, browserName));
+    await page.goto(setup);
+    await setUpEncryption(page);
+    const localWriting = (tab: Page) => tab.evaluate(async () => {
+      const { db } = window as unknown as { db: LoremDB };
+      return (await db.docs.toArray()).map(({ id, body }) => ({ id, body }));
+    });
+    const before = await localWriting(page);
+    expect(before.length).toBeGreaterThan(0);
+    // Simulate only the account provider delivering its escrow. Both profiles
+    // have real, distinct keys and the app handles the entire unlock.
+    await page.evaluate(async (escrow) => {
+      const { db } = window as unknown as { db: LoremDB };
+      await db.cloudCrypto.put(escrow);
+    }, account.escrow);
+    await page.goto(signedIn);
+    await page.getByRole('button', { name: /unlock now/i }).click();
+    const dialog = page.getByTestId('cloud-conflict-dialog');
+    const passphrase = dialog.getByTestId('cloud-conflict-passphrase');
+    const unlock = dialog.getByTestId('cloud-conflict-unlock');
+    await passphrase.fill('incorrect passphrase');
+    await unlock.click();
+    await expect(dialog.getByRole('alert')).toContainText(/doesn't match/i);
+    await expectNoA11yViolations(page, { context: 'retry account unlock', ...STRUCTURE_ONLY });
+    expect(await localWriting(page)).toEqual(before);
+
+    await passphrase.fill(PASSPHRASE);
+    await unlock.click();
+    await expect(dialog).toHaveCount(0, { timeout: 15_000 });
+    // A newly opened tab has to hydrate the saved key from scratch.
+    const reopened = await openCoveredPage(page.context(), browserName);
+    await reopened.goto(signedIn);
+    await expect(reopened.getByTestId('cloud-section')).toBeVisible();
+    await reopened.reload();
+    await expect(reopened.getByTestId('cloud-section')).toBeVisible();
+    await expect(reopened.getByText(/locked on another device/i)).toHaveCount(0);
+    expect(await localWriting(reopened)).toEqual(before);
+    const restoredKey = await reopened.evaluate(async () => {
+      const { db } = window as unknown as { db: LoremDB };
+      const [escrow] = await db.cloudCrypto.toArray();
+      return btoa(String.fromCharCode(...escrow.fingerprint));
+    });
+    expect(restoredKey).toBe(account.frame.keyId);
+  });
+
+  test('replaces a foreign account key without erasing the new profile’s writing', async ({
+    page, browser, browserName,
+  }) => {
+    const original = await openCoveredContext(browser, browserName);
+    const account = await existingAccount(original);
     // Only transport is simulated. The second profile never has the original
     // master and never opens this frame. Its own key is still pending.
     await page.goto(setup);
