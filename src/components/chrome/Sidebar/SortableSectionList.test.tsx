@@ -49,6 +49,7 @@ const renderList = (
       spaceId="s1"
       activeDocId={null}
       onBrainSpace={false}
+      onMediaLibrary={false}
       notesCount={0}
       canManage
       docHref={(id) => `/s/s1/d/${id}`}

@@ -13,6 +13,7 @@ const renderNav = (over: Partial<ComponentProps<typeof SidebarNav>> = {}) =>
       sections={[sampleSection]}
       notesCount={0}
       onBrainSpace={false}
+      onMediaLibrary={false}
       modeSuffix=""
       space={sampleSpace}
       {...over}

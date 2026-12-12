@@ -3,8 +3,10 @@ import {
   DndContext,
   SortableContext,
   closestCenter,
+  pointerWithin,
   verticalListSortingStrategy,
   type Announcements,
+  type CollisionDetection,
   type DragCancelEvent,
   type DragEndEvent,
   type DragStartEvent,
@@ -37,12 +39,23 @@ const SILENT_ANNOUNCEMENTS: Announcements = {
   onDragCancel: () => undefined,
 };
 
+const sidebarCollision = (sectionIds: readonly string[]): CollisionDetection => (args) => {
+  // A section can be much taller than its header. Honor the document drop
+  // beneath the pointer even when another row's center is closer.
+  if (args.pointerCoordinates && !sectionIds.includes(String(args.active.id))) {
+    const hits = pointerWithin(args);
+    if (hits.length > 0) return hits;
+  }
+  return closestCenter(args);
+};
+
 interface SortableSectionListProps {
   topSections: Section[];
   docsForSection: Map<string, Doc[]>;
   spaceId: string;
   activeDocId: string | null;
   onBrainSpace: boolean;
+  onMediaLibrary: boolean;
   notesCount: number;
   canManage: boolean;
   docHref: (docId: string) => string;
@@ -82,7 +95,7 @@ export const SortableSectionList = (props: SortableSectionListProps) => {
     <DndContext
       id="sidebar-dnd"
       sensors={sensors}
-      collisionDetection={closestCenter}
+      collisionDetection={sidebarCollision(sectionIds)}
       accessibility={{
         container: host,
         announcements: SILENT_ANNOUNCEMENTS,
@@ -106,6 +119,7 @@ export const SortableSectionList = (props: SortableSectionListProps) => {
             spaceId={props.spaceId}
             activeDocId={props.activeDocId}
             onBrainSpace={props.onBrainSpace}
+            onMediaLibrary={props.onMediaLibrary}
             notesCount={props.notesCount}
             canManage={props.canManage}
             docHref={props.docHref}

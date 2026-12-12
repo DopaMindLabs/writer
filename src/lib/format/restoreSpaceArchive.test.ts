@@ -90,7 +90,7 @@ describe('restoreSpaceArchive', () => {
     const backups = await db.backups.where('scope').equals('s1').toArray();
     expect(backups).toHaveLength(1);
     expect(backups[0].kind).toBe('snapshot');
-    expect(backups[0].format).toBe('archive-v2');
+    expect(backups[0].format).toBe('archive-v3');
     expect(backups[0].label).toBe('pre-restore');
 
     const preRestore = await parseSpaceArchive(backups[0].payload);

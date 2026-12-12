@@ -1,7 +1,7 @@
 import { invariant } from '@/lib/invariant';
 import type { SpaceSnapshot } from '@/lib/backup/buildSpaceMarkdownZip';
 
-export const ARCHIVE_FORMAT_VERSION = 2;
+export const ARCHIVE_FORMAT_VERSION = 3;
 export const MANIFEST_FILENAME = 'manifest.json';
 
 export interface ArchiveManifest {
@@ -14,6 +14,8 @@ export interface ArchiveManifest {
     docs: number;
     notes: number;
     noteAttachments: number;
+    media: number;
+    pdfAnnotations: number;
     annotations: number;
     citations: number;
     connections: number;
@@ -40,6 +42,8 @@ export const buildManifest = (
     docs: snapshot.docs.length,
     notes: snapshot.notes.length,
     noteAttachments: snapshot.attachments.length,
+    media: snapshot.media.length,
+    pdfAnnotations: snapshot.pdfAnnotations.length,
     annotations: snapshot.annotations.length,
     citations: snapshot.citations.length,
     connections: snapshot.connections.length,
@@ -68,6 +72,8 @@ const parseCounts = (value: unknown): ArchiveManifest['counts'] => {
     docs: readCount(value, 'docs'),
     notes: readCount(value, 'notes'),
     noteAttachments: readCount(value, 'noteAttachments'),
+    media: readCount(value, 'media'),
+    pdfAnnotations: readCount(value, 'pdfAnnotations'),
     annotations: readCount(value, 'annotations'),
     citations: readCount(value, 'citations'),
     connections: readCount(value, 'connections'),
