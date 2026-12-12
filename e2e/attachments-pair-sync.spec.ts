@@ -137,7 +137,7 @@ test('images keep crossing a live link past a partial attachment, one after anot
   });
 });
 
-test('an image crosses a paired connection and survives reload', async ({
+test('a catch-up image and a later live image both survive reload', async ({
   page,
   browser,
   browserName,
@@ -148,6 +148,11 @@ test('an image crosses a paired connection and survives reload', async ({
   const spaceId = await getFirstSpaceIdFromHome(page);
   await peer.goto('/#/');
 
+  await page.goto(`/#/s/${spaceId}/brain-space`);
+  await attachImage(page, 'before-pairing.png');
+  await page.keyboard.press('Escape');
+  await page.goto('/#/');
+
   await pair(page, peer);
   await expect(peer.locator('[data-testid^="space-rail-space-"]').first()).toBeVisible({
     timeout: SYNC_TIMEOUT,
@@ -157,12 +162,18 @@ test('an image crosses a paired connection and survives reload', async ({
 
   await page.goto(`/#/s/${spaceId}/brain-space`);
   await peer.goto(`/#/s/${spaceId}/brain-space`);
+  await expect(peer.getByRole('img', { name: 'before-pairing.png' })).toBeVisible({
+    timeout: SYNC_TIMEOUT,
+  });
   await attachImage(page, 'paired.png');
 
   await expect(peer.getByRole('img', { name: 'paired.png' })).toBeVisible({
     timeout: SYNC_TIMEOUT,
   });
   await peer.reload();
+  await expect(peer.getByRole('img', { name: 'before-pairing.png' })).toBeVisible({
+    timeout: SYNC_TIMEOUT,
+  });
   await expect(peer.getByRole('img', { name: 'paired.png' })).toBeVisible({
     timeout: SYNC_TIMEOUT,
   });

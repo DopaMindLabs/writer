@@ -132,6 +132,7 @@ const ringFor = (options: {
 const writeFrames = async (options: {
   syncOps: DBCoreTable;
   inbox: DBCoreTable;
+  sources: DBCoreTable;
   trans: DBCoreTransaction;
   frames: EncryptedSyncFrame[];
 }): Promise<void> => {
@@ -142,6 +143,12 @@ const writeFrames = async (options: {
     values: options.frames,
   });
   invariant(stored.numFailures === 0, 'could not store local operation frames');
+  const cleared = await options.sources.mutate({
+    type: 'delete',
+    trans: options.trans,
+    keys: options.frames.map((frame) => [frame.entityTable, frame.entityId]),
+  });
+  invariant(cleared.numFailures === 0, 'could not retire previous inbound winners');
   const result = await options.inbox.mutate({
     type: 'put',
     trans: options.trans,
@@ -313,6 +320,7 @@ const journalPut = async (options: {
   table: DBCoreTable;
   syncOps: DBCoreTable;
   inbox: DBCoreTable;
+  sources: DBCoreTable;
   syncTombstones: DBCoreTable;
   syncChunks?: DBCoreTable;
   resolver: ScopeKeyResolver;
@@ -350,7 +358,7 @@ const journalPut = async (options: {
     (frame, i): frame is EncryptedSyncFrame =>
       frame !== null && !(i in response.failures),
   );
-  await writeFrames({ syncOps, inbox: options.inbox, trans: req.trans, frames: journalled });
+  await writeFrames({ syncOps, inbox: options.inbox, sources: options.sources, trans: req.trans, frames: journalled });
   await clearTombstones({
     syncTombstones,
     trans: req.trans,
@@ -394,6 +402,7 @@ const journalDelete = async (options: {
   table: DBCoreTable;
   syncOps: DBCoreTable;
   inbox: DBCoreTable;
+  sources: DBCoreTable;
   syncTombstones: DBCoreTable;
   syncChunks?: DBCoreTable;
   resolver: ScopeKeyResolver;
@@ -435,7 +444,7 @@ const journalDelete = async (options: {
       row && !(index in response.failures) ? [String(row.id)] : [],
     ),
   });
-  await writeFrames({ syncOps, inbox: options.inbox, trans: req.trans, frames });
+  await writeFrames({ syncOps, inbox: options.inbox, sources: options.sources, trans: req.trans, frames });
   await writeTombstones({ syncTombstones, trans: req.trans, frames });
   return response;
 };
@@ -444,6 +453,7 @@ const journalMutate = (options: {
   table: DBCoreTable;
   syncOps: DBCoreTable;
   inbox: DBCoreTable;
+  sources: DBCoreTable;
   syncTombstones: DBCoreTable;
   syncChunks?: DBCoreTable;
   deps: OperationJournalDeps;
@@ -461,6 +471,7 @@ const journalMutate = (options: {
   const shared = {
     table,
     inbox: options.inbox,
+    sources: options.sources,
     syncOps,
     syncTombstones,
     syncChunks,
@@ -483,7 +494,7 @@ const widenStores = (
   if (!stores.some((store) => journalled.has(store))) return stores;
   // Deletion state commits with the deletion that produced it, so the scope a
   // journalled write runs in has to reach it.
-  const journal = withStore(stores, 'syncOperations');
+  const journal = withStore(withStore(stores, 'syncOperations'), 'syncSourceFrames');
   const widened = withStore(withStore(journal, 'syncTombstones'), 'syncInbox');
   return stores.some((store) => chunked.has(store))
     ? withStore(widened, 'syncAttachmentChunks')
@@ -538,6 +549,7 @@ export const createOperationJournalMiddleware = (
             if (applying.has(req.trans)) return table.mutate(req);
             return journalMutate({
               inbox: down.table('syncInbox'),
+              sources: down.table('syncSourceFrames'),
               table,
               syncOps: down.table('syncOperations'),
               syncTombstones: down.table('syncTombstones'),

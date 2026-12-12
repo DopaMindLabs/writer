@@ -116,6 +116,7 @@ describe('derived sets match the established behaviour', () => {
         'syncPendingHistory',
         'syncProviderBindings',
         'syncScopeRebindings',
+        'syncSourceFrames',
         'syncTombstones',
         'syncs',
         'trustedDevices',

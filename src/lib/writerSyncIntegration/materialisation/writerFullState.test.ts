@@ -22,7 +22,7 @@ import {
 } from 'writer-sync/operations';
 import { compactJournal } from './compactJournal';
 import { applyInboundFrame } from './writerOperationMaterialiser';
-import { journalledDelete, journalledPut } from './writerOperationFactory';
+import { journalledDelete, journalledPut, makePutFrame, signAuthoredFrames } from './writerOperationFactory';
 import {
   MissingRetainedDeleteError,
   createWriterFullState,
@@ -133,6 +133,32 @@ describe('createWriterFullState', () => {
     // same rule as any other, so an unsigned one would be refused on arrival.
     for (const frame of frames) {
       expect(await verifyFrameSignature(identityKeys.publicKey, frame)).toBe(true);
+    }
+  });
+
+  it('keeps the original author and winner of tied edits when a relay rebuilds compacted history', async () => {
+    const author = await generateDeviceIdentity();
+    const [original] = await signAuthoredFrames(author.privateKey, [
+      await makePutFrame({ ring, deviceId: asDeviceId('z'), entityTable: 'notes', row: note() }),
+    ]);
+    const verifySignature = (frame: typeof original) => verifyFrameSignature(author.publicKey, frame);
+    await applyInboundFrame({ db, frame: original, ring, verifySignature });
+    await compactJournal(db, () => 400 * MILLIS_PER_DAY);
+    expect(await db.syncOperations.count()).toBe(0);
+    const [rebuilt] = await fullState()('s1');
+    expect(rebuilt).toEqual(original);
+    const receiver = new LoremDB('relay-target');
+    try {
+      await journalledPut({
+        db: receiver, ring, deviceId: asDeviceId('m'), entityTable: 'notes',
+        row: note({ body: 'competitor', mutationId: asOperationId('op-m') }),
+      });
+      for (const frame of [rebuilt, original]) {
+        expect(await applyInboundFrame({ db: receiver, frame, ring, verifySignature })).toBe('applied');
+        expect((await receiver.notes.get('n1'))?.body).toBe('hello');
+      }
+    } finally {
+      await receiver.delete();
     }
   });
 

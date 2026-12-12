@@ -21,7 +21,7 @@ const CLOUD_URL = 'https://spike.dexie.cloud';
 const UNSYNCED = [
   'settings', 'backups', 'syncs', 'syncConfigs',
   'docInspectorConfigs', 'meta', 'docUpdates',
-  'syncInbox', 'syncTombstones', 'syncProviderBindings', 'syncScopeRebindings', 'syncPendingHistory',
+  'syncInbox', 'syncSourceFrames', 'syncTombstones', 'syncProviderBindings', 'syncScopeRebindings', 'syncPendingHistory',
   'trustedDevices',
   'spaces', 'sections', 'docs', 'notes', 'noteAttachments',
   'citations', 'connections', 'palettes', 'annotations', 'revisions',

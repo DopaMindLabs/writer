@@ -1,3 +1,4 @@
+import type { LoremDB } from '../src/db/LoremDB';
 import { test, expect } from './_helpers';
 import { openCoveredContext, openCoveredPage, reseedAndGoHome } from './_helpers';
 import { pair } from './_pairing';
@@ -84,4 +85,20 @@ test('writing done after pairing reaches the other device too', async ({
   await expect(second.locator('[data-testid^="space-rail-space-"]')).toHaveCount(3, {
     timeout: SYNC_TIMEOUT,
   });
+
+  // More than the transport queue can hold as individual messages. A single
+  // BibTeX import commits all of these edits on the sibling tab.
+  const spaceId = new URL(sibling.url()).hash.split('/')[2];
+  await sibling.goto(`/#/s/${spaceId}/citations`);
+  await sibling.getByTestId('citations-add-toggle').click();
+  const entries = Array.from({ length: 80 }, (_, i) =>
+    `@article{bulk${String(i)}, author={Writer}, title={Entry ${String(i)}}, year={2026}}`);
+  await sibling.getByTestId('citations-manual-add-input').fill(entries.join('\n'));
+  await sibling.getByTestId('citations-manual-add-submit').click();
+  await expect(sibling.getByTestId('citations-status')).toContainText(/imported 80 citations/i);
+  await expect.poll(() => second.evaluate(async (id) => {
+    const { db } = window as unknown as { db: LoremDB };
+    const rows = await db.citations.where('spaceId').equals(id).toArray();
+    return rows.map(({ key }) => key).sort();
+  }, spaceId), { timeout: SYNC_TIMEOUT }).toEqual(entries.map((_, i) => 'bulk' + String(i)).sort());
 });

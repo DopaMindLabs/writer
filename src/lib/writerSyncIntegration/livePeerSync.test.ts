@@ -49,7 +49,7 @@ const frameOf = (overrides: Partial<EncryptedSyncFrame> = {}): EncryptedSyncFram
 });
 
 /** A coordinator offering one realtime provider, and a record of what it sent. */
-const fakeCoordinator = (transportCeiling?: number) => {
+const fakeCoordinator = (transportCeiling?: number, paced?: (bytes: Uint8Array) => Promise<void>) => {
   const sent: { scope: string; message: CatchUpMessage }[] = [];
   const closed: string[] = [];
   const created: string[] = [];
@@ -77,6 +77,7 @@ const fakeCoordinator = (transportCeiling?: number) => {
                 });
                 return Promise.resolve({
                   sharesStore: false,
+                  sendWhenReady: paced,
                   peerDeviceId: asDeviceId(THERE),
                   maxMessageBytes: transportCeiling,
                   send: (bytes: Uint8Array) => {
@@ -158,6 +159,34 @@ afterEach(async () => {
 });
 
 describe('startLivePeerSync', () => {
+  it('waits for capacity once per batch instead of overflowing a stalled link on bulk commits', async () => {
+    let resume = (): void => undefined;
+    const capacity = new Promise<void>((resolve) => { resume = resolve; });
+    const sent: string[] = [];
+    const paced = vi.fn(async (bytes: Uint8Array) => {
+      await capacity;
+      const message = decodeCatchUpMessage(bytes);
+      if (message.kind === 'frames') sent.push(...message.frames.map((frame) => String(frame.operationId)));
+    });
+    const peer = fakeCoordinator(undefined, paced);
+    const stop = start(peer);
+    const frames = Array.from({ length: 80 }, (_, i) =>
+      frameOf({ operationId: asOperationId('bulk-' + String(i)) }));
+    try {
+      await db.syncOperations.bulkPut(frames);
+      await vi.waitFor(() => { expect(peer.created).toHaveLength(1); });
+      expect(peer.sent).toEqual([]);
+      expect(paced).toHaveBeenCalledOnce();
+      resume();
+      await vi.waitFor(() => { expect(sent).toEqual(frames.map((frame) => frame.operationId)); });
+      expect(paced).toHaveBeenCalledTimes(2);
+      expect(peer.closed).toEqual([]);
+    } finally {
+      resume();
+      stop();
+    }
+  });
+
   it('asks for no link at all while nothing is paired', async () => {
     // Asking parks the continuation on a peer that may never arrive, and it
     // holds the frame's ciphertext while it waits — one per save, for as long

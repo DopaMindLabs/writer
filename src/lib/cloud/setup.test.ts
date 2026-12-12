@@ -403,8 +403,10 @@ describe('cloud key conflict resolution', () => {
         await device.syncAttachmentChunks.bulkPut([...old.chunks, ...kept.chunks, ...orphan.chunks]);
       }
       await db.syncPendingHistory.put(old.frame);
+      await db.syncSourceFrames.bulkPut([old.frame, kept.frame]);
       await eraseSyncedContent(db);
       expect(await db.syncPendingHistory.count()).toBe(0);
+      expect(await db.syncSourceFrames.toCollection().primaryKeys()).toEqual([['noteAttachments', 'current']]);
       // Deliver only the deletes actually queued by the addon, never a copy of the reset database.
       for (const name of ['syncOperations', 'syncAttachmentChunks']) {
         const queue = await db.table<{ type: string; keys: IDBValidKey[] }>(`$${name}_mutations`).toArray();

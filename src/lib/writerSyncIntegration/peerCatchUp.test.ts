@@ -62,6 +62,7 @@ const fakeChannel = (readyState: 'open' | 'connecting' = 'open') => {
   };
   return {
     sent,
+    messageListeners: () => listeners.get('message')?.length ?? 0,
     /** Bring a connecting channel up, the way a real one settles. */
     open: (channel: { readyState: string }) => {
       channel.readyState = 'open';
@@ -1241,6 +1242,26 @@ describe('createPeerCatchUp', () => {
       expect(scope.sent).toEqual([{ v: 1, kind: 'manifest', manifests: [] }]);
     });
     expect(control.sent).toEqual([]);
+    catchUp.stop();
+  });
+
+  it('keeps catch-up off the outgoing live attachment channel and receives only on the peer direction', async () => {
+    const control = fakeChannel();
+    const peer = fakeSession(control.channel);
+    const catchUp = createPeerCatchUp(db);
+    await catchUp.adopt({ session: peer.session, deviceId: PEER });
+    await vi.waitFor(() => { expect(control.sent).toHaveLength(1); });
+    const local = fakeChannel();
+    const incoming = fakeChannel();
+    Object.assign(local.channel, { label: 's1/live-local' });
+    Object.assign(incoming.channel, { label: 's1/live-' + String(PEER) });
+    peer.arriveChannel(local.channel);
+    peer.arriveChannel(incoming.channel);
+    await settled();
+    expect(local.sent).toEqual([]);
+    expect(local.messageListeners()).toBe(0);
+    expect(incoming.messageListeners()).toBe(1);
+    expect(incoming.sent).toEqual([]);
     catchUp.stop();
   });
 

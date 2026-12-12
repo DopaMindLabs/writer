@@ -4,8 +4,9 @@ import type { SyncAttachmentChunk } from '@/db/schema';
 import { appLogger } from '@/lib/appLogger';
 import { invariant } from '@/lib/invariant';
 import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
+import { openJournalledPut } from './materialisation/journalledRow';
 import { manifestOf } from './materialisation/attachmentFrameMaterialiser';
-import { fromBase64, openOperationPayload, toBase64, type ScopeKeyResolver } from 'writer-sync/crypto';
+import { fromBase64, toBase64, type ScopeKeyResolver } from 'writer-sync/crypto';
 import {
   buildChunkManifest,
   compareOperations,
@@ -79,9 +80,9 @@ const bindingFor = async (
   });
   if (!ring) return null;
   try {
-    const row = await openOperationPayload(ring, frame, frame.payload);
+    const row = await openJournalledPut(ring, frame);
     const expected = manifestOf(row.blobRef);
-    if (row.id !== attachmentId || !sameManifest(expected, manifest)) return null;
+    if (!sameManifest(expected, manifest)) return null;
     return { accessScopeId, keyId: frame.keyId, manifest: expected };
   } catch {
     // An unreadable or malformed reference cannot authorise a transfer.
