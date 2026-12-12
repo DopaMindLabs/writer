@@ -549,7 +549,7 @@ i18next is wired in with namespaces `common`, `chrome`, `screens`, `app`, `templ
 
 Manual export of an entire space as a Markdown `.zip` archive, with a history of past snapshots kept in IndexedDB. Reached via **Space settings → Backups**.
 
-**v1 scope.** Manual snapshot only — no auto-snapshots, no cloud sync, no restore yet. Restore / import is the same surface and is on the roadmap (the per-file YAML frontmatter is stable to make round-tripping straightforward when it lands). Other export formats (LaTeX, HTML, PDF) are deferred; `Backup.format` is a discriminator (`'md-zip'` today) so future formats can co-exist in the same table.
+**Recovery.** Structured archives include a manifest and records alongside Markdown. Import creates a new space. Snapshot restore saves a safety copy first. Both prepare editor state before writing and commit document seeds with their rows, so failure leaves no partial import or replacement.
 
 **Snapshot creation.** Clicking **+ snapshot now**:
 
@@ -586,7 +586,7 @@ Subsections nest under their parent section folder. Docs whose `sectionId` doesn
 | SIZE | `backup.size` | Human-readable (B / kB / MB) |
 | Actions | — | `↓ download` (re-downloads the stored blob) · `delete` (confirm dialog → row removed) |
 
-A disabled `↑ restore from file · soon` hint sits beside the snapshot button to telegraph the next step on this surface.
+Settings → Export / import accepts structured archives. Markdown-only ZIPs remain readable outside Writer.
 
 **Storage cost.** Blobs sit inside IndexedDB on the `backups` object store. The `payload` field is not indexed (index spec: `'id, when, scope, kind'`) so changing its type to `Blob` did not require a Dexie version bump. Practical implication: many snapshots of a large space can accumulate quickly — there is no auto-prune in v1.
 
@@ -693,7 +693,7 @@ These exist as scaffolding only — they are visible in the UI but not yet funct
 - **Space settings → Sharing** (per-space visibility, shared links).
 - **Space settings → Template** (change template after creation).
 - **Space settings → Members** (no implementation behind the tab).
-- **Backup restore / import** — disabled `↑ restore from file · soon` hint in the Backups tab; the format is stable, the reverse path is not built.
+
 - **Auto-snapshots and cloud sync** — Backups are manual-only in v1; no scheduled snapshots, no off-device replication.
 - **Other export formats** — LaTeX, HTML, PDF; `Backup.format` discriminator is in place but only `md-zip` ships.
 - **Languages other than English** — i18n framework is wired but only `en` resources are shipped.

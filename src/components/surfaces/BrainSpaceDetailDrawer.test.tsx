@@ -89,7 +89,9 @@ describe('BrainSpaceDetailDrawer', () => {
       const heading = await screen.findByTestId(
         'brain-detail-drawer-connections-heading',
       );
-      expect(heading).toHaveTextContent(/Connections \(1\)/);
+      await waitFor(() => {
+        expect(heading).toHaveTextContent(/Connections \(1\)/);
+      });
     });
 
     it('should show the empty-connections hint when a note has no connections', async () => {

@@ -24,6 +24,14 @@ describe('importSpaceArchive', () => {
   const buildArchiveBlob = async (): Promise<Blob> =>
     buildSpaceArchive(await readSpaceSnapshot('s1'), WHEN);
 
+  it('leaves no partial copy when a document cannot be seeded', async () => {
+    const archive = await parseSpaceArchive(await buildArchiveBlob());
+    archive.docs[0].body = '{';
+    await expect(importSpaceArchive(archive)).rejects.toThrow();
+    expect(await db.spaces.count()).toBe(1);
+    expect(await db.docs.count()).toBe(archive.docs.length);
+  });
+
   it('creates a new space with entirely fresh ids', async () => {
     const { spaceId } = await importSpaceArchive(
       await parseSpaceArchive(await buildArchiveBlob()),
