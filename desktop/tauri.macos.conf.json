@@ -1,0 +1,10 @@
+{
+  "build": {
+    "beforeBundleCommand": "node desktop/macVersion.mjs"
+  },
+  "bundle": {
+    "macOS": {
+      "infoPlist": "gen/version.plist"
+    }
+  }
+}

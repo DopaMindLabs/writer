@@ -32,6 +32,11 @@ The local app is in `desktop/target/release/bundle/macos/LIpsum Writer.app`.
 It embeds `desktop/dist`. This command assumes no signing credentials and
 makes no distribution or notarisation arrangements.
 
+The Mac bundle uses the numeric part of the package version for both version
+fields in `Info.plist`. For example, About shows `0.6.0-alpha` while Finder
+shows `0.6.0`. Prereleases of the same version share a build number in this
+local prototype. Distribution will need a separate, increasing build number.
+
 ## Verify the build
 
 1. On a fresh macOS user account, disconnect the network before the first
@@ -85,6 +90,12 @@ ports, 49152 and 49153. It checks recovery after a truncated ZIP, then takes
 a space from Chromium through the desktop UI and back. The two desktop runs
 use fresh persistent WebKit and Chromium profiles. The tests compare the
 original and imported documents, a saved revision and the image bytes.
+
+On pull requests that touch these builds, the **Desktop macOS** workflow
+builds an unsigned Apple Silicon app, checks its executable, identifier and
+version fields, and runs the Rust, UI and archive tests. It has read access
+to the repository and does not upload or distribute the app. A Mac user
+still needs to complete the offline launch and VoiceOver checks above.
 
 ## Application boundaries
 
