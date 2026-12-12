@@ -161,7 +161,7 @@ export const sealRow = async (
 };
 
 /** Whether a value has the exact v2 envelope shape. */
-const isV2Envelope = (value: unknown): value is CipherEnvelopeV2 => {
+export const isV2Envelope = (value: unknown): value is CipherEnvelopeV2 => {
   if (typeof value !== 'object' || value === null) return false;
   const raw = value as Record<string, unknown>;
   return (

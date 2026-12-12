@@ -128,6 +128,21 @@ Use this when you no longer have the passphrase but still have the recovery code
 4. Enter your recovery code.
 5. Set a new passphrase when prompted.
 
+## When another device locked your notes
+
+Choose **Unlock now** and enter the passphrase you used on the other device.
+If you have the recovery code, try [recovering your account](#recover-an-account)
+before erasing anything.
+
+If you have lost both, choose **I don't have that passphrase**. Only type
+**ERASE** and choose **Erase the account's copy** if you are ready to lose
+the encrypted notes and attachments in that account. This cannot be undone.
+The change reaches the cloud when this device syncs. Writer keeps the writing
+you can open on this device. Other devices may still have local copies and backups.
+
+If Writer cannot complete the reset, check the account you signed in to.
+You can try again or go back to unlock your notes.
+
 ## Forget encryption on a device
 
 Use this to remove the key from one browser — for example a shared computer.

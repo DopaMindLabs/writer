@@ -429,15 +429,22 @@ The user resolves it from the cloud settings section in one of two ways:
   unwrapped, the device adopts that key, its own rows are re-sealed under it, and the master
   is re-wrapped under the passphrase kept going forward. Old data and new both decrypt; one
   passphrase remains.
-- **Erase** (escape hatch, when that passphrase is lost) — drop the account rows this device
-  cannot read (their deletions sync away), keep the notes it wrote itself, and publish this
-  device's escrow as the account's. Because this is **irreversible**, it is a deliberate
-  two-step gesture: the erase step carries an explicit "this can't be undone" warning and its
-  destructive button is armed only once the user types a confirmation word (`ERASE`), mirroring
-  the type-the-name gesture that guards deleting a space. It is safe against a stolen device or
-  a hostile client — a delete only replicates for a realm the authenticated identity is already
-  authorised to write, so the hatch can only erase content the signed-in user already owns; it
-  is lost-passphrase recovery for your own account, not a way to overwrite someone else's.
+- **Erase** is irreversible. Only after a warning and a typed `ERASE` does Writer
+  verify the signed-in account, the pending escrow and the device key. One transaction
+  replaces the account escrow and queues deletion of the retired key's `syncOperations`
+  and `syncAttachmentChunks`. Both stores index the public key fingerprint. This also
+  covers unopened operations and chunks whose frames were compacted. Writer removes local
+  projections and pending history sealed with that key, preserving replay receipts and
+  the device's own writing. A missing replacement or a failed transaction leaves the
+  conflict open. A stale flag with neither escrow clears without deleting anything.
+  The changes reach other devices through normal sync. Local copies and backups can survive.
+
+To verify reset in a disposable account, sync a note and image from the first profile.
+Create a different key in a second profile and sign in to that account. Confirm erase on
+the second profile and wait for both profiles to finish syncing. Verify in both databases
+that the old key has no operations or attachment chunks and that the second profile's
+writing remains. Check the replacement passphrase in a fresh profile. Use synthetic
+writing and a dedicated account for this destructive check.
 
 The three-way loss — account passphrase forgotten **and** recovery code lost — ends only in
 the erase path. There is no fourth option by design: the server never holds a readable key.

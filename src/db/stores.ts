@@ -9,8 +9,8 @@
  * migration for it.
  */
 export const STORES: Record<string, string> = {
-  syncOperations: 'operationId, accessScopeId, [entityTable+entityId]',
-  syncAttachmentChunks: '[attachmentId+index], attachmentId, accessScopeId',
+  syncOperations: 'operationId, keyId, accessScopeId, [entityTable+entityId]',
+  syncAttachmentChunks: '[attachmentId+index], attachmentId, keyId, accessScopeId',
   syncInbox: 'operationId, [entityTable+entityId], [logicalAt.millis+logicalAt.counter]',
   syncTombstones: '[entityTable+entityId], accessScopeId',
   syncProviderBindings: '[scopeId+providerInstanceId], scopeId',

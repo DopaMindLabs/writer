@@ -1,6 +1,10 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import Dexie from 'dexie';
 import dexieCloud from 'dexie-cloud-addon';
+import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
+import { journalledTables, localOnlyTables } from '@/lib/writerSyncIntegration/writerTablePolicy';
+import { prepareFramePayload } from '@/lib/writerSyncIntegration/materialisation/attachmentFramePayload';
+import { makePutFrame } from '@/lib/writerSyncIntegration/materialisation/writerOperationFactory';
 import { LoremDB } from '@/db/LoremDB';
 import { createEncryptionMiddleware } from './crypto/middleware';
 import {
@@ -42,10 +46,7 @@ vi.mock('./crypto/keys', async (importOriginal) => {
   return { ...actual, calibrateIterations: () => Promise.resolve(1000) };
 });
 
-const UNSYNCED = [
-  'settings', 'backups', 'syncs', 'syncConfigs',
-  'docInspectorConfigs', 'meta', 'docUpdates',
-];
+const UNSYNCED = [...localOnlyTables(), ...journalledTables()];
 type Row = Record<string, unknown>;
 
 let db: LoremDB;
@@ -320,17 +321,22 @@ describe('cloud setup', () => {
 describe('cloud key conflict resolution', () => {
   const FAST = 1000;
 
+  // The fake server is offline. Keep the addon's login snapshot stable while
+  // its background sign-in check fails, including when it queues deletes.
+  const signIn = (userId: string): void => {
+    const user = db.cloud.currentUser as unknown as { value: Row; next: (value: Row) => void };
+    const login = { isLoggedIn: true, userId, claims: { sub: userId }, lastLogin: new Date(0) };
+    user.next(login);
+    vi.spyOn(user, 'value', 'get').mockReturnValue(login);
+  };
+
   /** Seed an account whose data (`acc`) and escrow are protected by their own
    *  master, then have this device set up its *own* key and write its own note
    *  (`mine`) — the exact mismatch a wiped device hits when it re-signs-in. */
   const seedMismatch = async (): Promise<Uint8Array> => {
     // Signed into account 'acct-a', so setup binds to it and the erase/adopt flows
     // read the same account back when they publish the device's escrow.
-    (
-      db as unknown as {
-        cloud: { currentUser: { value: { isLoggedIn: boolean; userId: string } } };
-      }
-    ).cloud.currentUser = { value: { isLoggedIn: true, userId: 'acct-a' } };
+    signIn('acct-a');
     const accountMaster = generateRootSecret();
     await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(accountMaster, 1) });
     await db.table<Row>('docs').put({
@@ -368,13 +374,82 @@ describe('cloud key conflict resolution', () => {
     expect(keyMismatchState.current()).toBe(true);
   });
 
+  const image = async (id: string, ring: Awaited<ReturnType<typeof deriveKeyRing>>) => {
+    const entityTable = 'noteAttachments';
+    const { row, chunks } = await prepareFramePayload({
+      entityTable,
+      ring,
+      row: {
+        id, accessScopeId: 's', blob: new Blob(['photo']),
+        mutationId: asOperationId(id), logicalUpdatedAt: { millis: 1, counter: 0 },
+        createdBy: asPrincipalId('writer'), updatedBy: asPrincipalId('writer'),
+      },
+    });
+    const frame = await makePutFrame({ ring, entityTable, deviceId: asDeviceId('remote'), row });
+    return { frame, chunks };
+  };
+
+  it('queues the retired key’s frames and chunks for removal even without local projections', async () => {
+    const oldRing = await deriveKeyRing(await seedMismatch(), 1);
+    const newRing = deviceKeyProvider.current();
+    if (!newRing) throw new Error('expected a replacement key');
+    const old = await image('unopened', oldRing);
+    const kept = await image('current', newRing);
+    const orphan = await image('compacted', oldRing);
+    const other = new LoremDB('reset-recipient');
+    try {
+      for (const device of [db, other]) {
+        await device.syncOperations.bulkPut([old.frame, kept.frame]);
+        await device.syncAttachmentChunks.bulkPut([...old.chunks, ...kept.chunks, ...orphan.chunks]);
+      }
+      await db.syncPendingHistory.put(old.frame);
+      await eraseSyncedContent(db);
+      expect(await db.syncPendingHistory.count()).toBe(0);
+      // Deliver only the deletes actually queued by the addon, never a copy of the reset database.
+      for (const name of ['syncOperations', 'syncAttachmentChunks']) {
+        const queue = await db.table<{ type: string; keys: IDBValidKey[] }>(`$${name}_mutations`).toArray();
+        const keys = queue.filter((change) => change.type === 'delete').flatMap((change) => change.keys);
+        expect(keys.length).toBeGreaterThan(0);
+        await other.table<Row, IDBValidKey>(name).bulkDelete(keys);
+      }
+      for (const device of [db, other]) {
+        expect(await device.syncOperations.toCollection().primaryKeys()).toEqual(['current']);
+        expect(await device.syncAttachmentChunks.toCollection().primaryKeys()).toEqual([['current', 0]]);
+      }
+    } finally {
+      await other.delete();
+    }
+  });
+
+  it('rolls back every deletion if the replacement escrow cannot be written', async () => {
+    const oldRing = await deriveKeyRing(await seedMismatch(), 1);
+    const old = await image('old', oldRing);
+    await db.syncOperations.put(old.frame);
+    await db.syncAttachmentChunks.bulkPut(old.chunks);
+    vi.spyOn(db.cloudCrypto, 'put').mockRejectedValue(new Error('storage full'));
+    await expect(eraseSyncedContent(db)).rejects.toThrow('storage full');
+    expect(await db.syncOperations.count()).toBe(1);
+    expect(await db.syncAttachmentChunks.count()).toBe(1);
+    expect(await readRaw('docs', 'acc')).toBeDefined();
+    expect(await loadPendingEscrow()).not.toBeNull();
+    expect(keyMismatchState.current()).toBe(true);
+  });
+
+  it('cannot reset an account different from the one that holds the replacement key', async () => {
+    await seedMismatch();
+    signIn('acct-b');
+    await expect(eraseSyncedContent(db)).rejects.toThrow();
+    expect(await readRaw('docs', 'acc')).toBeDefined();
+    expect(keyMismatchState.current()).toBe(true);
+  });
+
   it('eraseSyncedContent drops unreadable account rows, keeps this device, publishes its escrow', async () => {
     const accountMaster = await seedMismatch();
 
     await eraseSyncedContent(db);
 
     expect(keyMismatchState.current()).toBe(false);
-    expect(await db.table<Row>('docs').get('acc')).toBeUndefined();
+    expect(await readRaw('docs', 'acc')).toBeUndefined();
     expect((await db.table<Row>('docs').get('mine'))?.name).toBe('my note');
     const escrow = await db.cloudCrypto.get(ESCROW_ID);
     if (!escrow) throw new Error('expected the device escrow to be published');
@@ -383,17 +458,12 @@ describe('cloud key conflict resolution', () => {
   });
 
   it('eraseSyncedContent keeps the account escrow when the device has none to replace it', async () => {
-    // A mismatched device without a pending escrow (it was cleared, or the ring
-    // came from an earlier unlock) has no key to install: deleting the account
-    // escrow would leave the whole account keyless and orphan every other
-    // device. Erase must drop only the unreadable rows and leave the account
-    // key — and the mismatch — in place.
     const accountMaster = await seedMismatch();
     await clearPendingEscrow();
 
-    await eraseSyncedContent(db);
+    await expect(eraseSyncedContent(db)).rejects.toThrow();
 
-    expect(await db.table<Row>('docs').get('acc')).toBeUndefined();
+    expect(await readRaw('docs', 'acc')).toBeDefined();
     expect((await db.table<Row>('docs').get('mine'))?.name).toBe('my note');
     const escrow = await db.cloudCrypto.get(ESCROW_ID);
     if (!escrow) throw new Error('expected the account escrow to survive');

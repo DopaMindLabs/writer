@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/Label';
 import { InlineBanner } from '@/components/ui/InlineBanner';
 
 export interface CloudKeyConflictEraseStepProps {
+  error: string | null;
   busy: boolean;
   eraseWord: string;
   confirmValue: string;
@@ -24,6 +25,7 @@ export interface CloudKeyConflictEraseStepProps {
  *  and — because it is irreversible — it is armed only by typing a confirmation
  *  word, the same deliberate gesture used to delete a space. */
 export const CloudKeyConflictEraseStep = ({
+  error,
   busy,
   eraseWord,
   confirmValue,
@@ -65,8 +67,11 @@ export const CloudKeyConflictEraseStep = ({
         />
       </div>
 
+      {error !== null ? (
+        <p role="alert" className="mt-2 text-[12px] text-danger">{error}</p>
+      ) : null}
       <div className="mt-4 flex justify-end gap-2">
-        <Button kind="secondary" size="sm" onClick={onBack}>
+        <Button kind="secondary" size="sm" disabled={busy} onClick={onBack}>
           {k('eraseBack')}
         </Button>
         <Button

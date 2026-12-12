@@ -476,14 +476,15 @@ cloud code paths, no cloud UI, and the schema is identical to the base app.
   drops any undecryptable row from the result and flags the mismatch, so the app stays
   reachable and the conflict banner appears in settings. The user resolves it by **adopting**
   the account key (enter the account passphrase; the device re-seals its own rows under it) or
-  **erasing** the account's unreadable copy (kept: this device's notes). Erase is irreversible,
-  so — like deleting a space — it is a two-step gesture: an explicit "can't be undone" warning
-  plus a typed confirmation word (`ERASE`) that arms the destructive button. The escrow swap
-  inside erase runs only when the device holds a **pending escrow** to install; a mismatched
-  device without one erases the unreadable rows but leaves the account key (and the mismatch)
-  in place — it never deletes the account escrow with nothing to replace it, which would leave
-  the whole account keyless. If no account escrow exists either, the flag protects nothing and
-  erase clears it. The route-level
+  **erasing** the account's unreadable copy. The irreversible step requires typing `ERASE`
+  after a warning. Writer verifies the signed-in account and this device's pending escrow
+  before replacing the key. It queues deletion of the old key's encrypted operations and
+  attachment chunks together with the replacement escrow, even when the device could never
+  open those operations. It also removes local rows and pending history under the old key.
+  The device keeps its own writing. Other devices receive the cloud changes when they sync.
+  Local copies and backups on those devices can remain. A missing replacement, a changed
+  account or a failed transaction leaves the conflict open with a retry message. A stale
+  warning with neither escrow clears without a deletion. The route-level
   recovery screen still catches a genuine read failure, and its **Unlock in settings** action
   is a full navigation to the Cloud sync tab. Never clobbers, never silently loses. The New-space
   (Templates) screen also surfaces the lock **proactively**: `useCloudLockReason` (mismatch >

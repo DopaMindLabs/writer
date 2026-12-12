@@ -131,6 +131,8 @@ export interface NoteAttachment extends ReplicatedEntityMetadata {
  * leaves it inline instead of replacing it with an addon-managed blob ref.
  */
 export interface SyncAttachmentChunk {
+  /** Public tag of the sealing key, retained even after a frame is compacted. */
+  keyId: string;
   attachmentId: string;
   index: number;
   accessScopeId: string;

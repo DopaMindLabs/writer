@@ -1,4 +1,5 @@
-import { test, expect } from './_helpers';
+import type { LoremDB } from '../src/db/LoremDB';
+import { test, expect, openCoveredContext } from './_helpers';
 import { reseedAndGoHome, gotoFirstDoc, expectNoA11yViolations } from './_helpers';
 
 const PASSPHRASE = 'a-strong-passphrase';
@@ -164,6 +165,72 @@ test.describe('cloud sync beta gating', () => {
 });
 
 test.describe('cloud sync key conflict', () => {
+  test('replaces a foreign account key without erasing the new profile’s writing', async ({
+    page, browser, browserName,
+  }) => {
+    const original = await openCoveredContext(browser, browserName);
+    const setup = '/?cloud-sync=on&reseed=1#/settings?tab=cloudSync';
+    const signedIn = '/?cloud-sync=on&cloud-devices=registrar#/settings?tab=cloudSync';
+    await original.goto(setup);
+    await setUpEncryption(original);
+    await original.goto(signedIn);
+    await expect.poll(() => original.evaluate(() =>
+      (window as unknown as { db: LoremDB }).db.cloudCrypto.count(),
+    )).toBe(1);
+    const account = await original.evaluate(async () => {
+      const { db } = window as unknown as { db: LoremDB };
+      const [escrow] = await db.cloudCrypto.toArray();
+      const [frame] = await db.syncOperations.toArray();
+      return { escrow, frame };
+    });
+    expect(account.frame).toBeDefined();
+
+    // Only transport is simulated. The second profile never has the original
+    // master and never opens this frame. Its own key is still pending.
+    await page.goto(setup);
+    await setUpEncryption(page);
+    const kept = await page.evaluate(async ({ escrow, frame }) => {
+      const { db } = window as unknown as { db: LoremDB };
+      const [mine] = await db.syncOperations.toArray();
+      await db.cloudCrypto.put(escrow);
+      await db.syncOperations.put(frame);
+      return mine;
+    }, account);
+    expect(kept.keyId).not.toBe(account.frame.keyId);
+    const confirm = async () => {
+      await page.getByRole('button', { name: /unlock now/i }).click();
+      await page.getByRole('button', { name: /don't have that passphrase/i }).click();
+      await page.getByTestId('cloud-conflict-erase-input').fill('ERASE');
+    };
+    // A warning alone must never authorise deletion after signing out.
+    await page.goto('/?cloud-sync=on&cloud-mismatch=1#/settings?tab=cloudSync');
+    await confirm();
+    await page.getByTestId('cloud-conflict-erase').click();
+    await expect(page.getByText(/couldn’t erase/i)).toBeVisible();
+    expect(await page.evaluate(async (id) => {
+      const { db } = window as unknown as { db: LoremDB };
+      return Boolean(await db.syncOperations.get(id));
+    }, account.frame.operationId)).toBe(true);
+
+    await page.goto(signedIn);
+    await confirm();
+    await expectNoA11yViolations(page, { context: 'confirm account reset', ...STRUCTURE_ONLY });
+    await page.getByTestId('cloud-conflict-erase').click();
+    await expect(page.getByTestId('cloud-conflict-dialog')).toHaveCount(0);
+    const result = await page.evaluate(async () => {
+      const { db } = window as unknown as { db: LoremDB };
+      const [escrow] = await db.cloudCrypto.toArray();
+      const frames = await db.syncOperations.toArray();
+      return {
+        keyId: btoa(String.fromCharCode(...escrow.fingerprint)),
+        ids: frames.map((frame) => frame.operationId),
+      };
+    });
+    expect(result.keyId).toBe(kept.keyId);
+    expect(result.ids).toContain(kept.operationId);
+    expect(result.ids).not.toContain(account.frame.operationId);
+  });
+
   test('surfaces the conflict banner and resolves it via the erase step', async ({
     page,
   }) => {
@@ -184,6 +251,8 @@ test.describe('cloud sync key conflict', () => {
     // The irreversible erase is armed only by typing the confirmation word.
     const eraseButton = page.getByTestId('cloud-conflict-erase');
     await expect(eraseButton).toBeVisible();
+    await expect(page.getByText(/when this device syncs/i)).toBeVisible();
+    await expect(page.getByTestId('cloud-conflict-erase-warning')).toContainText(/local copies and backups/i);
     await expect(eraseButton).toBeDisabled();
     await page.getByTestId('cloud-conflict-erase-input').fill('ERASE');
     await expect(eraseButton).toBeEnabled();
