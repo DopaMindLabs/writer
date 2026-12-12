@@ -134,6 +134,25 @@ test('a drop while writing is shown without interrupting the writing', async ({
   await expect(page.getByTestId('setting-pair-device')).toBeVisible();
 });
 
+test('a phone user can dismiss a dropped link and finish creating a space', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await reseedAndGoHome(page);
+  await seam(page, 'connect');
+  await seam(page, 'drop');
+  await page.goto('/#/new');
+  await page.getByTestId('templates-name-input').fill('Writing offline');
+  const notice = page.getByTestId('peer-link-notice');
+  const dismiss = notice.getByRole('button', { name: 'Dismiss' });
+  await expect(dismiss).toBeVisible();
+  const target = await dismiss.boundingBox();
+  expect(target?.width).toBeGreaterThanOrEqual(44);
+  expect(target?.height).toBeGreaterThanOrEqual(44);
+  await dismiss.click();
+  await expect(notice).toHaveCount(0);
+  await page.getByTestId('templates-submit').click();
+  await expect(page.getByTestId('document-body')).toBeVisible();
+});
+
 test('a page that has connected to nothing raises no alarm, but offers a way on', async ({
   page,
 }) => {

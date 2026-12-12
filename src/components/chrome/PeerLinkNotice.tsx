@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { InlineBanner } from '@/components/ui/InlineBanner';
 import { NoticeDock } from '@/components/ui/NoticeDock';
-import { usePeerLinkDropped } from '@/hooks/usePeerLinkDropped';
+import { dismissPeerLinkNotice, usePeerLinkDropped } from '@/hooks/usePeerLinkDropped';
 import { routes } from '@/lib/routes';
 
 /**
@@ -37,8 +37,11 @@ export const PeerLinkNotice = () => {
         kind="warning"
         data-testid="peer-link-notice"
         title={t('peerLink.droppedTitle')}
+        dismissible
+        onDismiss={dismissPeerLinkNotice}
         action={t('peerLink.droppedAction')}
         onAction={() => {
+          dismissPeerLinkNotice();
           void navigate(routes.settings('deviceSync'));
         }}
       >

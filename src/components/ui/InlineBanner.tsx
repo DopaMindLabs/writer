@@ -77,7 +77,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
           type="button"
           aria-label="Dismiss"
           onClick={onDismiss}
-          className="shrink-0 text-ink-3 hover:text-ink"
+          className="-m-3 grid size-11 shrink-0 place-items-center text-ink-3 hover:text-ink"
         >
           <Icon icon={X} size="xs" />
         </button>

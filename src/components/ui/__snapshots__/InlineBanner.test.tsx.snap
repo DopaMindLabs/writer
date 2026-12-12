@@ -200,7 +200,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
       </div>
       <button
         aria-label="Dismiss"
-        class="shrink-0 text-ink-3 hover:text-ink"
+        class="-m-3 grid size-11 shrink-0 place-items-center text-ink-3 hover:text-ink"
         type="button"
       >
         <svg

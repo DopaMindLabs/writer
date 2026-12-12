@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { peerLinkStatus } from '@/lib/writerSyncIntegration/peerLinkStatus';
 
 /**
- * Whether a link that *was* working has been lost during this page's life.
+ * Whether a lost link still has a notice for the writer to see.
  *
  * Deliberately narrower than "nothing is connected". A device that has never
  * connected — a fresh start, a reload, a pairing that never came up — is the
@@ -12,6 +12,8 @@ import { peerLinkStatus } from '@/lib/writerSyncIntegration/peerLinkStatus';
 export const usePeerLinkDropped = (): boolean =>
   useSyncExternalStore(
     peerLinkStatus.subscribe,
-    peerLinkStatus.dropped,
-    peerLinkStatus.dropped,
+    peerLinkStatus.hasPendingDrop,
+    peerLinkStatus.hasPendingDrop,
   );
+
+export const dismissPeerLinkNotice = peerLinkStatus.dismissNotice;
