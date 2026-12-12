@@ -55,6 +55,19 @@ describe('CloudKeyConflictDialog', () => {
     expect(screen.getByTestId('cloud-conflict-erase')).toBeInTheDocument();
   });
 
+  it('keeps the conflict open and lets the writer retry a failed reset', async () => {
+    const onErase = vi.fn().mockRejectedValueOnce(new Error('no replacement')).mockResolvedValue(undefined);
+    const onResolved = vi.fn();
+    render({ onErase, onResolved });
+    await userEvent.click(screen.getByRole('button', { name: /don't have that passphrase/i }));
+    await userEvent.type(screen.getByTestId('cloud-conflict-erase-input'), 'ERASE');
+    await userEvent.click(screen.getByTestId('cloud-conflict-erase'));
+    expect(await screen.findByText(/couldn’t erase/i)).toBeInTheDocument();
+    expect(onResolved).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByTestId('cloud-conflict-erase'));
+    expect(onResolved).toHaveBeenCalledOnce();
+  });
+
   it('arms the irreversible erase only after the confirmation word is typed', async () => {
     const onErase = vi.fn().mockResolvedValue(undefined);
     render({ onErase });

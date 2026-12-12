@@ -28,6 +28,7 @@ export interface PreparedFramePayload {
 }
 
 const chunkRows = (options: {
+  keyId: string;
   accessScopeId: string;
   attachmentId: string;
   content: Uint8Array;
@@ -35,6 +36,7 @@ const chunkRows = (options: {
 }): SyncAttachmentChunk[] =>
   Array.from({ length: options.manifest.chunkCount }, (_unused, index) => ({
     attachmentId: options.attachmentId,
+    keyId: options.keyId,
     index,
     accessScopeId: options.accessScopeId,
     bytes: toBase64(
@@ -114,6 +116,7 @@ export const prepareFramePayload = async (options: {
   return {
     row: framedRow,
     chunks: retained ? [] : chunkRows({
+      keyId: binding.keyId,
       accessScopeId: row.accessScopeId,
       attachmentId: row.id,
       content: sealed,

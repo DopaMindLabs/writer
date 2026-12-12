@@ -11,7 +11,8 @@ import {
   fingerprintsEqual,
   ESCROW_ID,
 } from './crypto/keys';
-import { openRow, EnvelopeIntegrityError, type RowRef } from './crypto/envelope';
+import { toBase64 } from 'writer-sync/crypto';
+import { openRow, isV2Envelope, EnvelopeIntegrityError, type RowRef } from './crypto/envelope';
 import { EscrowMissingError } from './crypto/errors';
 import type { CloudKeyRing } from './crypto/keys';
 import { encodeRecoveryCode, decodeRecoveryCode } from './crypto/recoveryCode';
@@ -329,47 +330,58 @@ export const adoptAccountKey = async (
 };
 
 /**
- * The mismatch escape hatch: drop the account's rows this device cannot read
- * (they were sealed under the key it lacks) so the deletions sync away, while
- * keeping the notes this device wrote itself, then publish its held-back escrow
- * so its key becomes the account's. Used when the account passphrase is lost.
- *
- * The escrow swap runs **only when this device holds a pending escrow** to
- * install. A mismatched device without one (its pending copy was cleared, or its
- * ring came from an earlier unlock) has no key to publish: deleting the account
- * escrow would leave the whole account keyless and orphan every other device —
- * so the account key, and the mismatch, stay in place and only the unreadable
- * rows are erased. If no account escrow exists either, there is nothing the
- * mismatch flag can protect, so it clears.
+ * Queue a reset for the private account. Only the journal and ciphertext chunks
+ * replicate. A frame need never have opened here, and a chunk can outlive its
+ * frame. Select each by the old escrow's public key id, never by read failure.
+ * Keep local replay receipts and tombstones, which carry no content.
  */
+const removeRetiredContent = async (db: LoremDB, keyId: string): Promise<void> => {
+  const operations = await db.syncOperations.where('keyId').equals(keyId).primaryKeys();
+  const chunks = await db.syncAttachmentChunks.where('keyId').equals(keyId).primaryKeys();
+  await db.syncOperations.bulkDelete(operations);
+  await db.syncAttachmentChunks.bulkDelete(chunks);
+  await db.syncPendingHistory.filter((frame) => frame.keyId === keyId).delete();
+  // Cursor filters see the stored envelope, as in sealExistingRows. Leave
+  // plaintext, unrelated keys and unreadable or damaged local data alone.
+  for (const table of CONTENT_TABLES) {
+    await db.table<Row>(table).filter((row) => {
+      const sealed = row[CIPHER_FIELD];
+      return isV2Envelope(sealed) && sealed.keyId === keyId;
+    }).delete();
+  }
+};
+
 export const eraseSyncedContent = async (
   db: LoremDB = appDb,
 ): Promise<void> => {
-  for (const table of CONTENT_TABLES) {
-    const store = db.table<Row>(table);
-    const keys = await store.toCollection().primaryKeys();
-    for (const key of keys) {
-      // A key from primaryKeys() always names a row that exists, so a read that
-      // comes back empty is an unreadable row (sealed under the account key this
-      // device lacks) — drop it so the deletion syncs away. Reads no longer throw
-      // on such a row; they return undefined.
-      if (!(await store.get(key))) await store.delete(key);
-    }
-  }
-  if ((await loadPendingEscrow()) === null) {
-    // No key to install. A foreign account escrow must survive (deleting it
-    // with nothing to publish would leave the whole account keyless), so the
-    // mismatch stays until the user adopts or unlocks. With no account escrow
-    // at all there is nothing the flag can protect — clear it.
-    if ((await db.cloudCrypto.get(ESCROW_ID)) === undefined) {
-      keyMismatchState.set(false);
-    }
-    return;
-  }
-  // The escape hatch intends replacement: drop the foreign account escrow (the
-  // deletion syncs away like the content deletes) so the add-only publish below
-  // installs this device's key as the account's.
-  await db.cloudCrypto.delete(ESCROW_ID);
-  await publishPendingEscrow(db, readCurrentAccountId(db));
+  const accountId = readCurrentAccountId(db);
+  const pending = await loadPendingEscrow();
+  const ring = deviceKeyProvider.current();
+  const usableForAccount = (bound: string | null): boolean => bound === null || bound === accountId;
+  // Including the inbox marks projection cleanup as applied work, so it
+  // cannot author new delete frames under the replacement key.
+  const replaced = await db.transaction('rw', [
+    db.cloudCrypto, db.syncOperations, db.syncAttachmentChunks, db.syncPendingHistory,
+    db.syncInbox, ...CONTENT_TABLES.map((table) => db.table(table)),
+  ], async () => {
+    const existing = await db.cloudCrypto.get(ESCROW_ID);
+    if (!existing && !pending) return false;
+    invariant(existing && pending && ring && keyMismatchState.current(), 'missing reset keys');
+    invariant(
+      accountId && usableForAccount(deviceKeyProvider.accountId()) &&
+      usableForAccount(pending.accountId) &&
+      fingerprintsEqual(pending.escrow.fingerprint, ring.fingerprint) &&
+      !fingerprintsEqual(existing.fingerprint, ring.fingerprint),
+      'invalid replacement key for this account',
+    );
+    await removeRetiredContent(db, toBase64(existing.fingerprint));
+    invariant(
+      readCurrentAccountId(db) === accountId && deviceKeyProvider.current() === ring,
+      'account or device key changed during reset',
+    );
+    await db.cloudCrypto.put(pending.escrow);
+    return true;
+  });
+  if (replaced) await clearPendingEscrow();
   keyMismatchState.set(false);
 };

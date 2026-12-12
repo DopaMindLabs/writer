@@ -317,6 +317,7 @@ describe('startLivePeerSync', () => {
     const stop = start(peer);
     await db.noteAttachments.put(attachment());
     await db.syncAttachmentChunks.put({
+      keyId: 'key-1',
       attachmentId: 'attachment-1',
       index: 0,
       accessScopeId: 'space-1',
@@ -356,6 +357,7 @@ describe('startLivePeerSync', () => {
     // Moved: the row and its resealed chunks now belong to the destination.
     await db.noteAttachments.put({ ...attachment(), accessScopeId: 'space-2' });
     await db.syncAttachmentChunks.put({
+      keyId: 'key-1',
       attachmentId: 'attachment-1',
       index: 0,
       accessScopeId: 'space-2',
@@ -390,6 +392,7 @@ describe('startLivePeerSync', () => {
     const stop = start(peer);
     await db.noteAttachments.put(attachment());
     await db.syncAttachmentChunks.put({
+      keyId: 'key-1',
       attachmentId: 'attachment-1',
       index: 0,
       accessScopeId: 'space-1',
@@ -404,6 +407,7 @@ describe('startLivePeerSync', () => {
     // The move commits before the peer asks: the ciphertext is resealed for the
     // destination, and the source link must not carry it.
     await db.syncAttachmentChunks.put({
+      keyId: 'key-1',
       attachmentId: 'attachment-1',
       index: 0,
       accessScopeId: 'space-2',
@@ -431,6 +435,7 @@ describe('startLivePeerSync', () => {
     const stop = start(peer);
     await db.noteAttachments.put(attachment());
     await db.syncAttachmentChunks.put({
+      keyId: 'key-1',
       attachmentId: 'attachment-1',
       index: 0,
       accessScopeId: 'space-2',
@@ -458,6 +463,7 @@ describe('startLivePeerSync', () => {
     // breaks the contiguity invariant when a manifest is built over it.
     await db.noteAttachments.put({ ...attachment(), id: 'attachment-poisoned' });
     await db.syncAttachmentChunks.put({
+      keyId: 'key-1',
       attachmentId: 'attachment-poisoned',
       index: 1,
       accessScopeId: 'space-1',
@@ -465,6 +471,7 @@ describe('startLivePeerSync', () => {
     });
     await db.noteAttachments.put(attachment());
     await db.syncAttachmentChunks.put({
+      keyId: 'key-1',
       attachmentId: 'attachment-1',
       index: 0,
       accessScopeId: 'space-1',
@@ -495,6 +502,7 @@ describe('startLivePeerSync', () => {
     // The offered attachment itself is partial: no manifest can be built.
     await db.noteAttachments.put(attachment());
     await db.syncAttachmentChunks.put({
+      keyId: 'key-1',
       attachmentId: 'attachment-1',
       index: 1,
       accessScopeId: 'space-1',
@@ -524,6 +532,7 @@ describe('startLivePeerSync', () => {
     const stop = start(peer);
     await db.noteAttachments.put(attachment());
     await db.syncAttachmentChunks.put({
+      keyId: 'key-1',
       attachmentId: 'attachment-1',
       index: 0,
       accessScopeId: 'space-1',
@@ -543,6 +552,7 @@ describe('startLivePeerSync', () => {
 
     await db.noteAttachments.put({ ...attachment(), id: 'attachment-2', noteId: 'note-2' });
     await db.syncAttachmentChunks.put({
+      keyId: 'key-1',
       attachmentId: 'attachment-2',
       index: 0,
       accessScopeId: 'space-1',

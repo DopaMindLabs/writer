@@ -174,7 +174,7 @@ describe('createAttachmentChunkStore', () => {
       kind: 'attachment-request',
       indices: [1],
     });
-    expect(await db.syncAttachmentChunks.get(['a1', 0])).toBeDefined();
+    expect(await db.syncAttachmentChunks.get(['a1', 0])).toMatchObject({ keyId: frame.keyId });
   });
 
   it('materialises the pending thin frame when the complete ciphertext arrives', async () => {
@@ -315,6 +315,7 @@ describe('createAttachmentChunkStore', () => {
     });
     await db.syncAttachmentChunks.put({
       attachmentId: 'a-poisoned',
+      keyId: chunks[0].keyId,
       index: 1,
       accessScopeId: 's1',
       bytes: toBase64(new Uint8Array([1])),

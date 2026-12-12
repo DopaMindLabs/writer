@@ -51,6 +51,7 @@ interface ChunkStoreOptions {
 }
 
 interface Binding {
+  keyId: string;
   accessScopeId: string;
   manifest: AttachmentChunkManifest;
 }
@@ -81,7 +82,7 @@ const bindingFor = async (
     const row = await openOperationPayload(ring, frame, frame.payload);
     const expected = manifestOf(row.blobRef);
     if (row.id !== attachmentId || !sameManifest(expected, manifest)) return null;
-    return { accessScopeId, manifest: expected };
+    return { accessScopeId, keyId: frame.keyId, manifest: expected };
   } catch {
     // An unreadable or malformed reference cannot authorise a transfer.
     return null;
@@ -230,6 +231,7 @@ export const createAttachmentChunkStore = (db: LoremDB, options: ChunkStoreOptio
           attachmentId,
           index,
           accessScopeId: latest.accessScopeId,
+          keyId: latest.keyId,
           bytes: toBase64(bytes),
         });
       },

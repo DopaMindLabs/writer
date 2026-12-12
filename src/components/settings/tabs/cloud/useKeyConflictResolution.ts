@@ -56,8 +56,12 @@ export const useKeyConflictResolution = ({
   const confirmErase = (): void => {
     if (!canErase) return;
     setBusy(true);
+    setError(null);
     void onErase()
       .then(finish)
+      .catch(() => {
+        setError(t('settings.cloud.conflict.eraseFailed'));
+      })
       .finally(() => {
         setBusy(false);
       });

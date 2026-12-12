@@ -64,6 +64,7 @@ export const CloudKeyConflictDialog = ({
           />
         ) : (
           <CloudKeyConflictEraseStep
+            error={error}
             busy={busy}
             eraseWord={eraseWord}
             confirmValue={eraseConfirm}
