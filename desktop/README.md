@@ -64,6 +64,7 @@ its WebKit data store and the macOS window lifecycle.
 ```sh
 npx playwright install webkit chromium
 npm run desktop:test
+npx playwright test --config desktop/archive.config.ts
 cargo test --locked --manifest-path desktop/Cargo.toml
 npm run desktop:build:ui
 cargo test --locked --manifest-path desktop/Cargo.toml --features tauri/custom-protocol
@@ -73,6 +74,12 @@ The UI tests serve the compiled files over loopback. The draft test blocks
 requests to other origins. Export tests simulate the Save response in a
 fresh persistent profile. The Rust tests cover navigation, suggested names
 and file replacement. Use the Mac checks above to exercise the system panel.
+
+The archive suite builds both applications and serves them on separate local
+ports, 49152 and 49153. It checks recovery after a truncated ZIP, then takes
+a space from Chromium through the desktop UI and back. The two desktop runs
+use fresh persistent WebKit and Chromium profiles. The tests compare the
+original and imported documents, a saved revision and the image bytes.
 
 ## Application boundaries
 
