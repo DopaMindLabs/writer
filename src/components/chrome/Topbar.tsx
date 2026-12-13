@@ -119,7 +119,7 @@ const DocBreadcrumb = ({
           {crumbSuffix && (
             <span
               data-testid="topbar-crumb-suffix"
-              className="hidden shrink-0 text-ink-4 md:inline"
+              className="hidden shrink-0 text-ink-3 md:inline"
             >
               {crumbSuffix}
             </span>

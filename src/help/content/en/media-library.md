@@ -35,6 +35,12 @@ Open a PDF to mark it as read, including in Split view. Long PDFs load pages
 as you scroll. Use the thumbnail button beside the back arrow to show or
 hide page previews, even on a narrow screen. Choose a preview to jump to a page.
 
+With the page in focus, press **Left** or **Right** to turn pages. You can
+still use **Shift** with the arrow keys to select text in caret browsing mode.
+In narrow panes, the zoom controls sit above the page buttons.
+
+If Writer cannot read a PDF, choose **Try again** to reopen the saved file.
+
 Select text to highlight it, underline it, strike it through or attach a note.
 See [Annotations & highlights](annotations-and-highlights) for details.
 

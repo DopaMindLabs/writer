@@ -3,6 +3,7 @@ import { PdfPager } from '@/components/pdf/reader/PdfPager';
 import { PdfZoomControl } from '@/components/pdf/reader/PdfZoomControl';
 import { MediaViewerPdf } from './MediaViewerPdf';
 import type { MediaItem } from '@/db/schema';
+import { cn } from '@/lib/utils';
 
 interface PdfReaderPageAreaProps {
   spaceId: string;
@@ -24,7 +25,7 @@ export const PdfReaderPageArea = ({
   view,
   showPager = true,
 }: PdfReaderPageAreaProps) => (
-  <div className="relative min-w-0 flex-1">
+  <div className={cn('relative min-w-0 flex-1', showPager && '@container/pdf-page')}>
     <MediaViewerPdf
       mediaId={item.id}
       spaceId={spaceId}

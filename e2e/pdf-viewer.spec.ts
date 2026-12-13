@@ -297,6 +297,31 @@ test('navigates between pages of the two-page fixture', async ({ page }) => {
   await expect(page.getByRole('group', { name: 'Page 2 of 2' })).toBeInViewport();
 });
 
+test('Try again recovers after a transient local file read failure', async ({ page }) => {
+  await gotoLibrary(page);
+  await page.getByTestId('media-upload-input').setInputFiles(TINY_PDF);
+  const open = page.getByRole('button', { name: 'Open tiny.pdf' });
+  await expect(open).toBeVisible();
+  await page.evaluate(() => {
+    const read = Blob.prototype.arrayBuffer;
+    // Marking the item as read can deliver a new Blob through the live query.
+    // Keep reads failing until the retry click reaches the reader.
+    Blob.prototype.arrayBuffer = function () {
+      if (this.type !== 'application/pdf') return read.call(this);
+      return Promise.reject(new DOMException('Temporary file error', 'NotReadableError'));
+    };
+    window.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('[data-testid="pdf-status-error"] button')) {
+        Blob.prototype.arrayBuffer = read;
+      }
+    }, { capture: true });
+  });
+  await open.click();
+  await expect(page.getByTestId('pdf-status-error')).toBeVisible();
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(pdfPage(page)).toContainText('Lorem ipsum highlights beautifully.');
+});
+
 test('recovers from a corrupt pdf with a retry', async ({ page }) => {
   const spaceId = await gotoLibrary(page);
 

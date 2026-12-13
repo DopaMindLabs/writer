@@ -80,6 +80,48 @@ test('reader shows no standing toolbar', async ({ page }) => {
   await expect(page.getByTestId('pdf-reader-rail')).toBeVisible();
 });
 
+test('the page readout meets the contrast target in each theme', async ({ page }) => {
+  await gotoLibrary(page);
+  await openViewer(page, TWO_PAGE_PDF);
+  const suffix = page.getByTestId('topbar-crumb-suffix');
+  await expect(suffix).toBeVisible();
+  await page.getByRole('button', { name: /LIpsum Writer/i }).first().click();
+  for (const theme of ['light', 'dark', 'hc-light', 'hc-dark']) {
+    await page.getByTestId(`quick-settings-theme-${theme}`).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    const ratio = () => suffix.evaluate((el) => {
+      const bar = el.closest('header');
+      if (!bar) throw new Error('Missing reader header');
+      const luminance = (rgb: string) => {
+        const [r, g, b] = (rgb.match(/\d+/g) ?? []).map((channel) => {
+          const v = Number(channel) / 255;
+          return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const fg = luminance(getComputedStyle(el).color);
+      const bg = luminance(getComputedStyle(bar).backgroundColor);
+      return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+    });
+    await expect.poll(ratio, { message: theme }).toBeGreaterThanOrEqual(theme.startsWith('hc-') ? 7 : 4.5);
+  }
+});
+
+test('zoom leaves the pager usable at 320 pixels', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await gotoLibrary(page);
+  await openViewer(page, TWO_PAGE_PDF);
+  const next = page.getByTestId('pdf-pager-next');
+  const button = await next.boundingBox();
+  const zoom = await page.getByTestId('pdf-zoom').boundingBox();
+  if (!button || !zoom) throw new Error('Missing reader controls');
+  expect(zoom.y + zoom.height <= button.y || button.x + button.width <= zoom.x).toBe(true);
+  await next.click();
+  await expect(page.getByTestId('pdf-pager')).toContainText('2 / 2');
+  await page.getByTestId('pdf-zoom-in').click();
+  await expect(page.getByTestId('pdf-zoom-reset')).toHaveText('125%');
+});
+
 test('pager navigates and folds under the thumbnails', async ({ page }) => {
   await gotoLibrary(page);
   await openViewer(page, TWO_PAGE_PDF);
@@ -102,6 +144,8 @@ test('keyboard navigation in a narrow reader respects reduced motion and renders
   await gotoLibrary(page);
   await openViewer(page, TWO_PAGE_PDF);
   const reader = page.getByTestId('pdf-scroll');
+  await reader.press('Shift+ArrowRight');
+  await expect(page.getByTestId('pdf-pager')).toContainText('1 / 2');
   await reader.press('ArrowRight');
   await expect(page.getByTestId('pdf-pager')).toContainText('2 / 2');
   await expect(pdfPage(page).last()).toBeInViewport();

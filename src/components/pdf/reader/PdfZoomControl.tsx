@@ -14,11 +14,8 @@ interface PdfZoomControlProps {
 }
 
 /**
- * The quiet zoom cluster: zoom out, a mono percentage readout that resets to
- * 100% on click, and zoom in — floating at the bottom-right of the page column,
- * mirroring the pager's chassis. The visible counterpart to the rail overflow's
- * zoom items; navigation stays with the pager, this owns zoom only. `z-10` keeps
- * it above pdf.js's text layer (`z-index: 2`) so its clicks land.
+ * The page container moves zoom above the pager in narrow readers, including
+ * split panes. Keep the buttons above the PDF text layer so they receive clicks.
  */
 export const PdfZoomControl = ({
   scale,
@@ -34,7 +31,7 @@ export const PdfZoomControl = ({
   return (
     <div
       data-testid="pdf-zoom"
-      className="absolute bottom-5 right-5 z-10 flex items-center gap-1 rounded-sm border border-rule bg-paper px-1 py-0.5 shadow-sm"
+      className="absolute bottom-5 right-5 z-10 flex items-center gap-1 rounded-sm border border-rule bg-paper px-1 py-0.5 shadow-sm @max-lg/pdf-page:bottom-16"
     >
       <IconButton
         icon={ZoomOut}

@@ -103,6 +103,22 @@ describe('usePdfDocument', () => {
     await waitFor(() => expect(result.current.state.status).toBe('error'));
   });
 
+  it('retries a failed read and then reuses the recovered master buffer', async () => {
+    const blob = pdfBlob();
+    const read = vi.spyOn(blob, 'arrayBuffer').mockRejectedValueOnce(new Error('unavailable'));
+    const { result } = renderHook(() => usePdfDocument(blob));
+    await waitFor(() => expect(result.current.state.status).toBe('error'));
+
+    act(() => { result.current.reload(); });
+    expect(result.current.state.status).toBe('loading');
+    await waitFor(() => expect(result.current.state.status).toBe('ready'));
+    expect(readyData(result.current.state)).toEqual(BYTES);
+    readyData(result.current.state).fill(0);
+    act(() => { result.current.reload(); });
+    expect(readyData(result.current.state)).toEqual(BYTES);
+    expect(read).toHaveBeenCalledTimes(2);
+  });
+
   it('ignores a reload before the bytes are ready', async () => {
     const blob = pdfBlob();
     const { result } = renderHook(() => usePdfDocument(blob));

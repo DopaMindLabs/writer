@@ -5,15 +5,16 @@ import { PdfPageColumn } from './PdfPageColumn';
 import { usePdfViewerController } from './usePdfViewerController';
 import { usePdfScrollSync } from './usePdfScrollSync';
 
-// Left/Right turn the page when focus is in the reading region and not in an
-// input or the selection strip (so typing a note is never hijacked).
+// Modified arrows belong to text selection and browser shortcuts.
 const handlePageKey = (
   event: KeyboardEvent<HTMLDivElement>,
   prev: () => void,
   next: () => void,
 ): void => {
-  const target = event.target as HTMLElement;
+  if (event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
+  const target = event.target;
   if (
+    target instanceof Element &&
     target.closest('input, textarea, [contenteditable="true"], [data-testid="pdf-selection-strip"]')
   ) {
     return;

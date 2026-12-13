@@ -633,7 +633,9 @@ in `pdfWorker.ts` from a same-origin bundled asset (CSP `worker-src 'self'`).
 The app and worker use the same pinned PDF.js version. Workbox precaches the
 module worker so a first PDF can open offline after app installation.
 pdf.js detaches the buffer it is handed, so every consumer receives a fresh
-`clonePdfBytes` copy of a retained master, never the master.
+`clonePdfBytes` copy of a retained master, never the master. **Try again**
+reads the stored file again if the initial read failed. After a successful
+read it reuses the master and passes the engine a fresh copy.
 
 **Library list.** The library (`/s/:spaceId/library`) is a **reading list**, not
 a card grid:
@@ -675,9 +677,11 @@ quiet reader chrome:
    Jumps are instant under reduced motion and smooth otherwise.
 1. No standing toolbar — navigation and zoom live in the chrome, not a bar.
 2. A floating **pager** (`n / m`, prev/next) centred at the foot of the page,
-   tracking the scroll position; prev/next scroll to the adjacent page.
-3. A floating **zoom cluster** (in/out/reset) — a recorded reversal of the
-   runbook's "zoom lives in the overflow only" decision, drawn in-view.
+   tracks the scroll position. Unmodified Left and Right arrows navigate
+   pages. Modified arrows remain available for selection and browser commands.
+3. A floating **zoom cluster** (in/out/reset) sits at the bottom right.
+   When the reader pane is narrow, it moves above the pager to keep both
+   controls accessible, including in Split view.
 4. A 44px **glyph rail**: a Highlights (¶) glyph with a live count badge and an
    Info glyph, each opening its side panel; while no panel is open, highlight
    **ticks** run down the rail, proportional to each mark's position, and

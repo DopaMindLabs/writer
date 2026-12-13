@@ -64,7 +64,7 @@ test('opening a pdf from the library pane keeps the split and reads in-pane', as
   // Upload into the pane, then open the row: the reader renders inside the
   // right pane — the split (and the left editor) survives — under the same
   // grey toolbar as the full reader (icon back + thumbnail toggle).
-  await page.getByTestId('media-upload-input').setInputFiles('e2e/fixtures/tiny.pdf');
+  await page.getByTestId('media-upload-input').setInputFiles('e2e/fixtures/two-page.pdf');
   await page.locator('[data-testid^="media-row-"][data-testid$="-open"]').first().click();
   await expect(page.getByTestId('split-media-pane')).toBeVisible();
   await expect(page.getByTestId('media-reader-toolbar')).toBeVisible();
@@ -72,6 +72,11 @@ test('opening a pdf from the library pane keeps the split and reads in-pane', as
   await expect(page.getByTestId('pdf-viewer')).toBeVisible();
   await expect(page.getByTestId('split-divider')).toBeVisible();
   await expect(page).toHaveURL(/with=media%3A|with=media:/);
+
+  await page.getByTestId('split-divider').press('End');
+  await expect(page.getByTestId('split-divider')).toHaveAttribute('aria-valuenow', '75');
+  await page.getByTestId('pdf-pager-next').click();
+  await expect(page.getByTestId('pdf-pager')).toContainText('2 / 2');
 
   // Back returns the pane to the library list, still inside the split.
   await page.getByTestId('media-viewer-back').click();

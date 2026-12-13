@@ -16,8 +16,8 @@ export type PdfDocumentState =
  * copy per (re)load. The discipline here is load-bearing — every departure
  * re-opens a production incident PR #124 already paid for:
  *
- * - The blob is read **once** into a ref (`masterRef`); a `cancelled` flag makes
- *   the async set StrictMode-double-mount safe.
+ * - A successful read is retained in `masterRef`. Only a failed read needs to
+ *   access the blob again. Cleanup ignores results for an obsolete request.
  * - Each ready `file` holds `clonePdfBytes(master)` — a **fresh copy** (pdf.js
  *   detaches the buffer it receives), while remaining a **stable identity**
  *   across plain re-renders (react-pdf reloads whenever the `file` prop identity
@@ -32,6 +32,7 @@ export const usePdfDocument = (
 ): { state: PdfDocumentState; reload: () => void } => {
   const masterRef = useRef<ArrayBuffer | null>(null);
   const [state, setState] = useState<PdfDocumentState>({ status: 'loading' });
+  const [readAttempt, setReadAttempt] = useState(0);
 
   useEffect(() => {
     masterRef.current = null;
@@ -51,13 +52,16 @@ export const usePdfDocument = (
     return () => {
       cancelled = true;
     };
-  }, [blob]);
+  }, [blob, readAttempt]);
 
   const reload = useCallback(() => {
     const master = masterRef.current;
-    if (master === null) return;
+    if (master === null) {
+      if (state.status === 'error') setReadAttempt((attempt) => attempt + 1);
+      return;
+    }
     setState({ status: 'ready', file: { data: clonePdfBytes(master) } });
-  }, []);
+  }, [state.status]);
 
   return { state, reload };
 };

@@ -118,6 +118,22 @@ describe('PdfViewer', () => {
     expect(screen.getAllByTestId('fake-page')).toHaveLength(3);
   });
 
+  it.each(['shiftKey', 'altKey', 'ctrlKey', 'metaKey'])(
+    'leaves both arrows with %s available for selection and browser commands',
+    async (modifier) => {
+      const onPageChange = vi.fn();
+      renderWithProviders(
+        <PdfViewer blob={blob()} title="Paper.pdf" page={2} onPageChange={onPageChange} />,
+      );
+      await screen.findAllByTestId('fake-page');
+      const reader = screen.getByTestId('pdf-scroll');
+      for (const key of ['ArrowLeft', 'ArrowRight']) {
+        expect(fireEvent.keyDown(reader, { key, [modifier]: true })).toBe(true);
+      }
+      expect(onPageChange).not.toHaveBeenCalled();
+    },
+  );
+
   it('overlay slot renders inside each page wrapper', async () => {
     renderWithProviders(
       <PdfViewer
