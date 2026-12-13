@@ -25,6 +25,13 @@ it. The sidebar reflects your **unsorted-notes count**.
 Notes come in different **kinds** so you can tell an idea from a question from a
 source at a glance — a light structure on an otherwise free canvas.
 
+## PDF source cards
+
+In the [PDF reader](media-library), choose **More → Add to BrainSpace**.
+Choose **Open linked PDF** beside the filename on the card to read it again.
+If the PDF is missing on this device or has been deleted, the card shows
+**PDF unavailable**. You can still edit your own text.
+
 ## Connections
 
 Draw **connections** between notes to map how ideas relate.

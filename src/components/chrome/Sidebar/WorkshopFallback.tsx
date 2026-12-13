@@ -1,13 +1,15 @@
 import { useTranslation } from 'react-i18next';
-import { BrainSpaceLink } from './BrainSpaceLink';
+import { WorkshopLinks } from '@/components/chrome/WorkshopLinks';
 
 export const WorkshopFallback = ({
   spaceId,
   onBrainSpace,
+  onMediaLibrary,
   notesCount,
 }: {
   spaceId: string;
   onBrainSpace: boolean;
+  onMediaLibrary: boolean;
   notesCount: number;
 }) => {
   const { t } = useTranslation('chrome');
@@ -22,7 +24,12 @@ export const WorkshopFallback = ({
       >
         {t('sidebar.workshop')}
       </div>
-      <BrainSpaceLink spaceId={spaceId} active={onBrainSpace} count={notesCount} />
+      <WorkshopLinks
+        spaceId={spaceId}
+        onBrainSpace={onBrainSpace}
+        onMediaLibrary={onMediaLibrary}
+        notesCount={notesCount}
+      />
     </div>
   );
 };

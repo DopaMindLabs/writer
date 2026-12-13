@@ -32,6 +32,7 @@ const baseProps = (): ComponentProps<typeof SortableSection> => ({
   spaceId: 's1',
   activeDocId: null,
   onBrainSpace: false,
+  onMediaLibrary: false,
   notesCount: 0,
   canManage: true,
   docHref: (id: string) => `/s/s1/d/${id}`,

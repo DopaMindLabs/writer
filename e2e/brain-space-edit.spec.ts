@@ -50,6 +50,10 @@ test('a card added while scrolled away lands in the visible viewport', async ({
   await page.mouse.up();
 
   const scroll = page.getByTestId('brain-canvas-scroll');
+  // The canvas extent follows the saved note, after the pointer preview ends.
+  await expect.poll(() => scroll.evaluate((el) =>
+    el.scrollWidth > el.clientWidth && el.scrollHeight > el.clientHeight,
+  )).toBe(true);
   await scroll.evaluate((el) => {
     el.scrollLeft = el.scrollWidth;
     el.scrollTop = el.scrollHeight;

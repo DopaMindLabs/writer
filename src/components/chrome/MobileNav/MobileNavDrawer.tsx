@@ -39,6 +39,12 @@ export const MobileNavDrawer = ({ spaceId, activeDocId }: MobileNavDrawerProps) 
         />
         <DialogPrimitiveContent
           aria-describedby={undefined}
+          onEscapeKeyDown={(event) => {
+            // Radix captures Escape before the sidebar's inline add and rename fields can cancel.
+            if (event.target instanceof HTMLInputElement && event.target.type === 'text') {
+              event.preventDefault();
+            }
+          }}
           className={cn(
             'fixed inset-y-0 left-0 z-50 flex w-[min(320px,85vw)] bg-paper-2 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] shadow-overlay-drawer-start md:hidden',
             'data-[state=open]:animate-in data-[state=closed]:animate-out',

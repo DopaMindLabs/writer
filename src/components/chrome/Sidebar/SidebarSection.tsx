@@ -2,7 +2,7 @@ import { isWorkshopSection } from '@/lib/sections';
 import type { Doc, Section } from '@/db/schema';
 import type { AddController, DragActivator } from './Sidebar.types';
 import { SectionHeader } from './SectionHeader';
-import { BrainSpaceLink } from './BrainSpaceLink';
+import { WorkshopLinks } from '@/components/chrome/WorkshopLinks';
 import { SortableDocList } from './SortableDocList';
 import { MaybeAddInput } from './MaybeAddInput';
 import { SectionEmpty } from './SectionEmpty';
@@ -13,6 +13,7 @@ interface SidebarSectionProps {
   spaceId: string;
   activeDocId: string | null;
   onBrainSpace: boolean;
+  onMediaLibrary: boolean;
   notesCount: number;
   canManage: boolean;
   docHref: (docId: string) => string;
@@ -27,6 +28,7 @@ export const SidebarSection = ({
   spaceId,
   activeDocId,
   onBrainSpace,
+  onMediaLibrary,
   notesCount,
   canManage,
   docHref,
@@ -48,10 +50,11 @@ export const SidebarSection = ({
         dragActivator={dragActivator}
       />
       {isWorkshop && (
-        <BrainSpaceLink
+        <WorkshopLinks
           spaceId={spaceId}
-          active={onBrainSpace}
-          count={notesCount}
+          onBrainSpace={onBrainSpace}
+          onMediaLibrary={onMediaLibrary}
+          notesCount={notesCount}
         />
       )}
       <SortableDocList

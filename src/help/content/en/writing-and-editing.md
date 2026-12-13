@@ -27,9 +27,12 @@ You can turn the floating toolbar off in
 ## Renaming a document
 
 Click the document name in the top bar to rename it. On a phone, tap the
-**⋮** button on a document row in the nav drawer and choose **Rename**. If
-you never name a document, a title is inferred from your first line so the
-sidebar stays readable.
+**⋮** button on a document row in the nav drawer and choose **Rename**.
+With a keyboard, press **Enter** to save or **Escape** to keep the original
+name. Press **Escape** again to close the drawer.
+
+If you never name a document, a title is inferred from your first line so
+the sidebar stays readable.
 
 ## Staying focused
 
