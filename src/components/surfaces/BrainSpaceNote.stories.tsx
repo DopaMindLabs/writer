@@ -43,6 +43,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+export const DetachedPdf: Story = {
+  args: { note: { ...baseNote, kind: NoteKind.Pdf } },
+};
+
 export const Titled: Story = {
   args: {
     note: { ...baseNote, title: 'Opening image' },

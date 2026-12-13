@@ -14,7 +14,7 @@ A local-first, browser-based writing app built with React, Vite, and TypeScript.
 
 ## Requirements
 
-- Node.js 20+
+- Node.js 22.13 or later in the 22.x series, or Node.js 24+ (used in CI)
 - npm (the project uses `package-lock.json`)
 - A modern browser with IndexedDB support
 - For e2e tests: Playwright browsers, installed via `npx playwright install`

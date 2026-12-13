@@ -22,7 +22,9 @@ import {
 import { db } from '@/db/db';
 import { deleteNoteWithCascade } from '@/db/seed';
 import { useUI } from '@/store/ui';
+import { BrainSpacePdfSource } from './BrainSpacePdfSource';
 import {
+  NoteKind,
   NoteLayout,
   NoteState,
   type Note,
@@ -869,8 +871,7 @@ const useNoteActions = (note: Note, spaceId: string) => {
 
   const onDocLinkClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!note.linkedDocId) return;
-    void navigate(routes.docWrite(spaceId, note.linkedDocId));
+    if (note.linkedDocId) void navigate(routes.docWrite(spaceId, note.linkedDocId));
   };
 
   const onContextMenu = (e: React.MouseEvent) => {
@@ -1112,6 +1113,9 @@ const NoteCard = ({
       onOpenDetail={actions.onOpenDetail}
       onDocLinkClick={actions.onDocLinkClick}
     />
+    {(note.kind === NoteKind.Pdf || note.mediaId) && (
+      <BrainSpacePdfSource spaceId={note.spaceId} mediaId={note.mediaId} />
+    )}
     <NoteCardContent
       note={note}
       caps={view.caps}

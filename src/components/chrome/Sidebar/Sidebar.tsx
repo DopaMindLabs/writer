@@ -17,6 +17,7 @@ export const Sidebar = ({ spaceId, activeDocId, className }: SidebarProps) => {
   const location = useLocation();
   const modeSuffix = inferModeSuffix(location.pathname);
   const onBrainSpace = location.pathname.endsWith('/brain-space');
+  const onMediaLibrary = location.pathname.endsWith('/library');
 
   return (
     <aside
@@ -33,6 +34,7 @@ export const Sidebar = ({ spaceId, activeDocId, className }: SidebarProps) => {
         sections={sections}
         notesCount={notes.length}
         onBrainSpace={onBrainSpace}
+        onMediaLibrary={onMediaLibrary}
         modeSuffix={modeSuffix}
         space={space}
       />

@@ -30,6 +30,8 @@ settings — so the archive can be faithfully restored or imported later.
 
 ## Importing
 
+Use a version 3 space archive to restore PDFs and their highlights with your writing.
+
 Bring a space into this browser from a space archive — for example a snapshot
 you downloaded, or a folder-sync export from another device. Go to
 **Settings → Export / import**, choose the archive file, and it is imported as

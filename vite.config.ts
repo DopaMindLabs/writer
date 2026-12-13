@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
+import { vercelHeaders } from './scripts/vite-plugin-vercel-headers';
 
 const { version: appVersion } = JSON.parse(
   readFileSync(new URL('./package.json', import.meta.url), 'utf8')
@@ -81,7 +82,7 @@ const pwaPlugin = () =>
       ],
     },
     workbox: {
-      globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+      globPatterns: ['**/*.{js,mjs,css,html,svg,png,woff2}'],
       navigateFallback: 'index.html',
       // The single app chunk (Lexical + Yjs + React) is ~5.5 MB — above
       // Workbox's 2 MiB default. Offline is the point of the precache, so the
@@ -116,7 +117,7 @@ export default defineConfig(({ command, mode }) => ({
     command === 'build'
       ? process.env.VITE_BASE ?? '/writer/'
       : process.env.VITE_BASE ?? '/',
-  plugins: [react(), pwaPlugin()],
+  plugins: [react(), pwaPlugin(), vercelHeaders()],
   resolve: {
     tsconfigPaths: true,
   },

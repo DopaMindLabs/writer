@@ -1,6 +1,6 @@
 # LIpsum Writer — Technical Specification
 
-> Derived from the test suite (16 Playwright e2e specs + 60+ Vitest unit/component specs) and source layout. Each feature below is grounded in tests that verify it, so this doc doubles as the source of truth for user-facing documentation.
+> Derived from the test suite (the Playwright e2e specs + the Vitest unit/component specs) and source layout. Each feature below is grounded in tests that verify it, so this doc doubles as the source of truth for user-facing documentation.
 
 ---
 
@@ -47,6 +47,7 @@
 | 13 | **Tours / onboarding** | Driver.js guided tours; auto-trigger on first visit; replay from help menu; per-tour completion tracked in `localStorage`. |
 | 14 | **i18n** | i18next scaffolding (currently English-only; namespaces: `common`, `chrome`, `screens`, `app`, `templates`). |
 | 15 | **Install & offline (PWA)** | Installable progressive web app: manifest + icons, service-worker precache of the app shell (works fully offline), prompt-based updates via a global banner, and a silent persistent-storage request with a status row in Settings → Export / import. |
+| 16 | **PDF library & reader** | A per-space media library of uploaded PDFs — a searchable, filterable, date-grouped reading list with page-wide drop upload — and a reader with a quiet pager, zoom, a glyph rail, side panels, a thumbnail column, and text selection → highlights / underline / strikethrough / notes. File a PDF into the brain space from the reader or by dragging a row onto the canvas. |
 
 ---
 
@@ -67,12 +68,14 @@
 | `/s/:spaceId/d/:docId/split` | Split | Two-pane view with right-pane picker. |
 | `/s/:spaceId/brain-space` | Brain Space | Visual note canvas. |
 | `/s/:spaceId/citations` | Citations | Full-page citations table. |
+| `/s/:spaceId/library` | Media library | Reading-list of uploaded PDFs. |
+| `/s/:spaceId/library/:mediaId` | PDF reader | Read and highlight one PDF. |
 | `/s/:spaceId/settings` | Space settings | Per-space configuration. |
 | `*` | Not Found | 404. |
 
 ### 3.2 Data model (Dexie tables)
 
-`Space`, `Section` (hierarchical via `parentSectionId`), `Doc`, `DocUpdate` (append-only CRDT payloads for collaborative editing; `Doc.body` stays the serialized read model), `Note` (state machine: `seed-prompt → seed-fetched → user`), `Connection`, `Annotation`, `Citation`, `Backup` (binary `payload: Blob`, discriminated by `format` — currently only `md-zip`), `Settings`, `HighlightPalette`, `Meta`.
+`Space`, `Section` (hierarchical via `parentSectionId`), `Doc`, `DocUpdate` (append-only CRDT payloads for collaborative editing; `Doc.body` stays the serialized read model), `Note` (state machine: `seed-prompt → seed-fetched → user`; a `pdf`-kind note carries a `mediaId` linking a library PDF), `Connection`, `Annotation`, `Citation`, `MediaItem` (an uploaded PDF; `blob` bytes plus `pageCount`, `size`, optional `openedAt`; never synced), `PdfAnnotation` (a highlight/underline/strikethrough on a `MediaItem`, anchored by page + fractional rects; never synced), `Backup` (binary `payload: Blob`, discriminated by `format` — currently only `md-zip`), `Settings`, `HighlightPalette`, `Meta`.
 
 The schema is declared in a single Dexie version. When the encrypted cloud-sync beta
 (§ 4.9.1) is active, one extra store — `cloudCrypto` (the passphrase-wrapped escrow) — is
@@ -165,7 +168,7 @@ Four modes, selected from the topbar tabs:
 
 Two panes separated by a draggable divider.
 
-**Right-pane picker.** A dropdown selects what fills the right pane: another document, the Brain Space (`dump`), or **Citations**.
+**Right-pane picker.** A dropdown selects what fills the right pane: another document, the Brain Space (`dump`), **Citations**, or the **Library** (the PDF reading list, § 4.16). Opening a PDF from the library pane keeps the split: the reader renders **inside the pane** (`with=media:<id>`, deep-linkable), with a back affordance returning the pane to the list.
 
 **Resizable divider.** Implements ARIA separator semantics (`role="separator"`, `aria-valuenow`, `aria-label="Resize split panes"`).
 
@@ -253,9 +256,9 @@ The per-space navigation column.
 - **Drag announcements:** dnd-kit's default id-based live region is hidden (portaled into an `aria-hidden` host so its `role="status"` never collides with the app's status announcers); a labelled `aria-live` announcer narrates each drag ("Picked up…", "Moved … to …") for assistive technology.
 - **Brain space link:** routes to `/s/:spaceId/brain-space`; shows the unsorted-note count and highlights when active.
 - **Footer:** Home, About, GitHub links.
-- **Mobile:** replaced by a hamburger button in the topbar that opens the same content (the SpaceRail plus the sidebar) in a dialog drawer. The drawer closes when the user taps a destination.
+- **Mobile:** replaced by a hamburger button in the topbar that opens the same content (the SpaceRail plus the sidebar) in a dialog drawer. The drawer closes when the user taps a destination. During an inline document rename, **Escape** restores the original name and keeps the drawer open. A second **Escape** closes the drawer.
 
-*Covered by:* `mobile-nav.spec.ts`, `split-and-sidebar.spec.ts`, `sidebar-sections.spec.ts`, `sidebar-section-delete.spec.ts`, `sidebar-reorder.spec.ts`, `doc-move-section.spec.ts`, `Sidebar.test.tsx`, `DocSectionSubmenu.test.tsx`, `MobileNavDrawer.test.tsx`.
+*Covered by:* `mobile-nav.spec.ts`, `doc-rename-mobile.spec.ts`, `split-and-sidebar.spec.ts`, `sidebar-sections.spec.ts`, `sidebar-section-delete.spec.ts`, `sidebar-reorder.spec.ts`, `doc-move-section.spec.ts`, `Sidebar.test.tsx`, `DocSectionSubmenu.test.tsx`, `MobileNavDrawer.test.tsx`.
 
 ---
 
@@ -615,6 +618,143 @@ The app is an installable progressive web app.
 
 ---
 
+### 4.16 PDF media library & reader
+
+Each space has a **media library** of uploaded PDFs, read and highlighted in a
+dedicated reader. PDFs and their highlights are stored locally in IndexedDB
+(`media` blobs, `pdfAnnotations`) and **never synced**; they travel with the
+space in the Markdown archive.
+
+**The engine seam.** react-pdf / pdf.js is imported from exactly one module,
+`src/lib/pdf/pdfAdapter.ts` (which also loads react-pdf's text- and
+annotation-layer stylesheets, so the text layer is a transparent, selectable
+overlay rather than opaque glyphs below the canvas). The worker is configured
+in `pdfWorker.ts` from a same-origin bundled asset (CSP `worker-src 'self'`).
+The app and worker use the same pinned PDF.js version. Workbox precaches the
+module worker so a first PDF can open offline after app installation.
+pdf.js detaches the buffer it is handed, so every consumer receives a fresh
+`clonePdfBytes` copy of a retained master, never the master. **Try again**
+reads the stored file again if the initial read failed. After a successful
+read it reuses the master and passes the engine a fresh copy.
+
+**Library list.** The library (`/s/:spaceId/library`) is a **reading list**, not
+a card grid:
+
+- A counted header (`{n} PDFs · {m} annotations`) and an **Add PDF** button.
+- Each PDF is a **row** with a page glyph (ink when added within the hour), the
+  serif title, and fixed columns for pages, size, highlight count (ink when
+  > 0, a muted dash at 0) and the added date. The whole row opens the reader; a
+  hover-revealed **⋮** menu offers Open and Delete….
+- **Search** filters by name (case-insensitive substring). **Filter tabs** are
+  All / Unread (`openedAt` unset) / Annotated (has a highlight); a **Cited** tab
+  is present but inert (aria-disabled, tooltip) because citation links do not
+  exist yet. **Sort** is Recent (default) / Name / Pages; only Recent is grouped
+  by date (Today / Earlier this week / month, with the year when not current).
+- **Upload** validates each file (PDF MIME, ≤ 50 MB, `%PDF` magic, parseable)
+  and saves the page count from that single parse. Rejections appear in an
+  `InlineBanner`. Files can be added by the button or by
+  **dropping them anywhere on the library page** (a dashed overlay appears while
+  dragging); both paths share one `useMediaUpload` controller and one banner.
+- Filtering, sorting and grouping are pure (`src/lib/media/libraryView.ts`); the
+  surface owns only view state.
+- The library topbar carries the always-present **focus toggle**; focus mode
+  (`?focus=1`) folds the space rail and doc sidebar so the list owns the full
+  width, reversible from the same spot.
+- Hosted in the **split view's right pane**, opening a row keeps the split: the
+  reader renders in-pane (`with=media:<id>`) with a back affordance to the list
+  (§ 4.4).
+
+**The reader.** The full and split readers only open PDFs belonging to the
+current space. Opening a PDF (`/s/:spaceId/library/:mediaId`) marks it opened
+(`markMediaOpened` stamps `openedAt`, clearing it from Unread) and shows the
+quiet reader chrome:
+
+0. **Continuous scroll** keeps a scaled box for every page. For documents over
+   four pages, only pages near the reader viewport keep their full canvases.
+   The pager, crumb and thumbnails follow the page at the viewport midpoint
+   or aligned with its top. A jump from a control, key or highlight keeps the
+   requested page selected even when the last pages share a scroll position.
+   Jumps are instant under reduced motion and smooth otherwise.
+1. No standing toolbar — navigation and zoom live in the chrome, not a bar.
+2. A floating **pager** (`n / m`, prev/next) centred at the foot of the page,
+   tracks the scroll position. Unmodified Left and Right arrows navigate
+   pages. Modified arrows remain available for selection and browser commands.
+3. A floating **zoom cluster** (in/out/reset) sits at the bottom right.
+   When the reader pane is narrow, it moves above the pager to keep both
+   controls accessible, including in Split view.
+4. A 44px **glyph rail**: a Highlights (¶) glyph with a live count badge and an
+   Info glyph, each opening its side panel; while no panel is open, highlight
+   **ticks** run down the rail, proportional to each mark's position, and
+   navigate on click.
+5. The **Highlights & notes** panel groups marks by page. Selecting a row jumps
+   to its page and focuses the mark as soon as it appears. Moving focus
+   elsewhere cancels the pending focus change.
+6. The **Info** panel lists the file facts (name, pages, size, added, highlight
+   count).
+7. A **thumbnail column** renders page thumbnails lazily (only visible pages,
+   one at a time), each showing a colour tick per distinct highlight on the
+   page; clicking a thumbnail navigates, and while it is open the centre pager
+   folds into the column's foot.
+8. Per-document **chrome memory** (which panel is open, whether the rail or
+   thumbnails are shown) is keyed by media id, persisted (sanitised, capped at
+   50 documents), and never leaks between documents.
+9. The shared **topbar** renders exactly as on every other screen — breadcrumb
+   (with the page readout as the crumb suffix) and the Write/Focus/Read/Split
+   mode tabs — with the reader's always-present **focus toggle** and the
+   **side-panel toggle** in its right cluster, the same slots the doc screens
+   use (the side-panel affordance carries one icon everywhere; on the reader it
+   drives the vertical glyph rail). A **secondary grey toolbar** beneath it
+   carries the **back** link (un-underlined icon) and the page-thumbnail
+   toggle. The thumbnail and panel toggles remain available on narrow screens.
+10. **Focus mode** (`?focus=1`, driven by the focus toggle and held across a
+    reload) folds away every piece of side chrome — the space rail, the
+    thumbnail column, the side panel and the glyph rail — so the page owns the
+    full width; the focus toggle itself stays visible so focus is always
+    reversible from the same spot.
+
+**Selection & highlighting.** Selecting text on the page summons the
+**selection strip**: five highlight colours plus underline, strikethrough, and a
+note action. Applying a mark writes a `PdfAnnotation` (kind
+`highlight`/`underline`/`strikethrough`, page, fractional rects, quote, colour,
+optional note). Overlap is macOS-Preview-style: a new highlight claims the
+region it covers and trims same-kind marks underneath (recolouring part of a
+highlight splits it rather than wiping it); a selection covering several marks carries
+all of their notes forward as separate paragraphs. Marks are pointer-transparent so selection starts and drags freely
+over them; a right-click resolves to a mark by geometry and opens a context menu
+to recolour, edit the note, or remove it. The tint layer multiplies against the
+canvas as one isolated group, so overlapping tints never compound and text stays
+legible. The note editor stays within the visible part of the marked page.
+**Shift+Enter** inserts a line break, **Enter** saves and **Escape** cancels.
+An existing note stays open until the write succeeds. A write failure keeps
+the draft and offers a retry.
+
+**PDF source notes & filing.** Filing a PDF into a [brain space](#45-brain-space-visual-note-canvas)
+is optional. A PDF card is a `Note` of kind `pdf` anchored to the media item via
+`mediaId`. **More → Add to BrainSpace** opens the canvas after filing. Dragging
+a library row onto the canvas creates the card at the drop point using the
+`application/x-lipsum-media-id` payload. Both paths use `filePdfToBrainSpace` to
+check the source belongs to this space and create the note in one transaction.
+A failed save shows a dismissible alert. Cards look up the filename locally
+and offer **Open linked PDF**. Missing sources show **PDF unavailable**.
+
+**Deletion & archive.** Deleting a PDF (`deleteMediaCascade`) removes the item
+and its highlights and **detaches** referencing notes (they keep their text,
+lose the `mediaId`). The version 3 space archive requires media and annotation counts and round-trips media records (with the
+optional `openedAt`), their bytes, and highlights, remapping ids on import.
+
+**The pdf-annotator module.** The selection/overlap/rect maths lives in a
+self-contained module, `src/pdf-annotator/` (no app imports, no react-pdf /
+pdfjs / i18n / Dexie dependencies), consumed through its `@/pdf-annotator` index.
+See [`src/pdf-annotator/README.md`](../src/pdf-annotator/README.md).
+
+*Covered by:* `pdf-viewer.spec.ts`, `pdf-annotation-strip.spec.ts`,
+`pdf-reader-chrome.spec.ts`, `media-library.spec.ts`,
+`media-library-list.spec.ts`, `split-views.spec.ts`, and the `src/lib/media`,
+`src/lib/pdf`, `src/lib/brain`, `src/components/media`, `src/components/pdf`,
+`src/pdf-annotator`, and `src/screens/space/Media*` unit suites.
+
+---
+
 ## 5. State management
 
 A single Zustand store (`useUI`) holds UI state. Persisted (via `localStorage`): `theme`, `currentSpaceId`, `floatingToolbarEnabled`, `splitDividerPct`. Session-only: `currentDocId`, `citationsDrawerOpen`, `mobileNavOpen`, `focusedNoteId`, `detailNoteId`, plus an export flag.
@@ -667,6 +807,12 @@ A single Zustand store (`useUI`) holds UI state. Persisted (via `localStorage`):
 | `split-sidebar.spec.ts` | Redundant split + sidebar coverage |
 | `brain-space.spec.ts` | Brain Space mount + count |
 | `mobile-nav.spec.ts` | Mobile nav drawer |
+| `split-views.spec.ts` | Split right-pane picker (brain space, citations, library) |
+| `pdf-viewer.spec.ts` | PDF render, text layer, zoom, paging, corrupt-file recovery |
+| `pdf-annotation-strip.spec.ts` | Selection strip: highlight/underline/strikethrough, notes, overlap split, context menu |
+| `pdf-reader-chrome.spec.ts` | Reader rail, panels, per-document memory, thumbnails |
+| `media-library.spec.ts` | Upload, reject, delete, persistence |
+| `media-library-list.spec.ts` | Row counts, search, filters, sort, date groups, page-wide drop |
 
 ### 7.2 Unit / component (Vitest) — 60+ specs
 

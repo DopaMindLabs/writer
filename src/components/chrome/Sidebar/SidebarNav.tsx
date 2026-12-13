@@ -16,6 +16,7 @@ interface SidebarNavProps {
   sections: Section[];
   notesCount: number;
   onBrainSpace: boolean;
+  onMediaLibrary: boolean;
   modeSuffix: string;
   space: Space | undefined;
 }
@@ -26,6 +27,7 @@ export const SidebarNav = ({
   sections,
   notesCount,
   onBrainSpace,
+  onMediaLibrary,
   modeSuffix,
   space,
 }: SidebarNavProps) => {
@@ -54,6 +56,7 @@ export const SidebarNav = ({
         spaceId={spaceId}
         activeDocId={activeDocId}
         onBrainSpace={onBrainSpace}
+        onMediaLibrary={onMediaLibrary}
         notesCount={notesCount}
         canManage={allowConfiguration}
         docHref={docHref}
@@ -65,6 +68,7 @@ export const SidebarNav = ({
         <WorkshopFallback
           spaceId={spaceId}
           onBrainSpace={onBrainSpace}
+          onMediaLibrary={onMediaLibrary}
           notesCount={notesCount}
         />
       )}

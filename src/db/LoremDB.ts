@@ -17,6 +17,8 @@ import type {
   SyncEntry,
   SyncConfig,
   DocInspectorConfig,
+  MediaItem,
+  PdfAnnotation,
 } from './schema';
 import type { EscrowRecord } from '@/lib/cloud/crypto/keys';
 import type { DeviceRecord } from '@/lib/cloud/devicePolicy';
@@ -52,6 +54,8 @@ export class LoremDB extends Dexie {
   syncs!: Table<SyncEntry, string>;
   syncConfigs!: Table<SyncConfig, string>;
   docInspectorConfigs!: Table<DocInspectorConfig, string>;
+  media!: Table<MediaItem, string>;
+  pdfAnnotations!: Table<PdfAnnotation, string>;
   /** Present only on cloud-enabled instances (`options.cloud`). */
   cloudCrypto!: Table<EscrowRecord, string>;
   /** Present only on cloud-enabled instances (`options.cloud`). */
