@@ -97,7 +97,7 @@
     "@playwright/test": "^1.66.0",
     "@storybook/addon-a11y": "^10.5.4",
     "@storybook/addon-docs": "^10.5.4",
-    "@storybook/react-vite": "^10.5.4",
+    "@storybook/react-vite": "^11.0.5",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "@testing-library/jest-dom": "^7.0.0",
