@@ -45,6 +45,7 @@ if (!i18n.isInitialized) {
     resources,
     lng: initial,
     fallbackLng: FALLBACK,
+    returnEmptyString: true,
     supportedLngs,
     defaultNS,
     ns: [...translationNamespaces],
