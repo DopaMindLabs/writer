@@ -11,7 +11,7 @@ exports[`Tabs > renders tab list and content 1`] = `
       class="inline-flex h-9 items-center justify-center bg-paper-2 p-1 text-ink-3"
       data-orientation="horizontal"
       role="tablist"
-      style="outline: none;"
+      style="outline: medium;"
       tabindex="0"
     >
       <button

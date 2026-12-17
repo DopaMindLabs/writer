@@ -91,6 +91,7 @@ describe('snapshot', () => {
     });
     await openAfterMount();
     await screen.findByText('Sample Doc');
+    await screen.findByTestId('space-rail-space-s1');
     const dialog = document.body.querySelector('[role="dialog"]');
     expect(dialog).toMatchSnapshot();
   });
