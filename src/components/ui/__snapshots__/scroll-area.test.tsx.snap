@@ -13,7 +13,7 @@ exports[`ScrollArea > renders with content 1`] = `
     <div
       class="h-full w-full rounded-[inherit]"
       data-radix-scroll-area-viewport=""
-      style="overflow-x: hidden; overflow-y: scroll;"
+      style="overflow: hidden scroll;"
     >
       <div
         role="presentation"
