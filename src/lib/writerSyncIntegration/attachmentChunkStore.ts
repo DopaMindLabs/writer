@@ -4,7 +4,7 @@ import type { SyncAttachmentChunk } from '@/db/schema';
 import { appLogger } from '@/lib/appLogger';
 import { invariant } from '@/lib/invariant';
 import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
-import { openJournalledPut } from './materialisation/journalledRow';
+import { hasAccessScope, openJournalledPut } from './materialisation/journalledRow';
 import { manifestOf } from './materialisation/attachmentFrameMaterialiser';
 import { fromBase64, toBase64, type ScopeKeyResolver } from 'writer-sync/crypto';
 import {
@@ -17,9 +17,22 @@ import {
   type CatchUpAttachments,
   type EncryptedSyncFrame,
 } from 'writer-sync/operations';
-import { admittedFrame } from './materialisation/frameAdmission';
+import { chunkedBlobFieldFor, journalledTables } from './writerTablePolicy';
+import { admittedFrame, requireJournalledTable } from './materialisation/frameAdmission';
 import { sweepUnappliedFrames } from './materialisation/frameIngestion';
 import { createWriterFrameVerifier } from './materialisation/writerFrameVerifier';
+
+const chunkedTables = journalledTables().filter((table) => chunkedBlobFieldFor(table) !== undefined);
+
+/** The chunk key has no table component. Only offer ids with one unambiguous owner. */
+const attachmentScopes = async (db: LoremDB, ids: string[]): Promise<(string | undefined)[]> => {
+  const rows = await Promise.all(chunkedTables.map((table) => requireJournalledTable(db, table).bulkGet(ids)));
+  return ids.map((_, index) => {
+    const owners = rows.map((table) => table[index]).filter((row) => row !== undefined);
+    const [owner] = owners;
+    return owners.length === 1 && hasAccessScope(owner) ? owner.accessScopeId : undefined;
+  });
+};
 
 /**
  * The attachment's latest admitted operation, in convergence order. Chunk rows
@@ -35,7 +48,7 @@ const latestFrameFor = async (
 ): Promise<EncryptedSyncFrame | undefined> => {
   const candidates = await db.syncOperations
     .where('[entityTable+entityId]')
-    .equals(['noteAttachments', attachmentId])
+    .anyOf(chunkedTables.map((table) => [table, attachmentId]))
     .toArray();
   const verifySignature = createWriterFrameVerifier(db);
   const admitted: EncryptedSyncFrame[] = [];
@@ -43,6 +56,7 @@ const latestFrameFor = async (
     const frame = await admittedFrame({ db, candidate, verifySignature });
     if (frame) admitted.push(frame);
   }
+  if (new Set(admitted.map((frame) => frame.entityTable)).size > 1) return undefined;
   return admitted.sort(compareOperations).at(-1);
 };
 
@@ -76,7 +90,7 @@ const bindingFor = async (
   const { accessScopeId } = frame;
   if (options.accessScopeId !== undefined && options.accessScopeId !== accessScopeId) return null;
   const ring = (options.resolver ?? deviceKeyProvider).keyFor({
-    accessScopeId, table: 'noteAttachments', primaryKey: attachmentId, operation: 'read',
+    accessScopeId, table: frame.entityTable, primaryKey: attachmentId, operation: 'read',
   });
   if (!ring) return null;
   try {
@@ -133,14 +147,14 @@ const manifestsForScopes = async (
     .toArray();
   const groups = groupsOf(rows);
   const attachmentIds = [...groups.keys()];
-  const attachments = await db.noteAttachments.bulkGet(attachmentIds);
+  const scopes = await attachmentScopes(db, attachmentIds);
   const manifests = await Promise.all(
     attachmentIds.map(async (attachmentId, index) => {
-      const attachment = attachments[index];
-      if (!attachment || !accessScopeIds.includes(attachment.accessScopeId)) return null;
+      const scope = scopes[index];
+      if (!scope || !accessScopeIds.includes(scope)) return null;
       const chunks = groups.get(attachmentId);
       invariant(chunks, 'attachment chunk group disappeared');
-      if (chunks.some((row) => row.accessScopeId !== attachment.accessScopeId)) return null;
+      if (chunks.some((row) => row.accessScopeId !== scope)) return null;
       // Skipped by name rather than thrown: one partial or poisoned attachment
       // must not block the whole catalogue.
       try {
@@ -182,8 +196,8 @@ export const manifestForAttachment = async (options: {
     .toArray();
   if (rows.length === 0) return null;
   if (rows.some((row) => row.accessScopeId !== accessScopeId)) return null;
-  const attachment = await db.noteAttachments.get(attachmentId);
-  if (attachment?.accessScopeId !== accessScopeId) return null;
+  const [scope] = await attachmentScopes(db, [attachmentId]);
+  if (scope !== accessScopeId) return null;
   return buildChunkManifest({
     attachmentId,
     content: contentOf(rows),

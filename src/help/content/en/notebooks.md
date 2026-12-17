@@ -36,7 +36,9 @@ On smaller screens the thumbnail rail runs across the top instead of down the si
 ## Your data
 
 Notebook pages are part of their space. Space backups and archive restore/import include
-the notebooks, their page order and their saved page assets.
+the notebooks, their page order and their saved page assets. When you pair two devices,
+Writer sends existing pages and new photos with their thumbnails. Keep the paired tabs
+open until the images appear on the other device.
 
 ## Related
 

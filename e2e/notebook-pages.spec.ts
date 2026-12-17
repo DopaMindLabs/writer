@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
-import { test, expect, openCoveredPage, reseedAndGoHome, createSpaceFromTemplate } from './_helpers';
+import { pair } from './_pairing';
+import { test, expect, openCoveredContext, openCoveredPage, reseedAndGoHome, createSpaceFromTemplate } from './_helpers';
 
 const smallPhoto = async (page: Page): Promise<Buffer> =>
   Buffer.from(await page.evaluate(() => {
@@ -29,6 +30,50 @@ const openPhotoNotebook = async (page: Page): Promise<string> => {
   await expect(page.getByText('Page 1 of 2')).toBeVisible();
   return spaceId;
 };
+
+test('paired devices receive existing and live notebook images and thumbnails', async ({
+  page, browser, browserName,
+}) => {
+  test.setTimeout(120_000);
+  const peer = await openCoveredContext(browser, browserName);
+  const spaceId = await openPhotoNotebook(page);
+  const address = page.url();
+  await peer.goto('/#/');
+  await pair(page, peer);
+  const timeout = 30_000;
+  await expect(peer.getByTestId('space-rail-space-' + spaceId)).toBeVisible({ timeout });
+  await page.keyboard.press('Escape');
+  await peer.keyboard.press('Escape');
+  await page.goto(address);
+  await peer.getByTestId('space-rail-space-' + spaceId).click();
+  // The space can arrive before the notebook. Wait for its own link before
+  // opening it so the unknown-notebook redirect cannot send us to the editor.
+  const link = peer.getByRole('link', { name: /Untitled notebook 2 pages/ });
+  await expect(link).toBeVisible({ timeout });
+  await link.click();
+  await expect(peer.getByText('Page 1 of 2')).toBeVisible({ timeout });
+
+  const checkImages = async (name: string) => {
+    const button = peer.getByRole('button', { name, exact: true });
+    const thumbnail = button.getByAltText('', { exact: true });
+    await expect(thumbnail).toBeVisible({ timeout });
+    await button.click();
+    const source = peer.getByRole('img', { name, exact: true });
+    await expect(source).toBeVisible({ timeout });
+    for (const image of [thumbnail, source]) {
+      await expect.poll(() => image.evaluate((element) =>
+        element instanceof HTMLImageElement && element.naturalWidth > 0)).toBe(true);
+    }
+  };
+  await checkImages('Page 1');
+  await checkImages('Page 2');
+  await page.getByTestId('notebook-choose-photos-input').setInputFiles({
+    name: 'live.png', buffer: await smallPhoto(page), mimeType: 'image/png',
+  });
+  await checkImages('Page 3');
+  await peer.reload();
+  await checkImages('Page 3');
+});
 
 test('reopens the bookmarked second page without replacing its URL', async ({ page }) => {
   await openPhotoNotebook(page);

@@ -25,6 +25,7 @@ import {
 } from './attachmentChunkStore';
 import { recordPeerAcknowledgement } from './materialisation/acknowledgeDeletions';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
+import { chunkedBlobFieldFor } from './writerTablePolicy';
 import { peerSessions } from './peerSessionRegistry';
 import { disconnectPeerSession } from './disconnectPeerSession';
 
@@ -200,7 +201,7 @@ const frameSender = (options: {
       v: CATCH_UP_PROTOCOL_VERSION, kind: 'frames', frames: batch, final: index === batches.length - 1,
     });
     for (const frame of batch) {
-      if (frame.entityTable === 'noteAttachments' && frame.kind === 'put') {
+      if (frame.kind === 'put' && chunkedBlobFieldFor(frame.entityTable) !== undefined) {
         await Dexie.ignoreTransaction(() => options.offerAttachment(frame.entityId));
       }
     }

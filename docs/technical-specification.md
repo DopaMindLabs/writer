@@ -232,15 +232,16 @@ on the current stored page so that independent edits in different tabs survive.
 Before adding a page, the store checks the notebook, its current page count and total asset
 size in the same transaction that writes the page and its assets. Simultaneous imports from
 other tabs share the 100-page and 256 MiB limits.
-The notebook tables hold encrypted, space-scoped synced content. The asset table declares `blob` as its chunked field. Table-generic binary transfer is a shared Writer
-Sync prerequisite deliberately outside this branch, so cross-provider notebook-asset transfer is not
-claimed complete here. Transient image-processing state is never persisted or replicated.
+The notebook tables hold encrypted, space-scoped synced content. Peer catch-up and live updates
+use the table policy to transfer sources, thumbnails and vectors in chunks. Each offer must
+match the asset's signed frame and scope. Transient image-processing state stays local.
 
 *Covered by:* `WriterNotebook.test.tsx`, `WriterNotebookLink.test.tsx`,
 `NotebookPageRail.test.tsx`, `NotebookPageViewer.test.tsx`, `NotebookPageMenu.test.tsx`,
 `NotebookPageControls.test.tsx`, `useNotebookPageActions.test.ts`,
 `useNotebookPageSelection.test.tsx`, `useNotebookPageImport.test.ts`, `writerNotebookStore.test.ts`,
-`notebookCapacity.test.ts`, the `writer-notebook` package tests and `e2e/notebook-pages.spec.ts`.
+`notebookCapacity.test.ts`, `attachmentChunkStore.test.ts`,
+the `writer-notebook` package tests and `e2e/notebook-pages.spec.ts`.
 
 ---
 

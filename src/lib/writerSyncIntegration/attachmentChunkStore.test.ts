@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LoremDB } from '@/db/LoremDB';
+import { sampleWriterNotebookAssets } from '@/test/fixtures';
 import { appLogger } from '@/lib/appLogger';
 import type { NoteAttachment } from '@/db/schema';
 import {
@@ -32,7 +33,7 @@ import {
   signAuthoredFrames,
 } from './materialisation/writerOperationFactory';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
-import { createAttachmentChunkStore } from './attachmentChunkStore';
+import { createAttachmentChunkStore, manifestForAttachment } from './attachmentChunkStore';
 
 // The real transfer, watched: a test can then reach the ports this store hands it.
 vi.mock('writer-sync/operations', async (importOriginal) => {
@@ -218,6 +219,62 @@ describe('createAttachmentChunkStore', () => {
     });
     expect(await db.noteAttachments.get('a1')).toBeDefined();
     expect(await db.syncInbox.get(String(frame.operationId))).toBeDefined();
+  });
+
+  it.each(sampleWriterNotebookAssets)('binds and forwards a notebook $kind through its signed frame', async (asset) => {
+    const ring = await deriveKeyRing(generateRootSecret(), 1);
+    await saveDeviceKeyRing({ accountId: null, ring });
+    const entityTable = 'writerNotebookAssets';
+    const prepared = await prepareFramePayload({ entityTable, row: { ...asset }, ring });
+    const frame = await makePutFrame({ ring, deviceId: DEVICE_REMOTE, entityTable, row: prepared.row });
+    const [signed] = await signAuthoredFrames(remote.privateKey, [frame]);
+    await db.syncOperations.put(signed);
+    const store = createAttachmentChunkStore(db);
+    const sent: CatchUpMessage[] = [];
+    const transfer = store.create({ send: (message) => { sent.push(message); } });
+    const content = ciphertextOf(prepared.chunks);
+    const manifest = await buildChunkManifest({
+      attachmentId: asset.id, content, chunkBytes: TRANSFER_CHUNK_BYTES,
+    });
+    await transfer.receive({ v: 1, kind: 'attachment-offer', cursor: 0, manifests: [manifest] });
+    expect(sent[0]).toMatchObject({ kind: 'attachment-request', attachmentId: asset.id, indices: [0] });
+    await transfer.receive({
+      v: 1, kind: 'attachment-chunk',
+      chunk: { attachmentId: asset.id, index: 0, bytes: toBase64Url(content) },
+    });
+
+    const received = await db.writerNotebookAssets.get(asset.id);
+    expect(await received?.blob.arrayBuffer()).toEqual(await asset.blob.arrayBuffer());
+    expect(await store.manifestsForScopes(['s1'])).toEqual([manifest]);
+    expect(await store.manifestsForScopes(['s2'])).toEqual([]);
+    const query = { db, attachmentId: asset.id, accessScopeId: 's1' };
+    expect(await manifestForAttachment(query)).toEqual(manifest);
+    expect(await manifestForAttachment({ ...query, accessScopeId: 's2' })).toBeNull();
+  });
+
+  it('withholds ambiguous chunk ids shared by a note and a notebook', async () => {
+    const { frame, chunks, ring } = await thinFrame();
+    await saveDeviceKeyRing({ accountId: null, ring });
+    const asset = { ...sampleWriterNotebookAssets[0], id: frame.entityId };
+    await db.writerNotebookAssets.put(asset);
+    await db.noteAttachments.put(attachment(bytesOf()));
+    await db.syncAttachmentChunks.bulkPut(chunks);
+    const store = createAttachmentChunkStore(db);
+    expect(await store.manifestsForScopes(['s1'])).toEqual([]);
+    expect(await manifestForAttachment({ db, attachmentId: asset.id, accessScopeId: 's1' })).toBeNull();
+
+    const entityTable = 'writerNotebookAssets';
+    const prepared = await prepareFramePayload({ entityTable, row: asset, ring });
+    const other = await makePutFrame({ ring, deviceId: DEVICE_REMOTE, entityTable, row: prepared.row });
+    const [signed] = await signAuthoredFrames(remote.privateKey, [other]);
+    await db.syncOperations.bulkPut([frame, signed]);
+    const sent: CatchUpMessage[] = [];
+    const transfer = store.create({ send: (message) => { sent.push(message); } });
+    const manifest = await buildChunkManifest({
+      attachmentId: asset.id, content: ciphertextOf(prepared.chunks), chunkBytes: TRANSFER_CHUNK_BYTES,
+    });
+    await transfer.receive({ v: 1, kind: 'attachment-offer', cursor: 0, manifests: [manifest] });
+    expect(sent).toEqual([{ v: 1, kind: 'attachment-offer-next', cursor: 1 }]);
   });
 
   it('offers manifests only for complete attachment rows in permitted scopes', async () => {
