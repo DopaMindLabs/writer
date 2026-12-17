@@ -27,8 +27,7 @@ export interface AddingState {
 }
 
 export type TranslateFn = (
-  key: string,
-  options?: Record<string, unknown>,
+  ...args: [key: string] | [key: string, options: { count: number }]
 ) => string;
 
 export interface AddController {
