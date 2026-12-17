@@ -1,7 +1,9 @@
 import type { Page } from '@playwright/test';
+import { asDeviceId, asOperationId } from 'writer-sync/core';
+import type { SyncInboxEntry } from 'writer-sync/operations';
 import type { LoremDB } from '../src/db/LoremDB';
 import { test, expect } from './_helpers';
-import { openCoveredContext, openCoveredPage, reseedAndGoHome } from './_helpers';
+import { getFirstSpaceIdFromHome, openCoveredContext, openCoveredPage, reseedAndGoHome } from './_helpers';
 import { pair } from './_pairing';
 
 /**
@@ -70,6 +72,36 @@ test('a paired device receives writing the other one already had', async ({
   await expect(second.getByRole('link', { name: /Continue writing/i })).toBeVisible({
     timeout: SYNC_TIMEOUT,
   });
+});
+
+test('pairing reaches the current space after 257 compacted spaces', async ({
+  page, browser, browserName,
+}) => {
+  test.setTimeout(120_000);
+  const second = await openCoveredContext(browser, browserName);
+  await reseedAndGoHome(page);
+  await second.goto('/#/');
+  // Both devices have the same old receipts. They sort before the current
+  // writing, so the first page requires an empty request in both directions.
+  const history = Array.from({ length: 257 }, (_, index): SyncInboxEntry => ({
+    operationId: asOperationId('!old-' + String(index)),
+    deviceId: asDeviceId('historical-device'),
+    accessScopeId: 'old-space-' + String(index),
+    logicalAt: { millis: index, counter: 0 },
+    entityTable: 'spaces', entityId: 'old-space-' + String(index),
+    result: 'tombstoned', receivedAt: index,
+  }));
+  for (const tab of [page, second]) {
+    await tab.waitForFunction(() => 'db' in window);
+    await tab.evaluate(async (receipts) => {
+      const { db } = window as unknown as { db: LoremDB };
+      await db.syncInbox.bulkPut(receipts);
+    }, history);
+  }
+  const spaceId = await getFirstSpaceIdFromHome(page);
+  await expect(second.getByRole('link', { name: /Continue writing/i })).toHaveCount(0);
+  await pair(page, second);
+  await expect(second.getByTestId('space-rail-space-' + spaceId)).toBeVisible({ timeout: SYNC_TIMEOUT });
 });
 
 test('writing done after pairing reaches the other device too', async ({

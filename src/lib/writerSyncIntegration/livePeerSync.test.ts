@@ -3,6 +3,7 @@ import {
   asDeviceId,
   asOperationId,
   asPrincipalId,
+  createSyncCoordinator,
   TrustedDeviceStatus,
   type SyncCoordinator,
 } from 'writer-sync/core';
@@ -10,12 +11,22 @@ import { toBase64 } from 'writer-sync/crypto';
 import {
   decodeCatchUpMessage,
   encodeCatchUpMessage,
+  hashPayload,
+  startCatchUpSession,
   type CatchUpMessage,
   type EncryptedSyncFrame,
 } from 'writer-sync/operations';
+import {
+  createWebRtcSyncProvider,
+  createWebRtcTransport,
+  type DataChannelLike,
+  type PeerSession,
+} from 'writer-sync/providers/webrtc';
 import { LoremDB } from '@/db/LoremDB';
 import type { NoteAttachment } from '@/db/schema';
 import { startLivePeerSync } from './livePeerSync';
+import { createPeerSessionRegistry, peerSessions } from './peerSessionRegistry';
+import { removeTrustedDevice } from './removeTrustedDevice';
 
 /**
  * The other half of catch-up: work written *while* a peer is connected.
@@ -49,7 +60,11 @@ const frameOf = (overrides: Partial<EncryptedSyncFrame> = {}): EncryptedSyncFram
 });
 
 /** A coordinator offering one realtime provider, and a record of what it sent. */
-const fakeCoordinator = (transportCeiling?: number, paced?: (bytes: Uint8Array) => Promise<void>) => {
+const fakeCoordinator = (
+  transportCeiling?: number,
+  paced?: (bytes: Uint8Array) => Promise<void>,
+  autoDrain = true,
+) => {
   const sent: { scope: string; message: CatchUpMessage }[] = [];
   const closed: string[] = [];
   const created: string[] = [];
@@ -75,16 +90,21 @@ const fakeCoordinator = (transportCeiling?: number, paced?: (bytes: Uint8Array) 
                     for (const closer of [...closers]) closer();
                   },
                 });
+                const deliver = async (bytes: Uint8Array) => {
+                  const message = decodeCatchUpMessage(bytes);
+                  if (paced) await paced(bytes);
+                  else sent.push({ scope: accessScopeId, message });
+                  if (autoDrain && message.kind === 'frames') {
+                    listeners.get(accessScopeId)?.(encodeCatchUpMessage({ v: 1, kind: 'frames-next' }));
+                  }
+                };
                 return Promise.resolve({
                   sharesStore: false,
-                  sendWhenReady: paced,
+                  sendWhenReady: paced ? deliver : undefined,
                   peerDeviceId: asDeviceId(THERE),
                   maxMessageBytes: transportCeiling,
                   send: (bytes: Uint8Array) => {
-                    sent.push({
-                      scope: accessScopeId,
-                      message: decodeCatchUpMessage(bytes),
-                    });
+                    void deliver(bytes);
                   },
                   onMessage: (callback: (bytes: Uint8Array) => void) => {
                     listeners.set(accessScopeId, callback);
@@ -149,16 +169,197 @@ const attachment = (): NoteAttachment => ({
   createdAt: 1_700_000_000_000,
 });
 
+const seedPeer = async (): Promise<void> => {
+  await db.trustedDevices.put({
+    deviceId: asDeviceId(THERE), principalId: asPrincipalId('me'), status: TrustedDeviceStatus.Active,
+    publicIdentityJwk: { kty: 'EC' }, addedAt: 1, displayName: 'peer', acknowledgedOperations: {},
+  });
+};
+
 beforeEach(async () => {
   db = new LoremDB('live-peer-sync');
   await db.open();
+  await seedPeer();
 });
 
 afterEach(async () => {
   await db.delete();
 });
 
+const liveChannel = () => {
+  const messages = new Set<(event: MessageEvent<unknown>) => void>();
+  const closed = vi.fn();
+  const channel: DataChannelLike = {
+    label: 'space-1/live-' + HERE, readyState: 'open', bufferedAmount: 0, bufferedAmountLowThreshold: 0,
+    send: () => undefined, close: closed,
+    addEventListener: (type, listener) => { if (type === 'message') messages.add(listener); },
+    removeEventListener: (type, listener) => { if (type === 'message') messages.delete(listener); },
+  };
+  const deliver = (data: ArrayBuffer) => {
+    for (const listener of messages) listener(new MessageEvent('message', { data }));
+  };
+  return { channel, deliver, closed };
+};
+
 describe('startLivePeerSync', () => {
+  it('keeps one live batch outstanding across commits and releases it on close', async () => {
+    const peer = fakeCoordinator(900, undefined, false);
+    const stop = start(peer);
+    const put = (id: string) => frameOf({ operationId: asOperationId(id), payload: 'a'.repeat(510) });
+    try {
+      await db.syncOperations.bulkPut([put('first'), put('second')]);
+      await vi.waitFor(() => expect(peer.sent).toHaveLength(1));
+      await db.syncOperations.put(put('third'));
+      await db.syncOperations.put({ ...put('other'), accessScopeId: 'space-2' });
+      await vi.waitFor(() => expect(peer.sent.some(({ scope }) => scope === 'space-2')).toBe(true));
+      const onFirstLink = () => peer.sent.filter(({ scope }) => scope === 'space-1');
+      expect(onFirstLink()).toHaveLength(1);
+      peer.receive('space-1', { v: 1, kind: 'frames-next' });
+      await vi.waitFor(() => expect(onFirstLink()).toHaveLength(2));
+      expect(onFirstLink()[1].message).toMatchObject({ frames: [{ operationId: 'second' }] });
+      peer.handles[0].die();
+      await db.syncOperations.put(put('fresh'));
+      await vi.waitFor(() => expect(onFirstLink()).toHaveLength(3));
+      expect(onFirstLink()[2].message).toMatchObject({ frames: [{ operationId: 'fresh' }] });
+    } finally {
+      stop();
+    }
+  });
+
+  it('journals a live import larger than the receive queue over WebRTC', async () => {
+    const sender = liveChannel();
+    const receiver = liveChannel();
+    sender.channel.send = receiver.deliver;
+    receiver.channel.send = sender.deliver;
+    const provider = createWebRtcSyncProvider({
+      id: PROVIDER,
+      openChannel: { open: async () => sender.channel, peerFor: () => asDeviceId(THERE) },
+    });
+    const journalled: string[] = [];
+    const onError = vi.fn();
+    const session = startCatchUpSession({
+      transport: createWebRtcTransport(receiver.channel), receiveOnly: true, onError,
+      ports: {
+        journal: {
+          append: async (frame) => { journalled.push(frame.operationId); },
+          byId: async () => undefined, forScope: async () => [],
+        },
+        seenOperations: async () => [], accessibleScopeIds: async () => ['space-1'],
+        verifySignature: async () => true, recordPeerAcknowledgement: async () => undefined,
+      },
+    });
+    const stop = startLivePeerSync({
+      db, coordinator: createSyncCoordinator({ providers: [provider] }),
+      providerId: PROVIDER, deviceId: async () => HERE, hasPeer: () => true,
+    });
+    const payload = 'a'.repeat(200 * 1024);
+    const payloadHash = await hashPayload(payload);
+    const frames = Array.from({ length: 60 }, (_, i) => frameOf({
+      operationId: asOperationId('large-' + String(i)), payload, payloadHash,
+    }));
+    try {
+      await db.syncOperations.bulkPut(frames);
+      await vi.waitFor(() => {
+        expect(journalled.length === frames.length || onError.mock.calls.length > 0).toBe(true);
+      }, { timeout: 5000 });
+      expect(onError).not.toHaveBeenCalled();
+      expect(receiver.closed).not.toHaveBeenCalled();
+      expect(sender.closed).not.toHaveBeenCalled();
+      expect(journalled).toEqual(frames.map((frame) => frame.operationId));
+    } finally {
+      stop();
+      session.stop();
+    }
+  });
+
+  it.each(['open', 'reopened'])('drops an idle link only on committed removal (%s database)', async (state) => {
+    const stop = start(fakeCoordinator());
+    if (state === 'reopened') {
+      await db.delete();
+      await db.open();
+      await seedPeer();
+    }
+    const sibling = new LoremDB(db.name);
+    await sibling.open();
+    const close = vi.fn();
+    const session: PeerSession = {
+      channel: () => null, openChannel: vi.fn(), onChannel: () => () => undefined,
+      onAnyChannel: () => () => undefined, onLinkStateChange: () => () => undefined,
+      createOffer: vi.fn(), acceptOffer: vi.fn(), acceptAnswer: vi.fn(),
+      linkState: () => 'connected', close,
+    };
+    const deviceId = asDeviceId(THERE);
+    peerSessions.add({ deviceId, session });
+    try {
+      await expect(sibling.transaction('rw', sibling.trustedDevices, async () => {
+        await sibling.trustedDevices.update(THERE, { status: TrustedDeviceStatus.Revoked });
+        throw new Error('removal failed');
+      })).rejects.toThrow('removal failed');
+      expect(await db.trustedDevices.get(THERE)).toMatchObject({ status: TrustedDeviceStatus.Active });
+      expect(close).not.toHaveBeenCalled();
+      await removeTrustedDevice({ db: sibling, deviceId, sessions: createPeerSessionRegistry() });
+      await vi.waitFor(() => expect(close).toHaveBeenCalledOnce());
+      expect(peerSessions.peers()).toHaveLength(0);
+    } finally {
+      stop();
+      peerSessions.remove(session);
+      sibling.close();
+    }
+  });
+
+  it('stops serving edits and attachment chunks when another tab removes the peer', async () => {
+    const sibling = new LoremDB(db.name);
+    await sibling.open();
+    const peer = fakeCoordinator();
+    const stop = start(peer);
+    const stopSibling = startLivePeerSync({
+      db: sibling, coordinator: fakeCoordinator().coordinator, providerId: PROVIDER,
+      deviceId: async () => HERE, hasPeer: () => false,
+    });
+    try {
+      await db.noteAttachments.put(attachment());
+      await db.syncAttachmentChunks.put({
+        keyId: 'key-1', attachmentId: 'attachment-1', index: 0, accessScopeId: 'space-1',
+        bytes: toBase64(new Uint8Array([1, 2, 3])),
+      });
+      await db.syncOperations.put(frameOf({ entityTable: 'noteAttachments', entityId: 'attachment-1' }));
+      await vi.waitFor(() => expect(peer.sent).toHaveLength(2));
+      await removeTrustedDevice({
+        db: sibling, deviceId: asDeviceId(THERE), sessions: createPeerSessionRegistry(),
+      });
+      peer.receive('space-1', {
+        v: 1, kind: 'attachment-request', attachmentId: 'attachment-1', indices: [0],
+      });
+      await sibling.syncOperations.put(frameOf({ operationId: asOperationId('after-removal') }));
+      await vi.waitFor(() => expect(peer.closed).toContain('space-1'));
+      expect(peer.sent.map(({ message }) => message.kind)).toEqual(['frames', 'attachment-offer']);
+    } finally {
+      stopSibling();
+      stop();
+      sibling.close();
+    }
+  });
+
+  it('refuses a stale transport after removal and lets a new pairing resume', async () => {
+    const peer = fakeCoordinator();
+    const stop = start(peer);
+    try {
+      await removeTrustedDevice({ db, deviceId: asDeviceId(THERE) });
+      // Simulate an in-flight channel open returning the old peer after removal.
+      await db.syncOperations.put(frameOf());
+      await vi.waitFor(() => expect(peer.closed).toEqual(['space-1']));
+      expect(peer.sent).toEqual([]);
+
+      await seedPeer();
+      await db.syncOperations.put(frameOf({ operationId: asOperationId('after-pairing') }));
+      await vi.waitFor(() => expect(peer.sent).toHaveLength(1));
+      expect(peer.sent[0].message).toMatchObject({ frames: [{ operationId: 'after-pairing' }] });
+      expect(peer.created).toEqual(['space-1', 'space-1']);
+    } finally {
+      stop();
+    }
+  });
+
   it('waits for capacity once per batch instead of overflowing a stalled link on bulk commits', async () => {
     let resume = (): void => undefined;
     const capacity = new Promise<void>((resolve) => { resume = resolve; });
@@ -255,10 +456,6 @@ describe('startLivePeerSync', () => {
   });
 
   it('credits a live receipt to the channel peer and only for that scope and origin', async () => {
-    await db.trustedDevices.put({
-      deviceId: asDeviceId(THERE), principalId: asPrincipalId('me'), status: TrustedDeviceStatus.Active,
-      publicIdentityJwk: { kty: 'EC' }, addedAt: 1, displayName: 'peer', acknowledgedOperations: {},
-    });
     const peer = fakeCoordinator();
     const stop = start(peer);
     const frame = frameOf();

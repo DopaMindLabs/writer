@@ -903,11 +903,11 @@ wired into the app.
   and "paired and removed" indistinguishable. Removing a device marks its
   trust record revoked (kept, never deleted): it can open no new authenticated
   session and every frame it signs is refused, but nothing already copied to it
-  can be recalled, and the list says so beside the action. A device removed
-  while it is connected is disconnected as the removal commits, and any frame
-  still in flight from it is refused — trust is re-read for every inbound frame,
-  never cached for the life of a session — so removal takes effect at once
-  rather than at the next reload. Removal is undone
+  can be recalled, and the list says so beside the action. Every tab observes
+  committed revocations and closes the matching session and cached channels.
+  Live sends check the stored trust record before each batch, image offer and
+  chunk, including work forwarded by another tab. The receiver checks trust
+  for every inbound frame, including those already in flight. Removal is undone
   only by pairing the device afresh: a completed, digit-confirmed exchange
   reactivates the record if — and only if — the presented identity key equals
   the stored one, and the dialog declares success only after that adoption has
@@ -936,6 +936,9 @@ wired into the app.
   to renegotiate over. The trust record persists and both devices already hold
   the root secret, so **no second key handover** occurs.
 - **What a device has seen.** A catch-up summary counts each operation once.
+  Each device advertises its history one page at a time, within the message
+  size and entry limits. The peer sends one request per page, even when it
+  needs nothing. The sender completes that reply before sending the next page.
   A saved receipt still counts after compaction. A journal entry without a
   receipt must pass the same checks as an incoming edit, including matching
   the decrypted row to its signed metadata. A rejected edit cannot advance
@@ -1001,7 +1004,9 @@ wired into the app.
   exchanges catch-up manifests. Each live sender owns its image catalogue and
   cursor. Edits from one transaction travel together in commit order, split
   into batches under the message size and count limits. Frames, offers and
-  chunks wait in turn for capacity on that channel. If the connection drops,
+  chunks wait in turn for capacity on that channel. The receiver sends
+  `frames-next` after processing each live batch, including the last batch of
+  a commit. Later edits on that channel wait for this signal. If the connection drops,
   the next write opens a fresh link.
   Pairing a device again replaces whatever session was registered for it, which
   is what lets a device carry live work again after a connection dropped. A frame

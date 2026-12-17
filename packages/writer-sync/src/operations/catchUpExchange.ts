@@ -22,7 +22,7 @@ import {
   type SeenOperation,
 } from './scopeManifest';
 import type { AttachmentTransfer } from './attachmentTransfer';
-import { packFrames } from './catchUpBatching';
+import { packFrames, packManifestPages } from './catchUpBatching';
 
 export interface CatchUpAttachments {
   /**
@@ -215,9 +215,13 @@ const scopeFilterFor = async (
   return (request) => canAccess(request.accessScopeId);
 };
 
-/** Everything this device holds in the scopes it can decrypt. */
-const heldFrames = async (ports: CatchUpPorts): Promise<EncryptedSyncFrame[]> => {
-  const scopes = await ports.accessibleScopeIds();
+/** Read only the requested scopes, once each, even across a long series of pages. */
+const heldFrames = async (
+  ports: CatchUpPorts, requests: readonly CatchUpRequest[],
+): Promise<EncryptedSyncFrame[]> => {
+  if (requests.length === 0) return [];
+  const requested = new Set(requests.map((request) => request.accessScopeId));
+  const scopes = (await ports.accessibleScopeIds()).filter((scope) => requested.has(scope));
   const perScope = await Promise.all(scopes.map((scope) => ports.journal.forScope(scope)));
   return perScope.flat();
 };
@@ -278,10 +282,9 @@ const answer = async (
   const rebuild = scopesNeedingFullState(ports, permitted);
   const buildState = ports.fullState;
 
-  const held = await heldFrames(ports);
-  const fromJournal = permitted
-    .filter((request) => !rebuild.has(request.accessScopeId))
-    .flatMap((request) => framesForRequest(held, request));
+  const retained = permitted.filter((request) => !rebuild.has(request.accessScopeId));
+  const held = await heldFrames(ports, retained);
+  const fromJournal = retained.flatMap((request) => framesForRequest(held, request));
   // Once per scope, however many origins asked for it: current state is not
   // per-origin, and sending it again per origin would multiply the transfer.
   const fromState =
@@ -441,13 +444,23 @@ export const createCatchUpExchange = (ports: CatchUpPorts): CatchUpExchange => {
     sendWhenReady: ports.sendWhenReady,
   });
 
+  // Every manifest gets one request, even for an empty gap. Finish that reply
+  // before advertising the next page so only one reply owns the drain signal.
+  let remaining: ScopeManifest[][] = [];
+  const advertiseNext = async (): Promise<void> => {
+    const page = remaining.pop();
+    if (!page) return;
+    const canAccess = await scopeAccessFor(ports);
+    ports.send({
+      v: CATCH_UP_PROTOCOL_VERSION, kind: 'manifest',
+      manifests: page.filter(({ accessScopeId }) => canAccess(accessScopeId)),
+    });
+  };
+
   return {
     start: async () => {
-      ports.send({
-        v: CATCH_UP_PROTOCOL_VERSION,
-        kind: 'manifest',
-        manifests: await localManifests(ports),
-      });
+      remaining = packManifestPages(await localManifests(ports), ports.maxMessageBytes).reverse();
+      await advertiseNext();
     },
 
     receive: async (message) => {
@@ -455,7 +468,8 @@ export const createCatchUpExchange = (ports: CatchUpPorts): CatchUpExchange => {
         case 'manifest':
           return requestMissing(ports, message.manifests);
         case 'request':
-          return answer(ports, attachments, message.requests);
+          await answer(ports, attachments, message.requests);
+          return advertiseNext();
         case 'frames':
           return ingest(message);
         case 'frames-next':

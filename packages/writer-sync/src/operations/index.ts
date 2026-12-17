@@ -91,6 +91,7 @@ export {
   MAX_SESSION_QUEUE_BYTES,
   MAX_SESSION_QUEUE_MESSAGES,
   SessionQueueOverflowError,
+  createSessionWriter,
   startCatchUpSession,
 } from './catchUpSession';
 export type { CatchUpSession } from './catchUpSession';

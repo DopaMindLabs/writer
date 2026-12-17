@@ -95,10 +95,9 @@ const createQueueBudget = () => {
   };
 };
 
-/** Transport capacity only measures the local outbox. Wait for the peer to
- * journal each non-final batch before offering it another. An unsolicited
- * signal cannot be saved up, and stopping releases a suspended producer. */
-const sessionWrites = (transport: SyncTransport) => {
+/** Catch-up ends with the last reply. A live link can immediately carry another
+ * commit, so its final batch also needs a signal from the receiver. */
+export const createSessionWriter = (transport: SyncTransport, mode: 'live' | 'catch-up') => {
   let resume: (() => void) | undefined;
   let closed = false;
   const send = (message: CatchUpMessage): void => {
@@ -106,7 +105,7 @@ const sessionWrites = (transport: SyncTransport) => {
   };
   const sendWhenReady = async (message: CatchUpMessage): Promise<void> => {
     if (closed) return;
-    const drained = message.kind === 'frames' && !message.final
+    const drained = message.kind === 'frames' && (mode === 'live' || !message.final)
       ? new Promise<void>((resolve) => { resume = resolve; })
       : undefined;
     try {
@@ -129,7 +128,7 @@ const sessionWrites = (transport: SyncTransport) => {
 
 const sessionReceiver = (options: {
   exchange: CatchUpExchange;
-  writes: ReturnType<typeof sessionWrites>;
+  writes: ReturnType<typeof createSessionWriter>;
   fail: (error: unknown) => void;
   receiveOnly?: boolean;
 }) => {
@@ -147,7 +146,7 @@ const sessionReceiver = (options: {
       return;
     }
     await exchange.receive(message);
-    if (message.kind === 'frames' && !message.final) {
+    if (message.kind === 'frames' && (options.receiveOnly || !message.final)) {
       writes.send({ v: CATCH_UP_PROTOCOL_VERSION, kind: 'frames-next' });
     }
   };
@@ -162,7 +161,7 @@ export const startCatchUpSession = (options: {
 }): CatchUpSession => {
   const { transport, ports, onError } = options;
 
-  const writes = sessionWrites(transport);
+  const writes = createSessionWriter(transport, 'catch-up');
   const exchange = createCatchUpExchange({
     ...ports, maxMessageBytes: transport.maxMessageBytes,
     send: writes.send, sendWhenReady: writes.sendWhenReady,

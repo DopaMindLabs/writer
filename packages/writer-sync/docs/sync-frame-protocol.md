@@ -276,10 +276,18 @@ only after admission, including signature and clock checks. A put must also
 decrypt to a row matching its signed metadata. This prevents a rejected entry
 from hiding valid earlier work.
 
+A device advertises up to 256 origins across all scopes in one manifest
+message. A single scope can span multiple pages. Each page leaves room
+for the corresponding request under the transport byte ceiling. The peer
+returns a request even for a page with no gaps. The sender finishes the
+reply and any attachment offers before advertising the next page.
+
 Each session allows one outbound catch-up reply at a time and keeps processing
 incoming batches while it sends. After processing a non-final batch, the
 receiver sends `frames-next` on the same ordered channel. The sender waits
-for this signal before sending another batch. Signals received before there
+for this signal before sending another batch. A directional live channel
+also sends this signal after a final batch, since a separate commit can
+follow immediately on the same connection. Signals received before there
 is a batch in flight do not accumulate. Closing the session releases a waiting
 sender. Overlapping requests end the session. Only `ack` records durable
 progress for compaction. A `frames-next` signal grants no such permission.

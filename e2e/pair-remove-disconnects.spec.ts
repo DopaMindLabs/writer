@@ -1,5 +1,5 @@
 import { test, expect } from './_helpers';
-import { openCoveredContext, reseedAndGoHome } from './_helpers';
+import { openCoveredContext, openCoveredPage, reseedAndGoHome } from './_helpers';
 import { pair } from './_pairing';
 
 /**
@@ -63,4 +63,27 @@ test('removing a device disconnects it and stops its writing arriving', async ({
   });
 
   await expect(page.locator('[data-testid^="space-rail-space-"]')).toHaveCount(1);
+});
+
+test('removing a device in another tab closes the paired tab’s connection', async ({
+  page, browser, browserName,
+}) => {
+  test.setTimeout(120_000);
+  const peer = await openCoveredContext(browser, browserName);
+  await reseedAndGoHome(page);
+  await peer.goto('/#/');
+  await pair(page, peer);
+  await page.keyboard.press('Escape');
+  await peer.keyboard.press('Escape');
+  const connected = peer.getByText('Connected', { exact: true });
+  await expect(connected.first()).toBeVisible({ timeout: SYNC_TIMEOUT });
+
+  const otherTab = await openCoveredPage(page.context(), browserName);
+  await otherTab.goto('/#/settings?tab=deviceSync');
+  await otherTab.getByTestId(/^trusted-device-remove-/).first().click();
+  for (const tab of [otherTab, page]) {
+    await expect(tab.getByText('Removed', { exact: true })).toBeVisible();
+  }
+  await expect(connected).toHaveCount(0, { timeout: SYNC_TIMEOUT });
+  await expect(page.getByText('Connected', { exact: true })).toHaveCount(0);
 });

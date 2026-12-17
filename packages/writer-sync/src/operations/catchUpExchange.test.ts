@@ -10,6 +10,10 @@ import { hashPayload } from './operationCodec';
 import { buildScopeManifests } from './scopeManifest';
 import {
   CATCH_UP_PROTOCOL_VERSION,
+  decodeCatchUpMessage,
+  encodeCatchUpMessage,
+  MAX_MANIFESTS,
+  MAX_ORIGINS_PER_SCOPE,
   type CatchUpMessage,
   type OperationAcknowledgement,
 } from './catchUpMessage';
@@ -141,6 +145,36 @@ const manifestMessage = (manifests: ReturnType<typeof buildScopeManifests>): Cat
 });
 
 describe('createCatchUpExchange start', () => {
+  it('advertises one page at a time even when every requested page is already held', async () => {
+    const base = await frameOf({ id: 'old', millis: 1 });
+    const scopes = Array.from({ length: MAX_MANIFESTS + 1 }, (_, i) => 'space-' + String(i));
+    const seen = scopes.map((accessScopeId) => ({ ...base, accessScopeId }));
+    const { exchange, sent } = harness({ scopes, seen });
+    await exchange.start();
+    expect(sent).toEqual([manifestMessage(buildScopeManifests(seen.slice(0, MAX_MANIFESTS)))]);
+    await exchange.receive({ v: 1, kind: 'request', requests: [] });
+    expect(sent.slice(1)).toEqual([
+      { v: 1, kind: 'frames', frames: [], final: true },
+      manifestMessage(buildScopeManifests(seen.slice(MAX_MANIFESTS))),
+    ]);
+    await exchange.receive({ v: 1, kind: 'request', requests: [] });
+    expect(sent.filter((message) => message.kind === 'manifest')).toHaveLength(2);
+  });
+
+  it('can advertise more origins of one scope than the decoder accepts in one message', async () => {
+    const base = await frameOf({ id: 'old', millis: 1 });
+    const seen = Array.from({ length: MAX_ORIGINS_PER_SCOPE + 1 }, (_, i) => ({
+      ...base, deviceId: asDeviceId('device-' + String(i)),
+    }));
+    const { exchange, sent } = harness({ seen });
+    await exchange.start();
+    await exchange.receive({ v: 1, kind: 'request', requests: [] });
+    const decoded = sent.map((message) => decodeCatchUpMessage(encodeCatchUpMessage(message)));
+    const pages = decoded.filter((message) => message.kind === 'manifest');
+    expect(pages.flatMap((page) => page.manifests.flatMap((scope) => scope.origins)))
+      .toEqual(buildScopeManifests(seen)[0].origins);
+  });
+
   it('opens by publishing a manifest of every accessible scope', async () => {
     const local = await frameOf({ id: 'op-1', millis: 10 });
     const { exchange, sent } = harness({ frames: [local] });

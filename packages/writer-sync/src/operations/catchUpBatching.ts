@@ -1,5 +1,13 @@
 import type { EncryptedSyncFrame } from './operation.types';
-import { CATCH_UP_PROTOCOL_VERSION, encodeCatchUpMessage } from './catchUpMessage';
+import {
+  CATCH_UP_PROTOCOL_VERSION,
+  encodeCatchUpMessage,
+  MAX_ACKNOWLEDGEMENTS,
+  MAX_MANIFESTS,
+  MAX_ORIGINS_PER_SCOPE,
+  MAX_REQUESTS,
+} from './catchUpMessage';
+import type { OriginSummary, ScopeManifest } from './scopeManifest';
 
 /**
  * Packing catch-up replies under two ceilings at once: the protocol's
@@ -27,6 +35,64 @@ export interface PackedFrames {
 /** Whether one encoded message fits a transport's stated budget, if any. */
 export const fitsMessageBudget = (byteLength: number, maxBytes?: number): boolean =>
   maxBytes === undefined || byteLength <= maxBytes;
+
+// Each origin may need its own request and acknowledgement. Bounding the total
+// also covers both extremes, one scope per origin and all origins in one scope.
+const originsPerPage = Math.min(
+  MAX_MANIFESTS, MAX_ORIGINS_PER_SCOPE, MAX_REQUESTS, MAX_ACKNOWLEDGEMENTS,
+);
+
+const manifestEnvelope = encodeCatchUpMessage({
+  v: CATCH_UP_PROTOCOL_VERSION, kind: 'manifest', manifests: [],
+}).byteLength;
+
+/** Reserve the scope id for every origin as a request repeats it. Allow for a
+ * peer whose timestamp and count need more digits than the advertised ones. */
+const originBytes = (accessScopeId: string, origin: OriginSummary): number => {
+  const encoder = new TextEncoder();
+  const manifest = { accessScopeId, origins: [origin] };
+  const request = {
+    accessScopeId, originDeviceId: origin.originDeviceId,
+    after: { millis: -Number.MAX_VALUE, counter: -Number.MAX_VALUE },
+    seenCount: Number.MAX_SAFE_INTEGER,
+  };
+  return Math.max(
+    encoder.encode(JSON.stringify(manifest)).byteLength,
+    encoder.encode(JSON.stringify(request)).byteLength,
+  );
+};
+
+/** Even an empty device sends one page so its peer can complete the exchange. */
+export const packManifestPages = (
+  manifests: readonly ScopeManifest[], maxBytes?: number,
+): ScopeManifest[][] => {
+  const pages: ScopeManifest[][] = [];
+  let page = new Map<string, OriginSummary[]>();
+  let count = 0;
+  let bytes = manifestEnvelope;
+  const finish = (): void => {
+    pages.push(Array.from(page, ([accessScopeId, origins]) => ({ accessScopeId, origins })));
+    page = new Map();
+    count = 0;
+    bytes = manifestEnvelope;
+  };
+  for (const { accessScopeId, origins } of manifests) {
+    for (const origin of origins) {
+      const cost = maxBytes === undefined ? 0 : originBytes(accessScopeId, origin);
+      if (!fitsMessageBudget(manifestEnvelope + cost, maxBytes)) {
+        throw new RangeError('A single sync origin exceeds the transport message budget');
+      }
+      if (count === originsPerPage || !fitsMessageBudget(bytes + cost, maxBytes)) finish();
+      const group = page.get(accessScopeId) ?? [];
+      group.push(origin);
+      page.set(accessScopeId, group);
+      count += 1;
+      bytes += cost + 1; // Reserve a comma before any subsequent entry.
+    }
+  }
+  finish();
+  return pages;
+};
 
 /**
  * What the envelope costs before any frame is in it, measured with the longer

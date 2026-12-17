@@ -1,7 +1,14 @@
-import type { AccessScopeId, SyncCoordinator } from 'writer-sync/core';
-import Dexie from 'dexie';
+import Dexie, { liveQuery, type Subscription } from 'dexie';
+import {
+  TrustedDeviceStatus,
+  type AccessScopeId,
+  type DeviceId,
+  type SyncCoordinator,
+  type SyncTransport,
+} from 'writer-sync/core';
 import {
   CATCH_UP_PROTOCOL_VERSION,
+  createSessionWriter,
   decodeCatchUpMessage,
   encodeCatchUpMessage,
   MAX_FRAMES_PER_MESSAGE,
@@ -10,7 +17,6 @@ import {
   type CatchUpMessage,
   type EncryptedSyncFrame,
 } from 'writer-sync/operations';
-import type { SyncTransport } from 'writer-sync/core';
 import type { LoremDB } from '@/db/LoremDB';
 import { appLogger } from '@/lib/appLogger';
 import {
@@ -20,6 +26,7 @@ import {
 import { recordPeerAcknowledgement } from './materialisation/acknowledgeDeletions';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { peerSessions } from './peerSessionRegistry';
+import { disconnectPeerSession } from './disconnectPeerSession';
 
 /**
  * Sending this device's new work to the devices it is paired with, as it is
@@ -71,8 +78,7 @@ export interface LivePeerSyncOptions {
  */
 interface LiveLink {
   transport: SyncTransport;
-  write: (bytes: Uint8Array) => Promise<void>;
-  offerAttachment: (attachmentId: string) => Promise<void>;
+  send: (frames: EncryptedSyncFrame[]) => Promise<void>;
   close: () => void;
 }
 
@@ -114,13 +120,15 @@ const linkCache = (
       );
       return created;
     },
-    closeAll: () => {
-      for (const pending of open.values()) {
+    close: (deviceId?: DeviceId) => {
+      for (const [scope, pending] of open) {
         void pending.then((link) => {
+          if (deviceId !== undefined && link.transport.peerDeviceId !== deviceId) return;
+          forget(scope, pending);
           link.close();
-        }).catch(() => undefined);
+        }, () => undefined);
       }
-      open.clear();
+      if (deviceId === undefined) open.clear();
     },
   };
 };
@@ -130,10 +138,15 @@ const receiveLiveMessage = async (options: {
   accessScopeId: AccessScopeId;
   transport: SyncTransport;
   attachments: AttachmentTransfer;
+  next: () => void;
   bytes: Uint8Array;
 }): Promise<void> => {
   const { db, accessScopeId, transport, attachments, bytes } = options;
   const message = decodeCatchUpMessage(bytes);
+  if (message.kind === 'frames-next') {
+    options.next();
+    return;
+  }
   if (message.kind !== 'ack') {
     await attachments.receive(message);
     return;
@@ -153,28 +166,86 @@ const receiveLiveMessage = async (options: {
  * Share one queue across live frames, attachment offers and chunks. Concurrent
  * waiters could otherwise all wake up on the same low-buffer notification.
  */
-const orderedWriter = (transport: SyncTransport) => {
+const orderedWriter = <T>(send: (value: T) => Promise<void>) => {
   let tail = Promise.resolve();
-  return (bytes: Uint8Array): Promise<void> => {
-    const written = tail.then(async () => {
-      if (transport.sendWhenReady) await transport.sendWhenReady(bytes);
-      else transport.send(bytes);
-    });
+  return (value: T): Promise<void> => {
+    const written = tail.then(() => send(value));
     tail = written.catch(() => undefined);
     return written;
   };
+};
+
+/** A subsequent commit must not overtake the unsent tail of a bulk import. */
+const frameSender = (options: {
+  maxBytes?: number;
+  write: (message: CatchUpMessage) => Promise<void>;
+  offerAttachment: (attachmentId: string) => Promise<void>;
+  closed: () => boolean;
+}) => orderedWriter(async (frames: EncryptedSyncFrame[]) => {
+  const { batches, oversized } = packFrames({
+    frames, maxBytes: options.maxBytes, maxFrames: MAX_FRAMES_PER_MESSAGE,
+  });
+  for (const frame of oversized) {
+    appLogger.warn('live frame exceeds the transport ceiling, not sent', {
+      operationId: String(frame.operationId),
+      byteLength: encodeCatchUpMessage({
+        v: CATCH_UP_PROTOCOL_VERSION, kind: 'frames', frames: [frame], final: true,
+      }).byteLength,
+    });
+  }
+  for (const [index, batch] of batches.entries()) {
+    if (options.closed()) return;
+    if (!batch.length) continue;
+    await options.write({
+      v: CATCH_UP_PROTOCOL_VERSION, kind: 'frames', frames: batch, final: index === batches.length - 1,
+    });
+    for (const frame of batch) {
+      if (frame.entityTable === 'noteAttachments' && frame.kind === 'put') {
+        await Dexie.ignoreTransaction(() => options.offerAttachment(frame.entityId));
+      }
+    }
+  }
+});
+
+// Build just this attachment's manifest so an incomplete attachment cannot
+// prevent other images in the same scope from being offered.
+const offerLiveAttachment = (
+  db: LoremDB, accessScopeId: AccessScopeId, attachments: AttachmentTransfer,
+) => async (attachmentId: string): Promise<void> => {
+  try {
+    const manifest = await manifestForAttachment({ db, attachmentId, accessScopeId });
+    if (manifest !== null) attachments.offer([manifest]);
+  } catch (error) {
+    appLogger.warn('attachment cannot be offered to the peer', { attachmentId, error });
+  }
 };
 
 const openLiveLink = async (options: {
   db: LoremDB;
   accessScopeId: AccessScopeId;
   createTransport: () => Promise<SyncTransport>;
+  disconnect: (deviceId: DeviceId) => void;
 }): Promise<LiveLink> => {
   const { db, accessScopeId } = options;
   const transport = await options.createTransport();
+  const peer = transport.peerDeviceId;
+  if (!peer) {
+    transport.close();
+    throw new Error('Live sync requires an authenticated peer');
+  }
   const store = createAttachmentChunkStore(db, { accessScopeId });
-  const write = orderedWriter(transport);
-  const sendWhenReady = (message: CatchUpMessage) => write(encodeCatchUpMessage(message));
+  let closed = false;
+  const writer = createSessionWriter(transport, 'live');
+  // A journal notification can reach this tab before the trust query is refreshed.
+  const sendWhenReady = orderedWriter(async (message: CatchUpMessage) => {
+    if (closed) return;
+    const record = await Dexie.ignoreTransaction(() => db.trustedDevices.get(peer));
+    if (record?.status !== TrustedDeviceStatus.Active) {
+      options.disconnect(peer);
+      return;
+    }
+    await writer.sendWhenReady(message);
+  });
   const attachments = store.create({
     send: (message) => {
       void sendWhenReady(message).catch((error: unknown) => {
@@ -184,31 +255,23 @@ const openLiveLink = async (options: {
     sendWhenReady,
   });
   const off = transport.onMessage((bytes) => {
-    void receiveLiveMessage({ db, accessScopeId, transport, attachments, bytes })
+    void receiveLiveMessage({ db, accessScopeId, transport, attachments, next: writer.next, bytes })
       .catch((error: unknown) => {
         appLogger.warn('receiving a live peer message failed', error);
       });
   });
+  const send = frameSender({
+    maxBytes: transport.maxMessageBytes,
+    write: sendWhenReady,
+    closed: () => closed,
+    offerAttachment: offerLiveAttachment(db, accessScopeId, attachments),
+  });
   return {
-    transport,
-    write,
-    offerAttachment: async (attachmentId) => {
-      // Only this attachment's manifest. Manifesting the whole scope would let
-      // one partial or poisoned attachment block every offer in it — and its
-      // failure would surface as a frame-send failure, named after the wrong
-      // thing. A manifest that cannot be built is reported per attachment; the
-      // frame that prompted the offer has already crossed.
-      try {
-        const manifest = await manifestForAttachment({ db, attachmentId, accessScopeId });
-        if (manifest !== null) attachments.offer([manifest]);
-      } catch (error) {
-        appLogger.warn('attachment cannot be offered to the peer', {
-          attachmentId,
-          error,
-        });
-      }
-    },
+    transport, send,
     close: () => {
+      if (closed) return;
+      closed = true;
+      writer.stop();
       off();
       transport.close();
     },
@@ -278,6 +341,34 @@ const observeLocalFrames = (
   };
 };
 
+/** Observe committed removals even on an idle connection. Opening the database
+ * again after a reset must replace a query interrupted by the close. */
+const observeRevocations = (db: LoremDB, disconnect: (deviceId: DeviceId) => void): (() => void) => {
+  let subscription: Subscription | undefined;
+  let stopped = false;
+  const watch = (): void => {
+    if (stopped) return;
+    subscription?.unsubscribe();
+    subscription = liveQuery(() => db.trustedDevices
+      .filter((record) => record.status === TrustedDeviceStatus.Revoked)
+      .toArray()).subscribe({
+      next: (records) => {
+        for (const record of records) disconnect(record.deviceId);
+      },
+      error: (error: unknown) => {
+        appLogger.warn('observing paired devices failed', error);
+        for (const peer of peerSessions.peers()) disconnect(peer.deviceId);
+      },
+    });
+  };
+  db.on('ready', watch, true);
+  return () => {
+    stopped = true;
+    db.on.ready.unsubscribe(watch);
+    subscription?.unsubscribe();
+  };
+};
+
 export const startLivePeerSync = (options: LivePeerSyncOptions): (() => void) => {
   const { db, coordinator, providerId } = options;
   const realtime = coordinator.provider(providerId)?.realtime;
@@ -287,6 +378,7 @@ export const startLivePeerSync = (options: LivePeerSyncOptions): (() => void) =>
     openLiveLink({
       db,
       accessScopeId,
+      disconnect,
       createTransport: async () =>
         realtime.createTransport({
           accessScopeId,
@@ -297,37 +389,22 @@ export const startLivePeerSync = (options: LivePeerSyncOptions): (() => void) =>
     }),
   );
 
+  const disconnect = (deviceId: DeviceId): void => {
+    disconnectPeerSession({ deviceId });
+    links.close(deviceId);
+  };
+  const stopRevocations = observeRevocations(db, disconnect);
   const hasPeer = options.hasPeer ?? (() => peerSessions.peers().length > 0);
 
   const send = async (scope: AccessScopeId, frames: EncryptedSyncFrame[]): Promise<void> => {
     const link = await links.for(scope);
-    const { batches, oversized } = packFrames({
-      frames, maxBytes: link.transport.maxMessageBytes, maxFrames: MAX_FRAMES_PER_MESSAGE,
-    });
-    for (const frame of oversized) {
-      appLogger.warn('live frame exceeds the transport ceiling, not sent', {
-        operationId: String(frame.operationId),
-        byteLength: encodeCatchUpMessage({
-          v: CATCH_UP_PROTOCOL_VERSION, kind: 'frames', frames: [frame], final: true,
-        }).byteLength,
-      });
-    }
-    for (const batch of batches) {
-      if (!batch.length) continue;
-      await link.write(encodeCatchUpMessage({
-        v: CATCH_UP_PROTOCOL_VERSION, kind: 'frames', frames: batch, final: true,
-      }));
-      for (const frame of batch) {
-        if (frame.entityTable === 'noteAttachments' && frame.kind === 'put') {
-          await Dexie.ignoreTransaction(() => link.offerAttachment(frame.entityId));
-        }
-      }
-    }
+    await link.send(frames);
   };
 
   const stopObserving = observeLocalFrames(options, hasPeer, send);
   return () => {
     stopObserving();
-    links.closeAll();
+    stopRevocations();
+    links.close();
   };
 };

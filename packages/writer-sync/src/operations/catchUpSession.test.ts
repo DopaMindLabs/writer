@@ -108,6 +108,55 @@ const idsOf = (frames: readonly EncryptedSyncFrame[]): string[] =>
   frames.map((frame) => String(frame.operationId)).sort();
 
 describe('two devices catching up', () => {
+  it('exchanges all pages in both directions, including empty requests for compacted history', async () => {
+    const history = await Promise.all(Array.from({ length: 256 }, async (_, i) => ({
+      ...await frameOf({ id: 'old-' + String(i), millis: i, device: 'shared' }),
+      accessScopeId: 'old-space-' + String(i),
+    })));
+    const recent = (device: string) => Promise.all(Array.from({ length: 257 }, async (_, i) => ({
+      ...await frameOf({ id: device + String(i), millis: i, device }),
+      accessScopeId: device + '-space-' + String(i),
+    })));
+    const a = await recent('left');
+    const b = await recent('right');
+    const expected = idsOf([...a, ...b]);
+    const [left, right] = linkedTransports();
+    const onError = vi.fn();
+    const sizes: number[] = [];
+    const connect = (transport: SyncTransport, frames: EncryptedSyncFrame[]) =>
+      startCatchUpSession({
+        transport: {
+          ...transport, maxMessageBytes: 32 * 1024,
+          send: (bytes) => {
+            sizes.push(bytes.byteLength);
+            transport.send(bytes);
+          },
+        },
+        onError,
+        ports: portsFor({
+          journal: arrayStore(frames), canAccessScope: () => true,
+          seenOperations: async () => [...history, ...frames],
+          accessibleScopeIds: async () => frames.map((frame) => frame.accessScopeId),
+        }),
+      });
+    const first = connect(left, a);
+    const second = connect(right, b);
+    try {
+      await Promise.all([first.opened, second.opened]);
+      await vi.waitFor(() => {
+        expect((a.length === expected.length && b.length === expected.length) ||
+          onError.mock.calls.length > 0).toBe(true);
+      }, { timeout: 5000 });
+      expect(onError).not.toHaveBeenCalled();
+      expect(Math.max(...sizes)).toBeLessThanOrEqual(32 * 1024);
+      expect(idsOf(a)).toEqual(expected);
+      expect(idsOf(b)).toEqual(expected);
+    } finally {
+      first.stop();
+      second.stop();
+    }
+  });
+
   it('drains simultaneous replies larger than either receive queue over WebRTC', async () => {
     const closed = vi.fn();
     const makeChannel = () => {

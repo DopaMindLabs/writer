@@ -65,7 +65,8 @@ Keep the tab you paired open on each device. You can write in another tab of
 the same browser profile and those changes will also sync. Changes made while
 a device is away catch up the next time the devices connect.
 
-If you edited on both devices while offline, each one sends its changes in batches.
+Writer checks your spaces in batches, including spaces you deleted. Each device
+sends the changes the other one needs as it works through your history.
 Large imports and images may take longer to arrive. Keep both devices connected
 while they transfer. You can keep writing while earlier images catch up.
 If you moved an image between spaces while offline, look for it in the new
@@ -90,9 +91,9 @@ does not relay changes to another device on your behalf.
 
 ## Remove or pair a device again
 
-Select **Remove** beside a device to stop syncing with it. If the device is
-connected, Writer disconnects it straight away and accepts nothing further from
-it. Writing already stored on that device remains there.
+Select **Remove** beside a device in any Writer tab in the same browser profile.
+Writer disconnects it across all those tabs and stops exchanging writing and
+images with it. Writing already stored on that device remains there.
 
 To trust the same device again, pair it normally and confirm the six digits on
 both screens. If Writer says that a previously paired device has proved a
