@@ -1,7 +1,7 @@
+import type { TFunction } from 'i18next';
 import type { AnnotatorAnnotation } from '@/pdf-annotator/core/types';
 
-/** The minimal translator shape the label needs — the app threads i18next's `t`. */
-export type MarkTranslate = (key: string, options?: Record<string, unknown>) => string;
+export type MarkTranslate = TFunction<'screens'>;
 
 /**
  * Builds an annotation mark's accessible name from the `screens` translations.

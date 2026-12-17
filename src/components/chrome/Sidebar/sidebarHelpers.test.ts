@@ -26,7 +26,7 @@ const doc = (id: string, sectionId: string): Doc => ({
 });
 
 const DAY = 86400000;
-const echo: TranslateFn = (key, options) =>
+const echo: TranslateFn = (...[key, options]) =>
   options ? `${key}#${String(options.count)}` : key;
 
 describe('formatSpaceAge', () => {

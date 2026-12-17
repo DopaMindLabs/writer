@@ -50,7 +50,7 @@ export const MediaViewerPdf = ({
 
   const getMarkLabel = useCallback(
     (annotation: AnnotatorAnnotation): string =>
-      getPdfMarkLabel((key, options) => t(key, options), annotation),
+      getPdfMarkLabel(t, annotation),
     [t],
   );
 
