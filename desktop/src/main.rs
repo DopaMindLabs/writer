@@ -1,4 +1,6 @@
 mod export;
+#[cfg(any(target_os = "macos", test))]
+mod macos;
 
 use tauri::{webview::NewWindowResponse, Url, WebviewWindowBuilder};
 
@@ -15,7 +17,7 @@ fn is_writer_url(url: &Url) -> bool {
 }
 
 fn main() {
-    tauri::Builder::default()
+    let app = tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![export::save_export])
         .setup(|app| {
             let config = &app.config().app.windows[0];
@@ -25,8 +27,13 @@ fn main() {
                 .build()?;
             Ok(())
         })
-        .run(tauri::generate_context!())
-        .expect("failed to run LIpsum Writer");
+        .build(tauri::generate_context!())
+        .expect("failed to build LIpsum Writer");
+
+    #[cfg(target_os = "macos")]
+    app.run(macos::on_event);
+    #[cfg(not(target_os = "macos"))]
+    app.run(|_, _| {});
 }
 
 #[cfg(test)]
