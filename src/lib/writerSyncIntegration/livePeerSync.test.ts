@@ -7,7 +7,7 @@ import {
   TrustedDeviceStatus,
   type SyncCoordinator,
 } from 'writer-sync/core';
-import { toBase64 } from 'writer-sync/crypto';
+import { fromBase64, generateDeviceIdentity, toBase64, toBase64Url } from 'writer-sync/crypto';
 import {
   decodeCatchUpMessage,
   encodeCatchUpMessage,
@@ -23,8 +23,13 @@ import {
   type PeerSession,
 } from 'writer-sync/providers/webrtc';
 import { LoremDB } from '@/db/LoremDB';
-import type { NoteAttachment } from '@/db/schema';
+import type { NoteAttachment, WriterNotebookAsset } from '@/db/schema';
+import { appLogger } from '@/lib/appLogger';
+import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+import { sampleWriterNotebookAssets } from '@/test/fixtures';
 import { startLivePeerSync } from './livePeerSync';
+import { prepareFramePayload } from './materialisation/attachmentFramePayload';
+import { makePutFrame, signAuthoredFrames } from './materialisation/writerOperationFactory';
 import { createPeerSessionRegistry, peerSessions } from './peerSessionRegistry';
 import { removeTrustedDevice } from './removeTrustedDevice';
 
@@ -168,6 +173,34 @@ const attachment = (): NoteAttachment => ({
   blob: new Blob([new ArrayBuffer(3)], { type: 'image/png' }),
   createdAt: 1_700_000_000_000,
 });
+
+const peerWithInterruptedWrite = (kind: 'attachment-offer' | 'attachment-chunk') => {
+  const failure = new Error(`Interrupted ${kind}`);
+  const delivered: CatchUpMessage[] = [];
+  let interrupted = false;
+  const peer = fakeCoordinator(undefined, async (bytes) => {
+    const message = decodeCatchUpMessage(bytes);
+    if (message.kind === kind && !interrupted) {
+      interrupted = true;
+      throw failure;
+    }
+    delivered.push(message);
+  });
+  return { peer, delivered, failure };
+};
+
+const journalNotebookAsset = async (asset: WriterNotebookAsset) => {
+  const ring = await deriveKeyRing(generateRootSecret(), 1);
+  const keys = await generateDeviceIdentity();
+  const entityTable = 'writerNotebookAssets';
+  const { row, chunks } = await prepareFramePayload({ entityTable, row: { ...asset }, ring });
+  const put = await makePutFrame({ ring, entityTable, row, deviceId: asDeviceId(HERE) });
+  const [frame] = await signAuthoredFrames(keys.privateKey, [put]);
+  await db.writerNotebookAssets.put(asset);
+  await db.syncAttachmentChunks.bulkPut(chunks);
+  await db.syncOperations.put(frame);
+  return { frame, chunks, manifest: row.blobRef };
+};
 
 const seedPeer = async (): Promise<void> => {
   await db.trustedDevices.put({
@@ -536,6 +569,59 @@ describe('startLivePeerSync', () => {
     stop();
   });
 
+  it('keeps sending edits on the same link after a notebook offer fails', async () => {
+    const { peer, delivered, failure } = peerWithInterruptedWrite('attachment-offer');
+    const warn = vi.spyOn(appLogger, 'warn').mockImplementation(() => undefined);
+    const stop = start(peer);
+    try {
+      const { frame } = await journalNotebookAsset(sampleWriterNotebookAssets[0]);
+      await vi.waitFor(() => {
+        expect(warn).toHaveBeenCalledWith('sending a live attachment message failed', failure);
+      });
+      const edit = frameOf({ accessScopeId: frame.accessScopeId, operationId: asOperationId('next') });
+      await db.syncOperations.put(edit);
+      await vi.waitFor(() => expect(delivered).toEqual([
+        { v: 1, kind: 'frames', frames: [frame], final: true },
+        { v: 1, kind: 'frames', frames: [edit], final: true },
+      ]));
+      expect(peer.created).toEqual([frame.accessScopeId]);
+      expect(await db.syncOperations.get(frame.operationId)).toEqual(frame);
+    } finally {
+      stop();
+      warn.mockRestore();
+    }
+  });
+
+  it.each(sampleWriterNotebookAssets)('serves the same notebook $kind bytes on a live retry', async (asset) => {
+    const { peer, delivered, failure } = peerWithInterruptedWrite('attachment-chunk');
+    const warn = vi.spyOn(appLogger, 'warn').mockImplementation(() => undefined);
+    const stop = start(peer);
+    try {
+      const { frame, manifest, chunks } = await journalNotebookAsset(asset);
+      await vi.waitFor(() => expect(delivered).toEqual([
+        { v: 1, kind: 'frames', frames: [frame], final: true },
+        { v: 1, kind: 'attachment-offer', cursor: 0, manifests: [manifest] },
+      ]));
+      const request: CatchUpMessage = {
+        v: 1, kind: 'attachment-request', attachmentId: asset.id, indices: [0],
+      };
+      peer.receive(asset.accessScopeId, request);
+      await vi.waitFor(() => {
+        expect(warn).toHaveBeenCalledWith('receiving a live peer message failed', failure);
+      });
+      expect(delivered).toHaveLength(2);
+      peer.receive(asset.accessScopeId, request);
+      await vi.waitFor(() => expect(delivered[2]).toEqual({
+        v: 1, kind: 'attachment-chunk',
+        chunk: { attachmentId: asset.id, index: 0, bytes: toBase64Url(fromBase64(chunks[0].bytes)) },
+      }));
+      expect(peer.created).toEqual([asset.accessScopeId]);
+    } finally {
+      stop();
+      warn.mockRestore();
+    }
+  });
+
   it('offers and serves the chunks for a locally authored attachment frame', async () => {
     const peer = fakeCoordinator();
     const stop = start(peer);
@@ -719,7 +805,6 @@ describe('startLivePeerSync', () => {
   });
 
   it('names a per-attachment manifest failure instead of folding it into a send failure', async () => {
-    const { appLogger } = await import('@/lib/appLogger');
     const warn = vi.spyOn(appLogger, 'warn').mockImplementation(() => undefined);
     const peer = fakeCoordinator();
     const stop = start(peer);

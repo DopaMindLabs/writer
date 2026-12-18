@@ -12,6 +12,7 @@ import {
   encodeCatchUpMessage,
   TRANSFER_CHUNK_BYTES,
   type CatchUpMessage,
+  type EncryptedSyncFrame,
 } from 'writer-sync/operations';
 import { generateDeviceIdentity, publicJwkOf, signFrame, toBase64Url } from 'writer-sync/crypto';
 import { TrustedDeviceStatus } from 'writer-sync/core';
@@ -433,7 +434,7 @@ describe('createPeerCatchUp', () => {
       kind: 'put' | 'delete';
       operationId: string;
       millis?: number;
-    }): Promise<void> => {
+    }): Promise<EncryptedSyncFrame> => {
       const { deviceId, keys } = await deviceIdentityStore.load();
       const ring = deviceKeyProvider.current();
       if (!ring) throw new Error('test needs a held key');
@@ -447,7 +448,9 @@ describe('createPeerCatchUp', () => {
           id: entityId, accessScopeId, createdBy: asPrincipalId('me'), updatedBy: asPrincipalId('me'),
           mutationId: operationId, logicalUpdatedAt: logicalAt,
         } });
-      await db.syncOperations.put({ ...frame, signature: await signFrame(keys.privateKey, frame) });
+      const signed = { ...frame, signature: await signFrame(keys.privateKey, frame) };
+      await db.syncOperations.put(signed);
+      return signed;
     };
 
     const scopesOffered = async (): Promise<string[]> => {
@@ -467,6 +470,40 @@ describe('createPeerCatchUp', () => {
 
     beforeEach(async () => {
       await installLocalKey();
+    });
+
+    it('sends only the missed deletion when a peer resumes from a recent edit', async () => {
+      const now = Date.now();
+      const space = { accessScopeId: 's1', entityId: 's1' };
+      const known = await journal({ ...space, kind: 'put', operationId: 'created', millis: now - 1000 });
+      const missed = await journal({ ...space, kind: 'delete', operationId: 'removed', millis: now });
+      await journal({
+        accessScopeId: 's2', entityId: 's2', kind: 'put', operationId: 'other', millis: now,
+      });
+
+      const wire = fakeChannel();
+      const catchUp = createPeerCatchUp(db);
+      try {
+        await catchUp.adopt({ session: fakeSession(wire.channel).session, deviceId: PEER });
+        await vi.waitFor(() => expect(wire.sent[0]?.kind).toBe('manifest'));
+        const [offer] = wire.sent;
+        if (offer.kind !== 'manifest') throw new Error('Missing scope manifest');
+        const requests = planCatchUp({
+          local: buildScopeManifests([known]),
+          remote: offer.manifests,
+          canAccessScope: (scope) => scope === 's1',
+        });
+        expect(requests).toEqual([{
+          accessScopeId: 's1', originDeviceId: known.deviceId, after: known.logicalAt, seenCount: 1,
+        }]);
+        wire.deliver({ v: CATCH_UP_PROTOCOL_VERSION, kind: 'request', requests });
+
+        await vi.waitFor(() => expect(wire.sent.slice(1)).toEqual([
+          { v: CATCH_UP_PROTOCOL_VERSION, kind: 'frames', frames: [missed], final: true },
+        ]));
+      } finally {
+        catchUp.stop();
+      }
     });
 
     it('offers a scope whose rows are gone, so a deletion can travel', async () => {
@@ -842,6 +879,37 @@ describe('createPeerCatchUp', () => {
     expect(wire.kinds()).not.toContain('manifest');
     expect(peer.close).toHaveBeenCalled();
     expect(await db.trustedDevices.count()).toBe(0);
+  });
+
+  it('discards a pairing if its control channel opens after expiry', async () => {
+    const peer = fakeSession();
+    const wire = rawWire();
+    const catchUp = createPeerCatchUp(db);
+    const onExpired = vi.fn();
+    const onTrustSettled = vi.fn();
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    try {
+      const handover = handoverFor();
+      await catchUp.adopt({
+        session: peer.session, deviceId: PEER, onTrustSettled,
+        secretHandover: { ...handover, onExpired },
+      });
+      await vi.advanceTimersByTimeAsync(handover.peer.expiresAt - Date.now() - 1);
+      expect(peer.close).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(onExpired).toHaveBeenCalledOnce();
+      expect(onTrustSettled).toHaveBeenCalledExactlyOnceWith(false, undefined);
+      expect(peer.close).toHaveBeenCalledOnce();
+
+      peer.openChannel(wire.channel);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(wire.raw).toEqual([]);
+      expect(peerSessions.peers()).toEqual([]);
+      expect(await db.trustedDevices.get(PEER)).toBeUndefined();
+    } finally {
+      vi.useRealTimers();
+      catchUp.stop();
+    }
   });
 
   it('leaves no trust behind when the pairing expired before the root moved', async () => {

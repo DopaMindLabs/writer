@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { PairingError, PairingErrorCode } from '../../pairing/pairing.types';
 import {
+  ICE_GATHERING_TIMEOUT_MILLIS,
   LOCAL_ONLY_ICE_CONFIGURATION,
   MAX_REMOTE_CHANNELS,
   createPeerSession,
@@ -173,6 +174,26 @@ describe('createOffer', () => {
 
     connection.finishGathering();
     expect(await pending).toBe('v=0\r\nOFFER\r\n');
+  });
+
+  it('cancels the default deadline when gathering completes just in time', async () => {
+    vi.useFakeTimers();
+    const connection = fakeConnection();
+    const session = createPeerSession({ createConnection: () => connection });
+    try {
+      const offer = session.createOffer();
+      await vi.advanceTimersByTimeAsync(ICE_GATHERING_TIMEOUT_MILLIS - 1);
+      expect(connection.listenerCount('icegatheringstatechange')).toBe(1);
+      expect(vi.getTimerCount()).toBe(1);
+
+      connection.finishGathering();
+      await expect(offer).resolves.toBe('v=0\r\nOFFER\r\n');
+      expect(connection.listenerCount('icegatheringstatechange')).toBe(0);
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      session.close();
+      vi.useRealTimers();
+    }
   });
 
   it('resolves immediately when gathering is already complete', async () => {
@@ -403,6 +424,24 @@ describe('the control channel on the answering side', () => {
     session.onAnyChannel((channel) => seen.push(channel.label));
 
     expect(seen).toEqual(['scope-1/operations']);
+  });
+
+  it('stops notifying a late subscriber without releasing the channels it saw', async () => {
+    const connection = fakeConnection();
+    const session = createPeerSession({ createConnection: () => connection });
+    const control = remoteChannel();
+    connection.peerOpensChannel(control);
+    const seen = vi.fn();
+    const unsubscribe = session.onAnyChannel(seen);
+    expect(seen).toHaveBeenCalledExactlyOnceWith(control);
+
+    unsubscribe();
+    const edits = remoteChannel('scope-1/operations');
+    connection.peerOpensChannel(edits);
+    expect(seen).toHaveBeenCalledOnce();
+    expect(session.channel()).toBe(control);
+    expect(await session.openChannel(edits.label)).toBe(edits);
+    session.close();
   });
 
   it('keeps channels for different purposes apart', async () => {

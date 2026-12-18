@@ -16,17 +16,17 @@ let seenConfiguration: RTCConfiguration | undefined;
  * one class in a file of arrows because `new` needs something constructible;
  * its members are arrow properties like everything else.
  */
-class FakePeerConnection {
+class FakePeerConnection extends EventTarget {
   iceGatheringState = 'gathering';
   connectionState = 'new';
   localDescription: RTCSessionDescriptionInit | null = null;
   remote: RTCSessionDescriptionInit | null = null;
   closed = false;
   channels: { label: string; options?: { ordered?: boolean } }[] = [];
-  listeners: string[] = [];
   offer: RTCSessionDescriptionInit = { type: 'offer', sdp: 'v=0\r\nOFFER\r\n' };
 
   constructor(configuration: RTCConfiguration) {
+    super();
     seenConfiguration = configuration;
     created.push(this);
   }
@@ -54,12 +54,10 @@ class FakePeerConnection {
     this.closed = true;
   };
 
-  addEventListener = (type: string) => {
-    this.listeners.push(type);
-  };
-
-  removeEventListener = (type: string) => {
-    this.listeners = this.listeners.filter((entry) => entry !== type);
+  receiveChannel = (label: string) => {
+    const channel = { label, close: vi.fn() };
+    this.dispatchEvent(Object.assign(new Event('datachannel'), { channel }));
+    return channel;
   };
 }
 
@@ -153,13 +151,34 @@ describe('createBrowserPeerConnection', () => {
 
   it('registers and removes listeners on the underlying connection', () => {
     const connection = createBrowserPeerConnection();
-    const listener = () => undefined;
+    const listener = vi.fn();
 
     connection.addEventListener('icegatheringstatechange', listener);
-    expect(fake().listeners).toEqual(['icegatheringstatechange']);
+    fake().dispatchEvent(new Event('icegatheringstatechange'));
+    expect(listener).toHaveBeenCalledOnce();
 
     connection.removeEventListener('icegatheringstatechange', listener);
-    expect(fake().listeners).toEqual([]);
+    fake().dispatchEvent(new Event('icegatheringstatechange'));
+    expect(listener).toHaveBeenCalledOnce();
+  });
+
+  it('delivers the incoming channel itself to each listener still subscribed', () => {
+    const connection = createBrowserPeerConnection();
+    const pairing = vi.fn();
+    const sync = vi.fn();
+    const stopPairing = connection.onDataChannel(pairing);
+    const stopSync = connection.onDataChannel(sync);
+
+    const control = fake().receiveChannel('writer-sync-control');
+    expect(pairing.mock.calls[0][0]).toBe(control);
+    expect(sync.mock.calls[0][0]).toBe(control);
+
+    stopPairing();
+    const edits = fake().receiveChannel('scope-1/operations');
+    expect(pairing).toHaveBeenCalledOnce();
+    expect(sync).toHaveBeenCalledTimes(2);
+    expect(sync.mock.calls[1][0]).toBe(edits);
+    stopSync();
   });
 
   it('closes the underlying connection', () => {
