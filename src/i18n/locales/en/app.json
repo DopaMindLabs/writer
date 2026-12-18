@@ -1,4 +1,5 @@
 {
+  "exportError": "Could not save the export. Check the file extension and try another folder.",
   "bootErrorLabel": "Boot error",
   "bootErrorResetHint": "If this keeps happening, you can erase the app's local data and start afresh.",
   "bootErrorResetAction": "Reset local data…",

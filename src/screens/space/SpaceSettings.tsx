@@ -28,7 +28,7 @@ import { Button } from '@/components/ui/Button';
 import { StatusGlyph } from '@/components/ui/StatusGlyph';
 import { createSpaceBackup } from '@/lib/backup/createSpaceBackup';
 import { backupFilename } from '@/lib/backup/buildSpaceMarkdownZip';
-import { downloadBlob } from '@/lib/file-download';
+import { useFileDownload } from '@/lib/fileDownloadContext';
 import { errorMessage } from '@/lib/errorMessage';
 import { SpaceSyncTab } from '@/components/settings/SpaceSyncTab';
 import { SpaceDocInspectorTab } from '@/components/settings/SpaceDocInspectorTab';
@@ -308,6 +308,7 @@ const BackupsStatus = ({
 };
 
 const BackupsTab = ({ space }: { space: Space }) => {
+  const downloadBlob = useFileDownload();
   const { t } = useTranslation('screens');
   const backups = useBackups(space.id);
   const [busy, setBusy] = useState(false);
@@ -319,7 +320,7 @@ const BackupsTab = ({ space }: { space: Space }) => {
     setError(null);
     try {
       const { backup, filename } = await createSpaceBackup(space.id);
-      downloadBlob(backup.payload, filename);
+      await downloadBlob(backup.payload, filename);
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -328,7 +329,7 @@ const BackupsTab = ({ space }: { space: Space }) => {
   };
 
   const handleDownload = (backup: Backup) => {
-    downloadBlob(backup.payload, backupFilename(space.name, backup.when));
+    void downloadBlob(backup.payload, backupFilename(space.name, backup.when));
   };
 
   const handleDelete = async (backup: Backup) => {

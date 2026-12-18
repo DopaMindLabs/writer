@@ -1,8 +1,22 @@
 # Install & offline
 
-LIpsum Writer is a **progressive web app**: you can install it from your
-browser so it opens in its own window like any other app, and everything —
-the app itself and all your writing — keeps working without a connection.
+You can install the **web app** from your browser. After your first visit,
+you can open it in its own window and keep writing offline.
+
+## Mac desktop prototype
+
+If you have the separate Mac app, you can start writing offline from your
+first launch. Your Mac library is separate from the one in your browser.
+Device pairing and cloud sync are unavailable in this prototype. Use a test
+draft and keep an independent copy of anything important.
+
+Press **Command-W** or click the red close button to hide the window.
+Click Writer in the Dock to return to the same draft. To quit Writer,
+wait for your edits to save and press **Command-Q**. After you launch
+Writer again, choose **Continue writing** to pick up where you left off.
+
+The installation, storage protection and update instructions below apply to
+the web app.
 
 ## At a glance
 

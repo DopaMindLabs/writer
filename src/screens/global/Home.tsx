@@ -5,6 +5,7 @@ import { BlockQuote } from '@/components/ui/block-quote';
 import { Link } from '@/components/ui/Link';
 import { TypographyH1, TypographyP } from '@/components/ui/typography';
 import { PageNav } from '@/components/chrome/PageNav';
+import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
 import { HomeDeviceSyncLink } from '@/components/chrome/HomeDeviceSyncLink';
 import { ReleaseNoticeBanner } from '@/components/chrome/ReleaseNoticeBanner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -17,6 +18,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 
 export const HomeScreen = () => {
   const { t } = useTranslation(['screens', 'common']);
+  const peerCatchUp = usePeerCatchUp();
   const [firstSpaceId, setFirstSpaceId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -40,7 +42,7 @@ export const HomeScreen = () => {
 
   return (
     <div className="flex h-full w-full flex-col overflow-auto bg-paper text-ink">
-      <PageNav showBack={false} actions={<HomeDeviceSyncLink />} />
+      <PageNav showBack={false} actions={peerCatchUp && <HomeDeviceSyncLink />} />
       <div
         id="main-content"
         tabIndex={-1}

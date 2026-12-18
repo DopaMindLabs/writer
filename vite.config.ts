@@ -2,13 +2,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import { readdirSync, readFileSync } from 'node:fs';
-import { execSync } from 'node:child_process';
+import { readdirSync } from 'node:fs';
+import { buildInfo } from './scripts/buildInfo.ts';
 import { vercelHeaders } from './scripts/vite-plugin-vercel-headers';
-
-const { version: appVersion } = JSON.parse(
-  readFileSync(new URL('./package.json', import.meta.url), 'utf8')
-) as { version: string };
 
 /**
  * Installable PWA with a prompt-based update flow. The generated service
@@ -93,26 +89,8 @@ const pwaPlugin = () =>
     devOptions: { enabled: false },
   });
 
-/** Short commit SHA for the About build info: Vercel's env first, else git,
- *  else a stable fallback so a build in a shallow / no-git context still works. */
-const resolveCommit = (): string => {
-  const vercelSha = process.env.VERCEL_GIT_COMMIT_SHA;
-  if (vercelSha) return vercelSha.slice(0, 7);
-  try {
-    return execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
-  } catch {
-    return 'unknown';
-  }
-};
-
 export default defineConfig(({ command, mode }) => ({
-  define: {
-    __APP_VERSION__: JSON.stringify(mode === 'test' ? '0.0.0-test' : appVersion),
-    __APP_COMMIT__: JSON.stringify(mode === 'test' ? 'testcommit' : resolveCommit()),
-    __APP_BUILD_TIME__: JSON.stringify(
-      mode === 'test' ? '1970-01-01T00:00:00.000Z' : new Date().toISOString(),
-    ),
-  },
+  define: buildInfo(mode),
   base:
     command === 'build'
       ? process.env.VITE_BASE ?? '/writer/'

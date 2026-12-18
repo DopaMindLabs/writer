@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
+import { useDefaultSyncCapability } from '@/lib/writerSyncIntegration/syncCoordinatorContext';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useUI } from '@/store/ui';
@@ -103,10 +105,20 @@ const GROUPED_TABS: { label: string; ids: readonly TabId[] }[] = [
   { label: 'profile', ids: ['profile', 'about'] },
 ];
 
-const buildGroups = (t: TFunction): NavTabGroup[] =>
+const useAvailableTab = () => {
+  const peerCatchUp = usePeerCatchUp();
+  const cloud = useDefaultSyncCapability('durableSync');
+  return (id: TabId): boolean => {
+    if (id === 'deviceSync') return Boolean(peerCatchUp);
+    if (id === 'cloudSync') return Boolean(cloud);
+    return true;
+  };
+};
+
+const buildGroups = (t: TFunction, available: (id: TabId) => boolean): NavTabGroup[] =>
   GROUPED_TABS.map((group) => ({
     label: t(`settings.groups.${group.label}`),
-    tabs: group.ids.map((id) => ({ id, label: t(`settings.tabs.${id}`) })),
+    tabs: group.ids.filter(available).map((id) => ({ id, label: t(`settings.tabs.${id}`) })),
   }));
 
 const renderSection = (id: TabId): ReactElement => {
@@ -127,12 +139,13 @@ const renderSection = (id: TabId): ReactElement => {
 export const SettingsScreen = () => {
   const { t } = useTranslation(['screens', 'chrome', 'common']);
   const [params, setParams] = useSearchParams();
+  const available = useAvailableTab();
   const rawTab = params.get('tab');
-  const activeTab: TabId = isTabId(rawTab) ? rawTab : 'editor';
+  const activeTab: TabId = isTabId(rawTab) && available(rawTab) ? rawTab : 'editor';
   const [visibleId, setVisibleId] = useState<string>(activeTab);
   const [scrollNonce, setScrollNonce] = useState(0);
 
-  const groups = buildGroups(t);
+  const groups = buildGroups(t, available);
   const activeGroup =
     groups.find((g) => g.tabs.some((tab) => tab.id === activeTab)) ?? groups[0];
   const sectionIds = activeGroup.tabs.map((tab) => tab.id);
