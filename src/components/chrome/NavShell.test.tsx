@@ -51,6 +51,9 @@ describe('NavShell', () => {
     });
     expect(screen.getByText(sampleSpace.name)).toBeInTheDocument();
     expect(screen.getByText(sampleSpace.tag)).toBeInTheDocument();
+    expect(screen.getByTestId('nav-shell-home')).toHaveAccessibleName(
+      `Open ${sampleSpace.tag} — ${sampleSpace.name}`,
+    );
   });
 
   it('forwards tab selection through onSelect', async () => {

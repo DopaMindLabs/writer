@@ -10,6 +10,11 @@ first launch. Your Mac library is separate from the one in your browser.
 Device pairing and cloud sync are unavailable in this prototype. Use a test
 draft and keep an independent copy of anything important.
 
+Press **Command-W** or click the red close button to hide the window.
+Click Writer in the Dock to return to the same draft. To quit Writer,
+wait for your edits to save and press **Command-Q**. After you launch
+Writer again, choose **Continue writing** to pick up where you left off.
+
 The installation, storage protection and update instructions below apply to
 the web app.
 
