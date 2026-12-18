@@ -20,6 +20,7 @@ import {
   X,
 } from '@/components/libs/icons';
 import { db } from '@/db/db';
+import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import { deleteNoteWithCascade } from '@/db/seed';
 import { useUI } from '@/store/ui';
 import { BrainSpacePdfSource } from './BrainSpacePdfSource';
@@ -48,6 +49,7 @@ import { ImageLightbox, type LightboxImage } from '@/components/ui/ImageLightbox
 import { TextField } from '@/components/ui/TextField';
 import { TextArea } from '@/components/ui/TextArea';
 import { cn } from '@/lib/utils';
+import { eyebrowRecipe } from '@/components/ui/Eyebrow.recipe';
 
 const MIN_W = 120;
 const MIN_H = 60;
@@ -282,7 +284,7 @@ const useNoteDrag = (
         drag.kind === 'move'
           ? { l: pos.l, t: pos.t }
           : { w: pos.w, h: pos.h };
-      await db.notes.update(note.id, patch);
+      await updateReplicatedRow(db.notes, note.id, patch);
       setDrag({ kind: 'idle' });
     },
     [drag, note.id, pos.l, pos.t, pos.w, pos.h],
@@ -352,7 +354,12 @@ const NoteHeader = ({
 }: NoteHeaderProps) => {
   const { t } = useTranslation('screens');
   return (
-    <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-4">
+    <div
+      className={cn(
+        eyebrowRecipe({ tone: 'ink4' }),
+        'flex items-center gap-1.5',
+      )}
+    >
       <span data-testid={`brain-note-${note.id}-kind`}>
         {NOTE_KIND_LABEL[note.kind]}
       </span>
@@ -453,7 +460,7 @@ const NoteTitle = ({
       onClick={onStartEdit}
       data-no-drag
       data-testid={`brain-note-${note.id}-add-title`}
-      className="self-start font-mono text-[9px] uppercase tracking-wider text-ink-4 opacity-0 hover:text-ink-2 group-hover:opacity-100"
+      className="self-start font-mono text-[9px] tracking-wider text-ink-4 opacity-0 hover:text-ink-2 group-hover:opacity-100"
     >
       {t('brainSpace.note.addTitleCta')}
     </button>
@@ -585,7 +592,7 @@ const ImageCardEmpty = ({ note, onAddImages }: ImageCardEmptyProps) => {
           className="flex flex-1 flex-col items-center justify-center gap-1.5 border border-dashed border-rule bg-paper-2 py-6 text-ink-4 hover:border-ink hover:text-ink-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
         >
           <ImagePlus className="h-5 w-5" />
-          <span className="font-mono text-[10px] uppercase tracking-wider">
+          <span className="font-mono text-[10px] tracking-wider">
             {t('brainSpace.note.addPictureCta')}
           </span>
         </button>
@@ -826,14 +833,14 @@ const useNoteEditing = (note: Note) => {
 
   const maybePromote = async () => {
     if (note.state !== NoteState.User) {
-      await db.notes.update(note.id, { state: NoteState.User });
+      await updateReplicatedRow(db.notes, note.id, { state: NoteState.User });
     }
   };
 
   const commitBody = async () => {
     setEditing('none');
     if (draftBody !== note.body) {
-      await db.notes.update(note.id, { body: draftBody });
+      await updateReplicatedRow(db.notes, note.id, { body: draftBody });
       await maybePromote();
     }
   };
@@ -842,7 +849,7 @@ const useNoteEditing = (note: Note) => {
     setEditing('none');
     const next = draftTitle.trim() || undefined;
     if (next !== note.title) {
-      await db.notes.update(note.id, { title: next });
+      await updateReplicatedRow(db.notes, note.id, { title: next });
       await maybePromote();
     }
   };

@@ -16,6 +16,7 @@ import { IconButton } from '@/components/ui/icon';
 import { useUI, type DiffMode } from '@/store/ui';
 import { useRevisions } from '@/hooks/useRevisions';
 import { db } from '@/db/db';
+import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import type { Doc, Revision } from '@/db/schema';
 import {
   computeInlineDiff,
@@ -125,7 +126,7 @@ const RevisionListItem = ({
 }: RevisionListItemProps) => {
   const { t } = useTranslation('chrome');
   const togglePin = (): void => {
-    void db.revisions.update(revision.id, { pinned: !revision.pinned });
+    void updateReplicatedRow(db.revisions, revision.id, { pinned: !revision.pinned });
   };
   return (
     <div
@@ -324,6 +325,7 @@ const DiffRow = ({
 }) => (
   <>
     <div
+      data-testid={`diff-before-${row.kind}`}
       className={cn(
         'min-h-[1.5em] whitespace-pre-wrap bg-paper px-2 py-0.5 text-ink',
         (row.kind === 'removed' || row.kind === 'changed') &&
@@ -333,6 +335,7 @@ const DiffRow = ({
       {row.left}
     </div>
     <div
+      data-testid={`diff-after-${row.kind}`}
       className={cn(
         'min-h-[1.5em] whitespace-pre-wrap bg-paper px-2 py-0.5 text-ink',
         (row.kind === 'added' || row.kind === 'changed') &&

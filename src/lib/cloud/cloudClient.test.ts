@@ -6,6 +6,7 @@ import {
   cloudSyncState,
   cloudUserInteraction,
   cloudCurrentUser,
+  cloudClientIdentity,
   cloudEscrowPresence,
   requestCloudSync,
   signInToCloud,
@@ -26,8 +27,9 @@ import {
 } from './crypto/keyStore';
 import { keyMismatchState } from './crypto/keyMismatch';
 import { keylessLockState } from './crypto/keylessLock';
-import { deriveKeyRing, generateMasterSecret, ESCROW_ID, type EscrowRecord } from './crypto/keys';
+import { deriveKeyRing, generateRootSecret, ESCROW_ID, type EscrowRecord } from './crypto/keys';
 import { resetAndReseed } from '@/db/seed';
+import { sampleMetadata } from '@/test/fixtures';
 
 vi.mock('@/db/seed', () => ({ resetAndReseed: vi.fn(async () => {}) }));
 
@@ -42,7 +44,7 @@ describe('cloudClient without a cloud database', () => {
     expect(phase).toBe('initial');
   });
 
-  it('user interaction and current user fall back to undefined', () => {
+  it('has no pending interaction, current user or client identity', () => {
     let interaction: unknown = 'unset';
     let user: unknown = 'unset';
     cloudUserInteraction().subscribe((v) => {
@@ -53,15 +55,13 @@ describe('cloudClient without a cloud database', () => {
     });
     expect(interaction).toBeUndefined();
     expect(user).toBeUndefined();
+    expect(cloudClientIdentity()).toBeNull();
   });
 
-  it('sign in and out resolve as no-ops', async () => {
+  it('treats sign-in, sync and sign-out as no-ops', async () => {
     await expect(signInToCloud()).resolves.toBeUndefined();
-    await expect(signOutOfCloud()).resolves.toBeUndefined();
-  });
-
-  it('a sync request resolves as a no-op', async () => {
     await expect(requestCloudSync()).resolves.toBeUndefined();
+    await expect(signOutOfCloud()).resolves.toBeUndefined();
   });
 });
 
@@ -164,6 +164,7 @@ describe('signInToCloud guard (clean vs dirty keyless device)', () => {
   it('blocks sign-in while keyless with unencrypted writing on the device', async () => {
     withCloudLogin();
     await db.docs.add({
+      ...sampleMetadata('s'),
       id: 'd', spaceId: 's', sectionId: 'x', name: 'n', body: 'plain',
       meta: { wordCount: 1 }, updatedAt: 1,
     });
@@ -390,7 +391,7 @@ describe('hydrateCloudDevice', () => {
   it('loads the persisted device ring when the database is cloud-enabled', async () => {
     vi.stubEnv('VITE_DEXIE_CLOUD_URL', 'https://x.dexie.cloud');
     localStorage.setItem(CLOUD_FLAG_KEY, 'on');
-    await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(generateMasterSecret(), 1) });
+    await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(generateRootSecret(), 1) });
 
     await hydrateCloudDevice();
     expect(deviceKeyProvider.current()).not.toBeNull();
@@ -426,7 +427,7 @@ describe('resetCloudDevice', () => {
   it('forgets the device key, clears both write locks, and reseeds', async () => {
     await saveDeviceKeyRing({
       accountId: 'acct-a',
-      ring: await deriveKeyRing(generateMasterSecret(), 1),
+      ring: await deriveKeyRing(generateRootSecret(), 1),
     });
     keyMismatchState.set(true);
     keylessLockState.set(true);

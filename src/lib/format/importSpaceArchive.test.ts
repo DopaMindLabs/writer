@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '@/db/db';
+import type { Doc, Note, Space } from '@/db/schema';
+import type { DexieRow } from '@/lib/cloud/dexieRow';
 import {
   readSpaceSnapshot,
   type SpaceSnapshot,
@@ -14,6 +16,10 @@ const WHEN = 1704067200000;
 const comparable = (snapshot: SpaceSnapshot): unknown => ({
   ...snapshot,
   attachments: snapshot.attachments.map((a) => ({ ...a, blob: undefined })),
+  writerNotebookAssets: snapshot.writerNotebookAssets.map((asset) => ({
+    ...asset,
+    blob: undefined,
+  })),
 });
 
 describe('importSpaceArchive', () => {
@@ -44,6 +50,8 @@ describe('importSpaceArchive', () => {
     const originalIds = new Set([
       's1', 'sec1', 'sec1a', 'd1', 'n1', 'n2', 'c1', 'att1', 'ann1', 'cit1',
       'pal1', 'rev-base', 'rev-auto', 'rev-manual',
+      'notebook1', 'notebook-page1', 'notebook-source1', 'notebook-thumbnail1',
+      'notebook-vector1',
     ]);
     const importedIds = [
       imported.space.id,
@@ -56,6 +64,9 @@ describe('importSpaceArchive', () => {
       ...imported.connections.map((r) => r.id),
       ...imported.revisions.map((r) => r.id),
       ...imported.palettes.map((r) => r.id),
+      ...imported.writerNotebooks.map((r) => r.id),
+      ...imported.writerNotebookPages.map((r) => r.id),
+      ...imported.writerNotebookAssets.map((r) => r.id),
     ];
     for (const id of importedIds) {
       expect(originalIds.has(id)).toBe(false);
@@ -72,6 +83,9 @@ describe('importSpaceArchive', () => {
     const sectionIds = new Set(s.sections.map((r) => r.id));
     const docIds = new Set(s.docs.map((r) => r.id));
     const noteIds = new Set(s.notes.map((r) => r.id));
+    const notebookIds = new Set(s.writerNotebooks.map((r) => r.id));
+    const notebookPageIds = new Set(s.writerNotebookPages.map((r) => r.id));
+    const notebookAssetIds = new Set(s.writerNotebookAssets.map((r) => r.id));
 
     const child = s.sections.find((r) => r.parentSectionId !== null);
     expect(child).toBeDefined();
@@ -91,13 +105,24 @@ describe('importSpaceArchive', () => {
     }
     expect(s.docInspectorConfig?.spaceId).toBe(spaceId);
     expect(await s.attachments[0].blob.text()).toBe(ATTACHMENT_BYTES);
+    expect(notebookIds.has(s.writerNotebookPages[0].notebookId)).toBe(true);
+    for (const asset of s.writerNotebookAssets) {
+      expect(notebookIds.has(asset.notebookId)).toBe(true);
+      expect(notebookPageIds.has(asset.pageId)).toBe(true);
+    }
+    expect(notebookAssetIds.has(s.writerNotebookPages[0].sourceAssetId)).toBe(true);
+    expect(notebookAssetIds.has(s.writerNotebookPages[0].thumbnailAssetId)).toBe(true);
+    expect(notebookAssetIds.has(s.writerNotebookPages[0].vectorAssetId!)).toBe(true);
   });
 
   it('files an archive of a shared space into the importer\'s private realm', async () => {
     // Stamp the source rows as a shared space, the way sharing would.
-    await db.spaces.update('s1', { realmId: 'rlm-someone-else' });
-    await db.docs.update('d1', { realmId: 'rlm-someone-else' });
-    await db.notes.update('n1', { realmId: 'rlm-someone-else' });
+    const spaceRows = db.table<DexieRow<Space>>('spaces');
+    const docRows = db.table<DexieRow<Doc>>('docs');
+    const noteRows = db.table<DexieRow<Note>>('notes');
+    await spaceRows.update('s1', { realmId: 'rlm-someone-else' });
+    await docRows.update('d1', { realmId: 'rlm-someone-else' });
+    await noteRows.update('n1', { realmId: 'rlm-someone-else' });
 
     const { spaceId } = await importSpaceArchive(
       await parseSpaceArchive(await buildArchiveBlob()),
@@ -105,15 +130,15 @@ describe('importSpaceArchive', () => {
 
     // The import belongs to whoever ran it: no realm travels with the archive,
     // or the rows would land in a realm the importer may not belong to.
-    const space = await db.spaces.get(spaceId);
+    const space = await spaceRows.get(spaceId);
     expect(space?.realmId).toBeUndefined();
-    const docs = await db.docs.where('spaceId').equals(spaceId).toArray();
+    const docs = await docRows.where('spaceId').equals(spaceId).toArray();
     expect(docs.every((doc) => doc.realmId === undefined)).toBe(true);
-    const notes = await db.notes.where('spaceId').equals(spaceId).toArray();
+    const notes = await noteRows.where('spaceId').equals(spaceId).toArray();
     expect(notes.every((note) => note.realmId === undefined)).toBe(true);
 
     // The source keeps its realm — importing is a copy, not a move.
-    expect((await db.spaces.get('s1'))?.realmId).toBe('rlm-someone-else');
+    expect((await spaceRows.get('s1'))?.realmId).toBe('rlm-someone-else');
   });
 
   it('leaves the original space untouched', async () => {
@@ -142,5 +167,8 @@ describe('importSpaceArchive', () => {
     expect(s.docs).toHaveLength(1);
     expect(s.notes).toHaveLength(2);
     expect(s.revisions).toHaveLength(3);
+    expect(s.writerNotebooks).toHaveLength(1);
+    expect(s.writerNotebookPages).toHaveLength(1);
+    expect(s.writerNotebookAssets).toHaveLength(3);
   });
 });

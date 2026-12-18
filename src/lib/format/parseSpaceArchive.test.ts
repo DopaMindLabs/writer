@@ -8,12 +8,16 @@ import {
   ATTACHMENT_BYTES,
   sampleAnnotation,
   sampleInspectorConfig,
+  sampleMetadata,
   seedRichSpace,
 } from '@/test/fixtures';
 import { buildSpaceArchive } from './buildSpaceArchive';
 import { parseSpaceArchive } from './parseSpaceArchive';
 
 const WHEN = 1704067200000;
+
+/** Valid sync metadata for hand-built record JSON in tamper tests. */
+const recordMetadata = sampleMetadata();
 
 const rebuildWith = async (
   blob: Blob,
@@ -44,6 +48,12 @@ describe('parseSpaceArchive', () => {
     expect(archive.revisions).toEqual(expect.arrayContaining(snapshot.revisions));
     expect(archive.palettes).toEqual(snapshot.palettes);
     expect(archive.docInspectorConfig).toEqual(snapshot.docInspectorConfig);
+    expect(archive.writerNotebooks).toEqual(snapshot.writerNotebooks);
+    expect(archive.writerNotebookPages).toEqual(snapshot.writerNotebookPages);
+    expect(archive.writerNotebookAssets).toHaveLength(3);
+    const source = archive.writerNotebookAssets.find(({ kind }) => kind === 'source');
+    expect(source).toBeDefined();
+    expect(await source!.blob.text()).toBe('source-image');
 
     expect(archive.attachments).toHaveLength(1);
     const attachment = archive.attachments[0];
@@ -91,7 +101,11 @@ describe('parseSpaceArchive', () => {
     const tampered = await rebuildWith(
       await buildSpaceArchive(snapshot, WHEN),
       (zip) => {
-        zip.file('records/docs/d1.json', JSON.stringify({ id: 1 }));
+        // Valid sync metadata so the parser reaches — and reports — the bad id.
+        zip.file(
+          'records/docs/d1.json',
+          JSON.stringify({ ...recordMetadata, id: 1 }),
+        );
       },
     );
     await expect(parseSpaceArchive(tampered)).rejects.toThrow(/doc\.id/);
@@ -116,6 +130,7 @@ describe('parseSpaceArchive', () => {
         zip.file(
           'records/citations/cit1.json',
           JSON.stringify({
+            ...recordMetadata,
             id: 'cit1',
             spaceId: 'other-space',
             key: 'k',
@@ -160,6 +175,20 @@ describe('parseSpaceArchive', () => {
     );
   });
 
+  it('rejects notebook pages that reference a missing notebook', async () => {
+    const snapshot = await readSpaceSnapshot('s1');
+    const tampered = await rebuildWith(
+      await buildSpaceArchive(snapshot, WHEN),
+      (zip) => {
+        zip.file(
+          'records/writerNotebookPages/notebook-page1.json',
+          JSON.stringify({ ...snapshot.writerNotebookPages[0], notebookId: 'missing' }),
+        );
+      },
+    );
+    await expect(parseSpaceArchive(tampered)).rejects.toThrow(/missing notebook/);
+  });
+
   it('rejects truncated archives whose record counts disagree with the manifest', async () => {
     const snapshot = await readSpaceSnapshot('s1');
     // A citation has no cross-references, so without the manifest count
@@ -192,7 +221,12 @@ describe('parseSpaceArchive', () => {
       (zip) => {
         zip.file(
           'records/palettes/pal-smuggled.json',
-          JSON.stringify({ id: 'pal-smuggled', spaceId: 's1', slots: [] }),
+          JSON.stringify({
+            ...recordMetadata,
+            id: 'pal-smuggled',
+            spaceId: 's1',
+            slots: [],
+          }),
         );
       },
     );

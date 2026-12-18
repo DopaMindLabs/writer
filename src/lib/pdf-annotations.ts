@@ -5,7 +5,7 @@ import type { PdfAnnotation, PdfAnnotationKind, PdfRect } from '@/db/schema';
 import type { HighlightColor } from '@/theme/tokens';
 import type { PdfSelectionCapture } from '@/pdf-annotator/core/types';
 import { trimRects, rectsOverlap } from '@/pdf-annotator/core/rectSplit';
-import { getProfile } from '@/lib/account/profile';
+import { getProfile } from '@/lib/profile/profile';
 
 interface SplitPlan {
   /** Marks the new highlight fully covers — removed; their notes can be inherited. */

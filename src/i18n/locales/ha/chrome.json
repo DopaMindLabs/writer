@@ -5,8 +5,8 @@
   "sidebar": {
     "landmarkLabel": "Wuri",
     "navLabel": "Takardun",
-    "shared": "AN RABA",
-    "private": "MAI ZAMAN KANSU · NA CIKIN GIDA",
+    "shared": "An Raba",
+    "private": "Mai Zaman Kansu · Na Cikin Gida",
     "subtitleWithAge": "{{base}} · {{age}}",
     "ageNew": "sabo",
     "ageDays": "{{count}}r",
@@ -30,10 +30,10 @@
     "theme": "Jigon",
     "exitFocus": "Fita daga yanayin mai da hankali",
     "enterFocus": "Shigar yanayin mai da hankali",
-    "normal": "NA YAU DA KULLUM",
-    "focus": "MAI DA HANKALI",
-    "focusTitleNormal": "Na yau da kullum (⌘\\)",
-    "focusTitleFocus": "Mai da hankali (⌘\\)",
+    "normal": "Na Yau Da Kullum",
+    "focus": "Mai Da Hankali",
+    "focusTitleNormal": "Na yau da kullum ({{shortcut}})",
+    "focusTitleFocus": "Mai da hankali ({{shortcut}})",
     "findInDoc": "Nemo a cikin takarda",
     "inspector": "Mai duba takarda",
     "themes": {
@@ -84,7 +84,6 @@
     "writingLabel": "Rubutu",
     "themeLabel": "Jigon",
     "focusLabel": "Yanayin mai da hankali",
-    "focusHint": "⌘\\",
     "floatingToolbarLabel": "Mai daukar kayan aiki",
     "readingWidthLabel": "Faɗin karatu",
     "readingWidthHint": "Ma'aunin kowane takarda",
@@ -102,20 +101,18 @@
       "hcLight": "HC mai haske",
       "hcDark": "HC mai duhu"
     },
-    "helpKbd": "⌘?",
     "whatsNew": "Sabbin abubuwa",
     "feedback": "Aiko ra'ayi…",
     "accessibility": "Sauƙin samun dama",
     "about": "Game da",
     "helpLink": "cibiyar taimako →",
     "fullSettings": "duk saituna →",
-    "fullSettingsKbd": "⌘,",
     "off": "Kashe",
     "on": "Kunna",
     "tourCheckmark": "an gama"
   },
   "spaceMenu": {
-    "thisSpace": "WANNAN WURI",
+    "thisSpace": "Wannan Wuri",
     "rename": "Sake suna",
     "settings": "Saituna",
     "backups": "Kwafe-kwafe da tarihi",
@@ -129,18 +126,18 @@
     "expand": "Faɗaɗa mai duba",
     "collapse": "Murƙushe mai duba",
     "tabs": {
-      "outline": "TSARI",
-      "info": "BAYANI",
-      "history": "TARIHI",
-      "actions": "AYYUKA"
+      "outline": "Tsari",
+      "info": "Bayani",
+      "history": "Tarihi",
+      "actions": "Ayyuka"
     },
     "outline": {
-      "title": "TSARI",
-      "sectionSummary": "{{count}} SASHE",
+      "title": "Tsari",
+      "sectionSummary": "{{count}} sashe",
       "empty": "Babu taken labarai har yanzu. Ƙara taken labarai zuwa takardar don gina taƙaitaccen bayani."
     },
     "info": {
-      "title": "BAYANI",
+      "title": "Bayani",
       "words": "Kalmomi",
       "characters": "Haruffa",
       "updated": "An sabunta",
@@ -165,8 +162,8 @@
       "unlock": "Sake bude don gyara"
     },
     "history": {
-      "title": "FITARWA",
-      "now": "YANZU",
+      "title": "Fitarwa",
+      "now": "Yanzu",
       "full": "cikakken tarihin fitarwa →",
       "empty": "Babu sigogi tukuna. Sigogi suna ajiya ta atomatik yayin da kake rubutu.",
       "summary": "{{count}} siga",
@@ -186,11 +183,10 @@
       "ageDays": "{{count}}r da suka shige"
     },
     "actions": {
-      "label": "AYYUKA TAKARDA",
+      "label": "Ayyuka Takarda",
       "rename": "Sake suna",
       "move": "Matsa zuwa sashe…",
       "export": "Fitar wannan takarda…",
-      "exportKbd": "⌘E",
       "print": "Bugu…",
       "wordCount": "Kididdigar kalmomi",
       "trash": "Matsa zuwa shara"

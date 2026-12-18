@@ -5,8 +5,8 @@
   "sidebar": {
     "landmarkLabel": "Rum",
     "navLabel": "Dokumenter",
-    "shared": "DELT",
-    "private": "PRIVAT · LOKAL",
+    "shared": "Delt",
+    "private": "Privat · Lokal",
     "subtitleWithAge": "{{base}} · {{age}}",
     "ageNew": "nyt",
     "ageDays": "{{count}}d",
@@ -30,10 +30,10 @@
     "theme": "Tema",
     "exitFocus": "Forlad fokustilstand",
     "enterFocus": "Aktivér fokustilstand",
-    "normal": "NORMAL",
-    "focus": "FOKUS",
-    "focusTitleNormal": "Normal (⌘\\)",
-    "focusTitleFocus": "Fokus (⌘\\)",
+    "normal": "Normal",
+    "focus": "Fokus",
+    "focusTitleNormal": "Normal ({{shortcut}})",
+    "focusTitleFocus": "Fokus ({{shortcut}})",
     "findInDoc": "Find i dokumentet",
     "inspector": "Dokumentinspektør",
     "themes": {
@@ -84,7 +84,6 @@
     "writingLabel": "Skrivning",
     "themeLabel": "Tema",
     "focusLabel": "Fokustilstand",
-    "focusHint": "⌘\\",
     "floatingToolbarLabel": "Flydende værktøjslinje",
     "readingWidthLabel": "Læsebredde",
     "readingWidthHint": "Mål pr. dokument",
@@ -102,20 +101,18 @@
       "hcLight": "HK lyst",
       "hcDark": "HK mørkt"
     },
-    "helpKbd": "⌘?",
     "whatsNew": "Nyheder",
     "feedback": "Send feedback…",
     "accessibility": "Tilgængelighed",
     "about": "Om",
     "helpLink": "hjælpecenter →",
     "fullSettings": "alle indstillinger →",
-    "fullSettingsKbd": "⌘,",
     "off": "Fra",
     "on": "Til",
     "tourCheckmark": "fuldført"
   },
   "spaceMenu": {
-    "thisSpace": "DETTE RUM",
+    "thisSpace": "Dette Rum",
     "rename": "Omdøb",
     "settings": "Indstillinger",
     "backups": "Sikkerhedskopier og historik",
@@ -129,18 +126,18 @@
     "expand": "Udvid inspektør",
     "collapse": "Skjul inspektør",
     "tabs": {
-      "outline": "OVERSIGT",
-      "info": "INFO",
-      "history": "HISTORIK",
-      "actions": "HANDLINGER"
+      "outline": "Oversigt",
+      "info": "Info",
+      "history": "Historik",
+      "actions": "Handlinger"
     },
     "outline": {
-      "title": "OVERSIGT",
-      "sectionSummary": "{{count}} SEKTIONER",
+      "title": "Oversigt",
+      "sectionSummary": "{{count}} sektioner",
       "empty": "Ingen overskrifter endnu. Tilføj overskrifter til dokumentet for at opbygge dets disposition."
     },
     "info": {
-      "title": "INFO",
+      "title": "Info",
       "words": "Ord",
       "characters": "Tegn",
       "updated": "Opdateret",
@@ -165,8 +162,8 @@
       "unlock": "Lås op for at redigere"
     },
     "history": {
-      "title": "VERSIONER",
-      "now": "NU",
+      "title": "Versioner",
+      "now": "Nu",
       "full": "fuld versionshistorik →",
       "empty": "Ingen versioner endnu. Versioner gemmes automatisk mens du skriver.",
       "summary": "{{count}} version",
@@ -186,11 +183,10 @@
       "ageDays": "{{count}}d siden"
     },
     "actions": {
-      "label": "DOKUMENTHANDLINGER",
+      "label": "Dokumenthandlinger",
       "rename": "Omdøb",
       "move": "Flyt til sektion…",
       "export": "Eksportér dette dokument…",
-      "exportKbd": "⌘E",
       "print": "Udskriv…",
       "wordCount": "Ordtællingsstatistik",
       "trash": "Flyt til papirkurv"

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { SyncCoordinator } from '@/lib/syncProviders/coordinator';
-import { startWriterSync } from '@/lib/writerSync/startWriterSync';
+import type { SyncCoordinator } from 'writer-sync/core';
+import { startWriterSync } from '@/lib/writerSyncIntegration/startWriterSync';
 import { applyDevBootParams } from '@/lib/boot/devBootParams';
 import { registerPwa } from '@/lib/pwa/registerPwa';
 import { requestPersistentStorage } from '@/lib/pwa/persistentStorage';
@@ -33,7 +33,17 @@ export const useAppBoot = (coordinator?: SyncCoordinator): AppBootState => {
       // persistence; both no-op where unsupported and block nothing below.
       registerPwa();
       void requestPersistentStorage();
-      stopSession = await startWriterSync(coordinator);
+      const stop = await startWriterSync(coordinator);
+      // The cleanup may already have run: it fires the moment the effect is torn
+      // down, which under StrictMode is while this is still starting, and it had
+      // no session to stop. Stopping is therefore this continuation's to do —
+      // otherwise the session lives on unreferenced, ingesting alongside its
+      // replacement and sending every local frame twice.
+      if (cancelled) {
+        stop();
+        return;
+      }
+      stopSession = stop;
       await applyDevBootParams();
     };
     run()

@@ -3,6 +3,21 @@ import { renderHook, waitFor, act } from '@testing-library/react';
 
 vi.mock('@/lib/cloud/cloudClient', () => ({
   startCloudSession: vi.fn(),
+  // Boot's frame ingestion subscribes to the default provider's settled-round
+  // observable, so the facade mock must hand back a real subscription.
+  cloudSyncComplete: vi.fn(() => ({
+    subscribe: () => ({ unsubscribe: () => undefined }),
+  })),
+  requestCloudSync: vi.fn(),
+  cloudSyncState: vi.fn(() => ({
+    subscribe: () => ({ unsubscribe: () => undefined }),
+  })),
+  cloudEscrowPresence: vi.fn(() => ({
+    subscribe: () => ({ unsubscribe: () => undefined }),
+  })),
+  createCloudEncryption: vi.fn(),
+  unlockCloudEncryption: vi.fn(),
+  recoverCloudEncryption: vi.fn(),
 }));
 vi.mock('@/lib/boot/devBootParams', () => ({
   applyDevBootParams: vi.fn(),
@@ -74,6 +89,31 @@ describe('useAppBoot', () => {
       expect(result.current.ready).toBe(true);
     });
     unmount();
+    expect(stop).toHaveBeenCalledTimes(1);
+  });
+
+  it('stops a session that finished starting after the hook went away', async () => {
+    // Cleanup runs while `startWriterSync` is still in flight, so it has
+    // nothing to stop. Under StrictMode that is every mount: the first session
+    // would be orphaned — a second ingestion subscription alongside the live
+    // one, sending every local frame twice — and in production any
+    // unmount-during-boot leaks the session outright.
+    const stop = vi.fn();
+    let finishBoot = (): void => undefined;
+    vi.mocked(startCloudSession).mockReturnValueOnce(
+      new Promise((resolve) => {
+        finishBoot = () => resolve(stop);
+      }),
+    );
+
+    const { unmount } = renderHook(() => useAppBoot());
+    // Clock restoration reads IndexedDB before the cloud session starts.
+    await waitFor(() => expect(startCloudSession).toHaveBeenCalledTimes(1));
+    unmount();
+    await act(async () => {
+      finishBoot();
+    });
+
     expect(stop).toHaveBeenCalledTimes(1);
   });
 

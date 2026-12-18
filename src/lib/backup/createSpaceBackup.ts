@@ -42,4 +42,3 @@ export const createSpaceBackup = async (
   });
   return { backup, filename };
 };
-

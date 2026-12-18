@@ -9,10 +9,11 @@ import Dexie, {
   type DBCoreMutateRequest,
 } from 'dexie';
 import dexieCloud from 'dexie-cloud-addon';
-import { STORES } from '@/db/stores';
-import { generateMasterSecret, deriveKeyRing, type CloudKeyRing } from './keys';
-import { CIPHER_FIELD, SYNCED_TABLES } from './tableRules';
-import { createEncryptionMiddleware, type KeyProvider } from './middleware';
+import { CLOUD_STORES, STORES } from '@/db/stores';
+import { generateRootSecret, deriveKeyRing, type CloudKeyRing } from './keys';
+import { CIPHER_FIELD, ROW_ENVELOPE_TABLES } from './tableRules';
+import { createEncryptionMiddleware } from './middleware';
+import type { ScopeKeyResolver } from 'writer-sync/crypto';
 import { CloudKeyMismatchError, CloudKeylessWriteError } from './errors';
 import { keyMismatchState } from './keyMismatch';
 import { keylessLockState } from './keylessLock';
@@ -20,7 +21,7 @@ import { keylessLockState } from './keylessLock';
 /** Everything the app persists that must never leave the device (Task 6 excludes
  *  these from sync); listed here so the spike mirrors the real cloud config. */
 const LOCAL_ONLY = Object.keys(STORES).filter(
-  (name) => !(SYNCED_TABLES as readonly string[]).includes(name),
+  (name) => !(ROW_ENVELOPE_TABLES as readonly string[]).includes(name),
 );
 
 /**
@@ -57,7 +58,7 @@ const signIn = (): void =>
 
 let db: CloudDexie;
 let ring: CloudKeyRing | null = null;
-const provider: KeyProvider = { current: () => ring };
+const provider: ScopeKeyResolver = { keyFor: () => ring, hasAnyKey: () => ring !== null };
 
 const table = (name: string) => db.table<AnyRow>(name);
 
@@ -89,7 +90,7 @@ beforeEach(async () => {
   // fail every network call fast rather than hitting the (bogus) URL for real.
   vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline (spike)'));
   db = new Dexie('cloud-crypto-spike', { addons: [dexieCloud] }) as CloudDexie;
-  db.version(1).stores(STORES);
+  db.version(1).stores({ ...STORES, ...CLOUD_STORES });
   db.cloud.configure({
     databaseUrl: 'https://unset.example.invalid',
     requireAuth: false,
@@ -99,7 +100,7 @@ beforeEach(async () => {
   });
   db.use(createEncryptionMiddleware(provider));
   await db.open();
-  ring = await deriveKeyRing(generateMasterSecret(), 1);
+  ring = await deriveKeyRing(generateRootSecret(), 1);
 });
 
 afterEach(async () => {
@@ -113,7 +114,7 @@ afterEach(async () => {
 describe('cloud encryption middleware (P1–P6 spike)', () => {
   it('P1: content fields are ciphertext at rest; indexes stay plaintext', async () => {
     await table('notes').put({
-      id: 'n1', spaceId: 's1', kind: 'text', createdAt: 1,
+      id: 'n1', spaceId: 's1', kind: 'text', createdAt: 1, accessScopeId: 's1',
       title: 'TOPSECRET', linkedDocId: 'd1',
     });
     const raw = await readRaw('notes', 'n1');
@@ -128,7 +129,7 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
   it('P2 (GO/NO-GO): the sync mutation queue holds only ciphertext', async () => {
     signIn();
     await table('notes').put({
-      id: 'n2', spaceId: 's1', kind: 'text', createdAt: 1,
+      id: 'n2', spaceId: 's1', kind: 'text', createdAt: 1, accessScopeId: 's1',
       title: 'TOPSECRET', body: 'hidden-body',
     });
     const mutations = await table('$notes_mutations').toArray();
@@ -142,7 +143,7 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
   it('P2b (GO/NO-GO): Table.update() never leaks a plaintext changeSpec into the sync queue', async () => {
     signIn();
     await table('docs').put({
-      id: 'd-upd', spaceId: 's1', sectionId: 'x', updatedAt: 1,
+      id: 'd-upd', spaceId: 's1', sectionId: 'x', updatedAt: 1, accessScopeId: 's1',
       name: 'Original', body: 'hidden-body',
     });
     // Dexie's Table.update() routes through Collection.modify, which attaches the
@@ -164,7 +165,7 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
 
   it('P2c: Table.update() keeps every sealed field intact locally', async () => {
     await table('docs').put({
-      id: 'd-keep', spaceId: 's1', sectionId: 'x', updatedAt: 1,
+      id: 'd-keep', spaceId: 's1', sectionId: 'x', updatedAt: 1, accessScopeId: 's1',
       name: 'Original', body: 'secret body', meta: { wordCount: 2, status: 'draft' },
     });
     await table('docs').update('d-keep', { name: 'Renamed', updatedAt: 2 });
@@ -180,7 +181,7 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
 
   it('P3: the app reads its own writes back as plaintext', async () => {
     await table('docs').put({
-      id: 'd1', spaceId: 's1', sectionId: 'sec1', updatedAt: 1,
+      id: 'd1', spaceId: 's1', sectionId: 'sec1', updatedAt: 1, accessScopeId: 's1',
       name: 'My Doc', body: { text: 'plain again' },
     });
     const doc = await table('docs').get('d1');
@@ -190,8 +191,8 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
   });
 
   it('P4: each sealed row uses a fresh IV', async () => {
-    await table('docs').put({ id: 'a', spaceId: 's', sectionId: 'x', updatedAt: 1, body: 'same' });
-    await table('docs').put({ id: 'b', spaceId: 's', sectionId: 'x', updatedAt: 1, body: 'same' });
+    await table('docs').put({ id: 'a', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', body: 'same' });
+    await table('docs').put({ id: 'b', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', body: 'same' });
     const rawA = await readRaw('docs', 'a');
     const rawB = await readRaw('docs', 'b');
     const ivA = (rawA?.[CIPHER_FIELD] as { iv: Uint8Array }).iv;
@@ -202,7 +203,7 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
   it('P5: binary Blob field values round-trip through encryption', async () => {
     const file = new Blob([new Uint8Array([7, 8, 9])], { type: 'image/png' });
     await table('noteAttachments').put({
-      id: 'att1', noteId: 'n1', spaceId: 's1', createdAt: 1, file,
+      id: 'att1', noteId: 'n1', spaceId: 's1', createdAt: 1, accessScopeId: 's1', file,
     });
     const raw = await readRaw('noteAttachments', 'att1');
     expect(raw?.file).toBeUndefined();
@@ -227,7 +228,7 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
 
   it('passes rows through untouched before a key is available', async () => {
     ring = null;
-    await table('docs').put({ id: 'plain', spaceId: 's', sectionId: 'x', updatedAt: 1, body: 'B' });
+    await table('docs').put({ id: 'plain', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', body: 'B' });
     const raw = await readRaw('docs', 'plain');
     expect(raw?.[CIPHER_FIELD]).toBeUndefined();
     expect(raw?.body).toBe('B');
@@ -238,7 +239,7 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
     keyMismatchState.set(true);
     await expect(
       table('notes').put({
-        id: 'n8', spaceId: 's1', kind: 'text', createdAt: 1, title: 'TOPSECRET',
+        id: 'n8', spaceId: 's1', kind: 'text', createdAt: 1, accessScopeId: 's1', title: 'TOPSECRET',
       }),
     ).rejects.toBeInstanceOf(CloudKeyMismatchError);
     // Nothing was written, so nothing is queued for the server.
@@ -256,9 +257,9 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
     // prior key sealed. Reads must degrade, not crash the app to the recovery
     // screen (which would trap the user, unable to reach settings to resolve it).
     await table('docs').put({
-      id: 'foreign', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'sealed',
+      id: 'foreign', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'sealed',
     });
-    ring = await deriveKeyRing(generateMasterSecret(), 1);
+    ring = await deriveKeyRing(generateRootSecret(), 1);
 
     // A single get returns undefined rather than throwing EnvelopeIntegrityError.
     expect(await table('docs').get('foreign')).toBeUndefined();
@@ -270,11 +271,11 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
 
   it('still reads rows sealed under the current key while another is unreadable', async () => {
     await table('docs').put({
-      id: 'old', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'old-key',
+      id: 'old', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'old-key',
     });
-    ring = await deriveKeyRing(generateMasterSecret(), 1);
+    ring = await deriveKeyRing(generateRootSecret(), 1);
     await table('docs').put({
-      id: 'new', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'new-key',
+      id: 'new', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'new-key',
     });
 
     const rows = await table('docs').toArray();
@@ -285,12 +286,12 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
   it('refuses content add/put while signed-in-keyless, but lets deletes pass', async () => {
     // Seal a row while a key exists, then drop the ring and engage the keyless
     // lock (signed in, no key): new writes must not leak plaintext into the queue.
-    await table('docs').put({ id: 'd1', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'seed' });
+    await table('docs').put({ id: 'd1', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'seed' });
     ring = null;
     keylessLockState.set(true);
 
     await expect(
-      table('docs').put({ id: 'd2', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'plain' }),
+      table('docs').put({ id: 'd2', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'plain' }),
     ).rejects.toBeInstanceOf(CloudKeylessWriteError);
     expect(await table('$docs_mutations').toArray()).toHaveLength(0);
     // Deletes still pass (needed by the erase escape hatch).
@@ -298,10 +299,10 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
   });
 
   it('hides sealed rows from keyless reads, but passes plaintext rows through', async () => {
-    await table('docs').put({ id: 'sealed', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'secret' });
+    await table('docs').put({ id: 'sealed', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'secret' });
     ring = null;
     // A plaintext row written while keyless (pre-setup, lock off).
-    await table('docs').put({ id: 'plain', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'clear' });
+    await table('docs').put({ id: 'plain', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'clear' });
 
     keylessLockState.set(true);
     // The sealed row is hidden (unreadable without a key); the plaintext one shows.
@@ -311,7 +312,7 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
   });
 
   it('hides sealed rows from a no-ring read even when the keyless lock is off', async () => {
-    await table('docs').put({ id: 'sealed', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'secret' });
+    await table('docs').put({ id: 'sealed', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'secret' });
     ring = null;
     keylessLockState.set(false); // signed-out, key forgotten — not "keyless-locked"
     // The sealed row must not reach a typed consumer, whatever the lock state.
@@ -321,18 +322,18 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
   });
 
   it('omits sealed rows from a no-ring list query when the lock is off', async () => {
-    await table('docs').put({ id: 'sealed', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'secret' });
+    await table('docs').put({ id: 'sealed', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'secret' });
     ring = null;
     keylessLockState.set(false);
-    await table('docs').put({ id: 'plain', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'clear' });
+    await table('docs').put({ id: 'plain', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'clear' });
 
     const rows = await table('docs').toArray();
     expect(rows.map((r) => r.id)).toEqual(['plain']);
   });
 
   it('decrypts a keyed bulkGet, returning plaintext for every requested row', async () => {
-    await table('docs').put({ id: 'a', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'Alpha' });
-    await table('docs').put({ id: 'b', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'Beta' });
+    await table('docs').put({ id: 'a', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'Alpha' });
+    await table('docs').put({ id: 'b', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'Beta' });
 
     // bulkGet drives the middleware's getMany path.
     const rows = await table('docs').bulkGet(['a', 'b']);
@@ -341,10 +342,10 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
   });
 
   it('hides sealed rows from a keyless bulkGet, keeping plaintext ones', async () => {
-    await table('docs').put({ id: 'sealed', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'secret' });
+    await table('docs').put({ id: 'sealed', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'secret' });
     ring = null;
     // A plaintext row written while keyless (pre-setup, lock off).
-    await table('docs').put({ id: 'plain', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'clear' });
+    await table('docs').put({ id: 'plain', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'clear' });
 
     keylessLockState.set(true);
     const rows = await table('docs').bulkGet(['sealed', 'plain']);
@@ -354,10 +355,10 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
   });
 
   it('hides sealed rows from a no-ring bulkGet when the lock is off, preserving positions', async () => {
-    await table('docs').put({ id: 'sealed', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'secret' });
+    await table('docs').put({ id: 'sealed', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'secret' });
     ring = null;
     keylessLockState.set(false);
-    await table('docs').put({ id: 'plain', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'clear' });
+    await table('docs').put({ id: 'plain', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'clear' });
 
     const rows = await table('docs').bulkGet(['sealed', 'missing', 'plain']);
     // The sealed row is hidden; positions of missing/plaintext rows are preserved.
@@ -368,7 +369,7 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
 
   it('P7: re-putting an already-sealed row preserves its ciphertext (no double-seal)', async () => {
     await table('docs').put({
-      id: 'd1', spaceId: 's1', sectionId: 'x', updatedAt: 1,
+      id: 'd1', spaceId: 's1', sectionId: 'x', updatedAt: 1, accessScopeId: 's1',
       name: 'My Doc', body: 'secret body', meta: { wordCount: 3 },
     });
     // The at-rest row keeps only its plaintext/indexed fields plus the envelope;
@@ -390,7 +391,7 @@ describe('cloud encryption middleware (P1–P6 spike)', () => {
 
   it('P7b: preserves the envelope when a pulled row carries stray plaintext secret fields', async () => {
     await table('docs').put({
-      id: 'd7b', spaceId: 's1', sectionId: 'x', updatedAt: 1,
+      id: 'd7b', spaceId: 's1', sectionId: 'x', updatedAt: 1, accessScopeId: 's1',
       name: 'My Doc', body: 'secret body', meta: { wordCount: 3 },
     });
     const raw = await readRaw('docs', 'd7b');
@@ -426,7 +427,7 @@ describe('createEncryptionMiddleware — sync-applied writes bypass the write lo
   const makeWrapped = (
     ring: CloudKeyRing | null,
   ): { wrapped: DBCoreTable; mutate: ReturnType<typeof vi.fn> } => {
-    const provider: KeyProvider = { current: () => ring };
+    const provider: ScopeKeyResolver = { keyFor: () => ring, hasAnyKey: () => ring !== null };
     const mutate = vi.fn().mockResolvedValue({
       numFailures: 0,
       failures: [],
@@ -444,7 +445,7 @@ describe('createEncryptionMiddleware — sync-applied writes bypass the write lo
     ({
       type: 'put',
       trans: { disableChangeTracking: syncApplied } as never,
-      values: [{ id: 'r1', spaceId: 's', sectionId: 'x', updatedAt: 1 }],
+      values: [{ id: 'r1', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's' }],
     }) as unknown as DBCoreMutateRequest;
 
   afterEach(() => {
@@ -463,7 +464,7 @@ describe('createEncryptionMiddleware — sync-applied writes bypass the write lo
 
   it('lets the addon apply a pulled row under a key mismatch (foreign ring held)', async () => {
     keyMismatchState.set(true);
-    const ring = await deriveKeyRing(generateMasterSecret(), 1);
+    const ring = await deriveKeyRing(generateRootSecret(), 1);
     const { wrapped, mutate } = makeWrapped(ring);
 
     await expect(wrapped.mutate(putReq(true))).resolves.toBeDefined();
@@ -482,7 +483,7 @@ describe('createEncryptionMiddleware — sync-applied writes bypass the write lo
 
   it('still refuses an ordinary app write under a mismatch (change tracking on)', async () => {
     keyMismatchState.set(true);
-    const ring = await deriveKeyRing(generateMasterSecret(), 1);
+    const ring = await deriveKeyRing(generateRootSecret(), 1);
     const { wrapped, mutate } = makeWrapped(ring);
 
     await expect(wrapped.mutate(putReq(false))).rejects.toBeInstanceOf(
@@ -513,7 +514,7 @@ describe('createEncryptionMiddleware — internal blob-plumbing transactions pas
   const makeWrapped = (
     ring: CloudKeyRing,
   ): { wrapped: DBCoreTable; get: ReturnType<typeof vi.fn>; mutate: ReturnType<typeof vi.fn> } => {
-    const provider: KeyProvider = { current: () => ring };
+    const provider: ScopeKeyResolver = { keyFor: () => ring, hasAnyKey: () => ring !== null };
     const get = vi.fn().mockResolvedValue(rowWithBlobRef);
     const mutate = vi.fn().mockResolvedValue({ numFailures: 0, failures: [], results: [], lastResult: undefined });
     const fake = { name: 'docs', schema: { primaryKey }, get, mutate } as unknown as DBCoreTable;
@@ -531,7 +532,7 @@ describe('createEncryptionMiddleware — internal blob-plumbing transactions pas
   });
 
   it('returns the raw unresolved row inside a blob-plumbing read (never decrypts or drops it)', async () => {
-    const ring = await deriveKeyRing(generateMasterSecret(), 1);
+    const ring = await deriveKeyRing(generateRootSecret(), 1);
     const { wrapped } = makeWrapped(ring);
 
     const row: unknown = await wrapped.get(getReq(true));
@@ -541,7 +542,7 @@ describe('createEncryptionMiddleware — internal blob-plumbing transactions pas
   });
 
   it('drops the same unresolved row (and never crashes) on an ordinary read', async () => {
-    const ring = await deriveKeyRing(generateMasterSecret(), 1);
+    const ring = await deriveKeyRing(generateRootSecret(), 1);
     const { wrapped } = makeWrapped(ring);
 
     // Outside the blob transaction the row cannot be opened; it is dropped, and
@@ -551,7 +552,7 @@ describe('createEncryptionMiddleware — internal blob-plumbing transactions pas
   });
 
   it('writes the raw row back inside a blob-plumbing mutate (never reseals)', async () => {
-    const ring = await deriveKeyRing(generateMasterSecret(), 1);
+    const ring = await deriveKeyRing(generateRootSecret(), 1);
     const { wrapped, mutate } = makeWrapped(ring);
 
     const req = {
@@ -634,6 +635,182 @@ describe('createEncryptionMiddleware — a real disableChangeTracking transactio
 });
 
 /**
+ * The account device identity registry is a directly replicated, row-envelope
+ * encrypted control table: its rows cross the untrusted provider boundary
+ * without first becoming operation frames, so the middleware enforces a
+ * stricter rule than for journalled domain content. Provider input may carry
+ * ciphertext another account device sealed; it may never ask this device to
+ * authenticate plaintext. These are security gates, not coverage assertions.
+ */
+describe('createEncryptionMiddleware — replicated encrypted control rows fail closed', () => {
+  const IDENTITY_TABLE = 'accountDeviceIdentities';
+  const JWK_X = 'jwk-x-sentinel-value';
+  const JWK_Y = 'jwk-y-sentinel-value';
+  const AUTHORISED_AT = 1723000000123;
+  const identityRow = (): AnyRow => ({
+    id: '#writer-device:dev-1',
+    accessScopeId: 'account',
+    deviceId: 'dev-1',
+    publicIdentityJwk: { kty: 'EC', crv: 'P-256', x: JWK_X, y: JWK_Y },
+    authorisedAt: AUTHORISED_AT,
+  });
+
+  /** Write a row the way the addon applies pulled server rows. */
+  const applySyncPulled = (row: AnyRow): Promise<unknown> =>
+    db.transaction('rw', table(IDENTITY_TABLE), async () => {
+      const tx = Dexie.currentTransaction as unknown as {
+        idbtrans?: { disableChangeTracking?: boolean };
+      };
+      if (tx.idbtrans) tx.idbtrans.disableChangeTracking = true;
+      return table(IDENTITY_TABLE).put(row);
+    });
+
+  /** Plant a stored row past the middleware (the raw at-rest state). */
+  const writeRawBypass = (row: AnyRow): Promise<unknown> =>
+    db.transaction('rw', table(IDENTITY_TABLE), async () => {
+      const tx = Dexie.currentTransaction as unknown as {
+        idbtrans?: { disableBlobResolve?: boolean };
+      };
+      if (tx.idbtrans) tx.idbtrans.disableBlobResolve = true;
+      return table(IDENTITY_TABLE).put(row);
+    });
+
+  /** A genuine sealed registry row, as it rests after a keyed app write. */
+  const sealedIdentityRow = async (): Promise<AnyRow> => {
+    await table(IDENTITY_TABLE).put(identityRow());
+    const raw = await readRaw(IDENTITY_TABLE, '#writer-device:dev-1');
+    await table(IDENTITY_TABLE).delete('#writer-device:dev-1');
+    expect(raw?.[CIPHER_FIELD]).toBeDefined();
+    return raw!;
+  };
+
+  it('seals a keyed app write and opens it again at the account scope', async () => {
+    await table(IDENTITY_TABLE).put(identityRow());
+
+    // At rest: only routing plaintext plus the envelope — no identity material.
+    const raw = await readRaw(IDENTITY_TABLE, '#writer-device:dev-1');
+    expect(raw?.id).toBe('#writer-device:dev-1');
+    expect(raw?.accessScopeId).toBe('account');
+    expect(raw?.deviceId).toBeUndefined();
+    expect(raw?.publicIdentityJwk).toBeUndefined();
+    expect(raw?.authorisedAt).toBeUndefined();
+    expect(raw?.[CIPHER_FIELD]).toBeDefined();
+
+    // The `account` scope is a first outside the space/document scopes: the AAD
+    // binds it, and the row must open back under the same account key.
+    const back = await table(IDENTITY_TABLE).get('#writer-device:dev-1');
+    expect(back?.deviceId).toBe('dev-1');
+    expect(back?.publicIdentityJwk).toEqual({ kty: 'EC', crv: 'P-256', x: JWK_X, y: JWK_Y });
+    expect(back?.authorisedAt).toBe(AUTHORISED_AT);
+  });
+
+  it('queues no plaintext identity material for the server', async () => {
+    signIn();
+    await table(IDENTITY_TABLE).put(identityRow());
+
+    const mutations = await table(`$${IDENTITY_TABLE}_mutations`).toArray();
+    expect(mutations.length).toBeGreaterThan(0);
+    const serialised = JSON.stringify(mutations);
+    expect(serialised).toContain(CIPHER_FIELD);
+    expect(serialised).not.toContain(JWK_X);
+    expect(serialised).not.toContain(JWK_Y);
+    expect(serialised).not.toContain(String(AUTHORISED_AT));
+  });
+
+  it('refuses a keyless app write outright — an unsealed identity is an unauthenticated claim', async () => {
+    ring = null;
+
+    await expect(table(IDENTITY_TABLE).put(identityRow())).rejects.toBeInstanceOf(
+      CloudKeylessWriteError,
+    );
+    expect(await readRaw(IDENTITY_TABLE, '#writer-device:dev-1')).toBeUndefined();
+    // The stricter rule is table-scoped: keyless pre-setup *content* writes are
+    // untouched — a P2P-only Writer keeps working in plaintext.
+    await table('docs').put({
+      id: 'pre-setup', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'ok',
+    });
+    expect((await table('docs').get('pre-setup'))?.name).toBe('ok');
+  });
+
+  it('stores a sync-applied ciphertext row verbatim while keyless and opens it after unlock', async () => {
+    const sealed = await sealedIdentityRow();
+    const held = ring;
+    ring = null;
+
+    // Sign-in-first: the pulled ciphertext must land even with no key held…
+    await applySyncPulled(sealed);
+    const raw = await readRaw(IDENTITY_TABLE, '#writer-device:dev-1');
+    expect(raw?.[CIPHER_FIELD]).toEqual(sealed[CIPHER_FIELD]);
+    // …but it is not readable (and so never trusted) until the key arrives.
+    expect(await table(IDENTITY_TABLE).get('#writer-device:dev-1')).toBeUndefined();
+
+    ring = held;
+    const back = await table(IDENTITY_TABLE).get('#writer-device:dev-1');
+    expect(back?.publicIdentityJwk).toEqual({ kty: 'EC', crv: 'P-256', x: JWK_X, y: JWK_Y });
+  });
+
+  it('never seals a sync-applied plaintext identity row — it is dropped, not adopted', async () => {
+    // The device is keyed: sealing the pulled plaintext would sign provider
+    // input with the account key — turning an injected row into trusted data.
+    await expect(applySyncPulled(identityRow())).resolves.toBeUndefined();
+
+    expect(await readRaw(IDENTITY_TABLE, '#writer-device:dev-1')).toBeUndefined();
+    expect(await table(IDENTITY_TABLE).get('#writer-device:dev-1')).toBeUndefined();
+  });
+
+  it('drops a pulled row carrying secret-class fields beside the envelope', async () => {
+    const sealed = await sealedIdentityRow();
+    const polluted = {
+      ...sealed,
+      publicIdentityJwk: { kty: 'EC', crv: 'P-256', x: 'injected-x', y: 'injected-y' },
+    };
+
+    await applySyncPulled(polluted);
+    expect(await readRaw(IDENTITY_TABLE, '#writer-device:dev-1')).toBeUndefined();
+  });
+
+  it('fails closed on every read of an unsealed stored row', async () => {
+    await writeRawBypass(identityRow());
+    // At rest the plaintext row exists…
+    expect((await readRaw(IDENTITY_TABLE, '#writer-device:dev-1'))?.deviceId).toBe('dev-1');
+
+    // …but no read path may surface it as an identity: not keyed…
+    expect(await table(IDENTITY_TABLE).get('#writer-device:dev-1')).toBeUndefined();
+    expect(await table(IDENTITY_TABLE).toArray()).toEqual([]);
+    expect(await table(IDENTITY_TABLE).bulkGet(['#writer-device:dev-1'])).toEqual([undefined]);
+
+    // …and not keyless either (content tables pass plaintext through here).
+    ring = null;
+    expect(await table(IDENTITY_TABLE).get('#writer-device:dev-1')).toBeUndefined();
+    expect(await table(IDENTITY_TABLE).toArray()).toEqual([]);
+  });
+
+  it('yields no identity from wrong-key ciphertext — without engaging the mismatch lock', async () => {
+    const sealed = await sealedIdentityRow();
+    await applySyncPulled(sealed);
+    ring = await deriveKeyRing(generateRootSecret(), 1);
+
+    expect(await table(IDENTITY_TABLE).get('#writer-device:dev-1')).toBeUndefined();
+    // A registry row another key sealed is an expected state after an account
+    // re-key (an orphaned identity), and materialisation re-reads the registry
+    // on every settle. Flagging the device-wide mismatch here would let one
+    // such row lock writes on every healthy device, forever — a self-DoS. The
+    // refusal is complete on its own; only *content* reads may flag.
+    expect(keyMismatchState.current()).toBe(false);
+
+    // Content rows keep the flag: an unreadable document really does mean the
+    // account key differs from the ring, and the conflict UI must engage.
+    ring = await deriveKeyRing(generateRootSecret(), 1);
+    await table('docs').put({
+      id: 'd-flag', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'sealed',
+    });
+    ring = await deriveKeyRing(generateRootSecret(), 1);
+    expect(await table('docs').get('d-flag')).toBeUndefined();
+    expect(keyMismatchState.current()).toBe(true);
+  });
+});
+
+/**
  * The middleware deliberately leaves `openCursor` unwrapped (see the note above
  * `wrapTable`), so cursor-driven reads — `.sortBy()`, `.each()` — and `.modify()`
  * see rows exactly as stored: a row sealed under a key this device does not hold
@@ -677,7 +854,7 @@ describe('createEncryptionMiddleware — transaction lifetime safety', () => {
   // Never dereferenced: every fake row below carries no cipher envelope, so
   // openRow's pass-through branch returns it untouched without touching the ring.
   const fakeRing = {} as CloudKeyRing;
-  const provider: KeyProvider = { current: () => fakeRing };
+  const provider: ScopeKeyResolver = { keyFor: () => fakeRing, hasAnyKey: () => true };
   const primaryKey = { extractKey: (v: { id: string }) => v.id };
 
   const wrap = (overrides: Partial<DBCoreTable>): DBCoreTable => {
@@ -733,5 +910,95 @@ describe('createEncryptionMiddleware — transaction lifetime safety', () => {
     void wrapped.query({ values: false } as unknown as DBCoreQueryRequest);
 
     expect(waitForSpy).not.toHaveBeenCalled();
+  });
+});
+
+describe('replicated entity metadata crosses the middleware correctly', () => {
+  /** A doc row carrying the provider-neutral sync metadata. */
+  const docWithMetadata = (): AnyRow => ({
+    id: 'd-meta',
+    spaceId: 's1',
+    sectionId: 'sec1',
+    name: 'Metadata doc',
+    body: 'plain body',
+    meta: { wordCount: 2 },
+    updatedAt: 1,
+    accessScopeId: 's1',
+    createdBy: 'author-1',
+    updatedBy: 'author-1',
+    mutationId: 'op-1',
+    logicalUpdatedAt: { millis: 1, counter: 0 },
+  });
+
+  it('keeps routing metadata plaintext at rest so a keyless provider can route', async () => {
+    await table('docs').put(docWithMetadata());
+
+    const raw = await readRaw('docs', 'd-meta');
+    expect(raw?.accessScopeId).toBe('s1');
+    expect(raw?.mutationId).toBe('op-1');
+    expect(raw?.logicalUpdatedAt).toEqual({ millis: 1, counter: 0 });
+  });
+
+  it('seals attribution — createdBy and updatedBy exist only inside the envelope', async () => {
+    await table('docs').put(docWithMetadata());
+
+    const raw = await readRaw('docs', 'd-meta');
+    expect(raw?.[CIPHER_FIELD]).toBeDefined();
+    expect(raw?.createdBy).toBeUndefined();
+    expect(raw?.updatedBy).toBeUndefined();
+
+    // The decrypted read restores attribution alongside the content.
+    const opened = await table('docs').get('d-meta');
+    expect(opened?.createdBy).toBe('author-1');
+    expect(opened?.updatedBy).toBe('author-1');
+  });
+
+  it('never stores an email address in the attribution fields', async () => {
+    await table('docs').put(docWithMetadata());
+
+    const opened = await table('docs').get('d-meta');
+    expect(String(opened?.createdBy)).not.toContain('@');
+    expect(String(opened?.updatedBy)).not.toContain('@');
+  });
+});
+
+describe('the resolver receives the full scope-key context', () => {
+  it('passes scope, table, primary key and operation on write and read', async () => {
+    const contexts: import('writer-sync/crypto').ScopeKeyContext[] = [];
+    const spying: ScopeKeyResolver = {
+      keyFor: (context) => {
+        contexts.push(context);
+        return ring;
+      },
+      hasAnyKey: () => true,
+    };
+    const spied = new Dexie('resolver-context-spy') as CloudDexie;
+    spied.version(1).stores(STORES);
+    spied.use(createEncryptionMiddleware(spying, () => 'none'));
+    try {
+      await spied.open();
+      await spied.table<AnyRow>('docs').put({
+        id: 'ctx-1', spaceId: 's9', sectionId: 'x', updatedAt: 1,
+        accessScopeId: 's9', name: 'ctx',
+      });
+      await spied.table<AnyRow>('docs').get('ctx-1');
+
+      const write = contexts.find((c) => c.operation === 'write');
+      expect(write).toEqual({
+        accessScopeId: 's9',
+        table: 'docs',
+        primaryKey: 'ctx-1',
+        operation: 'write',
+      });
+      const read = contexts.find((c) => c.operation === 'read');
+      expect(read).toEqual({
+        accessScopeId: 's9',
+        table: 'docs',
+        primaryKey: 'ctx-1',
+        operation: 'read',
+      });
+    } finally {
+      await spied.delete();
+    }
   });
 });

@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { deviceKeyProvider, forgetThisDevice } from '@/lib/cloud/cloudClient';
 import { useDeviceKeyRevision } from '@/hooks/useDeviceKeyRevision';
 
+const cloudKeyReady = (): boolean =>
+  deviceKeyProvider.current() !== null && !deviceKeyProvider.pairingOnly();
+
 export interface DeviceKeyState {
   hasKey: boolean;
   refreshKey: () => void;
@@ -17,15 +20,15 @@ export interface DeviceKeyState {
  * another tab has already unlocked.
  */
 export const useDeviceKeyState = (): DeviceKeyState => {
-  const [hasKey, setHasKey] = useState(() => deviceKeyProvider.current() !== null);
+  const [hasKey, setHasKey] = useState(cloudKeyReady);
 
   const keyRevision = useDeviceKeyRevision();
   useEffect(() => {
-    setHasKey(deviceKeyProvider.current() !== null);
+    setHasKey(cloudKeyReady());
   }, [keyRevision]);
 
   const refreshKey = () => {
-    setHasKey(deviceKeyProvider.current() !== null);
+    setHasKey(cloudKeyReady());
   };
   const onKeyAcquired = () => {
     setHasKey(true);

@@ -5,8 +5,8 @@
   "sidebar": {
     "landmarkLabel": "Espaço",
     "navLabel": "Documentos",
-    "shared": "PARTILHADO",
-    "private": "PRIVADO · LOCAL",
+    "shared": "Partilhado",
+    "private": "Privado · Local",
     "subtitleWithAge": "{{base}} · {{age}}",
     "ageNew": "novo",
     "ageDays": "{{count}}d",
@@ -30,10 +30,10 @@
     "theme": "Tema",
     "exitFocus": "Sair do modo de foco",
     "enterFocus": "Entrar no modo de foco",
-    "normal": "NORMAL",
-    "focus": "FOCO",
-    "focusTitleNormal": "Normal (⌘\\)",
-    "focusTitleFocus": "Foco (⌘\\)",
+    "normal": "Normal",
+    "focus": "Foco",
+    "focusTitleNormal": "Normal ({{shortcut}})",
+    "focusTitleFocus": "Foco ({{shortcut}})",
     "findInDoc": "Pesquisar no documento",
     "inspector": "Inspetor de documento",
     "themes": {
@@ -84,7 +84,6 @@
     "writingLabel": "Escrita",
     "themeLabel": "Tema",
     "focusLabel": "Modo de foco",
-    "focusHint": "⌘\\",
     "floatingToolbarLabel": "Barra flutuante",
     "readingWidthLabel": "Largura de leitura",
     "readingWidthHint": "Medida por documento",
@@ -102,20 +101,18 @@
       "hcLight": "AC claro",
       "hcDark": "AC escuro"
     },
-    "helpKbd": "⌘?",
     "whatsNew": "Novidades",
     "feedback": "Enviar feedback…",
     "accessibility": "Acessibilidade",
     "about": "Acerca",
     "helpLink": "centro de ajuda →",
     "fullSettings": "definições completas →",
-    "fullSettingsKbd": "⌘,",
     "off": "Desligado",
     "on": "Ligado",
     "tourCheckmark": "concluído"
   },
   "spaceMenu": {
-    "thisSpace": "ESTE ESPAÇO",
+    "thisSpace": "Este Espaço",
     "rename": "Renomear",
     "settings": "Definições",
     "backups": "Cópias e histórico",
@@ -129,18 +126,18 @@
     "expand": "Expandir inspetor",
     "collapse": "Recolher inspetor",
     "tabs": {
-      "outline": "ESTRUTURA",
-      "info": "INFO",
-      "history": "HISTÓRICO",
-      "actions": "AÇÕES"
+      "outline": "Estrutura",
+      "info": "Info",
+      "history": "Histórico",
+      "actions": "Ações"
     },
     "outline": {
-      "title": "ESTRUTURA",
-      "sectionSummary": "{{count}} SECÇÕES",
+      "title": "Estrutura",
+      "sectionSummary": "{{count}} secções",
       "empty": "Sem títulos ainda. Adicione títulos ao documento para criar o seu esboço."
     },
     "info": {
-      "title": "INFO",
+      "title": "Info",
       "words": "Palavras",
       "characters": "Caracteres",
       "updated": "Atualizado",
@@ -165,8 +162,8 @@
       "unlock": "Desbloquear para editar"
     },
     "history": {
-      "title": "VERSÕES",
-      "now": "AGORA",
+      "title": "Versões",
+      "now": "Agora",
       "full": "histórico completo de versões →",
       "empty": "Ainda sem versões. As versões são guardadas automaticamente enquanto escreves.",
       "summary": "{{count}} versão",
@@ -186,11 +183,10 @@
       "ageDays": "há {{count}}d"
     },
     "actions": {
-      "label": "AÇÕES DO DOCUMENTO",
+      "label": "Ações Do Documento",
       "rename": "Renomear",
       "move": "Mover para secção…",
       "export": "Exportar este documento…",
-      "exportKbd": "⌘E",
       "print": "Imprimir…",
       "wordCount": "Estatísticas de contagem",
       "trash": "Mover para reciclagem"

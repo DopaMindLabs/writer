@@ -3,6 +3,7 @@ import { invariant } from '@/lib/invariant';
 import {
   backupFilename,
   generateZipBlob,
+  notebookAssetArchivePath,
   readSpaceSnapshot,
   slugify,
   writeMarkdownProjection,
@@ -10,7 +11,7 @@ import {
   type SpaceSnapshot,
 } from '@/lib/backup/buildSpaceMarkdownZip';
 import { buildManifest, MANIFEST_FILENAME } from './manifest';
-import { serializeNoteAttachment, serializeMediaItem } from './codecs';
+import { serializeNoteAttachment, serializeMediaItem, serializeWriterNotebookAsset } from './codecs';
 
 export const RECORDS_DIR = 'records';
 
@@ -40,6 +41,20 @@ const writeAttachmentRecords = (
     zip.file(
       recordPath('noteAttachments', attachment.id),
       toJson(serializeNoteAttachment(attachment, asset.path)),
+    );
+  }
+};
+
+const writeNotebookAssetRecords = (zip: JSZip, snapshot: SpaceSnapshot): void => {
+  for (const asset of snapshot.writerNotebookAssets) {
+    const assetPath = notebookAssetArchivePath(asset);
+    zip.file(
+      assetPath,
+      asset.blob.arrayBuffer().then((buffer) => new Uint8Array(buffer)),
+    );
+    zip.file(
+      recordPath('writerNotebookAssets', asset.id),
+      toJson(serializeWriterNotebookAsset(asset, assetPath)),
     );
   }
 };
@@ -75,6 +90,9 @@ const writeRecords = (
   writeTable(zip, 'connections', snapshot.connections);
   writeTable(zip, 'revisions', snapshot.revisions);
   writeTable(zip, 'palettes', snapshot.palettes);
+  writeTable(zip, 'writerNotebooks', snapshot.writerNotebooks);
+  writeTable(zip, 'writerNotebookPages', snapshot.writerNotebookPages);
+  writeNotebookAssetRecords(zip, snapshot);
   if (snapshot.docInspectorConfig) {
     zip.file(
       recordPath('docInspectorConfigs', snapshot.docInspectorConfig.spaceId),

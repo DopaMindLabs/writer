@@ -9,6 +9,11 @@ import {
 import { useTranslation } from 'react-i18next';
 import { db } from '@/db/db';
 import { newId } from '@/lib/ids';
+import type { PrincipalId } from 'writer-sync/core';
+import {
+  currentPrincipal,
+  newEntityMetadata,
+} from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { useNotes } from '@/hooks/useNotes';
 import {
   useNoteAttachmentsBySpace,
@@ -117,7 +122,7 @@ const CanvasPendingHint = () => {
   return (
     <div
       data-testid="brain-canvas-pending-hint"
-      className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full border border-ink bg-paper px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-ink"
+      className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full border border-ink bg-paper px-3 py-1 font-mono text-[10px] tracking-wider text-ink"
     >
       {t('brainSpace.canvas.pendingHint')}
     </div>
@@ -157,16 +162,22 @@ const viewportOrigin = (scroller: HTMLDivElement | null) => ({
   t: scroller ? Math.round(scroller.scrollTop) : 0,
 });
 
-const buildNote = (
-  spaceId: string,
-  kind: NoteKind,
-  noteCount: number,
-  origin: { l: number; t: number },
-): Note => {
+interface BuildNoteArgs {
+  spaceId: string;
+  kind: NoteKind;
+  noteCount: number;
+  origin: { l: number; t: number };
+  principal: PrincipalId;
+}
+
+const buildNote = (args: BuildNoteArgs): Note => {
+  const { spaceId, kind, noteCount, origin, principal } = args;
   const jitter = (noteCount * 24) % 240;
   const type = getNoteType(kind);
   const isImage = type.layout === NoteLayout.Image;
   return {
+    // A note's access scope is the space it lives in.
+    ...newEntityMetadata(spaceId, principal),
     id: newId(),
     spaceId,
     l: origin.l + 24 + jitter,
@@ -191,12 +202,13 @@ const useCanvasInteractions = (
 
   const addNote = useCallback(
     async (kind: NoteKind) => {
-      const note = buildNote(
+      const note = buildNote({
         spaceId,
         kind,
         noteCount,
-        viewportOrigin(scrollRef.current),
-      );
+        origin: viewportOrigin(scrollRef.current),
+        principal: await currentPrincipal(),
+      });
       await db.notes.add(note);
       focusNote(note.id);
     },
@@ -210,6 +222,7 @@ const useCanvasInteractions = (
           setPendingFrom(id);
         } else if (pendingFrom !== id) {
           await db.connections.add({
+            ...newEntityMetadata(spaceId, await currentPrincipal()),
             id: newId(),
             spaceId,
             fromNoteId: pendingFrom,

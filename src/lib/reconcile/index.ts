@@ -8,4 +8,10 @@
  */
 export { applyPulledBody } from './applyPulledBody';
 export { reconcileDocForMount } from './reconcileDocForMount';
-export type { Reconcilable, ReconcileResult } from './reconcile.types';
+export { runUnderSyncApplyLock } from './syncApplyLock';
+export type {
+  MountReconcileAction,
+  Reconcilable,
+  ReconcileMountOptions,
+  ReconcileResult,
+} from './reconcile.types';
