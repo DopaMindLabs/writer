@@ -37,7 +37,9 @@ A single entry looks like this:
 ## Exporting
 
 Export the library back to BibTeX at any time to use it elsewhere or to keep a
-backup alongside your prose. See [Your data](your-data) for full export options.
+backup alongside your prose. In the Mac app, choose a folder in the Save
+dialogue and keep the `.bib` extension. Cancelling leaves your references
+intact. See [Your data](your-data) for full export options.
 
 ## Keyboard
 

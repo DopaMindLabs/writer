@@ -1182,15 +1182,31 @@ The [Tauri 2 application](../desktop/README.md) bundles its own HTML and
 TypeScript entry, local fonts and shared Writer screens. It can start with
 no previous web visit, account or network. Its WebKit storage is independent
 of the browser library. The packaged window allows only the local Writer
-origin and blocks pop-ups. The app grants no native commands to the UI.
+origin and blocks pop-ups. Its only application command is `save_export`,
+scoped to the main window.
+
+Closing the Mac window with Command-W or the red close button hides it.
+The mounted editor can finish pending writes. When the Dock requests a
+reopen with no visible windows, Writer shows and focuses the same window.
+Command-Q retains its standard application quit behaviour.
+
+The shared editor produces the ZIP or BibTeX bytes. Browsers download them.
+On macOS, the native Save panel chooses the destination. The command accepts
+a suggested filename with a `.zip` or `.bib` extension and rejects paths.
+It writes a temporary file beside the selection and replaces the destination
+only after a successful write and flush. Cancelling leaves the draft and
+local snapshot available. A failed save shows a dismissible alert without
+exposing local paths. The Backups screen uses the visible space tag in its
+return link's accessible name and the standard section label contrast.
 
 An empty sync provider list keeps local key loading, journal maintenance and
 editing active. Home omits pairing and Settings omits Device sync and Cloud
 sync. Direct links to either unavailable tab show Editor. The desktop app
 has no web manifest, service worker or automatic browser updates.
 
-*Covered by* `localStartup.test.tsx`, `desktop/tests/startup.spec.ts` and the
-navigation tests in `desktop/src/main.rs`. Follow the Mac verification steps
+*Covered by* `localStartup.test.tsx`, `desktop/tests/startup.spec.ts`,
+`desktop/tests/export.spec.ts` and the Rust tests in `desktop/src/`.
+Follow the Mac verification steps
 before relying on persistence across app launches.
 
 ---
