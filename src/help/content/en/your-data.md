@@ -1,8 +1,11 @@
 # Your data
 
-This app is **local-first**: your writing starts in the browser on your device,
-and the app works offline. Data leaves the device only when you choose an export
-or sync option.
+Your writing starts on this device and you can work offline. In the web app,
+each browser profile has its own library.
+
+The Mac desktop prototype has a separate local library. Opening the same
+project name in the browser does not connect the two copies. Keep a backup
+outside the app. The sync options below apply to the web app.
 
 ## At a glance
 
@@ -25,6 +28,15 @@ Export your writing to take it with you or keep a safe copy. A whole space
 exports as a timestamped **space archive** (.zip); citations export as
 [BibTeX](citations-and-bibliography).
 
+On a Mac, choose **Space Settings → Backups → Snapshot now**, then pick a
+folder in the Save dialogue. Keep the `.zip` extension. If you cancel or the
+file cannot be saved, your draft and the snapshot stay in Writer.
+
+If a save fails, the alert at the bottom left stays visible when you change
+screens. Choose **Dismiss** to close it. To try again, open
+**Space Settings → Backups** and choose **Download** beside the snapshot in **History**.
+A snapshot inside the app is only a local copy. Save a ZIP somewhere safe as well.
+
 A space archive contains two layers: a readable tree of markdown files you can
 open anywhere, and a complete machine-readable copy of every record — docs,
 notes, attachments, annotations, citations, connections, version history, and
@@ -34,7 +46,7 @@ settings — so the archive can be faithfully restored or imported later.
 
 Use a version 3 space archive to restore PDFs and their highlights with your writing.
 
-Bring a space into this browser from a space archive — for example a snapshot
+Bring a space into the Mac app or browser from a space archive, such as a snapshot
 you downloaded, or a folder-sync export from another device. Go to
 **Settings → Export / import**, choose the archive file, and it is imported as
 a **new space** alongside your existing ones. Importing never overwrites

@@ -38,7 +38,7 @@ export const NavShellBrandLink = ({ isSpace, space }: NavShellBrandLinkProps) =>
   }
 
   const label = isSpace
-    ? t('navShell.openSpace', { name: space?.name ?? '' })
+    ? t('navShell.openSpace', { name: space?.name ?? '', tag: badge })
     : t('navShell.home');
 
   return (

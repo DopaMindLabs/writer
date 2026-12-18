@@ -34,7 +34,7 @@ import {
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { setCitationsType } from '@/lib/citations/citationRepository';
 import { cn } from '@/lib/utils';
-import { downloadBlob } from '@/lib/file-download';
+import { useFileDownload } from '@/lib/fileDownloadContext';
 import { appLogger } from '@/lib/appLogger';
 import type { Citation } from '@/db/schema';
 import { TypographyMuted, TypographyP } from '@/components/ui/typography';
@@ -82,6 +82,7 @@ const useImportActions = ({
   fileInputRef,
   setStatus,
 }: ImportActionsDeps) => {
+  const downloadBlob = useFileDownload();
   const { t } = useTranslation('screens');
 
   const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -126,7 +127,7 @@ const useImportActions = ({
     const all = rows.sort((a, b) => a.year - b.year);
     const bib = serializeCitationsToBibtex(all);
     const blob = new Blob([bib], { type: 'application/x-bibtex' });
-    downloadBlob(blob, `${spaceName ?? 'space'}-citations.bib`);
+    await downloadBlob(blob, `${spaceName ?? 'space'}-citations.bib`);
   };
 
   return { handleFile, handleExport };
