@@ -33,6 +33,10 @@ describe('filePdfToBrainSpace', () => {
       at: { l: 120, t: 60 },
     });
     expect(note.kind).toBe(NoteKind.Pdf);
+    expect(note.accessScopeId).toBe('s1');
+    expect(note.createdBy).toBeTruthy();
+    expect(note.updatedBy).toBe(note.createdBy);
+    expect(note.mutationId).toBeTruthy();
     expect(note.mediaId).toBe('m1');
     expect(note.l).toBe(120);
     expect(note.t).toBe(60);

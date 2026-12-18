@@ -3,9 +3,27 @@ import { describe, it, expect } from 'vitest';
 import { db } from './db';
 import type { DocUpdate } from './schema';
 import { EMPTY_LEXICAL_JSON } from '@/lib/docs/emptyBody';
+import { sampleMetadata } from '@/test/fixtures';
 
 describe('LoremDB schema', () => {
-  it('declares the current schema version', () => {
+  it('keys scope-move receipts by the explicit request id', async () => {
+    expect(db.syncScopeRebindings.schema.primKey.keyPath).toBe('requestId');
+    const receipt = { requestId: 'scope-move', sourceScopeId: 'a',
+      destinationScopeId: 'b', operationIds: [] };
+    await db.syncScopeRebindings.add(receipt);
+    expect(await db.syncScopeRebindings.get('scope-move')).toEqual(receipt);
+    await expect(db.syncScopeRebindings.add(receipt)).rejects.toThrow(/ConstraintError/);
+  });
+  it('keeps pending history by operation id, findable by entity', async () => {
+    expect(db.syncPendingHistory.schema.primKey.keyPath).toBe('operationId');
+    expect(db.syncPendingHistory.schema.idxByName['[entityTable+entityId]']).toBeDefined();
+  });
+
+  it('declares a single schema version', () => {
+    // Writer is pre-release, so every table lives in one declaration rather
+    // than behind a historical version. Dexie bumps the underlying IndexedDB
+    // counter itself when the physical schema changes, so a database created
+    // before a table was added still opens and keeps its rows.
     expect(db.verno).toBe(1);
   });
 
@@ -31,8 +49,20 @@ describe('LoremDB schema', () => {
         'sections',
         'settings',
         'spaces',
+        'syncAttachmentChunks',
+        'syncInbox',
+        'syncOperations',
+        'syncProviderBindings',
+        'syncPendingHistory',
+        'syncScopeRebindings',
+        'syncSourceFrames',
+        'syncTombstones',
         'syncs',
         'syncConfigs',
+        'trustedDevices',
+        'writerNotebookAssets',
+        'writerNotebookPages',
+        'writerNotebooks',
       ].sort(),
     );
   });
@@ -74,16 +104,16 @@ describe('LoremDB schema', () => {
 
   it('supports the compound indexes callers rely on', async () => {
     await db.docs.bulkPut([
-      { id: 'd1', spaceId: 's1', sectionId: 'sec1', name: 'A', body: EMPTY_LEXICAL_JSON, meta: { wordCount: 0 }, updatedAt: 1 },
-      { id: 'd2', spaceId: 's1', sectionId: 'sec2', name: 'B', body: EMPTY_LEXICAL_JSON, meta: { wordCount: 0 }, updatedAt: 2 },
+      { ...sampleMetadata(), id: 'd1', spaceId: 's1', sectionId: 'sec1', name: 'A', body: EMPTY_LEXICAL_JSON, meta: { wordCount: 0 }, updatedAt: 1 },
+      { ...sampleMetadata(), id: 'd2', spaceId: 's1', sectionId: 'sec2', name: 'B', body: EMPTY_LEXICAL_JSON, meta: { wordCount: 0 }, updatedAt: 2 },
     ]);
     expect(
       await db.docs.where('[spaceId+sectionId]').equals(['s1', 'sec1']).count(),
     ).toBe(1);
 
     await db.citations.bulkPut([
-      { id: 'c-old', spaceId: 's1', key: 'old', authors: 'B', title: 'U', year: 1995, type: 'misc', useCount: 0 },
-      { id: 'c-new', spaceId: 's1', key: 'new', authors: 'A', title: 'T', year: 2020, type: 'misc', useCount: 0 },
+      { ...sampleMetadata(), id: 'c-old', spaceId: 's1', key: 'old', authors: 'B', title: 'U', year: 1995, type: 'misc', useCount: 0 },
+      { ...sampleMetadata(), id: 'c-new', spaceId: 's1', key: 'new', authors: 'A', title: 'T', year: 2020, type: 'misc', useCount: 0 },
     ]);
     const ordered = await db.citations
       .where('[spaceId+year]')

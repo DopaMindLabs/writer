@@ -1,3 +1,7 @@
+import {
+  currentPrincipal,
+  touchedEntityMetadata,
+} from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { db } from '@/db/db';
 import { newId } from '@/lib/ids';
 import { invariant } from '@/lib/invariant';
@@ -84,6 +88,7 @@ export const listMediaBySpace = async (
  */
 export const deleteMediaCascade = async (mediaId: string): Promise<void> => {
   invariant(mediaId.length > 0, 'deleteMediaCascade: mediaId required');
+  const principal = await currentPrincipal();
   await db.transaction('rw', db.media, db.notes, db.pdfAnnotations, async () => {
     const item = await db.media.get(mediaId);
     await db.media.delete(mediaId);
@@ -95,7 +100,10 @@ export const deleteMediaCascade = async (mediaId: string): Promise<void> => {
       // note is decrypted on read and re-sealed on write.
       const notes = await db.notes.where('spaceId').equals(item.spaceId).toArray();
       const detached = notes.filter((note) => note.mediaId === mediaId);
-      for (const note of detached) delete note.mediaId;
+      for (const note of detached) {
+        delete note.mediaId;
+        Object.assign(note, touchedEntityMetadata(note, principal));
+      }
       if (detached.length > 0) await db.notes.bulkPut(detached);
     }
   });

@@ -5,8 +5,8 @@
   "sidebar": {
     "landmarkLabel": "Пространство",
     "navLabel": "Документи",
-    "shared": "СПОДЕЛЕНО",
-    "private": "ЛИЧНО · ЛОКАЛНО",
+    "shared": "Споделено",
+    "private": "Лично · Локално",
     "subtitleWithAge": "{{base}} · {{age}}",
     "ageNew": "ново",
     "ageDays": "{{count}}д",
@@ -30,10 +30,10 @@
     "theme": "Тема",
     "exitFocus": "Излез от режим на фокус",
     "enterFocus": "Влез в режим на фокус",
-    "normal": "НОРМАЛЕН",
-    "focus": "ФОКУС",
-    "focusTitleNormal": "Нормален (⌘\\)",
-    "focusTitleFocus": "Фокус (⌘\\)",
+    "normal": "Нормален",
+    "focus": "Фокус",
+    "focusTitleNormal": "Нормален ({{shortcut}})",
+    "focusTitleFocus": "Фокус ({{shortcut}})",
     "findInDoc": "Намери в документа",
     "inspector": "Инспектор на документ",
     "themes": {
@@ -84,7 +84,6 @@
     "writingLabel": "Писане",
     "themeLabel": "Тема",
     "focusLabel": "Режим на фокус",
-    "focusHint": "⌘\\",
     "floatingToolbarLabel": "Плаваща лента с инструменти",
     "readingWidthLabel": "Ширина на четене",
     "readingWidthHint": "Мярка за документ",
@@ -102,20 +101,18 @@
       "hcLight": "ВК светла",
       "hcDark": "ВК тъмна"
     },
-    "helpKbd": "⌘?",
     "whatsNew": "Какво е новото",
     "feedback": "Изпрати обратна връзка…",
     "accessibility": "Достъпност",
     "about": "Относно",
     "helpLink": "център за помощ →",
     "fullSettings": "всички настройки →",
-    "fullSettingsKbd": "⌘,",
     "off": "Изкл",
     "on": "Вкл",
     "tourCheckmark": "завършено"
   },
   "spaceMenu": {
-    "thisSpace": "ТОВА ПРОСТРАНСТВО",
+    "thisSpace": "Това Пространство",
     "rename": "Преименувай",
     "settings": "Настройки",
     "backups": "Резервни копия и история",
@@ -129,18 +126,18 @@
     "expand": "Разшири инспектора",
     "collapse": "Свий инспектора",
     "tabs": {
-      "outline": "СТРУКТУРА",
-      "info": "ИНФО",
-      "history": "ИСТОРИЯ",
-      "actions": "ДЕЙСТВИЯ"
+      "outline": "Структура",
+      "info": "Инфо",
+      "history": "История",
+      "actions": "Действия"
     },
     "outline": {
-      "title": "СТРУКТУРА",
-      "sectionSummary": "{{count}} СЕКЦИИ",
+      "title": "Структура",
+      "sectionSummary": "{{count}} секции",
       "empty": "Все още няма заглавия. Добавете заглавия към документа, за да изградите неговото съдържание."
     },
     "info": {
-      "title": "ИНФО",
+      "title": "Инфо",
       "words": "Думи",
       "characters": "Знаци",
       "updated": "Обновено",
@@ -165,8 +162,8 @@
       "unlock": "Отключи за редактиране"
     },
     "history": {
-      "title": "ВЕРСИИ",
-      "now": "СЕГА",
+      "title": "Версии",
+      "now": "Сега",
       "full": "пълна история на версии →",
       "empty": "Все още няма версии. Версиите се запазват автоматично, докато пишеш.",
       "summary": "{{count}} версия",
@@ -186,11 +183,10 @@
       "ageDays": "преди {{count}}д"
     },
     "actions": {
-      "label": "ДЕЙСТВИЯ ДОКУМЕНТ",
+      "label": "Действия Документ",
       "rename": "Преименувай",
       "move": "Премести в секция…",
       "export": "Експортирай този документ…",
-      "exportKbd": "⌘E",
       "print": "Печат…",
       "wordCount": "Статистика на броя думи",
       "trash": "Премести в кошчето"

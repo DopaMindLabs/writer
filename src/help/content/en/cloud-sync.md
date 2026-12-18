@@ -1,11 +1,15 @@
 # Cloud sync
 
 Cloud sync keeps one account's writing in step across your devices, **end-to-end
-encrypted**. Your passphrase never leaves your device, and the server only ever
-holds scrambled data.
+encrypted**. Writer encrypts your writing and other content on your device before
+upload. The sync service stores that encrypted content alongside the routing and
+indexing metadata it needs to synchronise it. Your passphrase stays on your device.
 
-Sync is not instant. On a healthy network an idle device usually catches up in
-about **1–2 seconds**. This is not live, cursor-by-cursor collaboration.
+On a healthy network, an idle device usually catches up in about **1–2
+seconds**. For live editing within one browser, use multiple tabs.
+
+For direct sync on the same local network with no account and no server, see
+[Pairing two devices](pairing-devices).
 
 ## At a glance
 
@@ -14,9 +18,15 @@ about **1–2 seconds**. This is not live, cursor-by-cursor collaboration.
 - The **Sync** row shows health; **Up to date** means everything is in step.
 - Keep your **recovery code** — it is the only way back if every device forgets the passphrase.
 
+The **Keep sync history for** setting applies to older changes. You can still
+open your current writing on a new device even if you last edited it more
+than a year ago. Cloud sync also remembers deletions when you remove a paired device.
+
 ## Set up your first device
 
-Do this once, on the device that already has your writing.
+Do this once, on the device that already has your writing. If you have paired
+devices, set up a passphrase before signing in. Writer protects the key you
+already use for pairing, so your existing writing stays readable.
 
 1. Open **Settings → Cloud sync (beta)**.
 2. Select **Set up encryption**.
@@ -71,12 +81,11 @@ synced. The device you are using is marked **This device**. One marked
 To free a slot:
 
 - **On the device you are using**, select **Sign out**.
-- **On any other device**, select **Remove**, then confirm.
+- **On any other device**, select **Free slot**, then confirm.
 
-**Remove** frees the slot straight away, so a new device can take it. If the
-device you removed is still signed in somewhere, it stops holding a slot and is
-asked to sign out — it will not quietly take another. Its writing stays on it, and
-nothing is deleted from your account.
+The slot is free straight away, so a new device can take it. That device is
+asked to sign out, but it keeps syncing until it does. Its writing stays on it,
+and nothing is deleted from your account.
 
 ## Check that sync is healthy
 
@@ -123,6 +132,21 @@ Use this when you no longer have the passphrase but still have the recovery code
 4. Enter your recovery code.
 5. Set a new passphrase when prompted.
 
+## When another device locked your notes
+
+Choose **Unlock now** and enter the passphrase you used on the other device.
+If you have the recovery code, try [recovering your account](#recover-an-account)
+before erasing anything.
+
+If you have lost both, choose **I don't have that passphrase**. Only type
+**ERASE** and choose **Erase the account's copy** if you are ready to lose
+the encrypted notes and attachments in that account. This cannot be undone.
+The change reaches the cloud when this device syncs. Writer keeps the writing
+you can open on this device. Other devices may still have local copies and backups.
+
+If Writer cannot complete the reset, check the account you signed in to.
+You can try again or go back to unlock your notes.
+
 ## Forget encryption on a device
 
 Use this to remove the key from one browser — for example a shared computer.
@@ -139,6 +163,7 @@ Your synced data and your other devices are unaffected.
 
 ## Related
 
+- [Pairing two devices](pairing-devices) — direct sync with no account and no server.
 - [Your data](your-data) — local storage, export, import, and backups.
-- [Your account](your-account) — display name and presence for collaboration.
+- [Your profile](your-profile) — display name and presence for collaboration.
 - [Working in multiple tabs](working-in-multiple-tabs) — live editing across tabs on one device.

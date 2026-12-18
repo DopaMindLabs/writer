@@ -2,7 +2,12 @@ import userEvent from '@testing-library/user-event';
 import { fireEvent, renderAtRoute, screen, waitFor } from '@/test/test-utils';
 import { db } from '@/db/db';
 import { useUI } from '@/store/ui';
-import { sampleDoc, sampleNote, sampleSpace } from '@/test/fixtures';
+import {
+  sampleDoc,
+  sampleMetadata,
+  sampleNote,
+  sampleSpace,
+} from '@/test/fixtures';
 import { samplePdf } from '@/test/mediaFixture';
 import { NoteKind, NoteState, type Note } from '@/db/schema';
 import {
@@ -72,18 +77,20 @@ afterEach(() => {
 
 describe('BrainSpaceNote', () => {
   describe('rendering', () => {
-    it('should render the note body content', () => {
+    it('shows the note body, title placeholder and labelled controls', () => {
       renderNote();
       expect(screen.getByTestId(`brain-note-${sampleNote.id}-body`)).toHaveTextContent(
         'Hello',
       );
-    });
-
-    it('should render the "+ title" placeholder button when the note has no title', () => {
-      renderNote();
       expect(
         screen.getByTestId(`brain-note-${sampleNote.id}-add-title`),
       ).toHaveTextContent('+ title');
+      expect(
+        screen.getByTestId(`brain-note-${sampleNote.id}-open-details`),
+      ).toHaveAttribute('aria-label', 'Open details');
+      expect(
+        screen.getByTestId(`brain-note-${sampleNote.id}-resize-handle`),
+      ).toHaveAttribute('aria-label', 'Resize note');
     });
 
     it('should render the existing title when one is set', () => {
@@ -91,20 +98,6 @@ describe('BrainSpaceNote', () => {
       expect(
         screen.getByTestId(`brain-note-${sampleNote.id}-title`),
       ).toHaveTextContent('A title');
-    });
-
-    it('should render the open-details icon button', () => {
-      renderNote();
-      expect(
-        screen.getByTestId(`brain-note-${sampleNote.id}-open-details`),
-      ).toHaveAttribute('aria-label', 'Open details');
-    });
-
-    it('should render the resize handle with the Resize note aria-label', () => {
-      renderNote();
-      expect(
-        screen.getByTestId(`brain-note-${sampleNote.id}-resize-handle`),
-      ).toHaveAttribute('aria-label', 'Resize note');
     });
   });
 
@@ -235,22 +228,17 @@ describe('BrainSpaceNote', () => {
   });
 
   describe('detail drawer', () => {
-    it('should open the detail drawer when the ↗ icon is clicked', async () => {
-      const user = userEvent.setup();
-      renderNote();
-      expect(useUI.getState().detailNoteId).toBeNull();
-      await user.click(
-        screen.getByTestId(`brain-note-${sampleNote.id}-open-details`),
-      );
-      expect(useUI.getState().detailNoteId).toBe(sampleNote.id);
-    });
-
-    it('should not open the detail drawer on a plain surface click', async () => {
+    it('opens details only from the icon when clicking an untitled note', async () => {
       const user = userEvent.setup();
       renderNote();
       expect(useUI.getState().detailNoteId).toBeNull();
       await user.click(screen.getByTestId(`brain-note-${sampleNote.id}-body`));
       expect(useUI.getState().detailNoteId).toBeNull();
+
+      await user.click(
+        screen.getByTestId(`brain-note-${sampleNote.id}-open-details`),
+      );
+      expect(useUI.getState().detailNoteId).toBe(sampleNote.id);
     });
   });
 
@@ -272,22 +260,7 @@ describe('BrainSpaceNote', () => {
       });
     });
 
-    it('should close the context menu when Escape is pressed', async () => {
-      await db.notes.put(sampleNote);
-      renderNote();
-      fireEvent.contextMenu(
-        screen.getByTestId(`brain-note-${sampleNote.id}-body`),
-      );
-      await screen.findByTestId('brain-note-context-menu-delete');
-      fireEvent.keyDown(document, { key: 'Escape' });
-      await waitFor(() => {
-        expect(
-          screen.queryByTestId('brain-note-context-menu-delete'),
-        ).not.toBeInTheDocument();
-      });
-    });
-
-    it('should keep the context menu open when a non-Escape key is pressed', async () => {
+    it('ignores ordinary keys and dismisses the menu on Escape', async () => {
       await db.notes.put(sampleNote);
       renderNote();
       fireEvent.contextMenu(
@@ -298,9 +271,16 @@ describe('BrainSpaceNote', () => {
       expect(
         screen.queryByTestId('brain-note-context-menu-delete'),
       ).toBeInTheDocument();
+
+      fireEvent.keyDown(document, { key: 'Escape' });
+      await waitFor(() => {
+        expect(
+          screen.queryByTestId('brain-note-context-menu-delete'),
+        ).not.toBeInTheDocument();
+      });
     });
 
-    it('should keep the context menu open when a pointerdown happens inside the menu itself', async () => {
+    it('keeps the menu open for inside clicks and dismisses it on outside clicks', async () => {
       await db.notes.put(sampleNote);
       renderNote();
       fireEvent.contextMenu(
@@ -310,18 +290,7 @@ describe('BrainSpaceNote', () => {
         'brain-note-context-menu-delete',
       );
       fireEvent.pointerDown(menuItem);
-      expect(
-        screen.queryByTestId('brain-note-context-menu-delete'),
-      ).toBeInTheDocument();
-    });
-
-    it('should close the context menu when clicking outside it', async () => {
-      await db.notes.put(sampleNote);
-      renderNote();
-      fireEvent.contextMenu(
-        screen.getByTestId(`brain-note-${sampleNote.id}-body`),
-      );
-      await screen.findByTestId('brain-note-context-menu-delete');
+      expect(menuItem).toBeInTheDocument();
       fireEvent.pointerDown(document.body);
       await waitFor(() => {
         expect(
@@ -332,15 +301,6 @@ describe('BrainSpaceNote', () => {
   });
 
   describe('doc link', () => {
-    it('should render the doc-link icon when linkedDocId is set', async () => {
-      await db.docs.put(sampleDoc);
-      const linked = { ...sampleNote, linkedDocId: sampleDoc.id };
-      renderNote(linked);
-      expect(
-        screen.getByTestId(`brain-note-${linked.id}-doc-link`),
-      ).toHaveAttribute('aria-label', 'Open linked document');
-    });
-
     it('should not trigger onPick when the doc-link icon is clicked', async () => {
       const user = userEvent.setup();
       const onPick = vi.fn();
@@ -366,12 +326,14 @@ describe('BrainSpaceNote', () => {
       expect(screen.queryByRole('button', { name: 'Open linked PDF' })).not.toBeInTheDocument();
     });
 
-    it('should navigate to the linked doc via useNavigate when the doc-link button is clicked', async () => {
+    it('opens the linked document from its labelled button', async () => {
       await db.docs.put(sampleDoc);
       const linked = { ...sampleNote, linkedDocId: sampleDoc.id };
       const user = userEvent.setup();
       renderNote(linked);
-      await user.click(screen.getByTestId(`brain-note-${linked.id}-doc-link`));
+      const link = screen.getByTestId(`brain-note-${linked.id}-doc-link`);
+      expect(link).toHaveAttribute('aria-label', 'Open linked document');
+      await user.click(link);
       expect(navigateSpy).toHaveBeenCalledWith(
         `/s/${sampleSpace.id}/d/${sampleDoc.id}`,
       );
@@ -614,6 +576,7 @@ describe('BrainSpaceNote', () => {
 
     const seedAttachment = async (id: string, noteId = sampleNote.id) => {
       await db.noteAttachments.put({
+        ...sampleMetadata(),
         id,
         noteId,
         spaceId: sampleSpace.id,
@@ -634,6 +597,7 @@ describe('BrainSpaceNote', () => {
           pending={false}
           attachments={[
             {
+              ...sampleMetadata(),
               id: 'prop1',
               noteId: sampleNote.id,
               spaceId: sampleSpace.id,
@@ -718,6 +682,7 @@ describe('BrainSpaceNote', () => {
   describe('full-size viewer', () => {
     const seedAttachment = async (id: string, noteId = sampleNote.id) => {
       await db.noteAttachments.put({
+        ...sampleMetadata(),
         id,
         noteId,
         spaceId: sampleSpace.id,
@@ -755,6 +720,7 @@ describe('BrainSpaceNote', () => {
 
     const seedAttachment = async (id: string) => {
       await db.noteAttachments.put({
+        ...sampleMetadata(),
         id,
         noteId: imageNote.id,
         spaceId: sampleSpace.id,

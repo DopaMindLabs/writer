@@ -12,6 +12,16 @@ Cloud sync replicates a space's content across a user's devices through
 client before it leaves the device**. The server stores ciphertext; it never receives
 plaintext note or document bodies.
 
+Since the operation-frame cutover (Writer Sync foundation, Stage 1), what the addon
+replicates is the **`syncOperations` journal** — immutable, already-encrypted operation
+frames shared by every provider — plus the `cloudCrypto` escrow, the encrypted
+`accountDeviceIdentities` registry (§6.6) and its own control tables. The ten materialised content tables are device-local projections; inbound
+frames materialise through the shared inbox path
+(`src/lib/writerSync/materialisation/frameIngestion.ts`), so the same operation
+arriving through Dexie Cloud and any second provider applies exactly once. Dexie Cloud
+is one `SyncProvider` behind `src/lib/cloud/dexieCloudProvider.ts`; realm and member
+concepts never leave that adapter.
+
 The feature is inert unless **both** activation gates are on:
 
 1. **Build gate** — `VITE_DEXIE_CLOUD_URL` must be a valid `https://` URL
@@ -37,7 +47,7 @@ but never erases local content. (Verified empirically — see the toggle test in
 ## 2. Key model
 
 ```
-32-byte master secret  (CSPRNG, never persisted in the clear, never leaves the device)
+32-byte root secret  (CSPRNG, never persisted in the clear, never leaves the device)
       │
       ├── HKDF-SHA-256  (info "lipsum-content-v1")  ──▶  AES-256-GCM content key
       │                                                  (non-extractable CryptoKey,
@@ -60,7 +70,7 @@ but never erases local content. (Verified empirically — see the toggle test in
   fingerprint iff they hold the same master, and it never runs backwards to the secret —
   so it rides on the escrow and the device ring and is compared in the clear to tell
   whether a device's key is the account's (see §5.1).
-- **Escrow** (`EscrowRecord`, `src/lib/cloud/crypto/keys.ts`) — the master secret wrapped
+- **Escrow** (`EscrowRecord`, `src/lib/cloud/crypto/keys.ts`) — the root secret wrapped
   under a passphrase-derived KEK (PBKDF2-SHA-512, iteration count calibrated to ~1 s on
   the setup device, floored at 800 000). At setup it is **held on the device** (the
   never-synced keystore), not written to `cloudCrypto`; reconciliation publishes it as the
@@ -74,7 +84,7 @@ but never erases local content. (Verified empirically — see the toggle test in
   shared across every account in the database: the first account would claim it and every
   other account's escrow would be silently rejected server-side, never reaching that
   account's other devices.
-- **Recovery code** (`src/lib/cloud/crypto/recoveryCode.ts`) — the raw master secret plus
+- **Recovery code** (`src/lib/cloud/crypto/recoveryCode.ts`) — the raw root secret plus
   a checksum byte, rendered in Crockford base32, grouped into 8-character blocks. Shown
   **exactly once** at setup and never stored. It is the only way back if every device
   forgets the passphrase.
@@ -100,13 +110,21 @@ queryable) and moves **every other top-level field** into one `$lipsumCipher` en
 (`src/lib/cloud/crypto/envelope.ts`):
 
 ```
-CipherEnvelope { v: 1, epoch, iv: base64 string, data: base64 string }
+CipherEnvelopeV2 {
+  v: 2, keyId, epoch, accessScopeId,
+  algorithm: 'AES-256-GCM', iv: base64 string, data: base64 string
+}
 ```
 
 - **Algorithm** — AES-256-GCM, a fresh 12-byte random IV per seal.
-- **AAD (row binding)** — `lipsum:1:<epoch>:<table>:<primaryKey>`. Because the table,
-  primary key and epoch are authenticated, a ciphertext moved to another row or table
-  fails authentication (`EnvelopeIntegrityError`) instead of silently decrypting.
+- **AAD (scope and row binding)** —
+  `lipsum:2:<keyId>:<epoch>:<accessScopeId>:<table>:<primaryKey>`. Because the key id,
+  epoch, access scope, table and primary key are all authenticated, a ciphertext moved
+  to another row or table — or a row whose plaintext `accessScopeId` was restamped
+  without re-encrypting — fails authentication (`EnvelopeIntegrityError`) instead of
+  silently decrypting. Changing a row's scope therefore requires decrypting under the
+  old context and re-encrypting under the new one, by design. There is no v1 dual-read:
+  the project is greenfield and pre-v2 beta data is reset, never migrated.
 - **Payload** — the secret fields are JSON-serialised with a tagged encoding so
   `Uint8Array` and `Blob` values round-trip; function values are rejected.
 - **Inline base64, never binary** — `iv` and `data` are base64 **strings**, not
@@ -125,10 +143,20 @@ CipherEnvelope { v: 1, epoch, iv: base64 string, data: base64 string }
 Which fields stay plaintext is derived from the single schema source of truth
 (`src/db/stores.ts`) by `src/lib/cloud/crypto/tableRules.ts`: a field is plaintext iff it
 is the primary key, an index (including compound-index members), a cloud-reserved field
-(`realmId`, `owner`) or the envelope itself. Everything else is sealed.
+(`realmId`, `owner`), provider-neutral routing metadata (`accessScopeId`, `mutationId`,
+`logicalUpdatedAt` — a provider must route, deduplicate and order without a content key)
+or the envelope itself. Everything else is sealed — including the `createdBy`/`updatedBy`
+attribution, which names a person and never travels in the clear.
 
-**Encrypted tables** (`SYNCED_TABLES`): `spaces`, `sections`, `docs`, `notes`,
-`noteAttachments`, `annotations`, `citations`, `connections`, `revisions`, `palettes`.
+**Encrypted tables** derive from the authoritative table policy
+(`src/lib/writerSync/writerTablePolicy.ts`, row-envelope classification): the ten
+journalled content tables — `spaces`, `sections`, `docs`, `notes`, `noteAttachments`,
+`annotations`, `citations`, `connections`, `revisions`, `palettes` — plus the
+`accountDeviceIdentities` control table (§6.6). Encryption coverage and the content
+lifecycle are deliberately separate sets (`ROW_ENVELOPE_TABLES` vs `CONTENT_TABLES` in
+`src/lib/cloud/crypto/tableRules.ts`): the registry is sealed like content but is
+**not** content — it is never adopted, erased or re-sealed by setup, and it replicates
+directly instead of through the operation journal.
 
 ## 4. The encryption middleware
 
@@ -136,9 +164,17 @@ is the primary key, an index (including compound-index members), a cloud-reserve
 addon (`level: 10`) so the addon — and therefore the sync push queue — only ever sees
 ciphertext. Writes are sealed before they reach the sync queue; reads are opened after.
 
-- **Key source** — a synchronous `KeyProvider` (`deviceKeyProvider`). `null` means "no
-  key yet": the middleware then passes rows through untouched, so the app keeps working
-  before setup and the sync engine ships ciphertext verbatim.
+- **Key source** — a provider-neutral `ScopeKeyResolver`
+  (`src/lib/writerSync/crypto/keyResolver.ts`, implemented by `deviceKeyProvider`).
+  Every row operation resolves key material with its full context — access scope,
+  table, primary key, read/write — so per-scope keys are a resolver change, never
+  another middleware change. Stage 1 resolves every scope to the one account content
+  key. `null` for a context means "no key": the middleware passes plaintext rows
+  through untouched (the app keeps working before setup) and hides sealed rows
+  (`hasAnyKey()` gates a synchronous keyless fast path, which must never detour
+  through `Dexie.waitFor` — that would commit a nested transaction prematurely).
+- **Encryption is provider-independent** — `buildDb` installs the middleware on the
+  plain local database too: a P2P-only Writer is never a plaintext local database.
 - **Async crypto inside transactions** — WebCrypto is asynchronous, but Dexie commits a
   transaction the moment control returns to the event loop on a non-Dexie promise. Every
   seal/open is wrapped in `Dexie.waitFor`, which keeps the surrounding transaction alive
@@ -182,6 +218,85 @@ write middleware seals them and the addon queues them for the initial push. It r
 plaintext rows through the unwrapped cursor and re-writes them with `bulkPut` (which the
 middleware seals) rather than `.modify()`, whose change-detection would skip a no-op
 rewrite.
+
+Since the cutover it does double duty: a keyless write journals no frame (there is no key
+to seal a payload with), so the same re-put is what **backfills the operation journal** for
+everything written before setup. Nothing else is needed to make pre-setup writing
+replicable.
+
+### 4.1 The operation journal middleware (outbound chokepoint)
+
+`createOperationJournalMiddleware`
+(`src/lib/writerSync/materialisation/operationJournalMiddleware.ts`) sits at DBCore level
+20, above the row-encryption middleware. Every add, put and delete on a journalled content
+table emits its encrypted `EncryptedSyncFrame` into `syncOperations` inside the same
+transaction as the domain write, so a write can never be separated from its frame and no
+call site can forget to journal one — outbound coverage holds by construction rather than
+by discipline.
+
+Ordering inside it is load-bearing, and for two independent reasons:
+
+- **Zone.** Dexie tracks the live transaction in its own promise zone. An `await` on a
+  native promise (every Web Crypto call) leaves that zone, and the addon's hooks middleware
+  below then reads an undefined current transaction. Only `Dexie.waitFor` results and
+  Dexie's own promises may be awaited between DBCore calls.
+- **Keep-alive.** `Dexie.waitFor` spins a keep-alive request only while it is the
+  *outermost* wait. The encryption middleware below opens its own wait when it seals a row,
+  so crypto run *after* delegating downward would sit outside any keep-alive and the
+  transaction could commit underneath it.
+
+Both push the same way: **all framing happens before the mutation is delegated down**, and
+afterwards only IndexedDB requests remain. A delete carries no payload, so its hash is the
+precomputed `EMPTY_PAYLOAD_HASH` and delete framing is fully synchronous.
+
+Four write classes are deliberately **not** journalled: materialisation of inbound frames
+(its transaction pairs a content table with `syncInbox`, which is the signal), keyless
+writes (backfilled by the re-seal above), the addon's own sync-applied and blob-plumbing
+transactions, and `deleteRange` — `Table.clear()` is a local reset, never a synced deletion.
+
+### 4.2 Realms bind frames, not rows
+
+A realm is Dexie's access-control boundary and stays inside the adapter. Because the
+materialised tables are now device-local, a scope transition
+(`src/lib/cloud/spaceRealm.ts`) stamps the scope's **enqueued frames** and records the
+binding in `syncProviderBindings`; that binding is what `resolveBinding` answers from, and
+no domain row carries `realmId` any more. Stamping a frame never touches its ciphertext —
+the realm is provider routing, not content.
+
+If an operation's **access scope** itself changes, relabelling is not enough: the
+scope is bound into the frame's AAD. `rescopeFrames`
+(`src/lib/writerSyncIntegration/materialisation/rescopeFrames.ts`) moves the source
+scope's current saved rows and retained deletions. It never rebuilds content from
+surviving journal history, because compaction may leave an old edit after dropping
+its successor. Current rows remain movable without their original frames; current
+tombstones require their retained signed delete frames. State already in another
+scope is excluded even after the move's frames have been compacted.
+
+A current row is withdrawn from the source by a signed delete, then put in the
+destination under a new operation id at a later logical time, with matching scope
+and mutation metadata inside its encrypted payload; a device that reads only the
+source scope removes it instead of keeping a copy whose next edit would move it
+back. A retained deletion gets one fresh delete in the destination. The moving
+device signs the new frames; attachment chunks are resealed for the destination, replacing the
+source ciphertext, and the retained source put settles as superseded without it
+(see `sync-frame-protocol.md` §11). Both keys must
+be available before reading state, and a row stored in the source scope that the
+middleware could not open blocks the move, even when a key resolves for it. A move
+prepares one entity at a time and refuses, before reading any content, to carry more
+than 100 MiB of attachments in total. Retained source and related history must pass
+hash, table-policy, signature and clock checks. Unapplied operations that might
+supersede current state block the move until materialisation has considered them.
+
+Callers provide a stable `requestId`. The local-only `syncScopeRebindings` table
+records that request, its scopes and new operation ids. Retries return zero,
+including after compaction or a later move back; new moves require new request ids.
+Empty moves also record completion. After preparation, one transaction rechecks
+current rows, tombstones, related journal/inbox entries, trust records and the
+receipt, then commits local state, frames, chunks, inbox records and receipt
+together. A concurrent change raises `ScopeRebindingChangedError`; any write
+failure rolls back the whole batch. Original frames stay unchanged. This is local
+atomicity over accepted state; unseen offline edits and remote delivery remain
+subject to normal sync convergence. The helper currently has no production caller.
 
 ## 5. Cross-device reconciliation (pulled bodies → the CRDT)
 
@@ -314,15 +429,22 @@ The user resolves it from the cloud settings section in one of two ways:
   unwrapped, the device adopts that key, its own rows are re-sealed under it, and the master
   is re-wrapped under the passphrase kept going forward. Old data and new both decrypt; one
   passphrase remains.
-- **Erase** (escape hatch, when that passphrase is lost) — drop the account rows this device
-  cannot read (their deletions sync away), keep the notes it wrote itself, and publish this
-  device's escrow as the account's. Because this is **irreversible**, it is a deliberate
-  two-step gesture: the erase step carries an explicit "this can't be undone" warning and its
-  destructive button is armed only once the user types a confirmation word (`ERASE`), mirroring
-  the type-the-name gesture that guards deleting a space. It is safe against a stolen device or
-  a hostile client — a delete only replicates for a realm the authenticated identity is already
-  authorised to write, so the hatch can only erase content the signed-in user already owns; it
-  is lost-passphrase recovery for your own account, not a way to overwrite someone else's.
+- **Erase** is irreversible. Only after a warning and a typed `ERASE` does Writer
+  verify the signed-in account, the pending escrow and the device key. One transaction
+  replaces the account escrow and queues deletion of the retired key's `syncOperations`
+  and `syncAttachmentChunks`. Both stores index the public key fingerprint. This also
+  covers unopened operations and chunks whose frames were compacted. Writer removes local
+  projections and pending history sealed with that key, preserving replay receipts and
+  the device's own writing. A missing replacement or a failed transaction leaves the
+  conflict open. A stale flag with neither escrow clears without deleting anything.
+  The changes reach other devices through normal sync. Local copies and backups can survive.
+
+To verify reset in a disposable account, sync a note and image from the first profile.
+Create a different key in a second profile and sign in to that account. Confirm erase on
+the second profile and wait for both profiles to finish syncing. Verify in both databases
+that the old key has no operations or attachment chunks and that the second profile's
+writing remains. Check the replacement passphrase in a fresh profile. Use synthetic
+writing and a dedicated account for this destructive check.
 
 The three-way loss — account passphrase forgotten **and** recovery code lost — ends only in
 the erase path. There is no fourth option by design: the server never holds a readable key.
@@ -384,6 +506,26 @@ a shared machine must clear the device, and content heals from the row body anyw
 
 ## 6. Device keystore (deviation from the original plan)
 
+### 6.1 Device key vault (pairing-capable root retention)
+
+Alongside the derived ring, the device retains the **root secret** in a vault
+(`src/lib/cloud/crypto/deviceKeyVault.ts`, contract in
+`src/lib/writerSync/crypto/keyVault.types.ts`): the root is AES-GCM-wrapped under a
+non-extractable device wrapping key in a dedicated never-synced database
+(`lipsum-device-vault`), bound to both the local principal and a minted device id. The
+raw root exists only transiently inside vault operations and never crosses the public
+API. Setup, unlock, recovery and account-key adoption store it at the moments the root
+is legitimately in memory; `forgetThisDevice()` erases the vault record.
+`wrapRootSecretForPairing()` re-wraps the root under an ephemeral ECDH (P-256) derived
+AES-GCM key for a pairing peer — which is what lets Stage 2A QR pairing deliver the key
+to a new device with no passphrase or recovery code, and `deriveScopeKey()` is the seam
+through which per-scope keys later arrive.
+
+When pairing supplies a root, the device marks the ring as awaiting a cloud
+passphrase. Setup uses the vault to wrap that same root and record its current
+epoch. This preserves existing ciphertext and lets the recovery code reopen it.
+An empty account cannot trigger deletion of a root held through pairing.
+
 The device's derived key ring is persisted in a **dedicated, never-synced Dexie
 database** (`lipsum-cloud-keystore`, `src/lib/cloud/crypto/keyStore.ts`) rather than a
 `cloudKeystore` table inside the main application database. The `CryptoKey`s therefore
@@ -395,7 +537,7 @@ keystore; the escrow and other devices are untouched.
 ## 6.5. Device registry (the four-device beta limit)
 
 The beta allows **four devices per account**, tracked in `cloudDevices` — a table that
-**syncs but is not encrypted** (it sits outside `SYNCED_TABLES`). That is deliberate: a
+**syncs but is not encrypted** (it sits outside `ROW_ENVELOPE_TABLES`). That is deliberate: a
 device that has signed in but holds no key yet must still be able to count the slots and
 learn it is past the cap, and it cannot read a sealed row. A row carries only the addon's
 random per-device client identity — which the server already receives on every sync — and
@@ -468,6 +610,67 @@ guarantees is that it will not silently retake a slot, and that its user is told
 devices racing for the last free slot can transiently both take it. Treat the limit as a
 beta courtesy, and never as a security control.
 
+## 6.6 Account device identity registry (same-account trust without pairing)
+
+Materialisation attributes every operation frame before applying it: a signature must
+verify against an **authenticated identity source** — this device's own key, an active
+QR-paired identity in the local-only `trustedDevices` registry, or a same-account record
+in `accountDeviceIdentities`. Transport is never such a source: "the provider delivered
+it" and "the payload decrypts" prove nothing about authorship, because every device
+sharing the account root can open and author content. Before this registry existed,
+cloud sync between two passphrase-unlocked devices was effectively encrypted backup —
+frames arrived and decrypted but were refused as unattributable unless the devices had
+also QR-paired.
+
+`accountDeviceIdentities` is Writer's own control table, classified once in the table
+policy as `provider-control + row-envelope + account` and outside the operation journal.
+One row per device, keyed `#writer-device:<deviceId>` (the addon's account-private `#`
+form, rewritten per user on the wire): the pseudonymous device id — already present in
+every frame's plaintext routing header — plus the device's **public** signing JWK and an
+authorisation time, all sealed in the row envelope under the account content key. That
+seal is the authorisation proof: only a holder of the account key can produce a record
+the account's devices will read. No name, email, user agent, passphrase, secret or
+private key is ever in the row.
+
+- **Stricter middleware rule (policy-derived, not a table-name check).** A directly
+  replicated encrypted control row crosses the untrusted provider boundary as a row, so
+  the lenient pre-setup plaintext behaviour of journalled content cannot apply: a
+  sync-applied write must already carry `$lipsumCipher` and no secret-class top-level
+  field (anything else is dropped, never sealed locally — sealing provider plaintext
+  would turn injected input into authenticated account data); an app write requires a
+  resolved key for every row; and every read fails closed on an unsealed stored row.
+  Pulled ciphertext still stores verbatim while keyless (sign-in-first keeps working)
+  and becomes readable only once the key arrives.
+- **The reader is a trust boundary.** A record is believed only after derive-and-compare:
+  the store looks up the deterministic id for the claimed device id, re-imports the
+  record's public JWK (validating, never repairing), re-derives the device id from it,
+  and requires the claim, primary key, sealed `deviceId` and derivation to agree.
+- **Publication.** An idempotent registrar (`accountDeviceIdentityRegistrar.ts`) runs on
+  the shared cloud lifecycle signals and publishes this device's record only once its key
+  is proven authoritative: signed in, initial pull complete, ring bound to this account,
+  escrow present, fingerprints equal, no live mismatch. A settled account is a no-write
+  pass (no sync feedback loop); a conflicting record for this id fails closed and is
+  never overwritten.
+- **Verification.** The materialisation verifier resolves **both** sources for a frame's
+  device id and, when both name it, requires the same identity — a disagreement refuses
+  the frame rather than trying keys until one fits. Trust is resolved once per device per
+  ingestion sweep (negatives included) and the memo dies with the sweep, so an identity
+  row that replicates after its operation frame is honoured on the next settled round or
+  key acquisition; no timers exist. An operation whose author is still unknown stays
+  unaccepted in the journal, and each sweep logs the refusal with its operation id — a
+  registry row the provider withholds or deletes therefore shows up as that repeating
+  breadcrumb, not as silent data loss.
+- **P2P stays independent.** Peer ingress verifies against the QR-established registry
+  alone; an account record does not admit a live peer session, account identities are
+  never written into `trustedDevices`, and cloud delivery never advances a paired peer's
+  acknowledgement watermark (acknowledgements drive compaction and belong to the
+  authenticated connection). A device that is both paired and cloud-authorised may
+  receive one operation on both routes; the shared inbox applies it once.
+- **Removal is not revocation.** Removing a cloud device (§6.5) frees a slot and notifies
+  the device; it does not — cannot — revoke key material a device already holds. True
+  exclusion requires account/scope key rotation, which does not exist yet (the HKDF info
+  and epoch are fixed), and the registry must never be presented as key revocation.
+
 ## 7. What the server can and cannot see
 
 | Server **cannot** see | Server **can** see |
@@ -476,6 +679,7 @@ beta courtesy, and never as a security control.
 | Titles, names, note text, annotations | Timestamps (`createdAt`/`updatedAt`) |
 | Citation authors/titles/abstracts | Note **kinds**, citation **keys** and **years** (indexed) |
 | Attachment bytes | Your **email** (sign-in identity) |
+| Account identity **JWKs** and authorisation times (sealed, §6.6) | The registry's pseudonymous device id (already in every frame's routing header) |
 | Any field not a primary key or index | Sync timing and originating IP |
 
 Sign-in is invite-only (server-side allow-list). The at-rest local database is also
@@ -508,7 +712,12 @@ the file holds no secrets.
   up a real offline `dexie-cloud-addon` database and proves: ciphertext at rest (P1),
   **ciphertext in the `$<table>_mutations` sync queue — the go/no-go (P2)**, plaintext
   through the app (P3), IV uniqueness (P4), Blob round-trips (P5), and untouched
-  local-only tables (P6). Envelope, key, recovery-code and setup suites cover the rest.
+  local-only tables (P6). The same spike gates the replicated control rows of §6.6: a
+  keyed registry write queues no plaintext identity material, a sync-applied plaintext
+  identity row is dropped rather than sealed, an unsealed stored row is unreadable on
+  every path, and pulled ciphertext held keyless opens only after unlock. Envelope, key,
+  recovery-code, setup, identity-store, registrar, frame-verifier, ingestion-ordering and
+  peer-ingress suites cover the rest.
   The write-lock **surfaces** (the settings conflict banner and the New-space notice) are driven
   headlessly by the dev/e2e boot params `?cloud-mismatch=1` and `?cloud-keyless=1`
   (`applyDevBootParams` in `src/App.tsx`), which force the respective signal so the UI can be
@@ -519,9 +728,9 @@ the file holds no secrets.
   2. The server's actually-stored bytes — P2's `$<table>_mutations` assertion is the
      strongest client-side proxy.
   3. Invite-list enforcement — server-side configuration.
-  4. First-activation migration of a large *existing* local database into the cloud
-     schema relies on the addon's own reconciliation, which fake-indexeddb does not
-     reproduce faithfully; confirm it in a real browser via the manual protocol.
+  4. First activation keeps the local database name (`nameSuffix: false`) so
+     the paired author and sealed writing stay together. The recovery-code
+     browser test covers this transition. Repeat it with a large project.
   5. Cross-device **editor** reconciliation (§5) — a body edited on device A reaching the
      mounted editor on device B — needs two real synced devices; the unit suite proves the
      detection/resolution logic against simulated databases, not a live pull.
@@ -543,9 +752,13 @@ the file holds no secrets.
 7. Sign in with an invited email (OTP).
 8. Create a doc in A → it appears **decrypted** in B; edit it in B with A's editor open →
    the change reconciles into A's editor (§5), and A keeps a safety revision of its prior
-   local state.
+   local state. A and B must **not** be QR-paired for this step: same-account convergence
+   is carried by the account identity registry (§6.6), and pairing would mask its failure.
 9. Inspect the stored rows via the Dexie Cloud dashboard/REST: every content field must be
-   **absent**, with only `$lipsumCipher` plus ids/indexed fields visible.
+   **absent**, with only `$lipsumCipher` plus ids/indexed fields visible. For
+   `accountDeviceIdentities`, only the `#writer-device:` id, `accessScopeId`, provider
+   metadata and the envelope may be visible — search the raw data for the JWK `x`/`y`
+   values and the `authorisedAt` timestamp; they must not appear in plaintext.
 10. **Wiped-device re-sign-in (the key-conflict path, §5.1).** In browser B clear site data
     (IndexedDB `lipsum` and `lipsum-cloud-keystore`), reactivate via `?cloud-sync=on`, set a
     **new** passphrase, then sign in with the same account. B must detect the mismatch and

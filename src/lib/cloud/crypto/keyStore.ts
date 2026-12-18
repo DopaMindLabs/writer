@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import { invariant } from '@/lib/invariant';
+import type { ScopeKeyContext } from 'writer-sync/crypto';
 import type { CloudKeyRing, EscrowRecord } from './keys';
 import { broadcastKeyRingChange } from './keyRingChannel';
 
@@ -27,6 +28,8 @@ import { broadcastKeyRingChange } from './keyRingChannel';
 export interface DeviceKeyRingRecord {
   accountId: string | null;
   ring: CloudKeyRing;
+  /** A paired root needs a passphrase before it can back a cloud account. */
+  pairingOnly?: boolean;
 }
 
 /** A held-back escrow together with the account it is bound to. */
@@ -48,8 +51,9 @@ class KeystoreDb extends Dexie {
   pendingEscrows!: Table<EscrowRow, string>;
   constructor() {
     super('lipsum-cloud-keystore');
-    this.version(1).stores({ rings: 'id' });
-    this.version(2).stores({ rings: 'id', pendingEscrows: 'id' });
+    // One declared version while Writer is pre-release, matching the app schema
+    // (see the note on `STORES` in `@/db/stores`).
+    this.version(1).stores({ rings: 'id', pendingEscrows: 'id' });
   }
 }
 
@@ -70,7 +74,7 @@ const requireAccountId = (value: unknown, kind: string): string | null => {
 
 /** Map a stored ring row to a validated in-memory record (or `null` if absent). */
 const toRingRecord = (row: KeyRingRow | undefined): DeviceKeyRingRecord | null =>
-  row ? { accountId: requireAccountId(row.accountId, 'ring'), ring: row.ring } : null;
+  row ? { accountId: requireAccountId(row.accountId, 'ring'), ring: row.ring, pairingOnly: row.pairingOnly } : null;
 
 /** Map a stored escrow row to a validated record (or `null` if absent). */
 const toEscrowRecord = (row: EscrowRow | undefined): PendingEscrowRecord | null =>
@@ -91,6 +95,7 @@ interface KeystoreService {
   clearPendingEscrow: () => Promise<void>;
   currentRing: () => CloudKeyRing | null;
   currentAccountId: () => string | null;
+  pairingOnly: () => boolean;
 }
 
 /**
@@ -128,9 +133,9 @@ const createKeystoreService = (): KeystoreService => {
         ringListeners.delete(listener);
       };
     },
-    saveDeviceKeyRing: async ({ accountId, ring }) => {
-      await db().rings.put({ id: DEVICE, accountId, ring });
-      cached = { accountId, ring };
+    saveDeviceKeyRing: async (record) => {
+      await db().rings.put({ id: DEVICE, ...record });
+      cached = record;
       notifyRingChange();
       broadcastKeyRingChange('changed');
     },
@@ -141,8 +146,13 @@ const createKeystoreService = (): KeystoreService => {
     },
     bindDeviceKeyRing: async (accountId) => {
       if (cached?.accountId !== null) return;
-      await db().rings.update(DEVICE, { accountId });
+      await db().rings.update(DEVICE, { accountId, pairingOnly: false });
       cached = { accountId, ring: cached.ring };
+      // The claim is what makes account-gated work eligible — the account
+      // identity registrar will not publish under a ring that is not yet the
+      // signed-in account's. Announcing it lets that run now rather than
+      // waiting for the next settled sync round to notice the binding.
+      notifyRingChange();
     },
     forgetDeviceKeyRing: async () => {
       await db().rings.delete(DEVICE);
@@ -165,6 +175,7 @@ const createKeystoreService = (): KeystoreService => {
     },
     currentRing: () => cached?.ring ?? null,
     currentAccountId: () => cached?.accountId ?? null,
+    pairingOnly: () => cached?.pairingOnly === true,
   };
 };
 
@@ -225,13 +236,24 @@ export const loadPendingEscrow = (): Promise<PendingEscrowRecord | null> =>
 export const clearPendingEscrow = (): Promise<void> =>
   keystoreService.clearPendingEscrow();
 
+const keyFor: (context: ScopeKeyContext) => CloudKeyRing | null = () =>
+  keystoreService.currentRing();
+
 /**
- * A synchronous view of the current key ring for the DBCore middleware: `null`
- * until a ring is loaded or unlocked (the middleware's keyless pass-through
- * covers that gap). `accountId` exposes the cached ring's binding synchronously,
- * so the identity-change guard can compare it the instant sign-in changes.
+ * A synchronous view of the current key ring: `null` until a ring is loaded or
+ * unlocked (the middleware's keyless pass-through covers that gap). `accountId`
+ * exposes the cached ring's binding synchronously, so the identity-change guard
+ * can compare it the instant sign-in changes.
+ *
+ * `keyFor` makes this the Stage 1 `ScopeKeyResolver`: it receives the full
+ * per-row context (access scope, table, primary key, operation) but resolves
+ * every scope to the one account content key. Per-scope keys are a change to
+ * this resolution — never another middleware API change.
  */
 export const deviceKeyProvider = {
+  pairingOnly: (): boolean => keystoreService.pairingOnly(),
   current: (): CloudKeyRing | null => keystoreService.currentRing(),
   accountId: (): string | null => keystoreService.currentAccountId(),
+  keyFor,
+  hasAnyKey: (): boolean => keystoreService.currentRing() !== null,
 };

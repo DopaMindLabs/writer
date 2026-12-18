@@ -1,6 +1,8 @@
 import { invariant } from '@/lib/invariant';
 import { isDocStatus } from '@/lib/docInspector/status';
 import type { HighlightColor } from '@/theme/tokens';
+import { asOperationId, asPrincipalId } from 'writer-sync/core';
+import type { ReplicatedEntityMetadata } from 'writer-sync/core';
 import {
   NoteKind,
   NoteLayout,
@@ -22,6 +24,9 @@ import {
   type RevisionKind,
   type Section,
   type Space,
+  type WriterNotebook,
+  type WriterNotebookAsset,
+  type WriterNotebookPage,
 } from '@/db/schema';
 import { PDF_MIME } from '@/data/media';
 
@@ -31,7 +36,7 @@ import { PDF_MIME } from '@/data/media';
  * invariant() before constructing a clean record object.
  */
 
-export interface NoteAttachmentRecord {
+export interface NoteAttachmentRecord extends ReplicatedEntityMetadata {
   id: string;
   noteId: string;
   spaceId: string;
@@ -42,10 +47,27 @@ export interface NoteAttachmentRecord {
   assetPath: string;
 }
 
+export interface WriterNotebookAssetRecord extends ReplicatedEntityMetadata {
+  id: string;
+  notebookId: string;
+  pageId: string;
+  spaceId: string;
+  kind: WriterNotebookAsset['kind'];
+  mime: string;
+  size: number;
+  createdAt: number;
+  assetPath: string;
+}
+
 export const serializeNoteAttachment = (
   attachment: NoteAttachment,
   assetPath: string,
 ): NoteAttachmentRecord => ({
+  accessScopeId: attachment.accessScopeId,
+  createdBy: attachment.createdBy,
+  updatedBy: attachment.updatedBy,
+  mutationId: attachment.mutationId,
+  logicalUpdatedAt: attachment.logicalUpdatedAt,
   id: attachment.id,
   noteId: attachment.noteId,
   spaceId: attachment.spaceId,
@@ -53,6 +75,26 @@ export const serializeNoteAttachment = (
   mime: attachment.mime,
   size: attachment.size,
   createdAt: attachment.createdAt,
+  assetPath,
+});
+
+export const serializeWriterNotebookAsset = (
+  asset: WriterNotebookAsset,
+  assetPath: string,
+): WriterNotebookAssetRecord => ({
+  accessScopeId: asset.accessScopeId,
+  createdBy: asset.createdBy,
+  updatedBy: asset.updatedBy,
+  mutationId: asset.mutationId,
+  logicalUpdatedAt: asset.logicalUpdatedAt,
+  id: asset.id,
+  notebookId: asset.notebookId,
+  pageId: asset.pageId,
+  spaceId: asset.spaceId,
+  kind: asset.kind,
+  mime: asset.mime,
+  size: asset.size,
+  createdAt: asset.createdAt,
   assetPath,
 });
 
@@ -143,6 +185,28 @@ const readEnum = <T extends string>(
   return value;
 };
 
+/**
+ * The provider-neutral sync metadata every archived content record carries
+ * (v3 archives serialise rows wholesale, so the fields are always present).
+ * Validated as strictly as any other field: an archive is untrusted input.
+ */
+const parseEntityMetadata = (
+  raw: Record<string, unknown>,
+  label: string,
+): ReplicatedEntityMetadata => {
+  const at = asRaw(raw.logicalUpdatedAt, `${label}.logicalUpdatedAt`);
+  return {
+    accessScopeId: readString(raw, 'accessScopeId', label),
+    createdBy: asPrincipalId(readString(raw, 'createdBy', label)),
+    updatedBy: asPrincipalId(readString(raw, 'updatedBy', label)),
+    mutationId: asOperationId(readString(raw, 'mutationId', label)),
+    logicalUpdatedAt: {
+      millis: readNumber(at, 'millis', `${label}.logicalUpdatedAt`),
+      counter: readNumber(at, 'counter', `${label}.logicalUpdatedAt`),
+    },
+  };
+};
+
 const NOTE_KINDS: readonly NoteKind[] = Object.values(NoteKind);
 const NOTE_STATES: readonly NoteState[] = Object.values(NoteState);
 const NOTE_LAYOUTS: readonly NoteLayout[] = Object.values(NoteLayout);
@@ -166,10 +230,16 @@ const CITATION_TYPES: readonly Citation['type'][] = [
 ];
 const REVISION_KINDS: readonly RevisionKind[] = ['auto', 'manual', 'baseline'];
 const INSPECTOR_TOGGLES: readonly InspectorToggle[] = ['on', 'off', 'inherit'];
+const NOTEBOOK_ASSET_KINDS: readonly WriterNotebookAsset['kind'][] = [
+  'source',
+  'thumbnail',
+  'vector',
+];
 
 export const parseSpaceRecord = (value: unknown): Space => {
   const raw = asRaw(value, 'space');
   return {
+    ...parseEntityMetadata(raw, 'space'),
     id: readString(raw, 'id', 'space'),
     tag: readString(raw, 'tag', 'space'),
     name: readString(raw, 'name', 'space'),
@@ -188,6 +258,7 @@ export const parseSectionRecord = (value: unknown): Section => {
     'section.parentSectionId: expected a string or null',
   );
   return {
+    ...parseEntityMetadata(raw, 'section'),
     id: readString(raw, 'id', 'section'),
     spaceId: readString(raw, 'spaceId', 'section'),
     parentSectionId: parent,
@@ -210,6 +281,7 @@ const parseDocMeta = (value: unknown): Doc['meta'] => {
 export const parseDocRecord = (value: unknown): Doc => {
   const raw = asRaw(value, 'doc');
   return {
+    ...parseEntityMetadata(raw, 'doc'),
     id: readString(raw, 'id', 'doc'),
     spaceId: readString(raw, 'spaceId', 'doc'),
     sectionId: readString(raw, 'sectionId', 'doc'),
@@ -224,6 +296,7 @@ export const parseNoteRecord = (value: unknown): Note => {
   const raw = asRaw(value, 'note');
   const layout = raw.layout;
   return {
+    ...parseEntityMetadata(raw, 'note'),
     id: readString(raw, 'id', 'note'),
     spaceId: readString(raw, 'spaceId', 'note'),
     l: readNumber(raw, 'l', 'note'),
@@ -248,6 +321,7 @@ export const parseNoteAttachmentRecord = (
 ): NoteAttachmentRecord => {
   const raw = asRaw(value, 'noteAttachment');
   return {
+    ...parseEntityMetadata(raw, 'noteAttachment'),
     id: readString(raw, 'id', 'noteAttachment'),
     noteId: readString(raw, 'noteId', 'noteAttachment'),
     spaceId: readString(raw, 'spaceId', 'noteAttachment'),
@@ -256,6 +330,74 @@ export const parseNoteAttachmentRecord = (
     size: readNumber(raw, 'size', 'noteAttachment'),
     createdAt: readNumber(raw, 'createdAt', 'noteAttachment'),
     assetPath: readString(raw, 'assetPath', 'noteAttachment'),
+  };
+};
+
+export const parseWriterNotebookRecord = (value: unknown): WriterNotebook => {
+  const raw = asRaw(value, 'writerNotebook');
+  return {
+    ...parseEntityMetadata(raw, 'writerNotebook'),
+    id: readString(raw, 'id', 'writerNotebook'),
+    spaceId: readString(raw, 'spaceId', 'writerNotebook'),
+    title: readString(raw, 'title', 'writerNotebook'),
+    createdAt: readNumber(raw, 'createdAt', 'writerNotebook'),
+    updatedAt: readNumber(raw, 'updatedAt', 'writerNotebook'),
+  };
+};
+
+const parsePageRotation = (value: unknown): WriterNotebookPage['rotation'] => {
+  if (value === 0 || value === 90 || value === 180 || value === 270) return value;
+  throw new TypeError('writerNotebookPage.rotation: expected 0, 90, 180, or 270');
+};
+
+const parseVectorisation = (
+  value: unknown,
+): NonNullable<WriterNotebookPage['vectorisation']> => {
+  const raw = asRaw(value, 'writerNotebookPage.vectorisation');
+  return {
+    engine: readString(raw, 'engine', 'writerNotebookPage.vectorisation'),
+    engineVersion: readString(raw, 'engineVersion', 'writerNotebookPage.vectorisation'),
+    preset: readString(raw, 'preset', 'writerNotebookPage.vectorisation'),
+    presetVersion: readNumber(raw, 'presetVersion', 'writerNotebookPage.vectorisation'),
+  };
+};
+
+export const parseWriterNotebookPageRecord = (value: unknown): WriterNotebookPage => {
+  const raw = asRaw(value, 'writerNotebookPage');
+  return {
+    ...parseEntityMetadata(raw, 'writerNotebookPage'),
+    id: readString(raw, 'id', 'writerNotebookPage'),
+    notebookId: readString(raw, 'notebookId', 'writerNotebookPage'),
+    spaceId: readString(raw, 'spaceId', 'writerNotebookPage'),
+    order: readNumber(raw, 'order', 'writerNotebookPage'),
+    sourceAssetId: readString(raw, 'sourceAssetId', 'writerNotebookPage'),
+    thumbnailAssetId: readString(raw, 'thumbnailAssetId', 'writerNotebookPage'),
+    vectorAssetId: readOptionalString(raw, 'vectorAssetId', 'writerNotebookPage'),
+    width: readNumber(raw, 'width', 'writerNotebookPage'),
+    height: readNumber(raw, 'height', 'writerNotebookPage'),
+    rotation: parsePageRotation(raw.rotation),
+    createdAt: readNumber(raw, 'createdAt', 'writerNotebookPage'),
+    updatedAt: readNumber(raw, 'updatedAt', 'writerNotebookPage'),
+    vectorisation:
+      raw.vectorisation === undefined ? undefined : parseVectorisation(raw.vectorisation),
+  };
+};
+
+export const parseWriterNotebookAssetRecord = (
+  value: unknown,
+): WriterNotebookAssetRecord => {
+  const raw = asRaw(value, 'writerNotebookAsset');
+  return {
+    ...parseEntityMetadata(raw, 'writerNotebookAsset'),
+    id: readString(raw, 'id', 'writerNotebookAsset'),
+    notebookId: readString(raw, 'notebookId', 'writerNotebookAsset'),
+    pageId: readString(raw, 'pageId', 'writerNotebookAsset'),
+    spaceId: readString(raw, 'spaceId', 'writerNotebookAsset'),
+    kind: readEnum(raw, 'kind', NOTEBOOK_ASSET_KINDS, 'writerNotebookAsset'),
+    mime: readString(raw, 'mime', 'writerNotebookAsset'),
+    size: readNumber(raw, 'size', 'writerNotebookAsset'),
+    createdAt: readNumber(raw, 'createdAt', 'writerNotebookAsset'),
+    assetPath: readString(raw, 'assetPath', 'writerNotebookAsset'),
   };
 };
 
@@ -364,6 +506,7 @@ export const parseAnnotationRecord = (value: unknown): Annotation => {
   const raw = asRaw(value, 'annotation');
   const color = raw.color;
   return {
+    ...parseEntityMetadata(raw, 'annotation'),
     id: readString(raw, 'id', 'annotation'),
     docId: readString(raw, 'docId', 'annotation'),
     rangeStart: readNumber(raw, 'rangeStart', 'annotation'),
@@ -382,6 +525,7 @@ export const parseAnnotationRecord = (value: unknown): Annotation => {
 export const parseCitationRecord = (value: unknown): Citation => {
   const raw = asRaw(value, 'citation');
   return {
+    ...parseEntityMetadata(raw, 'citation'),
     id: readString(raw, 'id', 'citation'),
     spaceId: readString(raw, 'spaceId', 'citation'),
     key: readString(raw, 'key', 'citation'),
@@ -397,6 +541,7 @@ export const parseCitationRecord = (value: unknown): Citation => {
 export const parseConnectionRecord = (value: unknown): Connection => {
   const raw = asRaw(value, 'connection');
   return {
+    ...parseEntityMetadata(raw, 'connection'),
     id: readString(raw, 'id', 'connection'),
     spaceId: readString(raw, 'spaceId', 'connection'),
     fromNoteId: readString(raw, 'fromNoteId', 'connection'),
@@ -413,6 +558,7 @@ export const parseRevisionRecord = (value: unknown): Revision => {
     'revision.meta: expected an object',
   );
   return {
+    ...parseEntityMetadata(raw, 'revision'),
     id: readString(raw, 'id', 'revision'),
     docId: readString(raw, 'docId', 'revision'),
     body: readString(raw, 'body', 'revision'),
@@ -441,6 +587,7 @@ export const parsePaletteRecord = (value: unknown): HighlightPalette => {
   const slots = raw.slots;
   invariant(Array.isArray(slots), 'palette.slots: expected an array');
   return {
+    ...parseEntityMetadata(raw, 'palette'),
     id: readString(raw, 'id', 'palette'),
     spaceId: readString(raw, 'spaceId', 'palette'),
     slots: slots.map(parsePaletteSlot),

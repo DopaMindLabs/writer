@@ -10,11 +10,12 @@ import {
   saveDeviceKeyRing,
   forgetDeviceKeyRing,
 } from '@/lib/cloud/crypto/keyStore';
-import { deriveKeyRing, generateMasterSecret } from '@/lib/cloud/crypto/keys';
+import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
 import {
   FIXED_TIME,
   sampleAnnotation,
   sampleDoc,
+  sampleMetadata,
   sampleRevision,
 } from '@/test/fixtures';
 import type { Section } from '@/db/schema';
@@ -43,6 +44,7 @@ const seedDocGraph = async (docId: string, sectionId: string): Promise<void> => 
 
 const putSection = (over: Partial<Section> & Pick<Section, 'id' | 'label'>) =>
   db.sections.put({
+    ...sampleMetadata(),
     spaceId: 's1',
     parentSectionId: null,
     order: 0,
@@ -51,7 +53,6 @@ const putSection = (over: Partial<Section> & Pick<Section, 'id' | 'label'>) =>
 
 describe('deleteSectionCascade', () => {
   beforeEach(async () => {
-    await Promise.all(db.tables.map((t) => t.clear()));
     // Target section with a subsection; each holds one document.
     await putSection({ id: 'sec1', label: 'Drafts', order: 0 });
     await putSection({ id: 'sec1a', label: 'Ideas', parentSectionId: 'sec1', order: 0 });
@@ -64,29 +65,20 @@ describe('deleteSectionCascade', () => {
     await putSection({ id: 'sec-ws', label: 'Workshop', order: 2 });
   });
 
-  it('removes the section, its subsections, and all their documents', async () => {
+  it('deletes only the selected subtree and its document data', async () => {
     await deleteSectionCascade('sec1');
 
     expect(await db.sections.get('sec1')).toBeUndefined();
     expect(await db.sections.get('sec1a')).toBeUndefined();
-    expect(await db.docs.get('d1')).toBeUndefined();
-    expect(await db.docs.get('d-sub')).toBeUndefined();
-  });
-
-  it('cascades each document’s annotations, revisions, and CRDT state', async () => {
-    await deleteSectionCascade('sec1');
 
     for (const docId of ['d1', 'd-sub']) {
+      expect(await db.docs.get(docId)).toBeUndefined();
       expect(await db.annotations.where('docId').equals(docId).count()).toBe(0);
       expect(await db.revisions.where('docId').equals(docId).count()).toBe(0);
       expect(await db.docUpdates.where('docId').equals(docId).count()).toBe(0);
       expect(await db.meta.get(collabSeedKey(docId))).toBeUndefined();
       expect(await db.meta.get(docBodyBaselineKey(docId))).toBeUndefined();
     }
-  });
-
-  it('leaves sibling sections and their documents untouched', async () => {
-    await deleteSectionCascade('sec1');
 
     expect(await db.sections.get('sec2')).toBeDefined();
     expect(await db.docs.get('d2')).toBeDefined();
@@ -131,7 +123,7 @@ describe('deleteSectionCascade under cloud encryption', () => {
     });
     cloudDb.use(createEncryptionMiddleware(deviceKeyProvider));
     await cloudDb.open();
-    await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(generateMasterSecret(), 1) });
+    await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(generateRootSecret(), 1) });
   });
 
   afterEach(async () => {
@@ -143,10 +135,10 @@ describe('deleteSectionCascade under cloud encryption', () => {
 
   it('deletes the section and its documents even though rows are encrypted', async () => {
     await cloudDb.table<Row>('sections').put({
-      id: 'cs', spaceId: 's', parentSectionId: null, label: 'Cloud', order: 0,
+      id: 'cs', spaceId: 's', parentSectionId: null, accessScopeId: 's', label: 'Cloud', order: 0,
     });
     await cloudDb.table<Row>('docs').put({
-      id: 'cd', spaceId: 's', sectionId: 'cs', updatedAt: 1, name: 'D',
+      id: 'cd', spaceId: 's', sectionId: 'cs', updatedAt: 1, accessScopeId: 's', name: 'D',
     });
 
     await deleteSectionCascade('cs', cloudDb);

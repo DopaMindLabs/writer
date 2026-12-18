@@ -74,3 +74,22 @@ test('settings reports how durably the browser holds local data', async ({ page 
   // settle on a real state, never the loading placeholder.
   await expect(row.getByText(/protected|best effort|not supported/i)).toBeVisible();
 });
+
+test('the offline shell includes same-origin fonts and the QR decoder', async ({ page }) => {
+  await reseedAndGoHome(page);
+  const assets = await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    const fonts = Array.from(document.styleSheets)
+      .flatMap((sheet) => Array.from(sheet.cssRules))
+      .filter((rule): rule is CSSFontFaceRule => rule instanceof CSSFontFaceRule)
+      .map((rule) => rule.style.getPropertyValue('src'));
+    const stores = await Promise.all((await caches.keys()).map((key) => caches.open(key)));
+    const requests = (await Promise.all(stores.map((store) => store.keys()))).flat();
+    return { fonts, paths: requests.map((request) => new URL(request.url).pathname) };
+  });
+  // The deployed font-src 'self' policy blocks even small inlined subsets.
+  expect(assets.fonts.length).toBeGreaterThan(0);
+  expect(assets.fonts.some((src) => src.includes('data:'))).toBe(false);
+  expect(assets.paths.some((path) => path.endsWith('.woff2'))).toBe(true);
+  expect(assets.paths.some((path) => path.endsWith('.wasm'))).toBe(true);
+});

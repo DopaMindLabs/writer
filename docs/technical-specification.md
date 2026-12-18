@@ -18,7 +18,7 @@
 
 **Who it's for.** Writers working on fiction, research, essays, or journals — including researchers who need to manage references.
 
-**Status.** Alpha. All data is stored locally in IndexedDB; there is no cloud sync. Clearing browser data deletes the user's work. The app is an installable PWA: the shell is cached by a service worker, so the app loads and works fully offline, with updates applied only on user confirmation.
+**Status.** Alpha. Data is stored locally in IndexedDB. Device pairing provides direct device-to-device sync, and encrypted cloud sync is in beta. Clearing browser data deletes anything not synced elsewhere. The app is an installable PWA: the shell is cached by a service worker, so the app loads and works fully offline, with updates applied only on user confirmation.
 
 **Tech stack.** React 19, Vite, TypeScript, Lexical (editor), Dexie (IndexedDB), Zustand (state), Tailwind, Radix UI primitives, Driver.js (tours), i18next (i18n).
 
@@ -38,16 +38,17 @@
 | 4 | **Split view** | Two-pane layout with a keyboard-and-mouse resizable divider. Right pane can show another doc, the Brain Space, or Citations. |
 | 5 | **Brain Space** | A freeform visual canvas for unsorted notes. Multiple note kinds (Note, Char, Place, Lore, Question, Source, Claim, Figure, Todo, Loose End, Blank). Notes can be connected and linked to documents. |
 | 6 | **Citations** | Manual + BibTeX import (paste or `.bib` upload), tag-based search, bulk edit / bulk delete, `.bib` export. Available as a screen, a split-view pane, and a drawer. |
-| 7 | **Sidebar** | Per-space navigation: section list, doc list, a per-section ⋯ menu (add document, rename, delete), add section (on every template unless it sets `allowConfiguration: false`), drag / keyboard reordering of sections and documents, Brain Space link with unsorted-note count, settings cog. The Workshop section is protected from rename and delete. |
-| 8 | **Mobile nav** | Hamburger drawer on small viewports; a bottom **more** sheet whose App group (settings, about, help, what's new, accessibility, account, contact) is shared with the desktop Quick Settings menu so the two cannot drift; settings tabs reflow without horizontal overflow. On the settings shells the wordmark / tag badge is the "back to root" affordance (the SpaceRail's own home link is hidden on mobile). |
-| 9 | **Global settings** | Editor preferences (floating toolbar toggle), Theme (Light / Dark / High Contrast), a local **Account** (display name + presence colour), plus Typography, Shortcuts, and Backups tabs. |
-| 10 | **Per-space settings** | General (name, tag), Sharing (coming soon), Template (coming soon), Members, Backups (manual `.md` snapshots + history + download), Danger Zone (delete with typed confirmation). |
-| 11 | **Persistence** | IndexedDB autosave (~600 ms debounce). Survives reload, route changes, browser restart. |
-| 12 | **Theming** | Four themes: light, dark, high-contrast light, high-contrast dark. Choice persists in `localStorage`. |
-| 13 | **Tours / onboarding** | Driver.js guided tours; auto-trigger on first visit; replay from help menu; per-tour completion tracked in `localStorage`. |
-| 14 | **i18n** | i18next scaffolding (currently English-only; namespaces: `common`, `chrome`, `screens`, `app`, `templates`). |
-| 15 | **Install & offline (PWA)** | Installable progressive web app: manifest + icons, service-worker precache of the app shell (works fully offline), prompt-based updates via a global banner, and a silent persistent-storage request with a status row in Settings → Export / import. |
-| 16 | **PDF library & reader** | A per-space media library of uploaded PDFs — a searchable, filterable, date-grouped reading list with page-wide drop upload — and a reader with a quiet pager, zoom, a glyph rail, side panels, a thumbnail column, and text selection → highlights / underline / strikethrough / notes. File a PDF into the brain space from the reader or by dragging a row onto the canvas. |
+| 7 | **Notebooks** | Space-scoped collections of photographed/imported pages under Workshop. Multiple pages can be added, browsed, reordered, rotated and deleted from a PDF-style page rail/viewer. |
+| 8 | **Sidebar** | Per-space navigation: section list, doc list, Workshop notebooks, a per-section ⋯ menu, add section, drag / keyboard reordering of sections and documents, Brain Space link with unsorted-note count, settings cog. The Workshop section is protected from rename and delete. |
+| 9 | **Mobile nav** | Hamburger drawer on small viewports; a bottom **more** sheet whose App group (settings, about, help, what's new, accessibility, account, contact) is shared with the desktop Quick Settings menu so the two cannot drift; settings tabs reflow without horizontal overflow. On the settings shells the wordmark / tag badge is the "back to root" affordance (the SpaceRail's own home link is hidden on mobile). |
+| 10 | **Global settings** | Editor preferences (floating toolbar toggle), Theme (Light / Dark / High Contrast), a local **Profile** (display name + presence colour), plus Typography, Shortcuts, and Backups tabs. |
+| 11 | **Per-space settings** | General (name, tag), Sharing (coming soon), Template (coming soon), Members, Backups (canonical archive snapshots + history + download/restore), Danger Zone (delete with typed confirmation). |
+| 12 | **Persistence** | IndexedDB persistence for documents and notebooks. Survives reload, route changes, browser restart. |
+| 13 | **Theming** | Four themes: light, dark, high-contrast light, high-contrast dark. Choice persists in `localStorage`. |
+| 14 | **Tours / onboarding** | Driver.js guided tours; auto-trigger on first visit; replay from help menu; per-tour completion tracked in `localStorage`. |
+| 15 | **i18n** | i18next scaffolding (currently English-only; namespaces: `common`, `chrome`, `screens`, `app`, `templates`). |
+| 16 | **Install & offline (PWA)** | Installable progressive web app: manifest + icons, service-worker precache of the app shell (works fully offline), prompt-based updates via a global banner, and a silent persistent-storage request with a status row in Settings → Export / import. |
+| 17 | **PDF library & reader** | A per-space media library of uploaded PDFs — a searchable, filterable, date-grouped reading list with page-wide drop upload — and a reader with a quiet pager, zoom, a glyph rail, side panels, a thumbnail column, and text selection → highlights / underline / strikethrough / notes. File a PDF into the brain space from the reader or by dragging a row onto the canvas. |
 
 ---
 
@@ -57,7 +58,7 @@
 
 | Path | Screen | Purpose |
 |------|--------|---------|
-| `/` | Home | Landing page. Shows "Continue writing" (most recent space) and "Start a new space", a pre-release notification (info banner) counting down to the next release (23 August, 22:00 CEST) that urges setting up a local sync folder or backup, and — flag-gated — a "Sign in to sync" button at the top right of the header linking to the account settings tab. |
+| `/` | Home | Landing page. Shows "Continue writing" (most recent space) and "Start a new space", a pre-release notification (info banner) counting down to the next release (23 August, 22:00 CEST) that urges setting up a local sync folder or backup, and a **"Device sync"** link at the top right of the header leading to Settings → Device sync (§ 4.9.2). Unconditional, in the nav's own voice, carrying no live state — connection state belongs beside the device it describes. It replaced a flag-gated "Sign in to sync" button, which left the sync needing no account with no way in from Home. |
 | `/about` | About | Creator note, license, source links. |
 | `/settings` | Settings | Global user preferences. |
 | `/new` | Templates | Pick a template and create a new space. |
@@ -68,6 +69,7 @@
 | `/s/:spaceId/d/:docId/split` | Split | Two-pane view with right-pane picker. |
 | `/s/:spaceId/brain-space` | Brain Space | Visual note canvas. |
 | `/s/:spaceId/citations` | Citations | Full-page citations table. |
+| `/s/:spaceId/notebooks/:notebookId` | Notebook | Page rail and single-page notebook viewer; `?page=<pageId>` addresses the selected page. |
 | `/s/:spaceId/library` | Media library | Reading-list of uploaded PDFs. |
 | `/s/:spaceId/library/:mediaId` | PDF reader | Read and highlight one PDF. |
 | `/s/:spaceId/settings` | Space settings | Per-space configuration. |
@@ -75,12 +77,60 @@
 
 ### 3.2 Data model (Dexie tables)
 
-`Space`, `Section` (hierarchical via `parentSectionId`), `Doc`, `DocUpdate` (append-only CRDT payloads for collaborative editing; `Doc.body` stays the serialized read model), `Note` (state machine: `seed-prompt → seed-fetched → user`; a `pdf`-kind note carries a `mediaId` linking a library PDF), `Connection`, `Annotation`, `Citation`, `MediaItem` (an uploaded PDF; `blob` bytes plus `pageCount`, `size`, optional `openedAt`; never synced), `PdfAnnotation` (a highlight/underline/strikethrough on a `MediaItem`, anchored by page + fractional rects; never synced), `Backup` (binary `payload: Blob`, discriminated by `format` — currently only `md-zip`), `Settings`, `HighlightPalette`, `Meta`.
+`Space`, `Section` (hierarchical via `parentSectionId`), `Doc`, `DocUpdate` (append-only CRDT payloads for collaborative editing; `Doc.body` stays the serialized read model), `Note` (state machine: `seed-prompt → seed-fetched → user`; a `pdf`-kind note carries a `mediaId` linking a library PDF), `WriterNotebook`, `WriterNotebookPage`, `WriterNotebookAsset`, `Connection`, `Annotation`, `Citation`, `MediaItem` (an uploaded PDF; `blob` bytes plus `pageCount`, `size`, optional `openedAt`; never synced), `PdfAnnotation` (a highlight/underline/strikethrough on a `MediaItem`, anchored by page + fractional rects; never synced), `Backup` (binary `payload: Blob`; current restorable snapshots are `archive-v3`), `Settings`, `HighlightPalette`, `Meta`.
 
-The schema is declared in a single Dexie version. When the encrypted cloud-sync beta
-(§ 4.9.1) is active, one extra store — `cloudCrypto` (the passphrase-wrapped escrow) — is
-added, and synced content rows carry a `$lipsumCipher` envelope; the device key ring is
-held in a separate, never-synced keystore database rather than a table here.
+Notebook domain types live in the standalone `writer-notebook/core` package and do not contain
+Writer concepts such as spaces, Dexie or replication. The Writer persistence rows add `spaceId`
+and replication metadata at the adapter boundary. `WriterNotebookAsset` owns bounded source,
+thumbnail and safe-vector blobs; a page stores asset ids rather than embedding binary data.
+
+The schema is declared in a single Dexie version, which includes the Writer Sync
+operation-protocol stores — `syncOperations` (the append-only journal of immutable
+encrypted operation frames), `syncInbox`
+(accepted operation ids), `syncTombstones` (deletion tombstones),
+`syncPendingHistory` (unverified history a standing deletion settles) and
+`syncProviderBindings` (per-scope provider configuration). Every synced entity row
+carries provider-neutral replication metadata: a plaintext `accessScopeId`,
+`mutationId` and hybrid-logical `logicalUpdatedAt` for routing, deduplication and
+deterministic convergence, plus encrypted `createdBy`/`updatedBy` attribution
+(principal ids from the local profile — never emails, and never mapped to any
+provider's authorisation field). Replication, encryption, scope kind and journal
+membership per table are classified once in
+`src/lib/writerSyncIntegration/writerTablePolicy.ts`. When the encrypted cloud-sync beta
+(§ 4.9.1) is active, one extra store — `cloudCrypto` (the passphrase-wrapped escrow) —
+is added, and synced content rows carry a `$lipsumCipher` envelope; the device key ring
+is held in a separate, never-synced keystore database rather than a table here.
+
+**Sync remains single-user.** The operation journal deduplicates the same logical
+mutation across providers (an accepted `operationId` never applies twice) and
+tombstones prevent deleted entities resurrecting from stale updates. Dormant realm and
+member groundwork inside the Dexie adapter does **not** enable sharing: no invitation,
+role provisioning or cross-user key delivery exists. Frames are signed by the device
+that authored them and verified against the trusted-device registry (§ 4.9.2), so
+attribution is checkable rather than merely asserted.
+
+Every synced write is journalled at one chokepoint: a database middleware emits the
+write's encrypted frame in the same transaction as the write itself, so a mutation and
+its replicated operation cannot come apart, and each touched row is its own logical
+mutation (a reorder that moves three documents emits three operations, not one). While
+the device holds no content key nothing is journalled; setting up or unlocking
+encryption re-seals what was written keyless and backfills its operations at the same
+time.
+
+**Every material change mints a new operation.** A partial update (a rename, a note
+edit, a reorder, a bulk retype) and every row an archive restore writes back take a
+fresh `mutationId` and logical time. Reusing the stored one would journal an operation
+the other devices have already accepted, and they would discard the change as a replay
+— the edit would appear to save locally and never arrive anywhere else.
+
+**Convergence is decided by logical time, then device id — never by arrival order.**
+The rule is symmetric: an inbound deletion that lost to a later update is recorded as
+superseded instead of removing the row, and where two deletions race the later one owns
+the tombstone. Accepting an operation merges its logical time into this device's clock
+(ignoring readings more than five minutes ahead of local wall time), so a device whose
+clock lags still stamps its next edit after everything it has already accepted. The
+logical time travels inside the payload's authenticated header, so a provider or peer
+cannot retime an operation without invalidating its ciphertext.
 
 **Local account.** The `Meta` table holds singleton app state keyed by string. Among its keys is the on-device **account profile** (`profile`): a stable `authorId` (the attribution key that edits and presence attach to) plus the user-editable `displayName` and `presenceHue`. It is created with sensible defaults on first read and repaired in place if a stored value is invalid; it never leaves the browser (§4.9). A per-tab id lives separately in `sessionStorage`, not in Dexie.
 
@@ -98,7 +148,7 @@ A **space** is an independent writing project with its own sections, documents, 
 3. Enter a **name** and a **tag** (short label).
 4. Submit. The space is created in IndexedDB and the user lands on its first doc. While the cloud
    write lock is engaged (a key mismatch, or signed in without a key), an inline notice explains
-   the reason and links to the Account tab, and submission is disabled until it is resolved.
+   the reason and links to the Cloud sync tab, and submission is disabled until it is resolved.
 
 **Switch spaces.** The SpaceRail on the left lists existing spaces in Write mode. In Focus mode it collapses to a compact FocusRail.
 
@@ -146,6 +196,52 @@ There are two restore paths, and they reach open editors differently.
 
 - **Revision restore** (from a document's own history) updates the mounted editor **in place**. A process-local editor registry maps the open document to a `restoreBody` handle; restore writes the pre-restore snapshot and the new body to Dexie, then replays the restored body through that handle. The replay is an ordinary (untagged) editor update, so it flows into the shared CRDT and every other open tab converges on the restored text. The document's editor must be mounted (it always is when restoring from its history).
 - **Space backup restore** (from `/settings`, where no editor is mounted) resets the document's CRDT: it clears the old update log and re-seeds a **fresh** lineage from the restored body. A same-origin BroadcastChannel then signals every tab with one of those documents open to **reload** — the editor remounts and loads the fresh seed, rather than keeping its now-stale in-memory `Y.Doc` and clobbering the restored body on its next autosave.
+
+#### 4.2.2 Notebooks
+
+Notebooks are space-scoped page collections owned by **Workshop**. The Workshop menu offers
+**New notebook** alongside its existing workspace action. Notebook rows sit above ordinary
+Workshop documents, show an accessible page count and support open, inline rename and destructive
+delete. Deleting an open notebook returns to `/s/:spaceId` after its pages and assets are removed.
+
+The notebook route is `/s/:spaceId/notebooks/:notebookId?page=<pageId>`. Reads verify both
+`notebookId` and `spaceId` so a notebook cannot be rendered through another space's route.
+Writer waits for the page query to finish before checking the requested page.
+Missing or unknown `page` values are replaced
+with the first valid page. An empty notebook clears only the page parameter. Page selections
+update the query string so browser Back/Forward tracks them.
+
+**Page flow.** **Choose photos** accepts multiple image files; **Take photo** requests
+`capture="environment"` on browsers that honour the hint. If the selection would exceed the
+100-page limit, Writer reports how many photos fit before processing any of them. The standalone
+browser package validates and orientation-normalises each image, strips upload metadata by
+re-encoding the decoded pixels and preserves transparency in both the saved image and thumbnail.
+The desktop surface uses a vertical thumbnail rail and centred single-page viewer; on narrow screens the rail is horizontal.
+Page actions rotate, move earlier/later and delete. After deletion, focus moves to the nearest
+surviving page, or to the add-page action when the notebook becomes empty.
+
+The original prepared source remains viewable. Safe-vector assets use a validated data model which
+is rendered into application-owned SVG elements; arbitrary uploaded SVG markup is never rendered.
+Automatic VTracer generation remains subject to the browser/WASM feasibility gate in § 8 and is
+not part of the currently verified page-import path.
+
+**Persistence and replication.** `writer-notebook/core` owns domain invariants and a storage port;
+`src/lib/writerNotebookIntegration` adapts it to the three Writer Dexie tables, space scoping and
+replication metadata. Moving, rotating and attaching a vector each update only their own fields
+on the current stored page so that independent edits in different tabs survive.
+Before adding a page, the store checks the notebook, its current page count and total asset
+size in the same transaction that writes the page and its assets. Simultaneous imports from
+other tabs share the 100-page and 256 MiB limits.
+The notebook tables hold encrypted, space-scoped synced content. Peer catch-up and live updates
+use the table policy to transfer sources, thumbnails and vectors in chunks. Each offer must
+match the asset's signed frame and scope. Transient image-processing state stays local.
+
+*Covered by:* `WriterNotebook.test.tsx`, `WriterNotebookLink.test.tsx`,
+`NotebookPageRail.test.tsx`, `NotebookPageViewer.test.tsx`, `NotebookPageMenu.test.tsx`,
+`NotebookPageControls.test.tsx`, `useNotebookPageActions.test.ts`,
+`useNotebookPageSelection.test.tsx`, `useNotebookPageImport.test.ts`, `writerNotebookStore.test.ts`,
+`notebookCapacity.test.ts`, `attachmentChunkStore.test.ts`,
+the `writer-notebook` package tests and `e2e/notebook-pages.spec.ts`.
 
 ---
 
@@ -251,7 +347,7 @@ A full citation manager scoped to each space. Available in three surfaces:
 The per-space navigation column.
 
 - **Header:** editable space title + settings cog (links to per-space settings).
-- **Sections:** grouped doc lists, each header carrying a **⋯ menu** (Add document, Rename, Delete…). Dragging is press-and-move on the header itself (long-press on touch) — there is no separate grip. A section's list also includes the docs of its subsections, flattened in — subsections render no header row of their own in the nav (the data model keeps the nesting; only the rendering is flat, so new docs are added at section level). Sections reorder among themselves by drag or keyboard; documents reorder within their section the same way. The Workshop section's menu offers only its add action, labelled **Add workspace** (the Workshop holds workspaces). Its Brain Space link carries the unsorted-note count aligned to the same trailing column as the document counts, reserving the (absent) kebab gutter.
+- **Sections:** grouped doc lists, each header carrying a **⋯ menu** (Add document, Rename, Delete…). Dragging is press-and-move on the header itself (long-press on touch) — there is no separate grip. A section's list also includes the docs of its subsections, flattened in — subsections render no header row of their own in the nav (the data model keeps the nesting; only the rendering is flat, so new docs are added at section level). Sections reorder among themselves by drag or keyboard; documents reorder within their section the same way. The Workshop menu offers **Add workspace** and **New notebook**. Its notebooks render beside Brain Space and before ordinary Workshop documents; each notebook row has a page count and rename/delete menu. Brain Space keeps its unsorted-note count aligned to the same trailing column as document counts.
 - **Doc row menu:** each document row has a **⋯ menu** (Rename, **Move to section**, Delete…) — revealed on row hover/focus on desktop, always visible on mobile. **Move to section** opens a searchable submenu of the space's top-level sections (current one ticked), gated on the template's `allowConfiguration`. Dragging is press-and-move on the row itself (long-press on touch), with no separate grip.
 - **Drag announcements:** dnd-kit's default id-based live region is hidden (portaled into an `aria-hidden` host so its `role="status"` never collides with the app's status announcers); a labelled `aria-live` announcer narrates each drag ("Picked up…", "Moved … to …") for assistive technology.
 - **Brain space link:** routes to `/s/:spaceId/brain-space`; shows the unsorted-note count and highlights when active.
@@ -274,7 +370,8 @@ Adapts to screen size and mode.
 | Floating-toolbar toggle | Visible only when enabled in global Settings. |
 | Citations button | Opens the citations drawer / panel. |
 | Mobile nav button | Hamburger; opens the sidebar drawer on mobile. |
-| Focus toggle | Enters / exits Focus mode. |
+| Focus toggle | Enters / exits Focus mode. Its tooltip names the `mod+\` chord for the running platform (⌘ on Apple, Ctrl elsewhere). |
+| Notebook surface | Shows space/notebook context only; editor mode tabs, Citations, search, focus and inspector actions are omitted. Page controls live in the notebook toolbar. |
 
 *Covered by:* `Topbar.test.tsx`, `view-modes.spec.ts`, `editor.spec.ts`.
 
@@ -291,14 +388,14 @@ Tabbed user-wide preferences. The shell-header wordmark badge (`L`) links back t
 | **Typography** | Active | Editor body **typeface** (Serif / Sans / Monospace) and **body size** (Small / Default / Large / Extra large), with a live preview. **Follow Accessibility text size** toggle (default on) composes the editor body size with the Accessibility tab's text-scale preference; turning it off decouples the editor body from a11y. Persisted to `localStorage`; defaults to Serif at Default. Per-document override available in the Document inspector → Info, with a *Use default* reset. Applies to the editor body only — not the UI, headings, or other reading surfaces. |
 | **Shortcuts** | Active | Keyboard reference. |
 | **Backups** | Active | Backup management. |
-| **Account** | Active | On-device account: an editable **display name** and a **presence colour** (five-hue picker). The name and colour label your cursor to collaborators — today across your own tabs on this device (see § 4.2). Stored locally only. A **gated encrypted cloud-sync beta** (§ 4.9.1) can appear at the bottom of this tab, hidden by default. |
+| **Profile** | Active | On-device profile: an editable **display name** and a **presence colour** (five-hue picker). The name and colour label your cursor to collaborators — today across your own tabs on this device (see § 4.2). Stored locally only. Cloud sync lives in its own tab (§ 4.9.1), not here. |
 | **About** | Active | Build information and links: app **version**, the **commit** SHA and **build time** embedded at build time (`vite.config.ts` defines → `lib/version`), the licence, and Source / Changelog / Send-feedback links to the repository. |
 
 Mobile: all tabs reflow without horizontal overflow at 390×800.
 
-*Covered by:* `settings.spec.ts`, `settings-mobile.spec.ts`, `Settings.test.tsx`, `AccountTab.test.tsx`, `AboutTab.test.tsx`, `PresenceHuePicker.test.tsx`, `profile.test.ts`.
+*Covered by:* `settings.spec.ts`, `settings-mobile.spec.ts`, `Settings.test.tsx`, `ProfileTab.test.tsx`, `CloudSyncTab.test.tsx`, `AboutTab.test.tsx`, `PresenceHuePicker.test.tsx`, `profile.test.ts`.
 
-#### 4.9.1 Encrypted cloud sync (invite-only beta, hidden by default)
+#### 4.9.1 Encrypted cloud sync (beta, hidden by default)
 
 An opt-in beta that replicates a space's content across a user's devices via
 [Dexie Cloud](https://dexie.org/cloud/), with **all content encrypted on the client
@@ -307,7 +404,7 @@ are on: a build gate (`VITE_DEXIE_CLOUD_URL` must be an `https://` URL) and a pe
 gate (`?cloud-sync=on`, persisted to `localStorage`). With either gate off there are no
 cloud code paths, no cloud UI, and the schema is identical to the base app.
 
-- **Key model.** A 32-byte master secret is minted on setup. An `AES-256-GCM` content
+- **Key model.** A 32-byte root secret is minted on setup. An `AES-256-GCM` content
   key is derived from it (HKDF-SHA-256, non-extractable), plus a public one-way
   **fingerprint** (a second HKDF info string) that identifies the key without revealing it.
   The master is wrapped under a passphrase-derived key (PBKDF2-SHA-512, ≥ 800 000 calibrated
@@ -324,8 +421,35 @@ cloud code paths, no cloud UI, and the schema is identical to the base app.
   moves every other field into a `$lipsumCipher` envelope (`AES-256-GCM`, fresh IV per
   seal, AAD binding `table` + `primaryKey` + `epoch`).
 - **Sync scope.** Encrypted: spaces, sections, docs, notes, note attachments,
-  annotations, citations, connections, revisions, palettes. Never synced: settings,
+  annotations, citations, connections, revisions, palettes — plus the
+  `accountDeviceIdentities` control table (below), which is row-envelope encrypted like
+  content but replicated directly rather than journalled. Never synced: settings,
   backups, sync bookkeeping, the CRDT `docUpdates` log, and the device keystore.
+- **Device authorship and account trust.** Every operation frame is signed by its
+  authoring device's identity key, and materialisation accepts a frame only after the
+  signature verifies against an **authenticated identity source**: this device's own key,
+  an active QR-paired identity (`trustedDevices`, § 4.9.2), or a same-account record in
+  the **account device identity registry** — `accountDeviceIdentities`, an encrypted
+  control table replicated through Dexie Cloud. Passphrase-unlocked devices on the same
+  cloud account therefore authenticate one another through that registry and converge
+  **without QR pairing**; QR pairing remains the independent serverless peer trust route,
+  and an unpaired peer cannot use the account registry to enter a P2P session. A registry
+  record carries only a pseudonymous device id (already present in every frame's plaintext
+  routing header), the device's **public** signing JWK and an authorisation time — all
+  sealed in the row envelope under the account content key, which is what proves the
+  record was authorised by an account-key holder. The provider sees the record's
+  pseudonymous id and routing metadata, never the JWK or authorisation fields; a
+  provider-injected plaintext registry row is dropped, never sealed locally, and never
+  authorises anything — successful payload decryption alone never does either. Each device
+  publishes its record once, idempotently, only after its key is proven authoritative
+  (signed in, initial pull complete, ring bound to the account and matching the escrow
+  fingerprint, no live mismatch); when the paired and account sources both name a device
+  id, their identities must agree or the frame is refused. Multiple providers may carry
+  the same signed frame; the shared `syncInbox` applies it exactly once, and cloud
+  delivery never advances a paired peer's acknowledgement watermark. **Removing a cloud
+  device is not key revocation**: it frees a beta slot and notifies the device, but a
+  device that already holds the account root keeps a working key until the account key is
+  rotated — a capability that does not exist yet and is out of the beta's scope.
 - **Device registry.** The beta allows **four devices per account**, tracked in a synced
   but **unencrypted** `cloudDevices` table so a device that holds no key yet can still count
   the slots and be told it is past the cap. A row carries only the addon's random per-device
@@ -336,8 +460,8 @@ cloud code paths, no cloud UI, and the schema is identical to the base app.
   goes **stale after 7 days** of silence and is then reclaimable, which is what stops a
   discarded browser profile holding a slot for ever; only live slots count against the limit,
   so stale and revoked rows never lock a new device out. Users see their devices in Cloud
-  settings and can **sign out** of the current one or **revoke** any other, which frees its
-  slot at once and leaves a tombstone so the revoked device can tell it was removed. The limit
+  settings and can **sign out** of the current one or **free the slot** of any other, which
+  frees it at once and leaves a tombstone so that device can tell its slot was freed. The limit
   is a **client-side beta courtesy, not a security boundary**: the server does not enforce it,
   a revoked device keeps its Dexie Cloud session, and two devices racing for the last slot can
   transiently both take it. Both windows are overridable per deployment, in seconds, via
@@ -349,11 +473,11 @@ cloud code paths, no cloud UI, and the schema is identical to the base app.
   a device has no name to show, by design. The current device is badged **This device** and a
   reclaimable one **Inactive**. Every row can free its own slot by the means that fits it: the
   current device **signs out** (revoking itself would be pointless — it holds the session and
-  would rejoin), any other is **removed** behind a confirmation. The list is shown to a
+  would rejoin), any other has its slot **freed** behind a confirmation. The list is shown to a
   *blocked* device too: that is the device that most needs to free a slot, and until now the
   only way to free one was to sign out on the machine holding it — useless for a laptop that
-  was wiped or given away. A removed device sees **This device was removed from your account**
-  and is asked to sign out; nothing of its writing is deleted.
+  was wiped or given away. A device whose slot was freed sees **This device’s slot on your
+  account was freed** and is asked to sign out; nothing of its writing is deleted.
 - **Reconciliation.** Because the CRDT `docUpdates` log is per-device, cross-device
   changes travel as `Doc.body` snapshots. Reconciliation is **single-flight** — one run at a
   time, with a trigger during a run coalescing into exactly one follow-up — and armed on four
@@ -370,7 +494,11 @@ cloud code paths, no cloud UI, and the schema is identical to the base app.
   stale content. That mount gate never leaves a document unopenable: if a divergent doc's local
   provenance marker is missing (so it cannot be proved locally authored) it still opens, taking the
   current row body and keeping the local side as a recoverable revision, rather than blocking the
-  editor for good. The mounted-editor flush is **awaitable and reports which body it persisted**: if
+  editor for good. The same gate is driven again whenever a paired device's writing lands
+  underneath an editor that is already open (§ 4.9.2), so it no longer runs only at mount; one
+  reconciliation of a document runs at a time, chained in the order they were asked for, since
+  two at once would each read the state before either had written and both would mint the same
+  safety revision. The mounted-editor flush is **awaitable and reports which body it persisted**: if
   the editor holds unsaved local edits the pulled remote body is preserved as a recoverable safety
   revision and the live local text is kept, so neither side is ever silently overwritten. A
   freshly-mounted, never-edited editor is correctly seen as clean — the autosave seeds its baseline
@@ -405,21 +533,25 @@ cloud code paths, no cloud UI, and the schema is identical to the base app.
   drops any undecryptable row from the result and flags the mismatch, so the app stays
   reachable and the conflict banner appears in settings. The user resolves it by **adopting**
   the account key (enter the account passphrase; the device re-seals its own rows under it) or
-  **erasing** the account's unreadable copy (kept: this device's notes). Erase is irreversible,
-  so — like deleting a space — it is a two-step gesture: an explicit "can't be undone" warning
-  plus a typed confirmation word (`ERASE`) that arms the destructive button. The escrow swap
-  inside erase runs only when the device holds a **pending escrow** to install; a mismatched
-  device without one erases the unreadable rows but leaves the account key (and the mismatch)
-  in place — it never deletes the account escrow with nothing to replace it, which would leave
-  the whole account keyless. If no account escrow exists either, the flag protects nothing and
-  erase clears it. The route-level
+  **erasing** the account's unreadable copy. The irreversible step requires typing `ERASE`
+  after a warning. Writer verifies the signed-in account and this device's pending escrow
+  before replacing the key. It queues deletion of the old key's encrypted operations and
+  attachment chunks together with the replacement escrow, even when the device could never
+  open those operations. It also removes local rows and pending history under the old key.
+  The device keeps its own writing. Other devices receive the cloud changes when they sync.
+  Local copies and backups on those devices can remain. A missing replacement, a changed
+  account or a failed transaction leaves the conflict open with a retry message. A stale
+  warning with neither escrow clears without a deletion. The route-level
   recovery screen still catches a genuine read failure, and its **Unlock in settings** action
-  is a full navigation to the Account tab. Never clobbers, never silently loses. The New-space
+  is a full navigation to the Cloud sync tab. Never clobbers, never silently loses. The New-space
   (Templates) screen also surfaces the lock **proactively**: `useCloudLockReason` (mismatch >
-  keyless > none) drives an inline notice that names the reason and links to the Account tab, and
+  keyless > none) drives an inline notice that names the reason and links to the Cloud sync tab, and
   space creation is disabled while a lock holds; a submit that still races the lock is caught and
   mapped to the same notice (`CloudKeyError` → locked, anything else → a generic failure), so a
   refused write is never an unhandled rejection.
+- **Cloud setup after pairing.** A paired device sets a passphrase before signing
+  in. The vault wraps the existing root and preserves its key epoch. An empty
+  account waits for setup and leaves the paired device’s local key intact.
 - **Ordering.** The first device (with unencrypted writing) stays on passphrase-before-sign-in
   — sign-in is turned back until its writing is sealed. A **clean** device (no plaintext synced
   rows) may sign in first and then unlock/adopt the account key; while it is signed-in-keyless
@@ -441,7 +573,7 @@ cloud code paths, no cloud UI, and the schema is identical to the base app.
   blocked with the same inline notice while the lock holds. Sign-in is surfaced on
   the Home page (flag-gated) as a button at the top right of the header so it is discoverable
   before a space exists; the **Quick settings**
-  popover always offers a direct **Account** link to the account settings tab (where sign-in and
+  popover always offers a direct **Profile** link to the profile settings tab (where the display name and
   encryption live), regardless of the flag. Every sign-in attempt first opens an
   **evaluation-account acknowledgement** dialog: a red (danger) warning banner states that
   cloud sync is a demonstration
@@ -471,14 +603,22 @@ cloud code paths, no cloud UI, and the schema is identical to the base app.
   courtesy, not a security boundary; the section heading carries a persistent beta notice naming
   the limit and advising local backups.
 - **Server sees / does not see.** Cannot: bodies, titles, note text, citation
-  metadata, attachment bytes. Can: record ids and relationships, timestamps, note kinds,
-  citation keys and years, the sign-in email, sync timing/IP, and the device-registry rows
-  (random per-device client identity plus joined/last-seen timestamps — identifiers and timing
-  the sync protocol already exposes). Sign-in is invite-only.
+  metadata, attachment bytes, or the account identity registry's public signing JWKs and
+  authorisation times (sealed in the row envelope). Can: record ids and relationships,
+  timestamps, note kinds, citation keys and years, the sign-in email, sync timing/IP, the
+  device-registry rows (random per-device client identity plus joined/last-seen timestamps
+  — identifiers and timing the sync protocol already exposes), and the account identity
+  registry's pseudonymous row id — the same device id every operation frame already
+  carries in its plaintext routing header. Account creation is not supported.
 
 See [`docs/cloud-sync-beta.md`](cloud-sync-beta.md) for the full design note and the
 manual verification protocol. *Covered by:* `middleware.test.ts` (the P1–P8 ciphertext and
-mismatch-lock spike), `envelope.test.ts`, `keys.test.ts` (incl. fingerprints),
+mismatch-lock spike, plus the replicated-control-row gates),
+`accountDeviceIdentityStore.test.ts`, `accountDeviceIdentityRegistrar.test.ts`,
+`writerFrameVerifier.test.ts` (same-account trust and the two-source agreement rule),
+`frameIngestion.test.ts` (identity/operation orderings and the acknowledgement lock),
+`peerCatchUp.test.ts` (account-only identities refused at peer ingress),
+`envelope.test.ts`, `keys.test.ts` (incl. fingerprints),
 `errors.test.ts`, `keyMismatch.test.ts`, `keylessLock.test.ts`, `lockReason.test.ts`,
 `keylessGuard.test.ts`, `useCloudLockReason.test.tsx`,
 `recoveryCode.test.ts`, `setup.test.ts` (incl. adopt/erase, add-only publish, sign-in guard),
@@ -489,6 +629,415 @@ incl. the missing-baseline fallback), `useDocCrdtReady.test.tsx`, `snapshot.test
 CRDT ⇄ body round-trip), the `src/components/errors/`, `src/components/templates/` (the
 write-lock notice) and `src/components/settings/tabs/cloud/` component tests, and
 `cloud-sync.spec.ts` / `cloud-crdt-recovery.spec.ts` / `templates-form.spec.ts`.
+
+#### 4.9.2 Device pairing (Stage 2A, in progress)
+
+Direct device-to-device sync over the local network, with no Writer-operated
+server. The normative protocol lives in `packages/writer-sync/docs/`
+(threat model, pairing protocol, test vectors); this section tracks what is
+wired into the app.
+
+- **Entry point.** Settings → Device sync → **Pair another device** opens the
+  pairing dialog; the tab itself is one link away from Home (§ 4.9 route table).
+  The dialog is mounted only while open and opens on a **start choice**: *Show a
+  code to start pairing* or *Scan the code on your other device*. Nothing protocol-shaped is on that screen — no code, no symbol pager,
+  no scanner — so the flow reads as a sequence (one device shows, the other
+  scans) instead of two codes appearing at once with nothing to say whose turn
+  it is.
+- **The choice is presentational.** It selects what this screen displays and
+  nothing else; the protocol half a device plays is still settled by the payload
+  that arrives (`resolvePairingRole` — a reply is accepted by the device whose
+  offer it answers, an offer is answered by whichever device read it). Choosing
+  *show* on both devices costs a tap, not a stuck exchange: the showing screen's
+  own action leads to the scanner. This is not the earlier role question, which
+  committed a device to a half before anything had been scanned.
+- **One step per screen.** A code and a scanner are never shown together, nor a
+  code beside the verification gate. Two QR surfaces at once read as two things
+  to do at once and give no clue which device is meant to be doing which.
+- **Showing.** Gathering starts when the dialog opens, not when the code is
+  asked for, so choosing *show* reveals a code that is usually already prepared;
+  until it is, the wait is named in place. Every device gathers a WebRTC offer
+  over a connection with **no ICE servers** (same-network only, never a public
+  STUN fallback) and displays it as one or more QR symbols, with a single
+  action — **It's been scanned — scan the reply** — that replaces the code with
+  the scanner and back. Candidate gathering is bounded by a deadline; reaching
+  it is not a failure, and the code is shown from whatever candidates were
+  gathered. Only a description with **no** candidate at all fails. Failures are
+  reported generically (never peer-supplied text), with two named exceptions
+  whose advice differs: a payload too large to encode (retrying cannot shrink
+  it) and an expired code (the fix is a fresh code — payloads are valid for
+  five minutes, sized for the photograph-and-paste path).
+- **Reading.** A device that reads an offer answers it, from a session opened
+  for the purpose: it cannot answer a description it authored, so the offer it
+  was showing is closed and replaced. It then shows the reply for the peer to
+  read back, and moves to the digits only when the user says the reply was
+  taken — nothing reaches this device when its peer reads a code. That ordering
+  is why the reply and the gate are separate screens: this device knows the six
+  digits as soon as it has answered, but its peer learns them only after reading
+  the reply.
+- **Nothing lands under a moving finger.** The reply step replaces the scanner
+  the instant a payload decodes, so the reply waits **behind a reveal** rather
+  than sharing a screen with the action that dismisses it, and the digits keep a
+  secondary way back to it. That way back re-shows the same reply: answering is
+  replay-guarded, and a second answer would move the digits the peer is
+  comparing against. Without both, a reflex press cost the whole exchange. The
+  reply keeps the usual five-minute validity — the guard buys deliberation, not
+  a longer life.
+- **Role resolution.** Decided from the payload (`resolvePairingRole`): a reply
+  is accepted by the device whose offer it answers, and an offer is answered by
+  whichever device read it. An earlier rule ranked the two device ids and let
+  only the greater answer, which is sound for two devices watching a channel and
+  wrong for two watching a camera — in the ordinary flow only one device ever
+  reads anything, so the lower-ranked reader waited on a reply nobody was
+  preparing. Scanning on both devices now fails visibly on the next scan instead
+  of hanging. A device that reads **its own** code is told so, with the scanner
+  left open.
+- **Verification gate.** Both devices hold at the same gate and complete only on
+  an explicit human confirmation that the six digits match. Nothing is
+  transferred on authentication alone.
+- **Key agreement.** A completed scan releases its collection immediately.
+  Duplicate requests share a single key creation attempt. The two devices must
+  prove they hold the same root secret at the same epoch for this pairing
+  session, even when both already hold keys. If confirmation fails, the
+  dialog identifies the encryption key conflict and advises backing up both
+  devices. Each device retains its own key and writing.
+  **Devices paired** appears only after the trust record commits.
+- **Trust is committed in two phases.** Confirming the digits authenticates the
+  peer in memory only. Nothing is written to `trustedDevices`, the session is not
+  published to the P2P provider, no scope channel is taken up and catch-up does
+  not start until the root secret has crossed; the device is recorded at that
+  point and gains sync authority only then. An incomplete pairing therefore
+  leaves nothing behind, whether it expired, failed or was cut short by the tab
+  closing — there is no cleanup step for a crash to skip. A known device id
+  presenting a different identity key is refused before any key material moves,
+  not after.
+- **Confirming too late.** The session deadline is the earlier of the two signed
+  ones, and is checked again when the account key is sealed — the step the human
+  confirmation gates. Past it the pairing ends instead of completing: no key is
+  sealed, the ephemeral key is discarded, the channel closes, and the dialog
+  reads *expired*. Nothing was recorded, so a device the user had removed is
+  still removed and one that was already trusted is untouched.
+- **Switching roles.** Scanning the other device's offer closes the local
+  offer. Neither a late success nor a late failure of that offer can replace
+  the active session's verification screen.
+- **Reading a code.** Three paths, offered together: the **live camera**, an
+  **uploaded photograph**, or **pasted text**. The camera is offered first
+  because it is the only one that works between a desktop and a phone unaided,
+  but it is never the only one — the other two need no permission and remain
+  present regardless. `getUserMedia` is called on an explicit press, never on
+  mount, and asks for the rear camera by preference. Frames are sampled every
+  300 ms and passed straight to the decoder; a frame that will not decode is the
+  normal case, not an error. The stream is released on every exit — a successful
+  scan, an explicit stop, or the surface unmounting — so no camera outlives the
+  dialog. A refusal (`NotAllowedError` / `SecurityError`) and an absent camera
+  are reported as distinct, non-terminal states with the fallbacks intact, and
+  the user may try again. Delivery requires `Permissions-Policy: camera=(self)`
+  in `vercel.json`; without it the browser blocks the camera in production while
+  local development works. Decoding happens entirely on the device — where the
+  browser has no `BarcodeDetector` the WASM engine is **served by the app**,
+  never fetched from a CDN, so scanning works offline and contacts nobody. An
+  uploaded photograph is decoded to a bitmap before the platform detector sees
+  it: Chromium's own `BarcodeDetector` refuses a `Blob` although the IDL admits
+  one, and a chosen file is exactly that. Compiling that engine requires
+  `script-src 'wasm-unsafe-eval'` in the same `vercel.json` header: under CSP3 a
+  bare `script-src 'self'` refuses every WebAssembly compile, so on the engines
+  that have no `BarcodeDetector` — Firefox and Safari, including iOS — scanning
+  fails in production while local development works. The directive permits
+  WebAssembly alone, not `eval`.
+- **Pairing code display.** The codec carries **2600 characters per symbol**
+  (headroom under the encoder's 2953-character version-40/EC-L ceiling for the
+  part prefix), so an ordinary offer is a single symbol and no pager appears.
+  A payload larger than that is split into the codec's bounded sequence (max 8
+  parts) and stepped through manually — no timed cycling, so nothing needs
+  reduced-motion gating. The symbol's own text sits beneath it as selectable
+  text and follows the pager, so the exchange works with no camera at all. A
+  payload past the symbol ceiling reports an error rather than rendering
+  nothing. Outstanding symbols are named individually ("Still to scan: symbol
+  2"), never as a bare count that reads as a quantity. Progress and failure are
+  announced via `role="status"` / an error banner, and failure copy never embeds
+  peer-supplied text.
+- **Device identity.** Created on first use and stored in the never-synced
+  device vault: a non-extractable ECDSA P-256 pair persisted as `CryptoKey`s.
+  The device id is **derived from the public key** (SHA-256 over its SPKI form,
+  first 16 bytes), never minted, so id and key cannot disagree. The account
+  vault binds stored roots to this same id.
+- **Journal retention and compaction.** Settings → Account → **Keep sync history
+  for** sets how long journalled operations are kept: 7 / 30 / 90 days or 1 year,
+  default **30 days**, stored in `meta` (`journalRetentionDays`, malformed values
+  read as the default). The journal is compacted once per sync boot, off the boot
+  path (best-effort, logged on failure). Cloud profiles keep the current
+  revision of each entity for each scope and key, including signed deletions.
+  An unpaired device must be able to recover from the journal alone. Cleanup
+  needs an applied replacement that the account can authenticate and decrypt.
+  It checks both journal entries again in the deletion transaction. Removing
+  the last paired device leaves cloud deletions in place.
+  On peer-only profiles a frame is dropped once **every
+  currently-trusted device has acknowledged it**, or once the window has elapsed —
+  whichever comes first, so a device that never returns cannot hold the journal
+  open. With no trusted device paired, the window governs alone. Acknowledgements
+  are tracked per originating device within a scope, never as one mark per scope:
+  an operation from one device that is logically older than an acknowledged
+  operation from another has not thereby been seen. A device acknowledges only
+  what it actually stored: a frame it accepted and its journal then refused to
+  keep (a full disk, a closed database) leaves that origin unacknowledged for the
+  whole reply rather than acknowledged over the hole, so the peer keeps the frame
+  and offers it again. A frame *refused* as inauthentic is not a hole and does
+  not hold the acknowledgement back. Inbox rows are **never**
+  pruned — the inbox is the replay guard — and a deletion is exempt from the
+  window entirely: a tombstone and the signed delete frame it names are one
+  retention unit, dropped together in one transaction. That transaction first
+  records in the inbox what the deletion settled for its entity's retained older
+  operations the inbox has not already recorded and that pass the same admission
+  as materialisation (structure, payload hash, table policy, a trusted signature,
+  checked before the transaction opens, and still the same frame field for field
+  inside it, or recorded from the verified copy if the journal lost the frame in
+  between; history that could not be verified yet is kept in `syncPendingHistory`
+  so its deletion stays held across passes even after the journal loses it) — the deletion `applied`, an older
+  put `tombstoned`, an older delete `superseded` — because this device's own
+  operations never pass through the inbox, and without the tombstone an older put
+  would read as pending: the next sweep would apply it again and resurrect the
+  entity, and a scope move would refuse to run. A later operation is left alone,
+  since it may yet restore the entity. A deletion whose older history could still
+  verify later — a frame whose author's identity has not arrived — stays, with its
+  frame and that history, until the history verifies; history that can never be
+  admitted — including a signature its author's known key refuses — does not hold
+  it. A retained row that does not decode is never ordered:
+  it holds nothing, earns no inbox entry, and compaction leaves it in place. Under a deletion still standing, the retention window
+  settles admissible history with an inbox entry as it drops it, so a replay finds
+  its verdict. A peer's acknowledgement
+  marks every deletion from that origin it has read past, recorded with the
+  watermark it arrived with, so the evidence outlives the frames the comparison
+  was made against. Release needs every still-trusted device to have marked it;
+  age alone can take neither half, so a long-absent device can neither resurrect
+  a deleted entity nor be left holding it. Removing a device is the other
+  release: it is what lets go of what was only being kept for that device, and
+  what releases everything when the last device goes — a routine pass with no
+  devices paired deliberately holds, because a peer paired tomorrow could still
+  be holding what was deleted today. A peer last seen beyond the window resynchronises by full
+  state exchange, not journal replay: it is sent freshly minted `put` frames for
+  current state alongside the scope's retained deletions, which merge by the
+  normal convergence rules rather than overwriting what it changed while away.
+- **Frames are device-signed.** Every journalled frame carries an ECDSA P-256
+  signature made with this device's identity key, computed over the whole frame
+  except the signature itself under a domain label distinct from the pairing
+  labels. A receiver verifies it after structural and payload-hash validation and
+  before decryption, against the public key in its trusted-device record. A frame
+  whose origin is unknown, removed or revoked — or whose signature is absent or
+  does not verify — is refused and never journalled. The AAD already proved a
+  frame's header and payload belonged together; the signature is what makes its
+  `deviceId` a claim the receiver can check, since every device in the account
+  holds the same content key. One consequence: a device accepts operations only
+  from devices it has itself paired with, so a device paired with two others
+  cannot relay their operations to each other.
+- **Transfer and catch-up.** Paired devices exchange one manifest per accessible
+  scope — a high-water mark and a count per originating device — and each asks
+  only for what it lacks. Counts, not marks alone, reveal a gap: a peer holding
+  more operations behind the same mark is missing frames no mark can name, so
+  that origin is requested whole. A scope this device cannot decrypt is never
+  requested. Replies are batched under both the protocol's frame-count ceiling
+  and the byte budget the transport advertises, so no message outgrows the
+  channel; a frame too large for any message even alone is skipped and
+  reported rather than allowed to kill the reply, and a send failure mid-reply
+  never withholds the final marker the acknowledgement depends on. Each
+  session keeps reading while its outbound reply is in progress. After
+  processing a non-final batch it sends `frames-next` to invite the next batch.
+  That signal never confirms storage or advances compaction. Only the final
+  acknowledgement records progress. Verified frames are appended to the journal and materialised by the
+  same inbox-guarded sweep every provider shares, so an operation arriving by two
+  providers still applies exactly once. Attachments transfer in the same
+  conversation, but never as an oversized frame: the raw `noteAttachments.blob`
+  is AES-GCM-sealed once, split into 128 KiB ciphertext chunks, and replaced in
+  the row payload by its authenticated manifest. The holder offers manifests
+  after the final catch-up frame batch, one page at a time and only as many as
+  the peer will take at once; the peer asks for the page after the one it has
+  finished with, so a space with hundreds of images is walked rather than
+  offered once and refused. The peer asks only for the chunks it lacks, a page
+  at a time, and asks for the next page only once the one in flight has been
+  answered. Chunks are served at the connection's pace rather than written as
+  fast as they are read, so a large attachment cannot outrun the link and end
+  its own session. A holder that cannot supply a chunk it was asked for says so rather
+  than falling silent, and the receiver drops that transfer instead of waiting
+  on it for the life of the session. Each chunk is verified before it is stored,
+  and an interrupted transfer resumes from the persisted gap rather than
+  restarting. The receiver keeps the
+  thin frame journalled but unstamped in the inbox until the complete ciphertext
+  verifies and opens into the domain `Blob`. Dexie Cloud replicates the same
+  bounded ciphertext as `syncAttachmentChunks` rows, so cloud and WebRTC carry
+  one provider-neutral thin-frame contract.
+- **Rebuilding a scope.** A new or returning peer can request current rows and
+  retained deletions when the journal has been compacted. Each received row's
+  entity ID, scope, mutation ID and logical timestamp must agree with the signed
+  operation before the row can be saved or acknowledged in the local inbox.
+  The local `syncSourceFrames` table keeps the signed winning put for a received
+  row. Rebuilding sends that original frame so the same device wins a tie on
+  every route. The receiving peer independently verifies the author. A local
+  edit or deletion retires the saved frame. Account reset removes any saved
+  frames under the retired key. Locally authored rows can be signed again here.
+  The sender includes retained deletions even if no live rows remain. It skips
+  scopes whose key it lacks.
+- **Root-secret handover.** A device paired for the first time holds no key
+  material, so it could decrypt nothing it was sent. After confirmation — never
+  on connectivity alone — each device announces whether it holds a root, and the
+  holder seals its own for the one that lacks it: ECDH P-256 to the peer's
+  session ephemeral key, AES-256-GCM, with the transcript bound into the AAD so
+  a wrapper lifted from another exchange cannot be replayed. Which device sends
+  follows from who holds key material, not from the pairing role. The rotation
+  epoch travels beside the wrapper, since a receiver that guessed it would derive
+  a key that decrypts nothing and look exactly like a peer with nothing to send.
+  A device that already holds a root refuses an unasked-for one — its rows are
+  sealed under the key it has. Announcements repeat until the peer is heard,
+  because two people never confirm at the same instant and a channel drops what
+  arrives before anything is listening. Key material and catch-up share the one
+  channel, and both are read from the moment it opens rather than in turn: each
+  device waits for key material on a deadline of its own, so a peer whose
+  deadline passes first starts syncing while this one is still listening for
+  keys. Its opening manifest is held until catch-up reads it, rather than being
+  refused — sent once and never repeated, a refusal cost that direction of the
+  exchange for the whole session. Each protocol withholds only what certainly
+  belongs to the other, so a message belonging to neither still reaches both
+  decoders and is refused by each. The root is zeroed as soon as it is
+  stored, and the receiving device derives its ring exactly as a passphrase
+  unlock would; there is no separate paired-device key path.
+- **The device list, removal, and re-pairing.** Settings → Device sync lists
+  every device the account has paired with, revoked ones included and badged as
+  removed — a list that silently forgot a removal would leave "never paired"
+  and "paired and removed" indistinguishable. Removing a device marks its
+  trust record revoked (kept, never deleted): it can open no new authenticated
+  session and every frame it signs is refused, but nothing already copied to it
+  can be recalled, and the list says so beside the action. Every tab observes
+  committed revocations and closes the matching session and cached channels.
+  Live sends check the stored trust record before each batch, image offer and
+  chunk, including work forwarded by another tab. The receiver checks trust
+  for every inbound frame, including those already in flight. Removal is undone
+  only by pairing the device afresh: a completed, digit-confirmed exchange
+  reactivates the record if — and only if — the presented identity key equals
+  the stored one, and the dialog declares success only after that adoption has
+  been recorded. A known device id presenting a different key fails the pairing
+  with named copy (`trusted-key-mismatch`) and leaves the record untouched.
+- **Connection state.** Sessions are made by the pairing exchange and survive no
+  reload, so *not connected* is the resting state on every app start. Every row
+  states it — a blank row left a paired device looking ready to sync when
+  nothing could reach it — and every row not carrying offers **Reconnect**.
+  Only the app-wide notice is gated to a live loss. Each session publishes a `PeerLinkState`
+  (`connecting` / `connected` / `interrupted` / `closed`); `disconnected` and
+  `failed` collapse into `interrupted`, since with signalling only through the QR
+  exchange there is no ICE restart to attempt. The registry reports these to a
+  page-lifetime store (`peerLinkStatus`) holding `connecting` / `connected` /
+  `dropped` per device, where **`dropped` is reachable only from `connected`** —
+  so a pairing that never came up, and a session torn down locally, both leave
+  nothing behind. Liveness lives there rather than in the provider observable:
+  `useSyncStatus` reads `durableSync`, which P2P does not offer. A row shows its
+  state as a `StatusBadge` (*Not connected* at rest, glyphless; *Disconnected*
+  for a link lost mid-session); that loss also raises one app-wide notice (`NoticeDock` → `InlineBanner`, `role="status"`, out of flow,
+  no dialog, no focus taken). **Dismiss** clears the notice with a 44 × 44 pixel
+  target so controls beneath it remain reachable on a phone. **Open device sync**
+  clears the notice and opens the device list. Both leave the disconnected badge
+  intact. Losing another connection raises a fresh notice. The row offers
+  **Reconnect**, a fresh exchange — the transport is gone and no channel remains
+  to renegotiate over. The trust record persists and both devices already hold
+  the root secret, so **no second key handover** occurs.
+- **What a device has seen.** A catch-up summary counts each operation once.
+  Each device advertises its history one page at a time, within the message
+  size and entry limits. The peer sends one request per page, even when it
+  needs nothing. The sender completes that reply before sending the next page.
+  A saved receipt still counts after compaction. A journal entry without a
+  receipt must pass the same checks as an incoming edit, including matching
+  the decrypted row to its signed metadata. A rejected edit cannot advance
+  the summary and hide a valid earlier change. When an image moves between
+  spaces, the receiver checks its replacement with the destination space's key.
+- **What a device may ask for.** A peer's manifest is filtered by whether this
+  device *could decrypt* a scope, which is not the same question as which scopes
+  it already holds. Stage 1 derives one content key for every scope, so a device
+  holding the account key can read any scope offered; deciding from what it
+  already had would leave a freshly paired device — holding none — asking for
+  nothing, and so never receiving the first scope that would let it ask.
+- **Channels are used only once open.** A device that creates a data channel
+  holds it in `connecting` while the connection forms, and writing then throws;
+  the answering device never sees that state, since its channel arrives open.
+  Catch-up and key transfer therefore wait for `open` rather than for the channel
+  to exist.
+- **Proven end to end.** `pair-sync.spec.ts` drives two browser contexts through
+  a real WebRTC pairing and asserts that writing held by one device appears on
+  the other, live and after a reload. `pair-sync-content.spec.ts` goes inside a
+  space: a brain-space note and the text typed into it cross to a canvas that is
+  already on screen, and text typed into a document reaches an editor the other
+  context already has open — with no navigation on the receiving side, which is
+  what separates a document that syncs from one that merely would on a revisit.
+  `attachments-pair-sync.spec.ts` adds an
+  image larger than two transfer chunks on one context and proves it renders on
+  the peer and survives reload. `peer-link-state.spec.ts` drives the real
+  registry, store and surfaces through every state around a lost link, faking
+  only the browser event (`window.peerLink`, dev/E2E builds only);
+  `pair-device-drop.spec.ts` pairs two contexts for real and closes one, proving
+  a genuine drop reaches the same place. Two physical devices on a network remain
+  slice 2A.9 and are not discharged by any of them.
+- **Live peer sync.** Catch-up answers "what did I miss?" when a connection
+  opens; work written *while* a peer is connected reaches it as it is journalled.
+  The P2P provider is named at boot beside Dexie Cloud and supplies a transport
+  per scope over the paired connection; a registry stands between it and pairing,
+  so the provider never depends on the dialog's lifetime. Only frames this device
+  authored are sent — one that arrived from a peer is already held there. The
+  message is the same `frames` message catch-up speaks, so a receiver verifies,
+  journals and materialises it by exactly the path everything else takes.
+  After a local commit, other tabs in the same profile receive its operation ID
+  over a database-specific broadcast channel. A tab with an active peer reads
+  that operation from the journal and checks the author before sending it.
+  Local writes check the latest accepted logical time in the shared inbox
+  within the write transaction, so an already-open tab can edit or delete
+  content received by another tab even when the peer's clock runs ahead.
+- **An arrived document reaches the screen.** Materialising a frame updates a
+  row, and every surface but one refreshes itself from there. A document is the
+  exception: its editor renders from the CRDT log, which is local-only and which
+  no frame touches, so an arriving body used to stay invisible until the editor
+  was remounted by navigating away and back. Each document another device wrote
+  to is therefore put through the same gate a mount uses (§ 4.9.1): the arriving
+  body replaces what an open editor is showing at once, and a document no editor
+  holds has its log reseeded and other tabs told to remount onto it. A document
+  the gate found already in agreement is announced to nobody. Local work that
+  was never written to the row is kept first as a recoverable **pre-sync**
+  revision, and only then replaced — but a revision is minted only where there
+  is something to protect, since a body arrives on every pause in the other
+  person's typing and revisions replicate. This device's own frames are skipped:
+  it already shows what it typed. Convergence remains whole-document
+  last-writer-wins; merging concurrent edits needs the CRDT itself to cross the
+  peer link, which is still not wired.
+  Each direction uses a separate live channel per scope. The control channel
+  exchanges catch-up manifests. Each live sender owns its image catalogue and
+  cursor. Edits from one transaction travel together in commit order, split
+  into batches under the message size and count limits. Frames, offers and
+  chunks wait in turn for capacity on that channel. The receiver sends
+  `frames-next` after processing each live batch, including the last batch of
+  a commit. Later edits on that channel wait for this signal. If the connection drops,
+  the next write opens a fresh link.
+  Pairing a device again replaces whatever session was registered for it, which
+  is what lets a device carry live work again after a connection dropped. A frame
+  that misses the peer either way stays journalled, and catch-up carries it.
+- **Recorded limits.** Revision payloads are not chunked: an individual revision
+  that exceeds the carrier budget is skipped and reported, then offered again on
+  a later catch-up. Attachment chunk rows are removed transactionally when their
+  attachment is deleted, but orphan collection beyond that same-transaction
+  path is deferred. More than two devices is also not wired: the channel factory
+  takes the peer that is connected, and fanning a scope across several needs a
+  send that reaches all of them and a receipt credited to one. The pairing exchange
+  runs against real WebRTC between two browser profiles, driven end to end by
+  `pair-device.spec.ts`; it has not yet been verified between two physical devices
+  on a real network.
+
+*Covered by:* `qrSignallingAdapter.test.ts`, `pairingSession.test.ts`,
+`payloadValidation.test.ts`, `replayCache.test.ts`, `pairingCodec.test.ts`,
+`qrSequence.test.ts` (package); `deviceIdentityStore.test.ts`,
+`createPairingSignaller.test.ts`, `journalRetentionPreference.test.ts`,
+`pruneExpiredOperations.test.ts`, `journalRetention.test.ts`,
+`PairingCodeDisplay.test.tsx`, `PairingCodePager.test.tsx`,
+`PairDeviceDialog.test.tsx`, `PairDeviceSection.test.tsx`,
+`PairingRoleChoice.test.tsx`, `InitiatorPairingView.test.tsx`,
+`JoinerPairingView.test.tsx`, `pairingExchangeReducer.test.ts`,
+`JournalRetentionSelector.test.tsx`; and `pair-device.spec.ts`.
+Attachment framing, assembly and transfer are covered by
+`operationJournalMiddleware.test.ts`, `writerFullState.test.ts`,
+`writerOperationMaterialiser.test.ts`, `attachmentChunkStore.test.ts`,
+`attachmentTransfer.test.ts`, `peerCatchUp.test.ts`, and
+`attachments-pair-sync.spec.ts`.
 
 ---
 
@@ -502,7 +1051,7 @@ Reached via the cog in the sidebar header. The **back** link returns to the acti
 | **Sharing** | Coming soon | *"Per-space visibility and shared links"* placeholder. |
 | **Template** | Coming soon | Cannot change template after creation; placeholder explains. |
 | **Members** | Present | Component scaffold (no implementation). |
-| **Backups** | Active | Manual `.md`-zip snapshots scoped to this space. Persisted in IndexedDB and re-downloadable from the history table. See § 4.15. |
+| **Backups** | Active | Manual `archive-v3` snapshots scoped to this space. Persisted in IndexedDB, re-downloadable and restorable from the history table. See § 4.15. |
 | **Danger zone** | Active | Delete button stays disabled until the typed confirmation matches the space name. Deletion redirects to Home. |
 
 *Covered by:* `space-settings.spec.ts`, `SpaceSettings.test.tsx`.
@@ -513,6 +1062,7 @@ Reached via the cog in the sidebar header. The **back** link returns to the acti
 
 - **Storage:** IndexedDB via Dexie. No network calls for user content.
 - **Autosave:** ~600 ms debounce from the last keystroke.
+- **Notebooks:** notebook metadata, pages and bounded source/thumbnail/vector assets are stored in the same space database; page-bundle writes and deletes are transactional.
 - **Survival:** Hard reload, route navigation, browser restart.
 - **Continue writing:** Home shows a *Continue writing* link to the most-recently-touched space if any exists.
 
@@ -550,15 +1100,15 @@ i18next is wired in with namespaces `common`, `chrome`, `screens`, `app`, `templ
 
 ### 4.15 Backups
 
-Manual export of an entire space as a Markdown `.zip` archive, with a history of past snapshots kept in IndexedDB. Reached via **Space settings → Backups**.
+Manual export of an entire space as a canonical `.zip` archive with a human-readable Markdown projection, with a history of past snapshots kept in IndexedDB. Reached via **Space settings → Backups**.
 
 **Recovery.** Structured archives include a manifest and records alongside Markdown. Import creates a new space. Snapshot restore saves a safety copy first. Both prepare editor state before writing and commit document seeds with their rows, so failure leaves no partial import or replacement.
 
 **Snapshot creation.** Clicking **+ snapshot now**:
 
-1. Reads a consistent snapshot of the space inside a single Dexie read transaction (spaces, sections, docs, notes, annotations, citations, connections, palettes).
+1. Reads a consistent snapshot of the space inside a single Dexie read transaction (spaces, sections, docs, Brain Space records, citations, palettes, notebooks, notebook pages and notebook assets).
 2. Builds a `.zip` in-memory with [`JSZip`](https://www.npmjs.com/package/jszip).
-3. Inserts a `Backup` row (`kind: 'manual'`, `format: 'md-zip'`, `payload: Blob`, `size`, `when`, `scope: spaceId`).
+3. Inserts a `Backup` row (`kind: 'manual'`, `format: 'archive-v3'`, `payload: Blob`, `size`, `when`, `scope: spaceId`).
 4. Triggers a browser download of the same blob via a temporary `<a download>`.
 
 **Doc body → Markdown.** Lexical-serialized doc bodies are hydrated into a headless editor (`@lexical/headless`) and run through `$convertToMarkdownString(TRANSFORMERS)` — the same transformer set used by the live editor, so headings, lists, links, code, and quotes round-trip with high fidelity. Plain-text seed bodies (not yet serialized) pass through unchanged.
@@ -575,10 +1125,20 @@ Manual export of an entire space as a Markdown `.zip` archive, with a history of
 ├── citations.md        # bibliography
 ├── connections.md      # note-to-note edge list
 ├── annotations.md      # highlights / comments per doc
-└── palette.md          # highlight palette slots
+├── palette.md          # highlight palette slots
+├── notebooks/          # readable notebook projection + prepared source pages
+├── records/            # canonical per-row JSON for lossless restore
+├── assets/notebooks/   # canonical notebook binary assets
+└── manifest.json       # archive version, scope and record counts
 ```
 
 Subsections nest under their parent section folder. Docs whose `sectionId` doesn't resolve land in `manuscript/_unsorted/`.
+
+Notebook records use `records/writerNotebooks/`, `records/writerNotebookPages/` and
+`records/writerNotebookAssets/`; binary data lives in `assets/notebooks/`, never as base64 JSON.
+Import remaps notebook/page/asset identities and their references. Restore replaces the existing
+notebook subtree transactionally. The parser validates ownership, asset kinds and resource ceilings,
+including safe-vector documents, before any rows are written.
 
 **History table.** A live-queried list of `Backup` rows for the current space, newest first. Each row exposes:
 
@@ -587,7 +1147,7 @@ Subsections nest under their parent section folder. Docs whose `sectionId` doesn
 | WHEN | `backup.when` | Relative time ("just now", "12 min ago", "3 h ago", "2 d ago", or ISO date for older entries) |
 | KIND | `backup.kind` | Currently always `manual` |
 | SIZE | `backup.size` | Human-readable (B / kB / MB) |
-| Actions | — | `↓ download` (re-downloads the stored blob) · `delete` (confirm dialog → row removed) |
+| Actions | — | `restore` for `archive-v3` · `↓ download` (re-downloads the stored blob) · `delete` (confirm dialog → row removed) |
 
 Settings → Export / import accepts structured archives. Markdown-only ZIPs remain readable outside Writer.
 
@@ -609,7 +1169,7 @@ Settings → Export / import accepts structured archives. Markdown-only ZIPs rem
 The app is an installable progressive web app.
 
 - **Manifest & icons.** A web app manifest (`name: LIpsum Writer`, `display: standalone`, relative `start_url`/`scope`/`id` so both deploy bases work) with path-only SVG icons using the upright Source Serif 4 `L`: standard, maskable, and monochrome variants. PNG fallbacks are provided at 192/512, 512 maskable, and 180 apple-touch sizes. `theme-color` metas follow the light/dark colour scheme (paper/ink tokens).
-- **Offline shell.** A generated service worker (Workbox `generateSW` via `vite-plugin-pwa`) precaches the full build — scripts, styles, fonts, icons — with an `index.html` navigation fallback. Data was already local (IndexedDB), so once the shell is cached the whole app works offline. No runtime caching rules exist: Dexie Cloud traffic always passes through to the network.
+- **Offline shell.** A generated service worker (Workbox `generateSW` via `vite-plugin-pwa`) precaches the full build — scripts, styles, same-origin font files, the WebAssembly QR decoder and icons — with an `index.html` navigation fallback. Data was already local (IndexedDB), so once the shell is cached the whole app works offline. No runtime caching rules exist: Dexie Cloud traffic always passes through to the network.
 - **Prompted updates.** `registerType: 'prompt'` — a new build is never activated silently. When an update is waiting, a global `InlineBanner` (`role="status"`, testid `pwa-update-banner`) appears above every route: "A new version is available" with a **Reload** action. Only that action activates the waiting worker and reloads the tab. The banner is driven by the `pwaUpdateState` signal; the dev/E2E boot param `?pwa-update=1` forces it headlessly (stripped from the URL, hash route preserved).
 - **Storage protection.** Boot silently calls `navigator.storage.persist()`. The outcome is reported read-only in **Settings → Export / import → Storage protection** as *Protected* / *Best effort* / *Not supported in this browser* (testid `settings-storage-protection`).
 - **Boot wiring.** `useAppBoot` registers the service worker and requests persistence before the cloud session starts; both are no-ops where unsupported and in dev builds.
@@ -783,6 +1343,16 @@ A single Zustand store (`useUI`) holds UI state. Persisted (via `localStorage`):
 | Brain Space note | Escape (while editing) | Revert |
 | Brain Space note | Shift-click | Start / complete a connection |
 
+Shortcut hints show the running platform's keys: adjacent glyphs on Apple (`⌘\`), `+`-joined
+words elsewhere (`Ctrl+\`). This holds in the chrome, in settings copy that names the modifier
+(the **Show keyboard hints** description), and in Help Center articles, which write a
+shortcut as an inline `kbd:` code span holding a platform-neutral chord (`kbd:mod+\`); the
+article renderer shows it as a `Kbd`, and search excerpts show the same formatted text.
+
+*Covered by:* `ui/Kbd.test.tsx`, `help/Markdown.test.tsx`, `lib/help/search.test.ts`,
+`lib/help/content.test.ts`, `settings/placeholders/GlobalSettingsPlaceholders.test.tsx`,
+`e2e/help.spec.ts`.
+
 ---
 
 ## 7. Test coverage matrix
@@ -817,8 +1387,8 @@ A single Zustand store (`useUI`) holds UI state. Persisted (via `localStorage`):
 ### 7.2 Unit / component (Vitest) — 60+ specs
 
 - **Screens:** `App`, `Write`, `Focus`, `Read`, `Split`, `Home`, `About`, `Templates`, `Citations`, `BrainSpace`, `Settings`, `SpaceSettings`, `NotFound`.
-- **Chrome:** `Topbar`, `Sidebar`, `SpaceRail`, `FocusRail`, `MobileNavDrawer`, `ModeToggle`, `PageNav`.
-- **Surfaces:** `WriteSurface`, `BrainSpaceCanvas`, `BrainSpaceNote`, `BrainSpaceDetailDrawer`, `CitationsPane`, `CitationsSidePanel`.
+- **Chrome:** `Topbar`, `Sidebar`, `WriterNotebookLink`, `SpaceRail`, `FocusRail`, `MobileNavDrawer`, `ModeToggle`, `PageNav`.
+- **Surfaces:** `WriteSurface`, `BrainSpaceCanvas`, `BrainSpaceNote`, `BrainSpaceDetailDrawer`, `CitationsPane`, `CitationsSidePanel`, notebook rail/viewer/toolbar/page actions and safe-vector renderer.
 - **Settings primitives:** `SettingRow`, `SettingsTabs`, `Chip`, `ComingSoonRow`.
 - **UI base (snapshots):** button, card, dialog, input, scroll-area, separator, tabs, tooltip, block-quote, dropdown-menu.
 - **Hooks:** `useCitations`, `useConnections`, `useDocuments`, `useNotes`, `useSpaces`, `useBackups`.
@@ -826,7 +1396,11 @@ A single Zustand store (`useUI`) holds UI state. Persisted (via `localStorage`):
 - **DB:** `db` (Dexie schema), `seed`.
 - **Utilities:** `bibtex`, `formatting`, `doc-naming`, `ids`, `utils`, `templates`, `i18n`.
 - **Backup pipeline:** `lexicalToMarkdown`, `buildSpaceMarkdownZip`, `createSpaceBackup` (snapshot read, zip layout, frontmatter, headless Lexical → Markdown).
+- **Notebook package/integration:** standalone package boundary/consumer tests, browser image processing, Writer store adapter, archive/import/restore and space-cascade coverage.
 - **Theme / tours:** `ThemeProvider`, `tokens`, `HelpMenu`, `storage`, `useTour`, `useAutoTour`.
+
+Notebook E2E coverage is intentionally deferred for this branch; the notebook work is not claimed
+E2E-green until those Playwright flows are added and run.
 
 ---
 
@@ -834,28 +1408,32 @@ A single Zustand store (`useUI`) holds UI state. Persisted (via `localStorage`):
 
 These exist as scaffolding only — they are visible in the UI but not yet functional:
 
-- **Global Settings → Account → sign-in & cloud sync** — the Account tab manages a local, on-device profile (display name + presence colour). An **encrypted cloud-sync beta** (§ 4.9.1) exists behind two activation gates but is **hidden by default** and invite-only; it is not part of the default experience.
+- **Global Settings → Account → sign-in & cloud sync** — the Account tab manages a local, on-device profile (display name + presence colour). An **encrypted cloud-sync beta** (§ 4.9.1) exists behind two activation gates but is **hidden by default**; account creation is not supported, and it is not part of the default experience.
 - **Cross-device / multi-writer collaboration** — live collaboration and presence cursors work **across tabs on the same device** today (a same-origin BroadcastChannel over the `DocUpdate` CRDT log; see § 4.2). The encrypted cloud-sync beta (§ 4.9.1) now replicates a user's own documents **across their devices**, reconciling pulled bodies into the editor at **whole-document last-writer-wins**. What is still not wired: **real-time** cross-device editing and **live cross-device presence** (a network CRDT transport), and multi-*writer* collaboration between different people.
 - **Space settings → Sharing** (per-space visibility, shared links).
 - **Space settings → Template** (change template after creation).
 - **Space settings → Members** (no implementation behind the tab).
 
 - **Auto-snapshots and cloud sync** — Backups are manual-only in v1; no scheduled snapshots, no off-device replication.
-- **Other export formats** — LaTeX, HTML, PDF; `Backup.format` discriminator is in place but only `md-zip` ships.
+- **Notebook automatic vectorisation** — the safe-vector model, validation, rendering and safe SVG interchange boundary exist, but the VTracer gate is not cleared. As checked on 2026-08-08, upstream's current `@visioncortex/vtracer` package is built with `wasm-pack --target nodejs`; the separate browser webapp exposes an older DOM-coupled converter that looks up canvas/SVG elements by document id rather than accepting the required dedicated-worker pixel input. This checkout also has no Rust/Cargo/wasm-pack toolchain from which to generate and provenance-pin a browser artefact. No Node shim, hand-edited WASM glue, CDN artefact, CSP weakening or substitute vectoriser is introduced by this branch.
+- **Notebook binary replication** — notebook assets are classified for chunked Writer Sync transport, but table-generic binary transfer is a shared prerequisite intentionally excluded from this branch.
+- **Other export formats** — LaTeX, HTML and PDF remain deferred; current restorable space snapshots use `archive-v3`.
 - **Languages other than English** — i18n framework is wired but only `en` resources are shipped.
 
 ---
 
 ## 9. Glossary (for user docs)
 
-- **Space** — A self-contained writing project. Has its own sections, docs, notes, citations.
+- **Space** — A self-contained writing project. Has its own sections, docs, notebooks, notes and citations.
 - **Section** — A folder-like grouping of documents within a space. Templates define the default sections.
 - **Doc** — A single document edited in the Lexical editor.
 - **Brain Space** *(also: "dump")* — The freeform visual canvas of notes attached to a space.
 - **Note** — A unit on the Brain Space canvas. Has a *kind*, a *state*, optional connections, and an optional linked doc.
+- **Notebook** — A Workshop-owned, ordered collection of photographed or imported pages within a space. Distinct from a Brain Space Note.
+- **Notebook page** — One ordered image page in a Notebook, with prepared source/thumbnail assets and optional validated vector output.
 - **Connection** — A visual link between two Brain Space notes.
 - **Citation** — A bibliographic entry, BibTeX-style, scoped to a space.
 - **View mode** — Write, Focus, Read, or Split — chrome variants around the same document.
 - **SpaceRail / FocusRail** — Left-edge navigation. SpaceRail in normal modes; FocusRail (compact) in Focus mode.
 - **Template** — A starter layout (sections, seed docs, note kinds) applied when creating a new space.
-- **Backup** — A snapshot of a space at a point in time. Stored as a binary blob in IndexedDB and re-downloadable from the Backups tab. The `format` field discriminates between formats; today only `md-zip` (a `.zip` of per-doc Markdown files) ships.
+- **Backup** — A snapshot of a space at a point in time. Stored as a binary blob in IndexedDB and re-downloadable/restorable from the Backups tab. Current canonical snapshots use `archive-v3` with a human-readable Markdown projection.

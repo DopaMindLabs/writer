@@ -1,21 +1,23 @@
 import { invariant } from '@/lib/invariant';
 import { db as appDb } from '@/db/db';
 import type { LoremDB } from '@/db/LoremDB';
-import { SYNCED_TABLES, CIPHER_FIELD } from './crypto/tableRules';
+import { CONTENT_TABLES, CIPHER_FIELD } from './crypto/tableRules';
 import {
-  generateMasterSecret,
+  generateRootSecret,
   deriveKeyRing,
   calibrateIterations,
-  wrapMasterSecret,
-  unwrapMasterSecret,
+  wrapRootSecret,
+  unwrapRootSecret,
   fingerprintsEqual,
   ESCROW_ID,
 } from './crypto/keys';
-import { openRow, EnvelopeIntegrityError, type RowRef } from './crypto/envelope';
+import { toBase64 } from 'writer-sync/crypto';
+import { openRow, isV2Envelope, EnvelopeIntegrityError, type RowRef } from './crypto/envelope';
 import { EscrowMissingError } from './crypto/errors';
 import type { CloudKeyRing } from './crypto/keys';
 import { encodeRecoveryCode, decodeRecoveryCode } from './crypto/recoveryCode';
 import {
+  deviceKeyProvider,
   saveDeviceKeyRing,
   forgetDeviceKeyRing,
   savePendingEscrow,
@@ -23,6 +25,8 @@ import {
   clearPendingEscrow,
 } from './crypto/keyStore';
 import { keyMismatchState } from './crypto/keyMismatch';
+import { deviceKeyVault } from './crypto/deviceKeyVault';
+import { currentPrincipal } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 
 /** The initial key epoch (the escrow row id comes from `./crypto/keys`). */
 const EPOCH = 1;
@@ -69,7 +73,7 @@ const dropResidualEscrow = async (db: LoremDB): Promise<void> => {
  * the addon queues them for the initial push.
  */
 export const sealExistingRows = async (db: LoremDB = appDb): Promise<void> => {
-  for (const table of SYNCED_TABLES) {
+  for (const table of CONTENT_TABLES) {
     const store = db.table<Row>(table);
     const plaintext = await store.filter((row) => !(CIPHER_FIELD in row)).toArray();
     if (plaintext.length > 0) await store.bulkPut(plaintext);
@@ -87,7 +91,7 @@ export const sealExistingRows = async (db: LoremDB = appDb): Promise<void> => {
 export const hasPlaintextSyncedRows = async (
   db: LoremDB = appDb,
 ): Promise<boolean> => {
-  for (const table of SYNCED_TABLES) {
+  for (const table of CONTENT_TABLES) {
     const plaintext = await db
       .table<Row>(table)
       .filter((row) => !(CIPHER_FIELD in row))
@@ -98,7 +102,7 @@ export const hasPlaintextSyncedRows = async (
 };
 
 /**
- * Provision cloud encryption: mint a master secret, wrap it under the passphrase
+ * Provision cloud encryption: mint a root secret, wrap it under the passphrase
  * for escrow, derive and store the device key ring, seal existing rows, and
  * return the one-time recovery code for the UI to show once.
  *
@@ -122,13 +126,37 @@ export const createCloudEncryption = async (
   // mismatch/adopt flow, never delete it here.
   const accountId = resolveAccountId(db);
   if (accountId === null) await dropResidualEscrow(db);
-  const master = generateMasterSecret();
   const iterations = await calibrateIterations();
-  const escrow = await wrapMasterSecret(master, passphrase, iterations);
+  if (deviceKeyProvider.pairingOnly()) {
+    const ring = deviceKeyProvider.current();
+    invariant(ring && deviceKeyProvider.accountId() === null, 'expected a paired device key');
+    const { escrow, recoveryCode } = await deviceKeyVault.protectPairedRoot({
+      principalId: await currentPrincipal(), ring, passphrase, iterations,
+    });
+    invariant(deviceKeyProvider.current() === ring, 'device key changed during setup');
+    await savePendingEscrow({ accountId, escrow });
+    await saveDeviceKeyRing({ accountId, ring });
+    return recoveryCode;
+  }
+  const master = generateRootSecret();
+  const escrow = await wrapRootSecret(master, passphrase, iterations);
   await savePendingEscrow({ accountId, escrow });
   await saveDeviceKeyRing({ accountId, ring: await deriveKeyRing(master, escrow.epoch) });
+  await storeVaultRoot(master);
   await sealExistingRows(db);
   return encodeRecoveryCode(master);
+};
+
+
+/**
+ * Retain the root secret in the device vault whenever it is legitimately in
+ * memory (setup, unlock, recovery, adoption), bound to the local principal.
+ * This is what lets an already-unlocked device later wrap the root for a
+ * pairing peer without a passphrase — the root itself still never rests
+ * unwrapped and never crosses a public API.
+ */
+const storeVaultRoot = async (master: Uint8Array): Promise<void> => {
+  await deviceKeyVault.storeRootSecret(master, await currentPrincipal());
 };
 
 /** What {@link publishPendingEscrow} did with this device's held-back escrow. */
@@ -181,13 +209,14 @@ export const unlockCloudEncryption = async (
   // the account's escrow only arrives after sign-in. Raise a distinct error so
   // the UI can say "sign in first" rather than "wrong passphrase".
   if (!escrow) throw new EscrowMissingError();
-  const master = await unwrapMasterSecret(escrow, passphrase);
+  const master = await unwrapRootSecret(escrow, passphrase);
   // Unlock always runs against a signed-in account (the escrow was pulled by that
   // sign-in), so the ring is bound to it.
   await saveDeviceKeyRing({
     accountId: resolveAccountId(db),
     ring: await deriveKeyRing(master, escrow.epoch),
   });
+  await storeVaultRoot(master);
   await sealExistingRows(db);
 };
 
@@ -195,7 +224,7 @@ export const unlockCloudEncryption = async (
 const findSealedRow = async (
   db: LoremDB,
 ): Promise<{ ref: RowRef; row: Row } | null> => {
-  for (const table of SYNCED_TABLES) {
+  for (const table of CONTENT_TABLES) {
     const row = await db.table<Row>(table).filter((r) => CIPHER_FIELD in r).first();
     if (row) return { ref: { table, primaryKey: pkOf(db, table, row) }, row };
   }
@@ -224,12 +253,14 @@ export const recoverCloudEncryption = async (
   const sealed = await findSealedRow(db);
   if (sealed) await openRow(ring, sealed.ref, sealed.row);
   await saveDeviceKeyRing({ accountId: resolveAccountId(db), ring });
+  await storeVaultRoot(master);
   await sealExistingRows(db);
 };
 
 /** Forget the device's key ring and any escrow it was holding; the published
  *  escrow and other devices are untouched. */
 export const forgetThisDevice = async (): Promise<void> => {
+  await deviceKeyVault.forget();
   await forgetDeviceKeyRing();
   await clearPendingEscrow();
 };
@@ -244,7 +275,7 @@ const collectDecryptableRows = async (
   db: LoremDB,
 ): Promise<Map<string, Row[]>> => {
   const collected = new Map<string, Row[]>();
-  for (const table of SYNCED_TABLES) {
+  for (const table of CONTENT_TABLES) {
     const store = db.table<Row>(table);
     const keys = await store.toCollection().primaryKeys();
     const rows: Row[] = [];
@@ -274,7 +305,7 @@ export const adoptAccountKey = async (
 ): Promise<void> => {
   const serverEscrow = await db.cloudCrypto.get(ESCROW_ID);
   invariant(serverEscrow, 'no account escrow to adopt');
-  const master = await unwrapMasterSecret(serverEscrow, accountPassphrase);
+  const master = await unwrapRootSecret(serverEscrow, accountPassphrase);
   // Collect the device's own rows (readable under its current key) before the
   // swap; reads are never blocked, so this runs even while mismatched.
   const own = await collectDecryptableRows(db);
@@ -284,6 +315,7 @@ export const adoptAccountKey = async (
     accountId: readCurrentAccountId(db),
     ring: await deriveKeyRing(master, serverEscrow.epoch),
   });
+  await storeVaultRoot(master);
   // The device now holds the account key — the mismatch is resolved, so clear it
   // before re-sealing (the write lock would otherwise refuse the bulkPut).
   keyMismatchState.set(false);
@@ -292,53 +324,65 @@ export const adoptAccountKey = async (
   }
   const iterations = await calibrateIterations();
   await db.cloudCrypto.put(
-    await wrapMasterSecret(master, keepPassphrase, iterations),
+    await wrapRootSecret(master, keepPassphrase, iterations),
   );
   await clearPendingEscrow();
 };
 
 /**
- * The mismatch escape hatch: drop the account's rows this device cannot read
- * (they were sealed under the key it lacks) so the deletions sync away, while
- * keeping the notes this device wrote itself, then publish its held-back escrow
- * so its key becomes the account's. Used when the account passphrase is lost.
- *
- * The escrow swap runs **only when this device holds a pending escrow** to
- * install. A mismatched device without one (its pending copy was cleared, or its
- * ring came from an earlier unlock) has no key to publish: deleting the account
- * escrow would leave the whole account keyless and orphan every other device —
- * so the account key, and the mismatch, stay in place and only the unreadable
- * rows are erased. If no account escrow exists either, there is nothing the
- * mismatch flag can protect, so it clears.
+ * Queue a reset for the private account. Only the journal and ciphertext chunks
+ * replicate. A frame need never have opened here, and a chunk can outlive its
+ * frame. Select each by the old escrow's public key id, never by read failure.
+ * Keep local replay receipts and tombstones, which carry no content.
  */
+const removeRetiredContent = async (db: LoremDB, keyId: string): Promise<void> => {
+  const operations = await db.syncOperations.where('keyId').equals(keyId).primaryKeys();
+  const chunks = await db.syncAttachmentChunks.where('keyId').equals(keyId).primaryKeys();
+  await db.syncOperations.bulkDelete(operations);
+  await db.syncSourceFrames.where('keyId').equals(keyId).delete();
+  await db.syncAttachmentChunks.bulkDelete(chunks);
+  await db.syncPendingHistory.filter((frame) => frame.keyId === keyId).delete();
+  // Cursor filters see the stored envelope, as in sealExistingRows. Leave
+  // plaintext, unrelated keys and unreadable or damaged local data alone.
+  for (const table of CONTENT_TABLES) {
+    await db.table<Row>(table).filter((row) => {
+      const sealed = row[CIPHER_FIELD];
+      return isV2Envelope(sealed) && sealed.keyId === keyId;
+    }).delete();
+  }
+};
+
 export const eraseSyncedContent = async (
   db: LoremDB = appDb,
 ): Promise<void> => {
-  for (const table of SYNCED_TABLES) {
-    const store = db.table<Row>(table);
-    const keys = await store.toCollection().primaryKeys();
-    for (const key of keys) {
-      // A key from primaryKeys() always names a row that exists, so a read that
-      // comes back empty is an unreadable row (sealed under the account key this
-      // device lacks) — drop it so the deletion syncs away. Reads no longer throw
-      // on such a row; they return undefined.
-      if (!(await store.get(key))) await store.delete(key);
-    }
-  }
-  if ((await loadPendingEscrow()) === null) {
-    // No key to install. A foreign account escrow must survive (deleting it
-    // with nothing to publish would leave the whole account keyless), so the
-    // mismatch stays until the user adopts or unlocks. With no account escrow
-    // at all there is nothing the flag can protect — clear it.
-    if ((await db.cloudCrypto.get(ESCROW_ID)) === undefined) {
-      keyMismatchState.set(false);
-    }
-    return;
-  }
-  // The escape hatch intends replacement: drop the foreign account escrow (the
-  // deletion syncs away like the content deletes) so the add-only publish below
-  // installs this device's key as the account's.
-  await db.cloudCrypto.delete(ESCROW_ID);
-  await publishPendingEscrow(db, readCurrentAccountId(db));
+  const accountId = readCurrentAccountId(db);
+  const pending = await loadPendingEscrow();
+  const ring = deviceKeyProvider.current();
+  const usableForAccount = (bound: string | null): boolean => bound === null || bound === accountId;
+  // Including the inbox marks projection cleanup as applied work, so it
+  // cannot author new delete frames under the replacement key.
+  const replaced = await db.transaction('rw', [
+    db.cloudCrypto, db.syncOperations, db.syncAttachmentChunks, db.syncPendingHistory,
+    db.syncInbox, db.syncSourceFrames, ...CONTENT_TABLES.map((table) => db.table(table)),
+  ], async () => {
+    const existing = await db.cloudCrypto.get(ESCROW_ID);
+    if (!existing && !pending) return false;
+    invariant(existing && pending && ring && keyMismatchState.current(), 'missing reset keys');
+    invariant(
+      accountId && usableForAccount(deviceKeyProvider.accountId()) &&
+      usableForAccount(pending.accountId) &&
+      fingerprintsEqual(pending.escrow.fingerprint, ring.fingerprint) &&
+      !fingerprintsEqual(existing.fingerprint, ring.fingerprint),
+      'invalid replacement key for this account',
+    );
+    await removeRetiredContent(db, toBase64(existing.fingerprint));
+    invariant(
+      readCurrentAccountId(db) === accountId && deviceKeyProvider.current() === ring,
+      'account or device key changed during reset',
+    );
+    await db.cloudCrypto.put(pending.escrow);
+    return true;
+  });
+  if (replaced) await clearPendingEscrow();
   keyMismatchState.set(false);
 };

@@ -1,3 +1,5 @@
+import type { ReplicatedEntityMetadata } from 'writer-sync/core';
+import { remintedMetadata } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { db } from '@/db/db';
 import { newId } from '@/lib/ids';
 import { createDocs, prepareArchiveSeeds } from '@/lib/docs';
@@ -17,6 +19,9 @@ const IMPORT_TABLES = [
   db.connections,
   db.revisions,
   db.palettes,
+  db.writerNotebooks,
+  db.writerNotebookPages,
+  db.writerNotebookAssets,
   db.docInspectorConfigs,
   // createDocs writes the per-doc body-provenance baseline into `meta` in a
   // nested transaction, so `meta` must be part of this outer import transaction.
@@ -114,6 +119,37 @@ const remapAnnex = (
     : null,
 });
 
+const remapNotebooks = (
+  ids: IdMap,
+  spaceId: string,
+  archive: ParsedSpaceArchive,
+): Pick<
+  ParsedSpaceArchive,
+  'writerNotebooks' | 'writerNotebookPages' | 'writerNotebookAssets'
+> => ({
+  writerNotebooks: archive.writerNotebooks.map((notebook) => ({
+    ...notebook,
+    id: mapId(ids, notebook.id),
+    spaceId,
+  })),
+  writerNotebookPages: archive.writerNotebookPages.map((page) => ({
+    ...page,
+    id: mapId(ids, page.id),
+    notebookId: mapId(ids, page.notebookId),
+    spaceId,
+    sourceAssetId: mapId(ids, page.sourceAssetId),
+    thumbnailAssetId: mapId(ids, page.thumbnailAssetId),
+    vectorAssetId: page.vectorAssetId ? mapId(ids, page.vectorAssetId) : undefined,
+  })),
+  writerNotebookAssets: archive.writerNotebookAssets.map((asset) => ({
+    ...asset,
+    id: mapId(ids, asset.id),
+    notebookId: mapId(ids, asset.notebookId),
+    pageId: mapId(ids, asset.pageId),
+    spaceId,
+  })),
+});
+
 const remapArchive = (archive: ParsedSpaceArchive): ParsedSpaceArchive => {
   const ids: IdMap = new Map();
   const spaceId = mapId(ids, archive.space.id);
@@ -122,36 +158,41 @@ const remapArchive = (archive: ParsedSpaceArchive): ParsedSpaceArchive => {
     space: { ...archive.space, id: spaceId },
     ...remapManuscript(ids, spaceId, archive),
     ...remapAnnex(ids, spaceId, archive),
+    ...remapNotebooks(ids, spaceId, archive),
   };
 };
 
 /**
- * An imported space is a *new* space belonging to whoever imported it, so it
- * starts in their private realm. An archive taken from a shared space still
- * carries the exporter's `realmId` on every row; writing that through would
- * file the import into a realm the importer may not even belong to. Stripping
- * it here — at the single write step — means no per-table remap can forget it.
+ * An imported space is a *new* space: it gets a fresh access scope (the new
+ * space id) and a fresh mutation lineage, so the import can never be confused
+ * with — or converge against — the exporter's original rows. Attribution
+ * (`createdBy`/`updatedBy`) is history and travels with the content unchanged.
+ * Applied at the single write step so no per-table remap can forget it.
  */
-const intoPrivateRealm = <T extends { realmId?: string }>(row: T): T => {
-  const copy = { ...row };
-  delete copy.realmId;
-  return copy;
-};
+const remintMetadata =
+  (accessScopeId: string) =>
+  <T extends ReplicatedEntityMetadata>(row: T): T => ({
+    ...remintedMetadata(row),
+    accessScopeId,
+  });
 
 const putRemapped = async (archive: ParsedSpaceArchive): Promise<void> => {
-  await db.spaces.put(intoPrivateRealm(archive.space));
-  await db.sections.bulkPut(archive.sections.map(intoPrivateRealm));
-  await createDocs(archive.docs.map(intoPrivateRealm));
-  await db.notes.bulkPut(archive.notes.map(intoPrivateRealm));
-  await db.noteAttachments.bulkPut(archive.attachments.map(intoPrivateRealm));
-  // Local-only tables (never synced) carry no realmId; write them as-is.
+  const remint = remintMetadata(archive.space.id);
+  await db.spaces.put(remint(archive.space));
+  await db.sections.bulkPut(archive.sections.map(remint));
+  await createDocs(archive.docs.map(remint));
+  await db.notes.bulkPut(archive.notes.map(remint));
+  await db.noteAttachments.bulkPut(archive.attachments.map(remint));
+  await db.annotations.bulkPut(archive.annotations.map(remint));
+  await db.citations.bulkPut(archive.citations.map(remint));
+  await db.connections.bulkPut(archive.connections.map(remint));
+  await db.revisions.bulkPut(archive.revisions.map(remint));
+  await db.palettes.bulkPut(archive.palettes.map(remint));
+  await db.writerNotebooks.bulkPut(archive.writerNotebooks.map(remint));
+  await db.writerNotebookPages.bulkPut(archive.writerNotebookPages.map(remint));
+  await db.writerNotebookAssets.bulkPut(archive.writerNotebookAssets.map(remint));
   await db.media.bulkPut(archive.media);
   await db.pdfAnnotations.bulkPut(archive.pdfAnnotations);
-  await db.annotations.bulkPut(archive.annotations.map(intoPrivateRealm));
-  await db.citations.bulkPut(archive.citations.map(intoPrivateRealm));
-  await db.connections.bulkPut(archive.connections.map(intoPrivateRealm));
-  await db.revisions.bulkPut(archive.revisions.map(intoPrivateRealm));
-  await db.palettes.bulkPut(archive.palettes.map(intoPrivateRealm));
   if (archive.docInspectorConfig) {
     await db.docInspectorConfigs.put(archive.docInspectorConfig);
   }

@@ -1,5 +1,7 @@
+import type { SyncKeyRing } from 'writer-sync/crypto';
+
 /**
- * Cloud-sync key management. The master secret is 32 bytes of CSPRNG output; a
+ * Cloud-sync key management. The root secret is 32 bytes of CSPRNG output; a
  * non-extractable AES-256-GCM content key is derived from it via HKDF, and the
  * master itself is wrapped for escrow under a PBKDF2 key-encryption key derived
  * from the user's passphrase. Raw key bytes never leave this module except as
@@ -41,13 +43,10 @@ export interface EscrowRecord {
   fingerprint: Uint8Array;
 }
 
-/** A derived, non-extractable AES-GCM content key plus its rotation epoch. */
-export interface CloudKeyRing {
-  epoch: number;
-  contentKey: CryptoKey;
-  /** Public one-way tag of the master this ring was derived from (see
-   *  {@link EscrowRecord.fingerprint}); safe to store and compare in the clear. */
-  fingerprint: Uint8Array;
+/** Device keys for encrypted rows and pairing. Both keys are non-extractable. */
+export interface CloudKeyRing extends SyncKeyRing {
+  /** Used only for mutual key confirmation during a fresh pairing. */
+  confirmationKey: CryptoKey;
 }
 
 export class WrongPassphraseError extends Error {
@@ -67,8 +66,8 @@ const asBuffer = (bytes: Uint8Array): ArrayBuffer =>
     bytes.byteOffset + bytes.byteLength,
   ) as ArrayBuffer;
 
-/** 32 bytes of cryptographically-random master secret. */
-export const generateMasterSecret = (): Uint8Array =>
+/** 32 bytes of cryptographically-random root secret. */
+export const generateRootSecret = (): Uint8Array =>
   crypto.getRandomValues(new Uint8Array(32));
 
 /**
@@ -121,7 +120,19 @@ export const deriveKeyRing = async (
     ['encrypt', 'decrypt'],
   );
   const fingerprint = await deriveKeyFingerprint(master);
-  return { epoch, contentKey, fingerprint };
+  const confirmationKey = await crypto.subtle.deriveKey(
+    {
+      name: 'HKDF',
+      hash: 'SHA-256',
+      salt: new ArrayBuffer(0),
+      info: asBuffer(utf8('lipsum-pairing-confirmation-v1')),
+    },
+    base,
+    { name: 'HMAC', hash: 'SHA-256', length: 256 },
+    false,
+    ['sign', 'verify'],
+  );
+  return { epoch, contentKey, confirmationKey, fingerprint };
 };
 
 /** Time PBKDF2 on this device; return the iteration count for ~1s, floored. */
@@ -182,8 +193,8 @@ const deriveKek = async (
   );
 };
 
-/** AES-GCM-wrap the master secret under a passphrase-derived KEK for escrow. */
-export const wrapMasterSecret = async (
+/** AES-GCM-wrap the root secret under a passphrase-derived KEK for escrow. */
+export const wrapRootSecret = async (
   master: Uint8Array,
   passphrase: string,
   iterations: number,
@@ -209,7 +220,7 @@ export const wrapMasterSecret = async (
 };
 
 /** Unwrap the escrowed master; throws {@link WrongPassphraseError} on auth failure. */
-export const unwrapMasterSecret = async (
+export const unwrapRootSecret = async (
   escrow: EscrowRecord,
   passphrase: string,
 ): Promise<Uint8Array> => {

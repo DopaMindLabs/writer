@@ -3,23 +3,42 @@ import Dexie from 'dexie';
 import { buildDb } from './buildDb';
 import { STORES } from './stores';
 import { CLOUD_FLAG_KEY } from '@/lib/cloud/flag';
-import { generateMasterSecret, deriveKeyRing } from '@/lib/cloud/crypto/keys';
+import { generateRootSecret, deriveKeyRing } from '@/lib/cloud/crypto/keys';
 import {
   saveDeviceKeyRing,
   forgetDeviceKeyRing,
 } from '@/lib/cloud/crypto/keyStore';
 import { CIPHER_FIELD } from '@/lib/cloud/crypto/tableRules';
+import { sampleMetadata } from '@/test/fixtures';
 
 const CLOUD_URL = 'https://spike.dexie.cloud';
-/** Mirrors buildDb's local-only list; the escrow table (`cloudCrypto`) syncs. */
+/**
+ * Mirrors buildDb's unsynced list. Since the frame cutover the addon replicates
+ * only the operation journal and control tables (plus the `cloudCrypto`
+ * escrow): local-only state AND the materialised content tables stay on the
+ * device — Writer owns its projections; frames carry the content.
+ */
 const UNSYNCED = [
   'settings', 'backups', 'syncs', 'syncConfigs',
   'docInspectorConfigs', 'meta', 'docUpdates', 'media', 'pdfAnnotations',
+  'syncInbox', 'syncSourceFrames', 'syncTombstones', 'syncProviderBindings', 'syncScopeRebindings', 'syncPendingHistory',
+  'trustedDevices',
+  'spaces', 'sections', 'docs', 'notes', 'noteAttachments',
+  'writerNotebooks', 'writerNotebookPages', 'writerNotebookAssets',
+  'citations', 'connections', 'palettes', 'annotations', 'revisions',
 ];
 
-/** Primary-key path a STORES spec declares, stripped of Dexie modifiers. */
-const primKeyPath = (spec: string): string =>
-  spec.split(',')[0].trim().replace(/^\+\+/, '').replace(/^&/, '');
+/**
+ * Primary-key path a STORES spec declares, stripped of Dexie modifiers. A
+ * compound key (`[a+b]`) surfaces from Dexie as an array key path.
+ */
+const primKeyPath = (spec: string): string | string[] => {
+  const raw = spec.split(',')[0].trim().replace(/^\+\+/, '').replace(/^&/, '');
+  if (raw.startsWith('[') && raw.endsWith(']')) {
+    return raw.slice(1, -1).split('+').map((part) => part.trim());
+  }
+  return raw;
+};
 
 const enableCloud = (): void => {
   vi.stubEnv('VITE_DEXIE_CLOUD_URL', CLOUD_URL);
@@ -39,7 +58,7 @@ describe('buildDb', () => {
     db.close();
   });
 
-  it('applies the STORES schema table-for-table at version 1', async () => {
+  it('applies the STORES schema table-for-table at the single declared version', async () => {
     const db = buildDb('build-db-schema-test');
     await db.open();
 
@@ -48,7 +67,7 @@ describe('buildDb', () => {
       Object.keys(STORES).sort(),
     );
     for (const table of db.tables) {
-      expect(table.schema.primKey.keyPath).toBe(primKeyPath(STORES[table.name]));
+      expect(table.schema.primKey.keyPath).toEqual(primKeyPath(STORES[table.name]));
     }
 
     await db.delete();
@@ -82,6 +101,7 @@ describe('buildDb — cloud activation gates', () => {
     const names = db.tables.map((t) => t.name);
     expect(names).not.toContain('cloudCrypto');
     expect(names).not.toContain('cloudDevices');
+    expect(names).not.toContain('accountDeviceIdentities');
     expect(names).not.toContain('$docs_mutations');
     expect((db as { cloud?: unknown }).cloud).toBeUndefined();
     await db.delete();
@@ -90,6 +110,30 @@ describe('buildDb — cloud activation gates', () => {
   it('env only (no flag) builds the plain local database', async () => {
     vi.stubEnv('VITE_DEXIE_CLOUD_URL', CLOUD_URL);
     await expectBaseSchema(buildDb('gate-env-only'));
+  });
+
+  it('encrypts locally with no cloud provider configured at all', async () => {
+    // No env, no flag: the plain local database still carries the encryption
+    // middleware — a P2P-only Writer must never be a plaintext local database.
+    await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(generateRootSecret(), 1) });
+    const db = buildDb('gate-local-encrypted');
+    await db.open();
+
+    await db.table('notes').put({
+      id: 'n1', spaceId: 's1', kind: 'text', createdAt: 1, title: 'SECRET',
+      ...sampleMetadata(),
+    });
+    const raw = await db.transaction('r', db.table('notes'), async () => {
+      const tx = Dexie.currentTransaction as unknown as {
+        idbtrans?: { disableBlobResolve?: boolean };
+      };
+      if (tx.idbtrans) tx.idbtrans.disableBlobResolve = true;
+      return db.table<Record<string, unknown>>('notes').get('n1');
+    });
+    expect(raw?.[CIPHER_FIELD]).toBeDefined();
+    expect(raw?.title).toBeUndefined();
+
+    await db.delete();
   });
 
   it('flag only (no env) builds the plain local database', async () => {
@@ -106,22 +150,29 @@ describe('buildDb — cloud activation gates', () => {
     expect(names).toContain('cloudCrypto');
     // The device registry for the two-device beta limit syncs alongside it.
     expect(names).toContain('cloudDevices');
+    // The account device identity registry replicates as encrypted control data.
+    expect(names).toContain('accountDeviceIdentities');
     // The addon is active: it created the per-table mutation queues.
     expect(names).toContain('$docs_mutations');
-    expect((db as { cloud: { options: { unsyncedTables: string[] } } }).cloud.options
-      .unsyncedTables).toEqual(UNSYNCED);
+    const unsynced = (db as { cloud: { options: { unsyncedTables: string[] } } }).cloud
+      .options.unsyncedTables;
+    expect(unsynced).toEqual(UNSYNCED);
+    // Row-envelope encryption must not imply exclusion: the directly replicated
+    // encrypted registry stays synced.
+    expect(unsynced).not.toContain('accountDeviceIdentities');
 
     await db.delete();
   });
 
   it('registers the encryption middleware (content is ciphertext at rest)', async () => {
     enableCloud();
-    await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(generateMasterSecret(), 1) });
+    await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(generateRootSecret(), 1) });
     const db = buildDb('gate-middleware');
     await db.open();
 
     await db.table('notes').put({
       id: 'n1', spaceId: 's1', kind: 'text', createdAt: 1, title: 'SECRET',
+      ...sampleMetadata(),
     });
     // Read the stored bytes past the middleware via its blob-resolve bypass;
     // nulling the key would now be hidden by the keyless read protection.
@@ -138,10 +189,29 @@ describe('buildDb — cloud activation gates', () => {
     await db.delete();
   });
 
+  it('keeps the local author and writing when enabling cloud after pairing', async () => {
+    const name = 'gate-pair-then-cloud';
+    const local = buildDb(name);
+    await local.meta.put({ key: 'profile', value: { authorId: 'original' } });
+    await local.table('docs').put({ id: 'keep', spaceId: 's', sectionId: 'x', updatedAt: 1 });
+    local.close();
+    enableCloud();
+    const enabled = buildDb(name);
+    try {
+      await enabled.open();
+      expect(enabled.name).toBe(name);
+      expect((await enabled.meta.get('profile'))?.value).toEqual({ authorId: 'original' });
+      expect((await enabled.docs.get('keep'))?.id).toBe('keep');
+      expect(await enabled.cloudCrypto.count()).toBe(0);
+    } finally {
+      await enabled.delete();
+    }
+  });
+
   it('opting out (flag off) stays on the cloud schema and keeps rows', async () => {
     enableCloud();
     const cloudDb = buildDb('gate-optout');
-    await cloudDb.table('docs').put({ id: 'keep', spaceId: 's', sectionId: 'x', updatedAt: 1 });
+    await cloudDb.table('docs').put({ id: 'keep', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's' });
     cloudDb.close();
 
     // Flag off but the device is provisioned: the cloud schema is sticky, so a
@@ -170,7 +240,7 @@ describe('buildDb — cloud activation gates', () => {
 
     const names = cloudDb.tables.map((t) => t.name);
     expect(names).toEqual(expect.arrayContaining(['realms', 'members', 'roles']));
-    // Injected, not declared: the app's own schema stays at version 1.
+    // Injected, not declared: the app's own schema stays at its own version.
     expect(cloudDb.verno).toBe(1);
 
     await cloudDb.delete();

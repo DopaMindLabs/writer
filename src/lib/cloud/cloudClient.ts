@@ -16,6 +16,7 @@ import { startCloudReconciler } from './reconcile';
 import { startEscrowReconciler } from './escrowReconcile';
 import { startKeylessLockMonitor } from './keylessGuard';
 import { startDeviceRegistrar } from './deviceRegistrar';
+import { startAccountIdentityRegistrar } from './accountDeviceIdentityRegistrar';
 import { resetAndReseed } from '@/db/seed';
 import { resetShouldFail } from '@/lib/boot/e2eFaults';
 
@@ -190,7 +191,8 @@ export const signInToCloud = async (): Promise<void> => {
   // passphrase-before-sign-in so that writing is sealed before it can sync —
   // signing in now would let the addon push it in the clear. A clean device
   // (no plaintext synced rows) may sign in first and unlock afterwards.
-  if (deviceKeyProvider.current() === null && (await hasPlaintextSyncedRows())) {
+  if (deviceKeyProvider.pairingOnly() ||
+      (deviceKeyProvider.current() === null && (await hasPlaintextSyncedRows()))) {
     throw new KeylessSignInBlockedError();
   }
   await api.login();
@@ -292,6 +294,9 @@ export const startCloudSession = async (): Promise<() => void> => {
     startKeylessLockMonitor(),
     // Keep this device's row in the account's device registry current.
     startDeviceRegistrar(),
+    // Publish this device's signing identity once the account key is proven
+    // authoritative, so same-account devices can attribute its frames.
+    startAccountIdentityRegistrar(),
   ];
   return () => {
     for (const stop of stops) stop();

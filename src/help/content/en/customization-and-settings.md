@@ -19,14 +19,14 @@ your document. Open it from the **⋮** button on the app rail — on a phone, o
 the navigation drawer first, where the rail lives. Controls are grouped by purpose:
 
 - **Writing** — the **focus mode** and **floating toolbar** toggles.
-- **Settings** — **universal settings →** and **account →** links, so the full
+- **Settings** — **universal settings →** and **profile →** links, so the full
   settings screen is always one click away.
 - **Appearance** — the **theme** switch and **reading width**.
 - **Help tour** — replay a guided tour (desktop only).
 - A **help center →** link, followed by **More** — what's new, accessibility,
   and about.
 
-Keyboard shortcut hints (such as **⌘\\** for focus mode) show next to a control on
+Keyboard shortcut hints (such as `kbd:mod+\` for focus mode) show next to a control on
 computers and are hidden on touch devices, where there's no keyboard to press.
 
 ## Finding a setting

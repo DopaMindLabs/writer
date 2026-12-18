@@ -9,26 +9,38 @@ import {
 import { cloudDatabaseUrl, hasCloudEnv } from '@/lib/cloud/env';
 import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
 import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
+import { writerJournalDeps } from '@/lib/writerSyncIntegration/materialisation/writerJournalDeps';
+import { createOperationJournalMiddleware } from '@/lib/writerSyncIntegration/materialisation/operationJournalMiddleware';
+import {
+  journalledTables,
+  localOnlyTables,
+} from '@/lib/writerSyncIntegration/writerTablePolicy';
 import { LoremDB } from './LoremDB';
 
 /**
- * Local-only tables that must never leave the device: preferences, backups, sync
- * bookkeeping, the per-doc CRDT update log, and the PDF media library (large
- * blobs kept device-local). Everything else is content that syncs
- * (field-encrypted) plus `cloudCrypto` (the passphrase-wrapped escrow, which
- * must sync so a second device can recover the key).
+ * Tables the Dexie Cloud addon must not replicate, derived from the
+ * authoritative table policy so replication can never drift from the
+ * classification.
+ *
+ * Two groups compose it: the local-only tables (preferences, backups, sync
+ * bookkeeping, the CRDT update log and the operation-protocol receiver state),
+ * and — since the frame cutover — the journalled materialised content tables.
+ * Writer owns its materialised rows as local projections; what replicates is
+ * the `syncOperations` journal of immutable encrypted frames, plus
+ * `cloudCrypto` (the passphrase-wrapped escrow) and the addon's own control
+ * tables. The exclusion is *journalled content*, not "everything row-envelope
+ * encrypted": how a row is protected says nothing about whether the provider
+ * replicates it directly, and a row-envelope-encrypted control table (the
+ * account device identity registry) replicates as authenticated ciphertext.
  */
-const UNSYNCED = [
-  'settings',
-  'backups',
-  'syncs',
-  'syncConfigs',
-  'docInspectorConfigs',
-  'meta',
-  'docUpdates',
-  'media',
-  'pdfAnnotations',
-] as const;
+const UNSYNCED: readonly string[] = [...localOnlyTables(), ...journalledTables()];
+
+/**
+ * Outbound framing dependencies: keys resolve through the same provider the
+ * encryption middleware polls, and both the frame's device attribution and the
+ * key that signs it come from this device's cryptographic identity — read
+ * together so a signature can never claim a device id it does not belong to.
+ */
 
 /**
  * Constructs the app database. It builds a Dexie Cloud instance with the
@@ -42,7 +54,16 @@ const UNSYNCED = [
 export const buildDb = (name = 'lipsum'): LoremDB => {
   applyCloudFlagFromUrl();
   const cloud = hasCloudEnv() && (readCloudFlag() || wasCloudProvisioned());
-  if (!cloud) return new LoremDB(name);
+  if (!cloud) {
+    // Local row encryption is independent of any provider: a P2P-only Writer
+    // must not become a plaintext local database merely because no cloud URL is
+    // configured. Pre-setup the resolver holds no key, so the middleware passes
+    // plaintext through — the keyless local-first flow is unchanged.
+    const db = new LoremDB(name);
+    db.use(createEncryptionMiddleware(deviceKeyProvider));
+    db.use(createOperationJournalMiddleware(writerJournalDeps));
+    return db;
+  }
 
   const databaseUrl = cloudDatabaseUrl();
   invariant(databaseUrl, 'cloud sync enabled without a database URL');
@@ -50,6 +71,9 @@ export const buildDb = (name = 'lipsum'): LoremDB => {
   const db = new LoremDB(name, { addons: [dexieCloud], cloud: true });
   db.cloud.configure({
     databaseUrl,
+    // Preserve the local profile, paired key binding and writing when this
+    // device first opts into cloud. The addon otherwise opens a second database.
+    nameSuffix: false,
     requireAuth: false,
     customLoginGui: true,
     socialAuth: false,
@@ -62,5 +86,6 @@ export const buildDb = (name = 'lipsum'): LoremDB => {
     largeStringThreshold: Infinity,
   });
   db.use(createEncryptionMiddleware(deviceKeyProvider));
+  db.use(createOperationJournalMiddleware(writerJournalDeps));
   return db;
 };

@@ -1,6 +1,10 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import Dexie from 'dexie';
 import dexieCloud from 'dexie-cloud-addon';
+import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
+import { journalledTables, localOnlyTables } from '@/lib/writerSyncIntegration/writerTablePolicy';
+import { prepareFramePayload } from '@/lib/writerSyncIntegration/materialisation/attachmentFramePayload';
+import { makePutFrame } from '@/lib/writerSyncIntegration/materialisation/writerOperationFactory';
 import { LoremDB } from '@/db/LoremDB';
 import { createEncryptionMiddleware } from './crypto/middleware';
 import {
@@ -12,10 +16,10 @@ import {
 } from './crypto/keyStore';
 import { CIPHER_FIELD } from './crypto/tableRules';
 import {
-  generateMasterSecret,
+  generateRootSecret,
   deriveKeyRing,
-  wrapMasterSecret,
-  unwrapMasterSecret,
+  wrapRootSecret,
+  unwrapRootSecret,
   WrongPassphraseError,
   ESCROW_ID,
 } from './crypto/keys';
@@ -42,10 +46,7 @@ vi.mock('./crypto/keys', async (importOriginal) => {
   return { ...actual, calibrateIterations: () => Promise.resolve(1000) };
 });
 
-const UNSYNCED = [
-  'settings', 'backups', 'syncs', 'syncConfigs',
-  'docInspectorConfigs', 'meta', 'docUpdates',
-];
+const UNSYNCED = [...localOnlyTables(), ...journalledTables()];
 type Row = Record<string, unknown>;
 
 let db: LoremDB;
@@ -121,7 +122,7 @@ describe('cloud setup', () => {
   it('publishPendingEscrow keeps a foreign account escrow and retains the pending one', async () => {
     // A different device's account key already occupies the row. Add-only publish
     // must never overwrite it, and must keep our escrow pending for adoption.
-    const foreign = await wrapMasterSecret(generateMasterSecret(), 'other', 1000);
+    const foreign = await wrapRootSecret(generateRootSecret(), 'other', 1000);
     await db.cloudCrypto.put(foreign);
     await createCloudEncryption('mine', db, () => 'acct-a'); // signed in: keep the row
 
@@ -162,7 +163,7 @@ describe('cloud setup', () => {
     // Written while keyless — plaintext at rest.
     await forgetThisDevice();
     await db.table<Row>('docs').put({
-      id: 'p', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'plain',
+      id: 'p', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'plain',
     });
     expect(await hasPlaintextSyncedRows(db)).toBe(true);
 
@@ -175,7 +176,7 @@ describe('cloud setup', () => {
     // Residue from an earlier local session: a foreign escrow left in the local
     // database. A signed-out fresh setup must drop it, so the reconciler cannot
     // later read its stale fingerprint and lock the device out.
-    await db.cloudCrypto.put(await wrapMasterSecret(generateMasterSecret(), 'x', 1000));
+    await db.cloudCrypto.put(await wrapRootSecret(generateRootSecret(), 'x', 1000));
     await createCloudEncryption('pw', db); // default: signed out
     expect(await db.cloudCrypto.toArray()).toHaveLength(0);
   });
@@ -183,7 +184,7 @@ describe('cloud setup', () => {
   it('keeps the account escrow when setting up while signed in', async () => {
     // Signed in, the local escrow is the account's real key — it must survive so
     // the mismatch/adopt flow can resolve against it.
-    await db.cloudCrypto.put(await wrapMasterSecret(generateMasterSecret(), 'x', 1000));
+    await db.cloudCrypto.put(await wrapRootSecret(generateRootSecret(), 'x', 1000));
     await createCloudEncryption('pw', db, () => 'acct-a');
     expect(await db.cloudCrypto.toArray()).toHaveLength(1);
   });
@@ -209,7 +210,7 @@ describe('cloud setup', () => {
     await unlockCloudEncryption('pw', db);
     expect(deviceKeyProvider.current()).not.toBeNull();
     await db.table<Row>('docs').put({
-      id: 'd', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'hi',
+      id: 'd', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'hi',
     });
     const doc = await db.table<Row>('docs').get('d');
     expect(doc?.name).toBe('hi');
@@ -237,10 +238,10 @@ describe('cloud setup', () => {
   it('seals every synced row and is idempotent', async () => {
     // Written before any key exists, so plaintext at rest.
     await db.table<Row>('docs').put({
-      id: 'd1', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'A',
+      id: 'd1', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'A',
     });
     await db.table<Row>('notes').put({
-      id: 'n1', spaceId: 's', kind: 'text', createdAt: 1, title: 'B',
+      id: 'n1', spaceId: 's', kind: 'text', createdAt: 1, accessScopeId: 's', title: 'B',
     });
 
     await createCloudEncryption('pw', db);
@@ -260,7 +261,7 @@ describe('cloud setup', () => {
     await forgetThisDevice();
     // Keyless write: the middleware passes it through as plaintext.
     await db.table<Row>('notes').put({
-      id: 'n2', spaceId: 's', kind: 'text', createdAt: 1, title: 'LATER',
+      id: 'n2', spaceId: 's', kind: 'text', createdAt: 1, accessScopeId: 's', title: 'LATER',
     });
     expect((await db.table<Row>('notes').get('n2'))?.title).toBe('LATER');
 
@@ -283,11 +284,11 @@ describe('cloud setup', () => {
   it('rejects a wrong recovery code and stays keyless', async () => {
     await createCloudEncryption('pw', db);
     await db.table<Row>('docs').put({
-      id: 'd', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'X',
+      id: 'd', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'X',
     });
     await forgetThisDevice();
 
-    const wrong = encodeRecoveryCode(generateMasterSecret());
+    const wrong = encodeRecoveryCode(generateRootSecret());
     await expect(recoverCloudEncryption(wrong, db)).rejects.toBeInstanceOf(
       EnvelopeIntegrityError,
     );
@@ -300,7 +301,7 @@ describe('cloud setup', () => {
     await forgetThisDevice();
     expect(await db.cloudCrypto.get(ESCROW_ID)).toBeDefined();
 
-    const foreign = encodeRecoveryCode(generateMasterSecret());
+    const foreign = encodeRecoveryCode(generateRootSecret());
     await expect(recoverCloudEncryption(foreign, db)).rejects.toBeInstanceOf(
       EnvelopeIntegrityError,
     );
@@ -320,27 +321,32 @@ describe('cloud setup', () => {
 describe('cloud key conflict resolution', () => {
   const FAST = 1000;
 
+  // The fake server is offline. Keep the addon's login snapshot stable while
+  // its background sign-in check fails, including when it queues deletes.
+  const signIn = (userId: string): void => {
+    const user = db.cloud.currentUser as unknown as { value: Row; next: (value: Row) => void };
+    const login = { isLoggedIn: true, userId, claims: { sub: userId }, lastLogin: new Date(0) };
+    user.next(login);
+    vi.spyOn(user, 'value', 'get').mockReturnValue(login);
+  };
+
   /** Seed an account whose data (`acc`) and escrow are protected by their own
    *  master, then have this device set up its *own* key and write its own note
    *  (`mine`) — the exact mismatch a wiped device hits when it re-signs-in. */
   const seedMismatch = async (): Promise<Uint8Array> => {
     // Signed into account 'acct-a', so setup binds to it and the erase/adopt flows
     // read the same account back when they publish the device's escrow.
-    (
-      db as unknown as {
-        cloud: { currentUser: { value: { isLoggedIn: boolean; userId: string } } };
-      }
-    ).cloud.currentUser = { value: { isLoggedIn: true, userId: 'acct-a' } };
-    const accountMaster = generateMasterSecret();
+    signIn('acct-a');
+    const accountMaster = generateRootSecret();
     await saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(accountMaster, 1) });
     await db.table<Row>('docs').put({
-      id: 'acc', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'account note',
+      id: 'acc', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'account note',
     });
-    await db.cloudCrypto.put(await wrapMasterSecret(accountMaster, 'old-pass', FAST));
+    await db.cloudCrypto.put(await wrapRootSecret(accountMaster, 'old-pass', FAST));
     // Re-signing-in: signed into the account, so the account escrow is kept.
     await createCloudEncryption('new-pass', db, () => 'acct-a');
     await db.table<Row>('docs').put({
-      id: 'mine', spaceId: 's', sectionId: 'x', updatedAt: 1, name: 'my note',
+      id: 'mine', spaceId: 's', sectionId: 'x', updatedAt: 1, accessScopeId: 's', name: 'my note',
     });
     keyMismatchState.set(true);
     return accountMaster;
@@ -356,7 +362,7 @@ describe('cloud key conflict resolution', () => {
     expect((await db.table<Row>('docs').get('mine'))?.name).toBe('my note');
     const escrow = await db.cloudCrypto.get(ESCROW_ID);
     if (!escrow) throw new Error('expected an escrow after adoption');
-    const recovered = await unwrapMasterSecret(escrow, 'new-pass');
+    const recovered = await unwrapRootSecret(escrow, 'new-pass');
     expect(Array.from(recovered)).toEqual(Array.from(accountMaster));
   });
 
@@ -368,36 +374,102 @@ describe('cloud key conflict resolution', () => {
     expect(keyMismatchState.current()).toBe(true);
   });
 
+  const image = async (id: string, ring: Awaited<ReturnType<typeof deriveKeyRing>>) => {
+    const entityTable = 'noteAttachments';
+    const { row, chunks } = await prepareFramePayload({
+      entityTable,
+      ring,
+      row: {
+        id, accessScopeId: 's', blob: new Blob(['photo']),
+        mutationId: asOperationId(id), logicalUpdatedAt: { millis: 1, counter: 0 },
+        createdBy: asPrincipalId('writer'), updatedBy: asPrincipalId('writer'),
+      },
+    });
+    const frame = await makePutFrame({ ring, entityTable, deviceId: asDeviceId('remote'), row });
+    return { frame, chunks };
+  };
+
+  it('queues the retired key’s frames and chunks for removal even without local projections', async () => {
+    const oldRing = await deriveKeyRing(await seedMismatch(), 1);
+    const newRing = deviceKeyProvider.current();
+    if (!newRing) throw new Error('expected a replacement key');
+    const old = await image('unopened', oldRing);
+    const kept = await image('current', newRing);
+    const orphan = await image('compacted', oldRing);
+    const other = new LoremDB('reset-recipient');
+    try {
+      for (const device of [db, other]) {
+        await device.syncOperations.bulkPut([old.frame, kept.frame]);
+        await device.syncAttachmentChunks.bulkPut([...old.chunks, ...kept.chunks, ...orphan.chunks]);
+      }
+      await db.syncPendingHistory.put(old.frame);
+      await db.syncSourceFrames.bulkPut([old.frame, kept.frame]);
+      await eraseSyncedContent(db);
+      expect(await db.syncPendingHistory.count()).toBe(0);
+      expect(await db.syncSourceFrames.toCollection().primaryKeys()).toEqual([['noteAttachments', 'current']]);
+      // Deliver only the deletes actually queued by the addon, never a copy of the reset database.
+      for (const name of ['syncOperations', 'syncAttachmentChunks']) {
+        const queue = await db.table<{ type: string; keys: IDBValidKey[] }>(`$${name}_mutations`).toArray();
+        const keys = queue.filter((change) => change.type === 'delete').flatMap((change) => change.keys);
+        expect(keys.length).toBeGreaterThan(0);
+        await other.table<Row, IDBValidKey>(name).bulkDelete(keys);
+      }
+      for (const device of [db, other]) {
+        expect(await device.syncOperations.toCollection().primaryKeys()).toEqual(['current']);
+        expect(await device.syncAttachmentChunks.toCollection().primaryKeys()).toEqual([['current', 0]]);
+      }
+    } finally {
+      await other.delete();
+    }
+  });
+
+  it('rolls back every deletion if the replacement escrow cannot be written', async () => {
+    const oldRing = await deriveKeyRing(await seedMismatch(), 1);
+    const old = await image('old', oldRing);
+    await db.syncOperations.put(old.frame);
+    await db.syncAttachmentChunks.bulkPut(old.chunks);
+    vi.spyOn(db.cloudCrypto, 'put').mockRejectedValue(new Error('storage full'));
+    await expect(eraseSyncedContent(db)).rejects.toThrow('storage full');
+    expect(await db.syncOperations.count()).toBe(1);
+    expect(await db.syncAttachmentChunks.count()).toBe(1);
+    expect(await readRaw('docs', 'acc')).toBeDefined();
+    expect(await loadPendingEscrow()).not.toBeNull();
+    expect(keyMismatchState.current()).toBe(true);
+  });
+
+  it('cannot reset an account different from the one that holds the replacement key', async () => {
+    await seedMismatch();
+    signIn('acct-b');
+    await expect(eraseSyncedContent(db)).rejects.toThrow();
+    expect(await readRaw('docs', 'acc')).toBeDefined();
+    expect(keyMismatchState.current()).toBe(true);
+  });
+
   it('eraseSyncedContent drops unreadable account rows, keeps this device, publishes its escrow', async () => {
     const accountMaster = await seedMismatch();
 
     await eraseSyncedContent(db);
 
     expect(keyMismatchState.current()).toBe(false);
-    expect(await db.table<Row>('docs').get('acc')).toBeUndefined();
+    expect(await readRaw('docs', 'acc')).toBeUndefined();
     expect((await db.table<Row>('docs').get('mine'))?.name).toBe('my note');
     const escrow = await db.cloudCrypto.get(ESCROW_ID);
     if (!escrow) throw new Error('expected the device escrow to be published');
-    const recovered = await unwrapMasterSecret(escrow, 'new-pass');
+    const recovered = await unwrapRootSecret(escrow, 'new-pass');
     expect(Array.from(recovered)).not.toEqual(Array.from(accountMaster));
   });
 
   it('eraseSyncedContent keeps the account escrow when the device has none to replace it', async () => {
-    // A mismatched device without a pending escrow (it was cleared, or the ring
-    // came from an earlier unlock) has no key to install: deleting the account
-    // escrow would leave the whole account keyless and orphan every other
-    // device. Erase must drop only the unreadable rows and leave the account
-    // key — and the mismatch — in place.
     const accountMaster = await seedMismatch();
     await clearPendingEscrow();
 
-    await eraseSyncedContent(db);
+    await expect(eraseSyncedContent(db)).rejects.toThrow();
 
-    expect(await db.table<Row>('docs').get('acc')).toBeUndefined();
+    expect(await readRaw('docs', 'acc')).toBeDefined();
     expect((await db.table<Row>('docs').get('mine'))?.name).toBe('my note');
     const escrow = await db.cloudCrypto.get(ESCROW_ID);
     if (!escrow) throw new Error('expected the account escrow to survive');
-    const recovered = await unwrapMasterSecret(escrow, 'old-pass');
+    const recovered = await unwrapRootSecret(escrow, 'old-pass');
     expect(Array.from(recovered)).toEqual(Array.from(accountMaster));
     expect(keyMismatchState.current()).toBe(true);
   });

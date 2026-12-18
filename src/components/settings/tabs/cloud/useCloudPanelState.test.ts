@@ -3,6 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 
 const {
   current,
+  pairingOnly,
   signInToCloud,
   signOutOfCloud,
   forgetThisDevice,
@@ -10,6 +11,7 @@ const {
   revision,
 } = vi.hoisted(() => ({
   current: vi.fn<() => unknown>(() => null),
+  pairingOnly: vi.fn(() => false),
   signInToCloud: vi.fn<() => Promise<void>>(() => Promise.resolve()),
   signOutOfCloud: vi.fn<() => Promise<void>>(() => Promise.resolve()),
   forgetThisDevice: vi.fn<() => Promise<void>>(() => Promise.resolve()),
@@ -20,7 +22,7 @@ const {
 vi.mock('@/lib/cloud/cloudClient', () => {
   class KeylessSignInBlockedError extends Error {}
   return {
-    deviceKeyProvider: { current },
+    deviceKeyProvider: { current, pairingOnly },
     signInToCloud,
     signOutOfCloud,
     forgetThisDevice,
@@ -39,10 +41,18 @@ import { useCloudPanelState } from './useCloudPanelState';
 describe('useCloudPanelState', () => {
   beforeEach(() => {
     current.mockReturnValue(null);
+    pairingOnly.mockReturnValue(false);
     revision.value = 0;
     signInToCloud.mockResolvedValue(undefined);
     signOutOfCloud.mockResolvedValue(undefined);
     forgetThisDevice.mockResolvedValue(undefined);
+  });
+
+  it('offers passphrase setup while the device only has a pairing key', () => {
+    current.mockReturnValue({});
+    pairingOnly.mockReturnValue(true);
+    const { result } = renderHook(() => useCloudPanelState());
+    expect(result.current.hasKey).toBe(false);
   });
 
   it('seeds hasKey from the device key provider', () => {

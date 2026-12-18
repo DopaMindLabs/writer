@@ -2,12 +2,13 @@ import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/react';
 import { renderWithProviders, screen, waitFor } from '@/test/test-utils';
 import { db } from '@/db/db';
-import { sampleSpace } from '@/test/fixtures';
+import { sampleMetadata, sampleSpace } from '@/test/fixtures';
 import type { Citation } from '@/db/schema';
 import { CitationsPane } from './CitationsPane';
 
 const citation = (overrides: Partial<Citation> = {}): Citation => {
   return {
+    ...sampleMetadata(),
     id: 'c-base',
     spaceId: 's1',
     key: 'smith2020',
@@ -33,7 +34,7 @@ const renderPane = (
 
 describe('CitationsPane', () => {
   describe('rendering', () => {
-    it('should render the empty state when no citations exist', async () => {
+    it('shows the empty state with export and select-all disabled', async () => {
       await seedSpace();
       renderPane();
       const empty = await screen.findByTestId('citations-empty');
@@ -41,6 +42,8 @@ describe('CitationsPane', () => {
       expect(screen.getByTestId('citations-empty-hint')).toHaveTextContent(
         /import a \.bib or add one manually/i,
       );
+      expect(await screen.findByTestId('citations-export')).toBeDisabled();
+      expect(await screen.findByTestId('citations-select-all')).toBeDisabled();
     });
 
     it('should render the empty-search variant when some citations exist but none match', async () => {
@@ -95,15 +98,6 @@ describe('CitationsPane', () => {
       });
     });
 
-    it('should keep the submit button disabled while the textarea is empty', async () => {
-      await seedSpace();
-      renderPane();
-      await userEvent.click(screen.getByTestId('citations-add-toggle'));
-      expect(
-        await screen.findByTestId('citations-manual-add-submit'),
-      ).toBeDisabled();
-    });
-
     it('should import a pasted bibtex entry and clear the form', async () => {
       await seedSpace();
       renderPane();
@@ -126,17 +120,15 @@ describe('CitationsPane', () => {
       });
     });
 
-    it('should do nothing when the textarea is whitespace-only and keep the button disabled', async () => {
+    it('keeps submit disabled for empty and whitespace-only input', async () => {
       await seedSpace();
       renderPane();
       await userEvent.click(screen.getByTestId('citations-add-toggle'));
-      const textarea = (await screen.findByTestId(
-        'citations-manual-add-input',
-      ));
+      const textarea = await screen.findByTestId('citations-manual-add-input');
+      const submit = screen.getByTestId('citations-manual-add-submit');
+      expect(submit).toBeDisabled();
       await userEvent.type(textarea, '   ');
-      expect(
-        screen.getByTestId('citations-manual-add-submit'),
-      ).toBeDisabled();
+      expect(submit).toBeDisabled();
     });
 
     it('should surface an error in the manual-add form when the underlying parse fails', async () => {
@@ -254,12 +246,6 @@ describe('CitationsPane', () => {
   });
 
   describe('export', () => {
-    it('should disable the export button when there are no citations', async () => {
-      await seedSpace();
-      renderPane();
-      expect(await screen.findByTestId('citations-export')).toBeDisabled();
-    });
-
     it('should trigger a download when export is clicked with citations present', async () => {
       await seedSpace();
       await db.citations.put(citation());
@@ -307,7 +293,7 @@ describe('CitationsPane', () => {
       }
     });
 
-    it('should expand a row into a read-only detail view (no inputs until edit)', async () => {
+    it('opens read-only citation details and returns to the list on close', async () => {
       await seedSpace();
       await db.citations.put(citation());
       renderPane();
@@ -322,16 +308,6 @@ describe('CitationsPane', () => {
       expect(
         screen.getByTestId('citation-detail-c-base-edit'),
       ).toHaveTextContent(/edit/i);
-    });
-
-    it('should collapse an expanded row back to the list when the close button is clicked', async () => {
-      await seedSpace();
-      await db.citations.put(citation());
-      renderPane();
-      await userEvent.click(await screen.findByTestId('citation-row-c-base'));
-      expect(
-        await screen.findByTestId('citation-detail-c-base'),
-      ).toBeInTheDocument();
       await userEvent.click(
         screen.getByTestId('citation-detail-c-base-close'),
       );
@@ -381,22 +357,7 @@ describe('CitationsPane', () => {
       ).toBeInTheDocument();
     });
 
-    it('should delete a single citation from the detail view', async () => {
-      await seedSpace();
-      await db.citations.put(citation());
-      const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
-      renderPane();
-      await userEvent.click(await screen.findByTestId('citation-row-c-base'));
-      await userEvent.click(
-        screen.getByTestId('citation-detail-c-base-delete'),
-      );
-      await waitFor(async () => {
-        expect(await db.citations.toArray()).toHaveLength(0);
-      });
-      confirmSpy.mockRestore();
-    });
-
-    it('should leave the row intact when the single-row delete confirmation is declined', async () => {
+    it('keeps an unused citation when deletion is declined', async () => {
       await seedSpace();
       await db.citations.put(citation());
       const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false);
@@ -405,12 +366,14 @@ describe('CitationsPane', () => {
       await userEvent.click(
         screen.getByTestId('citation-detail-c-base-delete'),
       );
-      expect(confirmSpy).toHaveBeenCalled();
+      expect(confirmSpy).toHaveBeenCalledWith(
+        expect.stringContaining('Delete citation "smith2020"?'),
+      );
       expect(await db.citations.get('c-base')).toBeDefined();
       confirmSpy.mockRestore();
     });
 
-    it('should use the high-usage prompt when deleting a citation referenced by documents', async () => {
+    it('warns about the usage count before deleting the citation on confirmation', async () => {
       await seedSpace();
       await db.citations.put(citation({ useCount: 3 }));
       const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
@@ -422,21 +385,9 @@ describe('CitationsPane', () => {
       expect(confirmSpy).toHaveBeenCalledWith(
         expect.stringMatching(/used 3× in your documents/i),
       );
-      confirmSpy.mockRestore();
-    });
-
-    it('should use the "used N×" confirm prompt when deleting a citation with useCount > 0', async () => {
-      await seedSpace();
-      await db.citations.put(citation({ useCount: 5 }));
-      const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
-      renderPane();
-      await userEvent.click(await screen.findByTestId('citation-row-c-base'));
-      await userEvent.click(
-        screen.getByTestId('citation-detail-c-base-delete'),
-      );
-      expect(confirmSpy).toHaveBeenCalledWith(
-        expect.stringMatching(/used 5× in your documents/i),
-      );
+      await waitFor(async () => {
+        expect(await db.citations.count()).toBe(0);
+      });
       confirmSpy.mockRestore();
     });
 
@@ -463,7 +414,7 @@ describe('CitationsPane', () => {
 
     it('should also remove a deleted citation from the selection set', async () => {
       await seedSpace();
-      await db.citations.put(citation());
+      await db.citations.put(citation({ useCount: 5 }));
       const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
       renderPane();
       await userEvent.click(
@@ -476,6 +427,9 @@ describe('CitationsPane', () => {
       await userEvent.click(
         screen.getByTestId('citation-detail-c-base-delete'),
       );
+      expect(confirmSpy).toHaveBeenCalledWith(
+        expect.stringMatching(/used 5× in your documents/i),
+      );
       await waitFor(async () => {
         expect(await db.citations.count()).toBe(0);
       });
@@ -487,7 +441,7 @@ describe('CitationsPane', () => {
   });
 
   describe('edit row', () => {
-    it('should save changes and return to the detail view', async () => {
+    it('saves the title and type together and returns to the detail view', async () => {
       await seedSpace();
       await db.citations.put(citation());
       renderPane();
@@ -498,10 +452,12 @@ describe('CitationsPane', () => {
       const titleInput = await screen.findByTestId('citation-edit-c-base-title');
       await userEvent.clear(titleInput);
       await userEvent.type(titleInput, 'Revised title');
+      await userEvent.selectOptions(screen.getByTestId('citation-edit-c-base-type'), 'chapter');
       await userEvent.click(screen.getByTestId('citation-edit-c-base-save'));
       await waitFor(async () => {
         const updated = await db.citations.get('c-base');
         expect(updated?.title).toBe('Revised title');
+        expect(updated?.type).toBe('chapter');
       });
       expect(
         await screen.findByTestId('citations-status'),
@@ -637,6 +593,15 @@ describe('CitationsPane', () => {
         expect(updated?.title).toBe('(untitled)');
         expect(updated?.authors).toBe('(unknown)');
       });
+
+      await waitFor(() => {
+        expect(screen.getByTestId('citation-detail-c-base-title')).toHaveTextContent('(untitled)');
+        expect(screen.getByTestId('citation-detail-c-base-authors')).toHaveTextContent('(unknown)');
+      });
+
+      await userEvent.click(screen.getByTestId('citation-detail-c-base-close'));
+      expect(await screen.findByTestId('citation-row-c-base-title')).toHaveTextContent('(untitled)');
+      expect(screen.getByTestId('citation-row-c-base-authors')).toHaveTextContent('(unknown)');
     });
 
     it('should surface an error status when db.citations.update throws during save', async () => {
@@ -662,25 +627,6 @@ describe('CitationsPane', () => {
       updateSpy.mockRestore();
     });
 
-    it('should persist a change to the type select on save', async () => {
-      await seedSpace();
-      await db.citations.put(citation({ type: 'article' }));
-      renderPane();
-      await userEvent.click(await screen.findByTestId('citation-row-c-base'));
-      await userEvent.click(
-        screen.getByTestId('citation-detail-c-base-edit'),
-      );
-      const typeSelect = (await screen.findByTestId(
-        'citation-edit-c-base-type',
-      ));
-      await userEvent.selectOptions(typeSelect, 'chapter');
-      await userEvent.click(screen.getByTestId('citation-edit-c-base-save'));
-      await waitFor(async () => {
-        const updated = await db.citations.get('c-base');
-        expect(updated?.type).toBe('chapter');
-      });
-    });
-
     it('should remove the citation when delete is clicked from the edit row', async () => {
       await seedSpace();
       await db.citations.put(citation());
@@ -699,25 +645,16 @@ describe('CitationsPane', () => {
   });
 
   describe('keyboard activation', () => {
-    it('should activate a collapsed row via the Enter key', async () => {
+    it.each([
+      ['Enter', 'Enter'],
+      ['Space', ' '],
+    ])('activates a collapsed row via %s', async (_label, key) => {
       await seedSpace();
       await db.citations.put(citation());
       renderPane();
       const row = await screen.findByTestId('citation-row-c-base');
       row.focus();
-      fireEvent.keyDown(row, { key: 'Enter' });
-      expect(
-        await screen.findByTestId('citation-detail-c-base'),
-      ).toBeInTheDocument();
-    });
-
-    it('should activate a collapsed row via the Space key', async () => {
-      await seedSpace();
-      await db.citations.put(citation());
-      renderPane();
-      const row = await screen.findByTestId('citation-row-c-base');
-      row.focus();
-      fireEvent.keyDown(row, { key: ' ' });
+      fireEvent.keyDown(row, { key });
       expect(
         await screen.findByTestId('citation-detail-c-base'),
       ).toBeInTheDocument();
@@ -747,7 +684,7 @@ describe('CitationsPane', () => {
       confirmSpy.mockRestore();
     });
 
-    it('should bulk-set the type on selected rows', async () => {
+    it('applies the selected type to both citations and resets the picker', async () => {
       await seedSpace();
       await db.citations.bulkPut([
         citation({ id: 'c1', key: 'k1', type: 'misc' }),
@@ -763,23 +700,10 @@ describe('CitationsPane', () => {
       await userEvent.selectOptions(typeSelect, 'book');
       await waitFor(async () => {
         const rows = await db.citations.toArray();
+        expect(rows).toHaveLength(2);
         expect(rows.every((r) => r.type === 'book')).toBe(true);
       });
-    });
-
-    it('should reset the bulk type-select to the placeholder after a selection is applied', async () => {
-      await seedSpace();
-      await db.citations.bulkPut([
-        citation({ id: 'c1', key: 'k1', type: 'misc' }),
-      ]);
-      renderPane();
-      await screen.findByTestId('citation-row-c1');
-      await userEvent.click(screen.getByTestId('citation-row-c1-select'));
-      const typeSelect = (await screen.findByTestId(
-        'citations-bulk-set-type',
-      )) as HTMLSelectElement;
-      await userEvent.selectOptions(typeSelect, 'book');
-      await waitFor(() => { expect(typeSelect.value).toBe(''); });
+      await waitFor(() => expect(typeSelect).toHaveValue(''));
     });
 
     it('should leave rows intact when the bulk-delete confirmation is declined', async () => {
@@ -867,18 +791,13 @@ describe('CitationsPane', () => {
         ),
       );
     });
-
-    it('should disable select-all when no rows are visible', async () => {
-      await seedSpace();
-      renderPane();
-      expect(await screen.findByTestId('citations-select-all')).toBeDisabled();
-    });
   });
 
   describe('pagination', () => {
     it('should paginate when more than one page of citations is present', async () => {
       await seedSpace();
       const many: Citation[] = Array.from({ length: 30 }, (_, i) => ({
+        ...sampleMetadata(),
         id: `c-${i}`,
         spaceId: 's1',
         key: `key${i}`,

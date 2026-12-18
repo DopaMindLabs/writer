@@ -14,9 +14,32 @@ import {
   type Revision,
   type Section,
   type Space,
+  type WriterNotebook,
+  type WriterNotebookAsset,
+  type WriterNotebookPage,
 } from '@/db/schema';
+import type { AccessScopeId } from 'writer-sync/core';
+import { asOperationId, asPrincipalId } from 'writer-sync/core';
+import type { ReplicatedEntityMetadata } from 'writer-sync/core';
+import { serialiseSafeVectorDocument } from 'writer-notebook/core';
 
 export const FIXED_TIME = 1704067200000;
+
+/**
+ * Deterministic {@link ReplicatedEntityMetadata} for fixtures. Every sample entity
+ * spreads this, so the test surface carries scope and audit attribution the same
+ * way production rows do.
+ */
+export const sampleMetadata = (
+  accessScopeId: AccessScopeId = 's1',
+  principal = 'me',
+): ReplicatedEntityMetadata => ({
+  accessScopeId,
+  createdBy: asPrincipalId(principal),
+  updatedBy: asPrincipalId(principal),
+  mutationId: asOperationId(`op-${accessScopeId}`),
+  logicalUpdatedAt: { millis: FIXED_TIME, counter: 0 },
+});
 
 export interface BodyBlock {
   text: string;
@@ -58,6 +81,7 @@ export const serializedBody = (text: string): string =>
   serializedBlocks(text.split('\n').map((line) => ({ text: line })));
 
 export const sampleSpace: Space = {
+  ...sampleMetadata(),
   id: 's1',
   tag: 'TST',
   name: 'Test Space',
@@ -68,6 +92,7 @@ export const sampleSpace: Space = {
 };
 
 export const sampleSection: Section = {
+  ...sampleMetadata(),
   id: 'sec1',
   spaceId: 's1',
   parentSectionId: null,
@@ -76,6 +101,7 @@ export const sampleSection: Section = {
 };
 
 export const sampleSubsection: Section = {
+  ...sampleMetadata(),
   id: 'sec1a',
   spaceId: 's1',
   parentSectionId: 'sec1',
@@ -84,6 +110,7 @@ export const sampleSubsection: Section = {
 };
 
 export const sampleDoc: Doc = {
+  ...sampleMetadata(),
   id: 'd1',
   spaceId: 's1',
   sectionId: 'sec1',
@@ -94,6 +121,7 @@ export const sampleDoc: Doc = {
 };
 
 export const sampleNote: Note = {
+  ...sampleMetadata(),
   id: 'n1',
   spaceId: 's1',
   l: 24,
@@ -107,6 +135,7 @@ export const sampleNote: Note = {
 };
 
 export const sampleRevision: Revision = {
+  ...sampleMetadata(),
   id: 'rev1',
   docId: 'd1',
   body: serializedBody('First draft.'),
@@ -164,6 +193,7 @@ export async function seedDocWithRevisions() {
 }
 
 export const sampleCitation: Citation = {
+  ...sampleMetadata(),
   id: 'cit1',
   spaceId: 's1',
   key: 'doe2020',
@@ -176,6 +206,7 @@ export const sampleCitation: Citation = {
 };
 
 export const sampleAnnotation: Annotation = {
+  ...sampleMetadata(),
   id: 'ann1',
   docId: 'd1',
   rangeStart: 0,
@@ -190,6 +221,7 @@ export const sampleAnnotation: Annotation = {
 export const ATTACHMENT_BYTES = 'png-bytes';
 
 export const sampleAttachment: NoteAttachment = {
+  ...sampleMetadata(),
   id: 'att1',
   noteId: 'n1',
   spaceId: 's1',
@@ -200,7 +232,86 @@ export const sampleAttachment: NoteAttachment = {
   createdAt: FIXED_TIME,
 };
 
+export const sampleWriterNotebook: WriterNotebook = {
+  ...sampleMetadata(),
+  id: 'notebook1',
+  spaceId: 's1',
+  title: 'Field notebook',
+  createdAt: FIXED_TIME,
+  updatedAt: FIXED_TIME,
+};
+
+const sampleVectorBlob = serialiseSafeVectorDocument({
+  version: 1,
+  width: 100,
+  height: 200,
+  paths: [{ d: 'M0 0L10 10', fill: '#111' }],
+});
+const SAMPLE_VECTOR_ASSET_ID = 'notebook-vector1';
+
+export const sampleWriterNotebookPage: WriterNotebookPage = {
+  ...sampleMetadata(),
+  id: 'notebook-page1',
+  notebookId: sampleWriterNotebook.id,
+  spaceId: 's1',
+  order: 0,
+  sourceAssetId: 'notebook-source1',
+  thumbnailAssetId: 'notebook-thumbnail1',
+  vectorAssetId: SAMPLE_VECTOR_ASSET_ID,
+  width: 100,
+  height: 200,
+  rotation: 0,
+  createdAt: FIXED_TIME,
+  updatedAt: FIXED_TIME,
+  vectorisation: {
+    engine: 'vtracer',
+    engineVersion: '1.0.0',
+    preset: 'handwriting-v1',
+    presetVersion: 1,
+  },
+};
+
+export const sampleWriterNotebookAssets: readonly WriterNotebookAsset[] = [
+  {
+    ...sampleMetadata(),
+    id: sampleWriterNotebookPage.sourceAssetId,
+    notebookId: sampleWriterNotebook.id,
+    pageId: sampleWriterNotebookPage.id,
+    spaceId: 's1',
+    kind: 'source',
+    mime: 'image/webp',
+    size: 12,
+    blob: new Blob(['source-image'], { type: 'image/webp' }),
+    createdAt: FIXED_TIME,
+  },
+  {
+    ...sampleMetadata(),
+    id: sampleWriterNotebookPage.thumbnailAssetId,
+    notebookId: sampleWriterNotebook.id,
+    pageId: sampleWriterNotebookPage.id,
+    spaceId: 's1',
+    kind: 'thumbnail',
+    mime: 'image/webp',
+    size: 9,
+    blob: new Blob(['thumbnail'], { type: 'image/webp' }),
+    createdAt: FIXED_TIME,
+  },
+  {
+    ...sampleMetadata(),
+    id: SAMPLE_VECTOR_ASSET_ID,
+    notebookId: sampleWriterNotebook.id,
+    pageId: sampleWriterNotebookPage.id,
+    spaceId: 's1',
+    kind: 'vector',
+    mime: sampleVectorBlob.type,
+    size: sampleVectorBlob.size,
+    blob: sampleVectorBlob,
+    createdAt: FIXED_TIME,
+  },
+];
+
 export const samplePalette: HighlightPalette = {
+  ...sampleMetadata(),
   id: 'pal1',
   spaceId: 's1',
   slots: [
@@ -236,6 +347,7 @@ export async function seedRichSpace() {
     linkedDocId: 'd1',
   });
   await db.connections.put({
+    ...sampleMetadata(),
     id: 'c1',
     spaceId: 's1',
     fromNoteId: 'n1',
@@ -247,6 +359,9 @@ export async function seedRichSpace() {
   await db.citations.put(sampleCitation);
   await db.palettes.put(samplePalette);
   await db.docInspectorConfigs.put(sampleInspectorConfig);
+  await db.writerNotebooks.put(sampleWriterNotebook);
+  await db.writerNotebookPages.put(sampleWriterNotebookPage);
+  await db.writerNotebookAssets.bulkPut([...sampleWriterNotebookAssets]);
 }
 
 export async function seedMultipleSpaces() {
@@ -263,6 +378,7 @@ export async function seedBrainSpaceCanvas() {
   const n2: Note = { ...sampleNote, id: 'n2', l: 240, t: 120 };
   await db.notes.bulkPut([n1, n2]);
   const conn: Connection = {
+    ...sampleMetadata(),
     id: 'c1',
     spaceId: 's1',
     fromNoteId: 'n1',

@@ -12,8 +12,8 @@ import { TypographyMuted } from '@/components/ui/typography';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { A11yPreferenceProvider } from '@/theme/A11yPreferenceProvider';
 import { SyncScheduler } from '@/lib/sync/SyncScheduler';
-import { WriterSyncProvider } from '@/lib/writerSync/WriterSyncProvider';
-import { createWriterSyncCoordinator } from '@/lib/writerSync/createWriterSyncCoordinator';
+import { WriterSyncProvider } from '@/lib/writerSyncIntegration/WriterSyncProvider';
+import { createWriterSyncCoordinator } from '@/lib/writerSyncIntegration/createWriterSyncCoordinator';
 import { useAppBoot } from '@/hooks/useAppBoot';
 import { ROUTE_PATHS, RouteName } from '@/lib/routes';
 import { HomeScreen } from '@/screens/global/Home';
@@ -26,6 +26,7 @@ import { ReadScreen } from '@/screens/space/Read';
 import { SplitScreen } from '@/screens/space/Split';
 import { BrainSpaceScreen } from '@/screens/space/BrainSpace';
 import { CitationsScreen } from '@/screens/space/Citations';
+import { WriterNotebookScreen } from '@/screens/space/WriterNotebook';
 import { TemplatesScreen } from '@/screens/global/Templates';
 import { HelpScreen } from '@/screens/global/Help';
 import { NotFoundScreen } from '@/screens/global/NotFound';
@@ -101,6 +102,7 @@ const router = createAppRouter([
         ),
       },
       { path: ROUTE_PATHS[RouteName.Citations], element: <CitationsScreen /> },
+      { path: ROUTE_PATHS[RouteName.WriterNotebook], element: <WriterNotebookScreen /> },
       { path: '*', element: <NotFoundScreen /> },
     ],
   },

@@ -3,10 +3,11 @@ import { EMPTY_LEXICAL_JSON } from '@/lib/docs/emptyBody';
 import { docBodyBaselineKey } from '@/lib/docs';
 import { collabSeedKey } from '@/lib/collab/seedKey';
 import { deleteSpaceCascade } from './deleteSpaceCascade';
-import { FIXED_TIME } from '@/test/fixtures';
+import { FIXED_TIME, sampleMetadata } from '@/test/fixtures';
 
 const seedSpace = async (spaceId: string) => {
   await db.spaces.put({
+    ...sampleMetadata(spaceId),
     id: spaceId,
     tag: 'tst',
     name: `Space ${spaceId}`,
@@ -16,6 +17,7 @@ const seedSpace = async (spaceId: string) => {
     updatedAt: FIXED_TIME,
   });
   await db.docs.put({
+    ...sampleMetadata(spaceId),
     id: `doc-${spaceId}`,
     spaceId,
     sectionId: `sec-${spaceId}`,
@@ -25,6 +27,7 @@ const seedSpace = async (spaceId: string) => {
     updatedAt: FIXED_TIME,
   });
   await db.noteAttachments.put({
+    ...sampleMetadata(spaceId),
     id: `att-${spaceId}`,
     noteId: `note-${spaceId}`,
     spaceId,
@@ -34,7 +37,56 @@ const seedSpace = async (spaceId: string) => {
     blob: new Blob(['x']),
     createdAt: FIXED_TIME,
   });
+  await db.writerNotebooks.put({
+    ...sampleMetadata(spaceId),
+    id: `notebook-${spaceId}`,
+    spaceId,
+    title: 'Field notebook',
+    createdAt: FIXED_TIME,
+    updatedAt: FIXED_TIME,
+  });
+  await db.writerNotebookPages.put({
+    ...sampleMetadata(spaceId),
+    id: `page-${spaceId}`,
+    notebookId: `notebook-${spaceId}`,
+    spaceId,
+    order: 0,
+    sourceAssetId: `source-${spaceId}`,
+    thumbnailAssetId: `thumbnail-${spaceId}`,
+    width: 100,
+    height: 200,
+    rotation: 0,
+    createdAt: FIXED_TIME,
+    updatedAt: FIXED_TIME,
+  });
+  await db.writerNotebookAssets.bulkPut([
+    {
+      ...sampleMetadata(spaceId),
+      id: `source-${spaceId}`,
+      notebookId: `notebook-${spaceId}`,
+      pageId: `page-${spaceId}`,
+      spaceId,
+      kind: 'source',
+      mime: 'image/webp',
+      size: 1,
+      blob: new Blob(['x'], { type: 'image/webp' }),
+      createdAt: FIXED_TIME,
+    },
+    {
+      ...sampleMetadata(spaceId),
+      id: `thumbnail-${spaceId}`,
+      notebookId: `notebook-${spaceId}`,
+      pageId: `page-${spaceId}`,
+      spaceId,
+      kind: 'thumbnail',
+      mime: 'image/webp',
+      size: 1,
+      blob: new Blob(['x'], { type: 'image/webp' }),
+      createdAt: FIXED_TIME,
+    },
+  ]);
   await db.revisions.put({
+    ...sampleMetadata(spaceId),
     id: `rev-${spaceId}`,
     docId: `doc-${spaceId}`,
     body: '',
@@ -86,28 +138,21 @@ const seedSpace = async (spaceId: string) => {
 
 describe('deleteSpaceCascade', () => {
   beforeEach(async () => {
-    await Promise.all(db.tables.map((table) => table.clear()));
     await seedSpace('s1');
     await seedSpace('s2');
   });
 
-  it('removes the space with its docs', async () => {
+  it('removes the selected space and its writing', async () => {
     await deleteSpaceCascade('s1');
 
     expect(await db.spaces.get('s1')).toBeUndefined();
     expect(await db.docs.get('doc-s1')).toBeUndefined();
-  });
-
-  it('purges the deleted space’s note attachments and doc revisions', async () => {
-    await deleteSpaceCascade('s1');
-
     expect(await db.noteAttachments.get('att-s1')).toBeUndefined();
     expect(await db.revisions.get('rev-s1')).toBeUndefined();
-  });
-
-  it('clears the deleted space’s CRDT log and seed markers', async () => {
-    await deleteSpaceCascade('s1');
-
+    expect(await db.writerNotebooks.get('notebook-s1')).toBeUndefined();
+    expect(await db.writerNotebookPages.get('page-s1')).toBeUndefined();
+    expect(await db.writerNotebookAssets.get('source-s1')).toBeUndefined();
+    expect(await db.writerNotebookAssets.get('thumbnail-s1')).toBeUndefined();
     expect(await db.docUpdates.where('docId').equals('doc-s1').count()).toBe(0);
     expect(await db.meta.get(collabSeedKey('doc-s1'))).toBeUndefined();
     expect(await db.meta.get(docBodyBaselineKey('doc-s1'))).toBeUndefined();
@@ -127,6 +172,10 @@ describe('deleteSpaceCascade', () => {
     expect(await db.docs.get('doc-s2')).toBeDefined();
     expect(await db.noteAttachments.get('att-s2')).toBeDefined();
     expect(await db.revisions.get('rev-s2')).toBeDefined();
+    expect(await db.writerNotebooks.get('notebook-s2')).toBeDefined();
+    expect(await db.writerNotebookPages.get('page-s2')).toBeDefined();
+    expect(await db.writerNotebookAssets.get('source-s2')).toBeDefined();
+    expect(await db.writerNotebookAssets.get('thumbnail-s2')).toBeDefined();
     expect(await db.docUpdates.where('docId').equals('doc-s2').count()).toBe(1);
     expect(await db.meta.get(collabSeedKey('doc-s2'))).toBeDefined();
     expect(await db.meta.get(docBodyBaselineKey('doc-s2'))).toBeDefined();

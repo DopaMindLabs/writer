@@ -4,6 +4,7 @@ import { restoreDocs, prepareArchiveSeeds, docBodyBaselineKey } from '@/lib/docs
 import { collabSeedKey } from '@/lib/collab/seedKey';
 import { broadcastDocReload } from '@/lib/collab/docReloadChannel';
 import { createSpaceBackup } from '@/lib/backup/createSpaceBackup';
+import { remintedMetadata } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import type { ParsedSpaceArchive } from './parseSpaceArchive';
 
 const RESTORE_TABLES = [
@@ -19,6 +20,9 @@ const RESTORE_TABLES = [
   db.connections,
   db.revisions,
   db.palettes,
+  db.writerNotebooks,
+  db.writerNotebookPages,
+  db.writerNotebookAssets,
   db.docInspectorConfigs,
   db.docUpdates,
   db.meta,
@@ -26,6 +30,9 @@ const RESTORE_TABLES = [
 
 const deleteSpaceContent = async (spaceId: string): Promise<void> => {
   const docIds = await db.docs.where({ spaceId }).primaryKeys();
+  const notebookIds = await db.writerNotebooks.where({ spaceId }).primaryKeys();
+  const notebookPageIds = await db.writerNotebookPages.where({ spaceId }).primaryKeys();
+  const notebookAssetIds = await db.writerNotebookAssets.where({ spaceId }).primaryKeys();
   if (docIds.length > 0) {
     await db.annotations.where('docId').anyOf(docIds).delete();
     await db.revisions.where('docId').anyOf(docIds).delete();
@@ -44,22 +51,35 @@ const deleteSpaceContent = async (spaceId: string): Promise<void> => {
   await db.citations.where({ spaceId }).delete();
   await db.connections.where({ spaceId }).delete();
   await db.palettes.where({ spaceId }).delete();
+  if (notebookAssetIds.length > 0) await db.writerNotebookAssets.bulkDelete(notebookAssetIds);
+  if (notebookPageIds.length > 0) await db.writerNotebookPages.bulkDelete(notebookPageIds);
+  if (notebookIds.length > 0) await db.writerNotebooks.bulkDelete(notebookIds);
   await db.docInspectorConfigs.delete(spaceId);
 };
 
+/**
+ * Write the archive back over the space. Every row takes a fresh mutation id and
+ * logical time: a restore is a material change on this device, and re-putting a
+ * stored `mutationId` would journal an operation the other devices have already
+ * accepted — they would discard the restored rows as replays while honouring the
+ * deletions that preceded them, emptying the space everywhere but here.
+ */
 const putArchiveContent = async (archive: ParsedSpaceArchive): Promise<void> => {
-  await db.spaces.put(archive.space);
-  await db.sections.bulkPut(archive.sections);
-  await restoreDocs(archive.docs);
-  await db.notes.bulkPut(archive.notes);
-  await db.noteAttachments.bulkPut(archive.attachments);
+  await db.spaces.put(remintedMetadata(archive.space));
+  await db.sections.bulkPut(archive.sections.map(remintedMetadata));
+  await restoreDocs(archive.docs.map(remintedMetadata));
+  await db.notes.bulkPut(archive.notes.map(remintedMetadata));
+  await db.noteAttachments.bulkPut(archive.attachments.map(remintedMetadata));
+  await db.annotations.bulkPut(archive.annotations.map(remintedMetadata));
+  await db.citations.bulkPut(archive.citations.map(remintedMetadata));
+  await db.connections.bulkPut(archive.connections.map(remintedMetadata));
+  await db.revisions.bulkPut(archive.revisions.map(remintedMetadata));
+  await db.palettes.bulkPut(archive.palettes.map(remintedMetadata));
+  await db.writerNotebooks.bulkPut(archive.writerNotebooks.map(remintedMetadata));
+  await db.writerNotebookPages.bulkPut(archive.writerNotebookPages.map(remintedMetadata));
+  await db.writerNotebookAssets.bulkPut(archive.writerNotebookAssets.map(remintedMetadata));
   await db.media.bulkPut(archive.media);
   await db.pdfAnnotations.bulkPut(archive.pdfAnnotations);
-  await db.annotations.bulkPut(archive.annotations);
-  await db.citations.bulkPut(archive.citations);
-  await db.connections.bulkPut(archive.connections);
-  await db.revisions.bulkPut(archive.revisions);
-  await db.palettes.bulkPut(archive.palettes);
   if (archive.docInspectorConfig) {
     await db.docInspectorConfigs.put(archive.docInspectorConfig);
   }

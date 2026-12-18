@@ -12,6 +12,7 @@ export {
   setDocStatus,
   updateDocBody,
   updateDocMeta,
+  updateDocTypography,
   type CreateDocInput,
   type MoveDocInput,
 } from './docRepository';

@@ -80,11 +80,11 @@ describe('QuickSettingsPopover', () => {
       expect(about).toHaveAttribute('href', '/about');
     });
 
-    it('offers a direct Account link to the account settings tab, regardless of the cloud-sync flag', () => {
+    it('offers a direct Profile link to the profile settings tab, regardless of the cloud-sync flag', () => {
       renderWithProviders(<Harness />, { initialEntries: ['/s/s1/d/d1'] });
-      const item = screen.getByTestId('quick-settings-account');
-      expect(item).toHaveTextContent(/account/i);
-      expect(item).toHaveAttribute('href', expect.stringContaining('tab=account'));
+      const item = screen.getByTestId('quick-settings-profile');
+      expect(item).toHaveTextContent(/profile/i);
+      expect(item).toHaveAttribute('href', expect.stringContaining('tab=profile'));
     });
   });
 
@@ -115,7 +115,7 @@ describe('QuickSettingsPopover', () => {
         'quick-settings-floating-toolbar-toggle',
         'quick-settings-section-settings',
         'quick-settings-full-settings',
-        'quick-settings-account',
+        'quick-settings-profile',
         'quick-settings-section-appearance',
         'quick-settings-theme-light',
         'quick-settings-width-m',
@@ -243,30 +243,16 @@ describe('QuickSettingsPopover', () => {
   });
 
   describe('help link', () => {
-    it('should render the help link with href=/help and the ⌘? shortcut', () => {
+    it('navigates from the document to the Help Center', async () => {
       renderWithProviders(<Harness />, { initialEntries: ['/s/s1/d/d1'] });
       const help = screen.getByTestId('quick-settings-help');
       expect(help).toHaveTextContent(/help center/i);
       expect(help).toHaveAttribute('href', '/help');
-    });
-
-    it('should navigate to /help when the help link is clicked', async () => {
-      renderWithProviders(<Harness />, { initialEntries: ['/s/s1/d/d1'] });
       expect(screen.getByTestId('probe-pathname').textContent).toBe(
         '/s/s1/d/d1',
       );
-      await userEvent.click(screen.getByTestId('quick-settings-help'));
+      await userEvent.click(help);
       expect(screen.getByTestId('probe-pathname').textContent).toBe('/help');
-    });
-  });
-
-  describe('about link', () => {
-    it('should render with href=/about', () => {
-      renderWithProviders(<Harness />, { initialEntries: ['/s/s1/d/d1'] });
-      expect(screen.getByTestId('quick-settings-about')).toHaveAttribute(
-        'href',
-        '/about',
-      );
     });
   });
 

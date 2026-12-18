@@ -29,9 +29,12 @@ const baseProps = (): ComponentProps<typeof SidebarSection> => ({
   onBrainSpace: false,
   onMediaLibrary: false,
   notesCount: 0,
+  notebooks: [],
+  activeNotebookId: null,
   canManage: true,
   docHref: (id: string) => `/s/s1/d/${id}`,
   startAdd: vi.fn(),
+  onAddNotebook: vi.fn(),
   add: idleAdd(),
 });
 
@@ -46,12 +49,18 @@ const renderSection = (
   );
 
 describe('SidebarSection', () => {
-  it('renders the section label and its documents', () => {
+  it('shows documents in an ordinary section without Workshop or empty controls', () => {
     renderSection();
     expect(screen.getByTestId('sidebar-section-sec1-label')).toHaveTextContent(
       'Drafts',
     );
     expect(screen.getByTestId('sidebar-doc-d1')).toHaveTextContent('Sample Doc');
+    expect(
+      screen.queryByTestId('sidebar-section-sec1-empty'),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId('sidebar-brain-space-link'),
+    ).not.toBeInTheDocument();
   });
 
   it('renders the empty placeholder when the section has no documents', () => {
@@ -60,13 +69,6 @@ describe('SidebarSection', () => {
       '(empty)',
     );
     expect(screen.queryByTestId('sidebar-doc-d1')).not.toBeInTheDocument();
-  });
-
-  it('hides the empty placeholder when the section has documents', () => {
-    renderSection();
-    expect(
-      screen.queryByTestId('sidebar-section-sec1-empty'),
-    ).not.toBeInTheDocument();
   });
 
   it('renders the Brain space link for the Workshop section', () => {
@@ -78,12 +80,5 @@ describe('SidebarSection', () => {
     expect(
       screen.getByTestId('sidebar-brain-space-link-count'),
     ).toHaveTextContent('3◦');
-  });
-
-  it('omits the Brain space link for an ordinary section', () => {
-    renderSection();
-    expect(
-      screen.queryByTestId('sidebar-brain-space-link'),
-    ).not.toBeInTheDocument();
   });
 });

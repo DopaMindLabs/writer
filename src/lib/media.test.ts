@@ -7,6 +7,7 @@ vi.mock('@/lib/pdf/pdfAdapter', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
 }));
 
+import { sampleMetadata } from '@/test/fixtures';
 import { db } from '@/db/db';
 import { NoteKind, NoteState } from '@/db/schema';
 import { PDF_MIME, MAX_PDF_BYTES } from '@/data/media';
@@ -111,7 +112,9 @@ describe('media facade', () => {
       rects: [{ x: 0, y: 0, w: 0.1, h: 0.1 }], quote: 'q', color: 'yellow',
       author: 'me', createdAt: 1, updatedAt: 1,
     });
+    const original = sampleMetadata();
     await db.notes.add({
+      ...original,
       id: 'n1', spaceId: 's1', l: 0, t: 0, w: 1, h: 1,
       kind: NoteKind.Source, state: NoteState.User, body: '', createdAt: 1,
       mediaId: item.id,
@@ -121,7 +124,11 @@ describe('media facade', () => {
 
     expect(await getMediaItem(item.id)).toBeUndefined();
     expect(await db.pdfAnnotations.get('h1')).toBeUndefined();
-    expect((await db.notes.get('n1'))?.mediaId).toBeUndefined();
+    const note = await db.notes.get('n1');
+    expect(note?.mediaId).toBeUndefined();
+    expect(note?.accessScopeId).toBe('s1');
+    expect(note?.createdBy).toBe(original.createdBy);
+    expect(note?.mutationId).not.toBe(original.mutationId);
   });
 });
 

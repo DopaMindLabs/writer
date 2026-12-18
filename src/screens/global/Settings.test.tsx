@@ -1,19 +1,9 @@
-import { act, within } from '@testing-library/react';
+import { within } from '@testing-library/react';
 import { fireEvent, renderWithProviders } from '@/test/test-utils';
 import { useUI } from '@/store/ui';
 import { SettingsScreen } from './Settings';
 
 describe('SettingsScreen', () => {
-  beforeEach(() => {
-    window.localStorage.clear();
-    act(() => {
-      useUI.setState({
-        floatingToolbarEnabled: false,
-        theme: 'light',
-      });
-    });
-  });
-
   it('renders the Editor tab by default with the floating-toolbar control', () => {
     const { getByRole, getByText } = renderWithProviders(<SettingsScreen />, {
       initialEntries: ['/settings'],
@@ -52,36 +42,22 @@ describe('SettingsScreen', () => {
     }
   });
 
-  it('renders the Account panel on the account tab', async () => {
+  it('renders the profile panel on the profile tab', async () => {
     const { findByRole, getByTestId } = renderWithProviders(<SettingsScreen />, {
-      initialEntries: ['/settings?tab=account'],
+      initialEntries: ['/settings?tab=profile'],
     });
     expect(
-      await findByRole('heading', { name: 'Account' }),
+      await findByRole('heading', { name: 'Profile' }),
     ).toBeInTheDocument();
-    expect(getByTestId('account-privacy-notice')).toBeInTheDocument();
+    expect(getByTestId('profile-privacy-notice')).toBeInTheDocument();
     expect(getByTestId('setting-display-name')).toBeInTheDocument();
   });
 
-  it('renders the typography tab when activated', () => {
+  it.each(['typography', 'shortcuts', 'backups'])('renders the %s tab when activated', (tab) => {
     const { getByRole } = renderWithProviders(<SettingsScreen />, {
-      initialEntries: ['/settings?tab=typography'],
+      initialEntries: [`/settings?tab=${tab}`],
     });
-    expect(getByRole('heading', { name: /typography/i })).toBeInTheDocument();
-  });
-
-  it('renders the shortcuts tab when activated', () => {
-    const { getByRole } = renderWithProviders(<SettingsScreen />, {
-      initialEntries: ['/settings?tab=shortcuts'],
-    });
-    expect(getByRole('heading', { name: /shortcuts/i })).toBeInTheDocument();
-  });
-
-  it('renders the backups tab when activated', () => {
-    const { getByRole } = renderWithProviders(<SettingsScreen />, {
-      initialEntries: ['/settings?tab=backups'],
-    });
-    expect(getByRole('heading', { name: /backups/i })).toBeInTheDocument();
+    expect(getByRole('heading', { name: new RegExp(tab, 'i') })).toBeInTheDocument();
   });
 
   it('renders the real export/import tab with a working import control', () => {
@@ -110,8 +86,8 @@ describe('SettingsScreen', () => {
       <SettingsScreen />,
       { initialEntries: ['/settings'] },
     );
-    fireEvent.click(getByTestId('settings-tab-account'));
-    expect(getByRole('heading', { name: 'Account' })).toBeInTheDocument();
+    fireEvent.click(getByTestId('settings-tab-profile'));
+    expect(getByRole('heading', { name: 'Profile' })).toBeInTheDocument();
     expect(queryByRole('heading', { name: 'Editor' })).not.toBeInTheDocument();
   });
 });
