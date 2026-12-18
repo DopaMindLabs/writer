@@ -1166,15 +1166,50 @@ Settings → Export / import accepts structured archives. Markdown-only ZIPs rem
 
 ### 4.16 Install & offline (PWA)
 
-The app is an installable progressive web app.
+The web application is an installable progressive web app.
 
 - **Manifest & icons.** A web app manifest (`name: LIpsum Writer`, `display: standalone`, relative `start_url`/`scope`/`id` so both deploy bases work) with path-only SVG icons using the upright Source Serif 4 `L`: standard, maskable, and monochrome variants. PNG fallbacks are provided at 192/512, 512 maskable, and 180 apple-touch sizes. `theme-color` metas follow the light/dark colour scheme (paper/ink tokens).
 - **Offline shell.** A generated service worker (Workbox `generateSW` via `vite-plugin-pwa`) precaches the full build — scripts, styles, same-origin font files, the WebAssembly QR decoder and icons — with an `index.html` navigation fallback. Data was already local (IndexedDB), so once the shell is cached the whole app works offline. No runtime caching rules exist: Dexie Cloud traffic always passes through to the network.
 - **Prompted updates.** `registerType: 'prompt'` — a new build is never activated silently. When an update is waiting, a global `InlineBanner` (`role="status"`, testid `pwa-update-banner`) appears above every route: "A new version is available" with a **Reload** action. Only that action activates the waiting worker and reloads the tab. The banner is driven by the `pwaUpdateState` signal; the dev/E2E boot param `?pwa-update=1` forces it headlessly (stripped from the URL, hash route preserved).
 - **Storage protection.** Boot silently calls `navigator.storage.persist()`. The outcome is reported read-only in **Settings → Export / import → Storage protection** as *Protected* / *Best effort* / *Not supported in this browser* (testid `settings-storage-protection`).
-- **Boot wiring.** `useAppBoot` registers the service worker and requests persistence before the cloud session starts; both are no-ops where unsupported and in dev builds.
+- **Boot wiring.** The web entry passes `registerPwa` to `useAppBoot`. Registration runs only in production where supported. Both applications request persistent storage where available before starting their configured providers.
 
 *Covered by:* `updateState.test.ts`, `registerPwa.test.ts`, `persistentStorage.test.ts`, `usePwaUpdate.test.ts`, `useStoragePersistence.test.ts`, `useAppBoot.test.ts`, `PwaUpdateBanner.test.tsx`, `RootLayout.test.tsx`, `StoragePersistenceRow.test.tsx`, `ExportImportTab.test.tsx`, `devBootParams.test.ts`; e2e: `pwa.spec.ts`, `pwa-update-banner.spec.ts`.
+
+### 4.17 macOS desktop prototype
+
+The [Tauri 2 application](../desktop/README.md) bundles its own HTML and
+TypeScript entry, local fonts and shared Writer screens. It can start with
+no previous web visit, account or network. Its WebKit storage is independent
+of the browser library. The packaged window allows only the local Writer
+origin and blocks pop-ups. Its only application command is `save_export`,
+scoped to the main window.
+
+Closing the Mac window with Command-W or the red close button hides it.
+The mounted editor can finish pending writes. When the Dock requests a
+reopen with no visible windows, Writer shows and focuses the same window.
+Command-Q retains its standard application quit behaviour.
+
+The shared editor produces the ZIP or BibTeX bytes. Browsers download them.
+On macOS, the native Save panel chooses the destination. The command accepts
+a suggested filename with a `.zip` or `.bib` extension and rejects paths.
+It writes a temporary file beside the selection and replaces the destination
+only after a successful write and flush. Cancelling leaves the draft and
+local snapshot available. A failed save shows a dismissible alert in the
+bottom-left notice dock without exposing local paths. The alert stays
+available across screens and sits behind open dialogues.
+The Backups screen uses the visible space tag in its
+return link's accessible name and the standard section label contrast.
+
+An empty sync provider list keeps local key loading, journal maintenance and
+editing active. Home omits pairing and Settings omits Device sync and Cloud
+sync. Direct links to either unavailable tab show Editor. The desktop app
+has no web manifest, service worker or automatic browser updates.
+
+*Covered by* `localStartup.test.tsx`, `desktop/tests/startup.spec.ts`,
+`desktop/tests/export.spec.ts` and the Rust tests in `desktop/src/`.
+Follow the Mac verification steps
+before relying on persistence across app launches.
 
 ---
 

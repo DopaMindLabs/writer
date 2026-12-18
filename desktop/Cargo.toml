@@ -1,0 +1,14 @@
+[package]
+name = "lipsum-writer"
+version = "0.6.0-alpha"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+percent-encoding = "2"
+rfd = { version = "0.18", default-features = false, features = ["gtk3"] }
+tauri = { version = "2", features = [] }
+tempfile = "3"

@@ -3,6 +3,7 @@ import type { SyncCoordinator } from 'writer-sync/core';
 import { db } from '@/db/db';
 import { SyncCoordinatorContext } from './syncCoordinatorContext';
 import { createPeerCatchUp, type PeerCatchUp } from './peerCatchUp';
+import { P2P_PROVIDER_ID } from './writerSyncConfiguration';
 import { PeerCatchUpContext } from './peerCatchUpContext';
 
 export interface WriterSyncProviderProps {
@@ -25,11 +26,14 @@ export const WriterSyncProvider = ({
   peerCatchUp,
   children,
 }: WriterSyncProviderProps) => {
-  const [catchUp] = useState<PeerCatchUp>(() => peerCatchUp ?? createPeerCatchUp(db));
+  const [catchUp] = useState<PeerCatchUp | null>(() => {
+    if (peerCatchUp) return peerCatchUp;
+    return coordinator.capability(P2P_PROVIDER_ID, 'realtime') ? createPeerCatchUp(db) : null;
+  });
 
   useEffect(
     () => () => {
-      catchUp.stop();
+      catchUp?.stop();
     },
     [catchUp],
   );

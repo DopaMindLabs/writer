@@ -1,3 +1,4 @@
+import type { SyncConfiguration } from 'writer-sync/core';
 import { lazy, Suspense, useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -108,12 +109,20 @@ const router = createAppRouter([
   },
 ]);
 
-export const App = () => {
+interface AppProps {
+  syncConfiguration?: SyncConfiguration;
+  registerPwa?: () => void;
+}
+
+export const App = ({ syncConfiguration, registerPwa }: AppProps) => {
   const { t } = useTranslation('app');
   // One coordinator for the whole app: boot starts its providers, and the tree
   // reads capabilities from the same set.
-  const coordinator = useMemo(() => createWriterSyncCoordinator(), []);
-  const { ready, error, resetLocalData } = useAppBoot(coordinator);
+  const coordinator = useMemo(
+    () => createWriterSyncCoordinator(syncConfiguration),
+    [syncConfiguration],
+  );
+  const { ready, error, resetLocalData } = useAppBoot(coordinator, registerPwa);
 
   if (error) {
     return (

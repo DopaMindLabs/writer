@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useBackups } from '@/hooks/useBackups';
 import type { Space } from '@/db/schema';
 import { createSpaceBackup } from '@/lib/backup/createSpaceBackup';
-import { downloadBlob } from '@/lib/file-download';
+import { useFileDownload } from '@/lib/fileDownloadContext';
 import { routes } from '@/lib/routes';
 import { ComingSoon } from '@/components/settings/ComingSoon';
 import { PopoverClose } from '@/components/ui/popover';
@@ -117,6 +117,7 @@ const Divider = () => {
 };
 
 export const SpaceMenuPopover = ({ space, onRename }: SpaceMenuPopoverProps) => {
+  const downloadBlob = useFileDownload();
   const { t } = useTranslation('chrome');
   const backups = useBackups(space.id);
   const [exporting, setExporting] = useState(false);
@@ -125,7 +126,7 @@ export const SpaceMenuPopover = ({ space, onRename }: SpaceMenuPopoverProps) => 
     setExporting(true);
     try {
       const { backup, filename } = await createSpaceBackup(space.id);
-      downloadBlob(backup.payload, filename);
+      await downloadBlob(backup.payload, filename);
     } finally {
       setExporting(false);
     }

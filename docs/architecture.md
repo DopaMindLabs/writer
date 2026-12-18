@@ -7,33 +7,31 @@
 
 ## 1. Application boot and route structure
 
-### Boot sequence (`src/App.tsx` → `useAppBoot`)
+### Application entries and boot sequence
 
-```
-main.tsx
-  └── <App />
-        └── useAppBoot()
-              1. registerPwa()                 — prompt-based service-worker registration (production builds)
-              2. requestPersistentStorage()    — silent bid to protect IndexedDB from eviction
-              3. hydrateCloudDevice()         — load persisted device key ring before any DB read
-              4. startCloudReconciler()        — watch sync state; reconcile pulled doc bodies
-              5. startEscrowReconciler()       — watch sign-in; publish/compare escrow
-              6. startKeylessLockMonitor()     — lock writes while signed-in without a key
-              7. applyDevBootParams()          — DEV/E2E only: force mismatch/keyless/pwa-update signals
-              → setReady(true)
-        └── <ThemeProvider>
-              └── <A11yPreferenceProvider>
-                    └── <SyncScheduler />     — folder-sync ticker (local FS, not cloud)
-                    └── <RouterProvider />    — React Router
-```
+The web entry (`src/main.tsx`) supplies service worker registration and uses
+the default Writer Sync configuration. The [macOS application](../desktop/README.md)
+builds from `desktop/ui/main.tsx` with an empty provider list. It owns its
+Tauri window, embedded assets and permissions. Shared modules import neither
+application entry.
 
-Steps 4–6 are no-ops on a plain (non-cloud) database; steps 1–2 are no-ops in dev
-builds and in browsers without the respective APIs. The router mounts only after
-`ready` is true; a boot failure shows `<BootErrorScreen>`.
+1. `App` creates one coordinator from the selected configuration.
+2. `useAppBoot` runs the optional web registration, requests storage
+   persistence and starts `startWriterSync`.
+3. Both applications restore device keys and the logical clock. Durable
+   providers start their sessions. The default durable provider enables frame
+   ingestion. Peer updates start only when the configured peer provider offers
+   realtime transport. Journal compaction runs in the background.
+4. Development and test builds apply their boot parameters. Once ready, the
+   app mounts its theme, accessibility preferences, `WriterSyncProvider`,
+   folder sync scheduler and router. A boot failure shows `BootErrorScreen`.
+5. The provider publishes the same coordinator to the UI and only creates a
+   peer catch-up session for a configured peer transport. Unmounting stops the
+   sessions owned by the application.
 
 ### PWA shell and update policy
 
-The app ships as an installable PWA (`vite-plugin-pwa`, Workbox `generateSW`).
+The web app ships as an installable PWA (`vite-plugin-pwa`, Workbox `generateSW`).
 The service worker precaches the entire build — the data layer is already
 local-first in IndexedDB, so a cached shell is all offline needs — with no
 runtime caching rules: Dexie Cloud fetch/websocket traffic always passes
