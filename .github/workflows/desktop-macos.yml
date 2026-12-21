@@ -8,6 +8,7 @@ on:
       - 'src/**'
       - 'packages/**'
       - 'e2e/_helpers.ts'
+      - 'e2e/_pairing.ts'
       - 'scripts/buildInfo.ts'
       - 'vite.config.ts'
       - 'index.html'
@@ -45,11 +46,15 @@ jobs:
       - name: Build the app without signing
         run: npm run desktop:build -- --ci --no-sign -- --locked
 
-      - name: Verify the Apple Silicon bundle
+      - name: Verify the Apple Silicon bundle with local pairing
         run: |
           contents='desktop/target/release/bundle/macos/LIpsum Writer.app/Contents'
           plist="$contents/Info.plist"
           plutil -lint "$plist"
+          for key in NSCameraUsageDescription NSLocalNetworkUsageDescription; do
+            usage=$(plutil -extract "$key" raw -expect string -o - "$plist")
+            test -n "$usage"
+          done
           test "$(plutil -extract CFBundleIdentifier raw -o - "$plist")" = com.dopamindlabs.lipsumwriter
           version=$(node -p "require('./package.json').version.match(/^[0-9]+\.[0-9]+\.[0-9]+/)[0]")
           test "$(plutil -extract CFBundleShortVersionString raw -o - "$plist")" = "$version"
@@ -64,8 +69,22 @@ jobs:
           cargo test --release --locked --manifest-path desktop/Cargo.toml
           cargo test --release --locked --manifest-path desktop/Cargo.toml --features tauri/custom-protocol
 
-      - name: Exercise the built UI in WebKit and Chromium
+      - name: Check startup, archives and pairing in WebKit and Chromium
         run: |
           npx --no-install playwright install webkit chromium
+          npx --no-install playwright test --config desktop/playwright.config.ts
+          npx --no-install playwright test --config desktop/archive.config.ts
+
+      - name: Verify the offline-only bundle, startup and archive transfer
+        env:
+          WRITER_MAC_DEVICE_SYNC: '0'
+        run: |
+          npm run desktop:build -- --ci --no-sign -- --locked
+          plist='desktop/target/release/bundle/macos/LIpsum Writer.app/Contents/Info.plist'
+          plutil -lint "$plist"
+          test "$(plutil -extract CFBundleIdentifier raw -o - "$plist")" = com.dopamindlabs.lipsumwriter
+          for key in NSCameraUsageDescription NSLocalNetworkUsageDescription; do
+            if plutil -extract "$key" raw -o - "$plist"; then exit 1; fi
+          done
           npx --no-install playwright test --config desktop/playwright.config.ts
           npx --no-install playwright test --config desktop/archive.config.ts

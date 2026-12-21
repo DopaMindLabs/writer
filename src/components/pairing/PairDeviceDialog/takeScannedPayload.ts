@@ -70,6 +70,7 @@ export const takeScannedPayload = async (
   const { payload, signaller, machine, dispatch } = options;
   const decision = await decideScannedPayload({ deviceId: signaller.deviceId, payload });
 
+  if (options.isDismissed() || signaller.closed()) return;
   if (decision === 'accept-answer') {
     await acceptPairingAnswer({ payload, signaller, machine, dispatch });
     return;

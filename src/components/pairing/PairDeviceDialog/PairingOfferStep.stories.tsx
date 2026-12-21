@@ -27,7 +27,11 @@ type Story = StoryObj<typeof meta>;
  */
 export const Start: Story = {};
 
+export const ScanInstead: Story = {
+  args: { exchange: exchange({ phase: 'scan-only' }) },
+};
+
 /** Still the choice while the device is gathering: nothing here needs a code. */
 export const StartWhileGathering: Story = {
-  args: { exchange: exchange() },
+  args: { exchange: exchange({ phase: 'gathering' }) },
 };

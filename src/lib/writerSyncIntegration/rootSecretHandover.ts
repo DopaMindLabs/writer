@@ -146,9 +146,13 @@ export const rootSecretHandoverPorts = (
     // device that is certainly about to act.
     mintsFirst: () => String(options.deviceId) > String(options.peer.deviceId),
 
-    createRoot: () => adoptRoot(generateRootSecret(), DEFAULT_EPOCH),
+    createRoot: () => {
+      requireLiveSession();
+      return adoptRoot(generateRootSecret(), DEFAULT_EPOCH);
+    },
 
     acceptWrapper: async ({ wrapper, epoch }) => {
+      requireLiveSession();
       if (sessionPrivateKey === null) {
         throw new Error('root secret transfer: this session minted no ephemeral key');
       }
@@ -181,9 +185,12 @@ export interface SecretHandoverSession {
    * looking at a success that transferred nothing.
    */
   onExpired?: () => void;
+  onChannelOpen?: () => void;
+  onPeerReady?: () => void;
+  reconnecting?: boolean;
 }
 
-/** A silent peer cannot confirm its key. End the pairing without saving trust. */
+/** The transfer budget starts with the first valid message from the other device. */
 export const TRANSFER_DEADLINE_MILLIS = 10_000;
 
 /** Distinguishes completed transfer from every terminal interruption. */
@@ -227,80 +234,102 @@ const sendOnChannel = (channel: DataChannelLike, onClose: () => void): RootTrans
     }
   };
 
+/** Waiting for a person and waiting for a transfer have different deadlines. */
+const handoverClock = (
+  options: RunRootSecretHandoverOptions,
+  settle: (outcome: RootHandoverOutcome) => void,
+) => {
+  const { session, now = Date.now } = options;
+  const expiresAt = session.peer.expiresAt;
+  let deadline = expiresAt;
+  let started = false;
+  const timeout = (): void => {
+    settle({ status: now() >= expiresAt ? 'expired' : 'timed-out' });
+  };
+  let timer = setTimeout(timeout, Math.max(0, expiresAt - now()));
+  return {
+    stop: () => { clearTimeout(timer); },
+    live: (): boolean => {
+      if (now() < deadline) return true;
+      timeout();
+      return false;
+    },
+    begin: () => {
+      if (started) return;
+      started = true;
+      session.onPeerReady?.();
+      deadline = Math.min(expiresAt, now() + TRANSFER_DEADLINE_MILLIS);
+      clearTimeout(timer);
+      timer = setTimeout(timeout, Math.max(0, deadline - now()));
+    },
+  };
+};
+
+const startTransfer = (
+  options: RunRootSecretHandoverOptions,
+  settle: (outcome: RootHandoverOutcome) => void,
+  onClose: () => void,
+) => startRootTransfer({
+  ...rootSecretHandoverPorts({
+    ...options.session,
+    now: options.now,
+    onError: (error) => {
+      appLogger.warn('root secret transfer failed', {
+        code: error instanceof PairingError ? error.code : 'unknown',
+      });
+      settle(outcomeFor(error));
+    },
+  }),
+  send: sendOnChannel(options.channel, onClose),
+});
+
 /** Runs root transfer on a channel view, detaches listeners and reports one outcome. */
 export const runRootSecretHandover = (
   options: RunRootSecretHandoverOptions,
 ): RunningRootSecretHandover => {
   const { channel, session } = options;
   let done = false;
-
   const settle = (outcome: RootHandoverOutcome): void => {
     if (done) return;
     done = true;
-    clearTimeout(deadline);
+    clock.stop();
     transfer.stop();
     channel.removeEventListener('message', onMessage);
     channel.removeEventListener('close', onClose);
+    channel.removeEventListener('error', onClose);
     if (outcome.status === 'completed') {
       options.onCompleted();
       return;
     }
-    // The exchange is over and its key material with it; the adapter is told so
-    // it can let the ephemeral key go.
     if (outcome.status === 'expired') session.onExpired?.();
     options.onAborted(outcome);
   };
-
-  // A peer that rejects our key may close before its own announcement arrives.
   const onClose = (): void => {
-    settle({ status: 'failed', error: new PairingError(PairingErrorCode.KeyConfirmationFailed) });
+    settle({ status: 'failed', error: new PairingError(PairingErrorCode.Interrupted) });
   };
-
-  const transfer = startRootTransfer({
-    ...rootSecretHandoverPorts({
-      peer: session.peer,
-      sessionPrivateKey: session.sessionPrivateKey,
-      deviceId: session.deviceId,
-      now: options.now,
-      onError: (error: unknown) => {
-        appLogger.warn('root secret transfer failed', error);
-        // Nothing here is recoverable: an expired session can only repeat an
-        // announcement no root can follow, and any other failure has left this
-        // conversation without a conclusion. Waiting out the deadline would end
-        // it the same way, later and less clearly.
-        settle(outcomeFor(error));
-      },
-    }),
-    send: sendOnChannel(channel, onClose),
-  });
-
+  const clock = handoverClock(options, settle);
+  const transfer = startTransfer(options, settle, onClose);
   const onMessage = (event: MessageEvent<unknown>): void => {
+    if (done || !clock.live()) return;
     try {
-      void transfer.receive(decodeRootTransferMessage(asBytes(event.data)));
-    } catch (error) {
-      // Anything that is not a root-transfer message is not this protocol's to
-      // interpret, and never reaches the user. Not terminal: a stray message
-      // says nothing about the conversation this device is having.
-      appLogger.warn('refused a message during root secret transfer', error);
+      const message = decodeRootTransferMessage(asBytes(event.data));
+      if (session.reconnecting && (message.kind === 'needs-root' || message.kind === 'root')) {
+        settle({ status: 'failed', error: new PairingError(PairingErrorCode.ReconnectMismatch) });
+        return;
+      }
+      clock.begin();
+      void transfer.receive(message).catch((error: unknown) => { settle(outcomeFor(error)); });
+    } catch {
+      appLogger.warn('refused a message during root secret transfer', { reason: 'invalid-message' });
     }
   };
 
-  // A timer is never a conclusion. Even a device that sealed and sent a root
-  // does not know the peer took it, so the deadline says only that the
-  // conversation ran out — never that it succeeded.
-  const deadline = setTimeout(() => {
-    settle({ status: 'timed-out' });
-  }, TRANSFER_DEADLINE_MILLIS);
   channel.addEventListener('close', onClose);
+  channel.addEventListener('error', onClose);
   channel.addEventListener('message', onMessage);
-  transfer.start();
+  if (clock.live()) transfer.start();
   void transfer.settled().then(() => {
-    settle({ status: 'completed' });
+    if (!done && clock.live()) settle({ status: 'completed' });
   });
-
-  return {
-    stop: () => {
-      settle({ status: 'cancelled' });
-    },
-  };
+  return { stop: () => { settle({ status: 'cancelled' }); } };
 };

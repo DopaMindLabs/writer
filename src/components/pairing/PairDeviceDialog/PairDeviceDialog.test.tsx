@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from '@/test/test-utils';
+import { appLogger } from '@/lib/appLogger';
 import { asDeviceId } from 'writer-sync/core';
 import {
   PairingError,
@@ -13,11 +14,11 @@ import {
   type PairingOffer,
 } from 'writer-sync/pairing';
 import type { PairingSignaller } from '@/lib/writerSyncIntegration/createPairingSignaller';
-import type { PeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUp';
+import type { AdoptedPeer, PeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUp';
 import { PeerCatchUpContext } from '@/lib/writerSyncIntegration/peerCatchUpContext';
 import { initialExchangeState, pairingExchangeReducer, type PairingExchangeAction } from './pairingExchangeReducer';
 import { startPairingExchange } from './startPairingExchange';
-import { answerScannedOffer } from './takeScannedPayload';
+import { answerScannedOffer, takeScannedPayload } from './takeScannedPayload';
 import { PairDeviceDialog } from './PairDeviceDialog';
 
 /**
@@ -130,11 +131,12 @@ const renderDialog = (signaller: PairingSignaller = readySignaller()) =>
   );
 
 /** The dialog with somewhere to hand a confirmed session — the adoption seam. */
-const renderDialogWithCatchUp = (catchUp: PeerCatchUp) =>
+const renderDialogWithCatchUp = (catchUp: PeerCatchUp, expectedDeviceId?: AdoptedPeer['deviceId']) =>
   renderWithProviders(
     <PeerCatchUpContext.Provider value={catchUp}>
       <PairDeviceDialog
         open
+        expectedDeviceId={expectedDeviceId}
         onOpenChange={vi.fn()}
         createSignaller={() => Promise.resolve(readySignaller())}
       />
@@ -206,6 +208,48 @@ describe('PairDeviceDialog', () => {
     expect(await showOwnCode()).toBeInTheDocument();
   });
 
+  it('retires a displayed offer on resume and closes its transport before retrying', async () => {
+    const signaller = readySignaller();
+    renderDialog(signaller);
+    await showOwnCode();
+    const now = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(now + 121_000);
+    try {
+      act(() => { window.dispatchEvent(new Event('pageshow')); });
+      expect(screen.getByTestId('pair-device-expired')).toHaveAttribute('role', 'alert');
+      expect(screen.queryByTestId('pairing-code-display')).toBeNull();
+      expect(screen.getByRole('button', { name: 'Try again' })).toHaveFocus();
+      expect(signaller.closed()).toBe(true);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('uses the negotiated deadline even when the answering device had a fresher code', async () => {
+    const user = userEvent.setup();
+    const peer = { ...peerParameters(), expiresAt: Date.now() + 45_000 };
+    const answering = readySignaller();
+    answering.adapter.parameters = () => peer;
+    const createSignaller = vi.fn<() => Promise<PairingSignaller>>()
+      .mockResolvedValueOnce(readySignaller()).mockResolvedValue(answering);
+    renderWithProviders(<PairDeviceDialog open onOpenChange={vi.fn()} createSignaller={createSignaller} />);
+    await showOwnCode();
+    await pastePayload(offer());
+    await revealReply();
+    const timer = screen.getByRole('timer');
+    expect(timer).toHaveTextContent(/Expires in 0:4\d/);
+    await user.click(screen.getByTestId('pairing-reply-shown'));
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(peer.expiresAt);
+    try {
+      act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+      expect(screen.queryByTestId('pairing-verification-code')).toBeNull();
+      expect(screen.getByTestId('pair-device-expired')).toBeVisible();
+      expect(answering.closed()).toBe(true);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
   it('shows progress while the device gathers', async () => {
     const user = userEvent.setup();
     renderWithProviders(
@@ -262,6 +306,44 @@ describe('PairDeviceDialog', () => {
     const banner = await screen.findByTestId('pair-device-failed');
     expect(banner).toBeInTheDocument();
     expect(banner).not.toHaveTextContent('ICE gathering stalled');
+  });
+
+  it('restarts local failures with fresh offers and logs only fixed diagnostics', async () => {
+    const info = vi.spyOn(appLogger, 'info').mockImplementation(() => undefined);
+    const createSignaller = vi.fn(async () => readySignaller())
+      .mockRejectedValueOnce(new PairingError(PairingErrorCode.LocalConnectivity, 'PRIVATE'));
+    const user = userEvent.setup();
+    try {
+      renderWithProviders(<PairDeviceDialog open onOpenChange={vi.fn()} createSignaller={createSignaller} />);
+      const banner = await screen.findByTestId('pair-device-connectivity');
+      expect(banner).toBeVisible();
+      expect(banner).toHaveTextContent('scan the first code');
+      await user.click(screen.getByRole('button', { name: 'Try again' }));
+      await showOwnCode();
+      expect(createSignaller).toHaveBeenCalledTimes(2);
+      expect(info).toHaveBeenCalledWith('device pairing', {
+        stage: 'failed', elapsedMs: expect.any(Number) as unknown, platform: 'other',
+        failure: 'local-connectivity',
+      });
+      const diagnostics = JSON.stringify(info.mock.calls);
+      expect(diagnostics).not.toContain('PRIVATE');
+      expect(diagnostics).not.toContain(SESSION);
+      expect(diagnostics).not.toContain(LOCAL_DEVICE);
+    } finally {
+      info.mockRestore();
+    }
+  });
+
+  it.each([
+    ['iPhone OS 18_5 like Mac OS X', 'iOS 18'],
+    ['Macintosh; Intel Mac OS X 14_1', 'macOS 14'],
+  ])('reports only a major version for %s', async (agent, version) => {
+    const info = vi.spyOn(appLogger, 'info').mockImplementation(() => undefined);
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(agent + ' PRIVATE');
+    renderDialog();
+    await showOwnCode();
+    expect(info.mock.calls).toContainEqual(['device pairing', expect.objectContaining({ platform: version })]);
+    expect(JSON.stringify(info.mock.calls)).not.toContain('PRIVATE');
   });
 
   it('names an expired code, since its fix is a fresh one', async () => {
@@ -370,6 +452,62 @@ describe('PairDeviceDialog, once its code has been read', () => {
     expect(await screen.findByTestId('pair-device-complete')).toBeInTheDocument();
   });
 
+  it('keeps the digits visible while waiting, then shows verification until trust is saved', async () => {
+    const adopted: AdoptedPeer[] = [];
+    const user = userEvent.setup();
+    renderDialogWithCatchUp({
+      adopt: async (peer) => { adopted.push(peer); },
+      stop: () => undefined,
+    }, asDeviceId('selected'));
+    await showOwnCode();
+    await pastePayload(answer());
+    await user.click(await screen.findByTestId('pairing-verification-confirm'));
+    expect(adopted[0].expectedDeviceId).toBe('selected');
+    expect(screen.getByTestId('pair-device-connecting')).toHaveAttribute('role', 'status');
+    act(() => { adopted[0].secretHandover?.onChannelOpen?.(); });
+    expect(screen.getByTestId('pair-device-waiting')).toHaveAttribute('role', 'status');
+    expect(screen.getByTestId('pairing-verification-code')).toBeVisible();
+    expect(screen.queryByTestId('pairing-verification-confirm')).toBeNull();
+    act(() => { adopted[0].secretHandover?.onPeerReady?.(); });
+    expect(screen.getByTestId('pair-device-verifying')).toBeVisible();
+    expect(screen.queryByTestId('pair-device-complete')).toBeNull();
+    adopted[0].onTrustSettled?.(true);
+    expect(await screen.findByTestId('pair-device-complete')).toBeVisible();
+  });
+
+  it('keeps the original expiry visible even if the transfer also reports failure', async () => {
+    const user = userEvent.setup();
+    renderDialogWithCatchUp({
+      adopt: async ({ secretHandover, onTrustSettled }) => {
+        secretHandover?.onExpired?.();
+        secretHandover?.onExpired?.();
+        onTrustSettled?.(false);
+      },
+      stop: () => undefined,
+    });
+    await showOwnCode();
+    await pastePayload(answer());
+    await user.click(await screen.findByTestId('pairing-verification-confirm'));
+    expect(await screen.findByTestId('pair-device-expired')).toBeVisible();
+    expect(screen.queryByTestId('pair-device-complete')).toBeNull();
+  });
+
+  it('ignores late trust results when a user cancels during verification', async () => {
+    const user = userEvent.setup();
+    const adopted: AdoptedPeer[] = [];
+    const dialog = renderDialogWithCatchUp({
+      adopt: async (peer) => { adopted.push(peer); },
+      stop: () => undefined,
+    });
+    await showOwnCode();
+    await pastePayload(answer());
+    await user.click(await screen.findByTestId('pairing-verification-confirm'));
+    await user.click(screen.getByRole('button', { name: 'Cancel pairing' }));
+    dialog.unmount();
+    await act(async () => { adopted[0].onTrustSettled?.(false); });
+    expect(screen.queryByTestId('pair-device-complete')).toBeNull();
+  });
+
   it('reports a failure to authenticate rather than showing a code', async () => {
     renderDialog(readySignaller({ onAcceptAnswer: () => Promise.reject(new Error('bad sig')) }));
     await showOwnCode();
@@ -382,6 +520,9 @@ describe('PairDeviceDialog, once its code has been read', () => {
 
   it.each([
     { error: undefined, banner: 'pair-device-failed' },
+    { error: new PairingError(PairingErrorCode.LocalConnectivity), banner: 'pair-device-connectivity' },
+    { error: new PairingError(PairingErrorCode.Interrupted), banner: 'pair-device-interrupted' },
+    { error: new PairingError(PairingErrorCode.ReconnectMismatch), banner: 'pair-device-reconnect-mismatch' },
     { error: new PairingError(PairingErrorCode.KeyConfirmationFailed), banner: 'pair-device-key-conflict' },
   ])('waits for trust and reports $banner on failure', async ({ error, banner }) => {
     const user = userEvent.setup();
@@ -432,6 +573,80 @@ describe('PairDeviceDialog, once its code has been read', () => {
 });
 
 describe('PairDeviceDialog, when it is the device that read a code', () => {
+  it('only offers input once it can handle the first code, even while gathering', async () => {
+    const user = userEvent.setup();
+    const first = readySignaller();
+    first.adapter.createOffer = () => new Promise(() => undefined);
+    let open: () => void = () => { throw new Error('The session has not started'); };
+    const pending = new Promise<PairingSignaller>((resolve) => {
+      open = () => { resolve(first); };
+    });
+    const createSignaller = vi.fn(async () => readySignaller()).mockReturnValueOnce(pending);
+    renderWithProviders(
+      <PairDeviceDialog open onOpenChange={vi.fn()} createSignaller={createSignaller} />,
+    );
+    await user.click(await screen.findByTestId('pairing-start-scan'));
+    expect(screen.queryByTestId('pairing-code-scanner')).toBeNull();
+    expect(screen.getByRole('status')).toHaveTextContent('Preparing the scanner');
+    await act(async () => { open(); });
+    const [part] = splitIntoQrParts({ sessionId: SESSION, text: await encodePairingPayload(offer()) });
+    await user.click(await screen.findByLabelText('Or paste the code text'));
+    await user.paste(part);
+    await user.keyboard('{Enter}');
+    expect(await revealReply()).toBeVisible();
+    expect(createSignaller).toHaveBeenCalledTimes(2);
+  });
+
+  it('can answer a Mac even when the phone could not gather its own offer', async () => {
+    const initial = readySignaller();
+    const noRoute = new PairingError(PairingErrorCode.LocalConnectivity, 'PRIVATE');
+    initial.adapter.createOffer = () => Promise.reject(noRoute);
+    const close = vi.spyOn(initial.session, 'close');
+    const dispose = vi.spyOn(initial.adapter, 'dispose');
+    const joiner = readySignaller();
+    const createSignaller = vi.fn(async () => joiner).mockResolvedValueOnce(initial);
+    const user = userEvent.setup();
+    renderWithProviders(
+      <PeerCatchUpContext.Provider value={successfulCatchUp}>
+        <PairDeviceDialog open onOpenChange={vi.fn()} createSignaller={createSignaller} />
+      </PeerCatchUpContext.Provider>,
+    );
+    const message = await screen.findByTestId('pairing-scan-instead');
+    expect(message).toHaveAttribute('role', 'status');
+    expect(message).not.toHaveTextContent('PRIVATE');
+    expect(close).toHaveBeenCalledOnce();
+    expect(dispose).toHaveBeenCalledOnce();
+    expect(screen.queryByTestId('pairing-show-code')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Use the camera' })).toBeVisible();
+    const [part] = splitIntoQrParts({ sessionId: SESSION, text: await encodePairingPayload(offer()) });
+    await user.click(screen.getByLabelText('Or paste the code text'));
+    await user.paste(part);
+    await user.keyboard('{Enter}');
+    expect(await revealReply()).toBeVisible();
+    expect(createSignaller).toHaveBeenCalledTimes(2);
+    expect(screen.queryByTestId('pair-device-complete')).toBeNull();
+    await user.click(screen.getByTestId('pairing-reply-shown'));
+    await user.click(screen.getByTestId('pairing-verification-confirm'));
+    expect(await screen.findByTestId('pair-device-complete')).toBeVisible();
+  });
+
+  it('does not open a new connection for a scan that finishes after dismissal', async () => {
+    const signaller = readySignaller();
+    const createSignaller = vi.fn(async () => readySignaller());
+    const dispatch = vi.fn();
+    const started = await startPairingExchange({
+      role: 'initiator', createSignaller: async () => signaller, isDismissed: () => false,
+      adopt: vi.fn(), dispatch: vi.fn(),
+    });
+    if (!started) throw new Error('Expected an active exchange');
+    await takeScannedPayload({
+      ...started, payload: await encodePairingPayload(offer()), createSignaller,
+      adopt: vi.fn(), dispatch, isDismissed: () => true,
+    });
+    expect(createSignaller).not.toHaveBeenCalled();
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
   it('answers a scanned offer and hands the reply back', async () => {
     renderDialog();
     await screen.findByTestId('pairing-start-step');

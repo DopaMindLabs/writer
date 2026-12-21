@@ -182,6 +182,8 @@ A space is structured as **sections** containing **documents**. The default sect
 
 **Reorder and move by dragging.** Sections and documents are rearranged by **pressing and moving** the section header or the document row itself (no separate handle) — the whole nav is one drag space. A mouse drag activates on movement (8px distance), so a click or double-click is never misclassified as a drag; touch uses a long-press (200ms, with tolerance cancelling on scroll); and presses on a row's interactive children (kebab trigger, menu items, the inline-rename field) never start a drag. Sections reorder among the top-level list (`reorderSection`); a document reorders within its section or **moves to another section** by dropping it there (`moveDoc`). Both renumber the affected list densely and persist through an unindexed `Doc.order` / `Section.order`; a reorder does not bump `updatedAt`. The nav holds an **optimistic order** so a drop lands where it was dropped without a flash while the move persists; reconciliation with the live query is held until fresh data arrives (or rolls back immediately if persisting fails). **Cancelling a drag** (Escape during a keyboard drag) restores the live order and is announced ("Cancelled moving …"). Reordering is offered only where the template allows configuration; the reserved Workshop section cannot be moved — its header is never a drag surface — but it **remains a drop target**, so a document can always be moved (or moved back) into it. Custom keyboard-drag instructions reach assistive technology through each drag surface's accessible description (`aria-describedby` resolves regardless of the target's visibility); dnd-kit's default id-based announcements are silenced at the source and its `role="status"` region stays inside an `aria-hidden` host so it never collides with the app's own status regions. Its label is reserved too: creating or renaming a section to “Workshop” is refused at the service layer (`createSection` / `renameSection`), so a user section cannot impersonate the protected Workshop. A drop resolves via a pure `resolveSidebarDrop`, so the mapping from drag to persistence is unit-tested independently of the pointer. Dragging a document that renders flattened from a subsection **re-homes it to the top-level section it is dropped in** — its subsection membership is deliberately dropped, pending subsections becoming a first-class feature.
 
+**Switching documents.** When the selection changes or clears, the previous draft immediately leaves the editor. Only the selected document can become editable when the database read finishes (`src/hooks/useDocuments.test.ts`).
+
 **Autosave.** Edits flush to IndexedDB ~600 ms after the last keystroke. Content survives navigation and hard reload. Autosave is collaboration-aware: it persists local and undo/redo (`historic`) edits on that debounce, but skips remote (`collaboration`) reconciliations — with a bounded-staleness backstop (twice the debounce) so a local edit coalesced into a remote reconciliation is never lost.
 
 **Collaborative editing.** The editor is collaborative by default. Content lives in a per-document CRDT (a Yjs update log in the `DocUpdate` table), seeded from the document body when the document is created and loaded into the editor through the Lexical `CollaborationPlugin` — the editor no longer loads a body string. Every tab on this device that opens the same document shares one live history over a same-origin BroadcastChannel: an edit in one tab appears in the others as you type, and concurrent edits in two tabs merge without overwriting. Undo/redo is **per writer** — undoing in one tab steps back only through that tab's own edits. See § 4.2.1 for restore semantics.
@@ -659,15 +661,34 @@ wired into the app.
   until it is, the wait is named in place. Every device gathers a WebRTC offer
   over a connection with **no ICE servers** (same-network only, never a public
   STUN fallback) and displays it as one or more QR symbols, with a single
-  action — **It's been scanned — scan the reply** — that replaces the code with
+  action — **Scan or paste the reply** — that replaces the code with
   the scanner and back. Candidate gathering is bounded by a deadline; reaching
   it is not a failure, and the code is shown from whatever candidates were
-  gathered. Only a description with **no** candidate at all fails. Failures are
-  reported generically (never peer-supplied text), with two named exceptions
-  whose advice differs: a payload too large to encode (retrying cannot shrink
-  it) and an expired code (the fix is a fresh code — payloads are valid for
-  five minutes, sized for the photograph-and-paste path).
-- **Reading.** A device that reads an offer answers it, from a session opened
+  gathered. A candidate is required for both offer and answer even when
+  gathering reports completion. Named failures distinguish connectivity,
+  interruption, expiry, oversized codes, a changed identity, a different
+  selected device and a key conflict. If the connection closes while Writer
+  saves the trusted device, the dialog reports an interruption immediately.
+  A late write cannot mark that session as paired or start sync.
+  Retry starts a fresh exchange.
+  Local diagnostics record phase, elapsed time, coarse platform version and
+  failure category. They omit codes, addresses, identifiers and content.
+- **Scan when the initial offer is unavailable.** If the initial connection
+  gathers no local candidate, Writer releases that transport and leaves the
+  scanner available. **Try again** prepares a fresh offer. A scanned offer
+  uses a fresh answering connection, which must still gather a candidate.
+  Camera access always requires an explicit press.
+- **Copy reply.** For iPhone and Mac, Writer recommends scanning the Mac code
+  with Writer on the iPhone. After revealing its reply the phone can copy
+  every symbol with one press. The other device accepts a complete set in
+  the paste field. Oversized, incomplete, duplicate or mixed sets leave any
+  partial scan intact. Manual text selection remains available when the
+  clipboard write fails. Writer never reads the clipboard automatically.
+  Copying leaves the user on the reply until **Continue to the six digits**.
+- **Reading.** When the user chooses to scan before the local identity is
+  ready, Writer displays **Preparing the scanner…**. Camera, photo and paste
+  controls become available as soon as the local session opens, even if its
+  own code is still being prepared. A device that reads an offer answers it, from a session opened
   for the purpose: it cannot answer a description it authored, so the offer it
   was showing is closed and replaced. It then shows the reply for the peer to
   read back, and moves to the digits only when the user says the reply was
@@ -681,8 +702,7 @@ wired into the app.
   secondary way back to it. That way back re-shows the same reply: answering is
   replay-guarded, and a second answer would move the digits the peer is
   comparing against. Without both, a reflex press cost the whole exchange. The
-  reply keeps the usual five-minute validity — the guard buys deliberation, not
-  a longer life.
+  reply cannot extend the lifetime of the original offer.
 - **Role resolution.** Decided from the payload (`resolvePairingRole`): a reply
   is accepted by the device whose offer it answers, and an offer is answered by
   whichever device read it. An earlier rule ranked the two device ids and let
@@ -694,7 +714,11 @@ wired into the app.
   left open.
 - **Verification gate.** Both devices hold at the same gate and complete only on
   an explicit human confirmation that the six digits match. Nothing is
-  transferred on authentication alone.
+  transferred on authentication alone. The digits remain visible while the
+  local channel opens and while the other person confirms. The channel has
+  30 seconds to open. The ten-second key exchange deadline starts with the
+  first valid key message. The signed five-minute expiry caps all three waits.
+  Cancel closes the untrusted connection and releases the pending timers.
 - **Key agreement.** A completed scan releases its collection immediately.
   Duplicate requests share a single key creation attempt. The two devices must
   prove they hold the same root secret at the same epoch for this pairing
@@ -711,6 +735,14 @@ wired into the app.
   closing — there is no cleanup step for a crash to skip. A known device id
   presenting a different identity key is refused before any key material moves,
   not after.
+- **Time left.** The dialog shows a quiet countdown for the prepared code
+  and the comparison step. It uses the signed offer deadline, then the earlier
+  of both deadlines once the reply is ready. The timer checks wall time on
+  return from the background and when the page is restored. On expiry,
+  Writer closes the unconfirmed connection, removes the scanner, codes and
+  digits, announces expiry and focuses **Try again**. A fresh attempt keeps
+  the selected device when reconnecting. After confirmation the transport
+  owns the remaining deadlines.
 - **Confirming too late.** The session deadline is the earlier of the two signed
   ones, and is checked again when the account key is sealed — the step the human
   confirmation gates. Past it the pairing ends instead of completing: no key is
@@ -888,12 +920,8 @@ wired into the app.
   sealed under the key it has. Announcements repeat until the peer is heard,
   because two people never confirm at the same instant and a channel drops what
   arrives before anything is listening. Key material and catch-up share the one
-  channel, and both are read from the moment it opens rather than in turn: each
-  device waits for key material on a deadline of its own, so a peer whose
-  deadline passes first starts syncing while this one is still listening for
-  keys. Its opening manifest is held until catch-up reads it, rather than being
-  refused — sent once and never repeated, a refusal cost that direction of the
-  exchange for the whole session. Each protocol withholds only what certainly
+  channel. The opening manifest is buffered while key agreement and the trust
+  write finish. A timeout ends the session without granting sync authority. Each protocol withholds only what certainly
   belongs to the other, so a message belonging to neither still reaches both
   decoders and is refused by each. The root is zeroed as soon as it is
   stored, and the receiving device derives its ring exactly as a passphrase
@@ -923,7 +951,8 @@ wired into the app.
   `failed` collapse into `interrupted`, since with signalling only through the QR
   exchange there is no ICE restart to attempt. The registry reports these to a
   page-lifetime store (`peerLinkStatus`) holding `connecting` / `connected` /
-  `dropped` per device, where **`dropped` is reachable only from `connected`** —
+  `dropped` per device. It shows *Syncing…* during manifest publication and
+  incoming materialisation. Only a previously connected device can drop,
   so a pairing that never came up, and a session torn down locally, both leave
   nothing behind. Liveness lives there rather than in the provider observable:
   `useSyncStatus` reads `durableSync`, which P2P does not offer. A row shows its
@@ -935,7 +964,10 @@ wired into the app.
   intact. Losing another connection raises a fresh notice. The row offers
   **Reconnect**, a fresh exchange — the transport is gone and no channel remains
   to renegotiate over. The trust record persists and both devices already hold
-  the root secret, so **no second key handover** occurs.
+  the root secret, so **no second key handover** occurs. Reconnect verifies the
+  selected ID, active status, profile and identity key before exchanging proof
+  and again when updating the last session. It cannot restore revoked trust.
+  Concurrent first reads of a missing or damaged profile agree on one author.
 - **What a device has seen.** A catch-up summary counts each operation once.
   Each device advertises its history one page at a time, within the message
   size and entry limits. The peer sends one request per page, even when it
@@ -993,11 +1025,11 @@ wired into the app.
   to is therefore put through the same gate a mount uses (§ 4.9.1): the arriving
   body replaces what an open editor is showing at once, and a document no editor
   holds has its log reseeded and other tabs told to remount onto it. A document
-  the gate found already in agreement is announced to nobody. Local work that
-  was never written to the row is kept first as a recoverable **pre-sync**
-  revision, and only then replaced — but a revision is minted only where there
-  is something to protect, since a body arrives on every pause in the other
-  person's typing and revisions replicate. This device's own frames are skipped:
+  the gate found already in agreement is announced to nobody. A different
+  local edit is kept as a recoverable **pre-sync** revision before the
+  incoming body replaces it. This includes unsaved work and an autosaved
+  edit made here, even across a reload. Unchanged seeds and previously
+  accepted peer bodies need no extra revision. This device's own frames are skipped:
   it already shows what it typed. Convergence remains whole-document
   last-writer-wins; merging concurrent edits needs the CRDT itself to cross the
   peer link, which is still not wired.
@@ -1201,15 +1233,23 @@ available across screens and sits behind open dialogues.
 The Backups screen uses the visible space tag in its
 return link's accessible name and the standard section label contrast.
 
-An empty sync provider list keeps local key loading, journal maintenance and
-editing active. Home omits pairing and Settings omits Device sync and Cloud
-sync. Direct links to either unavailable tab show Editor. The desktop app
-has no web manifest, service worker or automatic browser updates.
+The standard build includes **Device sync** on Home and in Settings. It
+registers only the local WebRTC provider and declares the camera and local
+network purposes in the Mac bundle. Visiting Home or Settings starts no
+peer connection. **Pair another device** or **Reconnect** starts an exchange.
+Only **Use the camera** requests camera access. The confirmation and expiry
+rules in §4.9.2 apply to both the Mac app and iPhone Safari.
+
+Building with `WRITER_MAC_DEVICE_SYNC=0` omits the provider, pairing controls
+and both usage descriptions. Both variants load local keys, maintain the
+journal and support offline editing. They share the packaged origin, identifier,
+CSP, file permissions and local database. Neither includes Cloud sync, a web
+manifest, a service worker or automatic browser updates. Direct links to an
+unavailable settings tab show Editor.
 
 *Covered by* `localStartup.test.tsx`, `desktop/tests/startup.spec.ts`,
-`desktop/tests/export.spec.ts` and the Rust tests in `desktop/src/`.
-Follow the Mac verification steps
-before relying on persistence across app launches.
+`desktop/tests/export.spec.ts`, `desktop/archives/transfer.spec.ts`,
+`desktop/archives/pairing.spec.ts` and the Rust tests in `desktop/src/`.
 
 ---
 

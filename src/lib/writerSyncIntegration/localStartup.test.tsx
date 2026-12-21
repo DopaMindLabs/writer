@@ -7,6 +7,7 @@ import { startLivePeerSync } from './livePeerSync';
 import { usePeerCatchUp } from './peerCatchUpContext';
 import { WriterSyncProvider } from './WriterSyncProvider';
 import { startWriterSync } from './startWriterSync';
+import { peerOnlySyncConfiguration, P2P_PROVIDER_ID } from './writerSyncConfiguration';
 import { createWriterSyncCoordinator } from './createWriterSyncCoordinator';
 
 vi.mock('./livePeerSync', () => ({ startLivePeerSync: vi.fn(() => vi.fn()) }));
@@ -30,6 +31,27 @@ describe('application startup', () => {
       ),
     });
     expect(result.current).toBeNull();
+  });
+
+  it('can run live transfers and pairing with no cloud provider or service worker', async () => {
+    const coordinator = createWriterSyncCoordinator(peerOnlySyncConfiguration());
+    expect(coordinator.providersWith('durableSync')).toEqual([]);
+    expect(coordinator.providersWith('realtime').map((provider) => provider.id)).toEqual([P2P_PROVIDER_ID]);
+    const stopLive = vi.fn();
+    vi.mocked(startLivePeerSync).mockReturnValueOnce(stopLive);
+    const { result, unmount } = renderHook(() => ({
+      boot: useAppBoot(coordinator), pairing: usePeerCatchUp(),
+    }), {
+      wrapper: ({ children }) => (
+        <WriterSyncProvider coordinator={coordinator}>{children}</WriterSyncProvider>
+      ),
+    });
+    await waitFor(() => expect(result.current.boot.ready).toBe(true));
+    expect(result.current.pairing).not.toBeNull();
+    expect(registerPwa).not.toHaveBeenCalled();
+    unmount();
+    expect(stopLive).toHaveBeenCalledOnce();
+    vi.mocked(startLivePeerSync).mockClear();
   });
 
   it('still starts and stops live transfers with the web configuration', async () => {

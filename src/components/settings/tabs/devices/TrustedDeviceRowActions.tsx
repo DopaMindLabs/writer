@@ -18,7 +18,7 @@ export interface TrustedDeviceRowActionsProps {
   /** Absent when this page has had no link to the device — the usual case. */
   linkState?: DeviceLinkState;
   /** Start a fresh pairing exchange. Absent where nothing can offer one. */
-  onReconnect?: () => void;
+  onReconnect?: (deviceId: string) => void;
 }
 
 export const TrustedDeviceRowActions = ({
@@ -43,14 +43,14 @@ export const TrustedDeviceRowActions = ({
           this page never reached both need the same thing, and a row that only
           offered it after a live drop left every reopened page with a paired
           device it could not reach and no way to say so. */}
-      {linkState !== 'connected' && linkState !== 'connecting' && onReconnect !== undefined && (
+      {(linkState === undefined || linkState === 'dropped') && onReconnect !== undefined && (
         <Button
           size="sm"
           data-testid={`trusted-device-reconnect-${device.deviceId}`}
           // Named, because a list of several devices offers several of these and
           // "Reconnect" alone tells a screen-reader user nothing about which.
           aria-label={reconnectLabel}
-          onClick={onReconnect}
+          onClick={() => { onReconnect(device.deviceId); }}
         >
           {t(k('reconnect'))}
         </Button>

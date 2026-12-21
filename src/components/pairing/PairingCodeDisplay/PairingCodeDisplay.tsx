@@ -5,7 +5,9 @@ import { InlineBanner } from '@/components/ui/InlineBanner';
 import { Label } from '@/components/ui/Label';
 import { QrCode } from '@/components/ui/QrCode';
 import { TextArea } from '@/components/ui/TextArea';
+import { cn } from '@/lib/utils';
 import { PairingCodePager } from './PairingCodePager';
+import { PairingReplyCopy } from './PairingReplyCopy';
 
 /**
  * One device's half of the pairing exchange, shown for the other device to read.
@@ -59,7 +61,7 @@ export const PairingCodeDisplay = ({
   const symbol = parts.at(index) ?? payload;
 
   return (
-    <div className="flex flex-col gap-4" data-testid="pairing-code-display">
+    <div className="flex flex-col gap-2 sm:gap-4" data-testid="pairing-code-display">
       {/* As wide as the dialog allows on a phone: the symbol's modules are the
           thing a camera has to resolve, and every extra pixel helps. */}
       <div className="w-80 max-w-full self-center text-ink">
@@ -72,17 +74,23 @@ export const PairingCodeDisplay = ({
       {parts.length > 1 && (
         <PairingCodePager index={index} total={parts.length} onChange={setRequested} />
       )}
-      <div className="flex flex-col gap-1">
-        <Label htmlFor={payloadFieldId} tone="ink2">
-          {t('settings.pairing.payloadLabel')}
+      <div className={cn(
+        'grid items-end gap-x-2 gap-y-1',
+        kind === 'answer' ? 'grid-cols-[minmax(0,1fr)_auto]' : 'grid-cols-1',
+      )}>
+        <Label className="col-span-full" htmlFor={payloadFieldId} tone="ink2">
+          {kind === 'answer' ? t('settings.pairing.symbolLabel') : t('settings.pairing.payloadLabel')}
         </Label>
         <TextArea
           id={payloadFieldId}
           readOnly
           value={symbol}
-          rows={3}
+          rows={1}
+          className="min-h-11 min-w-0 font-mono text-base"
+          spellCheck={false}
           data-testid="pairing-code-payload"
         />
+        {kind === 'answer' && <PairingReplyCopy key={sessionId} symbols={parts} />}
       </div>
     </div>
   );

@@ -1,4 +1,6 @@
 import {
+  PairingError,
+  PairingErrorCode,
   SESSION_TTL_MILLIS,
   createPairingSession,
   encodePairingPayload,
@@ -35,13 +37,13 @@ export interface StartExchangeOptions {
   dispatch: (action: PairingExchangeAction) => void;
 }
 
-const gatherOffer = async (
-  options: Pick<StartExchangeOptions, 'isDismissed' | 'dispatch'> & {
-    signaller: PairingSignaller;
-    machine: PairingSession;
-  },
-): Promise<void> => {
+type LocalOffer = Pick<StartExchangeOptions, 'isDismissed' | 'dispatch'> & StartedExchange;
+
+const gatherOffer = async (options: LocalOffer): Promise<void> => {
   const { signaller, machine, isDismissed, dispatch } = options;
+  // The scanner needs this device's identity, but can accept a peer's code
+  // as soon as the session is adopted, before our own offer is available.
+  dispatch({ type: 'progress', phase: 'gathering' });
   const offer = await signaller.adapter.createOffer({
     sessionId: signaller.sessionId,
     expiresAt: Date.now() + SESSION_TTL_MILLIS,
@@ -52,7 +54,26 @@ const gatherOffer = async (
   const payload = await encodePairingPayload(offer);
   if (isDismissed() || signaller.closed()) return;
   machine.apply('payload-ready');
-  dispatch({ type: 'offer-ready', payload, sessionId: offer.sessionId });
+  dispatch({ type: 'offer-ready', payload, sessionId: offer.sessionId, expiresAt: offer.expiresAt });
+};
+
+const prepareOffer = async (options: LocalOffer): Promise<boolean> => {
+  const { signaller, isDismissed, dispatch } = options;
+  try {
+    await gatherOffer(options);
+    return !isDismissed() && !signaller.closed();
+  } catch (error) {
+    if (isDismissed() || signaller.closed()) return false;
+    if (!(error instanceof PairingError && error.code === PairingErrorCode.LocalConnectivity)) {
+      throw error;
+    }
+    // The failed offer no longer owns any transport. We still need this
+    // device's identity to reject self-scans until a fresh answer takes over.
+    signaller.adapter.dispose();
+    signaller.session.close();
+    dispatch({ type: 'progress', phase: 'scan-only' });
+    return false;
+  }
 };
 
 /** What was opened, for a caller that has to drive it straight away. */
@@ -77,15 +98,9 @@ export const startPairingExchange = async (
     const machine = createPairingSession(role);
     machine.apply('start');
     adopt(signaller, machine);
-    if (role === 'initiator') {
-      await gatherOffer({ signaller, machine, isDismissed, dispatch });
-      if (isDismissed() || signaller.closed()) return null;
-    }
+    if (role === 'initiator' && !await prepareOffer({ signaller, machine, isDismissed, dispatch })) return null;
     return { signaller, machine };
   } catch (error) {
-    // The reason is for developers: a pairing failure must never put
-    // peer-supplied text on screen (threat model §5.11). The one exception is
-    // a payload too large to encode, which is named — retrying cannot shrink it.
     if (!isDismissed() && !signaller?.closed()) dispatch(failureActionFor(error));
     return null;
   }

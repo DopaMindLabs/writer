@@ -11,9 +11,12 @@ The editor is built for long-form prose.
 
 ## Autosave
 
-There's no save button and no risk of losing a draft. Because storage is
-**local**, your writing never leaves your device unless you export it — see
-[Your data](your-data).
+Writer saves your edits on this device as you type. When you switch documents,
+the previous draft closes while the new one loads. You can start typing when
+you see the selected title and its editor.
+
+See [Your data](your-data) for storage details and [Pairing devices](pairing-devices)
+to sync your writing with another device.
 
 ## The floating toolbar
 

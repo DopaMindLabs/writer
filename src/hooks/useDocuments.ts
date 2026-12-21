@@ -29,9 +29,13 @@ export const useDocuments = (
     [],
   );
 
-export const useDocument = (docId: string | null | undefined) =>
-  useEncryptedLiveQuery(
+export const useDocument = (docId: string | null | undefined): Doc | undefined => {
+  const doc = useEncryptedLiveQuery(
     () => (docId ? db.docs.get(docId) : undefined),
     [docId],
     undefined,
   );
+  // Dexie retains the last result during a switch. Don't leave the previous
+  // draft editable while the selected document loads.
+  return doc?.id === docId ? doc : undefined;
+};

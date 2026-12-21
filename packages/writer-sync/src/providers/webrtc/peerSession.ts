@@ -80,37 +80,32 @@ export interface PeerSession {
 /** What the control channel is called, so a host can tell it from the rest. */
 export const CONTROL_CHANNEL = 'writer-sync-control';
 
-/**
- * Waits for complete candidate gathering until the deadline. On timeout it
- * releases the candidates gathered so far and resolves `false`.
- */
+/** The deadline releases any candidates already gathered. Cancellation releases the wait. */
 const awaitGathering = (
   connection: PeerConnectionLike,
-  options: Required<Pick<PeerSessionOptions, 'setTimer' | 'clearTimer'>> & {
-    timeoutMillis: number;
-  },
-): Promise<boolean> =>
+  options: ReturnType<typeof resolveTimers>,
+  signal: AbortSignal,
+): Promise<void> =>
   new Promise((resolve) => {
-    if (connection.iceGatheringState === 'complete') {
-      resolve(true);
+    if (signal.aborted || connection.iceGatheringState === 'complete') {
+      resolve();
       return;
     }
-    const settle = (complete: boolean): void => {
+    const settle = (): void => {
       connection.removeEventListener('icegatheringstatechange', onChange);
+      signal.removeEventListener('abort', settle);
       options.clearTimer(handle);
-      resolve(complete);
+      resolve();
     };
     const onChange = (): void => {
-      if (connection.iceGatheringState === 'complete') settle(true);
+      if (connection.iceGatheringState === 'complete') settle();
     };
-    const handle = options.setTimer(() => {
-      settle(false);
-    }, options.timeoutMillis);
+    const handle = options.setTimer(settle, options.timeoutMillis);
+    signal.addEventListener('abort', settle, { once: true });
     connection.addEventListener('icegatheringstatechange', onChange);
   });
 
-/** An SDP with no candidate of its own can never connect, however it was produced. */
-const hasCandidate = (sdp: string): boolean => sdp.includes('a=candidate');
+const hasCandidate = (sdp: string): boolean => /^a=candidate:\S+/m.test(sdp);
 
 /**
  * How many channels one peer may open on a session.
@@ -274,23 +269,14 @@ const createChannelRegistry = () => {
  */
 const gatheredDescription = async (
   connection: PeerConnectionLike,
-  options: Required<Pick<PeerSessionOptions, 'setTimer' | 'clearTimer'>> & {
-    timeoutMillis: number;
-  },
+  options: ReturnType<typeof resolveTimers>,
+  signal: AbortSignal,
 ): Promise<string> => {
-  const complete = await awaitGathering(connection, options);
+  await awaitGathering(connection, options, signal);
+  if (signal.aborted) throw new PairingError(PairingErrorCode.Cancelled);
   const description = connection.localDescription;
-  if (description === null) {
-    throw new PairingError(
-      PairingErrorCode.LocalConnectivity,
-      'no local description after gathering',
-    );
-  }
-  if (!complete && !hasCandidate(description.sdp)) {
-    throw new PairingError(
-      PairingErrorCode.LocalConnectivity,
-      'candidate gathering stalled before any candidate was found',
-    );
+  if (!description || !hasCandidate(description.sdp)) {
+    throw new PairingError(PairingErrorCode.LocalConnectivity, 'no local candidate gathered');
   }
   return description.sdp;
 };
@@ -402,7 +388,7 @@ export const createPeerSession = (options: PeerSessionOptions): PeerSession => {
   // not share a connection.
   const connection = options.createConnection();
   const channels = createChannelRegistry();
-  let closed = false;
+  const lifetime = new AbortController();
 
   // Registered before any offer or answer, so a channel the peer opens the
   // instant the connection establishes is never missed — and so is the link
@@ -410,10 +396,10 @@ export const createPeerSession = (options: PeerSessionOptions): PeerSession => {
   const offDataChannel = connection.onDataChannel(channels.adoptRemote);
   const link = createLinkWatch(connection);
 
-  const gathered = (): Promise<string> => gatheredDescription(connection, timers);
+  const gathered = (): Promise<string> => gatheredDescription(connection, timers, lifetime.signal);
 
   const requireOpen = (): void => {
-    if (closed) {
+    if (lifetime.signal.aborted) {
       throw new PairingError(PairingErrorCode.InvalidState, 'peer session is closed');
     }
   };
@@ -445,8 +431,8 @@ export const createPeerSession = (options: PeerSessionOptions): PeerSession => {
     linkState: link.current,
     onLinkStateChange: link.subscribe,
     close: () => {
-      if (closed) return;
-      closed = true;
+      if (lifetime.signal.aborted) return;
+      lifetime.abort();
       // Before the teardown, so a watcher hears `closed` from a session that
       // still exists rather than inferring it from silence.
       link.release();

@@ -163,6 +163,10 @@ routinely stalls short of `complete` on hosts where the browser's mDNS responder
 cannot bind, long after the host candidates a local pair needs have arrived, and
 a pair that would have worked must not be refused over that.
 
+Even a completed gather must yield at least one candidate in the local offer
+or answer. Writer waits up to 30 seconds after confirmation for the control
+channel to open, bounded by the signed expiry.
+
 Stage 2A configures empty `iceServers`. No hosted endpoint is called, and there is
 no silent fallback to a public STUN server. A device that reaches the deadline
 with **no** candidate at all, or that cannot reach its peer on the local network,
@@ -198,7 +202,11 @@ size.
 
 Payloads must never be truncated, and validation must never be relaxed to make one
 fit. Where multi-part scanning is impractical, the file/copy fallback carries the
-same bytes.
+same bytes. Writer's **Copy reply** joins the complete set of prefixed symbols
+with a single ASCII space, outside the base64url alphabet. The paste field
+validates the entire set before submitting one reassembled payload. Each
+camera frame or uploaded image still carries one symbol. Verification and
+expiry apply equally to all three inputs.
 
 > **Pending sign-off (runbook §30.2).** The QR encoder, the scanner, and the
 > fallback where `BarcodeDetector` is unavailable are a stop-and-ask decision. The
@@ -486,11 +494,16 @@ entered automatically, skipped when a trusted-device record already exists durin
 *initial* pairing, or satisfied by a timeout. Key transfer happens in the state
 after it, never before.
 
-**Reconnection.** A later session between already-trusted devices repeats the
-two-way QR exchange — a closed browser page leaves no listener to rediscover — but
-authenticates against the stored device identities and **skips
-`transferring-keys`** entirely. The registry record is the proof; the root secret
-is never sent twice.
+Writer starts the ten-second transfer deadline on receipt of the first
+valid key message. Waiting for the other person to confirm is bounded by the
+original signed expiry. No deadline grants trust.
+
+**Reconnection.** Repeat the two-way QR and human confirmation steps. Check
+the selected device ID, active trust, profile and stored identity key before
+proof and again when recording the successful session. In
+`transferring-keys`, both ends prove the existing root and epoch. Reject any
+request for a root or a replacement wrapper. Only an explicit fresh pairing
+can establish new trust.
 
 **Re-pairing a removed device.** A completed exchange with a device whose
 registry record is revoked **refreshes trust**: the record is reactivated if —
@@ -526,6 +539,9 @@ Typed, stable, and safe to log. Every failure maps to exactly one.
 | `unconfirmed` | Key transfer was attempted before user confirmation |
 | `trusted-key-mismatch` | A known device id presented an identity key that differs from the stored one |
 | `local-connectivity` | No data channel could be established on the local network |
+| `interrupted` | The channel closed or the key exchange stalled |
+| `reconnect-mismatch` | The selected peer, trust record or existing key required for reconnect is unavailable |
+| `key-confirmation-failed` | The devices could not prove the same key and epoch |
 | `invalid-state` | An event arrived in a state that does not accept it |
 | `cancelled` | The user cancelled |
 

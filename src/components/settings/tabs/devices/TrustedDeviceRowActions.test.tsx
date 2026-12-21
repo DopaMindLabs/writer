@@ -102,7 +102,7 @@ describe('TrustedDeviceRowActions', () => {
 
     await user.click(screen.getByTestId('trusted-device-reconnect-peer-1'));
 
-    expect(onReconnect).toHaveBeenCalledOnce();
+    expect(onReconnect).toHaveBeenCalledExactlyOnceWith('peer-1');
   });
 
   it('says what it reconnects when the device has sent no name yet', () => {

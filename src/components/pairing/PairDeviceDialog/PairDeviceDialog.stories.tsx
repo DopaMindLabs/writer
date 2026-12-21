@@ -15,7 +15,7 @@ const offer = (): PairingOffer => ({
   ephemeralJwk: { kty: 'EC', crv: 'P-256', x: 'a'.repeat(43), y: 'b'.repeat(43) },
   sdp: `v=0\r\no=- 1 1 IN IP4 127.0.0.1\r\n${'a=candidate:1 1 udp 2113937151 192.168.1.2 54321 typ host\r\n'.repeat(6)}`,
   nonce: 'bm9uY2UtMDAwMDAwMDA',
-  expiresAt: 4_102_444_800_000,
+  expiresAt: Date.now() + 300_000,
   signature: 'c2lnbmF0dXJl'.repeat(6),
 });
 

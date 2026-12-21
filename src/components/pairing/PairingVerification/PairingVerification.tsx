@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { StatusGlyph } from '@/components/ui/StatusGlyph';
 import { Button } from '@/components/ui/Button';
 import { InlineBanner } from '@/components/ui/InlineBanner';
 
@@ -20,10 +21,11 @@ import { InlineBanner } from '@/components/ui/InlineBanner';
 export interface PairingVerificationProps {
   /** Six digits, derived from the transcript. */
   code: string;
+  progress?: 'connecting' | 'waiting' | 'verifying';
   onConfirm: () => void;
 }
 
-export const PairingVerification = ({ code, onConfirm }: PairingVerificationProps) => {
+export const PairingVerification = ({ code, onConfirm, progress }: PairingVerificationProps) => {
   const { t } = useTranslation('screens');
 
   return (
@@ -38,10 +40,18 @@ export const PairingVerification = ({ code, onConfirm }: PairingVerificationProp
       >
         {code}
       </p>
-      <p className="text-caption text-ink-2">{t('settings.pairing.confirm.mismatch')}</p>
-      <Button data-testid="pairing-verification-confirm" onClick={onConfirm}>
-        {t('settings.pairing.confirm.action')}
-      </Button>
+      {progress ? (
+        <StatusGlyph kind="info" role="status" data-testid={`pair-device-${progress}`}>
+          {t(`settings.pairing.${progress}`)}
+        </StatusGlyph>
+      ) : (
+        <>
+          <p className="text-caption text-ink-2">{t('settings.pairing.confirm.mismatch')}</p>
+          <Button data-testid="pairing-verification-confirm" onClick={onConfirm}>
+            {t('settings.pairing.confirm.action')}
+          </Button>
+        </>
+      )}
     </div>
   );
 };

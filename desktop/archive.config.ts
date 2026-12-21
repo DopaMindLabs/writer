@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from '@playwright/test';
 import { desktop, web } from './archives/origins';
+import { macDeviceSync } from './deviceSync.mjs';
 
 const server = {
   cwd: fileURLToPath(new URL('..', import.meta.url)),
@@ -12,11 +13,22 @@ const desktopOptions = '--config desktop/vite.config.ts';
 
 export default defineConfig({
   testDir: './archives',
+  testMatch: macDeviceSync ? ['transfer.spec.ts', 'pairing.spec.ts'] : 'transfer.spec.ts',
   outputDir: '../test-results/desktop-archives',
   timeout: 90_000,
   projects: [
     { name: 'webkit', use: { browserName: 'webkit' } },
-    { name: 'chromium', use: { browserName: 'chromium' } },
+    {
+      name: 'chromium',
+      use: {
+        browserName: 'chromium',
+        // Both contexts live on one CI runner. Its multicast DNS may not
+        // resolve Chromium's .local candidates, even between those contexts.
+        launchOptions: {
+          args: process.env.CI ? ['--disable-features=WebRtcHideLocalIpsWithMdns'] : [],
+        },
+      },
+    },
   ],
   webServer: [
     {

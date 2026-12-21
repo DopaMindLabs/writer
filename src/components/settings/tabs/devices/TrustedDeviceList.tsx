@@ -15,7 +15,7 @@ export interface TrustedDeviceListProps {
    */
   links?: DeviceLinkStates;
   /** Start a fresh pairing exchange, for a device whose link dropped. */
-  onReconnect?: () => void;
+  onReconnect?: (deviceId: string) => void;
 }
 
 /**

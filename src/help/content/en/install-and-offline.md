@@ -7,8 +7,10 @@ you can open it in its own window and keep writing offline.
 
 If you have the separate Mac app, you can start writing offline from your
 first launch. Your Mac library is separate from the one in your browser.
-Device pairing and cloud sync are unavailable in this prototype. Use a test
-draft and keep an independent copy of anything important.
+To connect it to iPhone Safari on the same Wi-Fi, open
+**Settings → [Device sync](pairing-devices)** on both devices.
+The Mac app works without an account. Cloud sync is available only in the
+web app. Keep an independent backup of important writing.
 
 Press **Command-W** or click the red close button to hide the window.
 Click Writer in the Dock to return to the same draft. To quit Writer,
