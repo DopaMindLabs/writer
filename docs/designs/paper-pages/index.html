@@ -8,8 +8,7 @@
 <style>
 body{margin:0;padding:48px;background:#fafafa;color:#111111;font-family:'Geist',system-ui,sans-serif}
 h1{font-family:'Source Serif 4',serif;font-weight:500;font-size:28px;margin:0 0 8px}
-p,li{font-family:'Source Serif 4',serif;font-size:15px;line-height:1.6;color:#404040;max-width:72ch}
-ul{padding-left:20px;margin:0 0 40px}
+p{margin:0 0 40px;font-family:'Source Serif 4',serif;font-size:15px;line-height:1.6;color:#404040;max-width:72ch}
 section{margin:0 0 48px}
 h2{font-weight:400;font-size:12px;margin:0 0 12px}
 h2 a{color:#737373;text-decoration:none;border-bottom:1px solid #e5e5e5}
@@ -20,19 +19,13 @@ iframe{display:block;border:1px solid #e5e5e5;background:#ffffff}
 <body>
 <h1>Paper pages in a notebook</h1>
 <p>Static design mockups, not app code. See README.md in this folder for the scope and the design-system gaps.</p>
-<ul>
-<li>Design system gap: pen colours. The guide has no tokens for the colours you write with. These boards use proposed --pen-1…--pen-4, copied from the presence hue values (already contrast-checked in all four themes). Now proposed in design-system.md §7.7.</li>
-<li>Also missing from the guide: a dark-theme highlight palette (hl-* tokens only change in high contrast), and a slider. Width is one smooth thin-to-thick control, so it needs a new Slider primitive. Opacity keeps ChipGroup steps. Both are now proposed in design-system.md (§7.4 and §4.11).</li>
-<li>Tablet: pen writes, one finger pans, pinch zooms. Two-finger tap undoes, three-finger tap redoes. A palm resting while the pen is down leaves no mark.</li>
-<li>One level of folders, no folders inside folders. Pages that aren't in a folder sit under Pages, below the folders. New pages go into the folder you have open. The folder row copies the subsection row on the Design System page.</li>
-</ul>
 <section>
 <h2><a href="./a-notebook-desktop.html">A · Paper page in a notebook (desktop)</a></h2>
 <iframe src="./a-notebook-desktop.html" title="A · Paper page in a notebook (desktop)" width="1440" height="880" loading="lazy"></iframe>
 </section>
 <section>
 <h2><a href="./b-tool-settings.html">B · Tool settings, guides and input</a></h2>
-<iframe src="./b-tool-settings.html" title="B · Tool settings, guides and input" width="440" height="820" loading="lazy"></iframe>
+<iframe src="./b-tool-settings.html" title="B · Tool settings, guides and input" width="440" height="688" loading="lazy"></iframe>
 </section>
 <section>
 <h2><a href="./c-lasso-selection.html">C · Lasso selection</a></h2>
@@ -60,7 +53,11 @@ iframe{display:block;border:1px solid #e5e5e5;background:#ffffff}
 </section>
 <section>
 <h2><a href="./i-folder-actions.html">I · Folder actions</a></h2>
-<iframe src="./i-folder-actions.html" title="I · Folder actions" width="980" height="720" loading="lazy"></iframe>
+<iframe src="./i-folder-actions.html" title="I · Folder actions" width="980" height="624" loading="lazy"></iframe>
+</section>
+<section>
+<h2><a href="./j-thumbnails-hidden.html">J · Thumbnails hidden (desktop)</a></h2>
+<iframe src="./j-thumbnails-hidden.html" title="J · Thumbnails hidden (desktop)" width="1440" height="880" loading="lazy"></iframe>
 </section>
 </body>
 </html>

@@ -58,10 +58,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></symbol>
 <symbol id="i-al" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></symbol>
 <symbol id="i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+<symbol id="i-files" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3a2 2 0 0 1-2-2V2"></path><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"></path><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"></path></symbol>
 <symbol id="i-cdn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></symbol>
 </defs></svg>
 <div class="tk" style="width:680px;height:670px;box-sizing:border-box;background:var(--paper-2);padding:20px;display:flex;flex-direction:column;gap:12px">
-  <div class="cap">Save state · top bar, right side</div>
+  <div class="cap">Save state</div>
   <div style="height:40px;display:flex;align-items:center;padding:0 16px;border:1px solid var(--rule);background:var(--paper)">
     <span style="font-family:'Source Serif 4',serif;font-size:14px;color:var(--ink-3)">MSc thesis <span style="color:var(--ink-4)">/</span> <span style="color:var(--ink);font-weight:500">Lecture notes</span></span><span style="flex:1"></span>
     <span role="status" class="st"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg>Saved</span>
@@ -83,11 +84,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <button style="margin-top:8px;font-size:12px;font-weight:500;padding-bottom:1px;border-bottom:1px solid var(--danger)">Try again →</button>
     </div>
   </div>
-  <div class="cap" style="margin-top:8px">Page menu · from the page row</div>
+  <div class="cap" style="margin-top:8px">Page menu</div>
   <div role="menu" aria-label="Page actions" class="panel menu" style="width:260px">
     <button role="menuitem" class="mi">Move earlier</button>
     <button role="menuitem" class="mi">Move later</button>
     <div role="separator" class="sep"></div>
+    <button role="menuitem" aria-haspopup="dialog" class="mi">Guides and input…</button>
     <button role="menuitemcheckbox" aria-checked="false" class="mi">Read-only</button>
     <button role="menuitem" class="mi">Export as PNG</button>
     <button role="menuitem" class="mi">Export as SVG</button>

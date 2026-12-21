@@ -21,20 +21,22 @@ single board file. The PNGs in [`previews/`](./previews/) show the same boards o
 - Folders inside a notebook, one level deep. Pages that are not in a folder are listed
   below the folders under Pages, new pages go into the open folder, and deleting a folder
   keeps its pages.
+- One page strip, the same with or without folders, which can be shown or hidden.
 
 ## Boards
 
 | Board | File | Size |
 |---|---|---|
 | A · Paper page in a notebook (desktop) | [`a-notebook-desktop.html`](./a-notebook-desktop.html) | 1440 × 880 |
-| B · Tool settings, guides and input | [`b-tool-settings.html`](./b-tool-settings.html) | 440 × 820 |
+| B · Tool settings, guides and input | [`b-tool-settings.html`](./b-tool-settings.html) | 440 × 688 |
 | C · Lasso selection | [`c-lasso-selection.html`](./c-lasso-selection.html) | 700 × 560 |
 | D · Save states, read-only, page menu | [`d-save-states.html`](./d-save-states.html) | 680 × 670 |
 | E · Dark and high contrast | [`e-dark-and-high-contrast.html`](./e-dark-and-high-contrast.html) | 420 × 560 |
 | F · Split with manuscript | [`f-split-with-manuscript.html`](./f-split-with-manuscript.html) | 1440 × 640 |
 | G · Tablet and pen | [`g-tablet-and-pen.html`](./g-tablet-and-pen.html) | 840 × 640 |
 | H · Folders in a notebook (desktop) | [`h-folders-desktop.html`](./h-folders-desktop.html) | 1440 × 880 |
-| I · Folder actions | [`i-folder-actions.html`](./i-folder-actions.html) | 980 × 720 |
+| I · Folder actions | [`i-folder-actions.html`](./i-folder-actions.html) | 980 × 624 |
+| J · Thumbnails hidden (desktop) | [`j-thumbnails-hidden.html`](./j-thumbnails-hidden.html) | 1440 × 880 |
 
 ### A · Paper page in a notebook (desktop)
 
@@ -44,9 +46,14 @@ single board file. The PNGs in [`previews/`](./previews/) show the same boards o
 
 ![Tool settings, guides and input](./previews/b-tool-settings.png)
 
+Pen, pencil and highlighter each keep their own colour, width and opacity. Guides open from
+the page menu (board D). With Write with finger off, one finger pans and only a pen writes.
+
 ### C · Lasso selection
 
 ![Lasso selection](./previews/c-lasso-selection.png)
+
+Drag the selection to move it. Arrow keys nudge it, Delete removes it and Escape clears it.
 
 ### D · Save states, read-only, page menu
 
@@ -71,14 +78,25 @@ tap redoes. A palm resting while the pen is down leaves no mark.
 
 ![Notebook pages grouped into folders](./previews/h-folders-desktop.png)
 
-The page rail widens from 96 px to 208 px and groups pages by folder. Page numbers restart
-in each folder, and the page row names the folder you are in.
+The page strip keeps the layout it has without folders (board A): 208 px wide, two columns,
+with New folder and Pages always there. Folders appear above them. Page numbers restart in
+each folder, and the page row names the folder you are in. The app's strip is 96 px wide with
+one column today.
 
 ### I · Folder actions
 
 ![New folder, folder menu, move a page, drag pages, delete a folder, small screen](./previews/i-folder-actions.png)
 
-Moving a page works from the page menu as well as by dragging.
+Moving a page works from the page menu as well as by dragging. Shift-click picks several pages
+to drag. `+` and `⋮` on a folder show on hover, and always on touch screens.
+
+### J · Thumbnails hidden (desktop)
+
+![Notebook with the page strip hidden](./previews/j-thumbnails-hidden.png)
+
+The button before the page arrows shows or hides the strip. It uses the same `Files` icon and
+“Page thumbnails” label as the PDF reader. With the strip hidden, the page row still names
+the folder and page, and the arrows still work.
 
 ## Design-system gaps
 
