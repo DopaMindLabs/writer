@@ -37,8 +37,8 @@ them.
 2. **Pure grayscale palette; a few typed colour exceptions.** The ink scale is strict
    black-to-white. The only typed colour exceptions are the **status palette** (error · warning ·
    success · info, §5), the **annotation highlight palette** (§7.4), the **presence hues**
-   (§7.6), and the proposed **pen ink colours** (§7.7) — each confined to one purpose (feedback,
-   annotation, collaboration presence, handwritten ink). Never in branding, layout, or hierarchy.
+   (§7.6), and the proposed **pen colours** (§7.7) — each confined to one purpose (feedback,
+   annotation, collaboration presence, handwriting). Never in branding, layout, or hierarchy.
 3. **Three families, no more.** Source Serif 4 is editorial (titles, prose, captions). Geist
    is UI (buttons, nav labels). Geist Mono is meta (eyebrows, dates, counts, shortcuts).
 4. **Borderless icons.** Glyphs sit in 28 px hit zones with transparent backgrounds at rest;
@@ -60,7 +60,7 @@ them.
   window has a shadow.
 - **A brand accent colour for hierarchy.** If a primary CTA needs emphasis, flip it to a solid
   ink fill. Never introduce a brand accent. The status palette (§5), annotation highlights
-  (§7.4), presence hues (§7.6), and pen ink colours (§7.7, proposed) are the only typed colour
+  (§7.4), presence hues (§7.6), and pen colours (§7.7, proposed) are the only typed colour
   exceptions, each for its stated purpose.
 - **Decorative emoji or stroked icons.** Icons are typographic glyphs (`⌕ ⤢ ⋯ ⋮ ◐ §`) on
   transparent grounds.
@@ -636,7 +636,7 @@ styling). Speaks epoch milliseconds at its boundary while the native control sho
 
 ### 4.11 `Slider` and stepped values (proposed)
 
-> **Status: proposed, not yet in `src/components/ui/`.** Raised by the ink-page designs, where
+> **Status: proposed, not yet in `src/components/ui/`.** Raised by the paper-page designs, where
 > stroke width is one smooth control.
 
 A value the user tunes along a range takes one of two forms:
@@ -669,7 +669,7 @@ judged without leaving the panel.
 > `@/components/libs/primitives`, with a `.test.tsx` and a `.stories.tsx`. Radix Slider is not
 > a dependency yet.
 >
-> **First use:** the ink-page tool settings (width for pen, pencil, and highlighter).
+> **First use:** the paper-page tool settings (width for pen, pencil, and highlighter).
 
 ---
 
@@ -1004,9 +1004,9 @@ meaning.
 
 **Dark theme (gap).** `[data-theme='dark']` does not override the `hl-*` tokens, so the dark
 theme paints the light pastel tints on a `#111111` page. Behind light (`--ink` `#f5f5f5`) text
-or ink, a pastel tint makes the text hard to read, and it glares on the dark ground. The
-highlighter tool on ink pages (§7.7) shows the problem most clearly, because it draws the tint
-under light ink.
+or handwriting, a pastel tint makes the words hard to read, and it glares on the dark ground. The
+highlighter tool on paper pages (§7.7) shows the problem most clearly, because it draws the tint
+under light handwriting.
 
 > **Gap → DS update (proposed, not yet in `src/index.css`).** Add `hl-*` overrides to the
 > `dark` block: deep, low-lightness tints that keep `--ink` text readable on top. Proposed
@@ -1077,13 +1077,13 @@ selections, and name flags. Not semantic, and never used for hierarchy, branding
 
 ---
 
-### 7.7 Pen ink colours (`--pen-1 … --pen-4`, proposed)
+### 7.7 Pen colours (`--pen-1 … --pen-4`, proposed)
 
-> **Status: proposed, not yet in `src/index.css`.** Raised by the ink-page designs (a blank
-> handwriting page beside photo import in a notebook). Until these tokens land, ink pages
+> **Status: proposed, not yet in `src/index.css`.** Raised by the paper-page designs (a blank
+> handwriting page beside photo import in a notebook). Until these tokens land, paper pages
 > offer the default pen and pencil only.
 
-A small palette reserved for **handwritten strokes on notebook ink pages**. Like the
+A small palette reserved for **handwritten strokes on notebook paper pages**. Like the
 highlight palette (§7.4) it colours user content, not chrome: never hierarchy, branding,
 status, or selection.
 
@@ -1108,9 +1108,9 @@ Contrast against `--paper`, by theme: light 4.9 / 5.5 / 5.2 / 6.2 : 1; dark 7.6 
 
 - **Why separate tokens.** Presence hues (§7.6) are reserved for collaboration. Sharing the
   values is fine; sharing the tokens is not, because a remote caret must never look like
-  ink on the page.
+  a pen stroke on the page.
 - **Storage.** A stroke stores the token name (`pen-2`, `ink`, `hl-yellow`), never a hex
-  value, so saved ink re-themes with light, dark, and high-contrast.
+  value, so saved strokes re-theme with light, dark, and high-contrast.
 - **Contrast.** Strokes are non-text graphical objects: **≥ 3:1** against `--paper` in
   light/dark (WCAG SC 1.4.11) and **≥ 7:1** in the high-contrast themes. When the tokens
   land, add them to `src/theme/contrast.test.ts` beside the presence hues.

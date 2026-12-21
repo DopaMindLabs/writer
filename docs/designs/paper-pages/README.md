@@ -1,6 +1,6 @@
-# Ink pages in a notebook: design mockups
+# Paper pages in a notebook: design mockups
 
-Static design mockups for handwritten ink pages inside a Writer notebook. They are
+Static design mockups for handwritten paper pages inside a Writer notebook. They are
 designs only: nothing here is app code, and none of it is built yet.
 
 Open [`index.html`](./index.html) in a browser to see every board on one page, or open a
@@ -13,17 +13,17 @@ single board file. The PNGs in [`previews/`](./previews/) show the same boards o
 - Pen, textured pencil and see-through highlighter, each with its own colour, width and
   opacity.
 - Whole-stroke eraser, lasso selection, move, delete, and undo/redo by gesture.
-- One-finger pan, pinch zoom, Fit ink and 100%. Finger writing is optional, and pen
+- One-finger pan, pinch zoom, Fit writing and 100%. Finger writing is optional, and pen
   contact suppresses stray touches.
 - Read-only viewing, light, dark and high-contrast themes, editable JSON export, and PNG
   or SVG export.
-- Handwritten equations stay as ink. There is no AI and no handwriting recognition.
+- Handwritten equations stay as handwriting. There is no AI and no handwriting recognition.
 
 ## Boards
 
 | Board | File | Size |
 |---|---|---|
-| A · Ink page in a notebook (desktop) | [`a-notebook-desktop.html`](./a-notebook-desktop.html) | 1440 × 880 |
+| A · Paper page in a notebook (desktop) | [`a-notebook-desktop.html`](./a-notebook-desktop.html) | 1440 × 880 |
 | B · Tool settings, guides and input | [`b-tool-settings.html`](./b-tool-settings.html) | 440 × 820 |
 | C · Lasso selection | [`c-lasso-selection.html`](./c-lasso-selection.html) | 700 × 560 |
 | D · Save states, read-only, page menu | [`d-save-states.html`](./d-save-states.html) | 680 × 670 |
@@ -31,9 +31,9 @@ single board file. The PNGs in [`previews/`](./previews/) show the same boards o
 | F · Split with manuscript | [`f-split-with-manuscript.html`](./f-split-with-manuscript.html) | 1440 × 640 |
 | G · Tablet and pen | [`g-tablet-and-pen.html`](./g-tablet-and-pen.html) | 840 × 640 |
 
-### A · Ink page in a notebook (desktop)
+### A · Paper page in a notebook (desktop)
 
-![Ink page in a notebook on desktop](./previews/a-notebook-desktop.png)
+![Paper page in a notebook on desktop](./previews/a-notebook-desktop.png)
 
 ### B · Tool settings, guides and input
 
@@ -53,7 +53,7 @@ single board file. The PNGs in [`previews/`](./previews/) show the same boards o
 
 ### F · Split with manuscript
 
-![Ink page split with the manuscript](./previews/f-split-with-manuscript.png)
+![Paper page split with the manuscript](./previews/f-split-with-manuscript.png)
 
 ### G · Tablet and pen
 
@@ -67,7 +67,7 @@ tap redoes. A palm resting while the pen is down leaves no mark.
 The boards follow [`docs/design-system.md`](../../design-system.md). Three things they
 need are not in the guide yet, and are written up there as proposals:
 
-- **Pen ink colours** (§7.7). The boards use the proposed `--pen-1 … --pen-4` tokens,
+- **Pen colours** (§7.7). The boards use the proposed `--pen-1 … --pen-4` tokens,
   whose values copy the presence hues for each theme.
 - **Dark-theme highlight tints** (§7.4). The `hl-*` tokens only change in the
   high-contrast themes today.

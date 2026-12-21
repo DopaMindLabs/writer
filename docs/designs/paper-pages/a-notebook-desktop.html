@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ink pages · Ink page in a notebook (desktop)</title>
+<title>Paper pages · Paper page in a notebook (desktop)</title>
 <!-- Static design mockup (1440×880). Not app code. See README.md in this folder. -->
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -87,8 +87,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <button class="b2" aria-label="Next page" disabled style="opacity:.5">→</button>
       </div>
       <span aria-hidden="true" style="width:1px;height:14px;background:var(--rule)"></span>
-      <div role="toolbar" aria-label="Ink tools" style="display:flex;align-items:center;gap:2px">
-        <button class="g on" aria-pressed="true" aria-label="Pen, ink"><svg aria-hidden="true"><use href="#i-pen"></use></svg><span class="sw" style="background:var(--paper)"></span></button>
+      <div role="toolbar" aria-label="Writing tools" style="display:flex;align-items:center;gap:2px">
+        <button class="g on" aria-pressed="true" aria-label="Pen, default colour"><svg aria-hidden="true"><use href="#i-pen"></use></svg><span class="sw" style="background:var(--paper)"></span></button>
         <button class="g" aria-pressed="false" aria-label="Pencil, graphite"><svg aria-hidden="true"><use href="#i-pencil"></use></svg><span class="sw" style="background:var(--ink-3)"></span></button>
         <button class="g" aria-pressed="false" aria-label="Highlighter, yellow"><svg aria-hidden="true"><use href="#i-hl"></use></svg><span class="sw" style="background:var(--hl-yellow);outline:1px solid var(--rule)"></span></button>
         <span aria-hidden="true" style="width:1px;height:14px;background:var(--rule);margin:0 6px"></span>
@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <button aria-label="Page 2" style="position:relative;width:64px;height:96px;padding:4px;border:1px solid var(--rule);background:var(--paper)"><span style="display:block;width:100%;height:100%;background:#cfcabd"></span><span class="mono" style="position:absolute;right:4px;bottom:4px;font-size:9px;color:var(--ink-3);background:var(--paper);padding:0 4px">2</span></button>
         <button aria-label="Page 3" aria-current="page" style="position:relative;width:64px;height:96px;padding:4px;border:1px solid var(--ink);background:var(--paper)"><span style="display:block;width:100%;height:100%;background:linear-gradient(to bottom,transparent 7px,var(--rule) 7px) 0 0/100% 8px"></span><span class="mono" style="position:absolute;right:4px;bottom:4px;font-size:9px;color:var(--ink-3);background:var(--paper);padding:0 4px">3</span></button>
       </nav>
-      <main aria-label="Ink page" class="ruled" style="flex:1;position:relative;overflow:hidden">
+      <main aria-label="Paper page" class="ruled" style="flex:1;position:relative;overflow:hidden">
         <div class="hand" style="left:96px;top:32px;font-size:36px;font-weight:600">Bayes nets — L7</div>
         <svg style="position:absolute;left:94px;top:62px" width="240" height="10" aria-hidden="true"><path d="M2 6 C60 2, 150 9, 236 4" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
         <div class="hand" style="left:96px;top:128px;font-size:26px">DAG + one CPT per node</div>
@@ -132,7 +132,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <button class="g" aria-label="Zoom out"><svg aria-hidden="true"><use href="#i-minus"></use></svg></button>
           <span class="mono" style="font-size:10px;color:var(--ink-3);min-width:28px;text-align:center">85%</span>
           <button class="g" aria-label="Zoom in"><svg aria-hidden="true"><use href="#i-plus"></use></svg></button>
-          <button class="gh">Fit ink</button>
+          <button class="gh">Fit writing</button>
           <button class="gh">100%</button>
         </div>
       </main>
