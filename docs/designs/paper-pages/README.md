@@ -46,6 +46,13 @@ Choose photos, Take photo and Blank page are icon buttons in the page row, named
 and an accessible name. They replace the separate button row the app has today. The page arrows
 are small borderless chevrons.
 
+The page row holds page controls only: thumbnails and arrows on the left, adding pages and the
+page menu on the right. Writing tools sit in one floating bar at the bottom, the same bar on
+every board: pen, pencil, highlighter, eraser, lasso, then colour, then undo and redo. The
+colour square shows the current tool's colour and opens its settings (board B). Zoom has
+minus, plus and Fit writing; pressing the percentage goes back to 100%. Panning is by scroll,
+one finger or holding Space, so it has no button.
+
 ### B · Tool settings, guides and input
 
 ![Tool settings, guides and input](./previews/b-tool-settings.png)

@@ -13,9 +13,15 @@ body{margin:0}
 .tk.hcd{--paper:#000000;--paper-2:#000000;--ink:#ffffff;--ink-2:#ffffff;--ink-3:#e5e5e5;--ink-4:#bfbfbf;--rule:#ffffff;--rule-s:#e5e5e5;--success:#7aff7a;--success-deep:#7aff7a;--hl-yellow:#f0e442;--pen-1:#ff9c7a;--pen-2:#7ab0ff;--pen-3:#86d46a;--pen-4:#e59ccb}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .g{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-3);position:relative}
-.g svg{width:15px;height:15px}
+.g svg{width:16px;height:16px}
+.g.lg{width:44px;height:44px}
+.g.lg svg{width:20px;height:20px}
 .g.on{background:var(--ink);color:var(--paper)}
-.sw{position:absolute;right:3px;bottom:3px;width:5px;height:5px}
+.dot{display:block;width:14px;height:14px;box-sizing:border-box;border:1px solid var(--rule);background:var(--ink)}
+.lg .dot{width:18px;height:18px}
+.vr{width:1px;height:16px;background:var(--rule);margin:0 6px;flex-shrink:0}
+.lg+.vr{height:24px}
+.float{position:absolute;display:flex;align-items:center;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--rule)}
 .b2{height:28px;padding:0 12px;border:1px solid var(--ink);font-size:12px;font-weight:500;letter-spacing:.01em;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
 .gh{font-size:12px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
 .chip{padding:6px 14px;font-size:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
@@ -40,12 +46,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div style="width:1440px;height:640px;position:relative;overflow:hidden">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="pencil-tex" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3" result="n"></feTurbulence><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.3" result="m"></feColorMatrix><feComposite in="SourceGraphic" in2="m" operator="in"></feComposite></filter>
-<symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"></path></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="matrix(1 0 0 -1 0 24)"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"></path><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"></path><path d="m2.3 2.3 7.286 7.286"></path><circle cx="11" cy="11" r="2"></circle></g></symbol>
 <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></symbol>
 <symbol id="i-hl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"></path><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></symbol>
 <symbol id="i-eraser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"></path><path d="M22 21H7"></path><path d="m5 11 9 9"></path></symbol>
 <symbol id="i-lasso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22a5 5 0 0 1-2-4"></path><path d="M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1"></path><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></symbol>
-<symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></symbol>
 <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"></path></symbol>
 <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"></path></symbol>
 <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></symbol>
@@ -61,6 +66,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5h6"></path><path d="M19 2v6"></path><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"></path><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path><circle cx="9" cy="9" r="2"></circle></symbol>
 <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></symbol>
 <symbol id="i-page" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M9 15h6"></path><path d="M12 18v-6"></path></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></symbol>
 <symbol id="i-files" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3a2 2 0 0 1-2-2V2"></path><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"></path><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"></path></symbol>
 <symbol id="i-cdn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></symbol>
 </defs></svg>
@@ -95,24 +101,23 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <span class="cap">Right —</span>
           <button aria-label="Right pane document" class="cap" style="display:inline-flex;align-items:center;gap:4px;color:var(--ink)">Lecture notes · page 3<svg width="12" height="12" aria-hidden="true"><use href="#i-cdn"></use></svg></button>
           <span style="flex:1"></span>
-          <div role="toolbar" aria-label="Writing tools" style="display:flex;gap:2px">
-            <button class="g on" aria-pressed="true" aria-label="Pen"><svg aria-hidden="true"><use href="#i-pen"></use></svg><span class="sw" style="background:var(--paper)"></span></button>
-            <button class="g" aria-pressed="false" aria-label="Highlighter"><svg aria-hidden="true"><use href="#i-hl"></use></svg></button>
-            <button class="g" aria-pressed="false" aria-label="Eraser"><svg aria-hidden="true"><use href="#i-eraser"></use></svg></button>
-            <button class="g" aria-pressed="false" aria-label="More writing tools"><svg aria-hidden="true"><use href="#i-more"></use></svg></button>
-          </div>
+<button class="g" aria-label="Page actions"><svg aria-hidden="true"><use href="#i-more"></use></svg></button>
         </div>
         <div class="ruled" style="flex:1;position:relative;overflow:hidden">
           <div class="hand" style="left:40px;top:32px;font-size:26px">DAG + one CPT per node</div>
           <div class="hand" style="left:40px;top:64px;font-size:27px">P(X<sub>1</sub>…X<sub>n</sub>) = ∏ P(X<sub>i</sub> | Pa(X<sub>i</sub>))</div>
           <div class="hand" style="left:40px;top:96px;font-size:26px;color:var(--pen-2)">joint shrinks from 2<sup>n</sup> to about n·2<sup>k</sup></div>
-          <div role="group" aria-label="Zoom" style="position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;padding:4px 12px 4px 4px;background:var(--paper);border:1px solid var(--rule)">
-            <button class="g" aria-label="Zoom out"><svg aria-hidden="true"><use href="#i-minus"></use></svg></button>
-            <span class="cap" style="min-width:28px;text-align:center">80%</span>
-            <button class="g" aria-label="Zoom in"><svg aria-hidden="true"><use href="#i-plus"></use></svg></button>
-            <button class="gh">Fit writing</button>
-            <button class="gh">100%</button>
-          </div>
+<div role="toolbar" aria-label="Writing tools" class="float" style="left:16px;bottom:16px"><button class="g on" aria-pressed="true" aria-label="Pen"><svg aria-hidden="true"><use href="#i-pen"></use></svg></button>
+<button class="g" aria-pressed="false" aria-label="Pencil"><svg aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+<button class="g" aria-pressed="false" aria-label="Highlighter"><svg aria-hidden="true"><use href="#i-hl"></use></svg></button>
+<button class="g" aria-pressed="false" aria-label="Eraser, removes whole strokes"><svg aria-hidden="true"><use href="#i-eraser"></use></svg></button>
+<button class="g" aria-pressed="false" aria-label="Lasso select"><svg aria-hidden="true"><use href="#i-lasso"></use></svg></button>
+<span aria-hidden="true" class="vr"></span>
+<button class="g" aria-haspopup="dialog" aria-label="Pen colour, width and opacity"><span class="dot"></span></button>
+<span aria-hidden="true" class="vr"></span>
+<button class="g" aria-label="Undo"><svg aria-hidden="true"><use href="#i-undo"></use></svg></button>
+<button class="g" aria-label="Redo"><svg aria-hidden="true"><use href="#i-redo"></use></svg></button></div>
+<div role="group" aria-label="Zoom" class="float" style="right:16px;bottom:16px"><button class="g" aria-label="Zoom out"><svg aria-hidden="true"><use href="#i-minus"></use></svg></button><button class="cap" aria-label="80%, back to 100%" style="width:36px;height:28px;text-align:center">80%</button><button class="g" aria-label="Zoom in"><svg aria-hidden="true"><use href="#i-plus"></use></svg></button><span aria-hidden="true" class="vr"></span><button class="g" aria-label="Fit writing"><svg aria-hidden="true"><use href="#i-fit"></use></svg></button></div>
         </div>
       </section>
     </main>
