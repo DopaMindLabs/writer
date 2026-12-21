@@ -18,8 +18,9 @@ single board file. The PNGs in [`previews/`](./previews/) show the same boards o
 - Read-only viewing, light, dark and high-contrast themes, editable JSON export, and PNG
   or SVG export.
 - Handwritten equations stay as handwriting. There is no AI and no handwriting recognition.
-- Folders inside a notebook, one level deep. A page is in one folder or under Loose pages,
-  new pages go into the open folder, and deleting a folder keeps its pages.
+- Folders inside a notebook, one level deep. Pages that are not in a folder are listed
+  below the folders under Pages, new pages go into the open folder, and deleting a folder
+  keeps its pages.
 
 ## Boards
 
