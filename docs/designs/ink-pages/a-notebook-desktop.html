@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink pages · Ink page in a notebook (desktop)</title>
+<!-- Static design mockup (1440×880). Not app code. See README.md in this folder. -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.tk{--paper:#ffffff;--paper-2:#fafafa;--ink:#111111;--ink-2:#404040;--ink-3:#737373;--ink-4:#a3a3a3;--rule:#e5e5e5;--rule-s:#f0f0f0;--success:#4f7a3a;--danger:#c96442;--danger-bg:#f8e4dc;--hl-yellow:#fff3a8;--hl-pink:#ffd6e0;--hl-blue:#cfe3fa;--hl-green:#d6ebcf;--hl-ash:#e0cff0;--pen-1:#a85c44;--pen-2:#566a8c;--pen-3:#5f7347;--pen-4:#855074;--shadow-pop:0 8px 28px rgb(17 17 17 / .09),0 1px 3px rgb(17 17 17 / .05);font-family:'Geist',system-ui,sans-serif;color:var(--ink)}
+.tk.dark{--paper:#111111;--paper-2:#1a1a1a;--ink:#f5f5f5;--ink-2:#c8c8c8;--ink-3:#8a8a8a;--ink-4:#5a5a5a;--rule:#2c2c2c;--rule-s:#1f1f1f;--success:#9cc47e;--pen-1:#d59680;--pen-2:#93a6c6;--pen-3:#9fb283;--pen-4:#c294b0}
+.tk.hcd{--paper:#000000;--paper-2:#000000;--ink:#ffffff;--ink-2:#ffffff;--ink-3:#e5e5e5;--ink-4:#bfbfbf;--rule:#ffffff;--rule-s:#e5e5e5;--success:#7aff7a;--hl-yellow:#f0e442;--pen-1:#ff9c7a;--pen-2:#7ab0ff;--pen-3:#86d46a;--pen-4:#e59ccb}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.g{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-3);position:relative}
+.g svg{width:15px;height:15px}
+.g.on{background:var(--ink);color:var(--paper)}
+.sw{position:absolute;right:3px;bottom:3px;width:5px;height:5px}
+.b2{height:28px;padding:0 12px;border:1px solid var(--ink);font-size:12px;font-weight:500;letter-spacing:.01em;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.gh{font-size:12px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
+.chip{padding:6px 14px;font-size:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:500}
+.eb{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--ink-3)}
+.mono{font-family:'Geist Mono',monospace}
+.hand{font-family:'Caveat',cursive;color:var(--ink);position:absolute;line-height:32px;white-space:nowrap}
+.panel{background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow-pop)}
+.mi{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;font-size:14px;color:var(--ink-2);text-align:left}
+.ruled{background:var(--paper) linear-gradient(to bottom,transparent 31px,var(--rule) 31px) 0 0/100% 32px}
+</style>
+</head>
+<body>
+<div style="width:1440px;height:880px;position:relative;overflow:hidden">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="pencil-tex" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3" result="n"></feTurbulence><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.3" result="m"></feColorMatrix><feComposite in="SourceGraphic" in2="m" operator="in"></feComposite></filter>
+<symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"></path></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></symbol>
+<symbol id="i-hl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"></path><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></symbol>
+<symbol id="i-eraser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"></path><path d="M22 21H7"></path><path d="m5 11 9 9"></path></symbol>
+<symbol id="i-lasso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22a5 5 0 0 1-2-4"></path><path d="M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1"></path><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"></path></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"></path></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></symbol>
+<symbol id="i-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="m15 19-3 3-3-3"></path><path d="m19 9 3 3-3 3"></path><path d="M2 12h20"></path><path d="m5 9-3 3 3 3"></path><path d="m9 5 3-3 3 3"></path></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></symbol>
+</defs></svg>
+<div class="tk" style="width:1440px;height:880px;display:flex;background:var(--paper);overflow:hidden">
+  <nav aria-label="Spaces" style="width:56px;flex-shrink:0;border-right:1px solid var(--rule);background:var(--paper-2);padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:4px">
+    <div aria-hidden="true" style="font-family:'Source Serif 4',serif;font-size:22px;margin-bottom:10px">L</div>
+    <a href="#" aria-current="true" class="mono" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font-size:10px;font-weight:500;letter-spacing:1px;text-decoration:none">MSc</a>
+    <a href="#" class="mono" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--ink-2);font-size:10px;font-weight:500;letter-spacing:1px;text-decoration:none">JN</a>
+  </nav>
+  <aside aria-label="Space navigation" style="width:224px;flex-shrink:0;border-right:1px solid var(--rule);background:var(--paper-2);display:flex;flex-direction:column">
+    <div style="border-bottom:1px solid var(--rule);padding:20px 20px 16px">
+      <div style="font-family:'Source Serif 4',serif;font-size:18px;font-weight:500;letter-spacing:-.3px">MSc thesis</div>
+      <div class="eb" style="margin-top:4px">Research · 14 docs</div>
+    </div>
+    <div style="padding:16px 0">
+      <div class="eb" style="font-size:9px;padding:0 20px 8px">Manuscript</div>
+      <a href="#" style="display:block;padding:6px 20px;font-size:13px;color:var(--ink-2);text-decoration:none">Introduction</a>
+      <a href="#" style="display:block;padding:6px 20px;font-size:13px;color:var(--ink-2);text-decoration:none">Bayesian networks</a>
+      <div class="eb" style="font-size:9px;padding:18px 20px 8px">Workshop</div>
+      <a href="#" aria-current="page" style="display:flex;align-items:center;gap:8px;padding:6px 20px 6px 18px;border-left:2px solid var(--ink);background:var(--paper);font-size:13px;font-weight:500;color:var(--ink);text-decoration:none">Lecture notes<span class="mono" style="margin-left:auto;font-size:10px;color:var(--ink-4);font-weight:400">3</span></a>
+      <a href="#" style="display:flex;align-items:center;gap:8px;padding:6px 20px;font-size:13px;color:var(--ink-2);text-decoration:none">Lab book<span class="mono" style="margin-left:auto;font-size:10px;color:var(--ink-4)">12</span></a>
+    </div>
+  </aside>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:40px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--rule)">
+      <div style="font-family:'Source Serif 4',serif;font-size:14px;color:var(--ink-3)">MSc thesis <span style="color:var(--ink-4)">/</span> <span style="color:var(--ink);font-weight:500">Lecture notes</span></div>
+      <span style="flex:1"></span>
+      <span role="status" class="mono" style="display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.08em;color:var(--success)"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg>Saved</span>
+    </header>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--rule)">
+      <button class="b2">Choose photos</button>
+      <button class="b2">Take photo</button>
+      <button class="b2">Blank page</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;padding:6px 16px;border-bottom:1px solid var(--rule)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="b2" aria-label="Previous page">←</button>
+        <span class="mono" style="font-size:10px;color:var(--ink-3)">Page 3 of 3</span>
+        <button class="b2" aria-label="Next page" disabled style="opacity:.5">→</button>
+      </div>
+      <span aria-hidden="true" style="width:1px;height:14px;background:var(--rule)"></span>
+      <div role="toolbar" aria-label="Ink tools" style="display:flex;align-items:center;gap:2px">
+        <button class="g on" aria-pressed="true" aria-label="Pen, ink"><svg aria-hidden="true"><use href="#i-pen"></use></svg><span class="sw" style="background:var(--paper)"></span></button>
+        <button class="g" aria-pressed="false" aria-label="Pencil, graphite"><svg aria-hidden="true"><use href="#i-pencil"></use></svg><span class="sw" style="background:var(--ink-3)"></span></button>
+        <button class="g" aria-pressed="false" aria-label="Highlighter, yellow"><svg aria-hidden="true"><use href="#i-hl"></use></svg><span class="sw" style="background:var(--hl-yellow);outline:1px solid var(--rule)"></span></button>
+        <span aria-hidden="true" style="width:1px;height:14px;background:var(--rule);margin:0 6px"></span>
+        <button class="g" aria-pressed="false" aria-label="Eraser, removes whole strokes"><svg aria-hidden="true"><use href="#i-eraser"></use></svg></button>
+        <button class="g" aria-pressed="false" aria-label="Lasso select"><svg aria-hidden="true"><use href="#i-lasso"></use></svg></button>
+        <button class="g" aria-pressed="false" aria-label="Pan"><svg aria-hidden="true"><use href="#i-hand"></use></svg></button>
+        <span aria-hidden="true" style="width:1px;height:14px;background:var(--rule);margin:0 6px"></span>
+        <button class="g" aria-label="Undo"><svg aria-hidden="true"><use href="#i-undo"></use></svg></button>
+        <button class="g" aria-label="Redo"><svg aria-hidden="true"><use href="#i-redo"></use></svg></button>
+      </div>
+      <span style="flex:1"></span>
+      <button class="gh" aria-haspopup="dialog">Guides: ruled</button>
+      <button class="g" aria-label="Page actions"><svg aria-hidden="true"><use href="#i-more"></use></svg></button>
+    </div>
+    <div style="flex:1;display:flex;min-height:0">
+      <nav aria-label="Notebook pages" style="width:96px;flex-shrink:0;background:var(--paper-2);border-right:1px solid var(--rule);padding:8px;display:flex;flex-direction:column;gap:8px;align-items:center">
+        <button aria-label="Page 1" style="position:relative;width:64px;height:96px;padding:4px;border:1px solid var(--rule);background:var(--paper)"><span style="display:block;width:100%;height:100%;background:#d7d3c9"></span><span class="mono" style="position:absolute;right:4px;bottom:4px;font-size:9px;color:var(--ink-3);background:var(--paper);padding:0 4px">1</span></button>
+        <button aria-label="Page 2" style="position:relative;width:64px;height:96px;padding:4px;border:1px solid var(--rule);background:var(--paper)"><span style="display:block;width:100%;height:100%;background:#cfcabd"></span><span class="mono" style="position:absolute;right:4px;bottom:4px;font-size:9px;color:var(--ink-3);background:var(--paper);padding:0 4px">2</span></button>
+        <button aria-label="Page 3" aria-current="page" style="position:relative;width:64px;height:96px;padding:4px;border:1px solid var(--ink);background:var(--paper)"><span style="display:block;width:100%;height:100%;background:linear-gradient(to bottom,transparent 7px,var(--rule) 7px) 0 0/100% 8px"></span><span class="mono" style="position:absolute;right:4px;bottom:4px;font-size:9px;color:var(--ink-3);background:var(--paper);padding:0 4px">3</span></button>
+      </nav>
+      <main aria-label="Ink page" class="ruled" style="flex:1;position:relative;overflow:hidden">
+        <div class="hand" style="left:96px;top:32px;font-size:36px;font-weight:600">Bayes nets — L7</div>
+        <svg style="position:absolute;left:94px;top:62px" width="240" height="10" aria-hidden="true"><path d="M2 6 C60 2, 150 9, 236 4" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+        <div class="hand" style="left:96px;top:128px;font-size:26px">DAG + one CPT per node</div>
+        <svg style="position:absolute;left:90px;top:161px;mix-blend-mode:multiply" width="470" height="30" aria-hidden="true"><path d="M4 15 L462 14" stroke="var(--hl-yellow)" stroke-opacity=".85" stroke-width="24" fill="none"></path></svg>
+        <div class="hand" style="left:96px;top:160px;font-size:27px">P(X₁…Xₙ) = ∏ P(Xᵢ | Pa(Xᵢ))</div>
+        <div class="hand" style="left:96px;top:192px;font-size:26px;color:var(--pen-2)">joint shrinks from 2ⁿ to about n·2ᵏ</div>
+        <svg style="position:absolute;left:100px;top:250px" width="340" height="190" role="img" aria-label="Pencil sketch: Rain and Sprinkler point to Wet grass">
+          <g fill="none" stroke="#5a5a5a" stroke-width="2.6" stroke-linecap="round" filter="url(#pencil-tex)">
+            <ellipse cx="62" cy="34" rx="52" ry="24"></ellipse><ellipse cx="262" cy="34" rx="62" ry="24"></ellipse><ellipse cx="164" cy="150" rx="66" ry="25"></ellipse>
+            <path d="M86 56 C106 90, 124 108, 144 124"></path><path d="M134 118 l11 7 -3 -13"></path>
+            <path d="M238 57 C216 90, 200 106, 184 124"></path><path d="M192 113 l-8 12 13 -3"></path>
+          </g>
+          <g font-family="Caveat, cursive" font-size="22" fill="#5a5a5a" text-anchor="middle"><text x="62" y="40">Rain</text><text x="262" y="40">Sprinkler</text><text x="164" y="156">Wet grass</text></g>
+        </svg>
+        <div class="hand" style="left:96px;top:480px;font-size:26px">explaining away: wet grass + sprinkler on</div>
+        <div class="hand" style="left:96px;top:512px;font-size:26px">⇒ P(rain) goes down</div>
+        <svg style="position:absolute;left:600px;top:470px" width="130" height="76" aria-hidden="true"><path d="M8 40 C30 4, 110 0, 122 30 C130 62, 40 72, 14 52" stroke="var(--pen-1)" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+        <div class="hand" style="left:636px;top:544px;font-size:24px;color:var(--pen-1)">exam</div>
+        <div role="group" aria-label="Zoom" style="position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;padding:4px 12px 4px 4px;background:var(--paper);border:1px solid var(--rule)">
+          <button class="g" aria-label="Zoom out"><svg aria-hidden="true"><use href="#i-minus"></use></svg></button>
+          <span class="mono" style="font-size:10px;color:var(--ink-3);min-width:28px;text-align:center">85%</span>
+          <button class="g" aria-label="Zoom in"><svg aria-hidden="true"><use href="#i-plus"></use></svg></button>
+          <button class="gh">Fit ink</button>
+          <button class="gh">100%</button>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+</div>
+</body>
+</html>

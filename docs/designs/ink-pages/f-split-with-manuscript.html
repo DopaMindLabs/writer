@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink pages · Split with manuscript</title>
+<!-- Static design mockup (1440×640). Not app code. See README.md in this folder. -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.tk{--paper:#ffffff;--paper-2:#fafafa;--ink:#111111;--ink-2:#404040;--ink-3:#737373;--ink-4:#a3a3a3;--rule:#e5e5e5;--rule-s:#f0f0f0;--success:#4f7a3a;--danger:#c96442;--danger-bg:#f8e4dc;--hl-yellow:#fff3a8;--hl-pink:#ffd6e0;--hl-blue:#cfe3fa;--hl-green:#d6ebcf;--hl-ash:#e0cff0;--pen-1:#a85c44;--pen-2:#566a8c;--pen-3:#5f7347;--pen-4:#855074;--shadow-pop:0 8px 28px rgb(17 17 17 / .09),0 1px 3px rgb(17 17 17 / .05);font-family:'Geist',system-ui,sans-serif;color:var(--ink)}
+.tk.dark{--paper:#111111;--paper-2:#1a1a1a;--ink:#f5f5f5;--ink-2:#c8c8c8;--ink-3:#8a8a8a;--ink-4:#5a5a5a;--rule:#2c2c2c;--rule-s:#1f1f1f;--success:#9cc47e;--pen-1:#d59680;--pen-2:#93a6c6;--pen-3:#9fb283;--pen-4:#c294b0}
+.tk.hcd{--paper:#000000;--paper-2:#000000;--ink:#ffffff;--ink-2:#ffffff;--ink-3:#e5e5e5;--ink-4:#bfbfbf;--rule:#ffffff;--rule-s:#e5e5e5;--success:#7aff7a;--hl-yellow:#f0e442;--pen-1:#ff9c7a;--pen-2:#7ab0ff;--pen-3:#86d46a;--pen-4:#e59ccb}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.g{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-3);position:relative}
+.g svg{width:15px;height:15px}
+.g.on{background:var(--ink);color:var(--paper)}
+.sw{position:absolute;right:3px;bottom:3px;width:5px;height:5px}
+.b2{height:28px;padding:0 12px;border:1px solid var(--ink);font-size:12px;font-weight:500;letter-spacing:.01em;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.gh{font-size:12px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
+.chip{padding:6px 14px;font-size:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:500}
+.eb{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--ink-3)}
+.mono{font-family:'Geist Mono',monospace}
+.hand{font-family:'Caveat',cursive;color:var(--ink);position:absolute;line-height:32px;white-space:nowrap}
+.panel{background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow-pop)}
+.mi{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;font-size:14px;color:var(--ink-2);text-align:left}
+.ruled{background:var(--paper) linear-gradient(to bottom,transparent 31px,var(--rule) 31px) 0 0/100% 32px}
+</style>
+</head>
+<body>
+<div style="width:1440px;height:640px;position:relative;overflow:hidden">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="pencil-tex" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3" result="n"></feTurbulence><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.3" result="m"></feColorMatrix><feComposite in="SourceGraphic" in2="m" operator="in"></feComposite></filter>
+<symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"></path></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></symbol>
+<symbol id="i-hl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"></path><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></symbol>
+<symbol id="i-eraser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"></path><path d="M22 21H7"></path><path d="m5 11 9 9"></path></symbol>
+<symbol id="i-lasso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22a5 5 0 0 1-2-4"></path><path d="M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1"></path><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"></path></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"></path></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></symbol>
+<symbol id="i-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="m15 19-3 3-3-3"></path><path d="m19 9 3 3-3 3"></path><path d="M2 12h20"></path><path d="m5 9-3 3 3 3"></path><path d="m9 5 3-3 3 3"></path></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></symbol>
+</defs></svg>
+<div class="tk" style="width:1440px;height:640px;display:flex;background:var(--paper);overflow:hidden">
+  <nav aria-label="Spaces" style="width:56px;flex-shrink:0;border-right:1px solid var(--rule);background:var(--paper-2);padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:4px">
+    <div aria-hidden="true" style="font-family:'Source Serif 4',serif;font-size:22px;margin-bottom:10px">L</div>
+    <a href="#" aria-current="true" class="mono" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font-size:10px;font-weight:500;letter-spacing:1px;text-decoration:none">MSc</a>
+  </nav>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:40px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--rule)">
+      <div style="font-family:'Source Serif 4',serif;font-size:14px;color:var(--ink-3)">MSc thesis <span style="color:var(--ink-4)">/</span> <span style="color:var(--ink);font-weight:500">Bayesian networks</span></div>
+      <span style="flex:1"></span>
+      <nav aria-label="View mode" style="display:flex;align-items:center;gap:16px;font-size:13px">
+        <a href="#" style="color:var(--ink-4);text-decoration:none;padding-bottom:2px">Write</a>
+        <a href="#" style="color:var(--ink-4);text-decoration:none;padding-bottom:2px">Read</a>
+        <a href="#" aria-current="page" style="color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px">Split</a>
+        <a href="#" style="color:var(--ink-4);text-decoration:none;padding-bottom:2px">Space</a>
+      </nav>
+    </header>
+    <main style="flex:1;display:flex;min-height:0">
+      <section style="flex:1 1 55%;display:flex;flex-direction:column;min-width:0">
+        <div class="eb" style="padding:6px 24px;border-bottom:1px solid var(--rule)">LEFT — Bayesian networks</div>
+        <article style="padding:40px 56px">
+          <h2 style="margin:0 0 16px;font-family:'Source Serif 4',serif;font-weight:400;font-size:26px;letter-spacing:-.4px;color:var(--ink)">2.3 Bayesian networks</h2>
+          <p style="margin:0 0 14px;max-width:58ch;font-family:'Source Serif 4',serif;font-size:16px;line-height:1.6;color:var(--ink-2)">A Bayesian network represents a joint distribution as a directed acyclic graph in which each node holds a conditional probability table given its parents.</p>
+          <p style="margin:0;max-width:58ch;font-family:'Source Serif 4',serif;font-size:16px;line-height:1.6;color:var(--ink-2)">Because of this factorisation, the number of parameters grows with the size of each node's parent set rather than with the whole network.</p>
+        </article>
+      </section>
+      <div aria-hidden="true" style="width:4px;flex-shrink:0;background:var(--rule)"></div>
+      <section style="flex:1 1 45%;display:flex;flex-direction:column;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 24px;border-bottom:1px solid var(--rule)">
+          <span class="eb">RIGHT —</span>
+          <button aria-label="Right pane document" class="mono" style="font-size:10px;letter-spacing:1px;color:var(--ink)">Lecture notes · page 3 ▾</button>
+          <span style="flex:1"></span>
+          <div role="toolbar" aria-label="Ink tools" style="display:flex;gap:2px">
+            <button class="g on" aria-pressed="true" aria-label="Pen"><svg aria-hidden="true"><use href="#i-pen"></use></svg><span class="sw" style="background:var(--paper)"></span></button>
+            <button class="g" aria-pressed="false" aria-label="Highlighter"><svg aria-hidden="true"><use href="#i-hl"></use></svg></button>
+            <button class="g" aria-pressed="false" aria-label="Eraser"><svg aria-hidden="true"><use href="#i-eraser"></use></svg></button>
+            <button class="g" aria-pressed="false" aria-label="More ink tools"><svg aria-hidden="true"><use href="#i-more"></use></svg></button>
+          </div>
+        </div>
+        <div class="ruled" style="flex:1;position:relative;overflow:hidden">
+          <div class="hand" style="left:40px;top:32px;font-size:26px">DAG + one CPT per node</div>
+          <div class="hand" style="left:40px;top:64px;font-size:27px">P(X₁…Xₙ) = ∏ P(Xᵢ | Pa(Xᵢ))</div>
+          <div class="hand" style="left:40px;top:96px;font-size:26px;color:var(--pen-2)">joint shrinks from 2ⁿ to about n·2ᵏ</div>
+          <div role="group" aria-label="Zoom" style="position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;padding:4px 12px 4px 4px;background:var(--paper);border:1px solid var(--rule)">
+            <button class="g" aria-label="Zoom out"><svg aria-hidden="true"><use href="#i-minus"></use></svg></button>
+            <span class="mono" style="font-size:10px;color:var(--ink-3);min-width:28px;text-align:center">80%</span>
+            <button class="g" aria-label="Zoom in"><svg aria-hidden="true"><use href="#i-plus"></use></svg></button>
+            <button class="gh">Fit ink</button>
+            <button class="gh">100%</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</div>
+</body>
+</html>

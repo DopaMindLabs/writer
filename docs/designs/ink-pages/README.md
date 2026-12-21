@@ -1,0 +1,82 @@
+# Ink pages in a notebook: design mockups
+
+Static design mockups for handwritten ink pages inside a Writer notebook. They are
+designs only: nothing here is app code, and none of it is built yet.
+
+Open [`index.html`](./index.html) in a browser to see every board on one page, or open a
+single board file. The PNGs in [`previews/`](./previews/) show the same boards on GitHub.
+
+## Scope
+
+- A blank page sits beside photo import in a notebook. The page is unbounded and starts
+  blank, with optional ruled or grid guides that never appear in an export.
+- Pen, textured pencil and see-through highlighter, each with its own colour, width and
+  opacity.
+- Whole-stroke eraser, lasso selection, move, delete, and undo/redo by gesture.
+- One-finger pan, pinch zoom, Fit ink and 100%. Finger writing is optional, and pen
+  contact suppresses stray touches.
+- Read-only viewing, light, dark and high-contrast themes, editable JSON export, and PNG
+  or SVG export.
+- Handwritten equations stay as ink. There is no AI and no handwriting recognition.
+
+## Boards
+
+| Board | File | Size |
+|---|---|---|
+| A · Ink page in a notebook (desktop) | [`a-notebook-desktop.html`](./a-notebook-desktop.html) | 1440 × 880 |
+| B · Tool settings, guides and input | [`b-tool-settings.html`](./b-tool-settings.html) | 440 × 820 |
+| C · Lasso selection | [`c-lasso-selection.html`](./c-lasso-selection.html) | 700 × 560 |
+| D · Save states, read-only, page menu | [`d-save-states.html`](./d-save-states.html) | 680 × 670 |
+| E · Dark and high contrast | [`e-dark-and-high-contrast.html`](./e-dark-and-high-contrast.html) | 420 × 560 |
+| F · Split with manuscript | [`f-split-with-manuscript.html`](./f-split-with-manuscript.html) | 1440 × 640 |
+| G · Tablet and pen | [`g-tablet-and-pen.html`](./g-tablet-and-pen.html) | 840 × 640 |
+
+### A · Ink page in a notebook (desktop)
+
+![Ink page in a notebook on desktop](./previews/a-notebook-desktop.png)
+
+### B · Tool settings, guides and input
+
+![Tool settings, guides and input](./previews/b-tool-settings.png)
+
+### C · Lasso selection
+
+![Lasso selection](./previews/c-lasso-selection.png)
+
+### D · Save states, read-only, page menu
+
+![Save states, read-only view and page menu](./previews/d-save-states.png)
+
+### E · Dark and high contrast
+
+![Dark and high-contrast themes](./previews/e-dark-and-high-contrast.png)
+
+### F · Split with manuscript
+
+![Ink page split with the manuscript](./previews/f-split-with-manuscript.png)
+
+### G · Tablet and pen
+
+![Tablet with pen](./previews/g-tablet-and-pen.png)
+
+The pen writes, one finger pans, and a pinch zooms. A two-finger tap undoes and a three-finger
+tap redoes. A palm resting while the pen is down leaves no mark.
+
+## Design-system gaps
+
+The boards follow [`docs/design-system.md`](../../design-system.md). Three things they
+need are not in the guide yet, and are written up there as proposals:
+
+- **Pen ink colours** (§7.7). The boards use the proposed `--pen-1 … --pen-4` tokens,
+  whose values copy the presence hues for each theme.
+- **Dark-theme highlight tints** (§7.4). The `hl-*` tokens only change in the
+  high-contrast themes today.
+- **Stepped values** (§4.11). There is no `Slider` primitive, so width and opacity use
+  `ChipGroup` steps.
+
+## Notes on the files
+
+- Each board loads Source Serif 4, Geist and Geist Mono from Google Fonts, plus Caveat to
+  stand in for handwriting. The app itself bundles its fonts with `@fontsource`.
+- Token values are copied into each file as CSS variables, so the boards open without
+  the app. `src/index.css` stays the source of truth for tokens.
