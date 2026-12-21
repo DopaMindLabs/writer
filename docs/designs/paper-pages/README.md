@@ -83,7 +83,7 @@ Moving a page works from the page menu as well as by dragging.
 ## Design-system gaps
 
 The boards follow [`docs/design-system.md`](../../design-system.md), including the status
-palette in §5.1. Four things they need are written up there as proposals:
+palette in §5.1 and the caption style in §1.4. Four things they need are written up there as proposals:
 
 - **Pen colours** (§7.7). The boards use the proposed `--pen-1 … --pen-4` tokens,
   whose values copy the presence hues for each theme.
@@ -100,8 +100,9 @@ today for dark and high contrast.
 
 ## Notes on the files
 
-- Each board loads Source Serif 4, Geist and Geist Mono from Google Fonts, plus Caveat to
-  stand in for handwriting. The app itself bundles its fonts with `@fontsource`.
+- Each board loads Source Serif 4 and Geist from Google Fonts, plus Caveat to stand in for
+  handwriting. Captions are Geist 12 px in sentence case (§1.4), which the app has not picked
+  up yet. The app itself bundles its fonts with `@fontsource`.
 - Token values are copied into each file as CSS variables, so the boards open without
   the app. `src/index.css` stays the source of truth for tokens, except the status colours:
   the boards use the newer §5.1 values, which the app has not picked up yet.

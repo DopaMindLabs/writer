@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper pages · Paper page in a notebook (desktop)</title>
 <!-- Static design mockup (1440×880). Not app code. See README.md in this folder. -->
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Geist:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .tk{--paper:#ffffff;--paper-2:#fafafa;--ink:#111111;--ink-2:#404040;--ink-3:#737373;--ink-4:#a3a3a3;--rule:#e5e5e5;--rule-s:#f0f0f0;--success:#1b9a52;--success-deep:#17695a;--danger:#e8341a;--danger-deep:#a11808;--danger-bg:#fbebe7;--hl-yellow:#fff3a8;--hl-pink:#ffd6e0;--hl-blue:#cfe3fa;--hl-green:#d6ebcf;--hl-ash:#e0cff0;--pen-1:#a85c44;--pen-2:#566a8c;--pen-3:#5f7347;--pen-4:#855074;--shadow-pop:0 8px 28px rgb(17 17 17 / .09),0 1px 3px rgb(17 17 17 / .05);font-family:'Geist',system-ui,sans-serif;color:var(--ink)}
@@ -20,16 +20,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .gh{font-size:12px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
 .chip{padding:6px 14px;font-size:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
 .chip.on{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:500}
-.eb{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--ink-3)}
-.mono{font-family:'Geist Mono',monospace}
+.cap{font-size:12px;line-height:16px;color:var(--ink-3)}
 .hand{font-family:'Caveat',cursive;color:var(--ink);position:absolute;line-height:32px;white-space:nowrap}
+.hand sub,.hand sup{font-size:.62em;line-height:0;vertical-align:baseline;position:relative}
+.hand sub{top:.22em}
+.hand sup{top:-.42em}
 .panel{background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow-pop)}
 .menu{padding:6px 0;box-sizing:border-box}
 .mi{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:7px 14px 7px 38px;font-size:13px;line-height:17px;letter-spacing:.1px;color:var(--ink-2);text-align:left}
 .mi.ic{padding-left:14px}
 .mi.ic svg:first-child{width:14px;height:14px;padding:1px;box-sizing:border-box;flex-shrink:0;color:var(--ink-2)}
 .sep{height:1px;background:var(--rule);margin:6px 0}
-.st{display:inline-flex;align-items:center;gap:6px;font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.4px;color:var(--success-deep)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px;font-weight:500;color:var(--success-deep)}
 .st svg{width:12px;height:12px;color:var(--success)}
 .ruled{background:var(--paper) linear-gradient(to bottom,transparent 31px,var(--rule) 31px) 0 0/100% 32px}
 </style>
@@ -54,25 +56,28 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"></path></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></symbol>
+<symbol id="i-al" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></symbol>
+<symbol id="i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+<symbol id="i-cdn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></symbol>
 </defs></svg>
 <div class="tk" style="width:1440px;height:880px;display:flex;background:var(--paper);overflow:hidden">
   <nav aria-label="Spaces" style="width:56px;flex-shrink:0;border-right:1px solid var(--rule);background:var(--paper-2);padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:4px">
     <div aria-hidden="true" style="font-family:'Source Serif 4',serif;font-size:22px;margin-bottom:10px">L</div>
-    <a href="#" aria-current="true" class="mono" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font-size:10px;font-weight:500;letter-spacing:1px;text-decoration:none">MSc</a>
-    <a href="#" class="mono" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--ink-2);font-size:10px;font-weight:500;letter-spacing:1px;text-decoration:none">JN</a>
+    <a href="#" aria-current="true" class="cap" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font-weight:500;text-decoration:none">MSc</a>
+    <a href="#" class="cap" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--ink-2);font-weight:500;text-decoration:none">JN</a>
   </nav>
   <aside aria-label="Space navigation" style="width:224px;flex-shrink:0;border-right:1px solid var(--rule);background:var(--paper-2);display:flex;flex-direction:column">
     <div style="border-bottom:1px solid var(--rule);padding:20px 20px 16px">
       <div style="font-family:'Source Serif 4',serif;font-size:18px;font-weight:500;letter-spacing:-.3px">MSc thesis</div>
-      <div class="eb" style="margin-top:4px">Research · 14 docs</div>
+      <div class="cap" style="margin-top:4px">Research · 14 docs</div>
     </div>
     <div style="padding:16px 0">
-      <div class="eb" style="font-size:9px;color:var(--ink-4);padding:0 20px 8px">Manuscript</div>
+      <div class="cap" style="padding:0 20px 8px">Manuscript</div>
       <a href="#" style="display:block;padding:6px 20px;font-size:13px;color:var(--ink-2);text-decoration:none">Introduction</a>
       <a href="#" style="display:block;padding:6px 20px;font-size:13px;color:var(--ink-2);text-decoration:none">Bayesian networks</a>
-      <div class="eb" style="font-size:9px;color:var(--ink-4);padding:18px 20px 8px">Workshop</div>
-      <a href="#" aria-current="page" style="display:flex;align-items:center;gap:8px;padding:6px 20px 6px 18px;border-left:2px solid var(--ink);background:var(--paper);font-size:13px;font-weight:500;color:var(--ink);text-decoration:none">Lecture notes<span class="mono" style="margin-left:auto;font-size:10px;color:var(--ink-4);font-weight:400">3</span></a>
-      <a href="#" style="display:flex;align-items:center;gap:8px;padding:6px 20px;font-size:13px;color:var(--ink-2);text-decoration:none">Lab book<span class="mono" style="margin-left:auto;font-size:10px;color:var(--ink-4)">12</span></a>
+      <div class="cap" style="padding:18px 20px 8px">Workshop</div>
+      <a href="#" aria-current="page" style="display:flex;align-items:center;gap:8px;padding:6px 20px 6px 18px;border-left:2px solid var(--ink);background:var(--paper);font-size:13px;font-weight:500;color:var(--ink);text-decoration:none">Lecture notes<span class="cap" style="margin-left:auto;font-weight:400">3</span></a>
+      <a href="#" style="display:flex;align-items:center;gap:8px;padding:6px 20px;font-size:13px;color:var(--ink-2);text-decoration:none">Lab book<span class="cap" style="margin-left:auto;">12</span></a>
     </div>
   </aside>
   <div style="flex:1;display:flex;flex-direction:column;min-width:0">
@@ -88,9 +93,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
     <div style="display:flex;align-items:center;gap:16px;padding:6px 16px;border-bottom:1px solid var(--rule)">
       <div style="display:flex;align-items:center;gap:8px">
-        <button class="b2" aria-label="Previous page">←</button>
-        <span class="mono" style="font-size:10px;color:var(--ink-3)">Page 3 of 3</span>
-        <button class="b2" aria-label="Next page" disabled style="opacity:.5">→</button>
+        <button class="b2" aria-label="Previous page"><svg width="14" height="14" aria-hidden="true"><use href="#i-al"></use></svg></button>
+        <span class="cap">Page 3 of 3</span>
+        <button class="b2" aria-label="Next page" disabled style="opacity:.5"><svg width="14" height="14" aria-hidden="true"><use href="#i-ar"></use></svg></button>
       </div>
       <span aria-hidden="true" style="width:1px;height:14px;background:var(--rule)"></span>
       <div role="toolbar" aria-label="Writing tools" style="display:flex;align-items:center;gap:2px">
@@ -111,17 +116,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
     <div style="flex:1;display:flex;min-height:0">
       <nav aria-label="Notebook pages" style="width:96px;flex-shrink:0;background:var(--paper-2);border-right:1px solid var(--rule);padding:8px;display:flex;flex-direction:column;gap:8px;align-items:center">
-        <button aria-label="Page 1" style="position:relative;width:64px;height:96px;padding:4px;border:1px solid var(--rule);background:var(--paper)"><span style="display:block;width:100%;height:100%;background:#d7d3c9"></span><span class="mono" style="position:absolute;right:4px;bottom:4px;font-size:9px;color:var(--ink-3);background:var(--paper);padding:0 4px">1</span></button>
-        <button aria-label="Page 2" style="position:relative;width:64px;height:96px;padding:4px;border:1px solid var(--rule);background:var(--paper)"><span style="display:block;width:100%;height:100%;background:#cfcabd"></span><span class="mono" style="position:absolute;right:4px;bottom:4px;font-size:9px;color:var(--ink-3);background:var(--paper);padding:0 4px">2</span></button>
-        <button aria-label="Page 3" aria-current="page" style="position:relative;width:64px;height:96px;padding:4px;border:1px solid var(--ink);background:var(--paper)"><span style="display:block;width:100%;height:100%;background:linear-gradient(to bottom,transparent 7px,var(--rule) 7px) 0 0/100% 8px"></span><span class="mono" style="position:absolute;right:4px;bottom:4px;font-size:9px;color:var(--ink-3);background:var(--paper);padding:0 4px">3</span></button>
+        <button aria-label="Page 1" style="position:relative;width:64px;height:96px;padding:4px;border:1px solid var(--rule);background:var(--paper)"><span style="display:block;width:100%;height:100%;background:#d7d3c9"></span><span class="cap" style="position:absolute;right:4px;bottom:4px;background:var(--paper);padding:0 4px">1</span></button>
+        <button aria-label="Page 2" style="position:relative;width:64px;height:96px;padding:4px;border:1px solid var(--rule);background:var(--paper)"><span style="display:block;width:100%;height:100%;background:#cfcabd"></span><span class="cap" style="position:absolute;right:4px;bottom:4px;background:var(--paper);padding:0 4px">2</span></button>
+        <button aria-label="Page 3" aria-current="page" style="position:relative;width:64px;height:96px;padding:4px;border:1px solid var(--ink);background:var(--paper)"><span style="display:block;width:100%;height:100%;background:linear-gradient(to bottom,transparent 7px,var(--rule) 7px) 0 0/100% 8px"></span><span class="cap" style="position:absolute;right:4px;bottom:4px;background:var(--paper);padding:0 4px">3</span></button>
       </nav>
       <main aria-label="Paper page" class="ruled" style="flex:1;position:relative;overflow:hidden">
         <div class="hand" style="left:96px;top:32px;font-size:36px;font-weight:600">Bayes nets — L7</div>
         <svg style="position:absolute;left:94px;top:62px" width="240" height="10" aria-hidden="true"><path d="M2 6 C60 2, 150 9, 236 4" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
         <div class="hand" style="left:96px;top:128px;font-size:26px">DAG + one CPT per node</div>
         <svg style="position:absolute;left:90px;top:161px;mix-blend-mode:multiply" width="470" height="30" aria-hidden="true"><path d="M4 15 L462 14" stroke="var(--hl-yellow)" stroke-opacity=".85" stroke-width="24" fill="none"></path></svg>
-        <div class="hand" style="left:96px;top:160px;font-size:27px">P(X₁…Xₙ) = ∏ P(Xᵢ | Pa(Xᵢ))</div>
-        <div class="hand" style="left:96px;top:192px;font-size:26px;color:var(--pen-2)">joint shrinks from 2ⁿ to about n·2ᵏ</div>
+        <div class="hand" style="left:96px;top:160px;font-size:27px">P(X<sub>1</sub>…X<sub>n</sub>) = ∏ P(X<sub>i</sub> | Pa(X<sub>i</sub>))</div>
+        <div class="hand" style="left:96px;top:192px;font-size:26px;color:var(--pen-2)">joint shrinks from 2<sup>n</sup> to about n·2<sup>k</sup></div>
         <svg style="position:absolute;left:100px;top:250px" width="340" height="190" role="img" aria-label="Pencil sketch: Rain and Sprinkler point to Wet grass">
           <g fill="none" stroke="#5a5a5a" stroke-width="2.6" stroke-linecap="round" filter="url(#pencil-tex)">
             <ellipse cx="62" cy="34" rx="52" ry="24"></ellipse><ellipse cx="262" cy="34" rx="62" ry="24"></ellipse><ellipse cx="164" cy="150" rx="66" ry="25"></ellipse>
@@ -136,7 +141,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <div class="hand" style="left:636px;top:544px;font-size:24px;color:var(--pen-1)">exam</div>
         <div role="group" aria-label="Zoom" style="position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;padding:4px 12px 4px 4px;background:var(--paper);border:1px solid var(--rule)">
           <button class="g" aria-label="Zoom out"><svg aria-hidden="true"><use href="#i-minus"></use></svg></button>
-          <span class="mono" style="font-size:10px;color:var(--ink-3);min-width:28px;text-align:center">85%</span>
+          <span class="cap" style="min-width:28px;text-align:center">85%</span>
           <button class="g" aria-label="Zoom in"><svg aria-hidden="true"><use href="#i-plus"></use></svg></button>
           <button class="gh">Fit writing</button>
           <button class="gh">100%</button>

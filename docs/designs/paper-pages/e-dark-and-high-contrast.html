@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper pages · Dark and high contrast</title>
 <!-- Static design mockup (420×560). Not app code. See README.md in this folder. -->
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Geist:wght@400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .tk{--paper:#ffffff;--paper-2:#fafafa;--ink:#111111;--ink-2:#404040;--ink-3:#737373;--ink-4:#a3a3a3;--rule:#e5e5e5;--rule-s:#f0f0f0;--success:#1b9a52;--success-deep:#17695a;--danger:#e8341a;--danger-deep:#a11808;--danger-bg:#fbebe7;--hl-yellow:#fff3a8;--hl-pink:#ffd6e0;--hl-blue:#cfe3fa;--hl-green:#d6ebcf;--hl-ash:#e0cff0;--pen-1:#a85c44;--pen-2:#566a8c;--pen-3:#5f7347;--pen-4:#855074;--shadow-pop:0 8px 28px rgb(17 17 17 / .09),0 1px 3px rgb(17 17 17 / .05);font-family:'Geist',system-ui,sans-serif;color:var(--ink)}
@@ -20,16 +20,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .gh{font-size:12px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
 .chip{padding:6px 14px;font-size:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
 .chip.on{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:500}
-.eb{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--ink-3)}
-.mono{font-family:'Geist Mono',monospace}
+.cap{font-size:12px;line-height:16px;color:var(--ink-3)}
 .hand{font-family:'Caveat',cursive;color:var(--ink);position:absolute;line-height:32px;white-space:nowrap}
+.hand sub,.hand sup{font-size:.62em;line-height:0;vertical-align:baseline;position:relative}
+.hand sub{top:.22em}
+.hand sup{top:-.42em}
 .panel{background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow-pop)}
 .menu{padding:6px 0;box-sizing:border-box}
 .mi{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:7px 14px 7px 38px;font-size:13px;line-height:17px;letter-spacing:.1px;color:var(--ink-2);text-align:left}
 .mi.ic{padding-left:14px}
 .mi.ic svg:first-child{width:14px;height:14px;padding:1px;box-sizing:border-box;flex-shrink:0;color:var(--ink-2)}
 .sep{height:1px;background:var(--rule);margin:6px 0}
-.st{display:inline-flex;align-items:center;gap:6px;font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.4px;color:var(--success-deep)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px;font-weight:500;color:var(--success-deep)}
 .st svg{width:12px;height:12px;color:var(--success)}
 .ruled{background:var(--paper) linear-gradient(to bottom,transparent 31px,var(--rule) 31px) 0 0/100% 32px}
 </style>
@@ -54,6 +56,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"></path></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></symbol>
+<symbol id="i-al" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></symbol>
+<symbol id="i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+<symbol id="i-cdn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></symbol>
 </defs></svg>
 <div style="width:420px;height:560px;display:flex;flex-direction:column">
   <div class="tk dark" style="height:280px;display:flex;flex-direction:column;background:var(--paper)">
@@ -65,13 +70,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <span style="flex:1"></span>
       <span class="st"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg>Saved</span>
     </div>
-    <div style="flex:1;position:relative;background:var(--paper) linear-gradient(var(--rule) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/24px 24px">
+    <div style="flex:1;position:relative;background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/24px 24px,var(--paper)">
       <div class="hand" style="left:30px;top:24px;font-size:30px;font-weight:600">Bayes nets — L7</div>
-      <div class="hand" style="left:30px;top:72px;font-size:25px">P(X₁…Xₙ) = ∏ P(Xᵢ | Pa(Xᵢ))</div>
-      <div class="hand" style="left:30px;top:108px;font-size:25px;color:var(--pen-2)">joint shrinks to about n·2ᵏ</div>
+      <div class="hand" style="left:30px;top:72px;font-size:25px">P(X<sub>1</sub>…X<sub>n</sub>) = ∏ P(X<sub>i</sub> | Pa(X<sub>i</sub>))</div>
+      <div class="hand" style="left:30px;top:108px;font-size:25px;color:var(--pen-2)">joint shrinks to about n·2<sup>k</sup></div>
       <svg style="position:absolute;left:24px;top:153px" width="300" height="30" aria-hidden="true"><path d="M4 15 L196 14" stroke="var(--hl-yellow)" stroke-opacity=".9" stroke-width="22" fill="none"></path></svg>
       <div class="hand" style="left:30px;top:150px;font-size:25px">explaining away</div>
-      <span class="eb" style="position:absolute;right:12px;bottom:10px">Dark · grid guides</span>
+      <span class="cap" style="position:absolute;right:12px;bottom:10px">Dark · grid guides</span>
     </div>
   </div>
   <div class="tk hcd" style="height:280px;display:flex;flex-direction:column;background:var(--paper);border-top:1px solid var(--rule)">
@@ -85,9 +90,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
     <div class="ruled" style="flex:1;position:relative;background:var(--paper) linear-gradient(to bottom,transparent 31px,#6a6a6a 31px) 0 0/100% 32px">
       <div class="hand" style="left:30px;top:32px;font-size:30px;font-weight:600">Bayes nets — L7</div>
-      <div class="hand" style="left:30px;top:64px;font-size:25px">P(X₁…Xₙ) = ∏ P(Xᵢ | Pa(Xᵢ))</div>
-      <div class="hand" style="left:30px;top:96px;font-size:25px;color:var(--pen-2)">joint shrinks to about n·2ᵏ</div>
-      <span class="eb" style="position:absolute;right:12px;bottom:20px">High contrast dark · ruled</span>
+      <div class="hand" style="left:30px;top:64px;font-size:25px">P(X<sub>1</sub>…X<sub>n</sub>) = ∏ P(X<sub>i</sub> | Pa(X<sub>i</sub>))</div>
+      <div class="hand" style="left:30px;top:96px;font-size:25px;color:var(--pen-2)">joint shrinks to about n·2<sup>k</sup></div>
+      <span class="cap" style="position:absolute;right:12px;bottom:20px">High contrast dark · ruled</span>
     </div>
   </div>
 </div>
