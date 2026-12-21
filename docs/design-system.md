@@ -36,9 +36,9 @@ them.
    corners except the 8 px on the desktop window itself and 16 px on mobile bottom-sheet tops.
 2. **Pure grayscale palette; a few typed colour exceptions.** The ink scale is strict
    black-to-white. The only typed colour exceptions are the **status palette** (error · warning ·
-   success · info, §5), the **annotation highlight palette** (§7.4), and the **presence hues**
-   (§7.6) — each confined to one purpose (feedback, annotation, collaboration presence). Never in
-   branding, layout, or hierarchy.
+   success · info, §5), the **annotation highlight palette** (§7.4), the **presence hues**
+   (§7.6), and the proposed **pen ink colours** (§7.7) — each confined to one purpose (feedback,
+   annotation, collaboration presence, handwritten ink). Never in branding, layout, or hierarchy.
 3. **Three families, no more.** Source Serif 4 is editorial (titles, prose, captions). Geist
    is UI (buttons, nav labels). Geist Mono is meta (eyebrows, dates, counts, shortcuts).
 4. **Borderless icons.** Glyphs sit in 28 px hit zones with transparent backgrounds at rest;
@@ -60,8 +60,8 @@ them.
   window has a shadow.
 - **A brand accent colour for hierarchy.** If a primary CTA needs emphasis, flip it to a solid
   ink fill. Never introduce a brand accent. The status palette (§5), annotation highlights
-  (§7.4), and presence hues (§7.6) are the only typed colour exceptions, each for its stated
-  purpose.
+  (§7.4), presence hues (§7.6), and pen ink colours (§7.7, proposed) are the only typed colour
+  exceptions, each for its stated purpose.
 - **Decorative emoji or stroked icons.** Icons are typographic glyphs (`⌕ ⤢ ⋯ ⋮ ◐ §`) on
   transparent grounds.
 - **More than two type sizes per block.** Eyebrow + title + body — that's the upper bound. If
@@ -634,6 +634,30 @@ styling). Speaks epoch milliseconds at its boundary while the native control sho
 
 ---
 
+### 4.11 Stepped values (no `Slider`)
+
+The system has **no slider primitive**. A value the user tunes along a range (stroke width,
+opacity) is offered as a small set of named steps in a `ChipGroup` (§3.4), not as a continuous
+track.
+
+- **Steps, not a range.** Pick three to four steps that look different from each other on
+  screen. More steps than that rarely change what the user sees.
+- **Name the step by what it does.** Use words for a quality (*Fine · Medium · Broad*) and
+  numbers only where the number is what the user reads (*40% · 60% · 80% · 100%*).
+- **Show the result.** Pair the group with a live preview of the value (e.g. a sample stroke)
+  so the choice can be judged without leaving the panel.
+- **Keyboard.** `ChipGroup` already gives Tab focus and Enter / Space to choose; no extra
+  wiring is needed.
+
+> **Gap → DS update.** If a surface ever needs a truly continuous value, add a `Slider`
+> primitive under `src/components/ui/` (Radix Slider) and document it here first: 1 px `rule`
+> track, `ink` fill for the chosen part, a square thumb (no radius), a mono value readout
+> beside it, arrow keys to step, and Home / End for the limits. Until then, use steps.
+>
+> **First use:** the ink-page tool settings (pen, pencil, highlighter width and opacity).
+
+---
+
 ## 5. Status & feedback
 
 The one place the system breaks its grayscale rule. Four roles — **error · warning · success ·
@@ -963,6 +987,30 @@ meaning.
 > as `--hl-yellow`, `--hl-pink`, `--hl-blue`, `--hl-green`, `--hl-ash` (mapped to `hl-*`
 > Tailwind colours). High-contrast themes override these for accessibility.
 
+**Dark theme (gap).** `[data-theme='dark']` does not override the `hl-*` tokens, so the dark
+theme paints the light pastel tints on a `#111111` page. Behind light (`--ink` `#f5f5f5`) text
+or ink, a pastel tint makes the text hard to read, and it glares on the dark ground. The
+highlighter tool on ink pages (§7.7) shows the problem most clearly, because it draws the tint
+under light ink.
+
+> **Gap → DS update (proposed, not yet in `src/index.css`).** Add `hl-*` overrides to the
+> `dark` block: deep, low-lightness tints that keep `--ink` text readable on top. Proposed
+> values, with the contrast of dark-theme `--ink` (`#f5f5f5`) on each:
+>
+> | Token | Proposed dark value | `--ink` on it |
+> |---|---|---|
+> | `--hl-yellow` | `#4a4318` | 9.1:1 |
+> | `--hl-pink` | `#4d2a34` | 11.4:1 |
+> | `--hl-blue` | `#1d3449` | 11.7:1 |
+> | `--hl-green` | `#23381e` | 11.6:1 |
+> | `--hl-ash` | `#3b2d4b` | 11.6:1 |
+>
+> Every value clears the 4.5:1 AA floor for normal text with room to spare. Like the light
+> tints (about 1.1:1 against white), these are tints, not borders: each sits about 1.5–1.9:1
+> against the dark page, enough to read as a highlight without competing with the text. Ship
+> them with a `contrast.test.ts` case that asserts `--ink` on each `hl-*` token is at least
+> 4.5:1 in `dark`.
+
 ---
 
 ### 7.5 Settings primitives
@@ -1011,6 +1059,52 @@ selections, and name flags. Not semantic, and never used for hierarchy, branding
 > **In this repo:** defined in [`src/index.css`](../src/index.css) as `--presence-1 …
 > --presence-5` across `:root`, `[data-theme='dark']`, and both `hc-*` blocks, mapped to the
 > `presence-1 … presence-5` Tailwind colours in `tailwind.config.ts`.
+
+---
+
+### 7.7 Pen ink colours (`--pen-1 … --pen-4`, proposed)
+
+> **Status: proposed, not yet in `src/index.css`.** Raised by the ink-page designs (a blank
+> handwriting page beside photo import in a notebook). Until these tokens land, ink pages
+> offer the default pen and pencil only.
+
+A small palette reserved for **handwritten strokes on notebook ink pages**. Like the
+highlight palette (§7.4) it colours user content, not chrome: never hierarchy, branding,
+status, or selection.
+
+| Tool | Default colour |
+|---|---|
+| Pen | `--ink` (flips with the theme) |
+| Pencil | `--ink-3` (graphite) |
+| Highlighter | `hl-*` (§7.4), see-through |
+
+Four extra pen hues sit beside the default. The proposed values reuse the presence hues per
+theme, so they are already contrast-checked against each ground:
+
+| Token | Hue | Light | Dark | HC light | HC dark |
+|---|---|---|---|---|---|
+| `--pen-1` | terracotta | `#a85c44` | `#d59680` | `#8f3f28` | `#ff9c7a` |
+| `--pen-2` | slate blue | `#566a8c` | `#93a6c6` | `#33507f` | `#7ab0ff` |
+| `--pen-3` | moss | `#5f7347` | `#9fb283` | `#3a5a24` | `#86d46a` |
+| `--pen-4` | plum | `#855074` | `#c294b0` | `#743c60` | `#e59ccb` |
+
+Contrast against `--paper`, by theme: light 4.9 / 5.5 / 5.2 / 6.2 : 1; dark 7.6 / 7.7 /
+8.2 / 7.3 : 1; hc-light 7.2 / 8.1 / 7.9 / 8.2 : 1; hc-dark 10.3 / 9.5 / 11.6 / 9.9 : 1.
+
+- **Why separate tokens.** Presence hues (§7.6) are reserved for collaboration. Sharing the
+  values is fine; sharing the tokens is not, because a remote caret must never look like
+  ink on the page.
+- **Storage.** A stroke stores the token name (`pen-2`, `ink`, `hl-yellow`), never a hex
+  value, so saved ink re-themes with light, dark, and high-contrast.
+- **Contrast.** Strokes are non-text graphical objects: **≥ 3:1** against `--paper` in
+  light/dark (WCAG SC 1.4.11) and **≥ 7:1** in the high-contrast themes. When the tokens
+  land, add them to `src/theme/contrast.test.ts` beside the presence hues.
+- **Swatches.** Pick from a square swatch row built on `ChipGroup` (one active, keyboard
+  from the primitive), each swatch labelled with its hue name for assistive technology.
+
+> **Gap → DS update.** Add `--pen-1 … --pen-4` to `src/index.css` across `:root`,
+> `[data-theme='dark']`, and both `hc-*` blocks, map them to `pen-1 … pen-4` Tailwind
+> colours in `tailwind.config.ts`, and extend `contrast.test.ts`.
 
 ---
 
