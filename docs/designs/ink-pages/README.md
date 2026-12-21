@@ -71,8 +71,8 @@ need are not in the guide yet, and are written up there as proposals:
   whose values copy the presence hues for each theme.
 - **Dark-theme highlight tints** (§7.4). The `hl-*` tokens only change in the
   high-contrast themes today.
-- **Stepped values** (§4.11). There is no `Slider` primitive, so width and opacity use
-  `ChipGroup` steps.
+- **A slider** (§4.11). Width is one smooth control on a track that tapers from thin to
+  thick, and there is no `Slider` primitive yet. Opacity keeps `ChipGroup` steps.
 
 ## Notes on the files
 

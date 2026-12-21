@@ -70,11 +70,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       </div>
     </div>
     <div>
-      <div class="eb" style="margin-bottom:8px">Width</div>
-      <div role="group" aria-label="Width" style="display:flex;gap:6px">
-        <button class="chip" aria-pressed="false">Fine</button>
-        <button class="chip on" aria-pressed="true">Medium</button>
-        <button class="chip" aria-pressed="false">Broad</button>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px"><span class="eb">Width</span><span class="mono" style="font-size:11px;color:var(--ink-2)">22 px</span></div>
+      <div role="slider" tabindex="0" aria-label="Width" aria-valuemin="8" aria-valuemax="36" aria-valuenow="22" aria-valuetext="22 pixels" style="height:28px;cursor:pointer">
+        <svg width="366" height="28" aria-hidden="true" style="display:block">
+          <path d="M.5 13 L365.5 3 L365.5 25 L.5 15 Z" fill="var(--paper)" stroke="var(--ink-3)" stroke-width="1"></path>
+          <path d="M.5 13 L183 8 L183 20 L.5 15 Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1"></path>
+          <rect x="177.5" y=".5" width="11" height="27" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"></rect>
+        </svg>
       </div>
     </div>
     <div>
@@ -86,7 +88,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <button class="chip" aria-pressed="false">100%</button>
       </div>
     </div>
-    <svg width="366" height="56" role="img" aria-label="Preview: yellow highlighter, medium, 80 percent, over handwriting" style="display:block;border:1px solid var(--rule)">
+    <svg width="366" height="56" role="img" aria-label="Preview: yellow highlighter, 22 pixels wide, 80 percent, over handwriting" style="display:block;border:1px solid var(--rule)">
       <path d="M12 29 L214 29" stroke="var(--hl-yellow)" stroke-opacity=".8" stroke-width="22" fill="none"></path>
       <text x="18" y="37" font-family="Caveat, cursive" font-size="26" fill="var(--ink)">explaining away</text>
     </svg>

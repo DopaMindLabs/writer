@@ -634,27 +634,42 @@ styling). Speaks epoch milliseconds at its boundary while the native control sho
 
 ---
 
-### 4.11 Stepped values (no `Slider`)
+### 4.11 `Slider` and stepped values (proposed)
 
-The system has **no slider primitive**. A value the user tunes along a range (stroke width,
-opacity) is offered as a small set of named steps in a `ChipGroup` (§3.4), not as a continuous
-track.
+> **Status: proposed, not yet in `src/components/ui/`.** Raised by the ink-page designs, where
+> stroke width is one smooth control.
 
-- **Steps, not a range.** Pick three to four steps that look different from each other on
-  screen. More steps than that rarely change what the user sees.
-- **Name the step by what it does.** Use words for a quality (*Fine · Medium · Broad*) and
-  numbers only where the number is what the user reads (*40% · 60% · 80% · 100%*).
-- **Show the result.** Pair the group with a live preview of the value (e.g. a sample stroke)
-  so the choice can be judged without leaving the panel.
-- **Keyboard.** `ChipGroup` already gives Tab focus and Enter / Space to choose; no extra
-  wiring is needed.
+A value the user tunes along a range takes one of two forms:
 
-> **Gap → DS update.** If a surface ever needs a truly continuous value, add a `Slider`
-> primitive under `src/components/ui/` (Radix Slider) and document it here first: 1 px `rule`
-> track, `ink` fill for the chosen part, a square thumb (no radius), a mono value readout
-> beside it, arrow keys to step, and Home / End for the limits. Until then, use steps.
+| Form | Use for | Example |
+|---|---|---|
+| `Slider` | A quality judged by eye, where any point in the range is useful | Stroke width |
+| Steps in a `ChipGroup` (§3.4) | Three to four values that look clearly different | Opacity: *40% · 60% · 80% · 100%* |
+
+**`Slider` with a tapered track (stroke width).** The track is a wedge, thin at the left and
+thick at the right, so its shape shows what dragging does. The taper is a shape and never a
+colour gradient.
+
+- **Track.** `paper` fill with a 1 px `ink-3` outline. `rule` is too faint to mark the edge of
+  a control. The part up to the thumb is solid `ink`.
+- **Thumb.** Upright rectangle, square corners, `paper` fill, 1 px `ink` border, no shadow.
+- **Readout.** The current value in mono, right-aligned on the label row (*22 px*).
+- **Limits.** Each tool sets its own minimum and maximum, and keeps its own last value.
+- **Pointer.** Drag the thumb, or press anywhere on the track to jump there, so dragging is
+  never the only way (WCAG SC 2.5.7). The hit area is at least 28 px high.
+- **Keyboard.** Arrow keys step by one, Page Up / Page Down by a larger step, Home / End go to
+  the limits.
+- **Assistive technology.** `role="slider"` with a name, the current value, both limits, and a
+  spoken value with its unit (*22 pixels*).
+
+Pair either form with a live preview of the result (e.g. a sample stroke) so the choice can be
+judged without leaving the panel.
+
+> **Gap → DS update.** Add `Slider` under `src/components/ui/`, built on Radix Slider through
+> `@/components/libs/primitives`, with a `.test.tsx` and a `.stories.tsx`. Radix Slider is not
+> a dependency yet.
 >
-> **First use:** the ink-page tool settings (pen, pencil, highlighter width and opacity).
+> **First use:** the ink-page tool settings (width for pen, pencil, and highlighter).
 
 ---
 

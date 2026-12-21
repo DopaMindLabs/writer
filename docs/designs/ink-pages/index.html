@@ -22,7 +22,7 @@ iframe{display:block;border:1px solid #e5e5e5;background:#ffffff}
 <p>Static design mockups, not app code. See README.md in this folder for the scope and the design-system gaps.</p>
 <ul>
 <li>Design system gap: pen ink colours. The guide has no tokens for ink you draw with. These boards use proposed --pen-1…--pen-4, copied from the presence hue values (already contrast-checked in all four themes). Now proposed in design-system.md §7.7.</li>
-<li>Also missing from the guide: a dark-theme highlight palette (hl-* tokens only change in high contrast), and a slider. Width and opacity use ChipGroup steps instead of a slider. Both are now proposed in design-system.md (§7.4 and §4.11).</li>
+<li>Also missing from the guide: a dark-theme highlight palette (hl-* tokens only change in high contrast), and a slider. Width is one smooth thin-to-thick control, so it needs a new Slider primitive. Opacity keeps ChipGroup steps. Both are now proposed in design-system.md (§7.4 and §4.11).</li>
 <li>Tablet: pen writes, one finger pans, pinch zooms. Two-finger tap undoes, three-finger tap redoes. A palm resting while the pen is down leaves no mark.</li>
 </ul>
 <section>
