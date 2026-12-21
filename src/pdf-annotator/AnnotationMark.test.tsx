@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { AnnotationMark } from './AnnotationMark';
-import type { AnnotatorAnnotation } from './core/types';
+import { AnnotationMark } from '@dopamindlabs/writer-pdf/annotations';
+import type { AnnotatorAnnotation } from '@dopamindlabs/writer-pdf/annotations';
 
 const annotation = (overrides: Partial<AnnotatorAnnotation> = {}): AnnotatorAnnotation => ({
   id: 'h1',

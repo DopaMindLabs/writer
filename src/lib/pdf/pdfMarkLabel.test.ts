@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import i18n from '@/i18n';
 import { getPdfMarkLabel, type MarkTranslate } from './pdfMarkLabel';
-import type { AnnotatorAnnotation } from '@/pdf-annotator/core/types';
+import type { AnnotatorAnnotation } from '@dopamindlabs/writer-pdf/annotations';
 
 const t: MarkTranslate = i18n.getFixedT('en', 'screens');
 

@@ -5,12 +5,12 @@ import { createRequire } from 'node:module';
 // references DOMMatrix and other browser globals at import time. Mock the adapter
 // seam (the one place react-pdf is imported) with a minimal pdfjs stub. Real
 // pdfjs is exercised only in the Stage C e2e specs.
-vi.mock('./pdfAdapter', () => ({
+vi.mock('react-pdf', () => ({
   pdfjs: { GlobalWorkerOptions: { workerSrc: '' } },
 }));
 
-import { pdfjs } from './pdfAdapter';
-import { ensurePdfWorker, PINNED_PDFJS_VERSION } from './pdfWorker';
+import { pdfjs } from '@dopamindlabs/writer-pdf/adapter';
+import { ensurePdfWorker, PINNED_PDFJS_VERSION } from '@dopamindlabs/writer-pdf/worker';
 
 beforeEach(() => {
   pdfjs.GlobalWorkerOptions.workerSrc = 'pdf.worker.mjs';

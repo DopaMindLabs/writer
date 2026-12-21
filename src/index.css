@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@source '../node_modules/@dopamindlabs/writer-pdf/lib';
 @config '../tailwind.config.ts';
 
 :root {

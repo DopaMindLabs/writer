@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useRef, useEffect, useState } from 'react';
-import { SelectionStrip } from './SelectionStrip';
-import type { StripColor, SelectionStripLabels } from './stripLabels';
-import type { SelectionCapture } from './core/types';
+import { SelectionStrip } from '@dopamindlabs/writer-pdf/annotations';
+import type { StripColor, SelectionStripLabels } from '@dopamindlabs/writer-pdf/annotations';
+import type { SelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 
 const COLORS: StripColor[] = [
   { id: 'yellow', swatchClassName: 'bg-hl-yellow', label: 'Yellow' },

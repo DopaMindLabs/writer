@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-vi.mock('@/lib/pdf/pdfAdapter', async () => {
+vi.mock('react-pdf', async () => {
   const React = await import('react');
   return {
     pdfjs: {
@@ -33,7 +33,7 @@ import { db } from '@/db/db';
 import { PDF_MIME } from '@/data/media';
 import { useUI, type PdfReaderPref } from '@/store/ui';
 import type { MediaItem } from '@/db/schema';
-import type { PdfViewport } from '@/components/pdf/PdfViewer/usePdfViewport';
+import type { PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import { PdfReaderSurface } from './PdfReaderSurface';
 
 const item: MediaItem = {

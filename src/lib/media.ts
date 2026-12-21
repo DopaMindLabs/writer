@@ -7,7 +7,7 @@ import { newId } from '@/lib/ids';
 import { invariant } from '@/lib/invariant';
 import type { MediaItem } from '@/db/schema';
 import { PDF_MIME, MAX_PDF_BYTES, isPdfMime } from '@/data/media';
-import { sniffPdfMagic, countPdfPages } from '@/lib/pdf/pdfBytes';
+import { sniffPdfMagic, countPdfPages } from '@dopamindlabs/writer-pdf/bytes';
 
 /**
  * Why a PDF was rejected. Reason codes only — user-facing copy lives in i18n so

@@ -4,7 +4,7 @@ import { renderWithProviders, screen } from '@/test/test-utils';
 import { PDF_MIME } from '@/data/media';
 import { useUI } from '@/store/ui';
 import type { MediaItem } from '@/db/schema';
-import type { PdfViewport } from '@/components/pdf/PdfViewer/usePdfViewport';
+import type { PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import { MediaReaderTopbar } from './MediaReaderTopbar';
 
 const item: MediaItem = {

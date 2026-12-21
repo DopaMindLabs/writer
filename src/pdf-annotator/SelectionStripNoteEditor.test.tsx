@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { SelectionStripNoteEditor } from './SelectionStripNoteEditor';
+import { SelectionStripNoteEditor } from '@dopamindlabs/writer-pdf/annotations';
 
 const base = {
   colorSwatchClassName: 'bg-hl-yellow',

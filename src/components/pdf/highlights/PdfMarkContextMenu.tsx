@@ -5,7 +5,7 @@ import { ContextMenu, ContextMenuTrigger, ContextMenuContent } from '@/component
 import { useDeferredMenuAction } from '@/components/chrome/useDeferredMenuAction';
 import { PdfMarkMenuContent } from './PdfMarkMenuContent';
 import { PdfMarkNoteEditor } from './PdfMarkNoteEditor';
-import { swatchRecipe, type StripColor } from '@/pdf-annotator';
+import { swatchRecipe, type StripColor } from '@dopamindlabs/writer-pdf/annotations';
 import { HL_COLORS, type HighlightColor } from '@/theme/tokens';
 import { markIdAtPoint } from '@/lib/pdf/markHitTest';
 import type { PdfAnnotation } from '@/db/schema';

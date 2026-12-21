@@ -3,7 +3,7 @@ import type { DocStatus } from '@/lib/docInspector/status';
 import type { EditorFont, EditorSize } from '@/lib/editorTypography';
 import type { ReplicatedEntityMetadata } from 'writer-sync/core';
 import type { Notebook, NotebookAsset, NotebookPage } from 'writer-notebook/core';
-import type { PdfRect } from '@/pdf-annotator/core/types';
+import type { PdfRect } from '@dopamindlabs/writer-pdf/annotations';
 
 /**
  * Every synced content row carries {@link ReplicatedEntityMetadata}: a

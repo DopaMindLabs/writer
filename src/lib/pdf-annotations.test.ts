@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { db } from '@/db/db';
-import type { PdfSelectionCapture } from '@/pdf-annotator/core/types';
+import type { PdfSelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 import {
   addPdfHighlight,
   listPdfAnnotations,
