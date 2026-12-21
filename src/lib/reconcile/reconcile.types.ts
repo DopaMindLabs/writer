@@ -26,9 +26,9 @@ export interface ReconcileMountOptions {
    * Whether to mint the pre-sync safety revision when the losing CRDT holds
    * nothing the row does not already have.
    *
-   * `keep` (the default) always mints it. `skip` mints one only for genuine
-   * unsaved work — a snapshot that differs from the baseline, or a baseline too
-   * damaged to prove anything. A body arriving from a paired device lands on
+   * `keep` (the default) always mints it. `skip` omits it only for unchanged
+   * seeds and accepted remote bodies. Local autosaves, unsaved work and
+   * unprovable snapshots still need protection. A peer's body lands on
    * every pause in the other person's typing, and `revisions` replicates, so a
    * revision per hop would fill every device's history with copies of a
    * document nobody had edited.

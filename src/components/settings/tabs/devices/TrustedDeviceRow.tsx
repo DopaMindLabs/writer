@@ -16,7 +16,7 @@ export interface TrustedDeviceRowProps {
   /** Absent when this page has had no link to the device — the usual case. */
   linkState?: DeviceLinkState;
   /** Start a fresh pairing exchange. Absent where nothing can offer one. */
-  onReconnect?: () => void;
+  onReconnect?: (deviceId: string) => void;
 }
 
 /**

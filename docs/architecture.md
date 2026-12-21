@@ -11,7 +11,13 @@
 
 The web entry (`src/main.tsx`) supplies service worker registration and uses
 the default Writer Sync configuration. The [macOS application](../desktop/README.md)
-builds from `desktop/ui/main.tsx` with an empty provider list. It owns its
+builds from `desktop/ui/main.tsx` with the WebRTC provider alone. Home and
+Settings can offer pairing without creating a peer connection. The pairing
+dialogue starts the exchange and the scanner requests the camera separately.
+`desktop/deviceSync.mjs` supplies the build decision to Vite and the macOS
+permission manifest. Setting `WRITER_MAC_DEVICE_SYNC=0` removes both the
+provider and its camera and local network usage descriptions. Both Mac
+variants use the same local origin and storage. The Mac app owns its
 Tauri window, embedded assets and permissions. Shared modules import neither
 application entry.
 
@@ -192,6 +198,14 @@ After each transition out of the `pulling` sync phase, `startCloudReconciler` ru
    pending edits, the divergence was lag, not a remote pull — leave the editor untouched.
 5. **Genuine divergence** → write a `'pre-sync'` revision of the local (losing) side, then
    call `EditorHandle.restoreBody` (mounted) or reseed (unmounted).
+
+Peer sync also uses the local document baseline in `meta`. An editor save marks
+that baseline with `docBodyEditedHere` in the same transaction. The mark survives
+reopening the document. When a different peer snapshot wins, a changed local
+draft is saved to Version History as `pre-sync`, even if it already autosaved.
+Accepting a peer body replaces the baseline and clears the mark. An unchanged
+autosave echo creates no new operation. Neither the marker nor `docUpdates`
+leaves the device.
 
 Lossless CRDT-level merge across devices is a recorded open decision for a future stage.
 

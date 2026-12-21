@@ -105,6 +105,22 @@ describe('DeviceSyncTab', () => {
     ).toBeInTheDocument();
   });
 
+  it('lets the keyboard user cancel a reconnect and keep the original trust record', async () => {
+    await seedDevice();
+    const user = userEvent.setup();
+    renderWithProviders(<DeviceSyncTab />);
+    const reconnect = await screen.findByTestId(`trusted-device-reconnect-${DEVICE}`);
+    reconnect.focus();
+    await user.keyboard('{Enter}');
+    expect(await screen.findByRole('dialog')).toBeVisible();
+    await user.keyboard('{Escape}');
+    await waitFor(() => { expect(screen.queryByRole('dialog')).toBeNull(); });
+    expect(reconnect).toBeVisible();
+    expect(await db.trustedDevices.get(DEVICE)).toMatchObject({
+      status: TrustedDeviceStatus.Active, displayName: 'Phone',
+    });
+  });
+
   it('records a removal in the registry rather than forgetting the device', async () => {
     const user = userEvent.setup();
     await seedDevice();

@@ -31,6 +31,32 @@ const paste = async (symbol: string): Promise<void> => {
 };
 
 describe('PairingCodeScanner', () => {
+  it('accepts a complete copied reply in one paste without changing the order of its content', async () => {
+    const text = spanning('a', 2) + 'b';
+    const onPayload = vi.fn<(payload: string) => void>();
+    renderWithProviders(<PairingCodeScanner onPayload={onPayload} />);
+    await paste(symbolsFor(text).join(' '));
+    expect(onPayload).toHaveBeenCalledExactlyOnceWith(text);
+  });
+
+  it('rejects invalid batches atomically and keeps the original scan', async () => {
+    const text = spanning('a', 3);
+    const [one, two, three] = symbolsFor(text);
+    const other = symbolsFor(text, 'YW5vdGhlci1zZXNzaW9u');
+    const onPayload = vi.fn<(payload: string) => void>();
+    renderWithProviders(<PairingCodeScanner onPayload={onPayload} />);
+    await paste(one);
+    for (const invalid of [[one, two], [one, two, two], [one, two, other[2]], other]) {
+      await paste(invalid.join(' '));
+      expect(screen.getByRole('alert')).toBeVisible();
+      expect(screen.getByTestId('pairing-scan-progress')).toHaveTextContent('Read 1 of 3');
+      expect(onPayload).not.toHaveBeenCalled();
+    }
+    await paste(two);
+    await paste(three);
+    expect(onPayload).toHaveBeenCalledExactlyOnceWith(text);
+  });
+
   it('accepts a new session after a completed scan', async () => {
     const onPayload = vi.fn<(payload: string) => void>();
     renderWithProviders(<PairingCodeScanner onPayload={onPayload} />);

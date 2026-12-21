@@ -25,18 +25,32 @@ export interface PairingOfferScanProps {
 
 export const PairingOfferScan = ({ exchange, onShowCode, scanner }: PairingOfferScanProps) => {
   const { t } = useTranslation('screens');
+  const scanOnly = exchange.phase === 'scan-only';
 
   return (
     <div className="flex flex-col gap-4" data-testid="pairing-offer-scanning">
+      {scanOnly && (
+        <StatusGlyph kind="info" mono={false} role="status" data-testid="pairing-scan-instead">
+          {t('settings.pairing.offerStep.scanInstead')}
+        </StatusGlyph>
+      )}
       {exchange.ownCodeScanned && (
         <StatusGlyph kind="error" role="alert" data-testid="pairing-own-code">
           {t('settings.pairing.offerStep.ownCode')}
         </StatusGlyph>
       )}
-      <PairingCodeScanner onPayload={exchange.submitPayload} scanner={scanner} />
-      <Button kind="secondary" data-testid="pairing-show-code" onClick={onShowCode}>
-        {t('settings.pairing.offerStep.showAction')}
-      </Button>
+      {exchange.phase === 'creating' ? (
+        <StatusGlyph kind="info" role="status">
+          {t('settings.pairing.scan.preparing')}
+        </StatusGlyph>
+      ) : (
+        <PairingCodeScanner onPayload={exchange.submitPayload} scanner={scanner} />
+      )}
+      {!scanOnly && (
+        <Button kind="secondary" data-testid="pairing-show-code" onClick={onShowCode}>
+          {t('settings.pairing.offerStep.showAction')}
+        </Button>
+      )}
     </div>
   );
 };

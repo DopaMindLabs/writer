@@ -625,19 +625,32 @@
     },
     "pairing": {
       "title": "Pair another device",
-      "subtitle": "One device shows a code; the other scans it. Start on either.",
+      "subtitle": "Keep both awake on the same private Wi-Fi.",
       "qrLabel": {
         "offer": "Pairing code from this device",
         "answer": "Reply code from this device"
       },
       "payloadLabel": "Or copy this text to the other device",
+      "symbolLabel": "Text for this symbol",
+      "copyReply": "Copy reply",
+      "copySuccess": "Reply copied. Paste it on your other device.",
+      "copyBlocked": "Couldn’t copy automatically. Copy the text for each symbol or scan the code.",
       "tooLarge": "This pairing code is too large to display. Cancel and try again.",
       "symbolPosition": "Symbol {{index}} of {{total}}",
       "previousSymbol": "Previous",
       "nextSymbol": "Next",
       "creating": "Preparing this device's code…",
       "failed": "This device could not prepare a pairing code. Close this and try again.",
-      "expired": "That code has expired. Close this on both devices and start again — a fresh code only takes a moment.",
+      "expiresIn": "Expires in {{time}}",
+      "expired": "That code has expired. Start again on both devices with a fresh code.",
+      "retry": "Try again",
+      "cancel": "Cancel pairing",
+      "connecting": "Connecting over the local network… Keep both devices awake.",
+      "waiting": "Waiting for your other device. Confirm these digits there too and keep both screens open.",
+      "verifying": "Checking that both devices share the same encryption key…",
+      "connectivity": "Couldn’t connect. Check that both devices are on the same private Wi-Fi and allow local network access. Choose Try again on both. If one camera is available, use it in Writer to scan the first code.",
+      "interrupted": "The connection was interrupted before pairing finished. Keep both devices awake and start again on both screens.",
+      "reconnectMismatch": "Couldn’t reconnect to the selected device. Check that you chose the right device and that it is still paired. If you reset it, start a new pairing instead.",
       "keyConfirmationFailed": "Pairing stopped because the devices could not confirm the same encryption key. Each device has kept its writing. Check the connection and try again. Back up both devices before changing encryption settings.",
       "keyMismatch": "This device could not verify the other one: it is a device you have paired with before, but it proved a different identity. Do not pair it again — remove it from the device list, and if you did not expect this, be careful about what network you are on.",
       "openLabel": "Pair another device",
@@ -650,6 +663,7 @@
       },
       "scan": {
         "title": "Read the code from your other device",
+        "preparing": "Preparing the scanner…",
         "cameraLabel": "Point your camera at the code",
         "cameraStartLabel": "Use the camera",
         "cameraStopLabel": "Stop the camera",
@@ -676,23 +690,24 @@
       },
       "complete": {
         "title": "Devices paired",
-        "body": "This device and your other device now trust each other."
+        "body": "Keep both screens open while your writing syncs. Check Device sync for the connection status."
       },
       "startStep": {
-        "body": "One device shows a code and the other scans it. Choose what this device does first.",
+        "body": "One device shows a code and the other reads it. For an iPhone and Mac, show the code on the Mac and use the camera in Writer on the iPhone.",
         "showAction": "Show a code to start pairing",
         "scanAction": "Scan the code on your other device"
       },
       "offerStep": {
-        "body": "On your other device, open Pair another device, then scan this code.",
-        "scanAction": "It's been scanned — scan the reply",
+        "body": "Scan this code in Writer on your other device. Then scan or paste its reply here.",
+        "scanInstead": "This device couldn’t prepare a code. Show a code on the other device and scan it here, or check local network access and try again.",
+        "scanAction": "Scan or paste the reply",
         "showAction": "Show my code again",
         "ownCode": "That is this device's own code. Scan the one showing on your other device."
       },
       "replyStep": {
-        "body": "Nearly there. Scan this reply with the device you started on.",
+        "body": "Scan or paste this reply on your other device. Only copy it if you trust every device sharing your clipboard.",
         "revealAction": "Reveal the code for your other device",
-        "done": "They have scanned it",
+        "done": "Continue to the six digits",
         "showAction": "Show the code again"
       }
     },
@@ -708,6 +723,7 @@
         "neverConnected": "not connected since pairing",
         "remove": "Remove",
       "linkConnected": "Connected",
+      "linkSyncing": "Syncing…",
       "linkConnecting": "Connecting",
       "linkDropped": "Disconnected",
       "linkIdle": "Not connected",

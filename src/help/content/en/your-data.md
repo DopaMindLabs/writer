@@ -3,23 +3,22 @@
 Your writing starts on this device and you can work offline. In the web app,
 each browser profile has its own library.
 
-The Mac desktop prototype has a separate local library. Opening the same
-project name in the browser does not connect the two copies. Keep a backup
-outside the app. The sync options below apply to the web app.
+The Mac app has a separate local library. To share writing with iPhone
+Safari, use [Device sync](pairing-devices) on both devices. Pairing can
+sync your whole library. Keep a backup outside the app.
 
 ## At a glance
 
-- Your work lives in **your browser** — private by default, tied to this device.
+- Your work lives in **your browser profile or Mac app** and starts private.
 - **Export** prose and citations to take your work with you.
-- **Back up** regularly; clearing site data erases your work.
+- **Back up** regularly. Clearing site data erases your browser library.
 - Optionally **sync** a space to a local folder.
-- Pair another device for direct local-network sync, or enable encrypted cloud sync.
+- Pair another device for direct local sync. The web app also offers encrypted cloud sync.
 
 ## What local-first means
 
-- Documents, spaces, notes, and citations live in your browser's local storage.
-- Local storage works from first use. Sync remains optional, and locally stored
-  data stays tied to this browser on this device.
+- Documents, spaces, notes and citations live in local storage on your device.
+- Local storage works from first use. Sync remains optional.
 - Clearing your browser's site data will remove your work, so keep backups.
 
 ## Exporting
@@ -66,7 +65,7 @@ anything; this is also the way to move a space between devices.
   interval, and run a sync on demand.
 - Use [Device sync](pairing-devices) to connect two devices directly on the same
   local network.
-- Use [Cloud sync](cloud-sync) for encrypted account-based sync across devices.
+- In the web app, use [Cloud sync](cloud-sync) for encrypted account-based sync across devices.
 - The home screen shows a status chip: a warning while sync and backups are
   not enabled, switching to **folder sync on** once a sync folder is
   connected.

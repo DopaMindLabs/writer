@@ -69,6 +69,8 @@ export enum PairingErrorCode {
   /** The paired devices could not confirm one shared root and epoch. */
   KeyConfirmationFailed = 'key-confirmation-failed',
   LocalConnectivity = 'local-connectivity',
+  Interrupted = 'interrupted',
+  ReconnectMismatch = 'reconnect-mismatch',
   InvalidState = 'invalid-state',
   Cancelled = 'cancelled',
 }

@@ -3,7 +3,6 @@ import {
   retentionCutoff,
   startCatchUpSession,
   type CatchUpPorts,
-  type CatchUpSession,
 } from 'writer-sync/operations';
 import { createTrustedFrameVerifier, sameIdentityKey } from 'writer-sync/crypto';
 import { PairingError, PairingErrorCode } from 'writer-sync/pairing';
@@ -26,9 +25,9 @@ import {
   runRootSecretHandover,
   type RootHandoverOutcome,
   type SecretHandoverSession,
-  type RunningRootSecretHandover,
 } from './rootSecretHandover';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
+import { peerLinkStatus } from './peerLinkStatus';
 import { peerSessions } from './peerSessionRegistry';
 import { getJournalRetentionDaysFor } from './journalRetentionPreference';
 import { currentPrincipal } from './writerEntityMetadata';
@@ -73,12 +72,9 @@ export interface AdoptedPeer {
    * so the identity pairing authenticated has to be carried in.
    */
   deviceId: DeviceId;
-  /**
-   * What the root secret can be sealed with, and opened by, for this session.
-   * Absent when a session is adopted without a fresh pairing behind it — a
-   * reconnection between devices that already trust each other never sends a
-   * root twice (`docs/pairing-protocol.md` §12).
-   */
+  /** A reconnect must prove this active identity and the existing shared key. */
+  expectedDeviceId?: DeviceId;
+  /** Present for every exchange confirmed in the pairing dialog. */
   secretHandover?: SecretHandoverSession;
   /** A fresh pairing succeeds only after the registry write commits. */
   onTrustSettled?: (trusted: boolean, failure?: PairingError) => void;
@@ -148,9 +144,10 @@ const catchUpPorts = ({
   // New frames are journalled, not applied: the shared sweep is what applies
   // them, and it is what makes double delivery harmless.
   onFramesJournalled: () => {
+    const finish = peerLinkStatus.beginSync(peer.deviceId);
     void sweepUnappliedFrames(db).catch((error: unknown) => {
       appLogger.warn('materialising peer frames failed', error);
-    });
+    }).finally(finish);
   },
   onRejectedFrame: (frame, reason) => {
     appLogger.warn('refused a frame from a peer', {
@@ -176,43 +173,45 @@ const catchUpPorts = ({
 });
 
 /** Runs `listener` once the channel reaches its writable state. */
-const whenOpen = (channel: DataChannelLike, run: () => void): void => {
-  if (channel.readyState === 'open') {
-    run();
-    return;
-  }
+const whenOpen = (channel: DataChannelLike, run: () => void): (() => void) => {
+  const remove = (): void => { channel.removeEventListener('open', onOpen); };
   const onOpen = (): void => {
-    channel.removeEventListener('open', onOpen);
+    remove();
     run();
   };
-  channel.addEventListener('open', onOpen);
+  if (channel.readyState === 'open') run();
+  else channel.addEventListener('open', onOpen);
+  return remove;
 };
 
-/** Runs `listener` for the first available channel, including one already open. */
+/** Watch one control channel, including one created before confirmation. */
 const openChannelOnce = (
   session: PeerSession,
   listener: (channel: DataChannelLike) => void,
-): void => {
+): (() => void) => {
+  let removeOpen: () => void = () => undefined;
   const deliver = (channel: DataChannelLike): void => {
-    whenOpen(channel, () => {
-      listener(channel);
-    });
+    removeOpen = whenOpen(channel, () => { listener(channel); });
   };
   const existing = session.channel();
   if (existing !== null) {
     deliver(existing);
-    return;
+    return removeOpen;
   }
   const unsubscribe = session.onChannel((channel) => {
     unsubscribe();
     deliver(channel);
   });
+  return () => {
+    unsubscribe();
+    removeOpen();
+  };
 };
 
 interface PairingPhaseOptions {
   channel: DataChannelLike;
   handover: SecretHandoverSession;
-  track: (running: RunningRootSecretHandover) => void;
+  signal: AbortSignal;
   /** The root secret crossed. Nothing before this point may be relied upon. */
   onHandedOver: (channel: DataChannelLike) => void;
   /** It ended any other way — expired, timed out, cancelled or failed. */
@@ -226,7 +225,7 @@ interface PairingPhaseOptions {
 const runPairingPhase = ({
   channel,
   handover,
-  track,
+  signal,
   onHandedOver,
   onAborted,
 }: PairingPhaseOptions): void => {
@@ -236,43 +235,50 @@ const runPairingPhase = ({
       appLogger.warn('a peer sent more than the pairing channel holds', { protocol });
     },
   });
-  track(
-    runRootSecretHandover({
-      channel: rootTransfer,
-      session: handover,
-      onCompleted: () => {
-        onHandedOver(catchUp);
-      },
-      // Everything else ends the pairing. This device once carried on past the
-      // deadline regardless, on the grounds that syncing what both ends can
-      // already read beats syncing nothing — defensible while trust was
-      // recorded up front, and not now: it would vouch for a device on the
-      // strength of a conversation that never reached an end.
-      onAborted,
-    }),
-  );
+  const running = runRootSecretHandover({
+    channel: rootTransfer,
+    session: handover,
+    onCompleted: () => {
+      signal.removeEventListener('abort', running.stop);
+      onHandedOver(catchUp);
+    },
+    onAborted,
+  });
+  if (!signal.aborted) signal.addEventListener('abort', running.stop, { once: true });
 };
 
-/** Rejects a changed identity key before root-secret transfer begins. */
-const refuseSubstitutedIdentity = async (options: {
-  registry: TrustedDeviceRegistry;
-  deviceId: DeviceId;
-  publicIdentityJwk: JsonWebKey;
-}): Promise<void> => {
-  const existing = await options.registry.find(options.deviceId);
-  if (existing === null) return;
-  if (sameIdentityKey(existing.publicIdentityJwk, options.publicIdentityJwk)) return;
-  throw new PairingError(
-    PairingErrorCode.TrustedKeyMismatch,
-    'the stored identity for this device does not match the key it presented',
-  );
+const requireReconnect = async (runtime: PeerRuntime, peer: AdoptedPeer, commit: boolean): Promise<void> => {
+  const principal = await currentPrincipal();
+  const matches = await runtime.db.transaction('rw', runtime.db.trustedDevices, async () => {
+    const known = await runtime.registry.find(peer.deviceId);
+    if (known?.status !== TrustedDeviceStatus.Active || known.principalId !== principal) return false;
+    const remote = peer.secretHandover?.peer;
+    if (!remote || remote.deviceId !== peer.expectedDeviceId || peer.deviceId !== remote.deviceId) return false;
+    if (!sameIdentityKey(known.publicIdentityJwk, remote.publicIdentityJwk)) return false;
+    if (!deviceKeyProvider.current() || !runtime.sessions.has(peer.session)) return false;
+    if (commit) await runtime.db.trustedDevices.update(peer.deviceId, { lastSessionAt: Date.now() });
+    return true;
+  });
+  if (!matches) throw new PairingError(PairingErrorCode.ReconnectMismatch);
+};
+
+/** Reject a changed identity before sending any key material. */
+const verifyIdentity = async (runtime: PeerRuntime, peer: AdoptedPeer): Promise<void> => {
+  if (peer.expectedDeviceId !== undefined) return requireReconnect(runtime, peer, false);
+  const existing = await runtime.registry.find(peer.deviceId);
+  const remote = peer.secretHandover?.peer;
+  if (existing && remote && !sameIdentityKey(existing.publicIdentityJwk, remote.publicIdentityJwk)) {
+    throw new PairingError(PairingErrorCode.TrustedKeyMismatch);
+  }
 };
 
 /** Persists the authenticated peer after root transfer, reactivating known identities. */
 const commitTrust = async (
-  registry: TrustedDeviceRegistry,
+  runtime: PeerRuntime,
   peer: AdoptedPeer,
 ): Promise<void> => {
+  if (peer.expectedDeviceId !== undefined) return requireReconnect(runtime, peer, true);
+  const { registry } = runtime;
   const { secretHandover } = peer;
   if (secretHandover === undefined) return;
   const now = Date.now();
@@ -333,31 +339,39 @@ interface PeerRuntime {
   db: LoremDB;
   registry: TrustedDeviceRegistry;
   retentionDays: () => number;
-  sessions: Set<PeerSession>;
-  exchanges: Set<CatchUpSession>;
-  transfers: Set<RunningRootSecretHandover>;
+  sessions: Map<PeerSession, AbortController>;
 }
 
 const exchangeOverFor =
   (runtime: PeerRuntime, peer: AdoptedPeer) =>
   (channel: DataChannelLike, live = false): void => {
-    const { db, registry, retentionDays, exchanges } = runtime;
-    exchanges.add(
-      startCatchUpSession({
-        receiveOnly: live,
-        transport: createWebRtcTransport(channel),
-        ports: catchUpPorts({ db, peer, registry, retentionDays }),
-        onError: (error: unknown) => {
-          appLogger.warn('peer catch-up failed', error);
-        },
-      }),
-    );
+    const { db, registry, retentionDays } = runtime;
+    const lifetime = runtime.sessions.get(peer.session);
+    if (!lifetime) return;
+    const exchange = startCatchUpSession({
+      receiveOnly: live,
+      transport: createWebRtcTransport(channel),
+      ports: catchUpPorts({ db, peer, registry, retentionDays }),
+      onError: (error: unknown) => {
+        appLogger.warn('peer catch-up failed', error);
+      },
+    });
+    if (!live) void exchange.opened.finally(peerLinkStatus.beginSync(peer.deviceId));
+    const stop = (): void => {
+      lifetime.signal.removeEventListener('abort', stop);
+      channel.removeEventListener('close', stop);
+      exchange.stop();
+    };
+    lifetime.signal.addEventListener('abort', stop);
+    channel.addEventListener('close', stop);
   };
 
-/** Let a pairing go without a trace, because it left none to clear up. */
 const discard = (runtime: PeerRuntime, peer: AdoptedPeer, failure?: unknown): void => {
-  peer.onTrustSettled?.(false, failure instanceof PairingError ? failure : undefined);
+  const lifetime = runtime.sessions.get(peer.session);
+  if (!lifetime) return;
   runtime.sessions.delete(peer.session);
+  lifetime.abort();
+  peer.onTrustSettled?.(false, failure instanceof PairingError ? failure : undefined);
   peerSessions.remove(peer.session);
   peer.session.close();
 };
@@ -368,78 +382,131 @@ const discard = (runtime: PeerRuntime, peer: AdoptedPeer, failure?: unknown): vo
  */
 const beginTrustedPhase = (
   runtime: PeerRuntime,
-  peer: AdoptedPeer,
+  { session, deviceId }: AdoptedPeer,
 ): ((channel: DataChannelLike) => void) => {
+  // Sync must never retain the exchange's private key or dialog callbacks.
+  const peer = { session, deviceId };
   const exchangeOver = exchangeOverFor(runtime, peer);
   peerSessions.add({ session: peer.session, deviceId: peer.deviceId });
   listenForScopeChannels(peer, exchangeOver);
   return exchangeOver;
 };
 
-/** The root crossed: commit, then sync. A commit that fails syncs nothing. */
 const onHandedOver = async (
   runtime: PeerRuntime,
   peer: AdoptedPeer,
   channel: DataChannelLike,
 ): Promise<void> => {
+  const lifetime = runtime.sessions.get(peer.session);
+  if (!lifetime) return;
+  const { signal } = lifetime;
+  const interrupt = (): void => {
+    discard(runtime, peer, new PairingError(PairingErrorCode.Interrupted));
+  };
+  signal.addEventListener('abort', interrupt, { once: true });
   try {
-    await commitTrust(runtime.registry, peer);
+    await commitTrust(runtime, peer);
   } catch (error) {
-    // Syncing without the record would refuse every frame it drew, one at a
-    // time, over a connection that looked healthy.
-    appLogger.warn('recording a paired device failed', error);
-    discard(runtime, peer);
+    if (signal.aborted) return;
+    appLogger.warn('recording a paired device failed', {
+      code: error instanceof PairingError ? error.code : 'storage',
+    });
+    discard(runtime, peer, error);
     return;
+  } finally {
+    signal.removeEventListener('abort', interrupt);
   }
-  if (!runtime.sessions.has(peer.session)) return;
+  if (signal.aborted) return;
   peer.onTrustSettled?.(true);
   beginTrustedPhase(runtime, peer)(channel);
 };
 
-const adoptPeer = async (runtime: PeerRuntime, peer: AdoptedPeer): Promise<void> => {
-  const { sessions, registry, transfers } = runtime;
-  if (sessions.has(peer.session)) return;
-  sessions.add(peer.session);
-  const { secretHandover } = peer;
-  // No key material behind it: a reconnection between devices that already
-  // trust each other, with nothing to commit and nothing to wait for.
-  if (secretHandover === undefined) {
-    openChannelOnce(peer.session, beginTrustedPhase(runtime, peer));
+const CHANNEL_TIMEOUT_MS = 30_000;
+
+const abortReason = (outcome: RootHandoverOutcome): unknown => {
+  if (outcome.status === 'failed') return outcome.error;
+  if (outcome.status === 'timed-out') return new PairingError(PairingErrorCode.Interrupted);
+  return undefined;
+};
+
+const waitForControl = (
+  runtime: PeerRuntime,
+  peer: AdoptedPeer,
+  signal: AbortSignal,
+): void => {
+  const handover = peer.secretHandover;
+  if (!handover) return;
+  const expiresAt = handover.peer.expiresAt;
+  const deadline = Math.min(Date.now() + CHANNEL_TIMEOUT_MS, expiresAt);
+  const timeout = (): void => {
+    if (Date.now() >= expiresAt) {
+      handover.onExpired?.();
+      discard(runtime, peer);
+    } else {
+      discard(runtime, peer, new PairingError(PairingErrorCode.LocalConnectivity));
+    }
+  };
+  if (Date.now() >= deadline) {
+    timeout();
     return;
   }
-  try {
-    await refuseSubstitutedIdentity({
-      registry,
-      deviceId: peer.deviceId,
-      publicIdentityJwk: secretHandover.peer.publicIdentityJwk,
-    });
-  } catch (error) {
-    discard(runtime, peer);
-    throw error;
-  }
-  const waiting = setTimeout(() => {
-    if (!sessions.has(peer.session)) return;
-    secretHandover.onExpired?.();
-    discard(runtime, peer);
-  }, Math.max(0, secretHandover.peer.expiresAt - Date.now()));
-  openChannelOnce(peer.session, (channel) => {
-    clearTimeout(waiting);
-    if (!sessions.has(peer.session)) return;
+  const timer = setTimeout(timeout, deadline - Date.now());
+  const cancel = (): void => {
+    clearTimeout(timer);
+    unsubscribe();
+    discard(runtime, peer, new PairingError(PairingErrorCode.Cancelled));
+  };
+  // An existing channel can open synchronously and remove this listener immediately.
+  signal.addEventListener('abort', cancel, { once: true });
+  const unsubscribe = openChannelOnce(peer.session, (channel) => {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', cancel);
+    if (signal.aborted) return;
+    if (Date.now() >= deadline) {
+      timeout();
+      return;
+    }
+    handover.onChannelOpen?.();
     runPairingPhase({
-      channel,
-      handover: secretHandover,
-      track: (running) => transfers.add(running),
-      onHandedOver: (catchUp) => {
-        void onHandedOver(runtime, peer, catchUp);
-      },
+      channel, signal,
+      handover: { ...handover, reconnecting: peer.expectedDeviceId !== undefined },
+      onHandedOver: (catchUp) => { void onHandedOver(runtime, peer, catchUp); },
       onAborted: (outcome) => {
-        appLogger.warn('a pairing ended without the root moving', {
-          status: outcome.status,
-        });
-        discard(runtime, peer, outcome.status === 'failed' ? outcome.error : undefined);
+        appLogger.warn('a pairing ended without the root moving', { status: outcome.status });
+        discard(runtime, peer, abortReason(outcome));
       },
     });
   });
+};
+
+const watchSession = (runtime: PeerRuntime, session: PeerSession): AbortController => {
+  const lifetime = new AbortController();
+  runtime.sessions.set(session, lifetime);
+  const unsubscribe = session.onLinkStateChange((state) => {
+    if (state !== 'closed') return;
+    lifetime.abort();
+    runtime.sessions.delete(session);
+  });
+  lifetime.signal.addEventListener('abort', unsubscribe, { once: true });
+  return lifetime;
+};
+
+const adoptPeer = async (runtime: PeerRuntime, peer: AdoptedPeer): Promise<void> => {
+  if (runtime.sessions.has(peer.session)) return;
+  const { signal } = watchSession(runtime, peer.session);
+  if (peer.secretHandover === undefined && peer.expectedDeviceId === undefined) {
+    const cancel = openChannelOnce(peer.session, beginTrustedPhase(runtime, peer));
+    signal.addEventListener('abort', cancel, { once: true });
+    return;
+  }
+  try {
+    await verifyIdentity(runtime, peer);
+    if (signal.aborted) throw new PairingError(PairingErrorCode.Interrupted);
+    waitForControl(runtime, peer, signal);
+  } catch (error) {
+    discard(runtime, peer, error);
+    throw error;
+  }
 };
 
 export const createPeerCatchUp = (db: LoremDB): PeerCatchUp => {
@@ -447,24 +514,18 @@ export const createPeerCatchUp = (db: LoremDB): PeerCatchUp => {
     db,
     registry: createTrustedDeviceStore(db),
     retentionDays: trackRetentionDays(db),
-    sessions: new Set<PeerSession>(),
-    exchanges: new Set<CatchUpSession>(),
-    transfers: new Set<RunningRootSecretHandover>(),
+    sessions: new Map(),
   };
-  const { sessions, exchanges, transfers } = runtime;
 
   return {
     adopt: (peer) => adoptPeer(runtime, peer),
     stop: () => {
-      for (const transfer of transfers) transfer.stop();
-      transfers.clear();
-      for (const exchange of exchanges) exchange.stop();
-      exchanges.clear();
-      for (const session of sessions) {
+      for (const [session, lifetime] of runtime.sessions) {
+        lifetime.abort();
+        if (!runtime.sessions.delete(session)) continue;
         peerSessions.remove(session);
         session.close();
       }
-      sessions.clear();
     },
   };
 };

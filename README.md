@@ -32,8 +32,10 @@ The dev server starts at http://localhost:5173.
 
 The [desktop application](desktop/README.md) shares the editor and stores its
 own local library. Use `npm run desktop:dev` on a Mac to try it or
-`npm run desktop:build` to create the app bundle. The web build runs independently
-with Node.js and npm.
+`npm run desktop:build` to create the app bundle. The standard build includes
+**Device sync** for direct pairing with iPhone Safari on the same network.
+Writing stays local until you pair. The web build runs independently with
+Node.js and npm.
 
 ## Scripts
 

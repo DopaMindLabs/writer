@@ -12,18 +12,30 @@ import { db } from '@/db/db';
 export const docBodyBaselineKey = (docId: string): string =>
   `doc-body-baseline:${docId}`;
 
-export const readDocBodyBaseline = async (
+/** An autosaved edit can still be unknown to a peer that was offline. */
+export const readDocBodyProvenance = async (
   docId: string,
-): Promise<string | null> => {
+): Promise<{ body: string | null; editedHere: boolean }> => {
   const row = await db.meta.get(docBodyBaselineKey(docId));
-  return typeof row?.value === 'string' ? row.value : null;
+  return {
+    body: typeof row?.value === 'string' ? row.value : null,
+    editedHere: row?.docBodyEditedHere === true,
+  };
 };
+
+export const readDocBodyBaseline = async (docId: string): Promise<string | null> =>
+  (await readDocBodyProvenance(docId)).body;
 
 export const writeDocBodyBaseline = async (
   docId: string,
   body: string,
+  source: 'baseline' | 'edit' = 'baseline',
 ): Promise<void> => {
-  await db.meta.put({ key: docBodyBaselineKey(docId), value: body });
+  await db.meta.put({
+    key: docBodyBaselineKey(docId),
+    value: body,
+    ...(source === 'edit' ? { docBodyEditedHere: true } : {}),
+  });
 };
 
 export const deleteDocBodyBaseline = async (docId: string): Promise<void> => {

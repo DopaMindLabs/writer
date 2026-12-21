@@ -11,6 +11,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** A live link to the other device. */
+export const Syncing: Story = { args: { state: 'syncing' } };
 export const Connected: Story = { args: { state: 'connected' } };
 
 /** The link is coming up — a pairing just confirmed, or ICE still settling. */

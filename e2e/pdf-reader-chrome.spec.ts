@@ -43,17 +43,15 @@ const openViewer = async (page: Page, file: string): Promise<void> => {
  * distant pages release their canvases and text layers.
  */
 const select = async (page: Page, pageNumber = 1): Promise<void> => {
-  await page.evaluate((n) => {
-    const wrapper = document.querySelectorAll('[data-testid="pdf-page"]')[n - 1];
-    const span = wrapper?.querySelector('.textLayer span');
-    if (!span?.firstChild) throw new Error('no text-layer span to select');
+  const text = pdfPage(page).nth(pageNumber - 1).locator('.textLayer span').filter({ hasText: /\S/ }).first();
+  await text.evaluate((span) => {
     const range = document.createRange();
     range.selectNodeContents(span);
     const selection = window.getSelection();
     selection?.removeAllRanges();
     selection?.addRange(range);
     span.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
-  }, pageNumber);
+  });
 };
 
 const makeHighlight = async (page: Page, color = 'yellow', pageNumber = 1): Promise<void> => {

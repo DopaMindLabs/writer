@@ -38,11 +38,11 @@ export const PairingOfferStep = ({ exchange, scanner }: PairingOfferStepProps) =
     setPosture('scan');
   };
 
-  if (posture === 'start') return <PairingStartStep onShow={show} onScan={scan} />;
-
-  if (posture === 'scan') {
+  if (posture === 'scan' || exchange.phase === 'scan-only') {
     return <PairingOfferScan exchange={exchange} onShowCode={show} scanner={scanner} />;
   }
+
+  if (posture === 'start') return <PairingStartStep onShow={show} onScan={scan} />;
 
   return <PairingOfferCode exchange={exchange} onScanReply={scan} />;
 };

@@ -22,10 +22,17 @@ export interface PairDeviceDialogBodyProps {
   scanner?: QrScanner;
 }
 
+const progressFor = (phase: PairingExchange['phase']) =>
+  phase === 'connecting' || phase === 'waiting' || phase === 'verifying' ? phase : undefined;
+
 /** The comparison, once this device has nothing left to hand over. */
 const verification = (exchange: PairingExchange) =>
   exchange.peer === null ? null : (
-    <PairingVerification code={exchange.peer.verificationCode} onConfirm={exchange.confirm} />
+    <PairingVerification
+      code={exchange.peer.verificationCode}
+      onConfirm={exchange.confirm}
+      progress={progressFor(exchange.phase)}
+    />
   );
 
 export const PairDeviceDialogBody = ({ exchange, scanner }: PairDeviceDialogBodyProps) => {
@@ -42,6 +49,9 @@ export const PairDeviceDialogBody = ({ exchange, scanner }: PairDeviceDialogBody
     // stays generic (threat model §5.11).
     const reason = exchange.failureReason;
     const named = {
+      'local-connectivity': { testId: 'pair-device-connectivity', copy: 'settings.pairing.connectivity' },
+      interrupted: { testId: 'pair-device-interrupted', copy: 'settings.pairing.interrupted' },
+      'reconnect-mismatch': { testId: 'pair-device-reconnect-mismatch', copy: 'settings.pairing.reconnectMismatch' },
       'too-large': { testId: 'pair-device-too-large', copy: 'settings.pairing.tooLarge' },
       expired: { testId: 'pair-device-expired', copy: 'settings.pairing.expired' },
       'key-confirmation-failed': {
@@ -58,7 +68,7 @@ export const PairDeviceDialogBody = ({ exchange, scanner }: PairDeviceDialogBody
         ? { testId: 'pair-device-failed', copy: 'settings.pairing.failed' }
         : named[reason];
     return (
-      <InlineBanner kind="error" data-testid={shown.testId}>
+      <InlineBanner kind="error" role={reason === 'expired' ? 'alert' : 'status'} data-testid={shown.testId}>
         {t(shown.copy)}
       </InlineBanner>
     );
@@ -83,6 +93,8 @@ export const PairDeviceDialogBody = ({ exchange, scanner }: PairDeviceDialogBody
       </InlineBanner>
     );
   }
+
+  if (progressFor(exchange.phase)) return verification(exchange);
 
   if (exchange.phase === 'awaiting-confirmation') {
     // The reading device has a code to hand back before anyone can compare

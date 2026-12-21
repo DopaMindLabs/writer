@@ -26,6 +26,7 @@ const afterOffer = (): PairingExchangeState =>
     type: 'offer-ready',
     payload: 'encoded',
     sessionId: 'session-1',
+    expiresAt: 123_000,
   });
 
 describe('pairingExchangeReducer', () => {
@@ -40,6 +41,7 @@ describe('pairingExchangeReducer', () => {
     expect(state.phase).toBe('awaiting-peer');
     expect(state.offerPayload).toBe('encoded');
     expect(state.sessionId).toBe('session-1');
+    expect(state.expiresAt).toBe(123_000);
   });
 
   it('notes a device pointed at its own screen, keeping the code up', () => {
@@ -58,6 +60,7 @@ describe('pairingExchangeReducer', () => {
     expect(state.role).toBe('joiner');
     expect(state.phase).toBe('authenticating');
     expect(state.offerPayload).toBeNull();
+    expect(state.expiresAt).toBeNull();
   });
 
   it('keeps the offer on screen while the peer payload is checked', () => {
@@ -74,6 +77,7 @@ describe('pairingExchangeReducer', () => {
     });
 
     expect(authenticated.phase).toBe('awaiting-confirmation');
+    expect(authenticated.expiresAt).toBe(authenticated.peer?.expiresAt);
     expect(authenticated.peer?.verificationCode).toBe('048213');
   });
 
@@ -88,6 +92,7 @@ describe('pairingExchangeReducer', () => {
 
     expect(state.phase).toBe('awaiting-confirmation');
     expect(state.answerPayload).toBe('encoded-answer');
+    expect(state.expiresAt).toBe(state.peer?.expiresAt);
     expect(state.sessionId).toBe('session-1');
     expect(state.peer?.verificationCode).toBe('048213');
   });
@@ -102,7 +107,9 @@ describe('pairingExchangeReducer', () => {
   });
 
   it('fails from any phase', () => {
-    expect(pairingExchangeReducer(afterOffer(), { type: 'failed' }).phase).toBe('failed');
+    expect(pairingExchangeReducer(afterOffer(), { type: 'failed' })).toMatchObject({
+      phase: 'failed', expiresAt: null, offerPayload: null, sessionId: null,
+    });
   });
 
   it('discards everything on a restart', () => {

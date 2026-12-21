@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useReducer } from 'react';
+import type { DeviceId } from 'writer-sync/core';
 import { PairingError, PairingState, type PairingSession } from 'writer-sync/pairing';
 import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
 import type { PeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUp';
@@ -7,9 +8,10 @@ import {
   type PairingSignaller,
   type PairingSignallerOptions,
 } from '@/lib/writerSyncIntegration/createPairingSignaller';
+import { usePairingDiagnostics } from './usePairingDiagnostics';
 import { startPairingExchange } from './startPairingExchange';
 import { takeScannedPayload } from './takeScannedPayload';
-import { usePairingSessionRefs } from './usePairingSessionRefs';
+import { usePairingSessionRefs, type PairingSessionRefs } from './usePairingSessionRefs';
 import {
   failureActionFor,
   initialExchangeState,
@@ -36,6 +38,7 @@ import {
 
 export interface UsePairingExchangeOptions {
   open: boolean;
+  expectedDeviceId?: DeviceId;
   /** Injected in tests and stories; defaults to the real wiring. */
   createSignaller?: (options?: PairingSignallerOptions) => Promise<PairingSignaller>;
 }
@@ -57,6 +60,9 @@ export interface PairingExchange extends PairingExchangeState {
 const handOverSession = async (options: {
   catchUp: PeerCatchUp | null;
   opened: PairingSignaller | null;
+  expectedDeviceId?: DeviceId;
+  onChannelOpen: () => void;
+  onPeerReady: () => void;
   onExpired: () => void;
 }): Promise<boolean> => {
   const { catchUp, opened, onExpired } = options;
@@ -68,6 +74,7 @@ const handOverSession = async (options: {
   });
   await catchUp.adopt({
     onTrustSettled: settleTrust,
+    expectedDeviceId: options.expectedDeviceId,
     session: opened.session,
     deviceId: peer.deviceId,
     // What the root secret travels on. It goes with the session because this
@@ -77,13 +84,9 @@ const handOverSession = async (options: {
       peer,
       sessionPrivateKey: opened.adapter.sessionPrivateKey(),
       deviceId: opened.deviceId,
-      onExpired: () => {
-        // The exchange is over and its key material with it. Disposing here
-        // rather than in the sync layer is what stops an ephemeral key
-        // outliving the window it belongs to.
-        opened.adapter.dispose();
-        onExpired();
-      },
+      onChannelOpen: options.onChannelOpen,
+      onPeerReady: options.onPeerReady,
+      onExpired,
     },
   });
   const result = await trusted;
@@ -112,6 +115,43 @@ const expirePairing = (
   dispatch({ type: 'failed', reason: 'expired' });
 };
 
+/** A suspended Safari tab can resume before its delayed timeout fires. */
+const usePairingExpiry = (
+  { expiresAt, phase }: PairingExchangeState,
+  { session, signaller }: PairingSessionRefs,
+  dispatch: (action: PairingExchangeAction) => void,
+): void => {
+  useEffect(() => {
+    const machine = session.current;
+    const opened = signaller.current;
+    if (expiresAt === null || !machine || !opened) return;
+
+    const expected = phase === 'awaiting-peer' ? PairingState.AwaitingPeer : PairingState.AwaitingConfirmation;
+    let timer: number | undefined;
+    const check = () => {
+      window.clearTimeout(timer);
+      // A scan can replace the offer, or a confirmation can hand the
+      // connection to sync, before React has cleaned up this effect.
+      if (opened.closed() || session.current !== machine || machine.state() !== expected) return;
+      const remaining = expiresAt - Date.now();
+      if (remaining > 0) {
+        timer = window.setTimeout(check, remaining);
+        return;
+      }
+      opened.close();
+      expirePairing(machine, dispatch);
+    };
+    check();
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('pageshow', check);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('pageshow', check);
+    };
+  }, [expiresAt, phase, session, signaller, dispatch]);
+};
+
 /**
  * Take the user's word that the digits match, and hand the connection on.
  *
@@ -125,6 +165,8 @@ const expirePairing = (
  * which is what tells teardown to leave it alone.
  */
 const confirmPairing = async (options: {
+  expectedDeviceId?: DeviceId;
+  expiresAt: number | null;
   machine: PairingSession | null;
   signaller: PairingSignaller | null;
   catchUp: PeerCatchUp | null;
@@ -132,15 +174,25 @@ const confirmPairing = async (options: {
 }): Promise<boolean> => {
   const { machine, signaller, catchUp, dispatch } = options;
   if (machine?.state() !== PairingState.AwaitingConfirmation) return false;
+  if (options.expiresAt !== null && Date.now() >= options.expiresAt) {
+    expirePairing(machine, dispatch);
+    return false;
+  }
   machine.apply('confirmed');
+  dispatch({ type: 'progress', phase: 'connecting' });
   try {
     const taken = await handOverSession({
       catchUp,
       opened: signaller,
+      expectedDeviceId: options.expectedDeviceId,
+      onChannelOpen: () => { dispatch({ type: 'progress', phase: 'waiting' }); },
+      onPeerReady: () => { dispatch({ type: 'progress', phase: 'verifying' }); },
       onExpired: () => {
         expirePairing(machine, dispatch);
       },
     });
+    machine.apply('keys-transferred');
+    signaller?.adapter.dispose();
     dispatch({ type: 'confirmed' });
     return taken;
   } catch (error) {
@@ -151,23 +203,32 @@ const confirmPairing = async (options: {
 
 export const usePairingExchange = ({
   open,
+  expectedDeviceId,
   createSignaller = createPairingSignaller,
 }: UsePairingExchangeOptions): PairingExchange => {
   const [state, dispatch] = useReducer(pairingExchangeReducer, initialExchangeState);
+  usePairingDiagnostics(state);
   const catchUp = usePeerCatchUp();
   const live = usePairingSessionRefs(open);
+  usePairingExpiry(state, live, dispatch);
   const { signaller, session, isDismissed, adopt, markHandedOver } = live;
 
   useEffect(() => {
     if (!open) return;
+    let active = true;
     void startPairingExchange({
       role: 'initiator',
       createSignaller,
       dispatch,
-      isDismissed,
+      isDismissed: () => !active || isDismissed(),
       adopt,
     });
+    return () => { active = false; };
   }, [open, createSignaller, isDismissed, adopt]);
+
+  useEffect(() => {
+    if (state.phase === 'failed') signaller.current?.close();
+  }, [state.phase, signaller]);
 
   const submitPayload = useCallback(
     (payload: string): void => {
@@ -191,6 +252,8 @@ export const usePairingExchange = ({
     const machine = session.current;
     void confirmPairing({
       machine,
+      expiresAt: state.expiresAt,
+      expectedDeviceId,
       signaller: signaller.current,
       catchUp,
       dispatch: (action) => {
@@ -199,7 +262,7 @@ export const usePairingExchange = ({
     }).then((taken) => {
       if (session.current === machine) markHandedOver(taken);
     });
-  }, [catchUp, markHandedOver, signaller, session]);
+  }, [catchUp, expectedDeviceId, markHandedOver, signaller, session, state.expiresAt]);
 
   return { ...state, submitPayload, confirm };
 };

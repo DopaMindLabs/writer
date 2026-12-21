@@ -19,6 +19,7 @@ export {
 export {
   docBodyBaselineKey,
   readDocBodyBaseline,
+  readDocBodyProvenance,
   writeDocBodyBaseline,
   deleteDocBodyBaseline,
 } from './docBodyBaseline';

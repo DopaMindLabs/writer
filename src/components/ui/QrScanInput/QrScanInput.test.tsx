@@ -72,6 +72,24 @@ describe('file fallback', () => {
 });
 
 describe('paste fallback', () => {
+  it('keeps pasted codes separate from scans and turns off changes to case-sensitive text', async () => {
+    const user = userEvent.setup();
+    const onScan = vi.fn();
+    const onPasteCode = vi.fn();
+    render(
+      <QrScanInput {...labels} scanner={scannerReturning(['image'])} onScan={onScan} onPasteCode={onPasteCode} />,
+    );
+    const input = screen.getByLabelText(labels.pasteLabel);
+    expect(input).toHaveAttribute('autocapitalize', 'none');
+    expect(input).toHaveAttribute('autocorrect', 'off');
+    await user.click(input);
+    await user.paste('MixedCase aBc');
+    await user.keyboard('{Enter}');
+    expect(onPasteCode).toHaveBeenCalledExactlyOnceWith('MixedCase aBc');
+    await user.upload(screen.getByLabelText(labels.fileLabel), imageFile());
+    expect(onScan).toHaveBeenCalledExactlyOnceWith('image');
+  });
+
   it('accepts a payload typed or pasted by hand', async () => {
     // The last link in the accessibility chain: no camera, no image, no photo.
     const onScan = vi.fn();

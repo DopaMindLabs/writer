@@ -48,6 +48,9 @@ export const QrScanPasteField = ({ label, submitLabel, onScan }: QrScanPasteFiel
             setTyped(event.target.value);
           }}
           autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          className="min-w-0 text-base"
           spellCheck={false}
         />
         <Button type="submit">{submitLabel}</Button>
