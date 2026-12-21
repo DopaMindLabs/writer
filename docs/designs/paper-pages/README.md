@@ -42,6 +42,10 @@ single board file. The PNGs in [`previews/`](./previews/) show the same boards o
 
 ![Paper page in a notebook on desktop](./previews/a-notebook-desktop.png)
 
+Choose photos, Take photo and Blank page are icon buttons in the page row, named by a tooltip
+and an accessible name. They replace the separate button row the app has today. The page arrows
+are small borderless chevrons.
+
 ### B · Tool settings, guides and input
 
 ![Tool settings, guides and input](./previews/b-tool-settings.png)

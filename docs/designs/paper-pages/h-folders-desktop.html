@@ -56,8 +56,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"></path></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></symbol>
-<symbol id="i-al" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></symbol>
-<symbol id="i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+<symbol id="i-pl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></symbol>
+<symbol id="i-pr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5h6"></path><path d="M19 2v6"></path><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"></path><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path><circle cx="9" cy="9" r="2"></circle></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></symbol>
+<symbol id="i-page" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M9 15h6"></path><path d="M12 18v-6"></path></symbol>
 <symbol id="i-files" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3a2 2 0 0 1-2-2V2"></path><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"></path><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"></path></symbol>
 <symbol id="i-cdn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></symbol>
 </defs></svg>
@@ -92,18 +95,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <span style="flex:1"></span>
       <span role="status" class="st"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"></use></svg>Saved</span>
     </header>
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--rule)">
-      <button class="b2">Choose photos</button>
-      <button class="b2">Take photo</button>
-      <button class="b2">Blank page</button>
-    </div>
     <div style="display:flex;align-items:center;gap:16px;padding:6px 16px;border-bottom:1px solid var(--rule)">
       <div style="display:flex;align-items:center;gap:8px">
         <button class="g" aria-pressed="true" aria-label="Page thumbnails" style="color:var(--ink)"><svg aria-hidden="true"><use href="#i-files"></use></svg></button>
-        <button class="b2" aria-label="Previous page"><svg width="14" height="14" aria-hidden="true"><use href="#i-al"></use></svg></button>
-        <span class="cap"><span style="color:var(--ink)">Bayes nets</span> · Page 2 of 4</span>
-        <button class="b2" aria-label="Next page"><svg width="14" height="14" aria-hidden="true"><use href="#i-ar"></use></svg></button>
+        <div style="display:flex;align-items:center;gap:2px"><button class="g" aria-label="Previous page"><svg aria-hidden="true"><use href="#i-pl"></use></svg></button><span class="cap"><span style="color:var(--ink)">Bayes nets</span> · Page 2 of 4</span><button class="g" aria-label="Next page"><svg aria-hidden="true"><use href="#i-pr"></use></svg></button></div>
       </div>
+
+      <span aria-hidden="true" style="width:1px;height:14px;background:var(--rule)"></span>
+      <div role="group" aria-label="Add pages" style="display:flex;align-items:center;gap:2px"><button class="g" aria-label="Choose photos"><svg aria-hidden="true"><use href="#i-photo"></use></svg></button><button class="g" aria-label="Take photo"><svg aria-hidden="true"><use href="#i-cam"></use></svg></button><button class="g" aria-label="Blank page"><svg aria-hidden="true"><use href="#i-page"></use></svg></button></div>
       <span aria-hidden="true" style="width:1px;height:14px;background:var(--rule)"></span>
       <div role="toolbar" aria-label="Writing tools" style="display:flex;align-items:center;gap:2px">
         <button class="g on" aria-pressed="true" aria-label="Pen, default colour"><svg aria-hidden="true"><use href="#i-pen"></use></svg><span class="sw" style="background:var(--paper)"></span></button>
