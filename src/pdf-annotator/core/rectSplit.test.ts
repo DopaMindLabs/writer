@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { rectsIntersect, subtractRect, subtractRects, trimRects, rectsOverlap } from './rectSplit';
-import type { PdfRect } from './types';
+import { rectsIntersect, subtractRect, subtractRects, trimRects, rectsOverlap } from '@dopamindlabs/writer-pdf/annotations';
+import type { PdfRect } from '@dopamindlabs/writer-pdf/annotations';
 
 const r = (x: number, y: number, w: number, h: number): PdfRect => ({ x, y, w, h });
 const round = (p: PdfRect): PdfRect => ({

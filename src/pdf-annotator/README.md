@@ -6,12 +6,11 @@ A self-contained, engine-agnostic text-annotation layer for a rendered PDF. It
 owns the pipeline from a DOM text selection through normalised geometry to
 rendered marks. It knows nothing about pdf.js, Dexie, i18n or this app's design
 system: it takes a DOM container and persistence callbacks, and renders marks
-from plain data. It is written to be lifted out into its own npm package with
-no code changes — only its import specifier changes.
+from plain data. The implementation lives in
+`@dopamindlabs/writer-pdf/annotations`. This directory contains Writer's stories
+and contract tests for the installed package.
 
 ## Public API
-
-Everything is re-exported from `index.ts`; import the module only through it.
 
 - `PdfRect`, `AnnotationKind`, `SelectionCapture`, `AnnotatorAnnotation`, `PdfSelectionCapture` — the shared data types.
 - `rectToNormalized`, `normalizedToPixels`, `clientRectsToNormalized`, `buildSelectionCapture` — geometry helpers (client rects ⇄ page-fraction rects).
@@ -46,14 +45,11 @@ theme must define the token-backed ones. Classes emitted today:
   `shadow-md`, `font-mono`, `font-serif`, `line-clamp-2`, and the spacing/size
   utilities the strip, note editor and list rows compose.
 
-## Extraction checklist
+## Updating Writer PDF
 
-1. Add a `package.json` with `react` as a **peer** dependency and
-   `class-variance-authority` + `clsx` as dependencies.
-2. Move the module directory verbatim — imports are already
-   relative, so nothing changes.
-3. Publish the package.
-4. Replace every `@/pdf-annotator` import in the host with the package name.
-
-Nothing else changes. `boundary.test.ts` guards that no forbidden import
-(`@/`, `react-pdf`, `pdfjs`, `react-i18next`, `dexie`) creeps back in.
+The archive under `vendor/` is built by running `npm pack` in the writer-pdf
+repository. Copy the new release into `vendor/`, run
+`npm install ./vendor/dopamindlabs-writer-pdf-<version>.tgz` and retire the
+superseded archive. Keep the new archive and both npm manifests together so
+`npm ci` verifies its integrity without a sibling checkout. Run the PDF unit
+and Playwright suites and build the desktop UI before accepting an update.

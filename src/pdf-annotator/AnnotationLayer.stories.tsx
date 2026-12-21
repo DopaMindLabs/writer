@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AnnotationLayer } from './AnnotationLayer';
-import type { AnnotatorAnnotation } from './core/types';
+import { AnnotationLayer } from '@dopamindlabs/writer-pdf/annotations';
+import type { AnnotatorAnnotation } from '@dopamindlabs/writer-pdf/annotations';
 
 const mark = (id: string, y: number, color: string): AnnotatorAnnotation => ({
   id,

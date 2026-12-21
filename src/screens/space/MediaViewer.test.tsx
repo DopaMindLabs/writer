@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 
 // Mock only the adapter seam: a fake Document that loads immediately and a fake
 // Page standing in for the canvas, so the real PdfViewer renders in jsdom.
-vi.mock('@/lib/pdf/pdfAdapter', async () => {
+vi.mock('react-pdf', async () => {
   const React = await import('react');
   return {
     pdfjs: { GlobalWorkerOptions: { workerSrc: '' } },

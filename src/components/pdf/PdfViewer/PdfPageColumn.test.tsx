@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('@/lib/pdf/pdfAdapter', async () => {
+vi.mock('react-pdf', async () => {
   const React = await import('react');
   return {
     Page: ({ pageNumber, scale }: { pageNumber: number; scale: number }) =>
@@ -13,7 +13,7 @@ vi.mock('@/lib/pdf/pdfAdapter', async () => {
 });
 
 import { renderWithProviders, screen } from '@/test/test-utils';
-import { PdfPageColumn } from './PdfPageColumn';
+import { PdfPageColumn } from '@dopamindlabs/writer-pdf';
 
 describe('PdfPageColumn', () => {
   it('renders one wrapper per page in document order', () => {

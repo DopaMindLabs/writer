@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 // against fake-indexeddb without needing DOMMatrix. Real pdfjs is exercised in
 // the media-library e2e spec.
 const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
-vi.mock('@/lib/pdf/pdfAdapter', () => ({
+vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
 }));
 

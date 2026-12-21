@@ -3,8 +3,8 @@ import { newId } from '@/lib/ids';
 import { invariant } from '@/lib/invariant';
 import type { PdfAnnotation, PdfAnnotationKind, PdfRect } from '@/db/schema';
 import type { HighlightColor } from '@/theme/tokens';
-import type { PdfSelectionCapture } from '@/pdf-annotator/core/types';
-import { trimRects, rectsOverlap } from '@/pdf-annotator/core/rectSplit';
+import type { PdfSelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
+import { trimRects, rectsOverlap } from '@dopamindlabs/writer-pdf/annotations';
 import { getProfile } from '@/lib/profile/profile';
 
 interface SplitPlan {

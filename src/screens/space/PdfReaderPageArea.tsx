@@ -1,4 +1,4 @@
-import { MIN_SCALE, MAX_SCALE, type PdfViewport } from '@/components/pdf/PdfViewer/usePdfViewport';
+import { MIN_SCALE, MAX_SCALE, type PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import { PdfPager } from '@/components/pdf/reader/PdfPager';
 import { PdfZoomControl } from '@/components/pdf/reader/PdfZoomControl';
 import { MediaViewerPdf } from './MediaViewerPdf';

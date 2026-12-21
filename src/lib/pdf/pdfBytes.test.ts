@@ -3,11 +3,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 // Mock only the adapter seam. The worker facade is real; it harmlessly writes to
 // the mock's GlobalWorkerOptions. getDocument is stubbed per test.
 const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
-vi.mock('./pdfAdapter', () => ({
+vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
 }));
 
-import { sniffPdfMagic, clonePdfBytes, countPdfPages } from './pdfBytes';
+import { sniffPdfMagic, clonePdfBytes, countPdfPages } from '@dopamindlabs/writer-pdf/bytes';
 
 const blobOf = (bytes: number[]): Blob => new Blob([new Uint8Array(bytes)]);
 

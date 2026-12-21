@@ -18,7 +18,7 @@ vi.mock('@/editor/EditorFacade', () => ({
 // The library pane pulls the media facade (pdfjs) transitively; mock the seam so
 // jsdom does not load real pdfjs.
 const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
-vi.mock('@/lib/pdf/pdfAdapter', () => ({
+vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
 }));
 

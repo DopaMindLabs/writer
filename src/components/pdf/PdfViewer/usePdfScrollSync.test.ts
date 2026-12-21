@@ -1,7 +1,8 @@
+import { motionReduced } from '@/theme/a11y-prefs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import { createRef } from 'react';
-import { usePdfScrollSync } from './usePdfScrollSync';
+import { usePdfScrollSync } from '@dopamindlabs/writer-pdf/scroll';
 
 const PAGE_HEIGHT = 100;
 const VIEWPORT = 80;
@@ -177,7 +178,7 @@ describe('usePdfScrollSync', () => {
     const spy = vi.spyOn(pageEl(root, 2), 'scrollIntoView');
 
     const { result } = renderHook(() =>
-      usePdfScrollSync({ scrollRef, numPages: 2, page: 1, onPageChange: vi.fn(), enabled: true }),
+      usePdfScrollSync({ scrollRef, numPages: 2, page: 1, onPageChange: vi.fn(), enabled: true, motionReduced }),
     );
 
     const { documentElement } = document;

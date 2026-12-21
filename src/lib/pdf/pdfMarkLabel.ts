@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next';
-import type { AnnotatorAnnotation } from '@/pdf-annotator/core/types';
+import type { AnnotatorAnnotation } from '@dopamindlabs/writer-pdf/annotations';
 
 export type MarkTranslate = TFunction<'screens'>;
 

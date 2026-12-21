@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { PdfViewport } from '@/components/pdf/PdfViewer/usePdfViewport';
+import type { PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import { MediaViewerContent } from './MediaViewerContent';
 
 const noop = (): void => undefined;

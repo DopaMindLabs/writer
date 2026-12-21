@@ -1,7 +1,7 @@
 // Mock only the pdfjs adapter seam so importing the media facade
 // (deleteMediaCascade, via the row menu) does not pull real pdfjs into jsdom.
 const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
-vi.mock('@/lib/pdf/pdfAdapter', () => ({
+vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
 }));
 

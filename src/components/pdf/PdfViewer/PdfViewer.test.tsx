@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 // Mock only the adapter seam: a fake Document that reports load success/failure
 // from a hoisted control, and a fake Page that stands in for the canvas.
 const { control } = vi.hoisted(() => ({ control: { numPages: 3, fail: false } }));
-vi.mock('@/lib/pdf/pdfAdapter', async () => {
+vi.mock('react-pdf', async () => {
   const React = await import('react');
   return {
     pdfjs: { GlobalWorkerOptions: { workerSrc: '' } },

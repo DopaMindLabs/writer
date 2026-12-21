@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { useAnnotator, type AnnotatorCallbacks } from './useAnnotator';
-import type { SelectionCapture } from './core/types';
+import { useAnnotator, type AnnotatorCallbacks } from '@dopamindlabs/writer-pdf/annotations';
+import type { SelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 
 const capture = (page = 1): SelectionCapture => ({
   page,
