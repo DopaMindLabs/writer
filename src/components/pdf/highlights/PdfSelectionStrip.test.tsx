@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { renderWithProviders, screen, fireEvent } from '@/test/test-utils';
-import type { PdfSelectionCapture } from '@/pdf-annotator';
+import type { PdfSelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 import type { PdfAnnotator } from '@/hooks/usePdfAnnotator';
 import { PdfSelectionStrip } from './PdfSelectionStrip';
 

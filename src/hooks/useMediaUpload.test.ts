@@ -3,7 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 // Mock only the pdfjs adapter seam; the media facade runs for real against
 // fake-indexeddb.
 const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
-vi.mock('@/lib/pdf/pdfAdapter', () => ({
+vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
 }));
 

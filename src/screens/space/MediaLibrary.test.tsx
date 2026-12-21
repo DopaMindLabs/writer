@@ -1,7 +1,7 @@
 // Mock only the pdfjs adapter seam; the surface imports the media facade
 // transitively.
 const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
-vi.mock('@/lib/pdf/pdfAdapter', () => ({
+vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
 }));
 

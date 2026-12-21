@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-vi.mock('@/lib/pdf/pdfAdapter', async () => {
+vi.mock('react-pdf', async () => {
   const React = await import('react');
   return {
     pdfjs: { GlobalWorkerOptions: { workerSrc: '' } },
@@ -27,7 +27,7 @@ import { renderWithProviders, screen } from '@/test/test-utils';
 import { db } from '@/db/db';
 import { PDF_MIME } from '@/data/media';
 import type { MediaItem } from '@/db/schema';
-import type { PdfViewport } from '@/components/pdf/PdfViewer/usePdfViewport';
+import type { PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import { PdfReaderPageArea } from './PdfReaderPageArea';
 
 const item: MediaItem = {

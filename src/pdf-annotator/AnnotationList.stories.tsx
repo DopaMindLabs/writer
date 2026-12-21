@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AnnotationList } from './AnnotationList';
-import { borderRecipe } from './swatchRecipe';
-import type { AnnotatorAnnotation } from './core/types';
+import { AnnotationList } from '@dopamindlabs/writer-pdf/annotations';
+import { borderRecipe } from '@dopamindlabs/writer-pdf/annotations';
+import type { AnnotatorAnnotation } from '@dopamindlabs/writer-pdf/annotations';
 
 const mark = (
   id: string,

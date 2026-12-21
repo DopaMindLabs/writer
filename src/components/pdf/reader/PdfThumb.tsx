@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Eyebrow } from '@/components/ui/Eyebrow';
-import { swatchRecipe } from '@/pdf-annotator';
+import { swatchRecipe } from '@dopamindlabs/writer-pdf/annotations';
 import { cn } from '@/lib/utils';
 import type { HighlightColor } from '@/theme/tokens';
 

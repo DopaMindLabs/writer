@@ -5,7 +5,7 @@ import { PanelRight } from '@/components/libs/icons';
 import { PdfReaderToggle } from '@/components/pdf/reader/PdfReaderToggle';
 import { PdfReaderFocusToggle } from '@/components/pdf/reader/PdfReaderFocusToggle';
 import { MediaReaderToolbar } from './MediaReaderToolbar';
-import type { PdfViewport } from '@/components/pdf/PdfViewer/usePdfViewport';
+import type { PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import type { MediaItem } from '@/db/schema';
 
 interface MediaReaderTopbarProps {

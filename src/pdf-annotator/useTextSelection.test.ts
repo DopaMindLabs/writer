@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
-import { useTextSelection } from './useTextSelection';
+import { useTextSelection } from '@dopamindlabs/writer-pdf/annotations';
 
 const buildPage = (): { container: HTMLElement; span: HTMLElement; pageEl: HTMLElement } => {
   const container = document.createElement('div');

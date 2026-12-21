@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 // Mock only the adapter seam so countPdfPages runs without real pdfjs (jsdom
 // lacks DOMMatrix). Real pdfjs is exercised in the Stage C e2e specs.
 const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
-vi.mock('@/lib/pdf/pdfAdapter', () => ({
+vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
 }));
 

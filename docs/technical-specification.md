@@ -1220,11 +1220,12 @@ dedicated reader. PDFs and their highlights are stored locally in IndexedDB
 (`media` blobs, `pdfAnnotations`) and **never synced**; they travel with the
 space in the Markdown archive.
 
-**The engine seam.** react-pdf / pdf.js is imported from exactly one module,
-`src/lib/pdf/pdfAdapter.ts` (which also loads react-pdf's text- and
-annotation-layer stylesheets, so the text layer is a transparent, selectable
-overlay rather than opaque glyphs below the canvas). The worker is configured
-in `pdfWorker.ts` from a same-origin bundled asset (CSP `worker-src 'self'`).
+**The engine seam.** Writer imports the shared viewer from
+`@dopamindlabs/writer-pdf`. The package owns React-PDF, the selectable text
+layer, page rendering, viewport, annotation controls and PDF.js worker.
+Writer supplies translated labels, status components, motion preferences,
+reader controls and persistence. The worker is a same-origin bundled asset
+(CSP `worker-src 'self'`).
 The app and worker use the same pinned PDF.js version. Workbox precaches the
 module worker so a first PDF can open offline after app installation.
 pdf.js detaches the buffer it is handed, so every consumer receives a fresh
@@ -1337,9 +1338,9 @@ and its highlights and **detaches** referencing notes (they keep their text,
 lose the `mediaId`). The version 3 space archive requires media and annotation counts and round-trips media records (with the
 optional `openedAt`), their bytes, and highlights, remapping ids on import.
 
-**The pdf-annotator module.** The selection/overlap/rect maths lives in a
-self-contained module, `src/pdf-annotator/` (no app imports, no react-pdf /
-pdfjs / i18n / Dexie dependencies), consumed through its `@/pdf-annotator` index.
+**The annotation module.** Selection and rectangle operations live in
+`@dopamindlabs/writer-pdf/annotations`. This entry point has no dependency
+on the PDF engine, Writer, i18n or Dexie.
 See [`src/pdf-annotator/README.md`](../src/pdf-annotator/README.md).
 
 *Covered by:* `pdf-viewer.spec.ts`, `pdf-annotation-strip.spec.ts`,

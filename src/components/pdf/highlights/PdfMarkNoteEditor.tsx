@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { InlineBanner } from '@/components/ui/InlineBanner';
-import { SelectionStripNoteEditor, swatchRecipe } from '@/pdf-annotator';
+import { SelectionStripNoteEditor, swatchRecipe } from '@dopamindlabs/writer-pdf/annotations';
 import type { PdfAnnotation } from '@/db/schema';
 
 const CHASSIS =

@@ -5,7 +5,7 @@ import { MobileTabs } from '@/components/chrome/MobileTabs';
 import { MobileMoreSheet } from '@/components/chrome/MobileMore';
 import { MediaViewerContent } from './MediaViewerContent';
 import { MediaReaderTopbar } from './MediaReaderTopbar';
-import { usePdfViewport } from '@/components/pdf/PdfViewer/usePdfViewport';
+import { usePdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import { useMediaItem } from '@/hooks/useMediaItem';
 import { useSpace } from '@/hooks/useSpaces';
 import { useUI } from '@/store/ui';

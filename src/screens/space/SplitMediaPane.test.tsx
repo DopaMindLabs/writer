@@ -8,7 +8,7 @@ import type { MediaItem } from '@/db/schema';
 // The reader surface pulls the pdf.js engine transitively; mock the adapter
 // seam so jsdom never loads it (same seam Split.test.tsx mocks).
 const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
-vi.mock('@/lib/pdf/pdfAdapter', () => ({
+vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
   Document: ({ children }: { children?: React.ReactNode }) => (
     <div data-testid="pdf-doc-stub">{children}</div>

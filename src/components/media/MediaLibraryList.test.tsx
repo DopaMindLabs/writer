@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 // Rows import the media facade (delete) transitively; mock the pdfjs seam so
 // jsdom does not try to load real pdfjs (no DOMMatrix).
 const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
-vi.mock('@/lib/pdf/pdfAdapter', () => ({
+vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
 }));
 
