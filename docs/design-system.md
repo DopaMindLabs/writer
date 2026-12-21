@@ -688,8 +688,8 @@ colour for legibility on tint, and hover/active states).
 | Role | Tint | Base | Deep | Used for |
 |---|---|---|---|---|
 | **Error** | `#FBEBE7` | `#E8341A` (chili) | `#A11808` | Field errors, danger toasts, destructive confirms. |
-| **Warning** | `#FAEFD4` | `#F4B41A` (saffron) | `#9A7005` | About-to-overwrite notices, quota nudges, "unsaved changes". |
-| **Success** | `#E8EFE6` | `#A7B92E` (chartreuse) | `#677515` | "Saved", "Sent", finished imports. |
+| **Warning** | `#FFEBD6` (peach) | `#F4B41A` (saffron) | `#E65C00` (orange) | About-to-overwrite notices, quota nudges, "unsaved changes". |
+| **Success** | `#E8EFE6` | `#1B9A52` (emerald) | `#17695A` (viridis) | "Saved", "Sent", finished imports. |
 | **Info** | `#E7ECF4` | `#1F86D6` (electric blue) | `#14568F` | Tips, "what's new", neutral notices; alpha build status badge and banner. |
 
 **Glyph pairing** (used inside components, never standalone):
@@ -710,11 +710,28 @@ colour for legibility on tint, and hover/active states).
   states.
 - When in doubt, fall back to **info**. It's the only role that doesn't carry urgency.
 
+**Contrast**, deep text on its own tint and on white:
+
+| Role | Deep on tint | Deep on white |
+|---|---|---|
+| Error | 6.9:1 | 7.9:1 |
+| Warning | 3.1:1 | 3.6:1 |
+| Success | 5.6:1 | 6.6:1 |
+| Info | 6.4:1 | 7.6:1 |
+
+> **Open: small warning text.** Warning deep is below the 4.5:1 AA floor for normal text
+> (§11.3), so it is only safe for large text and icons. Suggested fix, not agreed yet: set small
+> warning copy in `ink` and keep the orange for the icon and the rail.
+>
+> **Open: dark and high-contrast values.** These steps are for the light theme. `dark` and
+> `hc-*` have no agreed tint, base and deep yet, so they keep the shipped tokens (§5.2).
+
 ### 5.2 Implementation status in this repo
 
 This repo currently ships a **pragmatic two-token form** of each role rather than the full
-tint/base/deep triad. Tokens are defined in [`src/index.css`](../src/index.css) across all four
-themes and mapped in [`tailwind.config.ts`](../tailwind.config.ts):
+tint/base/deep triad, and its hex values predate the §5.1 palette. Tokens are defined in
+[`src/index.css`](../src/index.css) across all four themes and mapped in
+[`tailwind.config.ts`](../tailwind.config.ts):
 
 | Role | Foreground token | Background token | Tailwind classes |
 |---|---|---|---|
@@ -837,6 +854,33 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 | `menuOpen` | boolean | `false` |
 
 > **In this repo:** `src/components/chrome/Sidebar.tsx`.
+
+---
+
+### 6.2a Nested row (`SidebarSubsections`, proposed)
+
+> **Status: on the Design System page, not yet in this repo.** The first use here is folders
+> in a notebook's page rail.
+
+A row that opens and closes to show what it holds. One nesting level, no more: a subsection
+holds documents, and a notebook folder holds pages.
+
+| State | Behaviour |
+|---|---|
+| **OPEN** | `ChevronDown`, label, no count. Its contents sit below, indented. |
+| **CLOSED** | `ChevronRight`, label, count in mono 10 on the right. |
+| **HOVER / FOCUS** | `rule-s` ground, label darkens to `ink`, and `+` and `⋮` replace the count. Always shown on touch. |
+| **MENU OPEN** | `⋮` inverts to ink fill, with the menu (§3.8) below it. |
+| **RENAMING** | The label becomes a text field in the same row, with a 1 px `ink` underline. Enter saves, Escape cancels. |
+
+- **Label.** Sans 12, weight 500, `ink-3`.
+- **Count.** `ink-3`, so it clears 4.5:1. The Design System page draws it in `ink-4`, which
+  does not.
+- **Menu order.** Add, then rename and move, then delete last under a divider with the `X` icon.
+- **Deleting** removes the grouping only, never what it holds. The label ends in "…" because a
+  `ConfirmDialog` follows.
+- **Assistive technology.** The row is a `button` with `aria-expanded`; `+` and `⋮` are separate
+  buttons, each at least 24 px square and named after the row.
 
 ---
 
