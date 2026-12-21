@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 // The fake Document reports success or failure from a hoisted control and
 // renders whatever children it is given, so the gating logic is observable.
 const { control } = vi.hoisted(() => ({ control: { numPages: 2, fail: false } }));
-vi.mock('@/lib/pdf/pdfAdapter', async () => {
+vi.mock('react-pdf', async () => {
   const React = await import('react');
   return {
     Document: ({
@@ -27,7 +27,7 @@ vi.mock('@/lib/pdf/pdfAdapter', async () => {
 });
 
 import { render, screen, waitFor } from '@testing-library/react';
-import { PdfDocumentView } from './PdfDocumentView';
+import { PdfDocumentView } from '@dopamindlabs/writer-pdf';
 
 const file = (): { data: Uint8Array } => ({ data: new Uint8Array([1, 2, 3]) });
 

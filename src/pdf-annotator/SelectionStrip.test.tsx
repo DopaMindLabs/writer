@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { SelectionStrip } from './SelectionStrip';
-import { computeStripPosition } from './stripPosition';
-import type { SelectionStripLabels, StripColor } from './stripLabels';
-import type { SelectionCapture } from './core/types';
+import { SelectionStrip } from '@dopamindlabs/writer-pdf/annotations';
+import { computeStripPosition } from '@dopamindlabs/writer-pdf/annotations';
+import type { SelectionStripLabels, StripColor } from '@dopamindlabs/writer-pdf/annotations';
+import type { SelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 
 const COLORS: StripColor[] = [
   { id: 'yellow', swatchClassName: 'bg-hl-yellow', label: 'Yellow' },

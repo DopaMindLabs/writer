@@ -14,6 +14,7 @@ export default defineConfig(({ mode }) => ({
   define: buildInfo(mode),
   plugins: [react()],
   resolve: { tsconfigPaths: true },
+  optimizeDeps: { exclude: ['@dopamindlabs/writer-pdf'] },
   server: {
     ...localServer,
     fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] },

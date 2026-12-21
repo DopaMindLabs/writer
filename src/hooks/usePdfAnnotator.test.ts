@@ -3,7 +3,7 @@ import { beforeEach, describe, it, expect } from 'vitest';
 import { db } from '@/db/db';
 import { useUI } from '@/store/ui';
 import { usePdfAnnotator } from './usePdfAnnotator';
-import type { PdfSelectionCapture } from '@/pdf-annotator/core/types';
+import type { PdfSelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 
 const capture = (page = 1): PdfSelectionCapture => ({
   page,

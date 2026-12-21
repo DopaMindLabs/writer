@@ -5,7 +5,7 @@ import {
   type StripColor,
   type SelectionStripLabels,
   type PdfSelectionCapture,
-} from '@/pdf-annotator';
+} from '@dopamindlabs/writer-pdf/annotations';
 import { HL_COLORS, type HighlightColor } from '@/theme/tokens';
 import type { PdfAnnotator } from '@/hooks/usePdfAnnotator';
 

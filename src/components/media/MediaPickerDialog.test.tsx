@@ -1,7 +1,7 @@
 // Mock only the pdfjs adapter seam so the upload path's page count runs without
 // real pdf.js in jsdom.
 const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
-vi.mock('@/lib/pdf/pdfAdapter', () => ({
+vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
 }));
 

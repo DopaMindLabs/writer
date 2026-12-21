@@ -4,7 +4,7 @@ import {
   normalizedToPixels,
   clientRectsToNormalized,
   buildSelectionCapture,
-} from './geometry';
+} from '@dopamindlabs/writer-pdf/annotations';
 
 const box = (x: number, y: number, w: number, h: number): DOMRect =>
   new DOMRect(x, y, w, h);

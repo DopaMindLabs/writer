@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderWithProviders, screen, fireEvent, waitFor } from '@/test/test-utils';
-import { AnnotationLayer } from '@/pdf-annotator';
+import { AnnotationLayer } from '@dopamindlabs/writer-pdf/annotations';
 import type { PdfAnnotation } from '@/db/schema';
 import type { PdfAnnotator } from '@/hooks/usePdfAnnotator';
 import { PdfMarkContextMenu } from './PdfMarkContextMenu';

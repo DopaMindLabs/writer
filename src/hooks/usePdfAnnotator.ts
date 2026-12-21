@@ -6,7 +6,7 @@ import {
   setPdfAnnotationColor,
   setPdfAnnotationNote,
 } from '@/lib/pdf-annotations';
-import { useAnnotator, type PdfSelectionCapture } from '@/pdf-annotator';
+import { useAnnotator, type PdfSelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 import { usePdfAnnotations } from './usePdfAnnotations';
 import type { PdfAnnotation, PdfAnnotationKind } from '@/db/schema';
 import type { HighlightColor } from '@/theme/tokens';

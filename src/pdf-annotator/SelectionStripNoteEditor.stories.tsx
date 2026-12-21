@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SelectionStripNoteEditor } from './SelectionStripNoteEditor';
+import { SelectionStripNoteEditor } from '@dopamindlabs/writer-pdf/annotations';
 
 const noop = (): void => undefined;
 

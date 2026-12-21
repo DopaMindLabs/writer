@@ -246,6 +246,17 @@ test('text layer overlays the canvas as an invisible, selectable layer', async (
 
   const spanColor = await textSpan.evaluate((el) => getComputedStyle(el).color);
   expect(spanColor).toBe('rgba(0, 0, 0, 0)');
+
+  // Writer's global selection colour must not paint duplicate PDF glyphs.
+  const selected = await textSpan.evaluate((el) => {
+    const selection = window.getSelection();
+    selection?.selectAllChildren(el);
+    const style = getComputedStyle(el, '::selection');
+    return { text: selection?.toString(), colour: style.color, background: style.backgroundColor };
+  });
+  expect(selected.text).toBe('Lorem ipsum highlights beautifully.');
+  expect(selected.colour).toBe('rgba(0, 0, 0, 0)');
+  expect(selected.background).not.toBe('rgba(0, 0, 0, 0)');
 });
 
 test('zoom controls scale the page and reset', async ({ page }) => {

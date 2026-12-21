@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { markMediaOpened } from '@/lib/media';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { usePdfViewport } from '@/components/pdf/PdfViewer/usePdfViewport';
+import { usePdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import { useMediaItem } from '@/hooks/useMediaItem';
 import { MediaReaderToolbar } from './MediaReaderToolbar';
 import { PdfReaderSurface } from './PdfReaderSurface';

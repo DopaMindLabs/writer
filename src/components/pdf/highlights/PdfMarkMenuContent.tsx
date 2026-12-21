@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/context-menu';
 import type { PdfAnnotation } from '@/db/schema';
 import type { HighlightColor } from '@/theme/tokens';
-import type { StripColor } from '@/pdf-annotator';
+import type { StripColor } from '@dopamindlabs/writer-pdf/annotations';
 import type { PdfAnnotator } from '@/hooks/usePdfAnnotator';
 
 export interface PdfMarkMenuContentProps {

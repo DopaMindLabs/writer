@@ -4,11 +4,11 @@ import { describe, it, expect, vi } from 'vitest';
 // Mock only the adapter seam: the hook uses the pure clonePdfBytes helper, whose
 // module transitively imports pdf.js (which needs a real browser). The copy
 // discipline under test never touches the engine.
-vi.mock('@/lib/pdf/pdfAdapter', () => ({
+vi.mock('react-pdf', () => ({
   pdfjs: { getDocument: vi.fn(), GlobalWorkerOptions: { workerSrc: '' } },
 }));
 
-import { usePdfDocument } from './usePdfDocument';
+import { usePdfDocument } from '@dopamindlabs/writer-pdf/document';
 
 const BYTES = new Uint8Array([0x25, 0x50, 0x44, 0x46, 9, 8, 7, 6]);
 

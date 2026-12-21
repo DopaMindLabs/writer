@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { usePdfViewport, MIN_SCALE, MAX_SCALE } from './usePdfViewport';
+import { usePdfViewport, MIN_SCALE, MAX_SCALE } from '@dopamindlabs/writer-pdf/viewport';
 
 describe('usePdfViewport', () => {
   it('starts on the first page at unit scale', () => {
