@@ -82,8 +82,8 @@ Moving a page works from the page menu as well as by dragging.
 
 ## Design-system gaps
 
-The boards follow [`docs/design-system.md`](../../design-system.md). Three things they
-need are not in the guide yet, and are written up there as proposals:
+The boards follow [`docs/design-system.md`](../../design-system.md), including the status
+palette in §5.1. Four things they need are written up there as proposals:
 
 - **Pen colours** (§7.7). The boards use the proposed `--pen-1 … --pen-4` tokens,
   whose values copy the presence hues for each theme.
@@ -92,12 +92,16 @@ need are not in the guide yet, and are written up there as proposals:
 - **A slider** (§4.11). Width is one smooth control on a track that tapers from thin to
   thick, and there is no `Slider` primitive yet. Opacity keeps `ChipGroup` steps.
 
-Folders raise a fourth gap that is not written up in the guide yet: there is no row that
-opens and closes.
+- **A nested row** (§6.2a). Folders open and close with the subsection row from the Design
+  System page, which the app does not have yet.
+
+The status palette has light-theme values only, so board E keeps the greens the app ships
+today for dark and high contrast.
 
 ## Notes on the files
 
 - Each board loads Source Serif 4, Geist and Geist Mono from Google Fonts, plus Caveat to
   stand in for handwriting. The app itself bundles its fonts with `@fontsource`.
 - Token values are copied into each file as CSS variables, so the boards open without
-  the app. `src/index.css` stays the source of truth for tokens.
+  the app. `src/index.css` stays the source of truth for tokens, except the status colours:
+  the boards use the newer §5.1 values, which the app has not picked up yet.
