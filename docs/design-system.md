@@ -718,20 +718,21 @@ colour for legibility on tint, and hover/active states).
 - The same role is used for the matching verb everywhere: *success* for "saved", *warning* for
   "unsaved", *error* for "failed", *info* for "noticed". Avoid mixing roles for ambiguous
   states.
+- **Warning is the exception to base and deep.** Its icons and borders use deep `#E65C00`, and
+  its text is `ink` (`#111111`), because the orange is too light for small text.
 - When in doubt, fall back to **info**. It's the only role that doesn't carry urgency.
 
-**Contrast**, deep text on its own tint and on white:
+**Contrast** of each role's text colour (deep, or `ink` for warning):
 
-| Role | Deep on tint | Deep on white |
+| Role | On its tint | On white |
 |---|---|---|
 | Error | 6.9:1 | 7.9:1 |
-| Warning | 3.1:1 | 3.6:1 |
+| Warning | 16.3:1 | 18.9:1 |
 | Success | 5.6:1 | 6.6:1 |
 | Info | 6.4:1 | 7.6:1 |
 
-> **Open: small warning text.** Warning deep is below the 4.5:1 AA floor for normal text
-> (§11.3), so it is only safe for large text and icons. Suggested fix, not agreed yet: set small
-> warning copy in `ink` and keep the orange for the icon and the rail.
+> **Warning orange is for icons and borders only.** On the warning tint it reaches 3.1:1, which
+> passes the 3:1 minimum for non-text parts but not the 4.5:1 minimum for small text (§11.3).
 >
 > **Open: dark and high-contrast values.** These steps are for the light theme. `dark` and
 > `hc-*` have no agreed tint, base and deep yet, so they keep the shipped tokens (§5.2).
