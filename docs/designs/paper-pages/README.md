@@ -18,6 +18,8 @@ single board file. The PNGs in [`previews/`](./previews/) show the same boards o
 - Read-only viewing, light, dark and high-contrast themes, editable JSON export, and PNG
   or SVG export.
 - Handwritten equations stay as handwriting. There is no AI and no handwriting recognition.
+- Folders inside a notebook, one level deep. A page is in one folder or under Loose pages,
+  new pages go into the open folder, and deleting a folder keeps its pages.
 
 ## Boards
 
@@ -30,6 +32,8 @@ single board file. The PNGs in [`previews/`](./previews/) show the same boards o
 | E · Dark and high contrast | [`e-dark-and-high-contrast.html`](./e-dark-and-high-contrast.html) | 420 × 560 |
 | F · Split with manuscript | [`f-split-with-manuscript.html`](./f-split-with-manuscript.html) | 1440 × 640 |
 | G · Tablet and pen | [`g-tablet-and-pen.html`](./g-tablet-and-pen.html) | 840 × 640 |
+| H · Folders in a notebook (desktop) | [`h-folders-desktop.html`](./h-folders-desktop.html) | 1440 × 880 |
+| I · Folder actions | [`i-folder-actions.html`](./i-folder-actions.html) | 980 × 720 |
 
 ### A · Paper page in a notebook (desktop)
 
@@ -62,6 +66,19 @@ single board file. The PNGs in [`previews/`](./previews/) show the same boards o
 The pen writes, one finger pans, and a pinch zooms. A two-finger tap undoes and a three-finger
 tap redoes. A palm resting while the pen is down leaves no mark.
 
+### H · Folders in a notebook (desktop)
+
+![Notebook pages grouped into folders](./previews/h-folders-desktop.png)
+
+The page rail widens from 96 px to 208 px and groups pages by folder. Page numbers restart
+in each folder, and the page row names the folder you are in.
+
+### I · Folder actions
+
+![New folder, folder menu, move a page, drag pages, delete a folder, small screen](./previews/i-folder-actions.png)
+
+Moving a page works from the page menu as well as by dragging.
+
 ## Design-system gaps
 
 The boards follow [`docs/design-system.md`](../../design-system.md). Three things they
@@ -73,6 +90,9 @@ need are not in the guide yet, and are written up there as proposals:
   high-contrast themes today.
 - **A slider** (§4.11). Width is one smooth control on a track that tapers from thin to
   thick, and there is no `Slider` primitive yet. Opacity keeps `ChipGroup` steps.
+
+Folders raise a fourth gap that is not written up in the guide yet: there is no row that
+opens and closes.
 
 ## Notes on the files
 
