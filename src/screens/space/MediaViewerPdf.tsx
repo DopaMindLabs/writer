@@ -17,6 +17,7 @@ interface MediaViewerPdfProps {
   scale?: number;
   onPageChange?: (page: number) => void;
   onNumPagesChange?: (numPages: number) => void;
+  onPageElement?: (page: number, el: HTMLElement | null) => void;
 }
 
 /**
@@ -35,6 +36,7 @@ export const MediaViewerPdf = ({
   scale,
   onPageChange,
   onNumPagesChange,
+  onPageElement: reportPageElement,
 }: MediaViewerPdfProps) => {
   const { t } = useTranslation('screens');
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,7 +48,8 @@ export const MediaViewerPdf = ({
   const onPageElement = useCallback((page: number, el: HTMLElement | null): void => {
     if (el) pageEls.current.set(page, el);
     else pageEls.current.delete(page);
-  }, []);
+    reportPageElement?.(page, el);
+  }, [reportPageElement]);
 
   const getMarkLabel = useCallback(
     (annotation: AnnotatorAnnotation): string =>

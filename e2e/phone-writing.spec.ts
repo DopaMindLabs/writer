@@ -19,7 +19,7 @@ const importCitation = async (page: Page, spaceId: string) => {
     mimeType: 'application/x-bibtex',
     buffer: Buffer.from(BIB),
   });
-  await expect(page.getByText('Metaphors we live by')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'View citation lakoff1980' })).toBeVisible();
 };
 
 test.beforeEach(async ({ page }) => {
@@ -58,7 +58,7 @@ test('copies a citation for the text from its details', async ({ page, context }
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const { spaceId } = await gotoFirstDoc(page);
   await importCitation(page, spaceId);
-  await page.getByText('Metaphors we live by').tap();
+  await page.getByRole('button', { name: 'View citation lakoff1980' }).tap();
   await page.getByRole('button', { name: 'Copy for your text' }).tap();
   await expect(page.getByRole('button', { name: 'Copied', exact: true })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('(Lakoff and Johnson, 1980)');

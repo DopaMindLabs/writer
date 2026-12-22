@@ -113,6 +113,8 @@ test('a phone reads with a bar under the page', async ({ page }) => {
   await openViewer(page, TWO_PAGE_PDF);
   await expect(page.getByTestId('phone-pdf-position')).toHaveText('1 of 2');
   await expect(page.getByTestId('pdf-pager')).toHaveCount(0);
+  // The whole width of the page is in view, with nothing to scroll sideways.
+  await expect.poll(async () => (await pdfPage(page).first().boundingBox())?.width).toBeLessThanOrEqual(320);
 
   await page.getByTestId('phone-pdf-pages').click();
   const second = page.getByTestId('pdf-thumb-2');

@@ -1365,7 +1365,7 @@ See [`src/pdf-annotator/README.md`](../src/pdf-annotator/README.md).
 | **Brain space** | One column of cards, newest first, and an **Add** sheet of note kinds. Canvas positions are stored but not shown, and connecting notes needs a larger screen. |
 | **Citations** | Rows show title, authors and year; details offer **Copy for your text**. |
 | **Version history** | Full screen: a list filtered by All, Pinned or Named, then one version with an inline diff. The stored diff layout is not changed. |
-| **PDF reader** | A bar under the page opens Pages (thumbnails), Highlights and Info as sheets. The stored per-document panel preferences are ignored, not overwritten. |
+| **PDF reader** | Pages fit the screen's width at 100% (`usePageFit`). A bar under the page opens Pages (thumbnails), Highlights and Info as sheets. The stored per-document panel preferences are ignored, not overwritten. |
 | **Empty and missing** | An empty space offers **New document**; an unknown address offers **Back to writing**. |
 
 *Covered by:* `phone-home.spec.ts`, `phone-document-menu.spec.ts`, `phone-writing.spec.ts`, `split-mobile.spec.ts`, `settings-mobile.spec.ts`, `settings-mobile-nav.spec.ts`, `mobile-tabs.spec.ts`, `pdf-reader-chrome.spec.ts`.
