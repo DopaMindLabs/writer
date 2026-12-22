@@ -1,5 +1,6 @@
 import type { Preview, Decorator, Loader } from '@storybook/react-vite';
 import { MemoryRouter } from 'react-router-dom';
+import { sb } from 'storybook/test';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { db } from '@/db/db';
 import {
@@ -8,17 +9,32 @@ import {
   seedBrainSpaceCanvas,
   seedDocWithRevisions,
 } from '@/test/fixtures';
+import '@/i18n';
 import '@/fonts';
 import '@/index.css';
+
+// The cloud device table exists only in a cloud build, so stories supply its rows.
+sb.mock(
+  import('../src/components/settings/tabs/cloud/useDeviceList.ts'),
+  { spy: true },
+);
 
 const themes = ['light', 'dark', 'hc-light', 'hc-dark'] as const;
 type ThemeId = (typeof themes)[number];
 
-const withRouter: Decorator = (Story) => (
-  <MemoryRouter initialEntries={['/']}>
-    <Story />
-  </MemoryRouter>
-);
+/**
+ * Mounts each story at `parameters.route` (default `/`). A story that supplies
+ * its own router sets `parameters.ownRouter`, because routers cannot nest.
+ */
+const withRouter: Decorator = (Story, context) => {
+  if (context.parameters.ownRouter === true) return <Story />;
+  const route = (context.parameters.route as string | undefined) ?? '/';
+  return (
+    <MemoryRouter initialEntries={[route]}>
+      <Story />
+    </MemoryRouter>
+  );
+};
 
 const withTheme: Decorator = (Story, context) => {
   const theme = (context.globals.theme as ThemeId) ?? 'light';
@@ -57,12 +73,11 @@ const preview: Preview = {
   parameters: {
     layout: 'centered',
     backgrounds: {
-      default: 'paper',
-      values: [
-        { name: 'paper', value: '#ffffff' },
-        { name: 'paper-2', value: '#fafafa' },
-        { name: 'ink', value: '#111111' },
-      ],
+      options: {
+        paper: { name: 'paper', value: '#ffffff' },
+        paper2: { name: 'paper-2', value: '#fafafa' },
+        ink: { name: 'ink', value: '#111111' },
+      },
     },
     controls: {
       matchers: {

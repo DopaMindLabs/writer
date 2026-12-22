@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { MemoryRouter } from 'react-router-dom';
 import { ExportImportTab } from './ExportImportTab';
 
 const meta = {
@@ -8,11 +7,9 @@ const meta = {
   parameters: { layout: 'padded' },
   decorators: [
     (Story) => (
-      <MemoryRouter>
-        <div className="max-w-[720px]">
-          <Story />
-        </div>
-      </MemoryRouter>
+      <div className="max-w-[720px]">
+        <Story />
+      </div>
     ),
   ],
 } satisfies Meta<typeof ExportImportTab>;

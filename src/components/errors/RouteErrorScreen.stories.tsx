@@ -22,6 +22,7 @@ const routerFor = (error: unknown) =>
 const meta = {
   title: 'Errors/RouteErrorScreen',
   component: RouteErrorScreen,
+  parameters: { ownRouter: true },
   render: () => <RouterProvider router={routerFor(new Error('Unexpected failure'))} />,
 } satisfies Meta<typeof RouteErrorScreen>;
 
