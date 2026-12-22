@@ -29,11 +29,11 @@ export const CitationsSidePanel = ({ spaceId }: CitationsSidePanelProps) => {
   return (
     <aside
       aria-label={t('citations.title')}
-      className="fixed inset-0 z-40 flex h-full w-full flex-col bg-paper animate-in slide-in-from-right duration-200 md:static md:inset-auto md:z-auto md:max-w-[32rem] md:shrink-0 md:border-l md:border-rule"
+      className="fixed inset-0 z-40 flex h-full w-full flex-col bg-paper animate-in slide-in-from-right duration-200 max-md:pb-[max(env(safe-area-inset-bottom),var(--keyboard-inset))] md:static md:inset-auto md:z-auto md:max-w-[32rem] md:shrink-0 md:border-l md:border-rule"
     >
-      <div className="flex h-8 shrink-0 items-center justify-between border-b border-rule px-2">
+      <div className="flex h-8 shrink-0 items-center justify-between border-b border-rule px-2 max-md:h-[calc(3.25rem+env(safe-area-inset-top))] max-md:pl-3 max-md:pr-1 max-md:pt-[env(safe-area-inset-top)]">
         <Eyebrow asChild>
-          <span className="px-2">{t('citations.title')}</span>
+          <span className="px-2 max-md:font-serif max-md:text-[17px] max-md:font-medium max-md:text-ink">{t('citations.title')}</span>
         </Eyebrow>
         <div className="flex items-center">
           <IconButton

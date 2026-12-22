@@ -44,6 +44,7 @@ import { TextArea } from '@/components/ui/TextArea';
 import { SearchField } from '@/components/ui/SearchField';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Label } from '@/components/ui/Label';
+import { CopyInTextButton } from './CopyInTextButton';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { eyebrowRecipe } from '@/components/ui/Eyebrow.recipe';
 
@@ -435,7 +436,7 @@ const CitationsHeader = ({
 }) => {
   const { t } = useTranslation('screens');
   return (
-    <div className={cn('border-b border-rule py-4', xPad, !isCompact && 'py-6')}>
+    <div className={cn('border-b border-rule py-4 max-md:hidden', xPad, !isCompact && 'py-6')}>
       <div className="flex items-baseline justify-between">
         <div className={eyebrowRecipe({ tone: 'inherit' })}>
           <span className="text-ink-3">{t('citations.breadcrumb')}</span>
@@ -487,7 +488,7 @@ const CitationsToolbar = ({
           data-testid="citations-search"
         />
       </div>
-      <div className="flex items-center gap-5 text-[11px]">
+      <div className="flex items-center gap-5 text-[11px] max-md:gap-2 max-md:text-[16px]">
         <Button
           kind="ghost"
           size="sm"
@@ -499,7 +500,7 @@ const CitationsToolbar = ({
         <button
           type="button"
           onClick={onToggleAdding}
-          className="text-ink-3 hover:text-ink"
+          className="text-ink-3 hover:text-ink max-md:min-h-11 max-md:px-3 max-md:text-ink"
           data-testid="citations-add-toggle"
         >
           {adding ? t('citations.cancel') : t('citations.add')}
@@ -798,11 +799,11 @@ const CitationsFooter = ({
     <div
       className={cn(
         eyebrowRecipe(),
-        'flex flex-col gap-2 border-t border-rule py-3 md:flex-row md:items-center md:justify-between',
+        'flex items-center justify-between gap-2 border-t border-rule py-3 max-md:py-1',
         xPad,
       )}
     >
-      <span>{t('citations.style')}</span>
+      <span className="max-md:hidden">{t('citations.style')}</span>
 
       <div className="flex items-center gap-3">
         <span data-testid="citations-counts">
@@ -907,12 +908,12 @@ const CitationRow = ({
       aria-label={t('citations.row.viewCitationAria', { key: c.key })}
       data-testid={rowTestId}
       className={cn(
-        'flex cursor-pointer flex-col gap-1 border-b border-rule py-3 hover:bg-paper-2 focus:bg-paper-2 focus:outline-none md:items-baseline md:gap-4 md:py-2.5',
+        'flex cursor-pointer flex-col gap-1 border-b border-rule py-3.5 hover:bg-paper-2 focus:bg-paper-2 focus:outline-none md:items-baseline md:gap-4 md:py-2.5',
         colTemplate,
         xPad,
       )}
     >
-      <span className="flex items-center">
+      <span className="hidden items-center md:flex">
         <Checkbox
           checked={isSelected}
           onChange={onToggleSelect}
@@ -955,14 +956,15 @@ const CitationRowMainCells = ({
           {c.key}
         </span>
       )}
-      <span className="font-serif text-[16px] text-ink md:hidden">
+      <span className="font-serif text-[17px] leading-snug text-ink md:hidden">
         {displayTitle}
       </span>
       <span
-        className="truncate font-serif text-[14px] italic text-ink"
+        className="truncate font-serif text-[14px] italic text-ink max-md:font-sans max-md:not-italic max-md:text-ink-3"
         data-testid={`${rowTestId}-authors`}
       >
         {displayAuthors}
+        {c.year > 0 && <span className="md:hidden">, {c.year}</span>}
       </span>
       <span
         className="hidden truncate font-serif text-[14px] text-ink-2 md:inline"
@@ -989,7 +991,6 @@ const CitationRowMeta = ({
   isCompact: boolean;
   rowTestId: string;
 }) => {
-  const { t } = useTranslation('screens');
   return (
     <>
       {!isCompact && (
@@ -1008,24 +1009,6 @@ const CitationRowMeta = ({
           {c.useCount > 0 ? `${String(c.useCount)}×` : '—'}
         </span>
       )}
-      <div
-        className={cn(
-          eyebrowRecipe(),
-          'flex flex-wrap items-center gap-2 md:hidden',
-        )}
-      >
-        <span>{c.key}</span>
-        <span className="text-ink-4">·</span>
-        <span>{c.year > 0 ? c.year : '—'}</span>
-        <span className="text-ink-4">·</span>
-        <span>{c.type}</span>
-        <span className="text-ink-4">·</span>
-        <span>
-          {c.useCount > 0
-            ? t('citations.row.usedCount', { count: c.useCount })
-            : t('citations.row.unused')}
-        </span>
-      </div>
     </>
   );
 };
@@ -1096,7 +1079,7 @@ const CitationDetailRow = ({
 }: CitationDetailRowProps) => {
   const { t } = useTranslation('screens');
   const labelCls = eyebrowRecipe();
-  const valueCls = 'text-[13px] text-ink';
+  const valueCls = 'text-[13px] text-ink max-md:text-[16px]';
 
   const detailTestId = `citation-detail-${c.id}`;
   return (
@@ -1194,7 +1177,7 @@ const CitationDetailActions = ({
 }: CitationDetailActionsProps) => {
   const { t } = useTranslation('screens');
   return (
-    <div className="mt-3 flex items-center justify-between text-[11px]">
+    <div className="mt-3 flex items-center justify-between text-[11px] max-md:flex-wrap max-md:gap-3 max-md:text-[16px]">
       <span
         className={eyebrowRecipe()}
         data-testid={`${detailTestId}-used`}
@@ -1207,11 +1190,12 @@ const CitationDetailActions = ({
         <button
           type="button"
           onClick={onDelete}
-          className="text-ink-3 hover:text-ink"
+          className="text-ink-3 hover:text-ink max-md:min-h-11 max-md:px-2"
           data-testid={`${detailTestId}-delete`}
         >
           {t('citations.edit.delete')}
         </button>
+        <CopyInTextButton citation={c} testId={`${detailTestId}-copy-in-text`} />
         <Button
           kind="ghost"
           size="sm"
@@ -1413,7 +1397,7 @@ const CitationEditRow = ({
 };
 
 const EDIT_INPUT_CLS =
-  'w-full rounded-sm border border-rule bg-paper px-2 py-1 text-[13px] text-ink outline-none focus:border-ink';
+  'w-full rounded-sm border border-rule bg-paper px-2 py-1 text-[13px] text-ink outline-none focus:border-ink max-md:h-11 max-md:px-3 max-md:text-[16px]';
 const EDIT_LABEL_CLS = cn(
   eyebrowRecipe({ tone: 'inherit' }),
   'flex flex-col gap-1',
@@ -1562,12 +1546,12 @@ const CitationEditActions = ({
 }: CitationEditActionsProps) => {
   const { t } = useTranslation('screens');
   return (
-    <div className="mt-3 flex items-center justify-between text-[11px]">
+    <div className="mt-3 flex items-center justify-between text-[11px] max-md:flex-wrap max-md:gap-3 max-md:text-[16px]">
       <button
         type="button"
         onClick={onDelete}
         disabled={busy}
-        className="text-ink-3 hover:text-ink disabled:opacity-50"
+        className="text-ink-3 hover:text-ink disabled:opacity-50 max-md:min-h-11 max-md:px-2"
         data-testid={`${editTestId}-delete`}
       >
         {t('citations.edit.delete')}
@@ -1577,7 +1561,7 @@ const CitationEditActions = ({
           type="button"
           onClick={onCancel}
           disabled={busy}
-          className="text-ink-3 hover:text-ink disabled:opacity-50"
+          className="text-ink-3 hover:text-ink disabled:opacity-50 max-md:min-h-11 max-md:px-2"
           data-testid={`${editTestId}-cancel`}
         >
           {t('citations.edit.cancel')}

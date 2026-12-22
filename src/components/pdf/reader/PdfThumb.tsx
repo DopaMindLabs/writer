@@ -12,6 +12,8 @@ interface PdfThumbProps {
   /** Distinct highlight colours on this page, document order, already capped. */
   colors: HighlightColor[];
   onSelect: (page: number) => void;
+  /** Large thumbnails fill their grid cell, for telling pages apart on a phone. */
+  large?: boolean;
   /** Registers the button with the rail's IntersectionObserver for lazy loading. */
   innerRef?: (el: HTMLElement | null) => void;
 }
@@ -27,6 +29,7 @@ export const PdfThumb = ({
   src,
   colors,
   onSelect,
+  large = false,
   innerRef,
 }: PdfThumbProps) => {
   const { t } = useTranslation('screens');
@@ -44,7 +47,8 @@ export const PdfThumb = ({
     >
       <div
         className={cn(
-          'relative h-[84px] w-16 overflow-hidden border bg-paper',
+          'relative overflow-hidden border bg-paper',
+          large ? 'aspect-[1/1.35] w-full' : 'h-[84px] w-16',
           active ? 'border-[1.5px] border-ink' : 'border-rule',
         )}
       >

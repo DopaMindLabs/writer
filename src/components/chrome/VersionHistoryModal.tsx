@@ -9,9 +9,11 @@ import {
 } from '@/components/ui/dialog';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { PillToggle } from '@/components/ui/PillToggle';
+import { ChipGroup } from '@/components/ui/ChipGroup';
+import { useIsPhone } from '@/hooks/useIsPhone';
 import { Button } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
-import { Pin, RotateCcw } from '@/components/libs/icons';
+import { ArrowLeft, Pin, RotateCcw } from '@/components/libs/icons';
 import { IconButton } from '@/components/ui/icon';
 import { useUI, type DiffMode } from '@/store/ui';
 import { useRevisions } from '@/hooks/useRevisions';
@@ -52,14 +54,17 @@ export const VersionHistoryModal = ({ doc }: VersionHistoryModalProps) => {
   }, [open, revisions, compare.base, setCompare]);
 
   const selected = revisions.find((r) => r.id === compare.base) ?? null;
+  // A phone has room for the list or one version, never both.
+  const [viewing, setViewing] = useState(false);
+  useEffect(() => { if (open) setViewing(false); }, [open]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent
         data-testid="version-history-modal"
-        className="flex h-[70vh] max-w-3xl flex-col gap-0 p-0"
+        className="flex h-[70vh] max-w-3xl flex-col gap-0 p-0 max-md:left-0 max-md:top-0 max-md:h-full max-md:max-h-none max-md:w-full max-md:translate-x-0 max-md:translate-y-0 max-md:overflow-hidden max-md:border-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-[env(safe-area-inset-top)]"
       >
-        <DialogHeader className="border-b border-rule px-5 py-4 text-left">
+        <DialogHeader className="border-b border-rule px-5 py-4 text-left max-md:py-3">
           <DialogTitle>{t('versionModal.title')}</DialogTitle>
           <DialogDescription>
             {t('versionModal.description')}
@@ -69,39 +74,67 @@ export const VersionHistoryModal = ({ doc }: VersionHistoryModalProps) => {
           <RevisionList
             revisions={revisions}
             selectedId={compare.base}
-            onSelect={(id) => { setCompare({ base: id, compare: null }); }}
+            onSelect={(id) => {
+              setCompare({ base: id, compare: null });
+              setViewing(true);
+            }}
+            className={cn(viewing && 'max-md:hidden')}
           />
-          <DiffPanel doc={doc} selected={selected} />
+          <DiffPanel
+            doc={doc}
+            selected={selected}
+            onBack={() => { setViewing(false); }}
+            className={cn(!viewing && 'max-md:hidden')}
+          />
         </div>
       </DialogContent>
     </Dialog>
   );
 };
 
+const REVISION_FILTERS: { labelKey: string; matches: (rev: Revision) => boolean }[] = [
+  { labelKey: 'versionModal.filterAll', matches: () => true },
+  { labelKey: 'versionModal.filterPinned', matches: (rev) => Boolean(rev.pinned) },
+  { labelKey: 'versionModal.filterNamed', matches: (rev) => Boolean(rev.label) },
+];
+
 interface RevisionListProps {
   revisions: Revision[];
   selectedId: string | null;
   onSelect: (id: string) => void;
+  className?: string;
 }
 
-const RevisionList = ({ revisions, selectedId, onSelect }: RevisionListProps) => {
+const RevisionList = ({ revisions, selectedId, onSelect, className }: RevisionListProps) => {
   const { t } = useTranslation('chrome');
+  const isPhone = useIsPhone();
+  const [filter, setFilter] = useState(0);
+  const shown = isPhone ? revisions.filter(REVISION_FILTERS[filter].matches) : revisions;
   return (
     <div
       data-testid="version-modal-list"
-      className="w-56 shrink-0 overflow-auto border-r border-rule"
+      className={cn('w-56 shrink-0 overflow-auto border-r border-rule max-md:w-full max-md:border-r-0', className)}
       aria-label={t('versionModal.listLabel')}
     >
-      {revisions.length === 0 ? (
-        <p className="px-4 py-3 font-serif text-[12px] italic text-ink-3">
-          {t('versionModal.empty')}
+      {isPhone && revisions.length > 0 && (
+        <ChipGroup
+          label={t('versionModal.filterLabel')}
+          options={REVISION_FILTERS.map(({ labelKey }) => t(labelKey))}
+          active={filter}
+          onChange={setFilter}
+          className="px-5 py-3"
+        />
+      )}
+      {shown.length === 0 ? (
+        <p className="px-4 py-3 font-serif text-[12px] italic text-ink-3 max-md:px-5 max-md:text-[16px]">
+          {t(revisions.length === 0 ? 'versionModal.empty' : 'versionModal.noMatches')}
         </p>
       ) : (
-        revisions.map((rev, i) => (
+        shown.map((rev) => (
           <RevisionListItem
             key={rev.id}
             revision={rev}
-            isNewest={i === 0}
+            isNewest={rev.id === revisions[0].id}
             selected={rev.id === selectedId}
             onSelect={() => { onSelect(rev.id); }}
           />
@@ -131,7 +164,7 @@ const RevisionListItem = ({
   return (
     <div
       className={cn(
-        'flex items-center gap-2 border-b border-rule/60 px-3 py-2',
+        'flex items-center gap-2 border-b border-rule/60 px-3 py-2 max-md:min-h-14 max-md:pl-5 max-md:pr-1',
         selected && 'bg-paper-2',
       )}
     >
@@ -142,7 +175,7 @@ const RevisionListItem = ({
         aria-current={selected ? 'true' : undefined}
         className="min-w-0 flex-1 text-left"
       >
-        <div className="flex items-center gap-1.5 font-serif text-[12px] text-ink">
+        <div className="flex items-center gap-1.5 font-serif text-[12px] text-ink max-md:text-[16px]">
           <span className={cn(isNewest && 'font-medium')}>
             {formatRevisionAge(revision.createdAt, t)}
           </span>
@@ -152,7 +185,7 @@ const RevisionListItem = ({
             </Eyebrow>
           )}
         </div>
-        <div className="truncate font-serif text-[11px] italic text-ink-3">
+        <div className="truncate font-serif text-[11px] italic text-ink-3 max-md:text-[14px]">
           {formatRevisionSubtitle(revision, t)}
         </div>
       </button>
@@ -169,14 +202,17 @@ const RevisionListItem = ({
 interface DiffPanelProps {
   doc: Doc;
   selected: Revision | null;
+  onBack: () => void;
+  className?: string;
 }
 
-const DiffPanel = ({ doc, selected }: DiffPanelProps) => {
+const DiffPanel = ({ doc, selected, onBack, className }: DiffPanelProps) => {
   const { t } = useTranslation('chrome');
-  const diffMode = useUI((s) => s.diffMode);
+  const isPhone = useIsPhone();
+  const storedMode = useUI((s) => s.diffMode);
+  const diffMode = isPhone ? 'inline' : storedMode;
   const setDiffMode = useUI((s) => s.setDiffMode);
   const setOpen = useUI((s) => s.setVersionModalOpen);
-  const [confirmOpen, setConfirmOpen] = useState(false);
   const currentText = lexicalJsonToPlainText(doc.body);
 
   const restore = (): void => {
@@ -190,7 +226,7 @@ const DiffPanel = ({ doc, selected }: DiffPanelProps) => {
 
   if (!selected) {
     return (
-      <div className="flex flex-1 items-center justify-center p-6">
+      <div className={cn('flex flex-1 items-center justify-center p-6', className)}>
         <p className="font-serif text-[13px] italic text-ink-3">
           {t('versionModal.selectBase')}
         </p>
@@ -199,8 +235,12 @@ const DiffPanel = ({ doc, selected }: DiffPanelProps) => {
   }
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col">
-      <DiffToolbar diffMode={diffMode} setDiffMode={setDiffMode} />
+    <div className={cn('flex min-w-0 flex-1 flex-col', className)}>
+      {isPhone ? (
+        <VersionBackRow revision={selected} onBack={onBack} />
+      ) : (
+        <DiffToolbar diffMode={diffMode} setDiffMode={setDiffMode} />
+      )}
       <div className="min-h-0 flex-1 overflow-auto p-4" data-testid="diff-view">
         {diffMode === 'inline' ? (
           <DiffInline oldText={selected.text} newText={currentText} />
@@ -208,27 +248,47 @@ const DiffPanel = ({ doc, selected }: DiffPanelProps) => {
           <DiffSideBySide oldText={selected.text} newText={currentText} />
         )}
       </div>
-      <div className="flex justify-end border-t border-rule px-4 py-3">
-        <Button
-          kind="secondary"
-          size="sm"
-          data-testid="modal-restore"
-          onClick={() => { setConfirmOpen(true); }}
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-          {t('versionModal.restore')}
-        </Button>
-      </div>
-      <ConfirmDialog
-        open={confirmOpen}
-        onOpenChange={setConfirmOpen}
-        title={t('versionModal.restoreTitle')}
-        description={t('versionModal.restoreConfirm')}
-        confirmLabel={t('versionModal.restore')}
-        cancelLabel={t('versionModal.cancel')}
-        confirmKind="dangerous"
-        onConfirm={restore}
-      />
+      <RestoreFooter onRestore={restore} />
+    </div>
+  );
+};
+
+const RestoreFooter = ({ onRestore }: { onRestore: () => void }) => {
+  const { t } = useTranslation('chrome');
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  return (
+    <>
+        <div className="flex justify-end border-t border-rule px-4 py-3 max-md:px-5 [&>button]:max-md:w-full">
+          <Button
+            kind="secondary"
+            size="sm"
+            data-testid="modal-restore"
+            onClick={() => { setConfirmOpen(true); }}
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            {t('versionModal.restore')}
+          </Button>
+        </div>
+        <ConfirmDialog
+          open={confirmOpen}
+          onOpenChange={setConfirmOpen}
+          title={t('versionModal.restoreTitle')}
+          description={t('versionModal.restoreConfirm')}
+          confirmLabel={t('versionModal.restore')}
+          cancelLabel={t('versionModal.cancel')}
+          confirmKind="dangerous"
+          onConfirm={onRestore}
+        />
+    </>
+  );
+};
+
+const VersionBackRow = ({ revision, onBack }: { revision: Revision; onBack: () => void }) => {
+  const { t } = useTranslation('chrome');
+  return (
+    <div className="flex h-[52px] shrink-0 items-center gap-1 border-b border-rule px-1">
+      <IconButton icon={ArrowLeft} label={t('versionModal.back')} onClick={onBack} data-testid="version-back" />
+      <span className="truncate font-serif text-[16px]">{formatRevisionAge(revision.createdAt, t)}</span>
     </div>
   );
 };
@@ -282,7 +342,7 @@ const DiffInline = ({ oldText, newText }: DiffTextProps) => {
     );
   }
   return (
-    <p className="whitespace-pre-wrap font-serif text-[13px] leading-relaxed text-ink">
+    <p className="whitespace-pre-wrap font-serif text-[13px] leading-relaxed max-md:text-[17px] text-ink">
       {segments.map((seg, i) => (
         <span
           key={i}

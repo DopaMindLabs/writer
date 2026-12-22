@@ -41,7 +41,7 @@ describe('Brain space on a phone', () => {
     expect(await screen.findByText('Tap Add to begin.')).toBeInTheDocument();
     await userEvent.click(screen.getByTestId('brain-add'));
     const sheet = await screen.findByTestId('brain-add-sheet');
-    await userEvent.click(within(sheet).getAllByRole('listitem')[0].querySelector('button') as HTMLButtonElement);
+    await userEvent.click(within(within(sheet).getAllByRole('listitem')[0]).getByRole('button'));
     expect(await screen.findByTestId('brain-detail-drawer', {}, { timeout: 4000 })).toBeInTheDocument();
     await waitFor(async () => { expect(await db.notes.count()).toBe(1); });
   });

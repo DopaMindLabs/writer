@@ -34,7 +34,7 @@ export const PdfReaderFocusToggle = () => {
           to={to}
           data-testid="pdf-focus-toggle"
           aria-label={label}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 transition-colors max-md:h-11 max-md:w-11 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 hover:bg-paper-2 hover:text-ink"
         >
           <Icon className="h-3.5 w-3.5" aria-hidden />
         </Link>

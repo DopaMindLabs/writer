@@ -34,7 +34,7 @@ export const ReaderBackLink = ({ spaceId, onBack }: ReaderBackLinkProps) => {
             }
           : undefined
       }
-      className="inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+      className="inline-flex h-7 w-7 max-md:h-11 max-md:w-11 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
     >
       <Icon icon={ArrowLeft} size="xs" />
     </Link>

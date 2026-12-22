@@ -1134,7 +1134,9 @@
       "copyTag": "Copy tag",
       "copyTagAria": "Copy tag {{value}}",
       "copiedTitle": "Copied",
-      "copiedTagAria": "Copied tag {{value}}"
+      "copiedTagAria": "Copied tag {{value}}",
+      "copyInText": "Copy for your text",
+      "copiedInText": "Copied"
     },
     "manualAdd": {
       "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
@@ -1288,6 +1290,13 @@
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
       "reset": "Reset zoom, currently {{pct}}%"
+    },
+    "phone": {
+      "pages": "Pages",
+      "position": "{{page}} of {{total}}",
+      "highlights": "Highlights",
+      "info": "Info",
+      "bar": "PDF tools"
     }
   }
 }

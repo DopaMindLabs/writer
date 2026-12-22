@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Files } from '@/components/libs/icons';
 import { PdfReaderToggle } from '@/components/pdf/reader/PdfReaderToggle';
+import { useIsPhone } from '@/hooks/useIsPhone';
 import { ReaderBackLink } from './ReaderBackLink';
 
 interface MediaReaderToolbarProps {
@@ -28,15 +29,17 @@ export const MediaReaderToolbar = ({
 }: MediaReaderToolbarProps) => {
   const { t } = useTranslation('screens');
   const [searchParams] = useSearchParams();
+  // A phone keeps its page picker on the bar under the page.
+  const isPhone = useIsPhone();
   const focused = searchParams.get('focus') === '1';
 
   return (
     <div
       data-testid="media-reader-toolbar"
-      className="flex h-9 shrink-0 items-center gap-1 border-b border-rule bg-paper-2 px-3 md:px-4"
+      className="flex h-9 max-md:h-12 shrink-0 items-center gap-1 border-b border-rule bg-paper-2 px-3 md:px-4"
     >
       <ReaderBackLink spaceId={spaceId} onBack={onBack} />
-      {hasItem && !focused ? (
+      {hasItem && !focused && !isPhone ? (
         <PdfReaderToggle
           mediaId={mediaId}
           icon={Files}

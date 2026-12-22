@@ -292,7 +292,13 @@
     "restoreConfirm": "Your current text is saved as a version first, so you can undo this.",
     "cancel": "Cancel",
     "pin": "Pin",
-    "unpin": "Unpin"
+    "unpin": "Unpin",
+    "back": "All versions",
+    "filterLabel": "Show",
+    "filterAll": "All",
+    "filterPinned": "Pinned",
+    "filterNamed": "Named",
+    "noMatches": "No versions here yet."
   },
   "saveVersion": {
     "title": "Save version",

@@ -11,6 +11,7 @@ import {
   sampleSection,
   serializedBody,
 } from '@/test/fixtures';
+import { stubPhoneViewport } from '@/test/viewport';
 import { registerEditorHandle } from '@/lib/collab/editorRegistry';
 import { VersionHistoryModal } from './VersionHistoryModal';
 
@@ -138,5 +139,40 @@ describe('VersionHistoryModal', () => {
 
     const updated = await db.docs.get(doc.id);
     expect(updated?.body).toBe(serializedBody('the quick brown fox'));
+  });
+
+  describe('on a phone', () => {
+    beforeEach(() => { stubPhoneViewport(); });
+    afterEach(() => { vi.restoreAllMocks(); });
+
+    it('steps from the list into one version and back', async () => {
+      await db.revisions.put(makeRevision({ id: 'r1', text: 'the slow brown fox' }));
+      openModal();
+      renderWithProviders(<VersionHistoryModal doc={doc} />);
+      await userEvent.click(await screen.findByTestId('version-modal-item-r1'));
+      // One column, whatever layout was chosen on a wider screen.
+      expect(screen.queryByTestId('diff-mode-toggle')).not.toBeInTheDocument();
+      expect(screen.getByTestId('diff-view')).toHaveTextContent('slow');
+      expect(screen.getByTestId('version-modal-list')).toHaveClass('max-md:hidden');
+      await userEvent.click(screen.getByTestId('version-back'));
+      expect(screen.getByTestId('version-modal-list')).not.toHaveClass('max-md:hidden');
+    });
+
+    it('filters to pinned and to named versions', async () => {
+      await db.revisions.bulkPut([
+        makeRevision({ id: 'plain', createdAt: 3 }),
+        makeRevision({ id: 'pinned', pinned: true, createdAt: 2 }),
+        makeRevision({ id: 'named', label: 'Before the cut', createdAt: 1 }),
+      ]);
+      openModal();
+      renderWithProviders(<VersionHistoryModal doc={doc} />);
+      await screen.findByTestId('version-modal-item-plain');
+      await userEvent.click(screen.getByRole('button', { name: 'Pinned' }));
+      expect(screen.getByTestId('version-modal-item-pinned')).toBeInTheDocument();
+      expect(screen.queryByTestId('version-modal-item-plain')).not.toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Named' }));
+      expect(screen.getByTestId('version-modal-item-named')).toBeInTheDocument();
+      expect(screen.queryByTestId('version-modal-item-pinned')).not.toBeInTheDocument();
+    });
   });
 });

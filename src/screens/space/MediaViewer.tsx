@@ -69,7 +69,7 @@ export const MediaViewerScreen = () => {
         >
           <MediaViewerContent spaceId={spaceId} item={item} view={view} focused={focused} />
         </main>
-        <MobileTabs spaceId={spaceId} docId={lastDocId} />
+        {!item && <MobileTabs spaceId={spaceId} docId={lastDocId} />}
         <MobileMoreSheet spaceId={spaceId} docId={lastDocId} />
       </div>
     </div>

@@ -25,7 +25,7 @@ export const PdfReaderPageArea = ({
   view,
   showPager = true,
 }: PdfReaderPageAreaProps) => (
-  <div className={cn('relative min-w-0 flex-1', showPager && '@container/pdf-page')}>
+  <div className={cn('relative min-h-0 min-w-0 flex-1', showPager && '@container/pdf-page')}>
     <MediaViewerPdf
       mediaId={item.id}
       spaceId={spaceId}

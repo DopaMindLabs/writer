@@ -6,13 +6,13 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
   data-testid="citations-pane"
 >
   <div
-    class="border-b border-rule px-4 md:px-10 py-6"
+    class="border-b border-rule max-md:hidden px-4 md:px-10 py-6"
   >
     <div
       class="flex items-baseline justify-between"
     >
       <div
-        class="font-mono tracking-[0.11em] leading-none text-[10px]"
+        class="font-mono tracking-[0.11em] leading-none max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px]"
       >
         <span
           class="text-ink-3"
@@ -26,7 +26,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         </span>
       </div>
       <div
-        class="font-mono tracking-[0.11em] text-[10px] text-ink-4"
+        class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-4"
       >
         2 entries
       </div>
@@ -74,7 +74,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
       </div>
     </div>
     <div
-      class="flex items-center gap-5 text-[11px]"
+      class="flex items-center gap-5 text-[11px] max-md:gap-2 max-md:text-[16px]"
     >
       <button
         class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 border-b border-ink bg-transparent text-ink hover:text-ink-2 max-md:h-11 max-md:text-[15px] h-auto px-0 pb-[2px] text-xs"
@@ -84,7 +84,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         ↑ upload .bib / .ris
       </button>
       <button
-        class="text-ink-3 hover:text-ink"
+        class="text-ink-3 hover:text-ink max-md:min-h-11 max-md:px-3 max-md:text-ink"
         data-testid="citations-add-toggle"
         type="button"
       >
@@ -103,7 +103,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
     data-tour="tour-citations-list"
   >
     <div
-      class="md:grid md:grid-cols-[2rem_7rem_minmax(8rem,12rem)_minmax(0,1fr)_4rem_6rem_4rem] font-mono tracking-[0.11em] text-[9px] text-ink-3 sticky top-0 z-10 hidden gap-4 border-b border-rule bg-paper py-2 px-4 md:px-10"
+      class="md:grid md:grid-cols-[2rem_7rem_minmax(8rem,12rem)_minmax(0,1fr)_4rem_6rem_4rem] font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[9px] text-ink-3 sticky top-0 z-10 hidden gap-4 border-b border-rule bg-paper py-2 px-4 md:px-10"
     >
       <span
         class="flex items-center"
@@ -164,13 +164,13 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
     </div>
     <div
       aria-label="View citation alpha2020"
-      class="flex cursor-pointer flex-col gap-1 border-b border-rule py-3 hover:bg-paper-2 focus:bg-paper-2 focus:outline-none md:items-baseline md:gap-4 md:py-2.5 md:grid md:grid-cols-[2rem_7rem_minmax(8rem,12rem)_minmax(0,1fr)_4rem_6rem_4rem] px-4 md:px-10"
+      class="flex cursor-pointer flex-col gap-1 border-b border-rule py-3.5 hover:bg-paper-2 focus:bg-paper-2 focus:outline-none md:items-baseline md:gap-4 md:py-2.5 md:grid md:grid-cols-[2rem_7rem_minmax(8rem,12rem)_minmax(0,1fr)_4rem_6rem_4rem] px-4 md:px-10"
       data-testid="citation-row-c-a"
       role="button"
       tabindex="0"
     >
       <span
-        class="flex items-center"
+        class="hidden items-center md:flex"
       >
         <span
           class="inline-flex items-center gap-2 font-sans"
@@ -212,15 +212,21 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         alpha2020
       </span>
       <span
-        class="font-serif text-[16px] text-ink md:hidden"
+        class="font-serif text-[17px] leading-snug text-ink md:hidden"
       >
         Alpha
       </span>
       <span
-        class="truncate font-serif text-[14px] italic text-ink"
+        class="truncate font-serif text-[14px] italic text-ink max-md:font-sans max-md:not-italic max-md:text-ink-3"
         data-testid="citation-row-c-a-authors"
       >
         Smith, John
+        <span
+          class="md:hidden"
+        >
+          , 
+          2020
+        </span>
       </span>
       <span
         class="hidden truncate font-serif text-[14px] text-ink-2 md:inline"
@@ -235,7 +241,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         2020
       </span>
       <span
-        class="font-mono tracking-[0.11em] text-[9px] text-ink-3 hidden md:inline"
+        class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[9px] text-ink-3 hidden md:inline"
         data-testid="citation-row-c-a-type"
       >
         article
@@ -246,47 +252,16 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
       >
         —
       </span>
-      <div
-        class="font-mono tracking-[0.11em] text-[10px] text-ink-3 flex flex-wrap items-center gap-2 md:hidden"
-      >
-        <span>
-          alpha2020
-        </span>
-        <span
-          class="text-ink-4"
-        >
-          ·
-        </span>
-        <span>
-          2020
-        </span>
-        <span
-          class="text-ink-4"
-        >
-          ·
-        </span>
-        <span>
-          article
-        </span>
-        <span
-          class="text-ink-4"
-        >
-          ·
-        </span>
-        <span>
-          unused
-        </span>
-      </div>
     </div>
     <div
       aria-label="View citation beta2021"
-      class="flex cursor-pointer flex-col gap-1 border-b border-rule py-3 hover:bg-paper-2 focus:bg-paper-2 focus:outline-none md:items-baseline md:gap-4 md:py-2.5 md:grid md:grid-cols-[2rem_7rem_minmax(8rem,12rem)_minmax(0,1fr)_4rem_6rem_4rem] px-4 md:px-10"
+      class="flex cursor-pointer flex-col gap-1 border-b border-rule py-3.5 hover:bg-paper-2 focus:bg-paper-2 focus:outline-none md:items-baseline md:gap-4 md:py-2.5 md:grid md:grid-cols-[2rem_7rem_minmax(8rem,12rem)_minmax(0,1fr)_4rem_6rem_4rem] px-4 md:px-10"
       data-testid="citation-row-c-b"
       role="button"
       tabindex="0"
     >
       <span
-        class="flex items-center"
+        class="hidden items-center md:flex"
       >
         <span
           class="inline-flex items-center gap-2 font-sans"
@@ -328,15 +303,21 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         beta2021
       </span>
       <span
-        class="font-serif text-[16px] text-ink md:hidden"
+        class="font-serif text-[17px] leading-snug text-ink md:hidden"
       >
         Beta
       </span>
       <span
-        class="truncate font-serif text-[14px] italic text-ink"
+        class="truncate font-serif text-[14px] italic text-ink max-md:font-sans max-md:not-italic max-md:text-ink-3"
         data-testid="citation-row-c-b-authors"
       >
         Smith, John
+        <span
+          class="md:hidden"
+        >
+          , 
+          2021
+        </span>
       </span>
       <span
         class="hidden truncate font-serif text-[14px] text-ink-2 md:inline"
@@ -351,7 +332,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         2021
       </span>
       <span
-        class="font-mono tracking-[0.11em] text-[9px] text-ink-3 hidden md:inline"
+        class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[9px] text-ink-3 hidden md:inline"
         data-testid="citation-row-c-b-type"
       >
         book
@@ -362,43 +343,14 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
       >
         2×
       </span>
-      <div
-        class="font-mono tracking-[0.11em] text-[10px] text-ink-3 flex flex-wrap items-center gap-2 md:hidden"
-      >
-        <span>
-          beta2021
-        </span>
-        <span
-          class="text-ink-4"
-        >
-          ·
-        </span>
-        <span>
-          2021
-        </span>
-        <span
-          class="text-ink-4"
-        >
-          ·
-        </span>
-        <span>
-          book
-        </span>
-        <span
-          class="text-ink-4"
-        >
-          ·
-        </span>
-        <span>
-          2× used
-        </span>
-      </div>
     </div>
   </div>
   <div
-    class="font-mono tracking-[0.11em] text-[10px] text-ink-3 flex flex-col gap-2 border-t border-rule py-3 md:flex-row md:items-center md:justify-between px-4 md:px-10"
+    class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3 flex items-center justify-between gap-2 border-t border-rule py-3 max-md:py-1 px-4 md:px-10"
   >
-    <span>
+    <span
+      class="max-md:hidden"
+    >
       Style — Chicago (Author-date)
     </span>
     <div

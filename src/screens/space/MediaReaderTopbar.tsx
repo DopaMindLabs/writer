@@ -4,6 +4,9 @@ import { Topbar } from '@/components/chrome/Topbar';
 import { PanelRight } from '@/components/libs/icons';
 import { PdfReaderToggle } from '@/components/pdf/reader/PdfReaderToggle';
 import { PdfReaderFocusToggle } from '@/components/pdf/reader/PdfReaderFocusToggle';
+import { PhoneNavBar } from '@/components/chrome/PhoneNavBar';
+import { useIsPhone } from '@/hooks/useIsPhone';
+import { routes } from '@/lib/routes';
 import { MediaReaderToolbar } from './MediaReaderToolbar';
 import type { PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import type { MediaItem } from '@/db/schema';
@@ -37,12 +40,25 @@ export const MediaReaderTopbar = ({
 }: MediaReaderTopbarProps) => {
   const { t } = useTranslation('screens');
   const [searchParams] = useSearchParams();
+  const isPhone = useIsPhone();
   const focused = searchParams.get('focus') === '1';
 
   const crumbSuffix =
     item && view.numPages > 0
       ? t('pdfReader.crumbSuffix', { page: view.pageNumber, total: view.numPages })
       : undefined;
+
+  if (isPhone) {
+    return (
+      <PhoneNavBar
+        title={item?.name ?? t('mediaLibrary.title')}
+        backTo={routes.mediaLibrary(spaceId)}
+        backLabel={t('mediaViewer.back')}
+        trailing={item ? <PdfReaderFocusToggle /> : undefined}
+        data-testid="media-viewer-back"
+      />
+    );
+  }
 
   return (
     <>

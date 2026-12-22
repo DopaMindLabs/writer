@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useUI, DEFAULT_PDF_READER_PREF, type PdfReaderPanel } from '@/store/ui';
 import { usePdfAnnotations } from '@/hooks/usePdfAnnotations';
 import { useTranslation } from 'react-i18next';
@@ -8,8 +9,10 @@ import { PdfReaderRail } from '@/components/pdf/reader/PdfReaderRail';
 import { PdfReaderPanelHost } from '@/components/pdf/reader/PdfReaderPanelHost';
 import { PdfReaderOverflowMenu } from '@/components/pdf/reader/PdfReaderOverflowMenu';
 import { PdfThumbRail } from '@/components/pdf/reader/PdfThumbRail';
+import { PhonePdfBar } from '@/components/pdf/reader/PhonePdfBar';
+import { useIsPhone } from '@/hooks/useIsPhone';
 import { PdfReaderPageArea } from './PdfReaderPageArea';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem, PdfAnnotation } from '@/db/schema';
 
 interface PdfReaderSurfaceProps {
   spaceId: string;
@@ -18,6 +21,37 @@ interface PdfReaderSurfaceProps {
   /** Focus mode hides the thumbnail column, side panel and glyph rail. */
   focused?: boolean;
 }
+
+interface ReaderSideChromeProps {
+  item: MediaItem;
+  view: PdfViewport;
+  annotations: PdfAnnotation[];
+  overflowSlot: ReactNode;
+}
+
+/** The wide layout's active side panel and the glyph rail that switches it. */
+const ReaderSideChrome = ({ item, view, annotations, overflowSlot }: ReaderSideChromeProps) => {
+  const panel = useUI((s) => (s.pdfReaderPrefs[item.id] ?? DEFAULT_PDF_READER_PREF).panel);
+  const setPref = useUI((s) => s.setPdfReaderPref);
+  return (
+    <>
+      <PdfReaderPanelHost
+        panel={panel}
+        item={item}
+        annotationCount={annotations.length}
+        onNavigateToPage={view.goToPage}
+      />
+      <PdfReaderRail
+        panel={panel}
+        annotations={annotations}
+        numPages={view.numPages}
+        onPanelChange={(next: PdfReaderPanel) => { setPref(item.id, { panel: next }); }}
+        onNavigateToPage={view.goToPage}
+        overflowSlot={overflowSlot}
+      />
+    </>
+  );
+};
 
 /**
  * The reader body: the page area with its quiet pager on the left, then — unless
@@ -29,13 +63,25 @@ export const PdfReaderSurface = ({ spaceId, item, view, focused = false }: PdfRe
   const { t } = useTranslation('screens');
   const filing = usePdfFiling(spaceId);
   const pref = useUI((s) => s.pdfReaderPrefs[item.id] ?? DEFAULT_PDF_READER_PREF);
-  const setPref = useUI((s) => s.setPdfReaderPref);
   const annotations = usePdfAnnotations(item.id);
-  const showThumbs = pref.thumbs && !focused;
-  const showRail = !pref.railHidden && !focused;
+  const isPhone = useIsPhone();
+  const showThumbs = pref.thumbs && !focused && !isPhone;
+  const showRail = !pref.railHidden && !focused && !isPhone;
+
+  const overflowMenu = (
+    <PdfReaderOverflowMenu
+      spaceId={spaceId}
+      onFilePdf={() => filing.file(item.id)}
+      canZoomIn={view.scale < MAX_SCALE}
+      canZoomOut={view.scale > MIN_SCALE}
+      onZoomIn={view.zoomIn}
+      onZoomOut={view.zoomOut}
+      onResetZoom={view.resetZoom}
+    />
+  );
 
   return (
-    <div className="relative flex min-h-0 flex-1 bg-paper">
+    <div className="relative flex min-h-0 flex-1 bg-paper max-md:flex-col">
       {filing.failed && (
         <InlineBanner className="absolute inset-x-0 top-0 z-20" role="alert" kind="error" dismissible onDismiss={filing.dismiss}>
           {t('brainSpace.canvas.pdfFailed')}
@@ -52,36 +98,12 @@ export const PdfReaderSurface = ({ spaceId, item, view, focused = false }: PdfRe
           onNext={view.next}
         />
       )}
-      <PdfReaderPageArea spaceId={spaceId} item={item} view={view} showPager={!showThumbs} />
-      {showRail && (
-        <PdfReaderPanelHost
-          panel={pref.panel}
-          item={item}
-          annotationCount={annotations.length}
-          onNavigateToPage={view.goToPage}
-        />
+      <PdfReaderPageArea spaceId={spaceId} item={item} view={view} showPager={!showThumbs && !isPhone} />
+      {isPhone && !focused && (
+        <PhonePdfBar item={item} view={view} annotations={annotations} overflowSlot={overflowMenu} />
       )}
       {showRail && (
-        <PdfReaderRail
-          panel={pref.panel}
-          annotations={annotations}
-          numPages={view.numPages}
-          onPanelChange={(panel: PdfReaderPanel) => {
-            setPref(item.id, { panel });
-          }}
-          onNavigateToPage={view.goToPage}
-          overflowSlot={
-            <PdfReaderOverflowMenu
-              spaceId={spaceId}
-              onFilePdf={() => filing.file(item.id)}
-              canZoomIn={view.scale < MAX_SCALE}
-              canZoomOut={view.scale > MIN_SCALE}
-              onZoomIn={view.zoomIn}
-              onZoomOut={view.zoomOut}
-              onResetZoom={view.resetZoom}
-            />
-          }
-        />
+        <ReaderSideChrome item={item} view={view} annotations={annotations} overflowSlot={overflowMenu} />
       )}
     </div>
   );

@@ -34,6 +34,7 @@ import { PDF_MIME } from '@/data/media';
 import { useUI, type PdfReaderPref } from '@/store/ui';
 import type { MediaItem } from '@/db/schema';
 import type { PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
+import { stubPhoneViewport } from '@/test/viewport';
 import { PdfReaderSurface } from './PdfReaderSurface';
 
 const item: MediaItem = {
@@ -131,5 +132,46 @@ describe('PdfReaderSurface', () => {
     expect(screen.queryByTestId('pdf-pager')).not.toBeInTheDocument();
     // The column keeps its own docked foot pager.
     expect(screen.getByTestId('pdf-thumb-pager')).toBeInTheDocument();
+  });
+});
+
+describe('PdfReaderSurface on a phone', () => {
+  beforeEach(() => {
+    stubPhoneViewport();
+    setPref({ thumbs: true, panel: 'info' });
+  });
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  it('replaces the side chrome with a bar under the page', () => {
+    renderWithProviders(<PdfReaderSurface spaceId="s1" item={item} view={viewWith(55)} />);
+    expect(screen.getByTestId('phone-pdf-position')).toHaveTextContent('1 of 55');
+    for (const wide of ['pdf-thumb-rail', 'pdf-reader-panel', 'pdf-pager']) {
+      expect(screen.queryByTestId(wide)).not.toBeInTheDocument();
+    }
+  });
+
+  it('jumps to a page from the page sheet and closes it', async () => {
+    const goToPage = vi.fn();
+    renderWithProviders(
+      <PdfReaderSurface spaceId="s1" item={item} view={{ ...viewWith(3), goToPage }} />,
+    );
+    await userEvent.click(screen.getByTestId('phone-pdf-pages'));
+    await userEvent.click(await screen.findByTestId('pdf-thumb-3'));
+    expect(goToPage).toHaveBeenCalledWith(3);
+    expect(screen.queryByTestId('phone-pdf-sheet')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['phone-pdf-highlights', 'Highlights'],
+    ['phone-pdf-info', 'Info'],
+  ])('opens %s as a sheet', async (button, title) => {
+    renderWithProviders(<PdfReaderSurface spaceId="s1" item={item} view={viewWith(3)} />);
+    await userEvent.click(screen.getByTestId(button));
+    expect(await screen.findByRole('dialog', { name: title })).toBeInTheDocument();
+  });
+
+  it('leaves the page alone in focus mode', () => {
+    renderWithProviders(<PdfReaderSurface spaceId="s1" item={item} view={viewWith(3)} focused />);
+    expect(screen.queryByTestId('phone-pdf-bar')).not.toBeInTheDocument();
   });
 });
