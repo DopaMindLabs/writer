@@ -21,7 +21,7 @@ const TABS: { value: MediaFilter; labelKey: string }[] = [
 
 const tabClass = (active: boolean): string =>
   cn(
-    'border-b-2 pb-1 font-sans text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink',
+    'border-b-2 pb-1 font-sans text-[13px] transition-colors max-md:min-h-11 max-md:px-1 max-md:text-[15px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink',
     active ? 'border-ink text-ink' : 'border-transparent text-ink-3 hover:text-ink',
   );
 
@@ -37,7 +37,7 @@ export const MediaFilterTabs = ({ value, onChange }: MediaFilterTabsProps) => {
     <div
       role="tablist"
       aria-label={t('mediaLibrary.list.filtersLabel')}
-      className="flex items-center gap-4"
+      className="flex items-center gap-4 max-md:gap-2"
     >
       {TABS.map((tab) => (
         <button

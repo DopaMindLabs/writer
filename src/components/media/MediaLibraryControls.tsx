@@ -26,7 +26,7 @@ export const MediaLibraryControls = ({
   const { t } = useTranslation('screens');
 
   return (
-    <div className="mb-2 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-rule pb-3">
+    <div className="mb-2 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-rule pb-3 max-md:gap-x-2 max-md:gap-y-1 max-md:pb-1">
       <SearchField
         value={query}
         onChange={(event) => { onQueryChange(event.target.value); }}

@@ -6,7 +6,7 @@ exports[`SyncResultsTable > snapshot > should match the snapshot of the per-spac
     class="mt-6"
   >
     <h3
-      class="font-mono text-ink-3 text-[10px] tracking-[0.08em]"
+      class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] tracking-[0.08em]"
     >
       Last run
     </h3>

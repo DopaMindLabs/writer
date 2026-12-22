@@ -7,10 +7,10 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
     data-testid="templates-screen"
   >
     <header
-      class="flex items-center justify-between border-b border-rule px-4 py-3 md:px-12 md:py-5"
+      class="flex items-center justify-between border-b border-rule px-4 py-1 md:px-12 md:py-5"
     >
       <a
-        class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3 inline-flex items-center gap-1.5 hover:text-ink"
+        class="font-mono tracking-[0.11em] max-md:font-sans max-md:tracking-normal text-[10px] text-ink-3 inline-flex items-center gap-1.5 hover:text-ink max-md:min-h-11 max-md:text-[15px]"
         data-discover="true"
         data-testid="templates-back"
         href="/"
@@ -418,7 +418,7 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
               </span>
             </div>
             <button
-              class="font-serif text-[18px] italic text-ink underline underline-offset-4 hover:text-ink-2 disabled:opacity-50"
+              class="font-serif text-[18px] italic text-ink underline underline-offset-4 hover:text-ink-2 disabled:opacity-50 max-md:min-h-12 max-md:truncate max-md:bg-ink max-md:px-4 max-md:text-[17px] max-md:text-paper max-md:no-underline"
               data-testid="templates-submit"
               type="submit"
             >

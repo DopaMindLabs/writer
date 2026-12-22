@@ -40,7 +40,7 @@
 | 6 | **Citations** | Manual + BibTeX import (paste or `.bib` upload), tag-based search, bulk edit / bulk delete, `.bib` export. Available as a screen, a split-view pane, and a drawer. |
 | 7 | **Notebooks** | Space-scoped collections of photographed/imported pages under Workshop. Multiple pages can be added, browsed, reordered, rotated and deleted from a PDF-style page rail/viewer. |
 | 8 | **Sidebar** | Per-space navigation: section list, doc list, Workshop notebooks, a per-section ⋯ menu, add section, drag / keyboard reordering of sections and documents, Brain Space link with unsorted-note count, settings cog. The Workshop section is protected from rename and delete. |
-| 9 | **Mobile nav** | Hamburger drawer on small viewports; a bottom **more** sheet whose App group (settings, about, help, what's new, accessibility, account, contact) is shared with the desktop Quick Settings menu so the two cannot drift; settings tabs reflow without horizontal overflow. On the settings shells the wordmark / tag badge is the "back to root" affordance (the SpaceRail's own home link is hidden on mobile). |
+| 9 | **Phone layout** | Below 768 px (§ 4.18): hamburger drawer headed by the space name (tap to switch space); a **This document** sheet for the open document; a format bar above the keyboard on touch; a bottom **more** sheet whose App group (settings, about, help, what's new, accessibility, account, contact) is shared with the desktop Quick Settings menu so the two cannot drift; Settings, space settings and Help open as a list of sections with one back arrow. |
 | 10 | **Global settings** | Editor preferences (floating toolbar toggle), Theme (Light / Dark / High Contrast), a local **Profile** (display name + presence colour), plus Typography, Shortcuts, and Backups tabs. |
 | 11 | **Per-space settings** | General (name, tag), Sharing (coming soon), Template (coming soon), Members, Backups (canonical archive snapshots + history + download/restore), Danger Zone (delete with typed confirmation). |
 | 12 | **Persistence** | IndexedDB persistence for documents and notebooks. Survives reload, route changes, browser restart. |
@@ -280,7 +280,7 @@ Two panes separated by a draggable divider.
 
 The divider percentage persists in the UI store.
 
-**Mobile.** On viewports below the breakpoint, Split shows a "Split view needs a larger screen" notice and an **Open in Write** link.
+**Phones.** Below 768 px, in either orientation, Split shows one side at a time behind a two-part switch, with a **Leave split** arrow. Both sides stay mounted, so switching keeps the caret, scroll and unsaved keystrokes. There is no divider. It opens from the document sheet's **Split view** row.
 
 *Covered by:* `split-and-sidebar.spec.ts`, `split-sidebar.spec.ts`, `Split.test.tsx`.
 
@@ -352,7 +352,7 @@ The per-space navigation column.
 - **Drag announcements:** dnd-kit's default id-based live region is hidden (portaled into an `aria-hidden` host so its `role="status"` never collides with the app's status announcers); a labelled `aria-live` announcer narrates each drag ("Picked up…", "Moved … to …") for assistive technology.
 - **Brain space link:** routes to `/s/:spaceId/brain-space`; shows the unsorted-note count and highlights when active.
 - **Footer:** Home, About, GitHub links.
-- **Mobile:** replaced by a hamburger button in the topbar that opens the same content (the SpaceRail plus the sidebar) in a dialog drawer. The drawer closes when the user taps a destination. During an inline document rename, **Escape** restores the original name and keeps the drawer open. A second **Escape** closes the drawer.
+- **Mobile:** replaced by a hamburger button in the topbar that opens the same content (the sidebar, without the SpaceRail) in a dialog drawer. The space name at its head opens a sheet of every space, **New space** and the current space's settings; a **Home** row sits at the foot. The drawer closes when the user taps a destination. During an inline document rename, **Escape** restores the original name and keeps the drawer open. A second **Escape** closes the drawer.
 
 *Covered by:* `mobile-nav.spec.ts`, `doc-rename-mobile.spec.ts`, `split-and-sidebar.spec.ts`, `sidebar-sections.spec.ts`, `sidebar-section-delete.spec.ts`, `sidebar-reorder.spec.ts`, `doc-move-section.spec.ts`, `Sidebar.test.tsx`, `DocSectionSubmenu.test.tsx`, `MobileNavDrawer.test.tsx`.
 
@@ -379,7 +379,7 @@ Adapts to screen size and mode.
 
 ### 4.9 Global settings (`/settings`)
 
-Tabbed user-wide preferences. The shell-header wordmark badge (`L`) links back to Home — the primary way out of settings on mobile, where the SpaceRail's home link is hidden.
+Tabbed user-wide preferences. The shell-header wordmark badge (`L`) links back to Home. On phones the tabs become a full-width list; opening one replaces the list, and the back arrow returns to it, then to Home.
 
 | Tab | Status | Contents |
 |-----|--------|----------|
@@ -391,7 +391,7 @@ Tabbed user-wide preferences. The shell-header wordmark badge (`L`) links back t
 | **Profile** | Active | On-device profile: an editable **display name** and a **presence colour** (five-hue picker). The name and colour label your cursor to collaborators — today across your own tabs on this device (see § 4.2). Stored locally only. Cloud sync lives in its own tab (§ 4.9.1), not here. |
 | **About** | Active | Build information and links: app **version**, the **commit** SHA and **build time** embedded at build time (`vite.config.ts` defines → `lib/version`), the licence, and Source / Changelog / Send-feedback links to the repository. |
 
-Mobile: all tabs reflow without horizontal overflow at 390×800.
+Phones: every section fits 390×800 without horizontal overflow.
 
 *Covered by:* `settings.spec.ts`, `settings-mobile.spec.ts`, `Settings.test.tsx`, `ProfileTab.test.tsx`, `CloudSyncTab.test.tsx`, `AboutTab.test.tsx`, `PresenceHuePicker.test.tsx`, `profile.test.ts`.
 
@@ -1043,7 +1043,7 @@ Attachment framing, assembly and transfer are covered by
 
 ### 4.10 Per-space settings (`/s/:spaceId/settings`)
 
-Reached via the cog in the sidebar header. The **back** link returns to the active space (not Home). The shell-header tag badge is likewise a link back to the space's Write view — the way out of settings on mobile.
+Reached via the cog in the sidebar header. The **back** link returns to the active space (not Home). The shell-header tag badge is likewise a link back to the space's Write view; on phones the back arrow does the same from the list of sections.
 
 | Tab | Status | Contents |
 |-----|--------|----------|
@@ -1351,6 +1351,27 @@ See [`src/pdf-annotator/README.md`](../src/pdf-annotator/README.md).
 
 ---
 
+### 4.18 Phone layout
+
+"Phone" means narrower than 768 px (Tailwind `md`), in either orientation. Restyling uses `max-md:` classes; a different structure uses `useIsPhone()`. The format bar alone also needs a coarse pointer (`useCoarsePointer()`), so a narrow desktop window keeps its floating toolbar.
+
+| Area | On a phone |
+|------|------------|
+| **Targets and text** | Controls are at least 44 px; form fields are 16 px, so iOS does not zoom on focus. `viewport-fit=cover` with `env(safe-area-inset-*)` keeps bars clear of notches. |
+| **Menus** | Dropdowns, popovers and selects dock to the bottom edge as sheets. New sheets use `BottomSheet`. |
+| **Home** | **Continue writing** opens the document edited last, across all spaces; below it, every space with its document count. |
+| **Document sheet** | The top bar's **⋯**: info and word target, outline, split view, version history, save a version, rename, move, delete. |
+| **Format bar** | While the editor has focus it replaces the bottom tabs and follows the keyboard (`useKeyboardInset`): styles, bold, italic, list, add a citation, undo, hide keyboard. A picked citation goes in at the caret as `(Smith and Lee, 2003)`. |
+| **Brain space** | One column of cards, newest first, and an **Add** sheet of note kinds. Canvas positions are stored but not shown, and connecting notes needs a larger screen. |
+| **Citations** | Rows show title, authors and year; details offer **Copy for your text**. |
+| **Version history** | Full screen: a list filtered by All, Pinned or Named, then one version with an inline diff. The stored diff layout is not changed. |
+| **PDF reader** | A bar under the page opens Pages (thumbnails), Highlights and Info as sheets. The stored per-document panel preferences are ignored, not overwritten. |
+| **Empty and missing** | An empty space offers **New document**; an unknown address offers **Back to writing**. |
+
+*Covered by:* `phone-home.spec.ts`, `phone-document-menu.spec.ts`, `phone-writing.spec.ts`, `split-mobile.spec.ts`, `settings-mobile.spec.ts`, `settings-mobile-nav.spec.ts`, `mobile-tabs.spec.ts`, `pdf-reader-chrome.spec.ts`.
+
+---
+
 ## 5. State management
 
 A single Zustand store (`useUI`) holds UI state. Persisted (via `localStorage`): `theme`, `currentSpaceId`, `floatingToolbarEnabled`, `splitDividerPct`. Session-only: `currentDocId`, `citationsDrawerOpen`, `mobileNavOpen`, `focusedNoteId`, `detailNoteId`, plus an export flag.
@@ -1413,6 +1434,9 @@ article renderer shows it as a `Kbd`, and search excerpts show the same formatte
 | `split-sidebar.spec.ts` | Redundant split + sidebar coverage |
 | `brain-space.spec.ts` | Brain Space mount + count |
 | `mobile-nav.spec.ts` | Mobile nav drawer |
+| `phone-home.spec.ts` | Phone Home, space switcher, broken links, Brain space column |
+| `phone-document-menu.spec.ts` | Phone document sheet: rename, move, versions, split, delete |
+| `phone-writing.spec.ts` | Touch format bar, adding and copying a citation |
 | `split-views.spec.ts` | Split right-pane picker (brain space, citations, library) |
 | `pdf-viewer.spec.ts` | PDF render, text layer, zoom, paging, corrupt-file recovery |
 | `pdf-annotation-strip.spec.ts` | Selection strip: highlight/underline/strikethrough, notes, overlap split, context menu |

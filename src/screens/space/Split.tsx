@@ -269,7 +269,7 @@ const SplitRightHeader = ({
   onPickRight: (e: ChangeEvent<HTMLSelectElement>) => void;
 }) => (
   <>
-    <Eyebrow asChild>
+    <Eyebrow asChild className="max-md:hidden">
       <span>RIGHT —</span>
     </Eyebrow>
     <Select
@@ -278,7 +278,7 @@ const SplitRightHeader = ({
       value={withParam ?? ''}
       onChange={onPickRight}
       aria-label="Right pane document"
-      className="flex-1 truncate font-mono text-[10px] tracking-wider focus-within:underline"
+      className="flex-1 truncate font-mono text-[10px] tracking-wider max-md:font-sans max-md:tracking-normal focus-within:underline"
       options={[
         ...(candidates.length === 0
           ? [{ value: '', label: '(no other docs)' }]

@@ -379,3 +379,26 @@ body {
 .driver-active-element[class*='opacity-0'] {
   opacity: 1 !important;
 }
+
+/* The tour's buttons are thumb-sized on a phone, like everything it points at. */
+@media (max-width: 767px) {
+  .lipsum-tour-popover .driver-popover-description {
+    font-size: 16px;
+  }
+  .lipsum-tour-popover .driver-popover-progress-text {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .lipsum-tour-popover .driver-popover-footer button {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-size: 15px;
+    letter-spacing: 0;
+    min-height: 44px;
+    padding: 4px 16px;
+  }
+  .lipsum-tour-popover .driver-popover-close-btn {
+    height: 44px;
+    width: 44px;
+  }
+}

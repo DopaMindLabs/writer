@@ -138,7 +138,7 @@ exports[`BrainSpaceDetailDrawer > snapshot > should match the snapshot of the op
           Pictures
         </label>
         <span
-          class="font-mono text-[10px] text-ink-4"
+          class="font-mono text-[10px] text-ink-4 max-md:font-sans max-md:text-[13px]"
           data-testid="brain-detail-drawer-attachments-count"
         >
           0
@@ -156,7 +156,7 @@ exports[`BrainSpaceDetailDrawer > snapshot > should match the snapshot of the op
         type="file"
       />
       <button
-        class="inline-flex items-center justify-center whitespace-nowrap rounded-none font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 border border-ink bg-transparent text-ink hover:bg-paper-2 h-7 max-md:h-11 max-md:text-[15px] gap-1.5 px-3 py-1.5 font-mono text-[10px] tracking-wider"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-none font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 border border-ink bg-transparent text-ink hover:bg-paper-2 h-7 max-md:h-11 gap-1.5 px-3 py-1.5 font-mono text-[10px] tracking-wider max-md:font-sans max-md:text-[15px] max-md:tracking-normal"
         data-testid="brain-detail-drawer-attachments-upload"
         type="button"
       >
@@ -268,7 +268,7 @@ exports[`BrainSpaceDetailDrawer > snapshot > should match the snapshot of the op
     </section>
     <section>
       <h3
-        class="font-mono text-ink-3 text-[10px] tracking-wider mb-2"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] tracking-wider mb-2"
         data-testid="brain-detail-drawer-connections-heading"
       >
         Connections (1)
@@ -336,7 +336,7 @@ exports[`BrainSpaceDetailDrawer > snapshot > should match the snapshot of the op
     class="flex items-center justify-end border-t border-rule p-3"
   >
     <button
-      class="inline-flex items-center justify-center whitespace-nowrap rounded-none font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-7 max-md:h-11 max-md:text-[15px] gap-1.5 border-0 px-3 py-1.5 font-mono text-[10px] tracking-wider"
+      class="inline-flex items-center justify-center whitespace-nowrap rounded-none font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-7 max-md:h-11 gap-1.5 border-0 px-3 py-1.5 font-mono text-[10px] tracking-wider max-md:font-sans max-md:text-[15px] max-md:tracking-normal"
       data-testid="brain-detail-drawer-delete"
       type="button"
     >

@@ -51,7 +51,8 @@ export const PhoneNavShell = ({
         onBack={goBack}
         data-testid={atRoot ? 'nav-shell-home' : 'nav-shell-back'}
       />
-      <main id="main-content" tabIndex={-1} className="min-h-0 flex-1 overflow-auto">
+      {/* Keyed so an opened section starts at its top, not where the list was left. */}
+      <main key={view} id="main-content" tabIndex={-1} className="min-h-0 flex-1 overflow-auto">
         {view === 'list' ? (
           <PhoneNavList groups={groups} onSelect={onSelect} label={navLabel} />
         ) : (

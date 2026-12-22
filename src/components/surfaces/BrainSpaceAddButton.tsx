@@ -49,7 +49,7 @@ export const BrainSpaceAddButton = ({ kinds, onAdd }: BrainSpaceAddButtonProps) 
                 }}
                 className={sheetRow}
               >
-                {NOTE_KIND_LABEL[kind]}
+                <span className="block first-letter:uppercase">{NOTE_KIND_LABEL[kind]}</span>
               </button>
             </li>
           ))}

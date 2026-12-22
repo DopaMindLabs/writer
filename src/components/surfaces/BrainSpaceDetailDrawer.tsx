@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useIsPhone } from '@/hooks/useIsPhone';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -166,7 +167,7 @@ const LinkedDocSection = ({
             data-testid="brain-detail-drawer-open"
             kind="secondary"
             onClick={onOpenDoc}
-            className="gap-1.5 border-ink px-3 py-2 font-mono text-[10px] tracking-wider"
+            className="gap-1.5 border-ink px-3 py-2 font-mono text-[10px] tracking-wider max-md:font-sans max-md:text-[15px] max-md:tracking-normal"
           >
             <ExternalLink className="h-3 w-3" />
             {t('brainSpace.drawer.openDoc')}
@@ -193,6 +194,7 @@ const ConnectionsSection = ({
   onDeleteConnection,
 }: ConnectionsSectionProps) => {
   const { t } = useTranslation('screens');
+  const isPhone = useIsPhone();
   return (
   <section>
     <TypographyLabel asChild variant="wide" className="mb-2">
@@ -203,9 +205,9 @@ const ConnectionsSection = ({
     {incoming.length + outgoing.length === 0 ? (
       <p
         data-testid="brain-detail-drawer-connections-empty"
-        className="font-mono text-[11px] text-ink-4"
+        className="font-mono text-[11px] text-ink-4 max-md:font-sans max-md:text-[15px]"
       >
-        {t('brainSpace.drawer.connectionsEmpty')}
+        {t(isPhone ? 'brainSpace.drawer.connectionsEmptyPhone' : 'brainSpace.drawer.connectionsEmpty')}
       </p>
     ) : (
       <ul className="flex flex-col gap-1">
@@ -355,7 +357,7 @@ const AttachmentsHeader = ({ count }: { count: number }) => {
       </Label>
       <span
         data-testid="brain-detail-drawer-attachments-count"
-        className="font-mono text-[10px] text-ink-4"
+        className="font-mono text-[10px] text-ink-4 max-md:font-sans max-md:text-[13px]"
       >
         {count} / {MAX_NOTE_IMAGES}
       </span>
@@ -412,7 +414,7 @@ const AttachmentsUpload = ({ atLimit, onPick }: AttachmentsUploadProps) => {
             disabled={atLimit}
             onClick={open}
             data-testid="brain-detail-drawer-attachments-upload"
-            className="gap-1.5 px-3 py-1.5 font-mono text-[10px] tracking-wider"
+            className="gap-1.5 px-3 py-1.5 font-mono text-[10px] tracking-wider max-md:font-sans max-md:text-[15px] max-md:tracking-normal"
           >
             <Icon icon={ImagePlus} size="xs" />
             {t('brainSpace.drawer.addPicture')}
@@ -422,7 +424,7 @@ const AttachmentsUpload = ({ atLimit, onPick }: AttachmentsUploadProps) => {
       {atLimit && (
         <p
           data-testid="brain-detail-drawer-attachments-limit-hint"
-          className="mt-1.5 font-mono text-[10px] text-ink-4"
+          className="mt-1.5 font-mono text-[10px] text-ink-4 max-md:font-sans max-md:text-[13px]"
         >
           {t('brainSpace.drawer.pictureLimitHint', { count: MAX_NOTE_IMAGES })}
         </p>
@@ -524,7 +526,7 @@ const DrawerDeleteFooter = ({ onDelete }: { onDelete: () => void }) => {
         kind="dangerous"
         size="sm"
         onClick={onDelete}
-        className="gap-1.5 border-0 px-3 py-1.5 font-mono text-[10px] tracking-wider"
+        className="gap-1.5 border-0 px-3 py-1.5 font-mono text-[10px] tracking-wider max-md:font-sans max-md:text-[15px] max-md:tracking-normal"
       >
         <Trash2 className="h-3 w-3" />
         {t('brainSpace.drawer.deleteNote')}

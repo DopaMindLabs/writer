@@ -14,15 +14,21 @@ const openSplitUrl = async (page: import('@playwright/test').Page) => {
   return page.url();
 };
 
-test('split panes stack vertically on portrait mobile', async ({ page }) => {
+test('keeps what was typed when switching sides on a phone', async ({ page }) => {
   const splitUrl = await openSplitUrl(page);
-
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(splitUrl);
 
-  const separator = page.getByRole('separator', { name: /Resize split panes/i });
-  await expect(separator).toBeVisible();
-  await expect(separator).toHaveAttribute('aria-orientation', 'horizontal');
+  const editor = page.locator('[contenteditable="true"]');
+  await editor.click();
+  await page.keyboard.type('Still here.');
+  await page.getByTestId('split-side-right').click();
+  await expect(editor).toBeHidden();
+  await page.getByTestId('split-side-left').click();
+  await expect(editor).toContainText('Still here.');
+
+  await page.getByRole('link', { name: 'Leave split' }).click();
+  await expect(page).not.toHaveURL(/\/split/);
 });
 
 test('split view with a second doc in the right pane', async ({ page }) => {
@@ -38,24 +44,6 @@ test('split view with a second doc in the right pane', async ({ page }) => {
       await rightSelect.selectOption({ label: docOption });
     }
   }
-});
-
-test('split divider responds to ArrowDown in stacked layout', async ({
-  page,
-}) => {
-  const splitUrl = await openSplitUrl(page);
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(splitUrl);
-
-  const separator = page.getByRole('separator', { name: /Resize split panes/i });
-  await expect(separator).toBeVisible();
-
-  await separator.focus();
-  const initial = Number(await separator.getAttribute('aria-valuenow'));
-  await separator.press('ArrowDown');
-  const after = Number(await separator.getAttribute('aria-valuenow'));
-  expect(after).toBe(initial + 2);
 });
 
 test('split divider double-click resets to 50%', async ({ page }) => {

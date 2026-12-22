@@ -46,7 +46,8 @@ const pickActive = (
 const useScrollToTarget = (refs: StackRefs, target: string, nonce: number) => {
   useEffect(() => {
     const el = refs.map.current.get(target);
-    if (!el) return;
+    // A phone shows one section at a time, already at its top.
+    if (!el || refs.map.current.size === 1) return;
     const scroller = findScroller(el);
     if (!scroller || typeof scroller.scrollTo !== 'function') return;
     refs.suppress.current = true;

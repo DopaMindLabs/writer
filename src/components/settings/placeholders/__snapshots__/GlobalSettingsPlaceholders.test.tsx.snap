@@ -5,7 +5,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
   <div>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Universal Settings
       </p>
@@ -137,7 +137,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Universal Settings
       </p>
@@ -364,7 +364,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Universal Settings
       </p>
@@ -564,7 +564,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Universal Settings
       </p>
@@ -582,7 +582,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         class="mb-8"
       >
         <h3
-          class="font-mono text-ink-3 text-[10px] tracking-[0.08em] mb-2"
+          class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] tracking-[0.08em] mb-2"
         >
           Navigation
         </h3>
@@ -661,7 +661,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         class="mb-8"
       >
         <h3
-          class="font-mono text-ink-3 text-[10px] tracking-[0.08em] mb-2"
+          class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] tracking-[0.08em] mb-2"
         >
           Formatting
         </h3>
@@ -740,7 +740,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         class="mb-8"
       >
         <h3
-          class="font-mono text-ink-3 text-[10px] tracking-[0.08em] mb-2"
+          class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] tracking-[0.08em] mb-2"
         >
           Modes
         </h3>
@@ -790,7 +790,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Universal Settings
       </p>
@@ -867,7 +867,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Universal Settings
       </p>
@@ -1053,7 +1053,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Universal Settings
       </p>
@@ -1112,7 +1112,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Universal Settings
       </p>
@@ -1207,7 +1207,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Universal Settings
       </p>
@@ -1308,7 +1308,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Universal Settings
       </p>
@@ -1384,7 +1384,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Universal Settings
       </p>

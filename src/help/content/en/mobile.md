@@ -4,49 +4,59 @@ The app adapts to small screens so you can read and write on a phone or tablet.
 
 ## At a glance
 
-- A **bottom tab bar** replaces the sidebar on small screens.
-- The **more** tab opens a sheet with settings, accessibility, your profile, help, and about.
-- **Read** mode and [BrainSpace](brainspace) are usable on a phone.
-- **Split view** is available on larger screens.
+- **Home** takes you back to your last document in one tap.
+- A **bottom tab bar** switches between writing, reading, BrainSpace and citations.
+- A **format bar** sits above the keyboard while you write.
+- The **⋯** button at the top holds everything about the open document.
 
 ## Navigation on small screens
 
-On narrow screens the sidebar collapses behind a menu and a **bottom-tabs** nav
-appears. Tap a tab to switch modes, open the **nav drawer** to reach spaces and
-documents, and open **more** for settings, **Help**, and about.
+Tap the **menu** button at the top left to see the documents in your space. Tap
+the space's name at the top of that menu to switch to another space, start a new
+one, or open its settings.
 
-In **settings**, tap the badge in the top-left of the settings panel to leave:
-the **L** wordmark in universal settings takes you back to Home, and a space's
-tag badge takes you back to that space.
+Open **more** in the bottom tabs for settings, **Help**, and about. Settings are
+a list: tap a section to open it, and the back arrow to return to the list.
 
-## What works well on mobile
+## Writing and formatting
 
-- Reading and reviewing drafts in **read** mode.
-- Quick edits and capturing ideas in [BrainSpace](brainspace).
-- Light formatting via the floating toolbar.
+Tap the page to write. The tabs make way for a format bar with styles (**Aa**),
+bold, italic, lists, undo and a button to hide the keyboard.
 
-## Renaming a document
+The quote marks add a citation: pick one and it goes in where you were typing, as
+*(Smith and Lee, 2003)*. You can also open a citation and choose **Copy for your
+text**.
 
-In the nav drawer, tap the **⋮** button on a document row and choose
-**Rename** — the row turns into a name field. Confirm with return, or clear
-the field and tap away to keep the old name.
+## The document menu
 
-## The document inspector
+Tap **⋯** at the top right for the open document's info and word target,
+outline, split view, and version history. You can also save a version, rename,
+move or delete it there.
 
-Open the **more** tab and choose **Doc inspector** to slide in the
-[document inspector](doc-inspector) — outline, info, history, and actions —
-from the right.
+## Split view on a phone
+
+Split view shows one side at a time. Tap a name at the top to switch sides. Your
+place is kept on both.
+
+## BrainSpace on a phone
+
+Notes appear in one column, newest first. Tap **Add** to choose a kind of note.
+Moving notes around the canvas and connecting them needs a larger screen.
+
+## Reading PDFs
+
+The bar under the page opens the pages, your highlights, and the file's info.
 
 ## What's better on a larger screen
 
 - Heavy structural work across many documents.
-- [Split view](views-and-modes#split) — comparing two documents side by side.
+- [Split view](views-and-modes#split) with both sides in view.
+- Arranging and connecting notes in [BrainSpace](brainspace).
 
 ## Tips
 
 - Work stays in the phone's browser by default. Use [Device sync](pairing-devices),
   cloud sync, or export and import to move it elsewhere.
-- Rotate to landscape for a more comfortable writing measure.
 
 ## Related
 

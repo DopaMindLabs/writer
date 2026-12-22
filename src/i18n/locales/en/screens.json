@@ -1046,7 +1046,8 @@
       "connectionsEmpty": "shift-click another note on the canvas to connect.",
       "untitledNote": "(untitled)",
       "removeConnection": "Remove connection",
-      "deleteNote": "Delete note"
+      "deleteNote": "Delete note",
+      "connectionsEmptyPhone": "No connections yet."
     }
   },
   "split": {

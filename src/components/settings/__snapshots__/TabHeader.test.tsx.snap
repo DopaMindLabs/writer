@@ -4,7 +4,7 @@ exports[`TabHeader > snapshot > should match the snapshot for global and space b
 <div>
   <div>
     <p
-      class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+      class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
     >
       Universal Settings
     </p>
@@ -19,7 +19,7 @@ exports[`TabHeader > snapshot > should match the snapshot for global and space b
       Push your spaces to a folder you choose. Point it at a Google Drive, Dropbox, or iCloud folder to sync across devices.
     </p>
     <p
-      class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+      class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
     >
       Space · Settings
     </p>

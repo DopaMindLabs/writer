@@ -75,7 +75,8 @@ so you can jump straight to the detail.
 
 ## Mobile
 
-- **Small-screen navigation** — bottom tabs, nav drawer, and a more menu. [Learn more](mobile#navigation-on-small-screens)
+- **Small-screen navigation** — bottom tabs, a documents menu, and a space switcher. [Learn more](mobile#navigation-on-small-screens)
+- **Format bar** — styles, lists and citations above the keyboard. [Learn more](mobile#writing-and-formatting)
 
 ## Related
 

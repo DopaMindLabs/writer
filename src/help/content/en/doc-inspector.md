@@ -15,8 +15,7 @@ line (or use the floating toolbar) to add one. A document without headings shows
 outline; see [Formatting & markdown](formatting-and-markdown#headings-and-structure) for
 how headings work.
 
-On a phone, open the inspector from the **more** tab: choose **Doc inspector** from the
-menu and it slides in from the right.
+On a phone, tap **⋯** at the top right and choose **Info and word target** or **Outline**.
 
 ## Word and character counts
 

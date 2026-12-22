@@ -5,7 +5,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
   <div>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Space · Settings
       </p>
@@ -70,7 +70,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Space · Settings
       </p>
@@ -256,7 +256,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Space · Settings
       </p>
@@ -339,7 +339,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Space · Settings
       </p>
@@ -487,7 +487,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
+        class="font-mono text-ink-3 max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Space · Settings
       </p>

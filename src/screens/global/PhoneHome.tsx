@@ -8,6 +8,7 @@ import { sheetRow } from '@/components/ui/SheetRow.recipe';
 import type { Doc, Space } from '@/db/schema';
 import { useHomeLibrary } from '@/hooks/useHomeLibrary';
 import { useSpaces } from '@/hooks/useSpaces';
+import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
 import { routes } from '@/lib/routes';
 
 interface PhoneHomeProps {
@@ -94,16 +95,17 @@ const SpaceList = ({ spaces, counts }: { spaces: Space[]; counts: Record<string,
 
 const PhoneHomeLinks = () => {
   const { t } = useTranslation('screens');
+  const deviceSync = usePeerCatchUp() !== null;
   const links = [
-    { to: routes.settings(), label: t('home.phone.settings') },
-    { to: routes.settings('deviceSync'), label: t('home.deviceSync') },
-    { to: routes.help(), label: t('home.phone.help') },
-    { to: routes.about(), label: t('home.phone.about') },
+    { to: routes.settings(), label: t('home.phone.settings'), testId: 'phone-home-settings' },
+    ...(deviceSync ? [{ to: routes.settings('deviceSync'), label: t('home.deviceSync'), testId: 'home-device-sync' }] : []),
+    { to: routes.help(), label: t('home.phone.help'), testId: 'phone-home-help' },
+    { to: routes.about(), label: t('home.phone.about'), testId: 'phone-home-about' },
   ];
   return (
     <nav aria-label={t('home.phone.links')} className="flex shrink-0 justify-between px-4 pb-3">
-      {links.map(({ to, label }) => (
-        <Link key={to} to={to} className="flex h-11 items-center px-2 text-[15px] text-ink-2">
+      {links.map(({ to, label, testId }) => (
+        <Link key={to} to={to} data-testid={testId} className="flex h-11 items-center px-2 text-[15px] text-ink-2">
           {label}
         </Link>
       ))}

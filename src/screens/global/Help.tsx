@@ -35,7 +35,7 @@ const CategoryCard = ({ category, locale }: CategoryCardProps) => {
   return (
     <Card className="p-4">
       <SectionLabel>{t(`categories.${category.id}`)}</SectionLabel>
-      <ul className="mt-2 space-y-1">
+      <ul className="mt-2 space-y-1 max-md:space-y-0">
         {articles.map((article) => {
           const doc = getHelpDoc(article.slug, locale);
           if (!doc) return null;
@@ -43,7 +43,7 @@ const CategoryCard = ({ category, locale }: CategoryCardProps) => {
             <li key={article.slug}>
               <Link
                 to={routes.helpArticle(article.slug)}
-                className="text-[15px] text-ink-2 hover:text-ink"
+                className="text-[15px] text-ink-2 hover:text-ink max-md:flex max-md:min-h-11 max-md:items-center max-md:text-[16px]"
               >
                 {doc.title}
               </Link>

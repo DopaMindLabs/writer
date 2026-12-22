@@ -41,7 +41,7 @@ export const MediaRow = ({ item, highlightCount, onOpen }: MediaRowProps) => {
         event.dataTransfer.setData(MEDIA_DND_TYPE, item.id);
         event.dataTransfer.effectAllowed = 'copy';
       }}
-      className="group relative flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-rule px-2 py-2.5 hover:bg-paper-2"
+      className="group relative flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-rule px-2 py-2.5 max-md:flex-nowrap max-md:gap-x-3 max-md:py-3 max-md:pr-0 hover:bg-paper-2"
     >
       <span
         aria-hidden="true"
@@ -54,20 +54,26 @@ export const MediaRow = ({ item, highlightCount, onOpen }: MediaRowProps) => {
         <TypographyP variant="body" title={item.name} className="truncate text-ink">
           {item.name}
         </TypographyP>
+        <p className="truncate text-[14px] text-ink-3 md:hidden">
+          {[
+            t('mediaLibrary.card.pages', { count: item.pageCount }),
+            highlightCount > 0 && t('mediaLibrary.row.highlights', { count: highlightCount }),
+          ].filter(Boolean).join(', ')}
+        </p>
       </div>
-      <Eyebrow className="w-20 shrink-0 text-ink-2">
+      <Eyebrow className="w-20 shrink-0 text-ink-2 max-md:hidden">
         {t('mediaLibrary.card.pages', { count: item.pageCount })}
       </Eyebrow>
-      <Eyebrow className="w-20 shrink-0 text-ink-2">{formatBytes(item.size)}</Eyebrow>
+      <Eyebrow className="w-20 shrink-0 text-ink-2 max-md:hidden">{formatBytes(item.size)}</Eyebrow>
       <Eyebrow
         data-testid="media-row-highlights"
-        className={cn('w-24 shrink-0', highlightCount > 0 ? 'text-ink' : 'text-ink-2')}
+        className={cn('w-24 shrink-0 max-md:hidden', highlightCount > 0 ? 'text-ink' : 'text-ink-2')}
       >
         {highlightCount > 0
           ? t('mediaLibrary.row.highlights', { count: highlightCount })
           : t('mediaLibrary.row.noHighlights')}
       </Eyebrow>
-      <Eyebrow className="w-20 shrink-0 text-right text-ink-2">
+      <Eyebrow className="w-20 shrink-0 text-right text-ink-2 max-md:hidden">
         {formatAdded(item.createdAt)}
       </Eyebrow>
 
@@ -78,7 +84,7 @@ export const MediaRow = ({ item, highlightCount, onOpen }: MediaRowProps) => {
         onClick={() => { onOpen(item); }}
         aria-label={t('mediaLibrary.card.openAria', { name: item.name })}
         data-testid={`media-row-${item.id}-open`}
-        className="absolute inset-0 h-auto border-0 p-0"
+        className="absolute inset-0 h-auto max-md:h-auto border-0 p-0"
       />
       <MediaRowMenu item={item} onOpen={onOpen} />
     </div>

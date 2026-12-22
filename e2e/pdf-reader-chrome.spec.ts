@@ -107,19 +107,29 @@ test('the page readout meets the contrast target in each theme', async ({ page }
   }
 });
 
-test('zoom leaves the pager usable at 320 pixels', async ({ page }) => {
+test('a phone reads with a bar under the page', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   await gotoLibrary(page);
   await openViewer(page, TWO_PAGE_PDF);
-  const next = page.getByTestId('pdf-pager-next');
-  const button = await next.boundingBox();
-  const zoom = await page.getByTestId('pdf-zoom').boundingBox();
-  if (!button || !zoom) throw new Error('Missing reader controls');
-  expect(zoom.y + zoom.height <= button.y || button.x + button.width <= zoom.x).toBe(true);
-  await next.click();
-  await expect(page.getByTestId('pdf-pager')).toContainText('2 / 2');
-  await page.getByTestId('pdf-zoom-in').click();
-  await expect(page.getByTestId('pdf-zoom-reset')).toHaveText('125%');
+  await expect(page.getByTestId('phone-pdf-position')).toHaveText('1 of 2');
+  await expect(page.getByTestId('pdf-pager')).toHaveCount(0);
+
+  await page.getByTestId('phone-pdf-pages').click();
+  const second = page.getByTestId('pdf-thumb-2');
+  await expect(second.getByAltText('')).toBeVisible();
+  await second.click();
+  await expect(page.getByTestId('phone-pdf-sheet')).toHaveCount(0);
+  await expect(page.getByTestId('phone-pdf-position')).toHaveText('2 of 2');
+
+  await page.getByTestId('phone-pdf-highlights').click();
+  await expect(page.getByRole('dialog', { name: 'Highlights' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByTestId('phone-pdf-info').click();
+  await expect(page.getByRole('dialog', { name: 'Info' })).toContainText('two-page.pdf');
+  await page.keyboard.press('Escape');
+
+  await page.getByTestId('media-viewer-back').click();
+  await expect(page).toHaveURL(/\/library$/);
 });
 
 test('pager navigates and folds under the thumbnails', async ({ page }) => {
@@ -139,7 +149,7 @@ test('pager navigates and folds under the thumbnails', async ({ page }) => {
 });
 
 test('keyboard navigation in a narrow reader respects reduced motion and renders thumbnails', async ({ page }) => {
-  await page.setViewportSize({ width: 640, height: 800 });
+  await page.setViewportSize({ width: 800, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await gotoLibrary(page);
   await openViewer(page, TWO_PAGE_PDF);

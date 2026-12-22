@@ -37,7 +37,7 @@ export const TemplatesFooterActions = ({
         data-testid="templates-submit"
         type="submit"
         disabled={submitting || !canSubmit}
-        className="font-serif text-[18px] italic text-ink underline underline-offset-4 hover:text-ink-2 disabled:opacity-50"
+        className="font-serif text-[18px] italic text-ink underline underline-offset-4 hover:text-ink-2 disabled:opacity-50 max-md:min-h-12 max-md:truncate max-md:bg-ink max-md:px-4 max-md:text-[17px] max-md:text-paper max-md:no-underline"
       >
         {submitting ? t('templates.creating') : submitLabel}
       </button>

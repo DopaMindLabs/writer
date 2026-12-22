@@ -147,7 +147,7 @@ describe('PhoneFormatBarPlugin', () => {
       await press('format-bar-cite');
       await userEvent.click(await screen.findByTestId('cite-pick-c1'));
       await waitFor(() => {
-        expect(screen.getByTestId('body')).toHaveTextContent('The bell rang(Smith and Thelen, 2003)');
+        expect(screen.getByTestId('body')).toHaveTextContent('The bell rang (Smith and Thelen, 2003)');
       });
       expect(screen.queryByTestId('phone-cite-picker')).not.toBeInTheDocument();
     });

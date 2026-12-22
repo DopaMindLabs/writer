@@ -31,7 +31,7 @@ export const MediaSortMenu = ({ value, onChange }: MediaSortMenuProps) => {
         <button
           type="button"
           data-testid="media-library-sort"
-          className="flex items-center gap-1 text-ink-3 transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+          className="flex items-center gap-1 max-md:min-h-11 text-ink-3 transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
         >
           <Eyebrow>{t('mediaLibrary.list.sortValue', { value: t(current.labelKey) })}</Eyebrow>
           <ChevronDown className="h-3 w-3" aria-hidden />

@@ -41,6 +41,8 @@ export const VersionHistoryModal = ({ doc }: VersionHistoryModalProps) => {
   const { t } = useTranslation('chrome');
   const open = useUI((s) => s.versionModalOpen);
   const setOpen = useUI((s) => s.setVersionModalOpen);
+  // Leaving the document closes it, so a phone's back gesture never strands it open.
+  useEffect(() => () => { setOpen(false); }, [setOpen]);
   const revisions = useRevisions(doc.id);
   const compare = useUI((s) => s.compareRevisionIds);
   const setCompare = useUI((s) => s.setCompareRevisionIds);

@@ -3,10 +3,14 @@
 The latest improvements to LIpsum Writer, newest first. For the full change
 log, see the project's release notes on GitHub.
 
+## December 2026
+
+- **A phone layout** — bigger buttons, a format bar above the keyboard, one menu
+  for the open document, and settings as a simple list. See [Mobile](mobile).
+- **Split view on phones** — one side at a time, with a switch at the top.
+
 ## June 2026
 
-- **Split view on phones** — the two panes now stack top and bottom in
-  portrait and sit side by side in landscape. See [Mobile](mobile).
 - **Doc inspector on mobile** — open the outline, info, history, and actions
   from the **more** tab. See [The document inspector](doc-inspector).
 - **Tours respect a skip** — dismiss a guided tour part-way and tours stop

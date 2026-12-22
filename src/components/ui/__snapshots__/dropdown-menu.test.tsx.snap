@@ -51,7 +51,7 @@ exports[`DropdownMenu primitives > snapshot > should match the snapshot of the o
       tabindex="-1"
     >
       <div
-        class="font-mono tracking-[0.11em] text-[10px] text-ink-3 px-2 py-1 max-md:px-5 max-md:pb-1.5 max-md:pt-3"
+        class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3 px-2 py-1 max-md:px-5 max-md:pb-1.5 max-md:pt-3"
       >
         Actions
       </div>

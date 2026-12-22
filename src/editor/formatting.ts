@@ -3,7 +3,9 @@ import {
   $getRoot,
   $getSelection,
   $isRangeSelection,
+  $isTextNode,
   FORMAT_TEXT_COMMAND,
+  type BaseSelection,
   type LexicalEditor,
 } from 'lexical';
 import { $setBlocksType } from '@lexical/selection';
@@ -135,10 +137,19 @@ export const setBlockStyle = (editor: LexicalEditor, style: BlockType): void => 
 };
 
 /** Inserts at the caret, or at the end when the caret was never placed. */
+/** Whether the caret sits straight after a letter or full stop, with no gap. */
+const $followsWord = (selection: BaseSelection): boolean => {
+  if (!$isRangeSelection(selection)) return false;
+  const start = selection.isBackward() ? selection.focus : selection.anchor;
+  const node = start.getNode();
+  return $isTextNode(node) && /\S$/.test(node.getTextContent().slice(0, start.offset));
+};
+
+/** Drops text in at the caret, spaced from the word before it. */
 export const insertPlainText = (editor: LexicalEditor, text: string): void => {
   editor.update(() => {
     const selection = $getSelection() ?? $getRoot().selectEnd();
-    selection.insertText(text);
+    selection.insertText($followsWord(selection) ? ` ${text}` : text);
   });
 };
 

@@ -15,8 +15,8 @@ from **Quick settings**.
 ## Quick settings
 
 The **Quick settings** popover gives you the everyday controls without leaving
-your document. Open it from the **⋮** button on the app rail — on a phone, open
-the navigation drawer first, where the rail lives. Controls are grouped by purpose:
+your document. Open it from the **⋮** button on the app rail. On a phone, use
+**more**, then **Settings**. Controls are grouped by purpose:
 
 - **Writing** — the **focus mode** and **floating toolbar** toggles.
 - **Settings** — **universal settings →** and **profile →** links, so the full

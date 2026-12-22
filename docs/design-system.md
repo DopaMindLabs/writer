@@ -153,6 +153,8 @@ sans UI, and mono meta.
 - **Body prose** is serif, 14–18 px, `Color.ink2`, line-height 1.5–1.65, `text-wrap: pretty`.
 - **Italic-serif** is the "voice" treatment — used for blurbs, pull-quotes, captions.
 - **Mono italics don't exist.** Mono is always upright.
+- **On phones** (below 768 px) labels and counts are sans, 13 px, with no letter-spacing. Mono at
+  9–10 px is unreadable at arm's length. Buttons are 15 px and form fields 16 px.
 
 > **In this repo:** font families are wired in [`tailwind.config.ts`](../tailwind.config.ts)
 > (`font-sans` = Geist, `font-serif` = Source Serif 4, `font-mono` = Geist Mono). Heading and
@@ -189,6 +191,8 @@ Tiny mono micro-label. Sits above every titled block.
 - Letter-spaced 1.0–1.2. Casing comes from the string, never from `text-transform`: uppercasing in CSS applies a Latin convention to every locale, is wrong for scripts that have no case, and cannot be overridden by a translator.
 - Pair with a serif title — never with another mono line.
 - Length: short.
+
+- On phones it renders as Geist 13 px without tracking, whatever `size` says (§2.2).
 
 > **In this repo:** `src/components/ui/Eyebrow.tsx`.
 
@@ -460,7 +464,8 @@ onto the same recipe.
 ## 4. Forms
 
 Every form primitive follows the same rule set: hairline borders, ink fill on active focus,
-mono micro-labels, italic-serif hints, square corners.
+mono micro-labels, italic-serif hints, square corners. On phones every control is at least 44 px
+tall and every field 16 px, below which iOS zooms the page on focus.
 
 ### 4.1 `TextField`
 
@@ -735,7 +740,7 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 | **ConfirmDialog** | `src/components/ui/ConfirmDialog.tsx` | A yes/no confirm for an irreversible or destructive action. Two `Button`s: `secondary` cancel + a confirm whose `confirmKind` is `dangerous` for destructive verbs. Autofocuses confirm; wires `aria-describedby`. |
 | **Popover** | `src/components/ui/popover.tsx` | A small panel anchored to a trigger (Quick Settings, Space menu). Not modal. |
 | **ContextMenu** | `src/components/ui/context-menu.tsx` | Right-click / long-press actions on a specific object (e.g. remove / recolour / annotate a highlight). Opens at the pointer; a `ContextMenuRadioGroup` holds mutually-exclusive choices. **Never the only path to an action** — always provide a visible affordance too. |
-| **Bottom sheet** | `src/components/chrome/MobileMore/MobileMoreSheet.tsx` | The mobile-only slide-up menu. The one place radius is allowed (16 px scrim corners, per §1/§2.3). |
+| **Bottom sheet** | `src/components/ui/BottomSheet.tsx` | Every phone menu and picker: a title, a close button and 52 px rows (`sheetRow`). The one place radius is allowed (16 px scrim corners, per §1/§2.3). |
 
 **Rules**
 - **Never** use `window.alert` / `window.confirm` / `window.prompt`. For a confirm, use
@@ -857,9 +862,12 @@ The right-hand drawer opened from `⋯`. Two forms.
 
 ### 6.6 `WriterMobileTopbar` (source: `MobileTopbar`)
 
-Mobile chrome for the writer. Compact, 60-px tall.
+Mobile chrome for the writer. 52 px tall, with 44 px targets.
 
-**Composition**: ☰ hamburger · world tag + doc name (truncated) · `?` help · `⋯` overflow.
+**Composition**: ☰ hamburger · doc name (truncated) · focus · `⋯` this document.
+
+The hamburger opens the space; `⋯` opens the document (`MobileDocMenu`). App-wide settings live
+under the **more** tab, so each menu has one subject.
 
 **Variants**: rest · menuOpen (⋯ pressed; popover anchored top-right).
 
@@ -882,7 +890,10 @@ Bottom tab strip on writer mobile.
 |---|---|---|
 | `active` | string | `"write"` |
 
-> **In this repo:** `src/components/chrome/MobileTabs.tsx`.
+The tabs step aside for the format bar (`src/editor/plugins/PhoneFormatBar/`) while the editor has
+focus: one row above the keyboard, never two.
+
+> **In this repo:** `src/components/chrome/MobileTabs/MobileTabs.tsx`.
 
 ---
 
@@ -918,6 +929,9 @@ The dotted canvas for freeform thoughts/characters/places/lore.
 |---|---|---|
 | `compact` | boolean | `false` |
 | `withSelection` | boolean | `false` |
+
+On phones the canvas becomes one column of cards, newest first (`BrainSpaceColumn.tsx`). Free
+placement needs more room than a phone has.
 
 > **In this repo:** `src/components/surfaces/BrainSpaceCanvas.tsx` (+ `BrainSpaceNote.tsx`,
 > `BrainSpaceConnection.tsx`, `BrainSpaceDetailDrawer.tsx`).
@@ -977,6 +991,9 @@ SettingRows for choice fields.
 | Prop | Type | Default |
 |---|---|---|
 | `active` | boolean | `false` |
+
+On phones the rail becomes a full-width list (`PhoneNavList.tsx`) and each section opens on its own,
+with one back arrow (`PhoneNavShell.tsx`). Never a strip of tabs that scrolls sideways.
 
 > Don't confuse `Chip` (settings) with the chips described in §3.4: `Chip` carries a soft
 > border at rest and inverts on `active`.

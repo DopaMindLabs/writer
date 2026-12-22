@@ -29,7 +29,8 @@ your reader will see it.
 ## Split
 
 Split view shows two documents side by side — handy for referencing notes while
-you write, or comparing two drafts. It is available on larger screens.
+you write, or comparing two drafts. On a phone it shows one
+side at a time.
 
 ## The inspector
 

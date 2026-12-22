@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { useUI } from '@/store/ui';
@@ -14,6 +15,8 @@ export const MobileMoreSheet = ({ spaceId, docId }: MobileMoreSheetProps) => {
   const { t } = useTranslation('chrome');
   const open = useUI((s) => s.mobileMoreOpen);
   const setOpen = useUI((s) => s.setMobileMoreOpen);
+
+  useEffect(() => () => { setOpen(false); }, [setOpen]);
 
   return (
     <>

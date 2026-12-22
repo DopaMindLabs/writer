@@ -1,17 +1,15 @@
-// Mobile split has no tab in the bottom bar for now (deferred to its own PR),
-// but the /split route still stacks on portrait phones when reached by URL.
-// This guards the divider's touch-drag mechanics under Chromium touch
-// emulation so the dormant code stays working for the follow-up PR.
+// A tablet is wide enough for both panes, so its divider is dragged by touch.
+// Phones show one side at a time and have no divider.
 import { test, expect } from './_helpers';
 import { reseedAndGoHome, getFirstSpaceIdFromHome } from './_helpers';
 
-test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+test.use({ viewport: { width: 834, height: 1112 }, hasTouch: true });
 
 test.beforeEach(async ({ page }) => {
   await reseedAndGoHome(page);
 });
 
-const openStackedSplit = async (page: import('@playwright/test').Page) => {
+const openTabletSplit = async (page: import('@playwright/test').Page) => {
   const spaceId = await getFirstSpaceIdFromHome(page);
   await page.goto(`/#/s/${spaceId}`);
   await page.waitForURL(/#\/s\/[^/]+\/d\/[^/]+/);
@@ -20,21 +18,21 @@ const openStackedSplit = async (page: import('@playwright/test').Page) => {
   await page.waitForURL(/with=dump/);
 };
 
-test('divider can be dragged with touch in stacked (portrait) mode', async ({
+test('divider can be dragged with touch on a tablet', async ({
   page,
 }) => {
-  await openStackedSplit(page);
+  await openTabletSplit(page);
 
   const separator = page.getByRole('separator', {
     name: /Resize split panes/i,
   });
-  await expect(separator).toHaveAttribute('aria-orientation', 'horizontal');
+  await expect(separator).toHaveAttribute('aria-orientation', 'vertical');
   const before = Number(await separator.getAttribute('aria-valuenow'));
 
   const box = await separator.boundingBox();
   expect(box).not.toBeNull();
-  const x = box!.x + box!.width / 2;
-  const startY = box!.y + box!.height / 2;
+  const startX = box!.x + box!.width / 2;
+  const y = box!.y + box!.height / 2;
 
   // A stable touch-point `id` across start/move lets Chromium correlate the
   // sequence into one continuous gesture; without it the synthesised
@@ -42,12 +40,12 @@ test('divider can be dragged with touch in stacked (portrait) mode', async ({
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Input.dispatchTouchEvent', {
     type: 'touchStart',
-    touchPoints: [{ x, y: startY, id: 0 }],
+    touchPoints: [{ x: startX, y, id: 0 }],
   });
   for (let i = 1; i <= 10; i++) {
     await cdp.send('Input.dispatchTouchEvent', {
       type: 'touchMove',
-      touchPoints: [{ x, y: startY + i * 15, id: 0 }],
+      touchPoints: [{ x: startX + i * 15, y, id: 0 }],
     });
   }
   await cdp.send('Input.dispatchTouchEvent', {
