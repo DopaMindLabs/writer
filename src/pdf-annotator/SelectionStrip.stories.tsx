@@ -16,11 +16,11 @@ const LABELS: SelectionStripLabels = {
   toolbar: 'Annotate selection',
   underline: 'Underline',
   strikethrough: 'Strikethrough',
-  note: 'note',
-  cite: 'cite',
-  noteEyebrow: 'P.12 · HIGHLIGHT + NOTE',
-  noteCancelHint: 'ESC CANCELS',
-  noteSaveHint: '↵ SAVE',
+  note: 'Note',
+  cite: 'Cite',
+  noteEyebrow: 'P. 12 · Highlight + note',
+  noteCancelHint: 'Esc cancels',
+  noteSaveHint: '↵ Save',
   notePlaceholder: 'Add a note…',
 };
 

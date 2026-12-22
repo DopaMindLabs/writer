@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Separator } from './separator';
+import { Eyebrow } from './Eyebrow';
 
 const meta = {
   title: 'Atoms/Separator',
@@ -13,13 +14,13 @@ type Story = StoryObj<typeof meta>;
 export const Horizontal: Story = {
   render: () => (
     <div className="w-80">
-      <div className="pb-2 font-mono text-[10px] uppercase tracking-wider text-ink-3">
-        above
-      </div>
+      <Eyebrow className="pb-2">
+        Above
+      </Eyebrow>
       <Separator />
-      <div className="pt-2 font-mono text-[10px] uppercase tracking-wider text-ink-3">
-        below
-      </div>
+      <Eyebrow className="pt-2">
+        Below
+      </Eyebrow>
     </div>
   ),
 };
@@ -27,13 +28,13 @@ export const Horizontal: Story = {
 export const HorizontalLight: Story = {
   render: () => (
     <div className="w-80 bg-paper-2 p-4">
-      <div className="pb-2 font-mono text-[10px] uppercase tracking-wider text-ink-3">
-        above (on tint ground)
-      </div>
+      <Eyebrow className="pb-2">
+        Above (on tint ground)
+      </Eyebrow>
       <Separator light />
-      <div className="pt-2 font-mono text-[10px] uppercase tracking-wider text-ink-3">
-        below
-      </div>
+      <Eyebrow className="pt-2">
+        Below
+      </Eyebrow>
     </div>
   ),
 };
@@ -62,15 +63,15 @@ export const Matrix: Story = {
   render: () => (
     <div className="grid w-96 grid-cols-2 gap-6">
       <div>
-        <div className="pb-2 font-mono text-[10px] uppercase tracking-wider text-ink-3">
-          default
-        </div>
+        <Eyebrow className="pb-2">
+          Default
+        </Eyebrow>
         <Separator />
       </div>
       <div>
-        <div className="pb-2 font-mono text-[10px] uppercase tracking-wider text-ink-3">
-          light
-        </div>
+        <Eyebrow className="pb-2">
+          Light
+        </Eyebrow>
         <Separator light />
       </div>
     </div>

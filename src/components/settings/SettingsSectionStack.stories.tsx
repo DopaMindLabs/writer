@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SettingsSectionStack } from './SettingsSectionStack';
 import { TabHeader } from './TabHeader';
+import { Eyebrow } from '@/components/ui/Eyebrow';
 
 const DEMO_SECTIONS = [
   { id: 'general', title: 'settings.general.title' },
@@ -36,9 +37,9 @@ export const Default: Story = {
       }));
       return (
         <div className="flex h-screen flex-col bg-paper text-ink">
-          <div className="border-b border-rule px-6 py-3 font-mono text-[10px] uppercase tracking-wider text-ink-3">
+          <Eyebrow className="border-b border-rule px-6 py-3">
             In view: {visible}
-          </div>
+          </Eyebrow>
           <main className="flex-1 overflow-auto">
             <div className="max-w-[880px] px-12 py-9">
               <SettingsSectionStack

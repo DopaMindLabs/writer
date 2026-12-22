@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PdfReaderPanel } from './PdfReaderPanel';
+import { Eyebrow } from '@/components/ui/Eyebrow';
 
 const meta = {
   tags: ['!autodocs'],
@@ -28,9 +29,9 @@ export const Info: Story = { args: { title: 'Document info', count: undefined } 
 export const WithFooter: Story = {
   args: {
     footerSlot: (
-      <div className="border-t border-rule px-5 py-3 font-mono text-[10px] uppercase tracking-wider text-ink-3">
+      <Eyebrow className="border-t border-rule px-5 py-3">
         + Add to brain space
-      </div>
+      </Eyebrow>
     ),
   },
 };

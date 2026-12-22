@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EditorTypographyControl } from './EditorTypographyControl';
 import type { Doc } from '@/db/schema';
 import { sampleMetadata } from '@/test/fixtures';

@@ -19,7 +19,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Success: Story = {};
-export const Error: Story = { args: { kind: 'error', children: 'FAILED' } };
-export const Warning: Story = { args: { kind: 'warning', children: 'UNSAVED' } };
-export const Info: Story = { args: { kind: 'info', children: 'DRAFT' } };
+export const Error: Story = { args: { kind: 'error', children: 'Failed' } };
+export const Warning: Story = { args: { kind: 'warning', children: 'Unsaved' } };
+export const Info: Story = { args: { kind: 'info', children: 'Draft' } };
 export const Medium: Story = { args: { size: 'md', children: 'OK' } };

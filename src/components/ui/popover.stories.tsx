@@ -7,6 +7,7 @@ import {
   PopoverTrigger,
 } from './popover';
 import { Button } from './Button';
+import { Eyebrow } from './Eyebrow';
 
 const meta = {
   title: 'Overlays/Popover',
@@ -29,9 +30,9 @@ export const Default: Story = {
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-64 p-4">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-ink-3">
+            <Eyebrow>
               Reading width
-            </p>
+            </Eyebrow>
             <p className="mt-2 text-sm text-ink-2">
               Adjust how wide the text column renders.
             </p>

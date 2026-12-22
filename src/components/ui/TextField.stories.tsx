@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TextField } from './TextField';
+import { Eyebrow } from './Eyebrow';
 
 const meta = {
   title: 'Forms/TextField',
@@ -31,17 +32,17 @@ export const Bare: Story = {
 export const InlineEdit: Story = {
   render: () => (
     <div className="w-80 space-y-2">
-      <div className="font-mono text-[10px] uppercase tracking-wider text-ink-3">
-        sidebar space name
-      </div>
+      <Eyebrow>
+        Sidebar space name
+      </Eyebrow>
       <TextField
         variant="bare"
         defaultValue="On reading slowly"
         className="font-serif text-lg font-medium leading-tight tracking-tight"
       />
-      <div className="font-mono text-[10px] uppercase tracking-wider text-ink-3 pt-4">
-        topbar doc name
-      </div>
+      <Eyebrow className="pt-4">
+        Topbar doc name
+      </Eyebrow>
       <TextField
         variant="bare"
         defaultValue="The bell-keeper"
