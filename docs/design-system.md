@@ -36,13 +36,14 @@ them.
    corners except the 8 px on the desktop window itself and 16 px on mobile bottom-sheet tops.
 2. **Pure grayscale palette; a few typed colour exceptions.** The ink scale is strict
    black-to-white. The only typed colour exceptions are the **status palette** (error · warning ·
-   success · info, §5), the **annotation highlight palette** (§7.4), and the **presence hues**
-   (§7.6) — each confined to one purpose (feedback, annotation, collaboration presence). Never in
-   branding, layout, or hierarchy.
-3. **Three families, no more.** Source Serif 4 is editorial (titles, prose, captions). Geist
-   is UI (buttons, nav labels). Geist Mono is meta (eyebrows, dates, counts, shortcuts).
-4. **Borderless icons.** Glyphs sit in 28 px hit zones with transparent backgrounds at rest;
-   "on" inverts colour. Hover paints a faint background, never a stroke.
+   success · info, §5), the **annotation highlight palette** (§7.4), the **presence hues**
+   (§7.6), and the proposed **pen colours** (§7.7) — each confined to one purpose (feedback,
+   annotation, collaboration presence, handwriting). Never in branding, layout, or hierarchy.
+3. **Three families, no more.** Source Serif 4 is editorial (titles, prose, blurbs). Geist
+   is UI (buttons, nav labels) and captions (labels, dates, counts, shortcuts). Geist Mono is
+   for code and file names only.
+4. **Borderless icons.** Lucide icons sit in 28 px hit zones with transparent backgrounds at
+   rest; "on" inverts colour. Hover paints a faint background, never a stroke.
 5. **Affordances are explicit, not algorithmic.** Reading-time pills, continue-bars, a
    length+mood filter. Nothing is hidden behind a rank.
 
@@ -60,10 +61,12 @@ them.
   window has a shadow.
 - **A brand accent colour for hierarchy.** If a primary CTA needs emphasis, flip it to a solid
   ink fill. Never introduce a brand accent. The status palette (§5), annotation highlights
-  (§7.4), and presence hues (§7.6) are the only typed colour exceptions, each for its stated
-  purpose.
-- **Decorative emoji or stroked icons.** Icons are typographic glyphs (`⌕ ⤢ ⋯ ⋮ ◐ §`) on
-  transparent grounds.
+  (§7.4), presence hues (§7.6), and pen colours (§7.7, proposed) are the only typed colour
+  exceptions, each for its stated purpose.
+- **Emoji or typed symbols as icons.** Icons are Lucide line icons on transparent grounds. The
+  typed symbols (`⌕ ⤢ ⋯ ⋮ ◐ §`) in this guide stand in for them.
+- **Full uppercase.** Use sentence case everywhere. Capitals stay only for initials,
+  abbreviations, Roman numerals, and code or colour values.
 - **More than two type sizes per block.** Eyebrow + title + body — that's the upper bound. If
   you need a third size, you're building a new block.
 - **Soft tints for status.** Status is text + glyph, not a coloured pill. The tinted-colour
@@ -76,8 +79,8 @@ them.
 |---|---|---|
 | `Color.ink` | Headlines · primary text · inverted fills | Use sparingly. Save for the thing the eye should land on first. |
 | `Color.ink2` | Body prose | Default for paragraphs longer than one line. Easier on the eye than ink. |
-| `Color.ink3` | Meta · captions · italic-serif voice · ghost links | The "second voice." Italic serif at this tone carries blurbs and marginalia. |
-| `Color.ink4` | Micro-meta · counts · shortcuts | The faintest readable colour. Counts, "⌘S". |
+| `Color.ink3` | Captions (labels, dates, counts, shortcuts) · italic-serif voice · ghost links | The "second voice." Italic serif at this tone carries blurbs and marginalia. |
+| `Color.ink4` | Disabled text · placeholders | Too faint for captions (2.5:1 on white). |
 | `Color.off` | Sidebar tint · side rails · settings grounds | Visually steps back without introducing a divider. |
 | `Color.white` | Page ground · cards | The page; the surface a card sits on. |
 | `Color.rule` | Hairline dividers | The default 1-px line everywhere. |
@@ -85,21 +88,23 @@ them.
 
 ### 1.4 When to use which family
 
-**`Type.serif` · Source Serif 4** — headlines, prose, captions, blurbs, pull-quotes.
+**`Type.serif` · Source Serif 4** — headlines, prose, blurbs, pull-quotes.
 - Titles always weight 400 (regular). Never 700.
 - Body prose 14–18 px, line-height 1.5–1.65, `ink2`.
-- Italic serif carries the "voice" — blurbs, captions, pull-quotes, second-place meta lines.
+- Italic serif carries the "voice" — blurbs, hints, pull-quotes, second-place meta lines.
 - Use `text-wrap: balance` on headlines and `text-wrap: pretty` on prose.
 
-**`Type.sans` · Geist** — buttons, nav labels, mode tabs, settings labels.
-- UI text only. Never set body prose in sans **by default**.
+**`Type.sans` · Geist** — buttons, nav labels, mode tabs, settings labels, captions.
+- UI text and captions. Never set body prose in sans **by default**.
+- **Captions** (eyebrows, section labels, dates, counts, shortcuts) are 12 px, `ink3`, with no
+  added letter-spacing, in sentence case. Casing comes from the string, not from
+  `text-transform`.
 - Weight 400 at rest, 500 when active or interactive.
 - Primary CTA: ink fill + white text. Secondary: 1 px underline.
 
-**`Type.mono` · Geist Mono** — eyebrows, dates, counts, shortcuts.
-- 9–11 px, letter-spaced 0.6–1.2. Casing comes from the string, not from `text-transform`.
+**`Type.mono` · Geist Mono** — code and file names.
 - Mono italics don't exist. Mono is always upright.
-- Use for meta only — never as a substitute for sans UI text **by default**.
+- Never use it for labels, dates or counts. Those are captions, in Geist.
 
 **User-preference exception (editor body only).** The editor body typeface and
 size are user-selectable from **Universal settings → Typography** (with a
@@ -109,7 +114,7 @@ per-document override in the Document inspector). The user can choose **serif**
 for body prose in sans or mono — every other surface (UI chrome, navigation,
 headings inside a document, the help centre, other reading surfaces) keeps the
 fixed role described above. Components must still default to serif body prose,
-sans UI, and mono meta.
+sans UI, and sans captions.
 
 ---
 
@@ -123,8 +128,8 @@ sans UI, and mono meta.
 | `Color.off` | `#fafafa` | Sidebar tint, side rails, settings card grounds. |
 | `Color.rule` | `#e5e5e5` | Standard hairline rule. Cards, dividers, default borders. |
 | `Color.ruleS` | `#f0f0f0` | Softer rule within tinted areas (sidebar internal dividers). |
-| `Color.ink4` | `#a3a3a3` | Micro-meta — hint shortcuts, counts. |
-| `Color.ink3` | `#737373` | Meta, captions, blurbs, "italic-serif voice." |
+| `Color.ink4` | `#a3a3a3` | Disabled text, placeholders. |
+| `Color.ink3` | `#737373` | Captions, blurbs, "italic-serif voice." |
 | `Color.ink2` | `#404040` | Body prose. |
 | `Color.ink` | `#111111` | Headlines, primary text, inverted fills (chip-on). |
 | `Color.black` | `#000000` | Reserved for the device chassis only. |
@@ -140,18 +145,18 @@ sans UI, and mono meta.
 
 | Family | Weights | Italics | Used for |
 |---|---|---|---|
-| `Type.serif` — Source Serif 4 | 300 · 400 · 500 · 600 · 700 | yes | Headlines, prose, captions, blurbs. |
-| `Type.sans` — Geist | 300 · 400 · 500 · 600 · 700 | — | Buttons, nav labels, mode tabs. |
-| `Type.mono` — Geist Mono | 400 · 500 | — | Eyebrows, dates, counts, all meta. |
+| `Type.serif` — Source Serif 4 | 300 · 400 · 500 · 600 · 700 | yes | Headlines, prose, blurbs. |
+| `Type.sans` — Geist | 300 · 400 · 500 · 600 · 700 | — | Buttons, nav labels, mode tabs, all captions. |
+| `Type.mono` — Geist Mono | 400 · 500 | — | Code and file names. |
 
 **Type rules**
 
-- **Eyebrows** are mono, 9–10 px, `Color.ink3`, letter-spaced 0.8–1.2. They sit above titled
-  blocks. Casing belongs to the content, not to `text-transform`.
+- **Eyebrows** are captions: Geist, 12 px, `Color.ink3`, no added letter-spacing, sentence case.
+  They sit above titled blocks. Casing belongs to the content, not to `text-transform`.
 - **Titles** are serif, weight 400 (regular) — never weight 700. Letter-spacing -0.3 to -1.2
   depending on size. Use `text-wrap: balance`.
 - **Body prose** is serif, 14–18 px, `Color.ink2`, line-height 1.5–1.65, `text-wrap: pretty`.
-- **Italic-serif** is the "voice" treatment — used for blurbs, pull-quotes, captions.
+- **Italic-serif** is the "voice" treatment — used for blurbs, hints, pull-quotes.
 - **Mono italics don't exist.** Mono is always upright.
 
 > **In this repo:** font families are wired in [`tailwind.config.ts`](../tailwind.config.ts)
@@ -175,19 +180,18 @@ sans UI, and mono meta.
 
 ### 3.1 `Eyebrow`
 
-Tiny mono micro-label. Sits above every titled block.
+Small caption label. Sits above every titled block.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` | node | — | The label text, in the casing the translation supplies. |
-| `size` | number | `10` | Font size in px. Common values: 9, 10. |
+| `children` | node | — | The label text, in sentence case, as the translation supplies it. |
 | `tone` | `"ink" \| "ink2" \| "ink3" \| "ink4" \| "paper" \| "inherit"` | `"ink3"` | Colour token (ink only — status is never tinted into a label). `inherit` names no colour, for a label whose colour is owned by a parent state (an active tab, a hovered row). |
 | `asChild` | boolean | `false` | Render through Radix `Slot` so the style lands on the child element (e.g. a `<th>`/`<td>`). |
 
 **Usage rules**
 
-- Letter-spaced 1.0–1.2. Casing comes from the string, never from `text-transform`: uppercasing in CSS applies a Latin convention to every locale, is wrong for scripts that have no case, and cannot be overridden by a translator.
-- Pair with a serif title — never with another mono line.
+- No added letter-spacing, and never full uppercase. Casing comes from the string, never from `text-transform`: uppercasing in CSS applies a Latin convention to every locale, is wrong for scripts that have no case, and cannot be overridden by a translator.
+- Pair with a serif title — never with another caption line.
 - Length: short.
 
 > **In this repo:** `src/components/ui/Eyebrow.tsx`.
@@ -200,9 +204,9 @@ Borderless icon in a 28 px hit-zone.
 
 | State | Colour | Weight |
 |---|---|---|
-| **REST** | `Color.ink3` | 400 |
-| **ON** | `Color.ink` | 600 |
-| **ITALIC** | as above but family = serif italic; used for the `?` help glyph. |
+| **Rest** | `Color.ink3` | 400 |
+| **On** | `Color.ink` | 600 |
+| **Italic** | as above but family = serif italic; used for the `?` help glyph. |
 
 | Prop | Type | Default |
 |---|---|---|
@@ -331,7 +335,7 @@ A single row inside a menu (a `DropdownMenu`, or a `Popover` acting as an action
 menu is a **list, not a card**: the row has no background at rest; hover and keyboard
 highlight paint the faint `paper-2` wash and darken the label from `ink-2` to `ink` (and the
 leading glyph from `ink-3` to `ink`). Square corners, sans 13 px label, an optional 14-px
-leading glyph slot, and an optional trailing slot — a mono `Kbd` shortcut, or a `Check` when
+leading glyph slot, and an optional trailing slot — a `Kbd` shortcut, or a `Check` when
 `checked`. A `checked` row exposes `data-checked` for callers that style or query row state.
 Set `checkPosition="leading"` for a menu of peers where each row can be ticked (a guided-tour
 replay list): the tick moves to a reserved leading gutter so ticked and unticked rows align,
@@ -414,7 +418,7 @@ or render it standalone.
 
 ### 3.9 `Kbd`
 
-A keyboard-shortcut hint in the mono meta voice (10 px, `ink-4`, letter-spaced). The
+A keyboard-shortcut hint in the caption style (Geist 12 px, `ink-3`). The
 modifier is **derived from the running platform at render** — ⌘ on macOS, Ctrl on
 Linux/Windows — so each user sees the key they actually press. Write chords
 platform-neutrally and never hard-code a glyph: `mod` resolves to the platform modifier,
@@ -426,7 +430,7 @@ or stored.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `keys` | string | — | A platform-neutral chord (`mod`/`shift`/`alt`/`enter` + keys, `+`-joined). |
-| `variant` | `'hint' \| 'inline'` | `'hint'` | `hint` is the meta voice beside a control; `inline` sits in running prose (mono at `0.85em`, `ink`), as a Help article renders a `kbd:` chord span. |
+| `variant` | `'hint' \| 'inline'` | `'hint'` | `hint` is the caption style beside a control; `inline` sits in running prose (mono at `0.85em`, `ink`), as a Help article renders a `kbd:` chord span. |
 
 Renders a semantic `<kbd>`. The handler side stays on `event.metaKey || event.ctrlKey`
 (§11); `Kbd` is its display companion.
@@ -439,17 +443,16 @@ Renders a semantic `<kbd>`. The handler side stays on `event.metaKey || event.ct
 
 ### 3.10 `SectionLabel`
 
-The one mono heading for a group of rows — the "Appearance" / "Writing" labels in
+The one caption heading for a group of rows — the "Appearance" / "Writing" labels in
 Quick Settings, the group eyebrows inside menus, the settings-nav group headings. It is a
 named specialisation of `Eyebrow` (§3.1) that shares the same recipe
-(`Eyebrow.recipe.ts`), narrowed to the group-label sizes and tones — so every section label
+(`Eyebrow.recipe.ts`), narrowed to the group-label tones — so every section label
 reads identically instead of being hand-rolled per surface. `DropdownMenuLabel` is rebased
 onto the same recipe.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `9 \| 10` | `10` | `9` for the tightest group eyebrow, `10` for a standard section label. |
-| `tone` | `"ink3" \| "ink4"` | `"ink3"` | Label colour. |
+| `tone` | `"ink3" \| "ink4"` | `"ink3"` | Label colour. Use `ink3`; `ink4` is too faint for a caption. |
 | `asChild` | boolean | `false` | Render as the provided element (e.g. an `<h2>` for a labelled landmark). |
 
 > **In this repo:** `src/components/ui/SectionLabel.tsx` (over `Eyebrow` /
@@ -460,7 +463,7 @@ onto the same recipe.
 ## 4. Forms
 
 Every form primitive follows the same rule set: hairline borders, ink fill on active focus,
-mono micro-labels, italic-serif hints, square corners.
+small captions, italic-serif hints, square corners.
 
 ### 4.1 `TextField`
 
@@ -591,13 +594,13 @@ active.
 The standard label-on-left, control-on-right layout used in every Settings panel.
 
 **Composition**: 200-px label column (Geist 13/500) + optional italic-serif hint + flex control
-column + optional mono error below the control. Bottom hairline divider (`Color.ruleS`).
+column + optional caption error below the control. Bottom hairline divider (`Color.ruleS`).
 
 | Prop | Type | Description |
 |---|---|---|
 | `label` | string | Sans 13/500 label. |
 | `hint` | string | Italic-serif 12, ink3. Sits under the label. |
-| `error` | string | Mono 10, ink. Sits under the control. Prefix `✕` is added. |
+| `error` | string | Caption, Geist 12, ink. Sits under the control. Prefix `✕` is added. |
 | `children` | node | The control (TextField / Select / RadioRow / Checkbox / etc). |
 
 > **In this repo:** `src/components/ui/FormRow.tsx`.
@@ -606,7 +609,7 @@ column + optional mono error below the control. Bottom hairline divider (`Color.
 
 ### 4.9 `Fieldset`
 
-A grouping wrapper inside a multi-section form (Settings · Onboarding). Mono eyebrow on top with
+A grouping wrapper inside a multi-section form (Settings · Onboarding). Caption eyebrow on top with
 a 1-px-ink underline; rows inside.
 
 | Prop | Type | Description |
@@ -634,6 +637,46 @@ styling). Speaks epoch milliseconds at its boundary while the native control sho
 
 ---
 
+### 4.11 `Slider` and stepped values (proposed)
+
+> **Status: proposed, not yet in `src/components/ui/`.** Raised by the paper-page designs, where
+> stroke width is one smooth control.
+
+A value the user tunes along a range takes one of two forms:
+
+| Form | Use for | Example |
+|---|---|---|
+| `Slider` | A quality judged by eye, where any point in the range is useful | Stroke width |
+| Steps in a `ChipGroup` (§3.4) | Three to four values that look clearly different | Opacity: *40% · 60% · 80% · 100%* |
+
+**`Slider` with a tapered track (stroke width).** The track is a wedge, thin at the left and
+thick at the right, so its shape shows what dragging does. The taper is a shape and never a
+colour gradient.
+
+- **Track.** `paper` fill with a 1 px `ink-3` outline. `rule` is too faint to mark the edge of
+  a control. The part up to the thumb is solid `ink`.
+- **Thumb.** Upright rectangle, square corners, `paper` fill, 1 px `ink` border, no shadow.
+- **Readout.** The current value as a caption (Geist 12, `ink-3`), right-aligned on the label
+  row (*22 px*).
+- **Limits.** Each tool sets its own minimum and maximum, and keeps its own last value.
+- **Pointer.** Drag the thumb, or press anywhere on the track to jump there, so dragging is
+  never the only way (WCAG SC 2.5.7). The hit area is at least 28 px high.
+- **Keyboard.** Arrow keys step by one, Page Up / Page Down by a larger step, Home / End go to
+  the limits.
+- **Assistive technology.** `role="slider"` with a name, the current value, both limits, and a
+  spoken value with its unit (*22 pixels*).
+
+Pair either form with a live preview of the result (e.g. a sample stroke) so the choice can be
+judged without leaving the panel.
+
+> **Gap → DS update.** Add `Slider` under `src/components/ui/`, built on Radix Slider through
+> `@/components/libs/primitives`, with a `.test.tsx` and a `.stories.tsx`. Radix Slider is not
+> a dependency yet.
+>
+> **First use:** the paper-page tool settings (width for pen, pencil, and highlighter).
+
+---
+
 ## 5. Status & feedback
 
 The one place the system breaks its grayscale rule. Four roles — **error · warning · success ·
@@ -649,8 +692,8 @@ colour for legibility on tint, and hover/active states).
 | Role | Tint | Base | Deep | Used for |
 |---|---|---|---|---|
 | **Error** | `#FBEBE7` | `#E8341A` (chili) | `#A11808` | Field errors, danger toasts, destructive confirms. |
-| **Warning** | `#FAEFD4` | `#F4B41A` (saffron) | `#9A7005` | About-to-overwrite notices, quota nudges, "unsaved changes". |
-| **Success** | `#E8EFE6` | `#A7B92E` (chartreuse) | `#677515` | "Saved", "Sent", finished imports. |
+| **Warning** | `#FFEBD6` (peach) | `#F4B41A` (saffron) | `#E65C00` (orange) | About-to-overwrite notices, quota nudges, "unsaved changes". |
+| **Success** | `#E8EFE6` | `#1B9A52` (emerald) | `#17695A` (viridis) | "Saved", "Sent", finished imports. |
 | **Info** | `#E7ECF4` | `#1F86D6` (electric blue) | `#14568F` | Tips, "what's new", neutral notices; alpha build status badge and banner. |
 
 **Glyph pairing** (used inside components, never standalone):
@@ -669,22 +712,43 @@ colour for legibility on tint, and hover/active states).
 - The same role is used for the matching verb everywhere: *success* for "saved", *warning* for
   "unsaved", *error* for "failed", *info* for "noticed". Avoid mixing roles for ambiguous
   states.
+- **Warning is the exception to base and deep.** Its icons and borders use deep `#E65C00`, and
+  its text is `ink` (`#111111`), because the orange is too light for small text.
 - When in doubt, fall back to **info**. It's the only role that doesn't carry urgency.
+
+**Contrast** of each role's text colour (deep, or `ink` for warning):
+
+| Role | On its tint | On white |
+|---|---|---|
+| Error | 6.9:1 | 7.9:1 |
+| Warning | 16.3:1 | 18.9:1 |
+| Success | 5.6:1 | 6.6:1 |
+| Info | 6.4:1 | 7.6:1 |
+
+> **Warning orange is for icons and borders only.** On the warning tint it reaches 3.1:1, which
+> passes the 3:1 minimum for non-text parts but not the 4.5:1 minimum for small text (§11.3).
+>
+> **Open: dark and high-contrast values.** These steps are for the light theme. `dark` and
+> `hc-*` have no agreed tint, base and deep yet, so they keep the shipped tokens (§5.2).
 
 ### 5.2 Implementation status in this repo
 
-This repo currently ships a **pragmatic two-token form** of each role rather than the full
-tint/base/deep triad. Tokens are defined in [`src/index.css`](../src/index.css) across all four
-themes and mapped in [`tailwind.config.ts`](../tailwind.config.ts):
+Each role ships as three tokens: text, base (icons and borders) and tint. The `light` theme uses
+the §5.1 values. `dark` and `hc-*` have no agreed palette yet, so there base repeats the text
+colour. Tokens are defined in [`src/index.css`](../src/index.css) across all four themes and
+mapped in [`tailwind.config.ts`](../tailwind.config.ts):
 
-| Role | Foreground token | Background token | Tailwind classes |
-|---|---|---|---|
-| Error / danger | `--danger` | `--danger-bg` | `text-danger`, `bg-danger-bg` |
-| Warning | `--warning` | `--warning-bg` | `text-warning`, `bg-warning-bg` |
-| Success | `--success` | `--success-bg` | `text-success`, `bg-success-bg` |
-| Info | `--info` | `--info-bg` | `text-info`, `bg-info-bg` |
+| Role | Text | Base (icons, borders) | Tint | Tailwind classes |
+|---|---|---|---|---|
+| Error / danger | `--danger` | `--danger-base` | `--danger-bg` | `text-danger`, `border-danger-base`, `bg-danger-bg` |
+| Warning | `--warning` | `--warning-base` | `--warning-bg` | `text-warning`, `border-warning-base`, `bg-warning-bg` |
+| Success | `--success` | `--success-base` | `--success-bg` | `text-success`, `border-success-base`, `bg-success-bg` |
+| Info | `--info` | `--info-base` | `--info-bg` | `text-info`, `border-info-base`, `bg-info-bg` |
 
-**Implemented feedback components** (`src/components/ui/`, built on the two-token form):
+In `light`, `--warning` is ink and `--warning-base` is the orange `#E65C00`, following the warning
+exception in §5.1. The saffron base has no token because nothing uses it.
+
+**Implemented feedback components** (`src/components/ui/`, built on these tokens):
 
 | Component | Use |
 |---|---|
@@ -702,7 +766,7 @@ themes and mapped in [`tailwind.config.ts`](../tailwind.config.ts):
 > must interrupt is a dialog, not a dock.
 
 > **Semantic use: diff highlighting.** The version-history diff viewer
-> (`VersionHistoryModal`) reuses the success/danger two-token form to mark
+> (`VersionHistoryModal`) reuses the success/danger text and tint tokens to mark
 > **added** text (`bg-success-bg text-success`) and **removed** text
 > (`bg-danger-bg text-danger` + `line-through`). This is a deliberate semantic
 > extension of the status palette — added/removed reads the same way "saved" and
@@ -715,10 +779,8 @@ themes and mapped in [`tailwind.config.ts`](../tailwind.config.ts):
 
 > **Gap → DS update.** `success` and `info` were added at the token level to close the
 > four-role gap; `StatusGlyph`/`StatusBadge`/`InlineBanner` are now implemented (above). The
-> spec's full three-step (tint/base/deep) model and the remaining components (`FieldError`,
-> `Toast`) are a **future extension**: build them — and extend these tokens to the triad —
-> when richer status UI is needed, rather than hard-coding one-off status colours at the call
-> site.
+> remaining components (`FieldError`, `Toast`) are a **future extension**: build them when richer
+> status UI is needed, rather than hard-coding one-off status colours at the call site.
 
 ---
 
@@ -770,8 +832,8 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 
 | State | Behaviour |
 |---|---|
-| **REST** | All glyphs borderless. |
-| **QUICK SETTINGS OPEN** | `⋮` flips to ink fill; popover renders to the right. |
+| **Rest** | All glyphs borderless. |
+| **Quick settings open** | `⋮` flips to ink fill; popover renders to the right. |
 
 | Prop | Type | Default |
 |---|---|---|
@@ -788,9 +850,9 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 
 | State | Behaviour |
 |---|---|
-| **REST** | Title only; ⚙ hidden. |
-| **HOVER** | Title gets white ground; borderless ⚙ fades in; right-side tooltip "SPACE SETTINGS". |
-| **OPEN** | ⚙ inverts to ink fill; popover below the title row with rename/settings/backups/etc. |
+| **Rest** | Title only; ⚙ hidden. |
+| **Hover** | Title gets white ground; borderless ⚙ fades in; right-side tooltip "Space settings". |
+| **Open** | ⚙ inverts to ink fill; popover below the title row with rename/settings/backups/etc. |
 
 | Prop | Type | Default |
 |---|---|---|
@@ -801,6 +863,32 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 
 ---
 
+### 6.2a Nested row (`SidebarSubsections`, proposed)
+
+> **Status: on the Design System page, not yet in this repo.** The first use here is folders
+> in a notebook's page rail.
+
+A row that opens and closes to show what it holds. One nesting level, no more: a subsection
+holds documents, and a notebook folder holds pages.
+
+| State | Behaviour |
+|---|---|
+| **Open** | `ChevronDown`, label, no count. Its contents sit below, indented. |
+| **Closed** | `ChevronRight`, label, count on the right. |
+| **Hover / focus** | `rule-s` ground, label darkens to `ink`, and `+` and `⋮` replace the count. Always shown on touch. |
+| **Menu open** | `⋮` inverts to ink fill, with the menu (§3.8) below it. |
+| **Renaming** | The label becomes a text field in the same row, with a 1 px `ink` underline. Enter saves, Escape cancels. |
+
+- **Label.** Sans 12, weight 500, `ink-3`.
+- **Count.** A caption: Geist 12, `ink-3`. An empty row shows `0`.
+- **Menu order.** Add, then rename and move, then delete last under a divider with the `X` icon.
+- **Deleting** removes the grouping only, never what it holds. The label ends in "…" because a
+  `ConfirmDialog` follows.
+- **Assistive technology.** The row is a `button` with `aria-expanded`; `+` and `⋮` are separate
+  buttons, each at least 24 px square and named after the row.
+
+---
+
 ### 6.3 `WriterTopbar` (source: `final.jsx · FTopbar`)
 
 Breadcrumb on the left, then the borderless cluster on the right: mode-tabs (ModeToggle) · ⌕
@@ -808,9 +896,9 @@ search · `cite` · ⤢ focus · ⋯ inspector.
 
 | State | Behaviour |
 |---|---|
-| **DEFAULT** | Write mode active. |
-| **FOCUS ON** | The ⤢ glyph inverts. |
-| **INSPECTOR OPEN** | The ⋯ glyph inverts. |
+| **Default** | Write mode active. |
+| **Focus on** | The ⤢ glyph inverts. |
+| **Inspector open** | The ⋯ glyph inverts. |
 
 | Prop | Type | Default |
 |---|---|---|
@@ -945,23 +1033,45 @@ highlight; lets the user change the highlight colour.
 
 ---
 
-### 7.4 Highlight colours (`HL_COLORS`)
+### 7.4 Highlight colours (`--hl-*`)
 
-Named tonal palette, not semantic. The names are mood-y on purpose so readers attach their own
-meaning.
+Named tonal palette, not semantic. Readers attach their own meaning.
 
-| Name | Hex |
+| Name | Light theme |
 |---|---|
-| `yellow` | `#fff3c2` |
-| `peach` | `#ffd9c2` |
-| `sage` | `#d8e6d4` |
-| `ash` | `#e5e5e5` |
-| `slate` | `#cdd6e0` |
-| `rose` | `#f3d4dd` |
+| `yellow` | `#fff3a8` |
+| `pink` | `#ffd6e0` |
+| `blue` | `#cfe3fa` |
+| `green` | `#d6ebcf` |
+| `ash` | `#e0cff0` (pale violet) |
 
-> **In this repo:** the shipped highlight palette lives in [`src/index.css`](../src/index.css)
-> as `--hl-yellow`, `--hl-pink`, `--hl-blue`, `--hl-green`, `--hl-ash` (mapped to `hl-*`
+> **In this repo:** these are the shipped values, in [`src/index.css`](../src/index.css) as
+> `--hl-yellow`, `--hl-pink`, `--hl-blue`, `--hl-green` and `--hl-ash` (mapped to `hl-*`
 > Tailwind colours). High-contrast themes override these for accessibility.
+
+**Dark theme (gap).** `[data-theme='dark']` does not override the `hl-*` tokens, so the dark
+theme paints the light pastel tints on a `#111111` page. Behind light (`--ink` `#f5f5f5`) text
+or handwriting, a pastel tint makes the words hard to read, and it glares on the dark ground. The
+highlighter tool on paper pages (§7.7) shows the problem most clearly, because it draws the tint
+under light handwriting.
+
+> **Gap → DS update (proposed, not yet in `src/index.css`).** Add `hl-*` overrides to the
+> `dark` block: deep, low-lightness tints that keep `--ink` text readable on top. Proposed
+> values, with the contrast of dark-theme `--ink` (`#f5f5f5`) on each:
+>
+> | Token | Proposed dark value | `--ink` on it |
+> |---|---|---|
+> | `--hl-yellow` | `#4a4318` | 9.1:1 |
+> | `--hl-pink` | `#4d2a34` | 11.4:1 |
+> | `--hl-blue` | `#1d3449` | 11.7:1 |
+> | `--hl-green` | `#23381e` | 11.6:1 |
+> | `--hl-ash` | `#3b2d4b` | 11.6:1 |
+>
+> Every value clears the 4.5:1 AA floor for normal text with room to spare. Like the light
+> tints (about 1.1:1 against white), these are tints, not borders: each sits about 1.5–1.9:1
+> against the dark page, enough to read as a highlight without competing with the text. Ship
+> them with a `contrast.test.ts` case that asserts `--ink` on each `hl-*` token is at least
+> 4.5:1 in `dark`.
 
 ---
 
@@ -1014,6 +1124,52 @@ selections, and name flags. Not semantic, and never used for hierarchy, branding
 
 ---
 
+### 7.7 Pen colours (`--pen-1 … --pen-4`, proposed)
+
+> **Status: proposed, not yet in `src/index.css`.** Raised by the paper-page designs (a blank
+> handwriting page beside photo import in a notebook). Until these tokens land, paper pages
+> offer the default pen and pencil only.
+
+A small palette reserved for **handwritten strokes on notebook paper pages**. Like the
+highlight palette (§7.4) it colours user content, not chrome: never hierarchy, branding,
+status, or selection.
+
+| Tool | Default colour |
+|---|---|
+| Pen | `--ink` (flips with the theme) |
+| Pencil | `--ink-3` (graphite) |
+| Highlighter | `hl-*` (§7.4), see-through |
+
+Four extra pen hues sit beside the default. The proposed values reuse the presence hues per
+theme, so they are already contrast-checked against each ground:
+
+| Token | Hue | Light | Dark | HC light | HC dark |
+|---|---|---|---|---|---|
+| `--pen-1` | terracotta | `#a85c44` | `#d59680` | `#8f3f28` | `#ff9c7a` |
+| `--pen-2` | slate blue | `#566a8c` | `#93a6c6` | `#33507f` | `#7ab0ff` |
+| `--pen-3` | moss | `#5f7347` | `#9fb283` | `#3a5a24` | `#86d46a` |
+| `--pen-4` | plum | `#855074` | `#c294b0` | `#743c60` | `#e59ccb` |
+
+Contrast against `--paper`, by theme: light 4.9 / 5.5 / 5.2 / 6.2 : 1; dark 7.6 / 7.7 /
+8.2 / 7.3 : 1; hc-light 7.2 / 8.1 / 7.9 / 8.2 : 1; hc-dark 10.3 / 9.5 / 11.6 / 9.9 : 1.
+
+- **Why separate tokens.** Presence hues (§7.6) are reserved for collaboration. Sharing the
+  values is fine; sharing the tokens is not, because a remote caret must never look like
+  a pen stroke on the page.
+- **Storage.** A stroke stores the token name (`pen-2`, `ink`, `hl-yellow`), never a hex
+  value, so saved strokes re-theme with light, dark, and high-contrast.
+- **Contrast.** Strokes are non-text graphical objects: **≥ 3:1** against `--paper` in
+  light/dark (WCAG SC 1.4.11) and **≥ 7:1** in the high-contrast themes. When the tokens
+  land, add them to `src/theme/contrast.test.ts` beside the presence hues.
+- **Swatches.** Pick from a square swatch row built on `ChipGroup` (one active, keyboard
+  from the primitive), each swatch labelled with its hue name for assistive technology.
+
+> **Gap → DS update.** Add `--pen-1 … --pen-4` to `src/index.css` across `:root`,
+> `[data-theme='dark']`, and both `hc-*` blocks, map them to `pen-1 … pen-4` Tailwind
+> colours in `tailwind.config.ts`, and extend `contrast.test.ts`.
+
+---
+
 ## 8. Patterns
 
 Composed examples — not components on their own.
@@ -1044,11 +1200,10 @@ Things this spec doesn't pin down — open for next iteration:
    tuning.
 2. **Accent colour for serious calls-to-action** — currently all CTAs are either ink-fill
    buttons or hairline-underlined links. Will this hold for things like "Publish"?
-3. **Iconography vocabulary.** The glyphs (⌕, ⤢, ⋯, ⋮, ◐, §) work in the current product but
-   won't scale. We may need a small custom SVG set once the surface area grows.
-4. **Status palette depth.** Whether to expand the repo's two-token status roles (§5.2) into
-   the spec's full tint/base/deep triad, and to build the feedback components, when richer
-   status UI lands.
+3. **Iconography vocabulary.** Settled: the app uses Lucide icons. Some examples in this guide
+   still show typed symbols.
+4. **Dark and high-contrast status palette.** Agree tint, base and text values for `dark` and
+   `hc-*` (§5.2).
 
 ---
 
@@ -1091,16 +1246,13 @@ govern.
 - **`light` / `dark`: WCAG 2.2 AA minimum.** For text covered by SC 1.4.3, require ≥4.5:1 for
   normal text and ≥3:1 for large text, subject to the criterion's exceptions. For non-text UI
   covered by SC 1.4.11, require ≥3:1 where applicable.
-- **`light` / `dark`:** core text already exceeds the AA target (≈26:1). The
-  `light` status palette has known gaps: `--danger` (~3.2:1 on its tint) and
-  `--success`-on-tint fall below even the 4.5:1 small-text AA threshold. Treat these as gaps to
-  close, not intentional exceptions to preserve.
+- **`light` / `dark`:** core text already exceeds the AA target (≈26:1). Status text meets
+  4.5:1 on paper and on its tint; status icons and borders meet 3:1 on both.
 - **`hc-light` / `hc-dark`: WCAG 2.2 AAA enhanced contrast.** For text covered by SC 1.4.6,
   require ≥7:1 for normal text and ≥4.5:1 for large text, subject to the criterion's exceptions.
   These themes retain the stronger status and highlight overrides.
-- `src/theme/contrast.test.ts` currently asserts ≥7:1 in `hc-*` and a ≥3:1 floor elsewhere.
-  That default-theme threshold is a **regression floor, not the AA target**; strengthen it as
-  the known token gaps are fixed.
+- `src/theme/contrast.test.ts` asserts these floors for the status tokens: 4.5:1 for text and
+  3:1 for icons and borders in `light`/`dark`, and 7:1 for both in `hc-*`.
 
 ### 11.4 Motion
 
@@ -1119,3 +1271,29 @@ animations are near-instant under reduced motion (`src/index.css`), and the guid
 - Every interactive element must be keyboard operable with a visible focus indicator, carry an
   accessible name, and use correct ARIA (labels, roles, `aria-live`, `aria-describedby`,
   landmarks). Animations must respect `data-motion` / `prefers-reduced-motion`.
+
+---
+
+## 12. App icons
+
+The launcher icon for each app in the LIpsum suite. Icons inside the apps are Lucide (§3) and are not covered here. The
+SVG files are in [`docs/designs/writer-app/icons/`](./designs/writer-app/icons/).
+
+| App | Mark | Standard | Extra margin (Android) | One colour (Android) |
+|---|---|---|---|---|
+| LIpsum Writer | L | `writer.svg` | `writer-maskable.svg` | `writer-monochrome.svg` |
+| LIpsum Notebook | L + notebook | `notebook.svg` | `notebook-maskable.svg` | `notebook-monochrome.svg` |
+| LIpsum Paper | L + brush | `paper.svg` | `paper-maskable.svg` | `paper-monochrome.svg` |
+| LIpsum PDF | L + page | `pdf.svg` | `pdf-maskable.svg` | `pdf-monochrome.svg` |
+
+Writer's three files are copies of the ones the app ships (`public/icon*.svg`). Notebook, Paper and PDF are drawn to match.
+
+- **The L:** Source Serif 4, upright, never italic, regular (400). The same L, at the same size, in every app. Writer is the L alone.
+- **Symbol:** in the gap above the foot, level with the top of the L and never touching it. A few details only: a notebook with three rings, a brush, a page with a fold and two lines. The PDF page is as wide as the notebook page without its binding, with the same height and right edge.
+- **Line:** 17 px on the 512 px master, no fill. Sharp corners and square line ends, never rounded.
+- **Outlined:** the L is a shape in the SVG, so no font is needed.
+- **Height:** the L is 73% of the square.
+- **Position:** Writer is centred. In the other three the L moves left to make room, to the same spot each time.
+- **Shape:** a plain white square, no rounding or border in the file. The device rounds it.
+- **Colour:** `#111111` on `#ffffff`. No red for PDF: colour is kept for status.
+- **Size:** the L reads at 16 px. Use 32 px or bigger where the symbol has to tell apps apart.
