@@ -1298,7 +1298,7 @@ SVG files are in [`docs/designs/writer-app/icons/`](./designs/writer-app/icons/)
 Writer's three files are copies of the ones the app ships (`public/icon*.svg`). Notebook, Paper and PDF are drawn to match.
 
 - **The L:** Source Serif 4, upright, never italic, regular (400). The same L, at the same size, in every app. Writer is the L alone.
-- **Symbol:** in the gap above the foot, level with the top of the L and never touching it. A few details only: a notebook with three rings, a brush, a page with a fold and two lines. Notebook and PDF share one page: same width, same height, A4 proportions.
+- **Symbol:** in the gap above the foot, level with the top of the L and never touching it. A few details only: a notebook with three rings, a brush, a page with a fold and two lines. Notebook and PDF are the same height. The PDF page is narrower, in A4 proportions.
 - **Line:** 17 px on the 512 px master, no fill. Sharp corners and square line ends, never rounded.
 - **Outlined:** the L is a shape in the SVG, so no font is needed.
 - **Height:** the L is 73% of the square.
