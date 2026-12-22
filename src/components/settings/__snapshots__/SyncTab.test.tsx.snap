@@ -4,7 +4,7 @@ exports[`SyncTab > snapshot > should match the snapshot of the connected global 
 <div>
   <section>
     <p
-      class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+      class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
     >
       Universal Settings
     </p>
@@ -23,12 +23,12 @@ exports[`SyncTab > snapshot > should match the snapshot of the connected global 
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Synced folder
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           Each sync writes a Markdown .zip per space here, keeping the last 5 plus a latest.zip. Sync is separate from Backups.
         </div>
@@ -62,12 +62,12 @@ exports[`SyncTab > snapshot > should match the snapshot of the connected global 
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Auto-sync
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           How often spaces sync automatically while the app is open and the folder is connected. Each space can override this default.
         </div>
@@ -114,12 +114,12 @@ exports[`SyncTab > snapshot > should match the snapshot of the connected global 
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Manual sync
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           Push-only for now — this writes your local data to the folder. Pulling changes back lands later.
         </div>

@@ -5,7 +5,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
   <div>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Space · Settings
       </p>
@@ -24,7 +24,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-[14px] font-medium text-ink max-md:text-[16px]"
           >
             Current template
           </div>
@@ -37,7 +37,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               Fiction
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3 mt-0.5"
+              class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3 mt-0.5"
             >
               Manuscript · World · Workshop
             </div>
@@ -49,12 +49,12 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-[14px] font-medium text-ink max-md:text-[16px]"
           >
             Change template
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
           >
             Reflows existing sections and docs to the new template.
           </div>
@@ -70,7 +70,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Space · Settings
       </p>
@@ -104,7 +104,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               Evidence
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3"
             >
               #FFF3A8
             </div>
@@ -137,7 +137,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               To revise
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3"
             >
               #FFD6E0
             </div>
@@ -170,7 +170,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               Reference
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3"
             >
               #CFE3FA
             </div>
@@ -203,7 +203,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               Quote
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3"
             >
               #D6EBCF
             </div>
@@ -236,7 +236,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               Loose end
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3"
             >
               #E8E8E8
             </div>
@@ -256,7 +256,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Space · Settings
       </p>
@@ -275,7 +275,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-[14px] font-medium text-ink max-md:text-[16px]"
           >
             Visibility
           </div>
@@ -307,12 +307,12 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-[14px] font-medium text-ink max-md:text-[16px]"
           >
             Shareable link
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
           >
             Read-only by default. Editing privileges follow Members.
           </div>
@@ -339,7 +339,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Space · Settings
       </p>
@@ -358,12 +358,12 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-[14px] font-medium text-ink max-md:text-[16px]"
           >
             Invite by email
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
           >
             We'll send them a link to join this space.
           </div>
@@ -421,7 +421,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               </div>
             </div>
             <span
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3"
             >
               owner
             </span>
@@ -449,7 +449,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               </div>
             </div>
             <span
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3"
             >
               editor
             </span>
@@ -477,7 +477,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               </div>
             </div>
             <span
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3"
             >
               viewer
             </span>
@@ -487,7 +487,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
       >
         Space · Settings
       </p>
@@ -506,12 +506,12 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-[14px] font-medium text-ink max-md:text-[16px]"
           >
             Format
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
           >
             Markdown ships first; the rest follow.
           </div>
@@ -548,7 +548,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-[14px] font-medium text-ink max-md:text-[16px]"
           >
             Last export
           </div>

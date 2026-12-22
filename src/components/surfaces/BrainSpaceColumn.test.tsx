@@ -3,7 +3,7 @@ import { db } from '@/db/db';
 import { NoteKind, type Note } from '@/db/schema';
 import { useUI } from '@/store/ui';
 import { sampleNote, sampleSpace } from '@/test/fixtures';
-import { act, renderWithProviders, screen, waitFor } from '@/test/test-utils';
+import { act, renderWithProviders, screen, waitFor, within } from '@/test/test-utils';
 import { stubPhoneViewport } from '@/test/viewport';
 import { BrainSpaceAddButton } from './BrainSpaceAddButton';
 import { BrainSpaceCanvas } from './BrainSpaceCanvas';
@@ -40,7 +40,8 @@ describe('Brain space on a phone', () => {
     renderWithProviders(<BrainSpaceCanvas spaceId="s1" />);
     expect(await screen.findByText('Tap Add to begin.')).toBeInTheDocument();
     await userEvent.click(screen.getByTestId('brain-add'));
-    await userEvent.click(await screen.findByTestId(`brain-add-${NoteKind.Question}`));
+    const sheet = await screen.findByTestId('brain-add-sheet');
+    await userEvent.click(within(sheet).getAllByRole('listitem')[0].querySelector('button') as HTMLButtonElement);
     expect(await screen.findByTestId('brain-detail-drawer', {}, { timeout: 4000 })).toBeInTheDocument();
     await waitFor(async () => { expect(await db.notes.count()).toBe(1); });
   });

@@ -573,7 +573,7 @@ describe('SpaceSettingsScreen', () => {
       const user = userEvent.setup();
       renderAtSpaceSettings();
       await user.click(
-        await screen.findByTestId('settings-tab-mobile-sharing'),
+        await screen.findByTestId('settings-tab-sharing'),
       );
       expect(
         await screen.findByTestId('space-settings-tab-sharing'),

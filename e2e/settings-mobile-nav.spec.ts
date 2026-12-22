@@ -7,42 +7,44 @@ import {
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-test('universal settings keeps its header and tab strip in view when opened from the more sheet', async ({
+test('settings opens as a list from the more sheet, one page at a time', async ({
   page,
 }) => {
   await reseedAndGoHome(page);
   await gotoFirstDoc(page);
+  const docUrl = page.url();
 
   await page.getByTestId('mobile-tabs-more').click();
-  await page.getByRole('link', { name: /universal settings/i }).click();
-  await page.waitForURL(/settings/);
+  await page
+    .getByTestId('mobile-more-sheet')
+    .getByRole('link', { name: 'Settings', exact: true })
+    .click();
+  const list = page.getByTestId('phone-nav-list');
+  await expect(list).toBeVisible();
 
-  // Let the section-stack's programmatic scroll (if any) settle, then make
-  // sure it only moved the settings pane — not the window past the nav.
-  await page.waitForTimeout(800);
-  const strip = page.getByTestId('settings-tabs-mobile');
-  await expect(strip).toBeVisible();
-  const box = await strip.boundingBox();
-  expect(box).not.toBeNull();
-  expect(box!.y).toBeGreaterThanOrEqual(0);
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await page.getByTestId('phone-nav-editor').click();
+  await expect(page.getByTestId('setting-floating-toolbar')).toBeVisible();
+  await expect(list).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
 
-  // The shell header above the strip is visible too.
-  await expect(page.getByText('UNIVERSAL SETTINGS').first()).toBeVisible();
+  // Back steps out the way the person came in: page, list, document.
+  await page.getByTestId('nav-shell-back').click();
+  await expect(list).toBeVisible();
+  await page.getByTestId('nav-shell-home').click();
+  await expect(page).toHaveURL(docUrl);
 });
 
-test('the universal settings wordmark badge returns to the home page on mobile', async ({
+test('the universal settings back button returns to the home page on mobile', async ({
   page,
 }) => {
   await reseedAndGoHome(page);
   await page.goto('/#/settings');
   await page.waitForURL(/#\/settings/);
 
-  // On mobile the SpaceRail (and its home link) is hidden, so the shell-header
-  // badge is the only "back to home" affordance.
-  const badge = page.getByTestId('nav-shell-home');
-  await expect(badge).toHaveAccessibleName('Home');
-  await badge.click();
+  // Opened directly there is nothing to go back to, so it leads home.
+  const back = page.getByTestId('nav-shell-home');
+  await expect(back).toHaveAccessibleName('Home');
+  await back.click();
 
   await page.waitForURL(/#\/$/);
   await expect(
@@ -50,7 +52,7 @@ test('the universal settings wordmark badge returns to the home page on mobile',
   ).toBeVisible();
 });
 
-test('the space settings badge returns to the space on mobile', async ({
+test('the space settings back button returns to the space on mobile', async ({
   page,
 }) => {
   await reseedAndGoHome(page);
@@ -58,9 +60,9 @@ test('the space settings badge returns to the space on mobile', async ({
   await page.goto(`/#/s/${spaceId}/settings`);
   await page.waitForURL(/#\/s\/[^/]+\/settings/);
 
-  const badge = page.getByTestId('nav-shell-home');
-  await expect(badge).toHaveAccessibleName(/^Open /);
-  await badge.click();
+  const back = page.getByTestId('nav-shell-home');
+  await expect(back).toHaveAccessibleName(/^Open /);
+  await back.click();
 
   // spaceWrite redirects to the first doc once Dexie loads; either way we have
   // left settings and are back inside the space.

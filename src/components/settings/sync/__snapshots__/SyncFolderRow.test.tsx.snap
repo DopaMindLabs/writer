@@ -8,12 +8,12 @@ exports[`SyncFolderRow > snapshot > should match the snapshot across connect, co
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Synced folder
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           Choose a folder to sync to.
         </div>
@@ -41,12 +41,12 @@ exports[`SyncFolderRow > snapshot > should match the snapshot across connect, co
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Synced folder
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           Connected.
         </div>
@@ -68,12 +68,12 @@ exports[`SyncFolderRow > snapshot > should match the snapshot across connect, co
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Synced folder
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           Connected.
         </div>

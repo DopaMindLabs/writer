@@ -22,6 +22,8 @@ const groups: NavTabGroup[] = [
   },
 ];
 
+const phone = { view: 'list', title: 'Settings', rootPath: '/settings' } as const;
+
 const meta = {
   tags: ['!autodocs'],
   title: 'Chrome/NavShell',
@@ -33,6 +35,7 @@ const meta = {
     active: 'sync',
     onSelect: () => undefined,
     children: null,
+    phone,
   },
 } satisfies Meta<typeof NavShell>;
 
@@ -60,6 +63,7 @@ export const Global: Story = {
             groups={groups}
             active={active}
             onSelect={setActive}
+            phone={phone}
           >
             <Body />
           </NavShell>
@@ -82,6 +86,7 @@ export const SpaceScoped: Story = {
             groups={groups}
             active={active}
             onSelect={setActive}
+            phone={phone}
             space={sampleSpace}
             activeSpaceId={sampleSpace.id}
           >
@@ -92,4 +97,13 @@ export const SpaceScoped: Story = {
     };
     return <Demo />;
   },
+};
+
+export const PhoneList: Story = {
+  parameters: { viewport: { defaultViewport: 'mobile1' } },
+};
+
+export const PhonePage: Story = {
+  parameters: { viewport: { defaultViewport: 'mobile1' } },
+  args: { phone: { ...phone, view: 'page' }, children: <Body /> },
 };

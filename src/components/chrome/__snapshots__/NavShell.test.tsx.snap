@@ -1,5 +1,171 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`NavShell > on a phone > should match the phone list snapshot 1`] = `
+<div>
+  <div
+    class="flex h-full w-full flex-col bg-paper text-ink"
+  >
+    <div
+      class="flex h-[calc(3.25rem+env(safe-area-inset-top))] shrink-0 items-center gap-1 border-b border-rule bg-paper px-1 pt-[env(safe-area-inset-top)]"
+    >
+      <a
+        aria-label="Home"
+        class="flex h-11 w-11 shrink-0 items-center justify-center text-ink-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+        data-discover="true"
+        data-testid="nav-shell-home"
+        href="/"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-arrow-left h-5 w-5"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m12 19-7-7 7-7"
+          />
+          <path
+            d="M19 12H5"
+          />
+        </svg>
+      </a>
+      <div
+        class="min-w-0 flex-1 truncate font-serif text-[17px] font-medium"
+      >
+        Settings
+      </div>
+    </div>
+    <main
+      class="min-h-0 flex-1 overflow-auto"
+      id="main-content"
+      tabindex="-1"
+    >
+      <nav
+        aria-label="Settings sections"
+        class="pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
+        data-testid="phone-nav-list"
+      >
+        <section>
+          <div
+            class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3 px-5 pb-2 pt-6"
+          >
+            Preferences
+          </div>
+          <ul>
+            <li>
+              <button
+                class="flex min-h-[52px] w-full items-center gap-3.5 border-b border-rule-s px-5 text-left text-[16px] text-ink transition-colors active:bg-paper-2 focus-visible:bg-paper-2 focus-visible:outline-none disabled:text-ink-4 [&>svg]:h-5 [&>svg]:w-5 [&>svg]:shrink-0 [&>svg]:text-ink-3"
+                data-testid="phone-nav-general"
+                type="button"
+              >
+                <span
+                  class="min-w-0 flex-1 truncate"
+                >
+                  General
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-chevron-right"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="m9 18 6-6-6-6"
+                  />
+                </svg>
+              </button>
+            </li>
+            <li>
+              <button
+                class="flex min-h-[52px] w-full items-center gap-3.5 border-b border-rule-s px-5 text-left text-[16px] text-ink transition-colors active:bg-paper-2 focus-visible:bg-paper-2 focus-visible:outline-none disabled:text-ink-4 [&>svg]:h-5 [&>svg]:w-5 [&>svg]:shrink-0 [&>svg]:text-ink-3"
+                data-testid="phone-nav-appearance"
+                type="button"
+              >
+                <span
+                  class="min-w-0 flex-1 truncate"
+                >
+                  Appearance
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-chevron-right"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="m9 18 6-6-6-6"
+                  />
+                </svg>
+              </button>
+            </li>
+          </ul>
+        </section>
+        <section>
+          <div
+            class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3 px-5 pb-2 pt-6"
+          >
+            Data
+          </div>
+          <ul>
+            <li>
+              <button
+                class="flex min-h-[52px] w-full items-center gap-3.5 border-b border-rule-s px-5 text-left text-[16px] text-ink transition-colors active:bg-paper-2 focus-visible:bg-paper-2 focus-visible:outline-none disabled:text-ink-4 [&>svg]:h-5 [&>svg]:w-5 [&>svg]:shrink-0 [&>svg]:text-ink-3"
+                data-testid="phone-nav-sync"
+                type="button"
+              >
+                <span
+                  class="min-w-0 flex-1 truncate"
+                >
+                  Sync
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-chevron-right"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="m9 18 6-6-6-6"
+                  />
+                </svg>
+              </button>
+            </li>
+          </ul>
+        </section>
+      </nav>
+    </main>
+  </div>
+</div>
+`;
+
 exports[`NavShell > snapshot > should match the snapshot across global and space variants 1`] = `
 <div>
   <div>
@@ -7,7 +173,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
       class="flex h-full w-full bg-paper text-ink"
     >
       <div
-        class="hidden md:flex"
+        class="flex"
       >
         <aside
           aria-label="Spaces"
@@ -131,10 +297,10 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
         </aside>
       </div>
       <div
-        class="flex min-h-0 min-w-0 flex-1 flex-col md:flex-row"
+        class="flex min-h-0 min-w-0 flex-1"
       >
         <div
-          class="flex min-h-0 min-w-0 shrink-0 flex-col border-r border-rule bg-paper-2 md:w-[240px]"
+          class="flex min-h-0 min-w-0 shrink-0 flex-col border-r border-rule bg-paper-2 w-[240px]"
         >
           <div
             class="flex items-center gap-3 border-b border-rule px-6 pb-4 pt-5"
@@ -157,7 +323,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                 LIpsum Writer
               </div>
               <div
-                class="font-mono tracking-[0.11em] text-[9px] text-ink-3 mt-1"
+                class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[9px] text-ink-3 mt-1"
               >
                 Universal Settings
               </div>
@@ -168,54 +334,15 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
             class="contents"
             data-testid="settings-tabs"
           >
-            <ul
-              class="flex overflow-x-auto border-b border-rule/60 bg-paper-2 md:hidden"
-              data-testid="settings-tabs-mobile"
-            >
-              <li
-                class="shrink-0"
-              >
-                <button
-                  aria-current="page"
-                  class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-ink bg-paper font-medium text-ink"
-                  data-testid="settings-tab-mobile-general"
-                  type="button"
-                >
-                  General
-                </button>
-              </li>
-              <li
-                class="shrink-0"
-              >
-                <button
-                  class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-transparent text-ink-2 hover:bg-paper hover:text-ink"
-                  data-testid="settings-tab-mobile-appearance"
-                  type="button"
-                >
-                  Appearance
-                </button>
-              </li>
-              <li
-                class="shrink-0"
-              >
-                <button
-                  class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-transparent text-ink-2 hover:bg-paper hover:text-ink"
-                  data-testid="settings-tab-mobile-sync"
-                  type="button"
-                >
-                  Sync
-                </button>
-              </li>
-            </ul>
             <div
-              class="hidden flex-1 overflow-auto pb-3 pt-1.5 md:-ml-px md:block"
+              class="-ml-px flex-1 overflow-auto pb-3 pt-1.5"
               data-testid="settings-tabs-desktop"
             >
               <div
                 class="mb-1.5 last:mb-0"
               >
                 <div
-                  class="font-mono tracking-[0.11em] text-[9px] text-ink-3 px-6 pb-1 pt-2.5"
+                  class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[9px] text-ink-3 px-6 pb-1 pt-2.5"
                   data-testid="settings-tabs-group-0"
                 >
                   Preferences
@@ -224,7 +351,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                   <li>
                     <button
                       aria-current="page"
-                      class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-ink bg-paper font-medium text-ink"
+                      class="flex w-full items-center whitespace-nowrap border-l-2 px-6 py-1.5 text-left text-[13px] transition-colors border-ink bg-paper font-medium text-ink"
                       data-testid="settings-tab-general"
                       type="button"
                     >
@@ -233,7 +360,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                   </li>
                   <li>
                     <button
-                      class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-transparent text-ink-2 hover:bg-paper hover:text-ink"
+                      class="flex w-full items-center whitespace-nowrap border-l-2 px-6 py-1.5 text-left text-[13px] transition-colors border-transparent text-ink-2 hover:bg-paper hover:text-ink"
                       data-testid="settings-tab-appearance"
                       type="button"
                     >
@@ -246,7 +373,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                 class="mb-1.5 last:mb-0"
               >
                 <div
-                  class="font-mono tracking-[0.11em] text-[9px] text-ink-3 px-6 pb-1 pt-2.5"
+                  class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[9px] text-ink-3 px-6 pb-1 pt-2.5"
                   data-testid="settings-tabs-group-1"
                 >
                   Data
@@ -254,7 +381,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                 <ul>
                   <li>
                     <button
-                      class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-transparent text-ink-2 hover:bg-paper hover:text-ink"
+                      class="flex w-full items-center whitespace-nowrap border-l-2 px-6 py-1.5 text-left text-[13px] transition-colors border-transparent text-ink-2 hover:bg-paper hover:text-ink"
                       data-testid="settings-tab-sync"
                       type="button"
                     >
@@ -272,7 +399,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
           tabindex="-1"
         >
           <div
-            class="max-w-[880px] px-4 pb-20 pt-6 md:px-12 md:pt-9"
+            class="max-w-[880px] px-12 pb-20 pt-9"
           >
             <div>
               Global body
@@ -285,7 +412,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
       class="flex h-full w-full bg-paper text-ink"
     >
       <div
-        class="hidden md:flex"
+        class="flex"
       >
         <aside
           aria-label="Spaces"
@@ -409,10 +536,10 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
         </aside>
       </div>
       <div
-        class="flex min-h-0 min-w-0 flex-1 flex-col md:flex-row"
+        class="flex min-h-0 min-w-0 flex-1"
       >
         <div
-          class="flex min-h-0 min-w-0 shrink-0 flex-col border-r border-rule bg-paper-2 md:w-[240px]"
+          class="flex min-h-0 min-w-0 shrink-0 flex-col border-r border-rule bg-paper-2 w-[240px]"
         >
           <div
             class="flex items-center gap-3 border-b border-rule px-6 pb-4 pt-5"
@@ -435,7 +562,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                 Test Space
               </div>
               <div
-                class="font-mono tracking-[0.11em] text-[9px] text-ink-3 mt-1"
+                class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[9px] text-ink-3 mt-1"
               >
                 Space Settings
               </div>
@@ -446,54 +573,15 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
             class="contents"
             data-testid="settings-tabs"
           >
-            <ul
-              class="flex overflow-x-auto border-b border-rule/60 bg-paper-2 md:hidden"
-              data-testid="settings-tabs-mobile"
-            >
-              <li
-                class="shrink-0"
-              >
-                <button
-                  class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-transparent text-ink-2 hover:bg-paper hover:text-ink"
-                  data-testid="settings-tab-mobile-general"
-                  type="button"
-                >
-                  General
-                </button>
-              </li>
-              <li
-                class="shrink-0"
-              >
-                <button
-                  class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-transparent text-ink-2 hover:bg-paper hover:text-ink"
-                  data-testid="settings-tab-mobile-appearance"
-                  type="button"
-                >
-                  Appearance
-                </button>
-              </li>
-              <li
-                class="shrink-0"
-              >
-                <button
-                  aria-current="page"
-                  class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-ink bg-paper font-medium text-ink"
-                  data-testid="settings-tab-mobile-sync"
-                  type="button"
-                >
-                  Sync
-                </button>
-              </li>
-            </ul>
             <div
-              class="hidden flex-1 overflow-auto pb-3 pt-1.5 md:-ml-px md:block"
+              class="-ml-px flex-1 overflow-auto pb-3 pt-1.5"
               data-testid="settings-tabs-desktop"
             >
               <div
                 class="mb-1.5 last:mb-0"
               >
                 <div
-                  class="font-mono tracking-[0.11em] text-[9px] text-ink-3 px-6 pb-1 pt-2.5"
+                  class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[9px] text-ink-3 px-6 pb-1 pt-2.5"
                   data-testid="settings-tabs-group-0"
                 >
                   Preferences
@@ -501,7 +589,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                 <ul>
                   <li>
                     <button
-                      class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-transparent text-ink-2 hover:bg-paper hover:text-ink"
+                      class="flex w-full items-center whitespace-nowrap border-l-2 px-6 py-1.5 text-left text-[13px] transition-colors border-transparent text-ink-2 hover:bg-paper hover:text-ink"
                       data-testid="settings-tab-general"
                       type="button"
                     >
@@ -510,7 +598,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                   </li>
                   <li>
                     <button
-                      class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-transparent text-ink-2 hover:bg-paper hover:text-ink"
+                      class="flex w-full items-center whitespace-nowrap border-l-2 px-6 py-1.5 text-left text-[13px] transition-colors border-transparent text-ink-2 hover:bg-paper hover:text-ink"
                       data-testid="settings-tab-appearance"
                       type="button"
                     >
@@ -523,7 +611,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                 class="mb-1.5 last:mb-0"
               >
                 <div
-                  class="font-mono tracking-[0.11em] text-[9px] text-ink-3 px-6 pb-1 pt-2.5"
+                  class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[9px] text-ink-3 px-6 pb-1 pt-2.5"
                   data-testid="settings-tabs-group-1"
                 >
                   Data
@@ -532,7 +620,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                   <li>
                     <button
                       aria-current="page"
-                      class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-ink bg-paper font-medium text-ink"
+                      class="flex w-full items-center whitespace-nowrap border-l-2 px-6 py-1.5 text-left text-[13px] transition-colors border-ink bg-paper font-medium text-ink"
                       data-testid="settings-tab-sync"
                       type="button"
                     >
@@ -550,7 +638,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
           tabindex="-1"
         >
           <div
-            class="max-w-[880px] px-4 pb-20 pt-6 md:px-12 md:pt-9"
+            class="max-w-[880px] px-12 pb-20 pt-9"
           >
             <div>
               Space body

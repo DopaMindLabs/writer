@@ -18,7 +18,7 @@ const groups: NavTabGroup[] = [
 
 describe('NavTabs', () => {
   describe('rendering', () => {
-    it('renders desktop group headers and the same tabs in both strips', () => {
+    it('renders group headers and their tabs', () => {
       renderWithProviders(
         <NavTabs groups={groups} active="editor" onSelect={() => {}} />,
       );
@@ -32,22 +32,19 @@ describe('NavTabs', () => {
       for (const { tabs } of groups) {
         for (const { id, label } of tabs) {
           expect(screen.getByTestId('settings-tab-' + id)).toHaveTextContent(label);
-          expect(screen.getByTestId('settings-tab-mobile-' + id)).toHaveTextContent(label);
         }
       }
     });
   });
 
   describe('active state', () => {
-    it('marks only the selected tab as current on desktop and mobile', () => {
+    it('marks only the selected tab as current', () => {
       renderWithProviders(
         <NavTabs groups={groups} active="editor" onSelect={() => {}} />,
       );
-      for (const prefix of ['settings-tab-', 'settings-tab-mobile-']) {
-        expect(screen.getByTestId(prefix + 'editor')).toHaveAttribute('aria-current', 'page');
-        expect(screen.getByTestId(prefix + 'general')).not.toHaveAttribute('aria-current');
-        expect(screen.getByTestId(prefix + 'sync')).not.toHaveAttribute('aria-current');
-      }
+      expect(screen.getByTestId('settings-tab-editor')).toHaveAttribute('aria-current', 'page');
+      expect(screen.getByTestId('settings-tab-general')).not.toHaveAttribute('aria-current');
+      expect(screen.getByTestId('settings-tab-sync')).not.toHaveAttribute('aria-current');
     });
   });
 
@@ -58,15 +55,6 @@ describe('NavTabs', () => {
         <NavTabs groups={groups} active="general" onSelect={onSelect} />,
       );
       await userEvent.click(screen.getByTestId('settings-tab-sync'));
-      expect(onSelect).toHaveBeenCalledWith('sync');
-    });
-
-    it('should call onSelect with the tab id when a mobile tab is clicked', async () => {
-      const onSelect = vi.fn();
-      renderWithProviders(
-        <NavTabs groups={groups} active="general" onSelect={onSelect} />,
-      );
-      await userEvent.click(screen.getByTestId('settings-tab-mobile-sync'));
       expect(onSelect).toHaveBeenCalledWith('sync');
     });
   });

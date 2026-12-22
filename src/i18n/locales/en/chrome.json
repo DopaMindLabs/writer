@@ -1,7 +1,9 @@
 {
   "navShell": {
     "home": "Home",
-    "openSpace": "Open {{tag}} — {{name}}"
+    "openSpace": "Open {{tag}} — {{name}}",
+    "back": "Back",
+    "sections": "Settings sections"
   },
   "spaceRail": {
     "landmarkLabel": "Spaces"

@@ -159,6 +159,7 @@ export const HelpScreen = () => {
       groups={groups}
       active={active}
       onSelect={handleSelect}
+      phone={{ view: slug === undefined ? 'landing' : 'page', title: t('title'), rootPath: routes.help() }}
     >
       {showMachineNotice ? (
         <div

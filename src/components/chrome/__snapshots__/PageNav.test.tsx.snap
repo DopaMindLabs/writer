@@ -9,7 +9,7 @@ exports[`PageNav > snapshot > should match the snapshot across all variants > de
       class="flex items-center min-w-[60px]"
     >
       <a
-        class="font-mono tracking-[0.11em] text-[10px] text-ink-3 inline-flex items-center gap-1.5 hover:text-ink"
+        class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-3 inline-flex items-center gap-1.5 hover:text-ink"
         data-discover="true"
         data-testid="page-nav-back"
         href="/"

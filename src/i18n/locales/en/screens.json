@@ -621,7 +621,8 @@
         "typeToConfirm": "Type {{name}} to confirm",
         "cancel": "Cancel",
         "confirm": "Delete space"
-      }
+      },
+      "phoneTitle": "Space settings"
     },
     "pairing": {
       "title": "Pair another device",
@@ -899,7 +900,8 @@
       },
       "tabTitle": "Cloud sync",
       "tabSubtitle": "Sign in to sync your writing between devices through the cloud, encrypted so the server cannot read it."
-    }
+    },
+    "phoneTitle": "Settings"
   },
   "notFound": {
     "code": "404",

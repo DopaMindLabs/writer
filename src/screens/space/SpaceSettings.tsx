@@ -12,6 +12,8 @@ import { useRestoreBackup } from '@/hooks/useRestoreBackup';
 import { db } from '@/db/db';
 import { renameSpace, retagSpace } from '@/lib/space/spaceRepository';
 import type { Backup, Space } from '@/db/schema';
+import { useIsPhone } from '@/hooks/useIsPhone';
+import { routes } from '@/lib/routes';
 import { NavShell } from '@/components/chrome/NavShell';
 import type { NavTabGroup } from '@/components/chrome/NavTabs';
 import { SettingsSectionStack } from '@/components/settings/SettingsSectionStack';
@@ -115,12 +117,14 @@ export const SpaceSettingsScreen = () => {
   const rawTab = params.get('tab');
   const activeTab: TabId = isTabId(rawTab) ? rawTab : 'general';
   const [visibleId, setVisibleId] = useState<string>(activeTab);
+  const isPhone = useIsPhone();
   const [scrollNonce, setScrollNonce] = useState(0);
 
   const groups = buildGroups(t);
   const activeGroup =
     groups.find((g) => g.tabs.some((tab) => tab.id === activeTab)) ?? groups[0];
-  const sectionIds = activeGroup.tabs.map((tab) => tab.id);
+  // A phone opens one section at a time; wider screens stack the whole group.
+  const sectionIds = isPhone ? [activeTab] : activeGroup.tabs.map((tab) => tab.id);
   const active = sectionIds.includes(visibleId) ? visibleId : activeTab;
 
   useEffect(() => {
@@ -143,6 +147,7 @@ export const SpaceSettingsScreen = () => {
       groups={groups}
       active={active}
       onSelect={selectTab}
+      phone={{ view: rawTab === null ? 'list' : 'page', title: t('settings.space.phoneTitle'), rootPath: routes.spaceSettings(spaceId ?? '') }}
     >
       {space ? (
         <SettingsSectionStack

@@ -4,7 +4,7 @@ exports[`AccessibilityTab > matches the snapshot at default preferences 1`] = `
 <div>
   <section>
     <p
-      class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+      class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em] max-md:hidden"
     >
       Universal Settings
     </p>
@@ -23,12 +23,12 @@ exports[`AccessibilityTab > matches the snapshot at default preferences 1`] = `
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Theme & contrast
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           High-contrast themes meet the WCAG AAA contrast standard.
         </div>
@@ -128,12 +128,12 @@ exports[`AccessibilityTab > matches the snapshot at default preferences 1`] = `
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Motion
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           Reduce or disable interface animations.
         </div>
@@ -214,12 +214,12 @@ exports[`AccessibilityTab > matches the snapshot at default preferences 1`] = `
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Text size
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           Scale the reading and writing surface.
         </div>
@@ -266,12 +266,12 @@ exports[`AccessibilityTab > matches the snapshot at default preferences 1`] = `
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Line spacing
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           Add breathing room between lines of prose.
         </div>
@@ -311,12 +311,12 @@ exports[`AccessibilityTab > matches the snapshot at default preferences 1`] = `
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Always underline links
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           Show underlines so links don't rely on colour alone.
         </div>
@@ -341,12 +341,12 @@ exports[`AccessibilityTab > matches the snapshot at default preferences 1`] = `
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Enhanced focus indicator
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           Use a thicker, higher-contrast outline on focus.
         </div>
@@ -371,12 +371,12 @@ exports[`AccessibilityTab > matches the snapshot at default preferences 1`] = `
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-[14px] font-medium text-ink max-md:text-[16px]"
         >
           Reset to defaults
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
         >
           Restore motion, text size, line spacing, links, and focus to their defaults. Your theme is unchanged.
         </div>

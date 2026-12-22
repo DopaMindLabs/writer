@@ -7,12 +7,12 @@ exports[`SpaceTextSetting > snapshot > should match the snapshot of the field wi
   >
     <div>
       <div
-        class="text-[14px] font-medium text-ink"
+        class="text-[14px] font-medium text-ink max-md:text-[16px]"
       >
         Space name
       </div>
       <div
-        class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+        class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3 max-md:text-[15px]"
       >
         Shown in the rail and title bar.
       </div>

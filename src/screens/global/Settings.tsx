@@ -6,6 +6,8 @@ import { useDefaultSyncCapability } from '@/lib/writerSyncIntegration/syncCoordi
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useUI } from '@/store/ui';
+import { useIsPhone } from '@/hooks/useIsPhone';
+import { routes } from '@/lib/routes';
 import { NavShell } from '@/components/chrome/NavShell';
 import type { NavTabGroup } from '@/components/chrome/NavTabs';
 import { SettingsSectionStack } from '@/components/settings/SettingsSectionStack';
@@ -143,12 +145,14 @@ export const SettingsScreen = () => {
   const rawTab = params.get('tab');
   const activeTab: TabId = isTabId(rawTab) && available(rawTab) ? rawTab : 'editor';
   const [visibleId, setVisibleId] = useState<string>(activeTab);
+  const isPhone = useIsPhone();
   const [scrollNonce, setScrollNonce] = useState(0);
 
   const groups = buildGroups(t, available);
   const activeGroup =
     groups.find((g) => g.tabs.some((tab) => tab.id === activeTab)) ?? groups[0];
-  const sectionIds = activeGroup.tabs.map((tab) => tab.id);
+  // A phone opens one section at a time; wider screens stack the whole group.
+  const sectionIds = isPhone ? [activeTab] : activeGroup.tabs.map((tab) => tab.id);
   const sections = sectionIds.map((id) => ({
     id,
     node: renderSection(id as TabId),
@@ -173,6 +177,7 @@ export const SettingsScreen = () => {
       groups={groups}
       active={active}
       onSelect={selectTab}
+      phone={{ view: rawTab === null ? 'list' : 'page', title: t('settings.phoneTitle'), rootPath: routes.settings() }}
     >
       <SettingsSectionStack
         sections={sections}

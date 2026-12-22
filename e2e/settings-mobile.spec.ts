@@ -20,26 +20,22 @@ test('universal settings screen renders without horizontal overflow on mobile', 
   await page.goto('/#/settings');
   await page.waitForLoadState('networkidle');
 
-  await expect(page.getByRole('button', { name: /^Editor$/ })).toBeVisible();
+  await expect(page.getByTestId('phone-nav-editor')).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
-  // The nav landmark itself renders with display: contents (no box of its
-  // own); the visible mobile strip is its tab list.
-  await expect(page.getByRole('navigation', { name: /settings sections/i })).toBeAttached();
-  const tabStrip = page.getByTestId('settings-tabs-mobile');
-  const stripBox = await tabStrip.boundingBox();
-  expect(stripBox).not.toBeNull();
-  expect(stripBox!.width).toBeGreaterThan(300);
-  expect(stripBox!.height).toBeLessThan(80);
+  const row = await page.getByTestId('phone-nav-editor').boundingBox();
+  expect(row!.height).toBeGreaterThanOrEqual(44);
 });
 
-test('switching tabs on mobile keeps content within viewport', async ({ page }) => {
+test('opening sections on mobile keeps content within viewport', async ({ page }) => {
   await page.goto('/#/settings');
   await page.waitForLoadState('networkidle');
 
   for (const tabName of ['Appearance', 'Profile', 'Editor']) {
-    await page.getByRole('button', { name: new RegExp(`^${tabName}$`) }).click();
+    await page.getByTestId('phone-nav-list').getByRole('button', { name: tabName, exact: true }).click();
+    await expect(page.getByTestId('nav-shell-back')).toBeVisible();
     await expectNoHorizontalOverflow(page);
+    await page.getByTestId('nav-shell-back').click();
   }
 });
 
@@ -48,6 +44,6 @@ test('Space settings screen renders without horizontal overflow on mobile', asyn
   await page.goto(`/#/s/${spaceId}/settings`);
   await page.waitForLoadState('networkidle');
 
-  await expect(page.getByRole('button', { name: /^General$/ })).toBeVisible();
+  await expect(page.getByTestId('phone-nav-general')).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });

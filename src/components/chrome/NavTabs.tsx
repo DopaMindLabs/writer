@@ -36,7 +36,7 @@ const TabButton = ({
       onClick={() => { onSelect(tab.id); }}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-[13px] transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5',
+        'flex w-full items-center whitespace-nowrap border-l-2 px-6 py-1.5 text-left text-[13px] transition-colors',
         active
           ? 'border-ink bg-paper font-medium text-ink'
           : 'border-transparent text-ink-2 hover:bg-paper hover:text-ink',
@@ -54,26 +54,9 @@ export const NavTabs = ({ groups, active, onSelect, label = 'Settings sections' 
       aria-label={label}
       className="contents"
     >
-      <ul
-        data-testid="settings-tabs-mobile"
-        className="flex overflow-x-auto border-b border-rule/60 bg-paper-2 md:hidden"
-      >
-        {groups.flatMap((g) =>
-          g.tabs.map((tab) => (
-            <li key={tab.id} className="shrink-0">
-              <TabButton
-                tab={tab}
-                active={tab.id === active}
-                onSelect={onSelect}
-                testId={`settings-tab-mobile-${tab.id}`}
-              />
-            </li>
-          )),
-        )}
-      </ul>
       <div
         data-testid="settings-tabs-desktop"
-        className="hidden flex-1 overflow-auto pb-3 pt-1.5 md:-ml-px md:block"
+        className="-ml-px flex-1 overflow-auto pb-3 pt-1.5"
       >
         {groups.map((g, gi) => (
           <div key={gi} className="mb-1.5 last:mb-0">
