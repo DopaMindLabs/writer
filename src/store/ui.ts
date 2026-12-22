@@ -32,6 +32,9 @@ interface UIState {
   mobileNavOpen: boolean;
   mobileMoreOpen: boolean;
   mobileInspectorOpen: boolean;
+  mobileDocMenuOpen: boolean;
+  /** The touch format bar is showing, so the bottom tabs step aside. */
+  formatBarOpen: boolean;
   detailNoteId: string | null;
   focusedNoteId: string | null;
   floatingToolbarEnabled: boolean;
@@ -56,6 +59,8 @@ interface UIState {
   setMobileNavOpen: (open: boolean) => void;
   setMobileMoreOpen: (open: boolean) => void;
   setMobileInspectorOpen: (open: boolean) => void;
+  setMobileDocMenuOpen: (open: boolean) => void;
+  setFormatBarOpen: (open: boolean) => void;
   openDetail: (id: string) => void;
   closeDetail: () => void;
   focusNote: (id: string | null) => void;
@@ -230,6 +235,8 @@ const initialState = () => ({
   mobileNavOpen: false,
   mobileMoreOpen: false,
   mobileInspectorOpen: false,
+  mobileDocMenuOpen: false,
+  formatBarOpen: false,
   detailNoteId: null,
   focusedNoteId: null,
   floatingToolbarEnabled: persisted.floatingToolbarEnabled ?? false,
@@ -325,6 +332,10 @@ const createToggleActions = (set: SetState) => ({
   setMobileInspectorOpen: (mobileInspectorOpen: boolean) => {
     set({ mobileInspectorOpen });
   },
+  setMobileDocMenuOpen: (mobileDocMenuOpen: boolean) => {
+    set({ mobileDocMenuOpen });
+  },
+  setFormatBarOpen: (formatBarOpen: boolean) => { set({ formatBarOpen }); },
   openDetail: (id: string) => { set({ detailNoteId: id, focusedNoteId: id }); },
   closeDetail: () => { set({ detailNoteId: null }); },
   focusNote: (id: string | null) => { set({ focusedNoteId: id }); },

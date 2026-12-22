@@ -44,7 +44,7 @@ export const ConfirmDialog = ({
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
-        <div className="mt-2 flex justify-end gap-2">
+        <div className="mt-2 flex justify-end gap-2 max-md:gap-2.5 max-md:[&>*]:flex-1">
           <DialogClose asChild>
             <Button kind="secondary" size="sm" data-testid="confirm-dialog-cancel">
               {cancelLabel}

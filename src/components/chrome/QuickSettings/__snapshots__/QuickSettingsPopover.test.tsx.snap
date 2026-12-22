@@ -159,7 +159,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         <button
           aria-label="Light"
           aria-pressed="true"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper px-2 py-0.5 text-[10px]"
+          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-ink bg-ink font-medium text-paper px-2 py-0.5 text-[10px]"
           data-state="closed"
           data-testid="quick-settings-theme-light"
           type="button"
@@ -169,7 +169,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         <button
           aria-label="Dark"
           aria-pressed="false"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[10px]"
+          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[10px]"
           data-state="closed"
           data-testid="quick-settings-theme-dark"
           type="button"
@@ -179,7 +179,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         <button
           aria-label="High contrast (light)"
           aria-pressed="false"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[10px]"
+          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[10px]"
           data-state="closed"
           data-testid="quick-settings-theme-hc-light"
           type="button"
@@ -189,7 +189,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         <button
           aria-label="High contrast (dark)"
           aria-pressed="false"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[10px]"
+          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[10px]"
           data-state="closed"
           data-testid="quick-settings-theme-hc-dark"
           type="button"
@@ -224,7 +224,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
       >
         <button
           aria-pressed="false"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[10px]"
+          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[10px]"
           data-testid="quick-settings-width-s"
           type="button"
         >
@@ -232,7 +232,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         </button>
         <button
           aria-pressed="true"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper px-2 py-0.5 text-[10px]"
+          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-ink bg-ink font-medium text-paper px-2 py-0.5 text-[10px]"
           data-testid="quick-settings-width-m"
           type="button"
         >
@@ -240,7 +240,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         </button>
         <button
           aria-pressed="false"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[10px]"
+          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[10px]"
           data-testid="quick-settings-width-l"
           type="button"
         >
@@ -256,7 +256,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     Help tour
   </div>
   <button
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink max-md:min-h-[52px] max-md:px-5 max-md:text-[16px]"
     data-checked="true"
     data-testid="quick-settings-tour-welcome"
     type="button"
@@ -302,7 +302,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </span>
   </button>
   <button
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink max-md:min-h-[52px] max-md:px-5 max-md:text-[16px]"
     data-testid="quick-settings-tour-writer"
     type="button"
   >
@@ -334,7 +334,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </span>
   </button>
   <button
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink max-md:min-h-[52px] max-md:px-5 max-md:text-[16px]"
     data-testid="quick-settings-tour-citations"
     type="button"
   >
@@ -366,7 +366,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </span>
   </button>
   <button
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink max-md:min-h-[52px] max-md:px-5 max-md:text-[16px]"
     data-testid="quick-settings-tour-brainspace"
     type="button"
   >
@@ -425,7 +425,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     More
   </div>
   <a
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink max-md:min-h-[52px] max-md:px-5 max-md:text-[16px]"
     data-discover="true"
     data-testid="quick-settings-whats-new"
     href="/help/whats-new"
@@ -451,7 +451,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </span>
   </span>
   <a
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink max-md:min-h-[52px] max-md:px-5 max-md:text-[16px]"
     data-discover="true"
     data-testid="quick-settings-accessibility"
     href="/settings?tab=accessibility"
@@ -459,7 +459,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     Accessibility
   </a>
   <a
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink max-md:min-h-[52px] max-md:px-5 max-md:text-[16px]"
     data-discover="true"
     data-testid="quick-settings-about"
     href="/about"

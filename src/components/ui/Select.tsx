@@ -11,7 +11,7 @@ export interface SelectOption {
 export type SelectVariant = 'baseline' | 'bare';
 
 const selectRecipe = cva(
-  'block w-full appearance-none border-0 bg-transparent leading-tight text-ink outline-none disabled:cursor-not-allowed',
+  'block w-full appearance-none border-0 bg-transparent leading-tight text-ink outline-none disabled:cursor-not-allowed max-md:min-h-11 max-md:text-[16px]',
   {
     variants: {
       variant: {

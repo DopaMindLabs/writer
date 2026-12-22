@@ -68,6 +68,10 @@
      across every theme so it always dims the page beneath. */
   --scrim: rgb(17 17 17 / 0.4);
   --scrim-drawer: rgb(17 17 17 / 0.3);
+
+  /* Height an on-screen keyboard covers without resizing the layout (iOS).
+     Kept current by useKeyboardInset; zero wherever the layout resizes. */
+  --keyboard-inset: 0px;
 }
 
 [data-theme='dark'] {
@@ -253,9 +257,28 @@
 }
 
 html,
-body,
-#root {
+body {
   height: 100%;
+}
+
+#root {
+  height: calc(100% - var(--keyboard-inset));
+}
+
+@media (max-width: 767px) {
+  /* A menu opens from the bottom edge on a phone, within thumb reach. Radix
+     positions the wrapper inline, so only !important can move it. */
+  [data-radix-popper-content-wrapper]:has(> [data-phone-sheet]) {
+    position: fixed !important;
+    inset: auto 0 0 !important;
+    width: 100%;
+    min-width: 0 !important;
+    transform: none !important;
+  }
+
+  [data-phone-sheet] {
+    box-shadow: 0 0 0 100vmax var(--scrim);
+  }
 }
 
 body {

@@ -20,7 +20,7 @@ exports[`SpaceTextSetting > snapshot > should match the snapshot of the field wi
     <div>
       <input
         aria-label="Space name"
-        class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-rule focus:border-ink"
+        class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed max-md:text-[16px] border-0 border-b px-0 py-1.5 max-md:min-h-11 border-rule focus:border-ink"
         data-testid="field"
         type="text"
         value="Novel"

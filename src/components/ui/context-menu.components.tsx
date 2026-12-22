@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils';
 import { Check } from '@/components/libs/icons';
 import { Icon } from './icon';
 import { eyebrowRecipe } from './Eyebrow.recipe';
+import { phoneMenuItem, phoneMenuPanel } from './phoneMenu.recipe';
 import {
   ContextMenuPrimitiveContent,
   ContextMenuPrimitiveItem,
@@ -26,7 +27,8 @@ export const ContextMenuContent = forwardRef<
   <ContextMenuPrimitivePortal>
     <ContextMenuPrimitiveContent
       ref={ref}
-      className={cn(CONTENT_CLASS, className)}
+      data-phone-sheet
+      className={cn(CONTENT_CLASS, phoneMenuPanel, className)}
       {...props}
     />
   </ContextMenuPrimitivePortal>
@@ -37,7 +39,7 @@ export const ContextMenuItem = forwardRef<
   React.ComponentRef<typeof ContextMenuPrimitiveItem>,
   React.ComponentPropsWithoutRef<typeof ContextMenuPrimitiveItem>
 >(({ className, ...props }, ref) => (
-  <ContextMenuPrimitiveItem ref={ref} className={cn(ITEM_CLASS, className)} {...props} />
+  <ContextMenuPrimitiveItem ref={ref} className={cn(ITEM_CLASS, phoneMenuItem, className)} {...props} />
 ));
 ContextMenuItem.displayName = ContextMenuPrimitiveItem.displayName;
 
@@ -47,10 +49,10 @@ export const ContextMenuRadioItem = forwardRef<
 >(({ className, children, ...props }, ref) => (
   <ContextMenuPrimitiveRadioItem
     ref={ref}
-    className={cn(ITEM_CLASS, 'pl-7', className)}
+    className={cn(ITEM_CLASS, phoneMenuItem, 'pl-7 max-md:pl-12', className)}
     {...props}
   >
-    <span className="absolute left-2 flex items-center justify-center">
+    <span className="absolute left-2 flex max-md:left-5 items-center justify-center">
       <ContextMenuPrimitiveItemIndicator>
         <Icon icon={Check} size="xs" />
       </ContextMenuPrimitiveItemIndicator>

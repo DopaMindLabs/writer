@@ -60,7 +60,7 @@ exports[`ComingSoonRow > snapshot > should match the snapshot across all variant
         </span>
         <button
           aria-label="What is this?"
-          class="inline-flex items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink h-5 w-5"
+          class="inline-flex items-center justify-center transition-colors max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink h-5 w-5"
           data-state="closed"
           data-testid="coming-soon-row-help"
           type="button"
@@ -157,7 +157,7 @@ exports[`ComingSoonRow > snapshot > should match the snapshot across all variant
         </span>
         <button
           aria-label="What is this?"
-          class="inline-flex items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink h-5 w-5"
+          class="inline-flex items-center justify-center transition-colors max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink h-5 w-5"
           data-state="closed"
           data-testid="coming-soon-row-help"
           type="button"

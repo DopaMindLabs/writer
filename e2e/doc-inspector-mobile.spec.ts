@@ -6,15 +6,14 @@ test.beforeEach(async ({ page }) => {
   await reseedAndGoHome(page);
 });
 
-test('opens the doc inspector from the mobile more sheet', async ({ page }) => {
+test('opens the doc inspector from the document menu', async ({ page }) => {
   await gotoFirstDoc(page);
 
-  const tabs = page.getByTestId('mobile-tabs');
-  await tabs.getByRole('button', { name: /more/i }).click();
-  const sheet = page.getByTestId('mobile-more-sheet');
+  await page.getByTestId('topbar-doc-menu').click();
+  const sheet = page.getByTestId('mobile-doc-menu');
   await expect(sheet).toBeVisible();
 
-  await sheet.getByTestId('mobile-more-inspector').click();
+  await sheet.getByTestId('doc-menu-info').click();
   await expect(sheet).toBeHidden();
 
   const drawer = page.getByTestId('mobile-inspector-drawer');

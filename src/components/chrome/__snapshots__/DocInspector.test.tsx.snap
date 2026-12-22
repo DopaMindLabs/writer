@@ -7,7 +7,7 @@ exports[`DocInspector > snapshot > should match the snapshot across all variants
     data-testid="doc-inspector"
   >
     <div
-      class="flex items-center gap-2 border-b border-rule px-4 py-3"
+      class="flex items-center gap-2 border-b border-rule px-4 py-3 max-md:sr-only"
     >
       <span
         class="font-mono tracking-[0.11em] text-[9px] text-ink-3 flex-1 truncate"
@@ -17,7 +17,7 @@ exports[`DocInspector > snapshot > should match the snapshot across all variants
       </span>
       <button
         aria-label="Collapse inspector"
-        class="items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink hidden h-5 w-5 md:inline-flex"
+        class="items-center justify-center transition-colors max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink hidden h-5 w-5 md:inline-flex"
         data-testid="doc-inspector-collapse"
         type="button"
       >
@@ -44,7 +44,7 @@ exports[`DocInspector > snapshot > should match the snapshot across all variants
       class="flex border-b border-rule"
     >
       <button
-        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors border-transparent text-ink-3 hover:text-ink-2"
+        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal border-transparent text-ink-3 hover:text-ink-2"
         data-testid="doc-inspector-tab-outline"
         type="button"
       >
@@ -52,21 +52,21 @@ exports[`DocInspector > snapshot > should match the snapshot across all variants
       </button>
       <button
         aria-current="page"
-        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors border-ink text-ink"
+        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal border-ink text-ink"
         data-testid="doc-inspector-tab-info"
         type="button"
       >
         Info
       </button>
       <button
-        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors border-transparent text-ink-3 hover:text-ink-2"
+        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal border-transparent text-ink-3 hover:text-ink-2"
         data-testid="doc-inspector-tab-history"
         type="button"
       >
         History
       </button>
       <button
-        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors border-transparent text-ink-3 hover:text-ink-2"
+        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal border-transparent text-ink-3 hover:text-ink-2"
         data-testid="doc-inspector-tab-actions"
         type="button"
       >
@@ -93,7 +93,7 @@ exports[`DocInspector > snapshot > should match the snapshot across all variants
     data-testid="doc-inspector"
   >
     <div
-      class="flex items-center gap-2 border-b border-rule px-4 py-3"
+      class="flex items-center gap-2 border-b border-rule px-4 py-3 max-md:sr-only"
     >
       <span
         class="font-mono tracking-[0.11em] text-[9px] text-ink-3 flex-1 truncate"
@@ -103,7 +103,7 @@ exports[`DocInspector > snapshot > should match the snapshot across all variants
       </span>
       <button
         aria-label="Collapse inspector"
-        class="items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink hidden h-5 w-5 md:inline-flex"
+        class="items-center justify-center transition-colors max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink hidden h-5 w-5 md:inline-flex"
         data-testid="doc-inspector-collapse"
         type="button"
       >
@@ -130,7 +130,7 @@ exports[`DocInspector > snapshot > should match the snapshot across all variants
       class="flex border-b border-rule"
     >
       <button
-        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors border-transparent text-ink-3 hover:text-ink-2"
+        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal border-transparent text-ink-3 hover:text-ink-2"
         data-testid="doc-inspector-tab-outline"
         type="button"
       >
@@ -138,21 +138,21 @@ exports[`DocInspector > snapshot > should match the snapshot across all variants
       </button>
       <button
         aria-current="page"
-        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors border-ink text-ink"
+        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal border-ink text-ink"
         data-testid="doc-inspector-tab-info"
         type="button"
       >
         Info
       </button>
       <button
-        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors border-transparent text-ink-3 hover:text-ink-2"
+        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal border-transparent text-ink-3 hover:text-ink-2"
         data-testid="doc-inspector-tab-history"
         type="button"
       >
         History
       </button>
       <button
-        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors border-transparent text-ink-3 hover:text-ink-2"
+        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal border-transparent text-ink-3 hover:text-ink-2"
         data-testid="doc-inspector-tab-actions"
         type="button"
       >
@@ -179,7 +179,7 @@ exports[`DocInspector > snapshot > should match the snapshot across all variants
     data-testid="doc-inspector"
   >
     <div
-      class="flex items-center gap-2 border-b border-rule px-4 py-3"
+      class="flex items-center gap-2 border-b border-rule px-4 py-3 max-md:sr-only"
     >
       <span
         class="font-mono tracking-[0.11em] text-[9px] text-ink-3 flex-1 truncate"
@@ -189,7 +189,7 @@ exports[`DocInspector > snapshot > should match the snapshot across all variants
       </span>
       <button
         aria-label="Collapse inspector"
-        class="items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink hidden h-5 w-5 md:inline-flex"
+        class="items-center justify-center transition-colors max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink hidden h-5 w-5 md:inline-flex"
         data-testid="doc-inspector-collapse"
         type="button"
       >
@@ -217,28 +217,28 @@ exports[`DocInspector > snapshot > should match the snapshot across all variants
     >
       <button
         aria-current="page"
-        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors border-ink text-ink"
+        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal border-ink text-ink"
         data-testid="doc-inspector-tab-outline"
         type="button"
       >
         Outline
       </button>
       <button
-        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors border-transparent text-ink-3 hover:text-ink-2"
+        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal border-transparent text-ink-3 hover:text-ink-2"
         data-testid="doc-inspector-tab-info"
         type="button"
       >
         Info
       </button>
       <button
-        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors border-transparent text-ink-3 hover:text-ink-2"
+        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal border-transparent text-ink-3 hover:text-ink-2"
         data-testid="doc-inspector-tab-history"
         type="button"
       >
         History
       </button>
       <button
-        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors border-transparent text-ink-3 hover:text-ink-2"
+        class="flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal border-transparent text-ink-3 hover:text-ink-2"
         data-testid="doc-inspector-tab-actions"
         type="button"
       >

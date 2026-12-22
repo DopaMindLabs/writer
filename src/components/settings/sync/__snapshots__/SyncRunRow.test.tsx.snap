@@ -23,7 +23,7 @@ exports[`SyncRunRow > snapshot > should match the snapshot across idle, busy, ne
           class="flex flex-col items-end gap-1"
         >
           <button
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-9 px-4 text-[13px]"
+            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-9 px-4 text-[13px] max-md:h-11 max-md:text-[15px]"
             type="button"
           >
             Sync now
@@ -51,7 +51,7 @@ exports[`SyncRunRow > snapshot > should match the snapshot across idle, busy, ne
           class="flex flex-col items-end gap-1"
         >
           <button
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-9 px-4 text-[13px]"
+            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-9 px-4 text-[13px] max-md:h-11 max-md:text-[15px]"
             disabled=""
             type="button"
           >
@@ -80,7 +80,7 @@ exports[`SyncRunRow > snapshot > should match the snapshot across idle, busy, ne
           class="flex flex-col items-end gap-1"
         >
           <button
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-9 px-4 text-[13px]"
+            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-9 px-4 text-[13px] max-md:h-11 max-md:text-[15px]"
             type="button"
           >
             Sync now
@@ -113,7 +113,7 @@ exports[`SyncRunRow > snapshot > should match the snapshot across idle, busy, ne
           class="flex flex-col items-end gap-1"
         >
           <button
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-9 px-4 text-[13px]"
+            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-9 px-4 text-[13px] max-md:h-11 max-md:text-[15px]"
             type="button"
           >
             Sync now

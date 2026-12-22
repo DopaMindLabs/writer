@@ -1,4 +1,4 @@
-import type { KeyboardEvent, RefObject } from 'react';
+import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import type {
   DraggableAttributes,
   DraggableSyntheticListeners,
@@ -19,6 +19,8 @@ export interface SidebarProps {
   spaceId: string;
   activeDocId: string | null;
   className?: string;
+  /** Replaces the space heading, e.g. with the phone drawer's space switcher. */
+  header?: ReactNode;
 }
 
 export interface AddingState {

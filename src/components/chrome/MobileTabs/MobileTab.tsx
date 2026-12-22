@@ -2,20 +2,17 @@ import { useTranslation } from 'react-i18next';
 import { Link } from '@/components/ui/Link';
 import { cn } from '@/lib/utils';
 import type { TabItem } from './useTabItems';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 
 export const MobileTab = ({ item, active }: { item: TabItem; active: boolean }) => {
   const { t } = useTranslation('chrome');
   const className = cn(
-    'flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink',
-    active ? 'text-ink' : 'text-ink-3 hover:text-ink',
+    'flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink',
+    active ? 'font-medium text-ink' : 'text-ink-3 hover:text-ink',
   );
   const inner = (
     <>
-      <item.Icon className="h-4 w-4" aria-hidden />
-      <Eyebrow asChild size={9} tone="inherit">
-        <span>{t(`mobileTabs.${item.key}`)}</span>
-      </Eyebrow>
+      <item.Icon className="h-[22px] w-[22px]" strokeWidth={active ? 2 : 1.6} aria-hidden />
+      <span className="first-letter:uppercase">{t(`mobileTabs.${item.key}`)}</span>
     </>
   );
   if (item.href) {

@@ -199,7 +199,7 @@ const FocusToggleLink = ({ to, focused }: FocusToggleLinkProps) => {
             data-testid="focus-toggle"
             to={to}
             aria-label={t('topbar.exitFocus')}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 hover:bg-paper-2 hover:text-ink"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 max-md:h-11 max-md:w-11 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 hover:bg-paper-2 hover:text-ink"
           >
             <Minimize2 className="h-3.5 w-3.5" />
           </Link>
@@ -217,7 +217,7 @@ const FocusToggleLink = ({ to, focused }: FocusToggleLinkProps) => {
           to={to}
           title={t('topbar.focusTitleFocus', { shortcut })}
           aria-label={t('topbar.enterFocus')}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 max-md:h-11 max-md:w-11 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 transition-colors hover:bg-paper-2 hover:text-ink"
         >
           <Maximize2 className="h-3.5 w-3.5" aria-hidden />
         </Link>

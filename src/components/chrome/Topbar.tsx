@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Quote, Menu, Search, PanelRight } from '@/components/libs/icons';
+import { Quote, Menu, MoreHorizontal, Search, PanelRight } from '@/components/libs/icons';
 import { renameDoc } from '@/lib/docs';
 import { useUI } from '@/store/ui';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -112,7 +112,12 @@ const DocBreadcrumb = ({
   crumbSuffix,
 }: DocBreadcrumbProps) => {
   return (
-    <div className="flex min-w-0 items-center gap-1.5 font-serif text-[14px] text-ink-3">
+    <div
+      className={cn(
+        'flex min-w-0 items-center gap-1.5 font-serif text-[14px] text-ink-3 max-md:px-1 max-md:text-[17px]',
+        focus && 'max-md:hidden',
+      )}
+    >
       {!focus && <span className="hidden md:inline">{spaceName ?? '…'}</span>}
       {docName && (
         <>
@@ -218,6 +223,21 @@ const InspectorToggle = () => {
   );
 };
 
+/** Phone only: the inspector, history and document actions share one sheet. */
+const DocMenuButton = () => {
+  const { t } = useTranslation('chrome');
+  const setOpen = useUI((s) => s.setMobileDocMenuOpen);
+  return (
+    <IconButton
+      data-testid="topbar-doc-menu"
+      icon={MoreHorizontal}
+      label={t('docMenu.open')}
+      onClick={() => { setOpen(true); }}
+      className="md:hidden"
+    />
+  );
+};
+
 interface TopbarToolsProps {
   spaceId: string;
   docId: string | null;
@@ -282,6 +302,7 @@ const TopbarTools = (props: TopbarToolsProps) => {
         <FocusToggle mode={mode} spaceId={spaceId} docId={docId} />
       )}
       {showInspector && <InspectorToggle />}
+      {showInspector && <DocMenuButton />}
     </>
   );
 };
@@ -304,7 +325,10 @@ export const Topbar = (props: TopbarProps) => {
   return (
     <header
       data-testid="topbar"
-      className="flex h-10 shrink-0 items-center gap-2 border-b border-rule bg-paper px-3 md:gap-3 md:px-4"
+      className={cn(
+        'flex h-[calc(3.25rem+env(safe-area-inset-top))] shrink-0 items-center border-b border-rule bg-paper px-1 pt-[env(safe-area-inset-top)] md:h-10 md:gap-3 md:px-4 md:pt-0',
+        focus && 'max-md:border-b-0',
+      )}
     >
       <IconButton
         data-testid="topbar-open-nav"
@@ -312,7 +336,7 @@ export const Topbar = (props: TopbarProps) => {
         iconSize="md"
         label={t('topbar.openNav')}
         onClick={() => { setMobileNavOpen(true); }}
-        className="md:hidden"
+        className={focus ? 'hidden' : 'md:hidden'}
       />
       {leading}
       <DocBreadcrumb

@@ -118,7 +118,8 @@
     "split": "split",
     "brain": "brain",
     "cite": "cite",
-    "more": "more"
+    "more": "more",
+    "label": "Main"
   },
   "mobileMore": {
     "title": "More",
@@ -126,7 +127,7 @@
     "groupDoc": "This doc",
     "groupSpace": "This space",
     "groupApp": "App",
-    "settings": "Universal settings",
+    "settings": "Settings",
     "spaceSettings": "Space settings",
     "about": "About",
     "help": "Help & shortcuts",
@@ -306,7 +307,28 @@
   },
   "peerLink": {
     "droppedTitle": "A paired device is no longer connected",
-    "droppedBody": "Your writing is safe on this device. Devices connect directly, so bringing it back needs a code on both screens again \u2014 no keys change hands a second time.",
+    "droppedBody": "Your writing is safe on this device. Devices connect directly, so bringing it back needs a code on both screens again — no keys change hands a second time.",
     "droppedAction": "Open device sync"
+  },
+  "docMenu": {
+    "open": "This document",
+    "info": "Info and word target",
+    "words_one": "{{count}} word",
+    "words_other": "{{count}} words",
+    "outline": "Outline",
+    "history": "Version history",
+    "save": "Save a version",
+    "rename": "Rename",
+    "nameLabel": "Document name",
+    "renameSave": "Save",
+    "move": "Move to another section",
+    "delete": "Delete document…"
+  },
+  "spaceSwitcher": {
+    "open": "Switch space, {{name}}",
+    "title": "Spaces",
+    "newSpace": "New space",
+    "settings": "{{name}} settings",
+    "home": "Home"
   }
 }

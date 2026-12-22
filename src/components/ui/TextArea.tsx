@@ -3,7 +3,7 @@ import { cva, type VariantProps } from '@/components/libs/variants';
 import { cn } from '@/lib/utils';
 
 const textAreaRecipe = cva(
-  'block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed',
+  'block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed max-md:text-[16px]',
   {
     variants: {
       variant: {

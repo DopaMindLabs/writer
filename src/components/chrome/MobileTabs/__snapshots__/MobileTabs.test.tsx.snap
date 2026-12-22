@@ -3,20 +3,20 @@
 exports[`MobileTabs > snapshot > should match the snapshot across all variants > no space 1`] = `
 <div>
   <nav
-    aria-label="write"
-    class="flex h-14 shrink-0 items-stretch border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
+    aria-label="Main"
+    class="flex h-[calc(3.5rem+env(safe-area-inset-bottom))] shrink-0 items-stretch border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
     data-testid="mobile-tabs"
   >
     <a
       aria-current="page"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink font-medium text-ink"
       data-discover="true"
       data-testid="mobile-tabs-write"
       href="/"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-pencil h-4 w-4"
+        class="lucide lucide-pencil h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -35,26 +35,26 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         write
       </span>
     </a>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-read"
       type="button"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-book-open h-4 w-4"
+        class="lucide lucide-book-open h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.6"
         viewBox="0 0 24 24"
         width="24"
         xmlns="http://www.w3.org/2000/svg"
@@ -67,26 +67,26 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         read
       </span>
     </button>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-brain"
       type="button"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-brain h-4 w-4"
+        class="lucide lucide-brain h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.6"
         viewBox="0 0 24 24"
         width="24"
         xmlns="http://www.w3.org/2000/svg"
@@ -117,26 +117,26 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         brain
       </span>
     </button>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-cite"
       type="button"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-quote h-4 w-4"
+        class="lucide lucide-quote h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.6"
         viewBox="0 0 24 24"
         width="24"
         xmlns="http://www.w3.org/2000/svg"
@@ -149,26 +149,26 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         cite
       </span>
     </button>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-more"
       type="button"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-ellipsis lucide-more-horizontal h-4 w-4"
+        class="lucide lucide-ellipsis lucide-more-horizontal h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.6"
         viewBox="0 0 24 24"
         width="24"
         xmlns="http://www.w3.org/2000/svg"
@@ -190,7 +190,7 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         more
       </span>
@@ -202,20 +202,20 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
 exports[`MobileTabs > snapshot > should match the snapshot across all variants > space only 1`] = `
 <div>
   <nav
-    aria-label="write"
-    class="flex h-14 shrink-0 items-stretch border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
+    aria-label="Main"
+    class="flex h-[calc(3.5rem+env(safe-area-inset-bottom))] shrink-0 items-stretch border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
     data-testid="mobile-tabs"
   >
     <a
       aria-current="page"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink font-medium text-ink"
       data-discover="true"
       data-testid="mobile-tabs-write"
       href="/s/s1"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-pencil h-4 w-4"
+        class="lucide lucide-pencil h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -234,26 +234,26 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         write
       </span>
     </a>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-read"
       type="button"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-book-open h-4 w-4"
+        class="lucide lucide-book-open h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.6"
         viewBox="0 0 24 24"
         width="24"
         xmlns="http://www.w3.org/2000/svg"
@@ -266,26 +266,26 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         read
       </span>
     </button>
     <a
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-discover="true"
       data-testid="mobile-tabs-brain"
       href="/s/s1/brain-space"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-brain h-4 w-4"
+        class="lucide lucide-brain h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.6"
         viewBox="0 0 24 24"
         width="24"
         xmlns="http://www.w3.org/2000/svg"
@@ -316,26 +316,26 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         brain
       </span>
     </a>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-cite"
       type="button"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-quote h-4 w-4"
+        class="lucide lucide-quote h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.6"
         viewBox="0 0 24 24"
         width="24"
         xmlns="http://www.w3.org/2000/svg"
@@ -348,26 +348,26 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         cite
       </span>
     </button>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-more"
       type="button"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-ellipsis lucide-more-horizontal h-4 w-4"
+        class="lucide lucide-ellipsis lucide-more-horizontal h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.6"
         viewBox="0 0 24 24"
         width="24"
         xmlns="http://www.w3.org/2000/svg"
@@ -389,7 +389,7 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         more
       </span>
@@ -401,20 +401,20 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
 exports[`MobileTabs > snapshot > should match the snapshot across all variants > with doc and space 1`] = `
 <div>
   <nav
-    aria-label="write"
-    class="flex h-14 shrink-0 items-stretch border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
+    aria-label="Main"
+    class="flex h-[calc(3.5rem+env(safe-area-inset-bottom))] shrink-0 items-stretch border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
     data-testid="mobile-tabs"
   >
     <a
       aria-current="page"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink font-medium text-ink"
       data-discover="true"
       data-testid="mobile-tabs-write"
       href="/s/s1/d/d1"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-pencil h-4 w-4"
+        class="lucide lucide-pencil h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -433,26 +433,26 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         write
       </span>
     </a>
     <a
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-discover="true"
       data-testid="mobile-tabs-read"
       href="/s/s1/d/d1/read"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-book-open h-4 w-4"
+        class="lucide lucide-book-open h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.6"
         viewBox="0 0 24 24"
         width="24"
         xmlns="http://www.w3.org/2000/svg"
@@ -465,26 +465,26 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         read
       </span>
     </a>
     <a
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-discover="true"
       data-testid="mobile-tabs-brain"
       href="/s/s1/brain-space"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-brain h-4 w-4"
+        class="lucide lucide-brain h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.6"
         viewBox="0 0 24 24"
         width="24"
         xmlns="http://www.w3.org/2000/svg"
@@ -515,26 +515,26 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         brain
       </span>
     </a>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-cite"
       type="button"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-quote h-4 w-4"
+        class="lucide lucide-quote h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.6"
         viewBox="0 0 24 24"
         width="24"
         xmlns="http://www.w3.org/2000/svg"
@@ -547,26 +547,26 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         cite
       </span>
     </button>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="flex flex-1 flex-col items-center justify-center gap-1 px-1 text-[12px] leading-none transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-more"
       type="button"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-ellipsis lucide-more-horizontal h-4 w-4"
+        class="lucide lucide-ellipsis lucide-more-horizontal h-[22px] w-[22px]"
         fill="none"
         height="24"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.6"
         viewBox="0 0 24 24"
         width="24"
         xmlns="http://www.w3.org/2000/svg"
@@ -588,7 +588,7 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="first-letter:uppercase"
       >
         more
       </span>

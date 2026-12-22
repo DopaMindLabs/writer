@@ -30,12 +30,12 @@ export const DocLinkBody = ({
       onDoubleClick={rename.beginEdit}
       title={t('sidebar.renameDocHint')}
       data-testid={`sidebar-doc-${doc.id}`}
-      className="flex min-w-0 flex-1 items-center gap-2 py-1.5"
+      className="flex min-w-0 flex-1 items-center gap-2 py-1.5 max-md:min-h-12"
     >
       <span
         data-testid={`sidebar-doc-${doc.id}-name`}
         className={cn(
-          'flex-1 truncate text-[13px]',
+          'flex-1 truncate text-[13px] max-md:text-[16px]',
           active ? 'font-medium text-ink' : 'text-ink-2',
         )}
       >
@@ -43,7 +43,7 @@ export const DocLinkBody = ({
       </span>
       <span
         data-testid={`sidebar-doc-${doc.id}-count`}
-        className="inline-flex h-3 min-w-3 items-center justify-center font-mono text-[10px] text-ink-4"
+        className="inline-flex h-3 min-w-3 items-center justify-center font-mono text-[10px] text-ink-4 max-md:hidden"
       >
         {wordCount > 0 ? wordCount.toLocaleString() : '◌'}
       </span>

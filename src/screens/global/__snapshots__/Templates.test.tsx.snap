@@ -364,7 +364,7 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
                 Name
               </label>
               <input
-                class="block w-full bg-transparent text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 border-rule focus:border-ink mt-1 h-9 py-0 font-serif text-[18px] leading-none md:h-10 md:text-[22px]"
+                class="block w-full bg-transparent text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed max-md:text-[16px] border-0 border-b px-0 max-md:min-h-11 border-rule focus:border-ink mt-1 h-9 py-0 font-serif text-[18px] leading-none md:h-10 md:text-[22px]"
                 data-testid="templates-name-input"
                 id="space-name"
                 type="text"
@@ -379,7 +379,7 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
                 Tag
               </label>
               <input
-                class="block w-full bg-transparent text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 border-rule focus:border-ink mt-1 h-9 py-0 text-center font-mono text-[16px] leading-none tracking-widest md:h-10 md:text-[18px]"
+                class="block w-full bg-transparent text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed max-md:text-[16px] border-0 border-b px-0 max-md:min-h-11 border-rule focus:border-ink mt-1 h-9 py-0 text-center font-mono text-[16px] leading-none tracking-widest md:h-10 md:text-[18px]"
                 data-testid="templates-tag-input"
                 id="space-tag"
                 maxlength="3"

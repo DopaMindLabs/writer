@@ -1,0 +1,58 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BottomSheet > snapshot > should match the open sheet 1`] = `
+<div
+  aria-labelledby="radix-_r_*_"
+  class="fixed inset-x-0 bottom-[var(--keyboard-inset)] z-50 flex max-h-[calc(85vh-var(--keyboard-inset))] flex-col rounded-t-2xl bg-paper pb-[env(safe-area-inset-bottom)] text-ink shadow-overlay-sheet outline-none md:hidden duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom"
+  data-state="open"
+  data-testid="sheet"
+  id="radix-_r_*_"
+  role="dialog"
+  style="pointer-events: auto;"
+  tabindex="-1"
+>
+  <div
+    class="flex min-h-[52px] shrink-0 items-center pl-5 pr-1 pt-1"
+  >
+    <h2
+      class="min-w-0 flex-1 truncate font-serif text-[17px] font-medium leading-tight"
+      id="radix-_r_*_"
+    >
+      Spaces
+    </h2>
+    <button
+      aria-label="Close"
+      class="inline-flex items-center justify-center transition-colors h-7 w-7 max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-x h-3.5 w-3.5"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M18 6 6 18"
+        />
+        <path
+          d="m6 6 12 12"
+        />
+      </svg>
+    </button>
+  </div>
+  <div
+    class="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+  >
+    <p>
+      Body
+    </p>
+  </div>
+</div>
+`;

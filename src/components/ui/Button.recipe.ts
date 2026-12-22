@@ -16,10 +16,10 @@ export const buttonRecipe = cva(
         bare: '',
       },
       size: {
-        xs: 'h-7 px-3 text-[10px]',
-        sm: 'h-7 px-3 text-xs',
-        md: 'h-9 px-4 text-[13px]',
-        lg: 'h-11 px-[22px] text-sm',
+        xs: 'h-7 px-3 text-[10px] max-md:h-11 max-md:text-[15px]',
+        sm: 'h-7 px-3 text-xs max-md:h-11 max-md:text-[15px]',
+        md: 'h-9 px-4 text-[13px] max-md:h-11 max-md:text-[15px]',
+        lg: 'h-11 px-[22px] text-sm max-md:text-[15px]',
         // No box: caller sizes it via className (used with `kind: 'bare'`).
         none: '',
       },

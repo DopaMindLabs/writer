@@ -2,6 +2,7 @@ import { forwardRef } from 'react';
 import { cn } from '@/lib/utils';
 import { ChevronRight } from '@/components/libs/icons';
 import { eyebrowRecipe } from './Eyebrow.recipe';
+import { phoneMenuItem, phoneMenuPanel } from './phoneMenu.recipe';
 import {
   DropdownMenuPrimitiveContent,
   DropdownMenuPrimitiveItem,
@@ -29,8 +30,9 @@ export const DropdownMenuContent = forwardRef<
   <DropdownMenuPrimitivePortal>
     <DropdownMenuPrimitiveContent
       ref={ref}
+      data-phone-sheet
       sideOffset={sideOffset}
-      className={cn(panelClass, className)}
+      className={cn(panelClass, phoneMenuPanel, className)}
       {...props}
     />
   </DropdownMenuPrimitivePortal>
@@ -43,7 +45,7 @@ export const DropdownMenuItem = forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitiveItem
     ref={ref}
-    className={cn(itemClass, className)}
+    className={cn(itemClass, phoneMenuItem, className)}
     {...props}
   />
 ));
@@ -55,7 +57,7 @@ export const DropdownMenuSubTrigger = forwardRef<
 >(({ className, children, ...props }, ref) => (
   <DropdownMenuPrimitiveSubTrigger
     ref={ref}
-    className={cn(itemClass, 'data-[state=open]:bg-paper-2', className)}
+    className={cn(itemClass, phoneMenuItem, 'data-[state=open]:bg-paper-2', className)}
     {...props}
   >
     {children}
@@ -71,8 +73,9 @@ export const DropdownMenuSubContent = forwardRef<
   <DropdownMenuPrimitivePortal>
     <DropdownMenuPrimitiveSubContent
       ref={ref}
+      data-phone-sheet
       sideOffset={sideOffset}
-      className={cn(panelClass, className)}
+      className={cn(panelClass, phoneMenuPanel, className)}
       {...props}
     />
   </DropdownMenuPrimitivePortal>
@@ -87,7 +90,7 @@ export const DropdownMenuLabel = forwardRef<
     ref={ref}
     className={cn(
       eyebrowRecipe({ size: 10, tone: 'ink3' }),
-      'px-2 py-1',
+      'px-2 py-1 max-md:px-5 max-md:pb-1.5 max-md:pt-3',
       className,
     )}
     {...props}

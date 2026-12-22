@@ -10,5 +10,6 @@
   "comingSoon": {
     "tooltip": "Coming soon",
     "defaultHint": "Not available yet — coming soon."
-  }
+  },
+  "close": "Close"
 }

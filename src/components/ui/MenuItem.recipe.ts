@@ -6,7 +6,7 @@ import { cva, type VariantProps } from '@/components/libs/variants';
  * on the right. The `group` marker lets the leading glyph darken with the row.
  */
 export const menuItemRecipe = cva(
-  'group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink',
+  'group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink max-md:min-h-[52px] max-md:px-5 max-md:text-[16px]',
   {
     variants: {
       disabled: {

@@ -86,7 +86,7 @@ const SearchFieldView = ({
       disabled={disabled}
       placeholder={placeholder}
       className={cn(
-        'block w-full border-0 bg-transparent px-0 py-1.5 font-sans text-[14px] leading-tight text-ink outline-none placeholder:text-ink-4 disabled:cursor-not-allowed disabled:text-ink-4',
+        'block w-full border-0 bg-transparent px-0 py-1.5 font-sans text-[14px] leading-tight text-ink outline-none placeholder:text-ink-4 disabled:cursor-not-allowed disabled:text-ink-4 max-md:min-h-11 max-md:text-[16px]',
         '[&::-webkit-search-cancel-button]:appearance-none',
       )}
       {...rest}

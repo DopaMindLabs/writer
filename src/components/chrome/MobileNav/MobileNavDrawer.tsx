@@ -9,9 +9,13 @@ import {
   DialogPrimitiveTitle,
 } from '@/components/ui/dialog.primitives';
 import { useUI } from '@/store/ui';
-import { SpaceRail } from '@/components/chrome/SpaceRail';
+import { House } from '@/components/libs/icons';
+import { Link } from '@/components/ui/Link';
+import { sheetRow } from '@/components/ui/SheetRow.recipe';
+import { routes } from '@/lib/routes';
 import { Sidebar } from '@/components/chrome/Sidebar';
 import { cn } from '@/lib/utils';
+import { SpaceSwitcherButton } from './SpaceSwitcherButton';
 
 interface MobileNavDrawerProps {
   spaceId: string;
@@ -46,19 +50,27 @@ export const MobileNavDrawer = ({ spaceId, activeDocId }: MobileNavDrawerProps) 
             }
           }}
           className={cn(
-            'fixed inset-y-0 left-0 z-50 flex w-[min(320px,85vw)] bg-paper-2 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] shadow-overlay-drawer-start md:hidden',
+            'fixed inset-y-0 left-0 z-50 flex flex-col w-[min(340px,88vw)] bg-paper-2 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] shadow-overlay-drawer-start md:hidden',
             'data-[state=open]:animate-in data-[state=closed]:animate-out',
             'data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left',
             'duration-200',
           )}
         >
           <DialogPrimitiveTitle className="sr-only">{t('mobileNav.title')}</DialogPrimitiveTitle>
-          <SpaceRail activeSpaceId={spaceId} />
           <Sidebar
             spaceId={spaceId}
             activeDocId={activeDocId}
-            className="w-auto flex-1 border-r-0"
+            header={<SpaceSwitcherButton spaceId={spaceId} />}
+            className="min-h-0 w-auto flex-1 border-r-0"
           />
+          <Link
+            to={routes.home()}
+            data-testid="mobile-nav-home"
+            className={cn(sheetRow, 'shrink-0 border-b-0 border-t border-rule')}
+          >
+            <House aria-hidden />
+            {t('spaceSwitcher.home')}
+          </Link>
         </DialogPrimitiveContent>
       </DialogPrimitivePortal>
     </DialogPrimitiveRoot>

@@ -68,7 +68,7 @@ export const SectionLabel = ({
       data-testid={`sidebar-section-${sectionId}-label`}
       className={cn(
         eyebrowRecipe({ size: 9, tone: 'inherit' }),
-        'block flex-1 truncate text-left font-normal',
+        'block flex-1 truncate text-left font-normal max-md:text-[12px] max-md:tracking-normal',
         canModify ? 'cursor-text' : 'cursor-default',
       )}
     >

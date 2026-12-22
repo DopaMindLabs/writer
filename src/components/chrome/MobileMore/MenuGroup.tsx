@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { SectionLabel } from '@/components/ui/SectionLabel';
 
 export const MenuGroup = ({
   label,
@@ -8,10 +7,8 @@ export const MenuGroup = ({
   label: string;
   children: ReactNode;
 }) => (
-  <div className="mb-3 last:mb-0">
-    <SectionLabel size={9} tone="ink4">
-      {label}
-    </SectionLabel>
-    <ul className="mt-1 flex flex-col">{children}</ul>
+  <div className="[&:last-child_li:last-child>*]:border-b-0">
+    <h3 className="px-5 pb-1.5 pt-3 text-[12px] font-normal text-ink-3">{label}</h3>
+    <ul className="flex flex-col">{children}</ul>
   </div>
 );

@@ -35,12 +35,13 @@ export const DialogContent = forwardRef<
       ref={ref}
       className={cn(
         'fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border border-rule bg-paper p-6 shadow-overlay-dialog duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
+        'max-md:top-[calc((100%-var(--keyboard-inset))/2)] max-md:max-h-[calc(100%-var(--keyboard-inset)-3rem)] max-md:w-[calc(100%-3rem)] max-md:overflow-y-auto',
         className,
       )}
       {...props}
     >
       {children}
-      <DialogPrimitiveClose className="absolute right-4 top-4 opacity-70 ring-offset-paper transition-opacity hover:opacity-100 focus:outline-none focus:ring-1 focus:ring-ink">
+      <DialogPrimitiveClose className="absolute right-4 top-4 opacity-70 ring-offset-paper transition-opacity hover:opacity-100 focus:outline-none focus:ring-1 focus:ring-ink max-md:right-1 max-md:top-1 max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center max-md:[&_svg]:h-5 max-md:[&_svg]:w-5">
         <X className="h-4 w-4" />
         <span className="sr-only">Close</span>
       </DialogPrimitiveClose>
@@ -56,7 +57,7 @@ export const DialogHeader = ({
   return (
     <div
       className={cn(
-        'flex flex-col space-y-1.5 text-center sm:text-left',
+        'flex flex-col space-y-1.5 text-left',
         className,
       )}
       {...props}
@@ -71,7 +72,7 @@ export const DialogTitle = forwardRef<
   <DialogPrimitiveTitle
     ref={ref}
     className={cn(
-      'text-lg font-semibold leading-none tracking-tight',
+      'text-lg font-semibold leading-none tracking-tight max-md:pr-8 max-md:font-serif max-md:text-2xl max-md:font-normal max-md:leading-tight',
       className,
     )}
     {...props}
@@ -85,7 +86,7 @@ export const DialogDescription = forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitiveDescription
     ref={ref}
-    className={cn('text-sm text-ink-3', className)}
+    className={cn('text-sm text-ink-3 max-md:text-[15px]', className)}
     {...props}
   />
 ));

@@ -15,7 +15,7 @@ exports[`BackupsToolbar > snapshot > should match the snapshot for idle and busy
         class="flex items-center gap-4 text-[12px]"
       >
         <button
-          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-7 px-3 text-xs"
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-7 px-3 text-xs max-md:h-11 max-md:text-[15px]"
           data-testid="space-settings-backups-snapshot"
           type="button"
         >
@@ -35,7 +35,7 @@ exports[`BackupsToolbar > snapshot > should match the snapshot for idle and busy
         class="flex items-center gap-4 text-[12px]"
       >
         <button
-          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-7 px-3 text-xs"
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-7 px-3 text-xs max-md:h-11 max-md:text-[15px]"
           data-testid="space-settings-backups-snapshot"
           disabled=""
           type="button"

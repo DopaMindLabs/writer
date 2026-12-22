@@ -74,7 +74,7 @@ const DocInspectorTabs = ({
             onClick={() => { setSection(id); }}
             aria-current={on ? 'page' : undefined}
             className={cn(
-              'flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors',
+              'flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors max-md:min-h-11 max-md:font-sans max-md:text-[14px] max-md:tracking-normal',
               on
                 ? 'border-ink text-ink'
                 : 'border-transparent text-ink-3 hover:text-ink-2',
@@ -112,7 +112,7 @@ export const DocInspector = ({
         className,
       )}
     >
-      <div className="flex items-center gap-2 border-b border-rule px-4 py-3">
+      <div className="flex items-center gap-2 border-b border-rule px-4 py-3 max-md:sr-only">
         <span
           data-testid="doc-inspector-name"
           className={cn(eyebrowRecipe({ size: 9 }), 'flex-1 truncate')}
@@ -165,7 +165,7 @@ const OutlineRow = ({ entry }: { entry: OutlineEntry }) => (
     <span className="w-5 shrink-0 font-mono text-[8px] tracking-wider text-ink-4">
       {`H${String(entry.level)}`}
     </span>
-    <span className="flex-1 font-serif text-[13px] text-ink-2">{entry.text}</span>
+    <span className="flex-1 font-serif text-[13px] text-ink-2 max-md:text-[16px]">{entry.text}</span>
   </li>
 );
 
@@ -237,11 +237,11 @@ const MetaRow = ({
 }) => (
   <div
     data-testid={testId}
-    className="grid grid-cols-[88px_1fr] items-center gap-2.5 border-b border-rule/60 py-1.5"
+    className="grid grid-cols-[88px_1fr] items-center gap-2.5 border-b border-rule/60 py-1.5 max-md:min-h-12 max-md:grid-cols-[120px_1fr]"
   >
     <InfoLabel>{label}</InfoLabel>
     <span
-      className={cn('font-serif text-[13px]', warning ? 'text-warning' : 'text-ink')}
+      className={cn('font-serif text-[13px] max-md:text-[16px]', warning ? 'text-warning' : 'text-ink')}
     >
       {value}
     </span>
@@ -259,7 +259,7 @@ const ControlRow = ({
 }) => (
   <div
     data-testid={testId}
-    className="grid grid-cols-[88px_1fr] items-center gap-2.5 border-b border-rule/60 py-1.5"
+    className="grid grid-cols-[88px_1fr] items-center gap-2.5 border-b border-rule/60 py-1.5 max-md:min-h-12 max-md:grid-cols-[120px_1fr]"
   >
     <InfoLabel>{label}</InfoLabel>
     <div>{children}</div>

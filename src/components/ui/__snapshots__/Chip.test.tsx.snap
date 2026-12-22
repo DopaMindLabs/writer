@@ -5,21 +5,21 @@ exports[`Chip > snapshot > should match the snapshot across active and disabled 
   <div>
     <button
       aria-pressed="false"
-      class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+      class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-rule bg-paper text-ink hover:border-ink"
       type="button"
     >
       rest
     </button>
     <button
       aria-pressed="true"
-      class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper"
+      class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-ink bg-ink font-medium text-paper"
       type="button"
     >
       active
     </button>
     <button
       aria-pressed="false"
-      class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+      class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-rule bg-paper text-ink hover:border-ink"
       disabled=""
       type="button"
     >
@@ -27,7 +27,7 @@ exports[`Chip > snapshot > should match the snapshot across active and disabled 
     </button>
     <button
       aria-pressed="true"
-      class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper"
+      class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-ink bg-ink font-medium text-paper"
       disabled=""
       type="button"
     >

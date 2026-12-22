@@ -3,12 +3,12 @@
 exports[`Topbar > snapshot > should match the snapshot across all variants > citations 1`] = `
 <div>
   <header
-    class="flex h-10 shrink-0 items-center gap-2 border-b border-rule bg-paper px-3 md:gap-3 md:px-4"
+    class="flex h-[calc(3.25rem+env(safe-area-inset-top))] shrink-0 items-center border-b border-rule bg-paper px-1 pt-[env(safe-area-inset-top)] md:h-10 md:gap-3 md:px-4 md:pt-0"
     data-testid="topbar"
   >
     <button
       aria-label="Open navigation"
-      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink md:hidden"
+      class="inline-flex items-center justify-center transition-colors h-7 w-7 max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink md:hidden"
       data-testid="topbar-open-nav"
       type="button"
     >
@@ -37,7 +37,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > cit
       </svg>
     </button>
     <div
-      class="flex min-w-0 items-center gap-1.5 font-serif text-[14px] text-ink-3"
+      class="flex min-w-0 items-center gap-1.5 font-serif text-[14px] text-ink-3 max-md:px-1 max-md:text-[17px]"
     >
       <span
         class="hidden md:inline"
@@ -107,12 +107,12 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > cit
 exports[`Topbar > snapshot > should match the snapshot across all variants > focus 1`] = `
 <div>
   <header
-    class="flex h-10 shrink-0 items-center gap-2 border-b border-rule bg-paper px-3 md:gap-3 md:px-4"
+    class="flex h-[calc(3.25rem+env(safe-area-inset-top))] shrink-0 items-center border-b border-rule bg-paper px-1 pt-[env(safe-area-inset-top)] md:h-10 md:gap-3 md:px-4 md:pt-0 max-md:border-b-0"
     data-testid="topbar"
   >
     <button
       aria-label="Open navigation"
-      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink md:hidden"
+      class="items-center justify-center transition-colors h-7 w-7 max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink hidden"
       data-testid="topbar-open-nav"
       type="button"
     >
@@ -141,7 +141,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
       </svg>
     </button>
     <div
-      class="flex min-w-0 items-center gap-1.5 font-serif text-[14px] text-ink-3"
+      class="flex min-w-0 items-center gap-1.5 font-serif text-[14px] text-ink-3 max-md:px-1 max-md:text-[17px] max-md:hidden"
     >
       <button
         class="min-w-0 cursor-text truncate text-left font-medium text-ink hover:text-ink"
@@ -330,7 +330,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
     </button>
     <a
       aria-label="Exit focus mode"
-      class="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 hover:bg-paper-2 hover:text-ink"
+      class="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 max-md:h-11 max-md:w-11 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 hover:bg-paper-2 hover:text-ink"
       data-discover="true"
       data-state="closed"
       data-testid="focus-toggle"
@@ -370,12 +370,12 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
 exports[`Topbar > snapshot > should match the snapshot across all variants > write 1`] = `
 <div>
   <header
-    class="flex h-10 shrink-0 items-center gap-2 border-b border-rule bg-paper px-3 md:gap-3 md:px-4"
+    class="flex h-[calc(3.25rem+env(safe-area-inset-top))] shrink-0 items-center border-b border-rule bg-paper px-1 pt-[env(safe-area-inset-top)] md:h-10 md:gap-3 md:px-4 md:pt-0"
     data-testid="topbar"
   >
     <button
       aria-label="Open navigation"
-      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink md:hidden"
+      class="inline-flex items-center justify-center transition-colors h-7 w-7 max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink md:hidden"
       data-testid="topbar-open-nav"
       type="button"
     >
@@ -404,7 +404,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
       </svg>
     </button>
     <div
-      class="flex min-w-0 items-center gap-1.5 font-serif text-[14px] text-ink-3"
+      class="flex min-w-0 items-center gap-1.5 font-serif text-[14px] text-ink-3 max-md:px-1 max-md:text-[17px]"
     >
       <span
         class="hidden md:inline"
@@ -522,7 +522,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
     </button>
     <a
       aria-label="Enter focus mode"
-      class="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+      class="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 max-md:h-11 max-md:w-11 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 transition-colors hover:bg-paper-2 hover:text-ink"
       data-discover="true"
       data-state="closed"
       data-testid="focus-toggle"
@@ -559,7 +559,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
     <button
       aria-label="Doc inspector"
       aria-pressed="false"
-      class="items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink hidden md:inline-flex"
+      class="items-center justify-center transition-colors h-7 w-7 max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink hidden md:inline-flex"
       data-state="closed"
       data-testid="topbar-inspector-toggle"
       type="button"
@@ -586,6 +586,42 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
         />
         <path
           d="M15 3v18"
+        />
+      </svg>
+    </button>
+    <button
+      aria-label="This document"
+      class="inline-flex items-center justify-center transition-colors h-7 w-7 max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink md:hidden"
+      data-testid="topbar-doc-menu"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-ellipsis lucide-more-horizontal h-3.5 w-3.5"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          cx="12"
+          cy="12"
+          r="1"
+        />
+        <circle
+          cx="19"
+          cy="12"
+          r="1"
+        />
+        <circle
+          cx="5"
+          cy="12"
+          r="1"
         />
       </svg>
     </button>

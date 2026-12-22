@@ -5,6 +5,7 @@ import { PwaUpdateBanner } from '@/components/chrome/PwaUpdateBanner';
 import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
 import { PeerLinkNotice } from '@/components/chrome/PeerLinkNotice';
 import { useGlobalShortcuts } from '@/hooks/useGlobalShortcuts';
+import { useKeyboardInset } from '@/hooks/useKeyboardInset';
 
 /**
  * The router's root element: installs the global keyboard shortcuts and frames
@@ -19,6 +20,7 @@ import { useGlobalShortcuts } from '@/hooks/useGlobalShortcuts';
  */
 export const RootLayout = () => {
   useGlobalShortcuts();
+  useKeyboardInset();
   const peerCatchUp = usePeerCatchUp();
   return (
     <>

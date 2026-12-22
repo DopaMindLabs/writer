@@ -62,8 +62,7 @@ describe('MobileNavDrawer', () => {
     renderWithProviders(<MobileNavDrawer spaceId="s1" activeDocId={null} />);
     await openAfterMount();
     await screen.findByRole('dialog');
-    // Opening the drawer autofocuses the SpaceRail alpha chip, whose tooltip
-    // becomes the topmost dismissable layer; blur it so Escape hits the drawer.
+    // Focus lands inside the drawer; blur it so Escape reaches the drawer.
     act(() => { (document.activeElement as HTMLElement | null)?.blur(); });
     fireEvent.keyDown(document, { key: 'Escape' });
     await waitFor(() =>
@@ -91,10 +90,9 @@ describe('snapshot', () => {
     });
     await openAfterMount();
     await screen.findByText('Sample Doc');
-    // The rail's spaces resolve from a live query of their own, so waiting on
-    // the document list alone snapshots a drawer that is still filling in. On a
-    // fast enough machine that race is lost every time.
-    await screen.findByTestId('space-rail-space-s1');
+    // The heading resolves from a live query of its own, so waiting on the
+    // document list alone could snapshot a drawer that is still filling in.
+    await screen.findByRole('button', { name: 'Switch space, Test Space' });
     const dialog = document.body.querySelector('[role="dialog"]');
     expect(dialog).toMatchSnapshot();
   });

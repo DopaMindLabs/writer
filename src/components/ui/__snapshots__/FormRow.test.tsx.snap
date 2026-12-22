@@ -22,7 +22,7 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
       >
         <div>
           <input
-            class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-rule focus:border-ink"
+            class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed max-md:text-[16px] border-0 border-b px-0 py-1.5 max-md:min-h-11 border-rule focus:border-ink"
             type="text"
           />
         </div>
@@ -55,7 +55,7 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
         <div>
           <input
             aria-describedby="_r_b_-hint"
-            class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-rule focus:border-ink"
+            class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed max-md:text-[16px] border-0 border-b px-0 py-1.5 max-md:min-h-11 border-rule focus:border-ink"
             type="text"
           />
         </div>
@@ -82,7 +82,7 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
           <input
             aria-describedby="_r_c_-error"
             aria-invalid="true"
-            class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-ink"
+            class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed max-md:text-[16px] border-0 border-b px-0 py-1.5 max-md:min-h-11 border-ink"
             type="text"
           />
         </div>
@@ -129,7 +129,7 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
           <input
             aria-describedby="_r_d_-hint _r_d_-error"
             aria-invalid="true"
-            class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-ink"
+            class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed max-md:text-[16px] border-0 border-b px-0 py-1.5 max-md:min-h-11 border-ink"
             type="text"
           />
         </div>

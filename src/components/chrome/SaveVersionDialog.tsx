@@ -58,7 +58,7 @@ const SaveVersionForm = ({ docId, onClose }: SaveVersionFormProps) => {
         onChange={(e) => { setLabel(e.target.value); }}
         autoFocus
       />
-      <div className="flex justify-end gap-2">
+      <div className="flex justify-end gap-2 max-md:gap-2.5 max-md:[&>*]:flex-1">
         <DialogClose asChild>
           <Button kind="secondary" size="sm" data-testid="save-version-cancel">
             {t('saveVersion.cancel')}

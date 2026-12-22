@@ -232,28 +232,28 @@ exports[`AccessibilityTab > matches the snapshot at default preferences 1`] = `
         >
           <button
             aria-pressed="false"
-            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-rule bg-paper text-ink hover:border-ink"
             type="button"
           >
             Small
           </button>
           <button
             aria-pressed="true"
-            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper"
+            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-ink bg-ink font-medium text-paper"
             type="button"
           >
             Default
           </button>
           <button
             aria-pressed="false"
-            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-rule bg-paper text-ink hover:border-ink"
             type="button"
           >
             Large
           </button>
           <button
             aria-pressed="false"
-            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-rule bg-paper text-ink hover:border-ink"
             type="button"
           >
             Extra large
@@ -284,21 +284,21 @@ exports[`AccessibilityTab > matches the snapshot at default preferences 1`] = `
         >
           <button
             aria-pressed="true"
-            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper"
+            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-ink bg-ink font-medium text-paper"
             type="button"
           >
             Normal
           </button>
           <button
             aria-pressed="false"
-            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-rule bg-paper text-ink hover:border-ink"
             type="button"
           >
             Relaxed
           </button>
           <button
             aria-pressed="false"
-            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors max-md:min-h-11 max-md:text-[15px] border-rule bg-paper text-ink hover:border-ink"
             type="button"
           >
             Loose
@@ -383,7 +383,7 @@ exports[`AccessibilityTab > matches the snapshot at default preferences 1`] = `
       </div>
       <div>
         <button
-          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 border border-ink bg-transparent text-ink hover:bg-paper-2 h-7 px-3 text-xs"
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 border border-ink bg-transparent text-ink hover:bg-paper-2 h-7 px-3 text-xs max-md:h-11 max-md:text-[15px]"
           data-testid="a11y-reset"
           type="button"
         >

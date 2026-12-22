@@ -59,9 +59,9 @@ export const WriterNotebookLink = ({ notebook, pageCount, active }: WriterNotebo
         {rename.editing ? (
           <TextField autoFocus variant="bare" value={rename.draft} aria-label={t('sidebar.notebookRenameAria', { name: notebook.title })} onChange={(event) => { rename.setDraft(event.target.value); }} onBlur={() => { void rename.commit(); }} onKeyDown={rename.onKeyDown} className="min-w-0 flex-1 py-1.5 text-[13px]" />
         ) : (
-          <Link to={routes.writerNotebook(notebook.spaceId, notebook.id)} data-testid={`sidebar-writer-notebook-${notebook.id}`} className="flex min-w-0 flex-1 items-center gap-2 py-1.5">
-            <span className={cn('flex-1 truncate text-[13px]', active ? 'font-medium text-ink' : 'text-ink-2')}>{notebook.title}</span>
-            <span aria-label={t('sidebar.notebookPageCount', { count: pageCount })} className="inline-flex h-3 min-w-3 items-center justify-center font-mono text-[10px] text-ink-4">{pageCount > 0 ? pageCount : '◌'}</span>
+          <Link to={routes.writerNotebook(notebook.spaceId, notebook.id)} data-testid={`sidebar-writer-notebook-${notebook.id}`} className="flex min-w-0 flex-1 items-center gap-2 py-1.5 max-md:min-h-12">
+            <span className={cn('flex-1 truncate text-[13px] max-md:text-[16px]', active ? 'font-medium text-ink' : 'text-ink-2')}>{notebook.title}</span>
+            <span aria-label={t('sidebar.notebookPageCount', { count: pageCount })} className="inline-flex h-3 min-w-3 items-center justify-center font-mono text-[10px] text-ink-4 max-md:text-[12px]">{pageCount > 0 ? pageCount : '◌'}</span>
           </Link>
         )}
         <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>

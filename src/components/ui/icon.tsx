@@ -63,6 +63,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
         className={cn(
           'inline-flex items-center justify-center transition-colors',
           buttonSize === 'sm' ? 'h-7 w-7' : 'h-9 w-9',
+          'max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5',
           active
             ? 'text-ink hover:bg-paper-2'
             : 'text-ink-3 hover:bg-paper-2 hover:text-ink',

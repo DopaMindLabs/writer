@@ -1,5 +1,4 @@
 import { act } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen } from '@/test/test-utils';
 import { useUI } from '@/store/ui';
 import { seedBasicSpace } from '@/test/fixtures';
@@ -39,7 +38,7 @@ describe('MobileMoreSheet', () => {
       screen.getByRole('link', { name: /help & shortcuts/i }),
     ).toHaveAttribute('href', '/help');
     expect(
-      screen.getByRole('link', { name: /universal settings/i }),
+      screen.getByRole('link', { name: 'Settings' }),
     ).toHaveAttribute('href', '/settings');
     expect(
       screen.getByRole('link', { name: /what's new/i }),
@@ -54,7 +53,6 @@ describe('MobileMoreSheet', () => {
       '/settings?tab=profile',
     );
     // Items are grouped by context.
-    expect(screen.getByText('This doc')).toBeInTheDocument();
     expect(screen.getByText('This space')).toBeInTheDocument();
     expect(screen.getByText('App')).toBeInTheDocument();
     const contact = screen.getByRole('link', { name: /contact/i });
@@ -65,46 +63,23 @@ describe('MobileMoreSheet', () => {
     expect(contact).toHaveAttribute('target', '_blank');
   });
 
-  it('shows the Doc inspector item only when a doc is active', () => {
-    act(() => {
-      useUI.getState().setMobileMoreOpen(true);
-    });
-    const { unmount } = renderWithProviders(
-      <MobileMoreSheet spaceId="s1" docId="d1" />,
-      { initialEntries: ['/s/s1/d/d1'] },
-    );
-    expect(screen.getByTestId('mobile-more-inspector')).toHaveTextContent(
-      'Doc inspector',
-    );
-    unmount();
-
-    act(() => {
-      useUI.getState().setMobileMoreOpen(true);
-    });
-    renderWithProviders(<MobileMoreSheet spaceId="s1" docId={null} />, {
-      initialEntries: ['/s/s1'],
-    });
-    expect(
-      screen.queryByTestId('mobile-more-inspector'),
-    ).not.toBeInTheDocument();
-  });
-
-  it('opens the mobile inspector drawer from the Doc inspector item', async () => {
+  it('leaves document actions to the document menu', async () => {
     await seedBasicSpace();
-    act(() => {
-      useUI.getState().setMobileMoreOpen(true);
-    });
     renderWithProviders(<MobileMoreSheet spaceId="s1" docId="d1" />, {
       initialEntries: ['/s/s1/d/d1'],
     });
-    await userEvent.click(screen.getByTestId('mobile-more-inspector'));
-    expect(useUI.getState().mobileInspectorOpen).toBe(true);
-    expect(useUI.getState().mobileMoreOpen).toBe(false);
-    const drawer = await screen.findByTestId('mobile-inspector-drawer');
-    expect(drawer).toBeInTheDocument();
-    expect(screen.getByTestId('doc-inspector-name')).toHaveTextContent(
+    act(() => {
+      useUI.getState().setMobileMoreOpen(true);
+    });
+    expect(await screen.findByTestId('mobile-more-sheet')).not.toHaveTextContent(
       'Sample Doc',
     );
+    act(() => {
+      useUI.getState().setMobileMoreOpen(false);
+      useUI.getState().setMobileInspectorOpen(true);
+    });
+    expect(await screen.findByTestId('mobile-inspector-drawer')).toBeInTheDocument();
+    expect(screen.getByTestId('doc-inspector-name')).toHaveTextContent('Sample Doc');
   });
 });
 

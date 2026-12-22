@@ -3,11 +3,11 @@ import { cva, type VariantProps } from '@/components/libs/variants';
 import { cn } from '@/lib/utils';
 
 const textFieldRecipe = cva(
-  'block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed',
+  'block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed max-md:text-[16px]',
   {
     variants: {
       variant: {
-        baseline: 'border-0 border-b px-0 py-1.5',
+        baseline: 'border-0 border-b px-0 py-1.5 max-md:min-h-11',
         bare: 'border-0 p-0',
       },
       tone: {
