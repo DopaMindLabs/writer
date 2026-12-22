@@ -18697,15 +18697,16 @@ window.PatternsSection = PatternsSection;
 "use strict";
 // Lorem Ipsum · Design System — App icons section
 //
-// One upright serif mark per app, black on a plain white square. The files in
+// One upright serif capital per app, black on a plain white square. The files in
 // icons/ are the masters: outlined SVG, so they need no font to render.
 // writer*.svg are copies of the icons the app ships (public/icon*.svg in the
-// writer repo). Paper and PDF are drawn to match them.
+// writer repo). Notebook, Paper and PDF are drawn to match them.
 var I_C = window.BW;
 var I_SF = window.SERIF;
 var I_SS = window.SANS;
 var APP_ICONS = [
     { id: 'writer', name: 'LIpsum Writer', use: 'The writing app.' },
+    { id: 'notebook', name: 'Notebook', use: 'The notebook app.' },
     { id: 'paper', name: 'Paper', use: 'The drawing app.' },
     { id: 'pdf', name: 'PDF', use: 'The PDF reader.' },
 ];
@@ -18723,7 +18724,7 @@ function IconCaption(_a) {
     return (React.createElement("div", { style: { fontFamily: I_SS, fontSize: 12, color: I_C.ink3, marginTop: 8 } }, children));
 }
 function AppIconSet() {
-    return (React.createElement(window.DSCard, { name: "App icons", source: "icons/writer.svg \u00B7 paper.svg \u00B7 pdf.svg", desc: "Writer's own L, and two marks drawn to match it.", full: true },
+    return (React.createElement(window.DSCard, { name: "App icons", source: "icons/writer.svg \u00B7 notebook.svg \u00B7 paper.svg \u00B7 pdf.svg", desc: "One big letter per app, drawn to match Writer's L.", full: true },
         React.createElement("div", { style: { display: 'flex', gap: 56, flexWrap: 'wrap', padding: '8px 0' } }, APP_ICONS.map(function (a) { return (React.createElement("div", { key: a.id, style: { width: 168 } },
             React.createElement(AppIcon, { id: a.id, size: 168 }),
             React.createElement("div", { style: { fontFamily: I_SF, fontSize: 17, fontWeight: 500,
@@ -18732,8 +18733,8 @@ function AppIconSet() {
                     color: I_C.ink3, marginTop: 2 } }, a.use))); }))));
 }
 function AppIconSizes() {
-    return (React.createElement(window.DSCard, { name: "Sizes", source: "AppIcon \u00B7 size", desc: "L and P read down to 16 px. Keep PDF at 24 px or bigger." },
-        React.createElement("div", { style: { display: 'flex', flexDirection: 'column', gap: 20 } }, APP_ICONS.map(function (a) { return (React.createElement("div", { key: a.id, style: { display: 'flex', alignItems: 'flex-end', gap: 24 } }, [96, 64, 48, 32, 24, 16].filter(function (s) { return a.id !== 'pdf' || s >= 24; }).map(function (s) { return (React.createElement("div", { key: s, style: { width: Math.max(s, 40) } },
+    return (React.createElement(window.DSCard, { name: "Sizes", source: "AppIcon \u00B7 size", desc: "All four read down to 16 px." },
+        React.createElement("div", { style: { display: 'flex', flexDirection: 'column', gap: 20 } }, APP_ICONS.map(function (a) { return (React.createElement("div", { key: a.id, style: { display: 'flex', alignItems: 'flex-end', gap: 24 } }, [96, 64, 48, 32, 24, 16].map(function (s) { return (React.createElement("div", { key: s, style: { width: Math.max(s, 40) } },
             React.createElement(AppIcon, { id: a.id, size: s }),
             React.createElement(IconCaption, null,
                 s,
@@ -18759,9 +18760,10 @@ function AppIconVersions() {
 }
 function AppIconRules() {
     var rules = [
-        ['Letters', 'Source Serif 4, upright, never italic. Regular for L and P. Semibold for PDF, so the smaller letters look as dark.'],
-        ['Height', 'L and P are 73% of the square. PDF is 29%, so three letters fit.'],
+        ['Letters', 'Source Serif 4, upright, regular weight. One capital per app, never two or three.'],
+        ['Height', '73% of the square, the same for every app.'],
         ['Position', 'Centred both ways.'],
+        ['PDF', 'D for document. P belongs to Paper, and F looks too much like P when small.'],
         ['Shape', 'A plain white square, no rounding or border in the file. The device rounds it.'],
         ['Colour', '#111111 on #ffffff. No red for PDF: colour is kept for status.'],
     ];

@@ -1291,14 +1291,16 @@ SVG files are in [`docs/designs/writer-app/icons/`](./designs/writer-app/icons/)
 | App | Mark | Standard | Extra margin (Android) | One colour (Android) |
 |---|---|---|---|---|
 | LIpsum Writer | L | `writer.svg` | `writer-maskable.svg` | `writer-monochrome.svg` |
+| Notebook | N | `notebook.svg` | `notebook-maskable.svg` | `notebook-monochrome.svg` |
 | Paper | P | `paper.svg` | `paper-maskable.svg` | `paper-monochrome.svg` |
-| PDF | PDF | `pdf.svg` | `pdf-maskable.svg` | `pdf-monochrome.svg` |
+| PDF | D | `pdf.svg` | `pdf-maskable.svg` | `pdf-monochrome.svg` |
 
-Writer's three files are copies of the ones the app ships (`public/icon*.svg`). Paper and PDF are drawn to match.
+Writer's three files are copies of the ones the app ships (`public/icon*.svg`). Notebook, Paper and PDF are drawn to match.
 
-- **Letters:** Source Serif 4, upright, never italic. Regular (400) for L and P, semibold (600) for PDF so the smaller letters look as dark. Outlined in the SVG, so no font is needed.
-- **Height:** L and P are 73% of the square, PDF is 29%.
+- **Letters:** Source Serif 4, upright, never italic. Regular (400) for every app. One capital per app, never two or three. Outlined in the SVG, so no font is needed.
+- **Height:** 73% of the square, the same for every app.
 - **Position:** centred both ways.
+- **PDF is D, for document:** P belongs to Paper, and F looks too much like P when small.
 - **Shape:** a plain white square, no rounding or border in the file. The device rounds it.
 - **Colour:** `#111111` on `#ffffff`. No red for PDF: colour is kept for status.
-- **Size:** L and P read down to 16 px. Keep PDF at 24 px or bigger.
+- **Size:** all four read down to 16 px.
