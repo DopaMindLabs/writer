@@ -15,14 +15,14 @@ exports[`SpaceRail > renders rail with seeded spaces and active highlight 1`] = 
       L
     </a>
     <span
-      class="mb-2.5 max-w-full cursor-help truncate rounded-sm border border-info bg-info-bg px-1 py-0.5 font-mono text-[8px] tracking-wider text-info"
+      class="mb-2.5 max-w-full cursor-help rounded-sm border border-info-base bg-info-bg px-1 py-0.5 text-center font-sans text-[12px] leading-tight text-info"
       data-state="closed"
       tabindex="0"
     >
       0.0.0-test
     </span>
     <a
-      class="relative flex h-9 w-9 items-center justify-center rounded-md font-mono text-[10px] font-medium tracking-wider transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
+      class="relative flex h-9 w-9 items-center justify-center rounded-md font-sans text-[12px] font-medium transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
       data-discover="true"
       data-state="closed"
       data-testid="space-rail-space-s3"
@@ -31,7 +31,7 @@ exports[`SpaceRail > renders rail with seeded spaces and active highlight 1`] = 
       CCC
     </a>
     <a
-      class="relative flex h-9 w-9 items-center justify-center rounded-md font-mono text-[10px] font-medium tracking-wider transition-colors bg-ink text-paper"
+      class="relative flex h-9 w-9 items-center justify-center rounded-md font-sans text-[12px] font-medium transition-colors bg-ink text-paper"
       data-discover="true"
       data-state="closed"
       data-testid="space-rail-space-s2"
@@ -43,7 +43,7 @@ exports[`SpaceRail > renders rail with seeded spaces and active highlight 1`] = 
       />
     </a>
     <a
-      class="relative flex h-9 w-9 items-center justify-center rounded-md font-mono text-[10px] font-medium tracking-wider transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
+      class="relative flex h-9 w-9 items-center justify-center rounded-md font-sans text-[12px] font-medium transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
       data-discover="true"
       data-state="closed"
       data-testid="space-rail-space-s1"

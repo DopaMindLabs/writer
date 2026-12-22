@@ -9,7 +9,7 @@ exports[`CitationsSidePanel > snapshot > should match the snapshot of the open p
     class="flex h-8 shrink-0 items-center justify-between border-b border-rule px-2"
   >
     <span
-      class="font-mono tracking-[0.11em] text-[10px] text-ink-3 px-2"
+      class="font-sans text-[12px] leading-none text-ink-3 px-2"
     >
       Citations
     </span>
@@ -90,7 +90,7 @@ exports[`CitationsSidePanel > snapshot > should match the snapshot of the open p
           class="flex items-baseline justify-between"
         >
           <div
-            class="font-mono tracking-[0.11em] leading-none text-[10px]"
+            class="font-sans text-[12px] leading-none"
           >
             <span
               class="text-ink-3"
@@ -104,7 +104,7 @@ exports[`CitationsSidePanel > snapshot > should match the snapshot of the open p
             </span>
           </div>
           <div
-            class="font-mono tracking-[0.11em] text-[10px] text-ink-4"
+            class="font-sans text-[12px] leading-none text-ink-3"
           >
             0 entries
           </div>
@@ -145,7 +145,7 @@ exports[`CitationsSidePanel > snapshot > should match the snapshot of the open p
             <input
               class="block w-full border-0 bg-transparent px-0 py-1.5 font-sans text-[14px] leading-tight text-ink outline-none placeholder:text-ink-4 disabled:cursor-not-allowed disabled:text-ink-4 [&::-webkit-search-cancel-button]:appearance-none"
               data-testid="citations-search"
-              placeholder="authors, tags, year…"
+              placeholder="Authors, tags, year…"
               type="search"
               value=""
             />
@@ -159,14 +159,14 @@ exports[`CitationsSidePanel > snapshot > should match the snapshot of the open p
             data-testid="citations-upload"
             type="button"
           >
-            ↑ upload .bib / .ris
+            ↑ Upload .bib / .ris
           </button>
           <button
             class="text-ink-3 hover:text-ink"
             data-testid="citations-add-toggle"
             type="button"
           >
-            + add
+            + Add
           </button>
           <input
             accept=".bib,.bibtex,text/x-bibtex,application/x-bibtex"
@@ -181,7 +181,7 @@ exports[`CitationsSidePanel > snapshot > should match the snapshot of the open p
         data-tour="tour-citations-list"
       >
         <div
-          class="md:grid md:grid-cols-[2rem_minmax(7rem,10rem)_minmax(0,1fr)_4rem] font-mono tracking-[0.11em] text-[9px] text-ink-3 sticky top-0 z-10 hidden gap-4 border-b border-rule bg-paper py-2 px-4"
+          class="md:grid md:grid-cols-[2rem_minmax(7rem,10rem)_minmax(0,1fr)_4rem] font-sans text-[12px] leading-none text-ink-3 sticky top-0 z-10 hidden gap-4 border-b border-rule bg-paper py-2 px-4"
         >
           <span
             class="flex items-center"
@@ -241,19 +241,19 @@ exports[`CitationsSidePanel > snapshot > should match the snapshot of the open p
               class="font-serif text-ink text-[20px]"
               data-testid="citations-empty-title"
             >
-              no citations yet
+              No citations yet
             </p>
             <p
               class="text-ink-3 mt-2 text-[13px]"
               data-testid="citations-empty-hint"
             >
-              import a .bib or add one manually.
+              Import a .bib or add one manually.
             </p>
           </div>
         </div>
       </div>
       <div
-        class="font-mono tracking-[0.11em] text-[10px] text-ink-3 flex flex-col gap-2 border-t border-rule py-3 md:flex-row md:items-center md:justify-between px-4"
+        class="font-sans text-[12px] leading-none text-ink-3 flex flex-col gap-2 border-t border-rule py-3 md:flex-row md:items-center md:justify-between px-4"
       >
         <span>
           Style — Chicago (Author-date)

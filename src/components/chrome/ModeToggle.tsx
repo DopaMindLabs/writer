@@ -141,7 +141,7 @@ export const ModeTabs = ({ mode, spaceId, docId, fallbackDocId }: ModeTabsProps)
   return (
     <nav
       className={cn(
-        'inline-flex items-center font-mono text-[11px]',
+        'inline-flex items-center font-sans text-[12px]',
         isFocus ? 'gap-1' : 'gap-4',
       )}
     >

@@ -10,13 +10,13 @@ test('mode tabs and focus toggle move between doc views', async ({ page }) => {
   await page.goto(`/#/s/${spaceId}`);
   await page.waitForURL(/#\/s\/[^/]+\/d\/[^/]+/);
 
-  await page.getByRole('link', { name: 'read', exact: true }).click();
+  await page.getByRole('link', { name: 'Read', exact: true }).click();
   await page.waitForURL(/\/read/);
 
-  await page.getByRole('link', { name: 'split', exact: true }).click();
+  await page.getByRole('link', { name: 'Split', exact: true }).click();
   await page.waitForURL(/\/split/);
 
-  await page.getByRole('link', { name: 'write', exact: true }).click();
+  await page.getByRole('link', { name: 'Write', exact: true }).click();
   await page.waitForURL(/\/d\/[^/?#]+$/);
 
   await page.getByTestId('focus-toggle').click();

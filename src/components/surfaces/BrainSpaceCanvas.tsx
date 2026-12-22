@@ -109,7 +109,7 @@ const CanvasEmptyState = () => {
         <TypographyP variant="emptyHint">
           {t('brainSpace.canvas.emptyTitle')}
         </TypographyP>
-        <TypographyLabel variant="wide" className="mt-1 text-ink-4">
+        <TypographyLabel className="mt-1">
           {t('brainSpace.canvas.emptyHint')}
         </TypographyLabel>
       </div>
@@ -122,7 +122,7 @@ const CanvasPendingHint = () => {
   return (
     <div
       data-testid="brain-canvas-pending-hint"
-      className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full border border-ink bg-paper px-3 py-1 font-mono text-[10px] tracking-wider text-ink"
+      className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full border border-ink bg-paper px-3 py-1 font-sans text-[12px] text-ink"
     >
       {t('brainSpace.canvas.pendingHint')}
     </div>
@@ -147,7 +147,7 @@ const CanvasToolbar = ({ toolbarKinds, onAddNote }: CanvasToolbarProps) => (
         type="button"
         onClick={() => { onAddNote(kind); }}
         className={
-          'inline-block px-3 py-1.5 font-sans text-[11px] text-ink-3 hover:text-ink' +
+          'inline-block px-3 py-1.5 font-sans text-[12px] text-ink-3 hover:text-ink' +
           (i < toolbarKinds.length - 1 ? ' border-r border-rule' : '')
         }
       >

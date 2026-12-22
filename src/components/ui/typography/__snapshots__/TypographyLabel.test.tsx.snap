@@ -1,25 +1,15 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`TypographyLabel > snapshot > should match the snapshot across all variants and asChild 1`] = `
+exports[`TypographyLabel > snapshot > should match the snapshot with and without asChild 1`] = `
 <div>
   <div>
     <p
-      class="font-mono text-ink-3 text-[10px] tracking-[0.08em]"
+      class="font-sans text-[12px] text-ink-3"
     >
       Default
     </p>
-    <p
-      class="font-mono text-ink-3 text-[10px] tracking-wider"
-    >
-      Wide
-    </p>
-    <p
-      class="font-mono text-ink-3 text-xs tracking-wider"
-    >
-      Xs
-    </p>
     <h3
-      class="font-mono text-ink-3 text-[10px] tracking-[0.08em]"
+      class="font-sans text-[12px] text-ink-3"
     >
       As child
     </h3>

@@ -4,11 +4,11 @@ exports[`StatusBadge > snapshot > should match the snapshot across kinds, sizes,
 <div>
   <div>
     <span
-      class="inline-flex items-center gap-1.5 border font-mono tracking-[0.08em] border-danger/30 bg-danger-bg text-danger px-1.5 py-1 text-[10px]"
+      class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-danger-base/30 bg-danger-bg text-danger px-1.5 py-1"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-x h-3 w-3"
+        class="lucide lucide-x h-3 w-3 text-danger-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -31,11 +31,11 @@ exports[`StatusBadge > snapshot > should match the snapshot across kinds, sizes,
       </span>
     </span>
     <span
-      class="inline-flex items-center gap-1.5 border font-mono tracking-[0.08em] border-warning/30 bg-warning-bg text-warning px-1.5 py-1 text-[10px]"
+      class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-warning-base/30 bg-warning-bg text-warning px-1.5 py-1"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-3 w-3"
+        class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-3 w-3 text-warning-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -61,11 +61,11 @@ exports[`StatusBadge > snapshot > should match the snapshot across kinds, sizes,
       </span>
     </span>
     <span
-      class="inline-flex items-center gap-1.5 border font-mono tracking-[0.08em] border-success/30 bg-success-bg text-success px-1.5 py-1 text-[10px]"
+      class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-success-base/30 bg-success-bg text-success px-1.5 py-1"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-check h-3 w-3"
+        class="lucide lucide-check h-3 w-3 text-success-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -85,11 +85,11 @@ exports[`StatusBadge > snapshot > should match the snapshot across kinds, sizes,
       </span>
     </span>
     <span
-      class="inline-flex items-center gap-1.5 border font-mono tracking-[0.08em] border-info/30 bg-info-bg text-info px-1.5 py-1 text-[10px]"
+      class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-info-base/30 bg-info-bg text-info px-1.5 py-1"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-info h-3 w-3"
+        class="lucide lucide-info h-3 w-3 text-info-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -117,11 +117,11 @@ exports[`StatusBadge > snapshot > should match the snapshot across kinds, sizes,
       </span>
     </span>
     <span
-      class="inline-flex items-center gap-1.5 border font-mono tracking-[0.08em] border-info/30 bg-info-bg text-info px-2 py-1.5 text-[11px]"
+      class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-info-base/30 bg-info-bg text-info px-2 py-1.5"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-info h-3 w-3"
+        class="lucide lucide-info h-3 w-3 text-info-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -149,7 +149,7 @@ exports[`StatusBadge > snapshot > should match the snapshot across kinds, sizes,
       </span>
     </span>
     <span
-      class="inline-flex items-center gap-1.5 border font-mono tracking-[0.08em] border-info/30 bg-info-bg text-info px-1.5 py-1 text-[10px]"
+      class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-info-base/30 bg-info-bg text-info px-1.5 py-1"
     >
       <span>
         NO GLYPH

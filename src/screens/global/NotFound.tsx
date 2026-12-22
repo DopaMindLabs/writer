@@ -16,7 +16,7 @@ export const NotFoundScreen = () => {
       className="flex h-full items-center justify-center text-ink"
     >
       <div className="text-center">
-        <TypographyLabel variant="xs">{t('notFound.code')}</TypographyLabel>
+        <TypographyLabel>{t('notFound.code')}</TypographyLabel>
         <TypographyH1 variant="simple" className="mt-2">
           {t('notFound.title')}
         </TypographyH1>

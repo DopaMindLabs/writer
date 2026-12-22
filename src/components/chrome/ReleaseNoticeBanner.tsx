@@ -32,7 +32,7 @@ export const ReleaseNoticeBanner = ({ now }: ReleaseNoticeBannerProps) => {
       title={t('home.releaseTitle', { date: NEXT_RELEASE_LABEL })}
     >
       <p>{t('home.releaseBody')}</p>
-      <Eyebrow asChild size={11} tone="inherit">
+      <Eyebrow asChild tone="inherit">
         <p data-testid="release-notice-countdown" className="mt-1">
           {t('home.releaseCountdown', { count: days })}
         </p>

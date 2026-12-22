@@ -35,7 +35,7 @@ export const SyncResultsTable = ({ results }: SyncResultsTableProps) => {
                     : t('settings.sync.spaceFailed')}
                 </StatusBadge>
                 {!r.ok && r.error ? (
-                  <span className="ml-2 font-mono text-[10px] text-ink-3">
+                  <span className="ml-2 font-sans text-[12px] text-ink-3">
                     {r.error}
                   </span>
                 ) : null}

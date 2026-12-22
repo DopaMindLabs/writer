@@ -64,6 +64,12 @@ const COL_TEMPLATE_COMPACT =
   'md:grid md:grid-cols-[2rem_minmax(7rem,10rem)_minmax(0,1fr)_4rem]';
 
 const TYPE_OPTIONS: Citation['type'][] = ['book', 'article', 'chapter', 'misc'];
+const TYPE_LABELS: Record<Citation['type'], string> = {
+  book: 'Book',
+  article: 'Article',
+  chapter: 'Chapter',
+  misc: 'Misc',
+};
 
 type RowMode = 'view' | 'edit';
 
@@ -441,7 +447,7 @@ const CitationsHeader = ({
           <span className="text-ink-3">{t('citations.breadcrumb')}</span>
           <span className="text-ink">{t('citations.title')}</span>
         </div>
-        <Eyebrow tone="ink4">{t('citations.entries', { count })}</Eyebrow>
+        <Eyebrow>{t('citations.entries', { count })}</Eyebrow>
       </div>
     </div>
   );
@@ -541,7 +547,7 @@ const CitationsListHeader = ({
     <div
       className={cn(
         colTemplate,
-        eyebrowRecipe({ size: 9 }),
+        eyebrowRecipe(),
         'sticky top-0 z-10 hidden gap-4 border-b border-rule bg-paper py-2',
         xPad,
       )}
@@ -971,7 +977,7 @@ const CitationRowMainCells = ({
         {displayTitle}
       </span>
       <span
-        className="hidden font-mono text-[11px] text-ink-3 md:inline"
+        className="hidden font-sans text-[12px] text-ink-3 md:inline"
         data-testid={`${rowTestId}-year`}
       >
         {c.year > 0 ? c.year : '—'}
@@ -994,15 +1000,15 @@ const CitationRowMeta = ({
     <>
       {!isCompact && (
         <span
-          className={cn(eyebrowRecipe({ size: 9 }), 'hidden md:inline')}
+          className={cn(eyebrowRecipe(), 'hidden md:inline')}
           data-testid={`${rowTestId}-type`}
         >
-          {c.type}
+          {TYPE_LABELS[c.type]}
         </span>
       )}
       {!isCompact && (
         <span
-          className="hidden text-right font-mono text-[11px] text-ink md:inline"
+          className="hidden text-right font-sans text-[12px] text-ink md:inline"
           data-testid={`${rowTestId}-used`}
         >
           {c.useCount > 0 ? `${String(c.useCount)}×` : '—'}
@@ -1018,7 +1024,7 @@ const CitationRowMeta = ({
         <span className="text-ink-4">·</span>
         <span>{c.year > 0 ? c.year : '—'}</span>
         <span className="text-ink-4">·</span>
-        <span>{c.type}</span>
+        <span>{TYPE_LABELS[c.type]}</span>
         <span className="text-ink-4">·</span>
         <span>
           {c.useCount > 0
@@ -1265,7 +1271,7 @@ const CitationDetailFields = ({
       <div className="flex flex-col gap-1">
         <span className={labelCls}>{t('citations.edit.yearLabel')}</span>
         <span
-          className={cn(valueCls, 'font-mono')}
+          className={valueCls}
           data-testid={`${detailTestId}-year`}
         >
           {c.year > 0 ? c.year : '—'}
@@ -1274,10 +1280,10 @@ const CitationDetailFields = ({
       <div className="flex flex-col gap-1">
         <span className={labelCls}>{t('citations.edit.typeLabel')}</span>
         <span
-          className={cn(valueCls, 'font-mono tracking-wider')}
+          className={valueCls}
           data-testid={`${detailTestId}-type`}
         >
-          {c.type}
+          {TYPE_LABELS[c.type]}
         </span>
       </div>
     </div>
@@ -1536,7 +1542,7 @@ const CitationEditGrid = ({
         >
           {TYPE_OPTIONS.map((tOpt) => (
             <option key={tOpt} value={tOpt}>
-              {tOpt}
+              {TYPE_LABELS[tOpt]}
             </option>
           ))}
         </select>
@@ -1675,7 +1681,7 @@ const BulkSetTypeSelect = ({
         </option>
         {TYPE_OPTIONS.map((tOpt) => (
           <option key={tOpt} value={tOpt}>
-            {tOpt}
+            {TYPE_LABELS[tOpt]}
           </option>
         ))}
       </select>

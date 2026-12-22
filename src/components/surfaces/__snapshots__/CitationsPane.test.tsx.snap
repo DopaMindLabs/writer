@@ -12,7 +12,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
       class="flex items-baseline justify-between"
     >
       <div
-        class="font-mono tracking-[0.11em] leading-none text-[10px]"
+        class="font-sans text-[12px] leading-none"
       >
         <span
           class="text-ink-3"
@@ -26,7 +26,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         </span>
       </div>
       <div
-        class="font-mono tracking-[0.11em] text-[10px] text-ink-4"
+        class="font-sans text-[12px] leading-none text-ink-3"
       >
         2 entries
       </div>
@@ -67,7 +67,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         <input
           class="block w-full border-0 bg-transparent px-0 py-1.5 font-sans text-[14px] leading-tight text-ink outline-none placeholder:text-ink-4 disabled:cursor-not-allowed disabled:text-ink-4 [&::-webkit-search-cancel-button]:appearance-none"
           data-testid="citations-search"
-          placeholder="authors, tags, year…"
+          placeholder="Authors, tags, year…"
           type="search"
           value=""
         />
@@ -81,14 +81,14 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         data-testid="citations-upload"
         type="button"
       >
-        ↑ upload .bib / .ris
+        ↑ Upload .bib / .ris
       </button>
       <button
         class="text-ink-3 hover:text-ink"
         data-testid="citations-add-toggle"
         type="button"
       >
-        + add
+        + Add
       </button>
       <input
         accept=".bib,.bibtex,text/x-bibtex,application/x-bibtex"
@@ -103,7 +103,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
     data-tour="tour-citations-list"
   >
     <div
-      class="md:grid md:grid-cols-[2rem_7rem_minmax(8rem,12rem)_minmax(0,1fr)_4rem_6rem_4rem] font-mono tracking-[0.11em] text-[9px] text-ink-3 sticky top-0 z-10 hidden gap-4 border-b border-rule bg-paper py-2 px-4 md:px-10"
+      class="md:grid md:grid-cols-[2rem_7rem_minmax(8rem,12rem)_minmax(0,1fr)_4rem_6rem_4rem] font-sans text-[12px] leading-none text-ink-3 sticky top-0 z-10 hidden gap-4 border-b border-rule bg-paper py-2 px-4 md:px-10"
     >
       <span
         class="flex items-center"
@@ -229,25 +229,25 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         Alpha
       </span>
       <span
-        class="hidden font-mono text-[11px] text-ink-3 md:inline"
+        class="hidden font-sans text-[12px] text-ink-3 md:inline"
         data-testid="citation-row-c-a-year"
       >
         2020
       </span>
       <span
-        class="font-mono tracking-[0.11em] text-[9px] text-ink-3 hidden md:inline"
+        class="font-sans text-[12px] leading-none text-ink-3 hidden md:inline"
         data-testid="citation-row-c-a-type"
       >
-        article
+        Article
       </span>
       <span
-        class="hidden text-right font-mono text-[11px] text-ink md:inline"
+        class="hidden text-right font-sans text-[12px] text-ink md:inline"
         data-testid="citation-row-c-a-used"
       >
         —
       </span>
       <div
-        class="font-mono tracking-[0.11em] text-[10px] text-ink-3 flex flex-wrap items-center gap-2 md:hidden"
+        class="font-sans text-[12px] leading-none text-ink-3 flex flex-wrap items-center gap-2 md:hidden"
       >
         <span>
           alpha2020
@@ -266,7 +266,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
           ·
         </span>
         <span>
-          article
+          Article
         </span>
         <span
           class="text-ink-4"
@@ -274,7 +274,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
           ·
         </span>
         <span>
-          unused
+          Unused
         </span>
       </div>
     </div>
@@ -345,25 +345,25 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         Beta
       </span>
       <span
-        class="hidden font-mono text-[11px] text-ink-3 md:inline"
+        class="hidden font-sans text-[12px] text-ink-3 md:inline"
         data-testid="citation-row-c-b-year"
       >
         2021
       </span>
       <span
-        class="font-mono tracking-[0.11em] text-[9px] text-ink-3 hidden md:inline"
+        class="font-sans text-[12px] leading-none text-ink-3 hidden md:inline"
         data-testid="citation-row-c-b-type"
       >
-        book
+        Book
       </span>
       <span
-        class="hidden text-right font-mono text-[11px] text-ink md:inline"
+        class="hidden text-right font-sans text-[12px] text-ink md:inline"
         data-testid="citation-row-c-b-used"
       >
         2×
       </span>
       <div
-        class="font-mono tracking-[0.11em] text-[10px] text-ink-3 flex flex-wrap items-center gap-2 md:hidden"
+        class="font-sans text-[12px] leading-none text-ink-3 flex flex-wrap items-center gap-2 md:hidden"
       >
         <span>
           beta2021
@@ -382,7 +382,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
           ·
         </span>
         <span>
-          book
+          Book
         </span>
         <span
           class="text-ink-4"
@@ -396,7 +396,7 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
     </div>
   </div>
   <div
-    class="font-mono tracking-[0.11em] text-[10px] text-ink-3 flex flex-col gap-2 border-t border-rule py-3 md:flex-row md:items-center md:justify-between px-4 md:px-10"
+    class="font-sans text-[12px] leading-none text-ink-3 flex flex-col gap-2 border-t border-rule py-3 md:flex-row md:items-center md:justify-between px-4 md:px-10"
   >
     <span>
       Style — Chicago (Author-date)

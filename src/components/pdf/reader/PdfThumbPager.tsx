@@ -11,7 +11,7 @@ interface PdfThumbPagerProps {
 }
 
 /**
- * The thumbnail column's docked foot pager: the same mono `n / m` grammar as the
+ * The thumbnail column's docked foot pager: the same caption `n / m` grammar as the
  * floating {@link PdfPager}, but seated on a hairline under the thumbs rather than
  * floating over the page — the centre pager hides while the column is open.
  */

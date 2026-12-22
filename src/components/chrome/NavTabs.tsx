@@ -78,7 +78,6 @@ export const NavTabs = ({ groups, active, onSelect, label = 'Settings sections' 
         {groups.map((g, gi) => (
           <div key={gi} className="mb-1.5 last:mb-0">
             <SectionLabel
-              size={9}
               tone="ink3"
               data-testid={`settings-tabs-group-${String(gi)}`}
               className="px-6 pb-1 pt-2.5"

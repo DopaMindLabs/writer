@@ -2,32 +2,32 @@
   "blank": {
     "label": "Blank",
     "tag": "BL",
-    "description": "start from nothing"
+    "description": "Start from nothing"
   },
   "fiction": {
     "label": "Fictional writing",
     "tag": "FI",
-    "description": "novel · short story · script"
+    "description": "Novel · short story · script"
   },
   "humanities": {
     "label": "Thesis · research",
     "tag": "TH",
-    "description": "long-form academic"
+    "description": "Long-form academic"
   },
   "journal": {
     "label": "Journal",
     "tag": "JO",
-    "description": "daily, low-stakes"
+    "description": "Daily, low-stakes"
   },
   "serial": {
     "label": "Serial",
     "tag": "SE",
-    "description": "recurring essays · newsletter"
+    "description": "Recurring essays · newsletter"
   },
   "six": {
     "label": "Six Doors · collaborative",
     "tag": "SD",
-    "description": "shared world · multiple writers"
+    "description": "Shared world · multiple writers"
   },
   "technical": {
     "label": "Technical · Scientific report",
@@ -37,6 +37,6 @@
   "bioinformatics": {
     "label": "Bioinformatics",
     "tag": "BX",
-    "description": "pipelines · methods · lab notebook"
+    "description": "Pipelines · methods · lab notebook"
   }
 }

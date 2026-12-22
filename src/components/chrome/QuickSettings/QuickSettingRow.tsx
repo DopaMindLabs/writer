@@ -13,7 +13,7 @@ export interface QuickSettingRowProps {
 
 /**
  * A single labelled control row inside Quick Settings: the label (and an
- * optional mono hint) on the left, the control aligned to the right. The hint is
+ * optional caption hint) on the left, the control aligned to the right. The hint is
  * dropped on a coarse pointer, since a keyboard cue is meaningless without a
  * keyboard.
  */
@@ -35,7 +35,7 @@ export const QuickSettingRow = ({
       <div className="min-w-0 pt-px">
         <div className="text-[12px] font-medium text-ink">{label}</div>
         {showHint && (
-          <Eyebrow size={9} tone="ink4" className="mt-0.5">
+          <Eyebrow className="mt-0.5">
             {hint}
           </Eyebrow>
         )}

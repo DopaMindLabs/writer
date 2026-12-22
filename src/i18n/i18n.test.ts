@@ -31,7 +31,7 @@ describe('i18n', () => {
 
   it('translates a known key from the common namespace', () => {
     expect(i18n.t('home', { ns: 'common' })).toBe('Home');
-    expect(i18n.t('back', { ns: 'common' })).toBe('back');
+    expect(i18n.t('back', { ns: 'common' })).toBe('Back');
   });
 
   it('translates the same key in Spanish when the language changes', async () => {

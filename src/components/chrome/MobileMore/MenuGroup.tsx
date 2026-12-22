@@ -9,7 +9,7 @@ export const MenuGroup = ({
   children: ReactNode;
 }) => (
   <div className="mb-3 last:mb-0">
-    <SectionLabel size={9} tone="ink4">
+    <SectionLabel>
       {label}
     </SectionLabel>
     <ul className="mt-1 flex flex-col">{children}</ul>

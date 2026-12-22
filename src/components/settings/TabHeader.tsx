@@ -19,7 +19,7 @@ export const TabHeader = ({
   const { t } = useTranslation('screens');
   return (
     <>
-      <TypographyLabel className="mb-1 tracking-[0.1em]">
+      <TypographyLabel className="mb-1">
         {t(breadcrumbKey)}
       </TypographyLabel>
       <TypographyH1 variant="section" className="mb-2">

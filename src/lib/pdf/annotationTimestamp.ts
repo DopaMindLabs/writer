@@ -3,8 +3,8 @@ const sameCalendarDay = (a: Date, b: Date): boolean => a.toDateString() === b.to
 /**
  * Formats an annotation's creation time for the highlights panel, relative to
  * `now`: same day → the time (`14:04`), the previous calendar day → the literal
- * `YESTERDAY`, older → a short date (`24 OCT`). The result is upper-cased, with
- * ` · NOTE` appended when the annotation carries a note.
+ * `Yesterday`, older → a short date (`24 Oct`). ` · note` is appended when the
+ * annotation carries a note.
  */
 export const formatAnnotationTimestamp = (
   createdAt: number,
@@ -24,6 +24,5 @@ export const formatAnnotationTimestamp = (
     base = created.toLocaleDateString('en-GB', { month: 'short', day: 'numeric' });
   }
 
-  const label = base.toUpperCase();
-  return hasNote ? `${label} · NOTE` : label;
+  return hasNote ? `${base} · note` : base;
 };

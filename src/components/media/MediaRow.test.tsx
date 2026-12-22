@@ -39,8 +39,8 @@ describe('MediaRow', () => {
     expect(screen.getByTestId('media-row-highlights')).toHaveTextContent(
       '3 highlights',
     );
-    expect(row).toHaveTextContent('24 OCT');
-    expect(screen.getByText('24 OCT')).toHaveClass('text-ink-2');
+    expect(row).toHaveTextContent('24 Oct');
+    expect(screen.getByText('24 Oct')).toHaveClass('text-ink-2');
     expect(screen.getByText('thesis.pdf').parentElement).toHaveClass('min-w-0', 'flex-1', 'basis-40');
   });
 

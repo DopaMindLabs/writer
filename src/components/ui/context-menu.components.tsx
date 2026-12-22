@@ -66,7 +66,7 @@ export const ContextMenuLabel = forwardRef<
 >(({ className, ...props }, ref) => (
   <ContextMenuPrimitiveLabel
     ref={ref}
-    className={cn(eyebrowRecipe({ size: 10, tone: 'ink3' }), 'px-2 py-1', className)}
+    className={cn(eyebrowRecipe(), 'px-2 py-1', className)}
     {...props}
   />
 ));

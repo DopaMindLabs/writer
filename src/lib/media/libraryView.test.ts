@@ -85,8 +85,8 @@ describe('groupMediaByRecency', () => {
     expect(groups[0].items.map((m) => m.id)).toEqual(['today']);
     expect(groups[1].items.map((m) => m.id)).toEqual(['week']);
     // This year omits the year; an older year keeps it.
-    expect(groups[2].monthLabel).toBe('AUGUST');
-    expect(groups[3].monthLabel).toBe('DECEMBER 2023');
+    expect(groups[2].monthLabel).toBe('August');
+    expect(groups[3].monthLabel).toBe('December 2023');
   });
 
   it('collects same-month items into one group in order', () => {

@@ -26,7 +26,7 @@ const ShortcutsList = () => {
   const { t } = useTranslation('help');
   return (
     <div className="py-2">
-      <Eyebrow tone="ink4" className="mb-2">
+      <Eyebrow className="mb-2">
         {t('palette.shortcutsHeading')}
       </Eyebrow>
       <ul className="space-y-1.5">
@@ -38,7 +38,7 @@ const ShortcutsList = () => {
             <span>{t(s.labelKey)}</span>
             <Kbd
               keys={s.keys}
-              className="rounded-sm border border-rule bg-paper-2 px-1.5 py-0.5 text-[11px] text-ink-3"
+              className="rounded-sm border border-rule bg-paper-2 px-1.5 py-0.5 text-[12px] text-ink-3"
             />
           </li>
         ))}
@@ -121,7 +121,7 @@ export const HelpPalette = () => {
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             {t('openCenter')}
           </Link>
-          <Eyebrow asChild tone="ink4">
+          <Eyebrow asChild>
             <span>{t('palette.hint')}</span>
           </Eyebrow>
         </div>

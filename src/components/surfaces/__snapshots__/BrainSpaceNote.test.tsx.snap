@@ -8,12 +8,12 @@ exports[`BrainSpaceNote > snapshot > should match the snapshot across all varian
     style="left: 24px; top: 24px; width: 184px; min-height: 80px;"
   >
     <div
-      class="font-mono tracking-[0.11em] text-[10px] text-ink-4 flex items-center gap-1.5"
+      class="font-sans text-[12px] leading-none text-ink-3 flex items-center gap-1.5"
     >
       <span
         data-testid="brain-note-n1-kind"
       >
-        thought
+        Thought
       </span>
       <span
         class="flex-1"
@@ -69,7 +69,7 @@ exports[`BrainSpaceNote > snapshot > should match the snapshot across all varian
       <span
         data-testid="brain-note-n1-day-chip"
       >
-        mon
+        Mon
       </span>
       <button
         aria-label="Open details"

@@ -38,14 +38,17 @@ const STATUS_ROLES = ['warning', 'danger', 'success', 'info'] as const;
 interface ThemeCase {
   selector: string;
   paper: string;
+  /** Floor for non-text marks: icons, borders, carets. */
   min: number;
+  /** Floor for status text. */
+  minText: number;
 }
 
 const THEMES: ThemeCase[] = [
-  { selector: ':root', paper: '--paper', min: 3 },
-  { selector: "[data-theme='dark']", paper: '--paper', min: 3 },
-  { selector: "[data-theme='hc-light']", paper: '--paper', min: 7 },
-  { selector: "[data-theme='hc-dark']", paper: '--paper', min: 7 },
+  { selector: ':root', paper: '--paper', min: 3, minText: 4.5 },
+  { selector: "[data-theme='dark']", paper: '--paper', min: 3, minText: 4.5 },
+  { selector: "[data-theme='hc-light']", paper: '--paper', min: 7, minText: 7 },
+  { selector: "[data-theme='hc-dark']", paper: '--paper', min: 7, minText: 7 },
 ];
 
 const paperFor = (vars: Record<string, string>): string =>
@@ -57,15 +60,21 @@ describe('status palette contrast policy', () => {
     const paper = paperFor(vars);
     for (const role of STATUS_ROLES) {
       const fg = vars[`--${role}`];
+      const base = vars[`--${role}-base`];
       const tint = vars[`--${role}-bg`];
 
-      it(`${theme.selector} ${role} text meets ${theme.min}:1 on paper`, () => {
-        expect(contrast(fg, paper)).toBeGreaterThanOrEqual(theme.min);
+      it(`${theme.selector} ${role} text meets ${theme.minText}:1 on paper`, () => {
+        expect(contrast(fg, paper)).toBeGreaterThanOrEqual(theme.minText);
+      });
+
+      it(`${theme.selector} ${role} icon meets ${theme.min}:1 on paper and tint`, () => {
+        expect(contrast(base, paper)).toBeGreaterThanOrEqual(theme.min);
+        expect(contrast(base, tint)).toBeGreaterThanOrEqual(theme.min);
       });
 
       if (tint) {
-        it(`${theme.selector} ${role} text meets ${theme.min}:1 on its tint`, () => {
-          expect(contrast(fg, tint)).toBeGreaterThanOrEqual(theme.min);
+        it(`${theme.selector} ${role} text meets ${theme.minText}:1 on its tint`, () => {
+          expect(contrast(fg, tint)).toBeGreaterThanOrEqual(theme.minText);
         });
       }
     }

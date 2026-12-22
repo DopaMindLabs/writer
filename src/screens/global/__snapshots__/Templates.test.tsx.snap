@@ -10,7 +10,7 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
       class="flex items-center justify-between border-b border-rule px-4 py-3 md:px-12 md:py-5"
     >
       <a
-        class="font-mono tracking-[0.11em] text-[10px] text-ink-3 inline-flex items-center gap-1.5 hover:text-ink"
+        class="font-sans text-[12px] leading-none text-ink-3 inline-flex items-center gap-1.5 hover:text-ink"
         data-discover="true"
         data-testid="templates-back"
         href="/"
@@ -35,12 +35,12 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
             d="M19 12H5"
           />
         </svg>
-        back
+        Back
       </a>
       <div
-        class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+        class="font-sans text-[12px] leading-none text-ink-3"
       >
-        new space
+        New space
       </div>
     </header>
     <form
@@ -53,9 +53,9 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
       >
         <div>
           <div
-            class="font-mono tracking-[0.11em] text-[10px] text-ink-3 mb-2"
+            class="font-sans text-[12px] leading-none text-ink-3 mb-2"
           >
-            01 — A Kind of Room
+            01 — A kind of room
           </div>
           <h1
             class="font-serif tracking-tight text-ink text-3xl leading-[1.05] md:text-5xl"
@@ -84,7 +84,7 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
             type="button"
           >
             <span
-              class="font-mono text-[12px] text-ink-3"
+              class="font-sans text-[12px] text-ink-3"
             >
               01
             </span>
@@ -96,9 +96,9 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
               >
                 Technical · Scientific report
                 <span
-                  class="ml-2 inline-block rounded-sm border border-rule px-1 py-0.5 align-middle font-mono text-[9px] tracking-wider text-ink-3"
+                  class="ml-2 inline-block rounded-sm border border-rule px-1 py-0.5 align-middle font-sans text-[12px] text-ink-3"
                 >
-                  early
+                  Early
                 </span>
               </span>
               <span
@@ -132,7 +132,7 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
             type="button"
           >
             <span
-              class="font-mono text-[12px] text-ink-3"
+              class="font-sans text-[12px] text-ink-3"
             >
               02
             </span>
@@ -144,15 +144,15 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
               >
                 Thesis · research
                 <span
-                  class="ml-2 inline-block rounded-sm border border-rule px-1 py-0.5 align-middle font-mono text-[9px] tracking-wider text-ink-3"
+                  class="ml-2 inline-block rounded-sm border border-rule px-1 py-0.5 align-middle font-sans text-[12px] text-ink-3"
                 >
-                  early
+                  Early
                 </span>
               </span>
               <span
                 class="mt-1 font-serif text-[13px] italic text-ink-3"
               >
-                long-form academic
+                Long-form academic
               </span>
             </span>
             <span
@@ -176,7 +176,7 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
             type="button"
           >
             <span
-              class="font-mono text-[12px] text-ink-3"
+              class="font-sans text-[12px] text-ink-3"
             >
               03
             </span>
@@ -188,15 +188,15 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
               >
                 Fictional writing
                 <span
-                  class="ml-2 inline-block rounded-sm border border-rule px-1 py-0.5 align-middle font-mono text-[9px] tracking-wider text-ink-3"
+                  class="ml-2 inline-block rounded-sm border border-rule px-1 py-0.5 align-middle font-sans text-[12px] text-ink-3"
                 >
-                  early
+                  Early
                 </span>
               </span>
               <span
                 class="mt-1 font-serif text-[13px] italic text-ink-3"
               >
-                novel · short story · script
+                Novel · short story · script
               </span>
             </span>
             <span
@@ -220,7 +220,7 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
             type="button"
           >
             <span
-              class="font-mono text-[12px] text-ink-3"
+              class="font-sans text-[12px] text-ink-3"
             >
               04
             </span>
@@ -232,15 +232,15 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
               >
                 Serial
                 <span
-                  class="ml-2 inline-block rounded-sm border border-rule px-1 py-0.5 align-middle font-mono text-[9px] tracking-wider text-ink-3"
+                  class="ml-2 inline-block rounded-sm border border-rule px-1 py-0.5 align-middle font-sans text-[12px] text-ink-3"
                 >
-                  early
+                  Early
                 </span>
               </span>
               <span
                 class="mt-1 font-serif text-[13px] italic text-ink-3"
               >
-                recurring essays · newsletter
+                Recurring essays · newsletter
               </span>
             </span>
             <span
@@ -264,7 +264,7 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
             type="button"
           >
             <span
-              class="font-mono text-[12px] text-ink-3"
+              class="font-sans text-[12px] text-ink-3"
             >
               05
             </span>
@@ -276,15 +276,15 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
               >
                 Journal
                 <span
-                  class="ml-2 inline-block rounded-sm border border-rule px-1 py-0.5 align-middle font-mono text-[9px] tracking-wider text-ink-3"
+                  class="ml-2 inline-block rounded-sm border border-rule px-1 py-0.5 align-middle font-sans text-[12px] text-ink-3"
                 >
-                  early
+                  Early
                 </span>
               </span>
               <span
                 class="mt-1 font-serif text-[13px] italic text-ink-3"
               >
-                daily, low-stakes
+                Daily, low-stakes
               </span>
             </span>
             <span
@@ -308,7 +308,7 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
             type="button"
           >
             <span
-              class="font-mono text-[12px] text-ink-3"
+              class="font-sans text-[12px] text-ink-3"
             >
               06
             </span>
@@ -320,15 +320,15 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
               >
                 Blank
                 <span
-                  class="ml-2 inline-block rounded-sm border border-rule px-1 py-0.5 align-middle font-mono text-[9px] tracking-wider text-ink-3"
+                  class="ml-2 inline-block rounded-sm border border-rule px-1 py-0.5 align-middle font-sans text-[12px] text-ink-3"
                 >
-                  early
+                  Early
                 </span>
               </span>
               <span
                 class="mt-1 font-serif text-[13px] italic text-ink-3"
               >
-                start from nothing
+                Start from nothing
               </span>
             </span>
             <span
@@ -358,7 +358,7 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
           >
             <div>
               <label
-                class="text-ink-3 font-normal font-mono tracking-[0.11em] text-[10px] block"
+                class="text-ink-3 font-normal font-sans text-[12px] leading-none block"
                 for="space-name"
               >
                 Name
@@ -373,13 +373,13 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
             </div>
             <div>
               <label
-                class="text-ink-3 font-normal font-mono tracking-[0.11em] text-[10px] block"
+                class="text-ink-3 font-normal font-sans text-[12px] leading-none block"
                 for="space-tag"
               >
                 Tag
               </label>
               <input
-                class="block w-full bg-transparent text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 border-rule focus:border-ink mt-1 h-9 py-0 text-center font-mono text-[16px] leading-none tracking-widest md:h-10 md:text-[18px]"
+                class="block w-full bg-transparent text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 border-rule focus:border-ink mt-1 h-9 py-0 text-center font-sans text-[16px] leading-none md:h-10 md:text-[18px]"
                 data-testid="templates-tag-input"
                 id="space-tag"
                 maxlength="3"
@@ -406,14 +406,14 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
                 />
               </div>
               <span
-                class="font-mono tracking-[0.11em] text-[11px] text-ink-3"
+                class="font-sans text-[12px] leading-none text-ink-3"
               >
-                cloud sync —
+                Cloud sync —
                  
                 <span
                   class="italic text-ink-4"
                 >
-                  off, local
+                  Off, local
                 </span>
               </span>
             </div>
@@ -422,7 +422,7 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
               data-testid="templates-submit"
               type="submit"
             >
-              enter Technical · Scientific report →
+              Enter Technical · Scientific report →
             </button>
           </div>
         </div>

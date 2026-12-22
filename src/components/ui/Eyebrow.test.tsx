@@ -2,12 +2,12 @@ import { render, screen } from '@/test/test-utils';
 import { Eyebrow } from './Eyebrow';
 
 describe('Eyebrow', () => {
-  it('renders size and tone combinations', () => {
+  it('renders each tone', () => {
     const { container } = render(
       <div>
         <Eyebrow>filed · serial fiction</Eyebrow>
-        <Eyebrow size={9}>ch. 7 of 14</Eyebrow>
-        <Eyebrow size={11} tone="ink2">
+        <Eyebrow>ch. 7 of 14</Eyebrow>
+        <Eyebrow tone="ink2">
           micro-meta
         </Eyebrow>
         <Eyebrow tone="ink4">faint count</Eyebrow>
@@ -23,7 +23,7 @@ describe('Eyebrow', () => {
       </div>,
     );
     const label = screen.getByText('owned by the parent');
-    expect(label).toHaveClass('font-mono');
+    expect(label).toHaveClass('font-sans');
     expect(label.className).not.toMatch(/\btext-ink(-[234])?\b/);
   });
 
@@ -37,7 +37,7 @@ describe('Eyebrow', () => {
       <table>
         <thead>
           <tr>
-            <Eyebrow asChild size={9} tone="ink3">
+            <Eyebrow asChild tone="ink3">
               <th>when</th>
             </Eyebrow>
           </tr>
@@ -46,6 +46,6 @@ describe('Eyebrow', () => {
     );
     const cell = screen.getByText('when');
     expect(cell.tagName).toBe('TH');
-    expect(cell).toHaveClass('font-mono', 'text-[9px]', 'text-ink-3');
+    expect(cell).toHaveClass('font-sans', 'text-[12px]', 'text-ink-3');
   });
 });

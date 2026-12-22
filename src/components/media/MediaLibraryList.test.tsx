@@ -27,7 +27,7 @@ const item = (id: string): MediaItem => ({
 describe('MediaLibraryList', () => {
   it('renders a labelled group header only when the section has a label', () => {
     const sections: MediaSection[] = [
-      { key: 'g', label: 'ADDED TODAY', items: [item('a')] },
+      { key: 'g', label: 'Added today', items: [item('a')] },
       { key: 'flat', label: null, items: [item('b')] },
     ];
     renderWithProviders(
@@ -35,7 +35,7 @@ describe('MediaLibraryList', () => {
     );
     const headers = screen.getAllByTestId('media-library-group');
     expect(headers).toHaveLength(1);
-    expect(headers[0]).toHaveTextContent('ADDED TODAY');
+    expect(headers[0]).toHaveTextContent('Added today');
     expect(screen.getByTestId('media-row-a')).toBeInTheDocument();
     expect(screen.getByTestId('media-row-b')).toBeInTheDocument();
   });

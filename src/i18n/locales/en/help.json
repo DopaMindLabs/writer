@@ -37,15 +37,15 @@
     "focus": "Toggle focus mode"
   },
   "categories": {
-    "getting-started": "Getting Started",
-    "writing": "Writing & Editing",
+    "getting-started": "Getting started",
+    "writing": "Writing & editing",
     "organizing": "Organising",
-    "views": "Views & Modes",
-    "research": "Research & Citations",
+    "views": "Views & modes",
+    "research": "Research & citations",
     "brainspace": "BrainSpace",
-    "annotations": "Annotations & Highlights",
-    "customization": "Customisation & Settings",
-    "data": "Your Data",
+    "annotations": "Annotations & highlights",
+    "customization": "Customisation & settings",
+    "data": "Your data",
     "mobile": "Mobile"
   }
 }

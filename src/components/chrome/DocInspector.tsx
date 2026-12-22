@@ -74,7 +74,7 @@ const DocInspectorTabs = ({
             onClick={() => { setSection(id); }}
             aria-current={on ? 'page' : undefined}
             className={cn(
-              'flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors',
+              'flex-1 border-b-2 px-1.5 py-2 text-center font-sans text-[12px] transition-colors',
               on
                 ? 'border-ink text-ink'
                 : 'border-transparent text-ink-3 hover:text-ink-2',
@@ -115,7 +115,7 @@ export const DocInspector = ({
       <div className="flex items-center gap-2 border-b border-rule px-4 py-3">
         <span
           data-testid="doc-inspector-name"
-          className={cn(eyebrowRecipe({ size: 9 }), 'flex-1 truncate')}
+          className={cn(eyebrowRecipe(), 'flex-1 truncate')}
         >
           {docName || '—'}
         </span>
@@ -162,7 +162,7 @@ const OutlineRow = ({ entry }: { entry: OutlineEntry }) => (
     data-level={entry.level}
     className={cn('flex items-baseline gap-2 py-1.5', outlineIndent(entry.level))}
   >
-    <span className="w-5 shrink-0 font-mono text-[8px] tracking-wider text-ink-4">
+    <span className="w-5 shrink-0 font-sans text-[12px] text-ink-3">
       {`H${String(entry.level)}`}
     </span>
     <span className="flex-1 font-serif text-[13px] text-ink-2">{entry.text}</span>
@@ -179,7 +179,7 @@ const OutlinePane = ({ docId }: { docId: string }) => {
   );
   return (
     <div className="px-4 py-3.5">
-      <Eyebrow size={9} tone="ink4" className="mb-2">
+      <Eyebrow className="mb-2">
         {t('inspector.outline.title')} ·{' '}
         {t('inspector.outline.sectionSummary', { count: entries.length })}
       </Eyebrow>
@@ -439,7 +439,7 @@ const InfoPane = ({ docId, readOnly }: { docId: string; readOnly: boolean }) => 
 
   return (
     <div data-testid="doc-inspector-info" className="px-4 py-3.5">
-      <Eyebrow size={9} tone="ink4" className="mb-2.5">
+      <Eyebrow className="mb-2.5">
         {t('inspector.info.title')}
       </Eyebrow>
       <MetaRow
@@ -479,7 +479,7 @@ const HistoryPane = ({ docId }: { docId: string }) => {
   return (
     <div className="px-4 py-3.5">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <Eyebrow size={9} tone="ink4">
+        <Eyebrow>
           {t('inspector.history.title')} · {revisions.length}
         </Eyebrow>
         <Button
@@ -518,7 +518,7 @@ const ActionsPane = () => {
 
   return (
     <div className="py-2">
-      <Eyebrow size={9} tone="ink4" className="px-4 pb-1 pt-2">
+      <Eyebrow className="px-4 pb-1 pt-2">
         {t('inspector.actions.label')}
       </Eyebrow>
       <ComingSoon overlay hint={t('inspector.expand')}>
@@ -546,7 +546,7 @@ const ActionItem = ({ text, keys, badge }: ActionItemProps) => (
   <div className="flex items-center gap-2 px-4 py-1.5 text-[13px] text-ink-2 hover:bg-paper hover:text-ink">
     <span className="flex-1">{text}</span>
     {badge && (
-      <Eyebrow asChild size={9} tone="ink3">
+      <Eyebrow asChild tone="ink3">
         <span>{badge}</span>
       </Eyebrow>
     )}
@@ -627,7 +627,7 @@ const RevisionRow = ({
         </div>
       </div>
       {isNewest && (
-        <Eyebrow asChild size={9} tone="paper">
+        <Eyebrow asChild tone="paper">
           <span className="bg-ink px-1.5 py-px">
             {t('inspector.history.now')}
           </span>

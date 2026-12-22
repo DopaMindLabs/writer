@@ -73,7 +73,6 @@ export const PdfReaderRail = ({
               <Icon icon={glyph.icon} size="sm" />
               {glyph.key === 'highlights' && annotations.length > 0 && (
                 <Eyebrow
-                  size={9}
                   tone={active ? 'paper' : 'ink3'}
                   data-testid="pdf-rail-highlights-count"
                   className="absolute right-0.5 top-0.5"

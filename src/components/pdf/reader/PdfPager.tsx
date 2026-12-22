@@ -11,7 +11,7 @@ interface PdfPagerProps {
 }
 
 /**
- * The quiet page pager: a mono `n / m` readout flanked by prev/next, centred at
+ * The quiet page pager: a caption `n / m` readout flanked by prev/next, centred at
  * the bottom of the (relatively positioned) viewer container. Replaces the
  * standing toolbar's page controls — no zoom, no chrome; navigation only. `z-10`
  * keeps it above pdf.js's text layer (`z-index: 2`), which spans the whole page

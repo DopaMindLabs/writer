@@ -18,7 +18,7 @@ export const NotebookPageControls = ({
   return (
     <div className="flex items-center gap-2">
       <Button kind="secondary" size="sm" aria-label={t('notebook.previousPage')} disabled={pageNumber <= 1} onClick={onPrevious}>←</Button>
-      <span className="font-mono text-[10px] text-ink-3">{t('notebook.pagePosition', { current: pageNumber, total: totalPages })}</span>
+      <span className="font-sans text-[12px] text-ink-3">{t('notebook.pagePosition', { current: pageNumber, total: totalPages })}</span>
       <Button kind="secondary" size="sm" aria-label={t('notebook.nextPage')} disabled={pageNumber >= totalPages} onClick={onNext}>→</Button>
     </div>
   );

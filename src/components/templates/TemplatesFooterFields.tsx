@@ -53,7 +53,7 @@ export const TemplatesFooterFields = ({
           maxLength={3}
           value={tag}
           onChange={(e) => { onTagChange(e.target.value.toUpperCase()); }}
-          className="mt-1 h-9 py-0 text-center font-mono text-[16px] leading-none tracking-widest md:h-10 md:text-[18px]"
+          className="mt-1 h-9 py-0 text-center font-sans text-[16px] leading-none md:h-10 md:text-[18px]"
         />
       </div>
     </div>

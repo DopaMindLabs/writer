@@ -9,10 +9,10 @@ const meta = {
   component: SelectionStripNoteEditor,
   args: {
     colorSwatchClassName: 'bg-hl-yellow',
-    eyebrow: 'P.12 · HIGHLIGHT + NOTE',
+    eyebrow: 'P. 12 · Highlight + note',
     placeholder: 'Add a note…',
-    cancelHint: 'ESC CANCELS',
-    saveHint: '↵ SAVE',
+    cancelHint: 'Esc cancels',
+    saveHint: '↵ Save',
     onSave: noop,
     onCancel: noop,
   },

@@ -147,7 +147,7 @@ const RevisionListItem = ({
             {formatRevisionAge(revision.createdAt, t)}
           </span>
           {isNewest && (
-            <Eyebrow asChild size={9} tone="paper">
+            <Eyebrow asChild tone="paper">
               <span className="bg-ink px-1">{t('inspector.history.now')}</span>
             </Eyebrow>
           )}
@@ -242,11 +242,11 @@ const DiffToolbar = ({ diffMode, setDiffMode }: DiffToolbarProps) => {
   const { t } = useTranslation('chrome');
   return (
     <div className="flex items-center justify-between gap-3 border-b border-rule px-4 py-2.5">
-      <Eyebrow size={9} tone="ink3">
+      <Eyebrow tone="ink3">
         {t('versionModal.compareWith')}
       </Eyebrow>
       <div className="flex items-center gap-2">
-        <Eyebrow size={9} tone="ink4">
+        <Eyebrow>
           {t('versionModal.inline')}
         </Eyebrow>
         <PillToggle
@@ -257,7 +257,7 @@ const DiffToolbar = ({ diffMode, setDiffMode }: DiffToolbarProps) => {
           label={t('versionModal.diffModeLabel')}
           data-testid="diff-mode-toggle"
         />
-        <Eyebrow size={9} tone="ink4">
+        <Eyebrow>
           {t('versionModal.sideBySide')}
         </Eyebrow>
       </div>

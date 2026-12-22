@@ -18,7 +18,7 @@ import { routes } from '@/lib/routes';
 export const HomeDeviceSyncLink = () => {
   const { t } = useTranslation('screens');
   return (
-    <TypographyLabel asChild variant="wide">
+    <TypographyLabel asChild>
       <Link
         to={routes.settings('deviceSync')}
         data-testid="home-device-sync"

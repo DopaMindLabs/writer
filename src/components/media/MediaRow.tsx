@@ -19,13 +19,11 @@ interface MediaRowProps {
 const FRESH_MS = 3_600_000;
 
 const formatAdded = (createdAt: number): string =>
-  new Date(createdAt)
-    .toLocaleDateString('en-GB', { month: 'short', day: 'numeric' })
-    .toUpperCase();
+  new Date(createdAt).toLocaleDateString('en-GB', { month: 'short', day: 'numeric' });
 
 /**
  * One library row, laid out as a scannable table line: a page glyph, the serif
- * title, then fixed-width mono columns for pages, size, highlight count and the
+ * title, then fixed-width caption columns for pages, size, highlight count and the
  * added date. The whole row opens the reader (a stretched overlay button), with
  * a hover-revealed ⋮ menu above it for Open and Delete.
  */

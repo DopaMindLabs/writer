@@ -13,7 +13,7 @@ export const MobileTab = ({ item, active }: { item: TabItem; active: boolean }) 
   const inner = (
     <>
       <item.Icon className="h-4 w-4" aria-hidden />
-      <Eyebrow asChild size={9} tone="inherit">
+      <Eyebrow asChild tone="inherit">
         <span>{t(`mobileTabs.${item.key}`)}</span>
       </Eyebrow>
     </>

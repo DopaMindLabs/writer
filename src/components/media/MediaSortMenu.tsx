@@ -20,7 +20,7 @@ const OPTIONS: { value: MediaSort; labelKey: string }[] = [
   { value: 'pages', labelKey: 'mediaLibrary.list.sortPages' },
 ];
 
-/** The sort dropdown: a mono `SORT: {value} ▾` trigger over the three orders. */
+/** The sort dropdown: a caption `Sort: {value} ▾` trigger over the three orders. */
 export const MediaSortMenu = ({ value, onChange }: MediaSortMenuProps) => {
   const { t } = useTranslation('screens');
   const current = OPTIONS.find((option) => option.value === value) ?? OPTIONS[0];

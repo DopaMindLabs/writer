@@ -26,7 +26,7 @@ export const HelpResultList = ({ results, onNavigate }: HelpResultListProps) => 
               <span className="text-[15px] font-medium text-ink">
                 {result.title}
               </span>
-              <Eyebrow asChild tone="ink4">
+              <Eyebrow asChild>
                 <span className="shrink-0">
                   {t(`categories.${result.category}`)}
                 </span>
@@ -67,7 +67,7 @@ export const HelpSearch = () => {
         <div className="mt-4">
           {results.length > 0 ? (
             <>
-              <Eyebrow asChild tone="ink4">
+              <Eyebrow asChild>
                 <p className="mb-1">
                   {t('resultsCount', { count: results.length })}
                 </p>

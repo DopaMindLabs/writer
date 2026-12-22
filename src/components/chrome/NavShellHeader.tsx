@@ -30,7 +30,7 @@ export const NavShellHeader = ({
         <div className="truncate font-serif text-[20px] font-medium leading-none -tracking-[0.01em] text-ink">
           {title}
         </div>
-        <Eyebrow size={9} className="mt-1">
+        <Eyebrow className="mt-1">
           {subtitle}
         </Eyebrow>
       </div>

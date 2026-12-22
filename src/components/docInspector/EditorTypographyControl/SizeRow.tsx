@@ -14,7 +14,7 @@ export const SizeRow = ({ doc, globalSize, onSelect }: SizeRowProps) => {
   const active = doc.editorSize ?? globalSize;
   return (
     <div className="border-b border-rule/60 py-2">
-      <div className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-ink-3">
+      <div className="mb-1.5 font-sans text-[12px] text-ink-3">
         {t('inspector.typography.sizeLabel')}
       </div>
       <div

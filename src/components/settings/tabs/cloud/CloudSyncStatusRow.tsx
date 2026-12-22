@@ -44,7 +44,7 @@ export const CloudSyncStatusRow = ({ phase, message }: CloudSyncStatusRowProps) 
       <span className="text-[14px] font-medium text-ink">
         {t('settings.cloud.status.label')}
       </span>
-      <StatusGlyph kind={kind} mono={false}>
+      <StatusGlyph kind={kind} size="label">
         {phase === SyncPhase.Error && message ? `${label}: ${message}` : label}
       </StatusGlyph>
     </div>

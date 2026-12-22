@@ -73,7 +73,7 @@ const AllFeaturesLink = () => {
       </span>
       <span
         aria-hidden
-        className="shrink-0 font-mono text-[12px] text-ink-3 group-hover:text-ink"
+        className="shrink-0 font-sans text-[12px] text-ink-3 group-hover:text-ink"
       >
         →
       </span>

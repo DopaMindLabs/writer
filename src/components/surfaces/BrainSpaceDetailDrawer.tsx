@@ -95,10 +95,10 @@ const ConnectionRow = ({
         disabled={!note}
         className="flex min-w-0 flex-1 items-center gap-2 text-left font-serif text-[13px] text-ink hover:underline disabled:cursor-not-allowed disabled:text-ink-4"
       >
-        <span className="font-mono text-[11px] text-ink-3">{arrow}</span>
+        <span className="font-sans text-[12px] text-ink-3">{arrow}</span>
         <span className="min-w-0 truncate">{label}</span>
         {note && (
-          <Eyebrow asChild size={9} tone="ink4">
+          <Eyebrow asChild>
             <span>{NOTE_KIND_LABEL[note.kind]}</span>
           </Eyebrow>
         )}
@@ -166,7 +166,7 @@ const LinkedDocSection = ({
             data-testid="brain-detail-drawer-open"
             kind="secondary"
             onClick={onOpenDoc}
-            className="gap-1.5 border-ink px-3 py-2 font-mono text-[10px] tracking-wider"
+            className="gap-1.5 border-ink px-3 py-2 font-sans text-[12px]"
           >
             <ExternalLink className="h-3 w-3" />
             {t('brainSpace.drawer.openDoc')}
@@ -195,7 +195,7 @@ const ConnectionsSection = ({
   const { t } = useTranslation('screens');
   return (
   <section>
-    <TypographyLabel asChild variant="wide" className="mb-2">
+    <TypographyLabel asChild className="mb-2">
       <h3 data-testid="brain-detail-drawer-connections-heading">
         {t('brainSpace.drawer.connectionsHeading', { count: incoming.length + outgoing.length })}
       </h3>
@@ -203,7 +203,7 @@ const ConnectionsSection = ({
     {incoming.length + outgoing.length === 0 ? (
       <p
         data-testid="brain-detail-drawer-connections-empty"
-        className="font-mono text-[11px] text-ink-4"
+        className="font-sans text-[12px] text-ink-3"
       >
         {t('brainSpace.drawer.connectionsEmpty')}
       </p>
@@ -268,7 +268,7 @@ const DrawerHeader = ({
   return (
     <header className="flex items-start justify-between border-b border-rule p-4">
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <Eyebrow asChild tone="ink4">
+        <Eyebrow asChild>
           <span>{NOTE_KIND_LABEL[note.kind]}</span>
         </Eyebrow>
         <TextField
@@ -355,7 +355,7 @@ const AttachmentsHeader = ({ count }: { count: number }) => {
       </Label>
       <span
         data-testid="brain-detail-drawer-attachments-count"
-        className="font-mono text-[10px] text-ink-4"
+        className="font-sans text-[12px] text-ink-3"
       >
         {count} / {MAX_NOTE_IMAGES}
       </span>
@@ -412,7 +412,7 @@ const AttachmentsUpload = ({ atLimit, onPick }: AttachmentsUploadProps) => {
             disabled={atLimit}
             onClick={open}
             data-testid="brain-detail-drawer-attachments-upload"
-            className="gap-1.5 px-3 py-1.5 font-mono text-[10px] tracking-wider"
+            className="gap-1.5 px-3 py-1.5 font-sans text-[12px]"
           >
             <Icon icon={ImagePlus} size="xs" />
             {t('brainSpace.drawer.addPicture')}
@@ -422,7 +422,7 @@ const AttachmentsUpload = ({ atLimit, onPick }: AttachmentsUploadProps) => {
       {atLimit && (
         <p
           data-testid="brain-detail-drawer-attachments-limit-hint"
-          className="mt-1.5 font-mono text-[10px] text-ink-4"
+          className="mt-1.5 font-sans text-[12px] text-ink-3"
         >
           {t('brainSpace.drawer.pictureLimitHint', { count: MAX_NOTE_IMAGES })}
         </p>
@@ -524,7 +524,7 @@ const DrawerDeleteFooter = ({ onDelete }: { onDelete: () => void }) => {
         kind="dangerous"
         size="sm"
         onClick={onDelete}
-        className="gap-1.5 border-0 px-3 py-1.5 font-mono text-[10px] tracking-wider"
+        className="gap-1.5 border-0 px-3 py-1.5 font-sans text-[12px]"
       >
         <Trash2 className="h-3 w-3" />
         {t('brainSpace.drawer.deleteNote')}

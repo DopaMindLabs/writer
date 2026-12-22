@@ -152,7 +152,7 @@ export const ImageLightbox = ({
             <div
               data-testid="image-lightbox-counter"
               aria-live="polite"
-              className="pt-1 text-center font-mono text-[10px] text-ink-4"
+              className="pt-1 text-center font-sans text-[12px] text-ink-3"
             >
               {index + 1} / {count}
             </div>

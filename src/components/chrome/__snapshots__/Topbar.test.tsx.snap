@@ -160,11 +160,11 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
       data-tour="tour-topbar-modes"
     >
       <nav
-        class="inline-flex items-center font-mono text-[11px] gap-1"
+        class="inline-flex items-center font-sans text-[12px] gap-1"
       >
         <a
           aria-current="page"
-          aria-label="write"
+          aria-label="Write"
           class="inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors text-ink"
           data-discover="true"
           data-state="closed"
@@ -192,7 +192,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
           </svg>
         </a>
         <a
-          aria-label="read"
+          aria-label="Read"
           class="inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors text-ink-4 hover:bg-paper-2 hover:text-ink-2"
           data-discover="true"
           data-state="closed"
@@ -220,7 +220,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
           </svg>
         </a>
         <a
-          aria-label="split"
+          aria-label="Split"
           class="h-7 w-7 items-center justify-center rounded-md transition-colors text-ink-4 hover:bg-paper-2 hover:text-ink-2 hidden md:inline-flex"
           data-discover="true"
           data-state="closed"
@@ -252,7 +252,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
           </svg>
         </a>
         <a
-          aria-label="space"
+          aria-label="Space"
           class="inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors text-ink-4 hover:bg-paper-2 hover:text-ink-2"
           data-discover="true"
           data-state="closed"
@@ -433,35 +433,35 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
       data-tour="tour-topbar-modes"
     >
       <nav
-        class="inline-flex items-center font-mono text-[11px] gap-4"
+        class="inline-flex items-center font-sans text-[12px] gap-4"
       >
         <a
           class="pb-0.5 transition-colors border-b border-ink font-medium text-ink"
           data-discover="true"
           href="/s/s1/d/d1"
         >
-          write
+          Write
         </a>
         <a
           class="pb-0.5 transition-colors text-ink-4 hover:text-ink-2"
           data-discover="true"
           href="/s/s1/d/d1/read"
         >
-          read
+          Read
         </a>
         <a
           class="pb-0.5 transition-colors text-ink-4 hover:text-ink-2 hidden md:inline"
           data-discover="true"
           href="/s/s1/d/d1/split"
         >
-          split
+          Split
         </a>
         <a
           class="pb-0.5 transition-colors text-ink-4 hover:text-ink-2"
           data-discover="true"
           href="/s/s1/brain-space"
         >
-          space
+          Space
         </a>
       </nav>
     </div>

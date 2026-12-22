@@ -61,7 +61,7 @@ export const WriterNotebookLink = ({ notebook, pageCount, active }: WriterNotebo
         ) : (
           <Link to={routes.writerNotebook(notebook.spaceId, notebook.id)} data-testid={`sidebar-writer-notebook-${notebook.id}`} className="flex min-w-0 flex-1 items-center gap-2 py-1.5">
             <span className={cn('flex-1 truncate text-[13px]', active ? 'font-medium text-ink' : 'text-ink-2')}>{notebook.title}</span>
-            <span aria-label={t('sidebar.notebookPageCount', { count: pageCount })} className="inline-flex h-3 min-w-3 items-center justify-center font-mono text-[10px] text-ink-4">{pageCount > 0 ? pageCount : '◌'}</span>
+            <span aria-label={t('sidebar.notebookPageCount', { count: pageCount })} className="inline-flex h-3 min-w-3 items-center justify-center font-sans text-[12px] text-ink-3">{pageCount > 0 ? pageCount : '◌'}</span>
           </Link>
         )}
         <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>

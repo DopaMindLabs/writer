@@ -22,7 +22,7 @@ const SyncHistoryRow = ({ entry, showSpace, spaceNames }: SyncHistoryRowProps) =
   const { t } = useTranslation('screens');
   return (
     <tr data-testid={`sync-row-${entry.id}`} className="border-b border-rule">
-      <td className="py-2.5 font-mono text-[12px] text-ink">
+      <td className="py-2.5 font-sans text-[12px] text-ink">
         {formatRelativeTime(entry.when, t)}
       </td>
       {showSpace ? (
@@ -30,10 +30,10 @@ const SyncHistoryRow = ({ entry, showSpace, spaceNames }: SyncHistoryRowProps) =
           {spaceNames[entry.spaceId] ?? entry.spaceId}
         </td>
       ) : null}
-      <Eyebrow asChild size={10} tone="ink2">
+      <Eyebrow asChild tone="ink2">
         <td className="py-2.5">{t(`settings.sync.kind.${entry.kind}`)}</td>
       </Eyebrow>
-      <td className="py-2.5 text-right font-mono text-[12px] text-ink-2">
+      <td className="py-2.5 text-right font-sans text-[12px] text-ink-2">
         {entry.status === 'ok' ? formatBytes(entry.size) : '—'}
       </td>
       <td className="py-2.5 text-right">
@@ -41,7 +41,7 @@ const SyncHistoryRow = ({ entry, showSpace, spaceNames }: SyncHistoryRowProps) =
           {t(`settings.sync.status.${entry.status}`)}
         </StatusBadge>
         {entry.status === 'error' && entry.error ? (
-          <span className="ml-2 font-mono text-[10px] text-ink-3">
+          <span className="ml-2 font-sans text-[12px] text-ink-3">
             {entry.error}
           </span>
         ) : null}
@@ -70,7 +70,7 @@ export const SyncHistoryTable = ({
           className="mt-3 w-full border-collapse text-[13px]"
         >
           <thead>
-            <Eyebrow asChild size={9} tone="ink3">
+            <Eyebrow asChild tone="ink3">
               <tr className="border-b border-rule">
                 <th className="py-2 text-left font-normal">
                   {t('settings.sync.columns.when')}

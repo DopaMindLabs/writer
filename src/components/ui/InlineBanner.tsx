@@ -3,17 +3,17 @@ import { cva, type VariantProps } from '@/components/libs/variants';
 import { cn } from '@/lib/utils';
 import { X } from '@/components/libs/icons';
 import { Icon } from './icon';
-import { STATUS_ICON, type StatusKind } from './statusRole';
+import { STATUS_ICON, STATUS_ICON_TONE, type StatusKind } from './statusRole';
 
 const inlineBannerRecipe = cva(
   'flex items-start gap-3 border-l-[3px] px-4 py-3',
   {
     variants: {
       kind: {
-        error: 'border-danger bg-danger-bg text-danger',
-        warning: 'border-warning bg-warning-bg text-warning',
-        success: 'border-success bg-success-bg text-success',
-        info: 'border-info bg-info-bg text-info',
+        error: 'border-danger-base bg-danger-bg text-danger',
+        warning: 'border-warning-base bg-warning-bg text-warning',
+        success: 'border-success-base bg-success-bg text-success',
+        info: 'border-info-base bg-info-bg text-info',
       },
     },
     defaultVariants: { kind: 'info' },
@@ -52,7 +52,11 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
       className={cn(inlineBannerRecipe({ kind }), className)}
       {...props}
     >
-      <Icon icon={STATUS_ICON[kind]} size="sm" className="mt-0.5 shrink-0" />
+      <Icon
+        icon={STATUS_ICON[kind]}
+        size="sm"
+        className={cn('mt-0.5 shrink-0', STATUS_ICON_TONE[kind])}
+      />
       <div className="flex-1">
         {title ? (
           <p className="font-sans text-[13px] font-semibold text-ink">{title}</p>

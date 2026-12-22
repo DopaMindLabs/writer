@@ -10,7 +10,7 @@ const meta = {
       control: 'inline-radio',
       options: ['error', 'warning', 'success', 'info'],
     },
-    mono: { control: 'boolean' },
+    size: { control: 'inline-radio', options: ['caption', 'label'] },
   },
 } satisfies Meta<typeof StatusGlyph>;
 
@@ -21,6 +21,6 @@ export const Error: Story = { args: { kind: 'error', children: 'Failed' } };
 export const Warning: Story = { args: { kind: 'warning', children: 'Unsaved' } };
 export const Success: Story = { args: { kind: 'success', children: 'Saved' } };
 export const Info: Story = {};
-export const Sans: Story = {
-  args: { kind: 'success', mono: false, children: 'Following' },
+export const Label: Story = {
+  args: { kind: 'success', size: 'label', children: 'Following' },
 };

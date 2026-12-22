@@ -15,7 +15,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </div>
   </div>
   <div
-    class="font-mono tracking-[0.11em] text-[9px] text-ink-4 px-4 pb-1.5 pt-2.5"
+    class="font-sans text-[12px] leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
     data-testid="quick-settings-section-writing"
   >
     Writing
@@ -32,10 +32,10 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         Focus mode
       </div>
       <div
-        class="font-mono tracking-[0.11em] text-[9px] text-ink-4 mt-0.5"
+        class="font-sans text-[12px] leading-none text-ink-3 mt-0.5"
       >
         <kbd
-          class="font-mono text-[10px] tracking-wide text-ink-4"
+          class="font-sans text-[12px] text-ink-3"
         >
           Ctrl+\\
         </kbd>
@@ -90,7 +90,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </div>
   </div>
   <div
-    class="font-mono tracking-[0.11em] text-[9px] text-ink-4 px-4 pb-1.5 pt-2.5"
+    class="font-sans text-[12px] leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
     data-testid="quick-settings-section-settings"
   >
     Settings
@@ -105,13 +105,13 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
       href="/settings"
       type="button"
     >
-      universal settings →
+      Universal settings →
     </a>
     <span
       class="flex-1"
     />
     <kbd
-      class="font-mono text-[10px] tracking-wide text-ink-4"
+      class="font-sans text-[12px] text-ink-3"
     >
       Ctrl+,
     </kbd>
@@ -133,7 +133,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     />
   </div>
   <div
-    class="font-mono tracking-[0.11em] text-[9px] text-ink-4 px-4 pb-1.5 pt-2.5"
+    class="font-sans text-[12px] leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
     data-testid="quick-settings-section-appearance"
   >
     Appearance
@@ -211,7 +211,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         Reading width
       </div>
       <div
-        class="font-mono tracking-[0.11em] text-[9px] text-ink-4 mt-0.5"
+        class="font-sans text-[12px] leading-none text-ink-3 mt-0.5"
       >
         Per-doc measure
       </div>
@@ -250,7 +250,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </div>
   </div>
   <div
-    class="font-mono tracking-[0.11em] text-[9px] text-ink-4 px-4 pb-1.5 pt-2.5"
+    class="font-sans text-[12px] leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
     data-testid="quick-settings-section-help-tours"
   >
     Help tour
@@ -288,13 +288,13 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
       Welcome to LIpsum Writer
     </span>
     <span
-      class="shrink-0 font-mono text-[10px] tracking-wide text-ink-4"
+      class="shrink-0 font-sans text-[12px] text-ink-3"
     >
       <span
         data-testid="quick-settings-tour-welcome-kbd"
       >
         <kbd
-          class="font-mono text-[10px] tracking-wide text-ink-4"
+          class="font-sans text-[12px] text-ink-3"
         >
           Ctrl+?
         </kbd>
@@ -407,19 +407,19 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
       href="/help"
       type="button"
     >
-      help center →
+      Help Center →
     </a>
     <span
       class="flex-1"
     />
     <kbd
-      class="font-mono text-[10px] tracking-wide text-ink-4"
+      class="font-sans text-[12px] text-ink-3"
     >
       Ctrl+?
     </kbd>
   </div>
   <div
-    class="font-mono tracking-[0.11em] text-[9px] text-ink-4 px-4 pb-1.5 pt-2.5"
+    class="font-sans text-[12px] leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
     data-testid="quick-settings-section-more"
   >
     More

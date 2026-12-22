@@ -22,14 +22,14 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
             L
           </a>
           <span
-            class="mb-2.5 max-w-full cursor-help truncate rounded-sm border border-info bg-info-bg px-1 py-0.5 font-mono text-[8px] tracking-wider text-info"
+            class="mb-2.5 max-w-full cursor-help rounded-sm border border-info-base bg-info-bg px-1 py-0.5 text-center font-sans text-[12px] leading-tight text-info"
             data-state="closed"
             tabindex="0"
           >
             0.0.0-test
           </span>
           <a
-            class="relative flex h-9 w-9 items-center justify-center rounded-md font-mono text-[10px] font-medium tracking-wider transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
+            class="relative flex h-9 w-9 items-center justify-center rounded-md font-sans text-[12px] font-medium transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
             data-discover="true"
             data-state="closed"
             data-testid="space-rail-space-s3"
@@ -38,7 +38,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
             CCC
           </a>
           <a
-            class="relative flex h-9 w-9 items-center justify-center rounded-md font-mono text-[10px] font-medium tracking-wider transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
+            class="relative flex h-9 w-9 items-center justify-center rounded-md font-sans text-[12px] font-medium transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
             data-discover="true"
             data-state="closed"
             data-testid="space-rail-space-s2"
@@ -50,7 +50,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
             />
           </a>
           <a
-            class="relative flex h-9 w-9 items-center justify-center rounded-md font-mono text-[10px] font-medium tracking-wider transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
+            class="relative flex h-9 w-9 items-center justify-center rounded-md font-sans text-[12px] font-medium transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
             data-discover="true"
             data-state="closed"
             data-testid="space-rail-space-s1"
@@ -157,9 +157,9 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                 LIpsum Writer
               </div>
               <div
-                class="font-mono tracking-[0.11em] text-[9px] text-ink-3 mt-1"
+                class="font-sans text-[12px] leading-none text-ink-3 mt-1"
               >
-                Universal Settings
+                Universal settings
               </div>
             </div>
           </div>
@@ -215,7 +215,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                 class="mb-1.5 last:mb-0"
               >
                 <div
-                  class="font-mono tracking-[0.11em] text-[9px] text-ink-3 px-6 pb-1 pt-2.5"
+                  class="font-sans text-[12px] leading-none text-ink-3 px-6 pb-1 pt-2.5"
                   data-testid="settings-tabs-group-0"
                 >
                   Preferences
@@ -246,7 +246,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                 class="mb-1.5 last:mb-0"
               >
                 <div
-                  class="font-mono tracking-[0.11em] text-[9px] text-ink-3 px-6 pb-1 pt-2.5"
+                  class="font-sans text-[12px] leading-none text-ink-3 px-6 pb-1 pt-2.5"
                   data-testid="settings-tabs-group-1"
                 >
                   Data
@@ -300,14 +300,14 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
             L
           </a>
           <span
-            class="mb-2.5 max-w-full cursor-help truncate rounded-sm border border-info bg-info-bg px-1 py-0.5 font-mono text-[8px] tracking-wider text-info"
+            class="mb-2.5 max-w-full cursor-help rounded-sm border border-info-base bg-info-bg px-1 py-0.5 text-center font-sans text-[12px] leading-tight text-info"
             data-state="closed"
             tabindex="0"
           >
             0.0.0-test
           </span>
           <a
-            class="relative flex h-9 w-9 items-center justify-center rounded-md font-mono text-[10px] font-medium tracking-wider transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
+            class="relative flex h-9 w-9 items-center justify-center rounded-md font-sans text-[12px] font-medium transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
             data-discover="true"
             data-state="closed"
             data-testid="space-rail-space-s3"
@@ -316,7 +316,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
             CCC
           </a>
           <a
-            class="relative flex h-9 w-9 items-center justify-center rounded-md font-mono text-[10px] font-medium tracking-wider transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
+            class="relative flex h-9 w-9 items-center justify-center rounded-md font-sans text-[12px] font-medium transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
             data-discover="true"
             data-state="closed"
             data-testid="space-rail-space-s2"
@@ -328,7 +328,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
             />
           </a>
           <a
-            class="relative flex h-9 w-9 items-center justify-center rounded-md font-mono text-[10px] font-medium tracking-wider transition-colors bg-ink text-paper"
+            class="relative flex h-9 w-9 items-center justify-center rounded-md font-sans text-[12px] font-medium transition-colors bg-ink text-paper"
             data-discover="true"
             data-state="closed"
             data-testid="space-rail-space-s1"
@@ -419,7 +419,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
           >
             <a
               aria-label="Open TST — Test Space"
-              class="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-md bg-ink font-mono text-[10px] font-medium tracking-[0.04em] text-paper transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink hover:bg-ink-2"
+              class="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-md bg-ink font-sans text-[12px] font-medium text-paper transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink hover:bg-ink-2"
               data-discover="true"
               data-testid="nav-shell-home"
               href="/s/s1"
@@ -435,9 +435,9 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                 Test Space
               </div>
               <div
-                class="font-mono tracking-[0.11em] text-[9px] text-ink-3 mt-1"
+                class="font-sans text-[12px] leading-none text-ink-3 mt-1"
               >
-                Space Settings
+                Space settings
               </div>
             </div>
           </div>
@@ -493,7 +493,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                 class="mb-1.5 last:mb-0"
               >
                 <div
-                  class="font-mono tracking-[0.11em] text-[9px] text-ink-3 px-6 pb-1 pt-2.5"
+                  class="font-sans text-[12px] leading-none text-ink-3 px-6 pb-1 pt-2.5"
                   data-testid="settings-tabs-group-0"
                 >
                   Preferences
@@ -523,7 +523,7 @@ exports[`NavShell > snapshot > should match the snapshot across global and space
                 class="mb-1.5 last:mb-0"
               >
                 <div
-                  class="font-mono tracking-[0.11em] text-[9px] text-ink-3 px-6 pb-1 pt-2.5"
+                  class="font-sans text-[12px] leading-none text-ink-3 px-6 pb-1 pt-2.5"
                   data-testid="settings-tabs-group-1"
                 >
                   Data

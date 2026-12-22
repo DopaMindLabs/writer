@@ -99,7 +99,7 @@ export const SpaceSharingPlaceholder = () => {
             value={t('settings.space.sharing.linkPlaceholder')}
             width={320}
           />
-          <span className="font-sans text-[11px] text-ink-3">
+          <span className="font-sans text-[12px] text-ink-3">
             {t('settings.space.sharing.copy')}
           </span>
         </div>
@@ -146,12 +146,12 @@ export const SpaceMembersPlaceholder = () => {
               key={i}
               className="flex items-center gap-3 border-b border-rule/40 py-2"
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-paper-2 font-mono text-[11px] text-ink-2">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-paper-2 font-sans text-[12px] text-ink-2">
                 {name.charAt(0)}
               </div>
               <div className="min-w-0 flex-1">
                 <div className="font-serif text-[13px] text-ink">{name}</div>
-                <div className="font-mono text-[10px] text-ink-3">{email}</div>
+                <div className="font-sans text-[12px] text-ink-3">{email}</div>
               </div>
               <Eyebrow asChild>
                 <span>{role}</span>

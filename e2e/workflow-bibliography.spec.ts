@@ -67,7 +67,7 @@ test.describe('Workflow: building a bibliography', () => {
     await test.step('Then a valid edit saves', async () => {
       const editor = page.locator('div[data-testid^="citation-edit-"]');
       await editor.getByLabel('Tag').fill('wfSmith2021v2');
-      await editor.getByRole('button', { name: /^save$/ }).click();
+      await editor.getByRole('button', { name: /^Save$/ }).click();
       await expect(page.getByRole('status')).toContainText(/Updated 1 citation/i);
       await expect(page.getByText('wfSmith2021v2').first()).toBeVisible();
     });
@@ -79,7 +79,7 @@ test.describe('Workflow: building a bibliography', () => {
       const bulkBar = page.getByRole('region', { name: /Bulk actions/i });
       await expect(bulkBar).toBeVisible();
       page.once('dialog', (d) => void d.accept());
-      await bulkBar.getByRole('button', { name: /^delete$/ }).click();
+      await bulkBar.getByRole('button', { name: /^Delete$/ }).click();
       await expect(page.getByRole('status')).toContainText(/Deleted 3 citations/i);
       await expect(page.getByText(/no citations yet/i)).toBeVisible();
     });

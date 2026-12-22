@@ -64,7 +64,7 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
         L
       </span>
       <span
-        class="ml-1 font-mono text-[11px] text-ink-3"
+        class="ml-1 font-sans text-[12px] text-ink-3"
       >
         40%
       </span>
@@ -146,16 +146,16 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
             class="flex-1"
           />
           <span
-            class="font-mono tracking-[0.11em] text-[9px] opacity-60"
+            class="font-sans text-[12px] leading-none opacity-60"
           >
             default
           </span>
         </div>
         <span
-          class="absolute right-2.5 top-2.5 px-1.5 font-mono text-[9px] tracking-wider"
+          class="absolute right-2.5 top-2.5 px-1.5 font-sans text-[12px]"
           style="background: rgb(17, 17, 17); color: rgb(255, 255, 255);"
         >
-          ON
+          On
         </span>
       </div>
       <div
@@ -187,7 +187,7 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
             class="flex-1"
           />
           <span
-            class="font-mono tracking-[0.11em] text-[9px] opacity-60"
+            class="font-sans text-[12px] leading-none opacity-60"
           >
             neutral
           </span>
@@ -222,7 +222,7 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
             class="flex-1"
           />
           <span
-            class="font-mono tracking-[0.11em] text-[9px] opacity-60"
+            class="font-sans text-[12px] leading-none opacity-60"
           >
             dark
           </span>
@@ -246,18 +246,18 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
           Bone
         </div>
         <div
-          class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+          class="font-sans text-[12px] leading-none text-ink-3"
         >
           #FAFAF6
         </div>
       </div>
       <span
-        class="font-sans text-[11px] text-ink-3"
+        class="font-sans text-[12px] text-ink-3"
       >
         rename
       </span>
       <span
-        class="font-sans text-[11px] text-ink-3"
+        class="font-sans text-[12px] text-ink-3"
       >
         tune
       </span>

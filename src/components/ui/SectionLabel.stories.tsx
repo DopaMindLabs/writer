@@ -6,7 +6,6 @@ const meta = {
   component: SectionLabel,
   args: { children: 'Appearance' },
   argTypes: {
-    size: { control: 'inline-radio', options: [9, 10] },
     tone: { control: 'inline-radio', options: ['ink3', 'ink4'] },
   },
 } satisfies Meta<typeof SectionLabel>;
@@ -16,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const GroupEyebrow: Story = {
-  args: { children: 'More', size: 9, tone: 'ink4' },
+  args: { children: 'More' },
 };
 
 export const InAGroup: Story = {

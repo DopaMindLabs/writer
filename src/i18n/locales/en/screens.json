@@ -17,8 +17,8 @@
     "releaseBody": "Before the release, make sure a local sync folder or backup is set up — data stored only in this browser may be lost.",
     "releaseCountdown_one": "{{count}} day remaining",
     "releaseCountdown_other": "{{count}} days remaining",
-    "syncOffChip": "sync/backups not enabled · data can be lost",
-    "syncOnChip": "folder sync on",
+    "syncOffChip": "Sync/backups not enabled · data can be lost",
+    "syncOnChip": "Folder sync on",
     "syncOnTitle": "Folder sync enabled",
     "syncOnBody": "Your work syncs to the “{{folder}}” folder on this device.",
     "warningTitle": "Pre-release build",
@@ -26,8 +26,8 @@
     "versionLine": "Version {{version}}"
   },
   "about": {
-    "back": "back",
-    "title": "about",
+    "back": "Back",
+    "title": "About",
     "greeting": "Hi,",
     "paragraph1": "This is for the writer who keeps starting over.  The one who opens a new document, types three sentences (or none), then spends 40mins  adjusting the font. The one whose best ideas arrive at 2am and get distracted. The one with fourteen tabs, six notebooks, and a draft that hasn't moved in a month.",
     "paragraph2Before": "I know, because that's me ",
@@ -43,11 +43,11 @@
     "sourceLabel": "Source"
   },
   "settings": {
-    "back": "back",
+    "back": "Back",
     "windowTitle": "lotem · settings",
-    "breadcrumb": "Universal Settings",
-    "shellSubtitle": "Universal Settings",
-    "comingSoonBadge": "coming soon",
+    "breadcrumb": "Universal settings",
+    "shellSubtitle": "Universal settings",
+    "comingSoonBadge": "Coming soon",
     "helpAria": "What is this?",
     "groups": {
       "preferences": "Preferences",
@@ -124,8 +124,8 @@
       "off": "Off",
       "inherit": "Default ({{state}})",
       "inheritTooltip": "Inherited from universal settings",
-      "stateOn": "on",
-      "stateOff": "off"
+      "stateOn": "On",
+      "stateOff": "Off"
     },
     "accessibility": {
       "title": "Accessibility",
@@ -200,11 +200,11 @@
       "themeHint": "Three curated palettes. They tune everything — block colours, hairlines, even the grain.",
       "themes": {
         "linen": "Linen",
-        "linenSub": "default",
+        "linenSub": "Default",
         "studio": "Studio",
-        "studioSub": "neutral",
+        "studioSub": "Neutral",
         "midnight": "Midnight",
-        "midnightSub": "dark"
+        "midnightSub": "Dark"
       },
       "accentLabel": "Accent",
       "accentHint": "Used for hover, focus, active editing ring.",
@@ -241,8 +241,8 @@
         "quote": "Quote",
         "loose": "Loose end"
       },
-      "rename": "rename",
-      "tune": "tune"
+      "rename": "Rename",
+      "tune": "Tune"
     },
     "citations": {
       "title": "Citation style",
@@ -291,7 +291,7 @@
       "importSpaceLabel": "Import a space",
       "importSpaceHint": "Bring a space into this browser from a Writer archive (.zip) — a snapshot download or a folder-sync export from another device.",
       "importChooseFile": "Choose archive…",
-      "importing": "importing…",
+      "importing": "Importing…",
       "importFailed": "Import failed: {{message}}",
       "comingSoonLabel": "More formats",
       "comingSoonHint": "Bulk export and import from Markdown folders or Obsidian vaults.",
@@ -441,8 +441,8 @@
       "neverSynced": "Never synced",
       "justNow": "just now",
       "resultsTitle": "Last run",
-      "spaceOk": "synced",
-      "spaceFailed": "failed",
+      "spaceOk": "Synced",
+      "spaceFailed": "Failed",
       "historyTitle": "Recent syncs",
       "historyEmpty": "No syncs yet.",
       "columns": {
@@ -453,17 +453,17 @@
         "status": "Status"
       },
       "kind": {
-        "auto": "auto",
-        "manual": "manual"
+        "auto": "Auto",
+        "manual": "Manual"
       },
       "status": {
-        "ok": "ok",
-        "error": "error"
+        "ok": "OK",
+        "error": "Error"
       }
     },
     "space": {
       "breadcrumb": "Space · Settings",
-      "shellSubtitle": "Space Settings",
+      "shellSubtitle": "Space settings",
       "loading": "Loading space…",
       "groups": {
         "thisSpace": "This space",
@@ -498,8 +498,8 @@
           "quote": "Quote",
           "loose": "Loose end"
         },
-        "rename": "rename",
-        "tune": "tune"
+        "rename": "Rename",
+        "tune": "Tune"
       },
       "export": {
         "title": "Export",
@@ -514,7 +514,7 @@
           "latex": "LaTeX"
         },
         "lastLabel": "Last export",
-        "lastValue": "never"
+        "lastValue": "Never"
       },
       "general": {
         "title": "General",
@@ -537,7 +537,7 @@
         "linkLabel": "Shareable link",
         "linkHint": "Read-only by default. Editing privileges follow Members.",
         "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
-        "copy": "copy"
+        "copy": "Copy"
       },
       "template": {
         "title": "Template",
@@ -557,21 +557,21 @@
         "inviteLabel": "Invite by email",
         "inviteHint": "We'll send them a link to join this space.",
         "invitePlaceholder": "name@example.com",
-        "inviteButton": "send invite",
+        "inviteButton": "Send invite",
         "membersLabel": "Members",
         "roles": {
-          "owner": "owner",
-          "editor": "editor",
-          "viewer": "viewer"
+          "owner": "Owner",
+          "editor": "Editor",
+          "viewer": "Viewer"
         },
-        "you": "you"
+        "you": "You"
       },
       "backups": {
         "title": "Backups",
         "subtitle": "Snapshot this space as a .zip you can download, keep, and restore from.",
         "retentionHint": "Keeping the {{count}} most recent snapshots — older ones are removed automatically.",
-        "snapshotNow": "+ snapshot now",
-        "snapshotting": "snapshotting…",
+        "snapshotNow": "+ Snapshot now",
+        "snapshotting": "Snapshotting…",
         "snapshotFailed": "Snapshot failed: {{message}}",
         "historyTitle": "History",
         "empty": "No snapshots yet — create one with + snapshot now.",
@@ -582,22 +582,22 @@
           "actions": ""
         },
         "kind": {
-          "manual": "manual",
-          "auto": "auto",
-          "snapshot": "snapshot"
+          "manual": "Manual",
+          "auto": "Auto",
+          "snapshot": "Snapshot"
         },
-        "download": "↓ download",
-        "delete": "delete",
+        "download": "↓ Download",
+        "delete": "Delete",
         "deleteConfirm": "Delete this snapshot? This cannot be undone.",
         "deleted": "Snapshot deleted.",
-        "justNow": "just now",
-        "restore": "↺ restore",
+        "justNow": "Just now",
+        "restore": "↺ Restore",
         "restoreUnavailable": "This snapshot predates restore support — it can only be downloaded.",
         "restoreDialogTitle": "Restore this snapshot?",
         "restoreDialogBody": "The current content of this space will be replaced with the snapshot. A snapshot of the current state is saved first, so you can undo this restore.",
         "restoreConfirm": "Restore",
         "restoreCancel": "Cancel",
-        "restoring": "restoring…",
+        "restoring": "Restoring…",
         "restored": "Snapshot restored.",
         "restoreFailed": "Restore failed: {{message}}",
         "fileRestoreTitle": "Restoring from a downloaded .zip?",
@@ -704,8 +704,8 @@
         "thisDevice": "This device",
         "removed": "Removed",
         "added": "Paired {{date}}",
-        "lastConnected": "last connected {{when}}",
-        "neverConnected": "not connected since pairing",
+        "lastConnected": "Last connected {{when}}",
+        "neverConnected": "Not connected since pairing",
         "remove": "Remove",
       "linkConnected": "Connected",
       "linkConnecting": "Connecting",
@@ -878,7 +878,7 @@
         "thisDeviceBadge": "This device",
         "inactiveBadge": "Inactive",
         "joined": "Joined {{date}}",
-        "lastSeen": "last seen {{when}}",
+        "lastSeen": "Last seen {{when}}",
         "empty": "No devices yet. This one joins the list once your writing is encrypted.",
         "signOut": "Sign out",
         "signOutAria": "Sign out of this device",
@@ -908,24 +908,24 @@
     "goHome": "Go home"
   },
   "templates": {
-    "crumb": "01 — A Kind of Room",
+    "crumb": "01 — A kind of room",
     "headingMain": "What kind of space",
     "headingAccent": "are you starting?",
     "chooseLegend": "Choose a template",
     "stage": {
-      "pre-alpha": "experimental",
-      "alpha": "early",
-      "beta": "beta"
+      "pre-alpha": "Experimental",
+      "alpha": "Early",
+      "beta": "Beta"
     },
     "nameLabel": "Name",
     "tagLabel": "Tag",
-    "syncLabel": "cloud sync —",
-    "syncValue": "off, local",
+    "syncLabel": "Cloud sync —",
+    "syncValue": "Off, local",
     "syncTooltip": "Cloud sync is unavailable — this app is local-only for now.",
-    "creating": "creating…",
-    "submitLabel": "enter {{name}} →",
-    "newSpace": "new space",
-    "back": "back",
+    "creating": "Creating…",
+    "submitLabel": "Enter {{name}} →",
+    "newSpace": "New space",
+    "back": "Back",
     "lock": {
       "mismatchTitle": "Your account's encryption key has changed",
       "mismatchBody": "This device holds a different key, so creating a space is paused. Resolve the key conflict in your account settings.",
@@ -978,34 +978,34 @@
   "brainSpace": {
     "canvas": {
       "pdfFailed": "Could not add this PDF to BrainSpace. Check that the file is in this space’s library and try again.",
-      "emptyTitle": "start dumping",
-      "emptyHint": "pick a card type below",
-      "pendingHint": "shift-click another note to connect · esc to cancel"
+      "emptyTitle": "Start dumping",
+      "emptyHint": "Pick a card type below",
+      "pendingHint": "Shift-click another note to connect · esc to cancel"
     },
     "note": {
       "deleteNote": "Delete note",
       "addPicture": "Add picture",
-      "addPictureCta": "add a picture",
+      "addPictureCta": "Add a picture",
       "openLinkedDoc": "Open linked document",
       "openLinkedPdf": "Open linked PDF",
       "pdfUnavailable": "PDF unavailable",
       "fetchedContent": "Fetched content",
       "openDetailsLabel": "Open details",
       "openDetailsTitle": "Open details panel",
-      "titlePlaceholder": "title",
-      "addTitleCta": "+ title",
-      "bodyEmpty": "(click to write)",
+      "titlePlaceholder": "Title",
+      "addTitleCta": "+ Title",
+      "bodyEmpty": "(Click to write)",
       "viewImage": "View {{name}}",
       "removeImage": "Remove {{name}}",
       "resize": "Resize note",
       "days": {
-        "sun": "sun",
-        "mon": "mon",
-        "tue": "tue",
-        "wed": "wed",
-        "thu": "thu",
-        "fri": "fri",
-        "sat": "sat"
+        "sun": "Sun",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat"
       }
     },
     "drawer": {
@@ -1018,13 +1018,13 @@
       "bodyPlaceholder": "Write something…",
       "picturesLabel": "Pictures",
       "addPicture": "Add picture",
-      "pictureLimitHint": "limit of {{count}} reached — remove one to add another.",
-      "linkedDocLabel": "Linked Doc",
+      "pictureLimitHint": "Limit of {{count}} reached — remove one to add another.",
+      "linkedDocLabel": "Linked doc",
       "noLinkedDoc": "— No linked doc —",
       "untitledDoc": "Untitled",
       "openDoc": "Open",
       "connectionsHeading": "Connections ({{count}})",
-      "connectionsEmpty": "shift-click another note on the canvas to connect.",
+      "connectionsEmpty": "Shift-click another note on the canvas to connect.",
       "untitledNote": "(untitled)",
       "removeConnection": "Remove connection",
       "deleteNote": "Delete note"
@@ -1054,10 +1054,10 @@
     "title": "Citations",
     "breadcrumb": "Sources / ",
     "entries": "{{count}} entries",
-    "searchPlaceholder": "authors, tags, year…",
-    "upload": "↑ upload .bib / .ris",
-    "add": "+ add",
-    "cancel": "× cancel",
+    "searchPlaceholder": "Authors, tags, year…",
+    "upload": "↑ Upload .bib / .ris",
+    "add": "+ Add",
+    "cancel": "× Cancel",
     "columns": {
       "tag": "Tag",
       "authors": "Authors",
@@ -1071,13 +1071,13 @@
     "summary": "{{filtered}} shown · {{shown}} on this page",
     "prevPage": "Previous page",
     "nextPage": "Next page",
-    "empty": "no citations yet",
-    "noMatch": "no rows match your search.",
-    "importHint": "import a .bib or add one manually.",
+    "empty": "No citations yet",
+    "noMatch": "No rows match your search.",
+    "importHint": "Import a .bib or add one manually.",
     "pasteHeader": "Paste BibTeX or a title",
-    "addCitation": "add citation",
-    "manualCancel": "cancel",
-    "adding": "adding…",
+    "addCitation": "Add citation",
+    "manualCancel": "Cancel",
+    "adding": "Adding…",
     "parsing": "Parsing {{name}}…",
     "imported": "Imported {{added}} citation{{addedPlural}}{{skippedSuffix}}.",
     "skippedSuffix": ", skipped {{skipped}} duplicate{{skippedPlural}}",
@@ -1088,11 +1088,11 @@
     "unknownAuthor": "(unknown)",
     "unknownError": "unknown error",
     "edit": {
-      "save": "save",
-      "saving": "saving…",
-      "cancel": "cancel",
-      "delete": "delete",
-      "edit": "edit",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "edit": "Edit",
       "tagLabel": "Tag",
       "authorsLabel": "Authors",
       "titleLabel": "Title",
@@ -1107,12 +1107,12 @@
     },
     "bulk": {
       "selectedSummary": "{{count}} selected",
-      "deleteSelected": "delete",
-      "setTypePrompt": "set type",
+      "deleteSelected": "Delete",
+      "setTypePrompt": "Set type",
       "setTypeAria": "Set type for selected citations",
-      "chooseOption": "choose…",
+      "chooseOption": "Choose…",
       "ariaLabel": "Bulk actions",
-      "clearSelection": "clear",
+      "clearSelection": "Clear",
       "deleted": "Deleted {{count}} citations.",
       "typeApplied": "Set type to {{type}} on {{count}} citations.",
       "confirmDelete": "Delete {{count}} citation(s)? This cannot be undone."
@@ -1123,7 +1123,7 @@
       "selectCitationAria": "Select citation {{key}}",
       "collapseCitationAria": "Collapse citation {{key}}",
       "usedCount": "{{count}}× used",
-      "unused": "unused",
+      "unused": "Unused",
       "copyTag": "Copy tag",
       "copyTagAria": "Copy tag {{value}}",
       "copiedTitle": "Copied",
@@ -1224,11 +1224,11 @@
     "toolbar": "Annotate selection",
     "underline": "Underline",
     "strikethrough": "Strikethrough",
-    "note": "note",
-    "cite": "cite",
-    "noteEyebrow": "P.{{page}} · HIGHLIGHT + NOTE",
-    "noteCancelHint": "ESC CANCELS",
-    "noteSaveHint": "↵ SAVE",
+    "note": "Note",
+    "cite": "Cite",
+    "noteEyebrow": "P. {{page}} · Highlight + note",
+    "noteCancelHint": "Esc cancels",
+    "noteSaveHint": "↵ Save",
     "noteSaving": "Saving…",
     "noteSaveFailed": "Could not save your note. Press Enter to try again.",
     "notePlaceholder": "Add a note…"

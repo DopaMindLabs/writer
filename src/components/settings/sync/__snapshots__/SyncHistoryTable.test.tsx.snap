@@ -7,7 +7,7 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
       class="mt-6"
     >
       <h3
-        class="font-mono text-ink-3 text-[10px] tracking-[0.08em]"
+        class="font-sans text-[12px] text-ink-3"
       >
         Recent syncs
       </h3>
@@ -25,7 +25,7 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
       class="mt-6"
     >
       <h3
-        class="font-mono text-ink-3 text-[10px] tracking-[0.08em]"
+        class="font-sans text-[12px] text-ink-3"
       >
         Recent syncs
       </h3>
@@ -35,7 +35,7 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
       >
         <thead>
           <tr
-            class="font-mono tracking-[0.11em] text-[9px] text-ink-3 border-b border-rule"
+            class="font-sans text-[12px] leading-none text-ink-3 border-b border-rule"
           >
             <th
               class="py-2 text-left font-normal"
@@ -70,7 +70,7 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
             data-testid="sync-row-ok1"
           >
             <td
-              class="py-2.5 font-mono text-[12px] text-ink"
+              class="py-2.5 font-sans text-[12px] text-ink"
             >
               2024-01-01
             </td>
@@ -80,12 +80,12 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
               Novel
             </td>
             <td
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-2 py-2.5"
+              class="font-sans text-[12px] leading-none text-ink-2 py-2.5"
             >
-              manual
+              Manual
             </td>
             <td
-              class="py-2.5 text-right font-mono text-[12px] text-ink-2"
+              class="py-2.5 text-right font-sans text-[12px] text-ink-2"
             >
               2.0 kB
             </td>
@@ -93,11 +93,11 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
               class="py-2.5 text-right"
             >
               <span
-                class="inline-flex items-center gap-1.5 border font-mono tracking-[0.08em] border-success/30 bg-success-bg text-success px-1.5 py-1 text-[10px]"
+                class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-success-base/30 bg-success-bg text-success px-1.5 py-1"
               >
                 <svg
                   aria-hidden="true"
-                  class="lucide lucide-check h-3 w-3"
+                  class="lucide lucide-check h-3 w-3 text-success-base"
                   fill="none"
                   height="24"
                   stroke="currentColor"
@@ -113,7 +113,7 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
                   />
                 </svg>
                 <span>
-                  ok
+                  OK
                 </span>
               </span>
             </td>
@@ -123,7 +123,7 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
             data-testid="sync-row-err1"
           >
             <td
-              class="py-2.5 font-mono text-[12px] text-ink"
+              class="py-2.5 font-sans text-[12px] text-ink"
             >
               2024-01-01
             </td>
@@ -133,12 +133,12 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
               Essays
             </td>
             <td
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-2 py-2.5"
+              class="font-sans text-[12px] leading-none text-ink-2 py-2.5"
             >
-              auto
+              Auto
             </td>
             <td
-              class="py-2.5 text-right font-mono text-[12px] text-ink-2"
+              class="py-2.5 text-right font-sans text-[12px] text-ink-2"
             >
               —
             </td>
@@ -146,11 +146,11 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
               class="py-2.5 text-right"
             >
               <span
-                class="inline-flex items-center gap-1.5 border font-mono tracking-[0.08em] border-danger/30 bg-danger-bg text-danger px-1.5 py-1 text-[10px]"
+                class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-danger-base/30 bg-danger-bg text-danger px-1.5 py-1"
               >
                 <svg
                   aria-hidden="true"
-                  class="lucide lucide-x h-3 w-3"
+                  class="lucide lucide-x h-3 w-3 text-danger-base"
                   fill="none"
                   height="24"
                   stroke="currentColor"
@@ -169,11 +169,11 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
                   />
                 </svg>
                 <span>
-                  error
+                  Error
                 </span>
               </span>
               <span
-                class="ml-2 font-mono text-[10px] text-ink-3"
+                class="ml-2 font-sans text-[12px] text-ink-3"
               >
                 disk full
               </span>

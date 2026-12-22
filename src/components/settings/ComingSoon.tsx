@@ -44,7 +44,7 @@ const ComingSoonOverlay = ({
       className="pointer-events-none absolute inset-0 flex items-center justify-center bg-paper/40 backdrop-blur-[1px]"
     >
       <ComingSoonBadge
-        className={cn('px-2 py-1 text-[10px]', badgeClassName)}
+        className={cn('px-2 py-1', badgeClassName)}
       />
     </div>
     <span className="sr-only">{tooltipText}</span>
