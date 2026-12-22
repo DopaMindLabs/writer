@@ -18697,7 +18697,8 @@ window.PatternsSection = PatternsSection;
 "use strict";
 // Lorem Ipsum · Design System — App icons section
 //
-// One upright serif capital per app, black on a plain white square. The files in
+// The LIpsum suite: every icon carries the same upright serif L, black on a
+// plain white square. Writer is the L alone; the others add a small letter. The files in
 // icons/ are the masters: outlined SVG, so they need no font to render.
 // writer*.svg are copies of the icons the app ships (public/icon*.svg in the
 // writer repo). Notebook, Paper and PDF are drawn to match them.
@@ -18706,9 +18707,9 @@ var I_SF = window.SERIF;
 var I_SS = window.SANS;
 var APP_ICONS = [
     { id: 'writer', name: 'LIpsum Writer', use: 'The writing app.' },
-    { id: 'notebook', name: 'Notebook', use: 'The notebook app.' },
-    { id: 'paper', name: 'Paper', use: 'The drawing app.' },
-    { id: 'pdf', name: 'PDF', use: 'The PDF reader.' },
+    { id: 'notebook', name: 'LIpsum Notebook', use: 'The notebook app.' },
+    { id: 'paper', name: 'LIpsum Paper', use: 'The drawing app.' },
+    { id: 'pdf', name: 'LIpsum PDF', use: 'The PDF reader.' },
 ];
 // The artwork is a full square. Phones and computers round it themselves, so
 // the rounding and hairline here only show how it looks once installed.
@@ -18724,7 +18725,7 @@ function IconCaption(_a) {
     return (React.createElement("div", { style: { fontFamily: I_SS, fontSize: 12, color: I_C.ink3, marginTop: 8 } }, children));
 }
 function AppIconSet() {
-    return (React.createElement(window.DSCard, { name: "App icons", source: "icons/writer.svg \u00B7 notebook.svg \u00B7 paper.svg \u00B7 pdf.svg", desc: "One big letter per app, drawn to match Writer's L.", full: true },
+    return (React.createElement(window.DSCard, { name: "App icons", source: "icons/writer.svg \u00B7 notebook.svg \u00B7 paper.svg \u00B7 pdf.svg", desc: "One suite, one L. Writer is the L alone. The others add their own letter.", full: true },
         React.createElement("div", { style: { display: 'flex', gap: 56, flexWrap: 'wrap', padding: '8px 0' } }, APP_ICONS.map(function (a) { return (React.createElement("div", { key: a.id, style: { width: 168 } },
             React.createElement(AppIcon, { id: a.id, size: 168 }),
             React.createElement("div", { style: { fontFamily: I_SF, fontSize: 17, fontWeight: 500,
@@ -18733,7 +18734,7 @@ function AppIconSet() {
                     color: I_C.ink3, marginTop: 2 } }, a.use))); }))));
 }
 function AppIconSizes() {
-    return (React.createElement(window.DSCard, { name: "Sizes", source: "AppIcon \u00B7 size", desc: "All four read down to 16 px." },
+    return (React.createElement(window.DSCard, { name: "Sizes", source: "AppIcon \u00B7 size", desc: "The L reads at 16 px. Use 24 px or bigger where the small letter has to tell apps apart." },
         React.createElement("div", { style: { display: 'flex', flexDirection: 'column', gap: 20 } }, APP_ICONS.map(function (a) { return (React.createElement("div", { key: a.id, style: { display: 'flex', alignItems: 'flex-end', gap: 24 } }, [96, 64, 48, 32, 24, 16].map(function (s) { return (React.createElement("div", { key: s, style: { width: Math.max(s, 40) } },
             React.createElement(AppIcon, { id: a.id, size: s }),
             React.createElement(IconCaption, null,
@@ -18760,9 +18761,10 @@ function AppIconVersions() {
 }
 function AppIconRules() {
     var rules = [
-        ['Letters', 'Source Serif 4, upright, regular weight. One capital per app, never two or three.'],
-        ['Height', '73% of the square, the same for every app.'],
-        ['Position', 'Centred both ways.'],
+        ['The L', 'Source Serif 4, upright, regular weight. The same L, at the same size, in every app.'],
+        ['App letter', 'Source Serif 4, upright, semibold, just over half the height of the L. It sits in the space above the foot, level with the top, and never touches the L.'],
+        ['Height', 'The L is 73% of the square.'],
+        ['Position', 'Writer is centred. In the other three the L moves left to make room, to the same spot each time.'],
         ['PDF', 'D for document. P belongs to Paper, and F looks too much like P when small.'],
         ['Shape', 'A plain white square, no rounding or border in the file. The device rounds it.'],
         ['Colour', '#111111 on #ffffff. No red for PDF: colour is kept for status.'],
@@ -18779,7 +18781,7 @@ function AppIconRules() {
         }))));
 }
 function AppIconsSection() {
-    return (React.createElement(window.DSSection, { n: 11, id: "app-icons", side: "Writer", title: "App icons", intro: "The launcher icon for each app. Icons inside the apps are Lucide and aren't covered here." },
+    return (React.createElement(window.DSSection, { n: 11, id: "app-icons", side: "Writer", title: "App icons", intro: "The launcher icon for each app in the LIpsum suite. Icons inside the apps are Lucide and aren't covered here." },
         React.createElement(AppIconSet, null),
         React.createElement(AppIconSizes, null),
         React.createElement(AppIconVersions, null),
