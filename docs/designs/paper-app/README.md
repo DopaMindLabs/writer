@@ -25,11 +25,7 @@ original design, not in these copies.
 - Traced pictures are left out of exports unless the person turns that off.
 - The 3D stack is for a later version. Its boards are marked "(later)", and the Stack choice
   on the New canvas, search and Flipbook boards is not part of the first version.
-
-## Open question
-
-- Tidy shapes, which snaps a rough circle into a clean one, is drawn and off by default. It is
-  not yet decided whether to keep it.
+- Tidy shapes, which snaps a rough circle into a clean one, is kept and off by default.
 
 ## Boards
 

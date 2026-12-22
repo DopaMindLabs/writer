@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Design system, rules · design mockup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,300;1,8..60,400;1,8..60,500&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bw-white: #ffffff;
+    --bw-off:   #fafafa;
+    --bw-rule:  #e5e5e5;
+    --bw-rules: #f0f0f0;
+    --bw-ink4:  #a3a3a3;
+    --bw-ink3:  #737373;
+    --bw-ink2:  #404040;
+    --bw-ink:   #111111;
+    --sf: 'Source Serif 4', Georgia, serif;
+    --ss: 'Geist', -apple-system, system-ui, sans-serif;
+    --mn: 'Geist Mono', ui-monospace, monospace;
+  }
+  html, body { margin: 0; padding: 0; background: var(--bw-off); }
+  body { font-family: var(--ss); color: var(--bw-ink); }
+  * { box-sizing: border-box; }
+  ::selection { background: var(--bw-ink); color: var(--bw-white); }
+
+  .page { width: 1080px; max-width: 100%; margin: 0 auto; padding: 56px 56px 96px; }
+
+  /* eyebrow */
+  .eyebrow {
+    display: flex; align-items: baseline; gap: 14px;
+    font-family: var(--mn); font-size: 10px; color: var(--bw-ink3);
+    letter-spacing: 1.4px; text-transform: uppercase;
+  }
+  .eyebrow .spacer { flex: 1; }
+
+  /* cover */
+  header.cover { border-bottom: 1px solid var(--bw-ink); padding-bottom: 32px; margin-bottom: 56px; }
+  header.cover h1 {
+    font-family: var(--sf); font-size: 72px; font-weight: 400;
+    letter-spacing: -1.6px; line-height: 0.95;
+    margin: 18px 0 18px; text-wrap: balance; max-width: 920px;
+  }
+  header.cover h1 .end { font-style: italic; color: var(--bw-ink3); }
+  header.cover h1 .tail {
+    display: block; font-size: 30px; color: var(--bw-ink3);
+    font-style: italic; margin-top: 14px; letter-spacing: -0.4px;
+    line-height: 1.2;
+  }
+  header.cover p.lede {
+    font-family: var(--sf); font-size: 18px; color: var(--bw-ink2);
+    line-height: 1.55; margin: 0 0 14px; max-width: 780px; text-wrap: pretty;
+  }
+  header.cover p.note {
+    font-family: var(--sf); font-style: italic; font-size: 14px;
+    color: var(--bw-ink3); line-height: 1.55; margin: 0; max-width: 780px;
+    text-wrap: pretty;
+  }
+
+  /* the contract block */
+  .contract-intro {
+    display: grid; grid-template-columns: 60px 1fr; gap: 24px;
+    margin-bottom: 40px;
+  }
+  .contract-intro .label {
+    font-family: var(--mn); font-size: 10px; color: var(--bw-ink3);
+    letter-spacing: 1.2px;
+  }
+  .contract-intro .body {
+    font-family: var(--sf); font-size: 17px; color: var(--bw-ink2);
+    line-height: 1.55; max-width: 700px; text-wrap: pretty;
+  }
+  .contract-intro .body strong { font-weight: 600; color: var(--bw-ink); }
+
+  /* a posture */
+  .posture {
+    background: var(--bw-white); border: 1px solid var(--bw-rule);
+    margin-bottom: 20px;
+  }
+  .posture-head {
+    display: grid; grid-template-columns: 80px 1fr auto;
+    gap: 24px; padding: 28px 32px 22px;
+    border-bottom: 1px solid var(--bw-rules);
+    align-items: baseline;
+  }
+  .posture-head .num {
+    font-family: var(--mn); font-size: 11px; color: var(--bw-ink3);
+    letter-spacing: 1.4px;
+  }
+  .posture-head .name {
+    font-family: var(--sf); font-size: 28px; font-weight: 400;
+    letter-spacing: -0.5px; line-height: 1.15; margin: 0;
+    text-wrap: balance;
+  }
+  .posture-head .name em {
+    font-style: italic; color: var(--bw-ink3); font-weight: 400;
+  }
+  .posture-head .status {
+    font-family: var(--mn); font-size: 9px; color: var(--bw-ink3);
+    letter-spacing: 1px;
+  }
+
+  .posture-body {
+    display: grid; grid-template-columns: 80px 1fr 1fr;
+    gap: 24px; padding: 24px 32px 28px;
+  }
+  .posture-body .col-label {
+    font-family: var(--mn); font-size: 9px; color: var(--bw-ink4);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .posture-body .col-text {
+    font-family: var(--sf); font-size: 14px; color: var(--bw-ink2);
+    line-height: 1.55; text-wrap: pretty;
+  }
+  .posture-body .col-text strong { font-weight: 600; color: var(--bw-ink); }
+  .posture-body .col-text em { color: var(--bw-ink3); }
+
+  /* shape: rule | kills | preserves */
+  .posture-body .rule { grid-column: 1 / 2; }
+  .posture-body .rule .col-label { }
+  .posture-body .rule-text {
+    grid-column: 2 / 4;
+    font-family: var(--sf); font-size: 18px; color: var(--bw-ink);
+    line-height: 1.4; font-weight: 400; letter-spacing: -0.1px;
+    text-wrap: pretty;
+    border-left: 2px solid var(--bw-ink);
+    padding-left: 18px;
+  }
+  .posture-body .rule-text em { font-style: italic; color: var(--bw-ink3); }
+
+  .posture-body .kills, .posture-body .preserves {
+    border-top: 1px solid var(--bw-rules); padding-top: 18px;
+    margin-top: 4px;
+  }
+  .posture-body .kills { grid-column: 2 / 3; }
+  .posture-body .preserves { grid-column: 3 / 4; }
+
+  .posture-body ul {
+    margin: 0; padding: 0; list-style: none;
+  }
+  .posture-body li {
+    font-family: var(--sf); font-size: 13.5px; color: var(--bw-ink2);
+    line-height: 1.5; padding: 4px 0 4px 16px; position: relative;
+    text-wrap: pretty;
+  }
+  .posture-body li::before {
+    content: '—'; position: absolute; left: 0; color: var(--bw-ink4);
+    font-family: var(--mn); font-size: 11px; top: 4px;
+  }
+  .posture-body li code {
+    font-family: var(--mn); font-size: 11.5px; color: var(--bw-ink);
+    background: var(--bw-off); padding: 1px 5px;
+    border: 1px solid var(--bw-rules);
+  }
+
+  /* posture filing — where it lands */
+  .filing {
+    border-top: 1px solid var(--bw-rules);
+    padding: 16px 32px;
+    display: flex; gap: 24px; align-items: baseline;
+    font-family: var(--mn); font-size: 10px; color: var(--bw-ink3);
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .filing .label { color: var(--bw-ink4); }
+  .filing .pill {
+    font-family: var(--mn); font-size: 10px; color: var(--bw-ink2);
+    background: var(--bw-off); border: 1px solid var(--bw-rule);
+    padding: 3px 8px; letter-spacing: 1px;
+  }
+
+  /* section ─── divider */
+  .section {
+    border-top: 1px solid var(--bw-ink);
+    padding-top: 22px; margin: 64px 0 24px;
+    display: flex; align-items: baseline; gap: 14px;
+  }
+  .section .n {
+    font-family: var(--mn); font-size: 12px; color: var(--bw-ink3);
+    letter-spacing: 1.2px; min-width: 36px;
+  }
+  .section h2 {
+    font-family: var(--sf); font-size: 36px; font-weight: 400;
+    letter-spacing: -0.6px; margin: 0; line-height: 1;
+  }
+  .section h2 em { font-style: italic; color: var(--bw-ink3); }
+  .section-intro {
+    font-family: var(--sf); font-style: italic; font-size: 15px;
+    color: var(--bw-ink3); line-height: 1.55;
+    margin: 8px 0 28px; max-width: 760px; text-wrap: pretty;
+  }
+
+  /* application table — how the postures bite each workstream */
+  .apply {
+    background: var(--bw-white); border: 1px solid var(--bw-rule);
+    overflow: hidden;
+  }
+  .apply-row {
+    display: grid; grid-template-columns: 120px 1fr 1fr 1fr 1fr;
+    border-bottom: 1px solid var(--bw-rules);
+  }
+  .apply-row:last-child { border-bottom: none; }
+  .apply-row.head { background: var(--bw-off); }
+  .apply-row > div {
+    padding: 14px 18px; font-family: var(--sf); font-size: 13px;
+    color: var(--bw-ink2); line-height: 1.5; text-wrap: pretty;
+    border-right: 1px solid var(--bw-rules);
+  }
+  .apply-row > div:last-child { border-right: none; }
+  .apply-row.head > div {
+    font-family: var(--mn); font-size: 9px; color: var(--bw-ink3);
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .apply-row .ws {
+    font-family: var(--mn); font-size: 10px; color: var(--bw-ink2);
+    letter-spacing: 1.2px;
+  }
+  .apply-row code {
+    font-family: var(--mn); font-size: 11px; color: var(--bw-ink);
+    background: var(--bw-off); padding: 1px 5px;
+    border: 1px solid var(--bw-rules);
+  }
+  .apply-row .none { color: var(--bw-ink4); font-style: italic; }
+
+  /* footer */
+  footer.colophon {
+    margin-top: 80px; padding-top: 22px;
+    border-top: 1px solid var(--bw-ink);
+    display: flex; gap: 20px; align-items: baseline;
+    font-family: var(--mn); font-size: 10px; color: var(--bw-ink3);
+    letter-spacing: 1.2px; text-transform: uppercase;
+  }
+  footer.colophon .spacer { flex: 1; }
+  footer.colophon em {
+    font-family: var(--sf); font-style: italic; text-transform: none;
+    letter-spacing: 0; color: var(--bw-ink3); font-size: 13px;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="cover">
+      <div class="eyebrow">
+        <span>LIPSUM · DESIGN SYSTEM</span>
+        <span>·</span>
+        <span>CONTRACT</span>
+        <span class="spacer"></span>
+        <span>v1 · JUN 2026</span>
+      </div>
+      <h1>
+        Five postures the product holds<span class="end">.</span>
+        <span class="tail">the contract every workstream must answer to.</span>
+      </h1>
+      <p class="lede">
+        The workstreams drifted because they designed for <strong>richer features</strong>
+        when the app's posture is <strong>fewer interruptions.</strong> A title
+        repeated in a dock header, the word "pin" on a writing rail, a split-pane
+        handle that asks to be noticed, a context menu prettier than the one
+        shipped in code &mdash; each, on its own, is small. Together they describe a
+        different product than the one we're building.
+      </p>
+      <p class="note">
+        This page is the bar every v2 workstream must clear. Read it before judging
+        the work. Anything in WS1&ndash;4 that violates a posture is cut, redrawn, or
+        named explicitly as an exception with reason.
+      </p>
+    </header>
+
+    <div class="contract-intro">
+      <div class="label">USE</div>
+      <div class="body">
+        Postures are <strong>not principles</strong>. Principles are aspirational; postures
+        are <strong>load-bearing</strong>. Each one names something the writing surface
+        already does, and obligates the DS to protect it. When a proposed component
+        violates a posture, the posture wins &mdash; not by debate, by default.
+      </div>
+    </div>
+
+    <!-- ───────── posture 01 ───────── -->
+    <article class="posture">
+      <div class="posture-head">
+        <div class="num">01</div>
+        <h3 class="name">The doc is the UI <em>— chrome never restates the doc.</em></h3>
+        <div class="status">LOAD-BEARING</div>
+      </div>
+      <div class="posture-body">
+        <div class="rule"><div class="col-label">Rule</div></div>
+        <div class="rule-text">
+          No panel, dock, drawer, split-pane strip, or modal header repeats
+          information the doc itself is already showing. The title is in the doc.
+          The chapter is in the doc. The word count is in the topbar. Chrome
+          carries <em>state</em>, not <em>identity</em>.
+        </div>
+
+        <div class="kills">
+          <div class="col-label">Kills</div>
+          <ul>
+            <li>DocInspector header reading <code>The bell-keeper</code></li>
+            <li>Split-pane title strips above each half</li>
+            <li>AnnotationPanel labeled with the doc title</li>
+            <li>Modal headers that name the doc you're already in</li>
+          </ul>
+        </div>
+        <div class="preserves">
+          <div class="col-label">Preserves</div>
+          <ul>
+            <li>Eyebrow labels for the panel's <em>kind</em> &mdash; <code>HISTORY</code>, <code>CITATIONS</code></li>
+            <li>State counts &mdash; <code>3 comments · 1 unresolved</code></li>
+            <li>The topbar word counter and save indicator</li>
+          </ul>
+        </div>
+      </div>
+      <div class="filing">
+        <span class="label">Applies to</span>
+        <span class="pill">WS4 · all docks</span>
+        <span class="pill">WS3 · SplitView</span>
+        <span class="pill">WS1 · dialog headers</span>
+      </div>
+    </article>
+
+    <!-- ───────── posture 02 ───────── -->
+    <article class="posture">
+      <div class="posture-head">
+        <div class="num">02</div>
+        <h3 class="name">No app jargon in the writing surface <em>— vocabulary stays inside settings.</em></h3>
+        <div class="status">LOAD-BEARING</div>
+      </div>
+      <div class="posture-body">
+        <div class="rule"><div class="col-label">Rule</div></div>
+        <div class="rule-text">
+          Words like <em>pin, filter, sync, tag, branch, fork</em> are SaaS
+          vocabulary. They don't belong on the writing surface or the rails
+          adjacent to it. If the action needs naming, name it in the reader's
+          language; if a glyph carries it, drop the word.
+        </div>
+
+        <div class="kills">
+          <div class="col-label">Kills</div>
+          <ul>
+            <li><code>[PIN]</code>/<code>[PINNED]</code> badge in dock headers, next to the ×</li>
+            <li>The pinning concept itself &mdash; docks just <em>remember</em> their state</li>
+            <li>"Pinned" filter chip + "Pin this version" on History rows</li>
+            <li>"Tag" applied to user notes (uses "label" if needed)</li>
+          </ul>
+        </div>
+        <div class="preserves">
+          <div class="col-label">Preserves</div>
+          <ul>
+            <li>Dock header reduces to eyebrow + × &mdash; persistence is implicit, remembered per dock</li>
+            <li>★ glyph alone carries "kept" on versions &mdash; no word needed</li>
+            <li>Filter row reads <code>ALL · STARRED · NAMED</code></li>
+            <li>Settings can use any technical word it needs internally</li>
+          </ul>
+        </div>
+      </div>
+      <div class="filing">
+        <span class="label">Applies to</span>
+        <span class="pill">WS4 · History dock</span>
+        <span class="pill">WS3 · Backups</span>
+        <span class="pill">WS2 · component naming</span>
+      </div>
+    </article>
+
+    <!-- ───────── posture 03 ───────── -->
+    <article class="posture">
+      <div class="posture-head">
+        <div class="num">03</div>
+        <h3 class="name">Calm beats discoverable <em>— the eye finds it when it's needed.</em></h3>
+        <div class="status">LOAD-BEARING</div>
+      </div>
+      <div class="posture-body">
+        <div class="rule"><div class="col-label">Rule</div></div>
+        <div class="rule-text">
+          Affordances reveal themselves to a moving cursor; they don't announce
+          themselves to a still one. Visible-by-default handles, hover-by-default
+          labels, ambient pulses, and always-on tooltips all break the writing
+          surface's quiet. The reader is the focal point; nothing else competes
+          for it.
+        </div>
+
+        <div class="kills">
+          <div class="col-label">Kills</div>
+          <ul>
+            <li>Split-pane gutter as a visible <code>6px</code> grippy strip</li>
+            <li>Always-on text labels next to rail glyphs</li>
+            <li>Hover halos on the editor surface</li>
+            <li>"Updated 2s ago" microcopy that ticks every second</li>
+          </ul>
+        </div>
+        <div class="preserves">
+          <div class="col-label">Preserves</div>
+          <ul>
+            <li>Split gutter is a 1px rule; grip appears within &plusmn;8px of cursor</li>
+            <li>Rail tooltips appear on focus or hover, never at rest</li>
+            <li>Save state ticks at meaningful intervals only</li>
+          </ul>
+        </div>
+      </div>
+      <div class="filing">
+        <span class="label">Applies to</span>
+        <span class="pill">WS3 · SplitView</span>
+        <span class="pill">WS4 · dock rail</span>
+        <span class="pill">WS1 · tooltip</span>
+      </div>
+    </article>
+
+    <!-- ───────── posture 04 ───────── -->
+    <article class="posture">
+      <div class="posture-head">
+        <div class="num">04</div>
+        <h3 class="name">Match the floor, not the ceiling <em>— the DS documents what shipped.</em></h3>
+        <div class="status">LOAD-BEARING</div>
+      </div>
+      <div class="posture-body">
+        <div class="rule"><div class="col-label">Rule</div></div>
+        <div class="rule-text">
+          When the app already ships a minimal version of a component, the DS
+          documents <em>that</em> &mdash; not a richer alternative the designer
+          would prefer. Improvements happen as named amendments, not as DS
+          drift. The reconciliation doc is the one place where we may rule
+          against what shipped; everywhere else, the floor wins.
+        </div>
+
+        <div class="kills">
+          <div class="col-label">Kills</div>
+          <ul>
+            <li>Editor right-click as a 9-item vertical list &mdash; the app ships <code>FormatPopover</code>, a one-row strip: B · I · U · link · swatches · + comment</li>
+            <li>Popovers given headers and footers the app doesn't have</li>
+            <li>Buttons given variants the codebase doesn't support</li>
+            <li>Settings layouts that imagine tabs not in the code</li>
+          </ul>
+        </div>
+        <div class="preserves">
+          <div class="col-label">Preserves</div>
+          <ul>
+            <li><strong>Every v2 card carries a floor reference</strong> &mdash; <code>floor: FormatPopover · lotem-bw-v2</code> or <code>floor: none — new surface</code>. No floor named, no ship.</li>
+            <li>WS2 is the <em>one</em> exception &mdash; rulings against code allowed there</li>
+            <li>Vertical list menus stay legal off the editor: directory cards, app menu</li>
+          </ul>
+        </div>
+      </div>
+      <div class="filing">
+        <span class="label">Applies to</span>
+        <span class="pill">WS1 · ContextMenu</span>
+        <span class="pill">WS1 · all popovers</span>
+        <span class="pill">WS3 · Settings shape</span>
+      </div>
+    </article>
+
+    <!-- ───────── posture 05 ───────── -->
+    <article class="posture">
+      <div class="posture-head">
+        <div class="num">05</div>
+        <h3 class="name">One thing at a time <em>— a second invocation replaces, not stacks.</em></h3>
+        <div class="status">LOAD-BEARING</div>
+      </div>
+      <div class="posture-body">
+        <div class="rule"><div class="col-label">Rule</div></div>
+        <div class="rule-text">
+          The product's one-sentence identity is "a clutter-free local-first
+          writing space." Two simultaneous panels, a panel-plus-modal, a
+          drawer-plus-dock &mdash; each is a violation. Invoking a second
+          persistent surface replaces the first. Modals replace whatever was
+          there. The rule is mechanical, not negotiated.
+        </div>
+
+        <div class="kills">
+          <div class="col-label">Kills</div>
+          <ul>
+            <li>Two docks open side-by-side as a supported state</li>
+            <li>Modal stacked on top of a dock (modal wins; dock collapses)</li>
+            <li>BrainSpace dock proposal &mdash; reverts to drawer</li>
+            <li>"Pop out" actions that orphan a second floating surface</li>
+          </ul>
+        </div>
+        <div class="preserves">
+          <div class="col-label">Preserves</div>
+          <ul>
+            <li>The shipped split-view (two docs, not two panels)</li>
+            <li>Right-rail dock plus left-sidebar &mdash; sidebar isn't a "thing"</li>
+            <li>Toast over anything &mdash; toast is non-interactive ambient</li>
+          </ul>
+        </div>
+      </div>
+      <div class="filing">
+        <span class="label">Applies to</span>
+        <span class="pill">WS4 · dock composition</span>
+        <span class="pill">WS4 · BrainSpace</span>
+        <span class="pill">WS1 · modal stack</span>
+      </div>
+    </article>
+
+    <!-- ─── application matrix ─── -->
+    <div class="section">
+      <div class="n">02</div>
+      <h2>How the postures <em>bite</em> the existing v1 workstreams.</h2>
+    </div>
+    <p class="section-intro">
+      The five rows below are the load-bearing changes. Each cell is a deletion or
+      revision in the v2 of that workstream. Empty cells mean the posture is held
+      already.
+    </p>
+
+    <div class="apply">
+      <div class="apply-row head">
+        <div>Posture</div>
+        <div>WS1 · Overlays</div>
+        <div>WS2 · Reconciliation</div>
+        <div>WS3 · Patterns</div>
+        <div>WS4 · Panels</div>
+      </div>
+
+      <div class="apply-row">
+        <div class="ws">01 · DOC IS UI</div>
+        <div>Dialog header omits doc title</div>
+        <div class="none">held</div>
+        <div>SplitView loses per-pane title strips</div>
+        <div>All docks lose <code>title=</code> prop; eyebrow + state only</div>
+      </div>
+
+      <div class="apply-row">
+        <div class="ws">02 · NO JARGON</div>
+        <div>"Pin to top" cut from directory ContextMenu</div>
+        <div>"NavTabs" approved; "Btn" → "Button"</div>
+        <div>Backups: "version" not "snapshot"</div>
+        <div>PinBadge + pinning concept cut &mdash; docks remember implicitly; ★ carries "kept" on versions</div>
+      </div>
+
+      <div class="apply-row">
+        <div class="ws">03 · CALM &gt; DISCOVERABLE</div>
+        <div>Tooltip on focus/hover only, no delay-zero</div>
+        <div class="none">held</div>
+        <div>Split gutter: 1px rule, grip reveals within ±8px</div>
+        <div>Rail: glyphs only, tooltip on focus</div>
+      </div>
+
+      <div class="apply-row">
+        <div class="ws">04 · MATCH THE FLOOR</div>
+        <div>Editor selection context = <code>FormatPopover</code> strip, documented as-is; vertical ContextMenu reserved for non-editor surfaces</div>
+        <div class="none">the exception</div>
+        <div>Settings re-tabbed to v2 IA; TemplatesGallery cut; 503 cut</div>
+        <div>DocInspector trimmed to History + Actions; Outline cut</div>
+      </div>
+
+      <div class="apply-row">
+        <div class="ws">05 · ONE THING AT A TIME</div>
+        <div>Modal-over-dock: dock collapses, named state</div>
+        <div class="none">held</div>
+        <div class="none">held</div>
+        <div>Two docks denied as supported state; BrainSpace reverts to drawer</div>
+      </div>
+    </div>
+
+    <!-- ─── what doesn't change ─── -->
+    <div class="section">
+      <div class="n">03</div>
+      <h2>What the postures <em>do not</em> change.</h2>
+    </div>
+    <p class="section-intro">
+      To be useful, the contract must be narrow. These are explicitly out of scope.
+    </p>
+
+    <div class="apply">
+      <div class="apply-row">
+        <div class="ws">TYPE STACK</div>
+        <div style="grid-column: 2 / -1;">
+          Source Serif 4 / Geist / Geist Mono &mdash; unchanged across the v2 pass.
+        </div>
+      </div>
+      <div class="apply-row">
+        <div class="ws">INK PALETTE</div>
+        <div style="grid-column: 2 / -1;">
+          The 4-step ink scale + off-white page stay. No new colors introduced
+          by this contract.
+        </div>
+      </div>
+      <div class="apply-row">
+        <div class="ws">GRID &amp; RHYTHM</div>
+        <div style="grid-column: 2 / -1;">
+          1240px measure, hairline rules, mono eyebrows, 2-digit section numbers
+          &mdash; visual idiom is not on the table.
+        </div>
+      </div>
+      <div class="apply-row">
+        <div class="ws">STATUS TAXONOMY</div>
+        <div style="grid-column: 2 / -1;">
+          <code>DRAFT → IN REVIEW → APPROVED → FOLDED</code> &mdash; locked here,
+          referenced everywhere.
+        </div>
+      </div>
+    </div>
+
+    <footer class="colophon">
+      <span>LIPSUM · DS · POSTURES v1</span>
+      <span>·</span>
+      <span>DRAFT · NEEDS YOUR REVIEW</span>
+      <span class="spacer"></span>
+      <em>Sign this, then the v2 workstreams get drawn against it.</em>
+    </footer>
+
+  </div>
+</body>
+</html>

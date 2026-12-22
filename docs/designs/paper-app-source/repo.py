@@ -1,0 +1,75 @@
+import json,re,os,shutil,html
+from PIL import Image
+S='/tmp/paper-app/';W=os.environ['WRITER']+'/docs/designs/';D=W+'paper-app/'
+shutil.rmtree(D,ignore_errors=True)
+for d in('boards','images','previews'):os.makedirs(D+d)
+C=json.load(open(S+'out/project/canvas.json'));B=C['boards'];O=C['order'];assert len(O)==len(B)==101
+slug={}
+for k in O:
+    n=k[:-8];code,name=B[k]['title'].split(' · ',1)
+    slug[n]=re.sub(r'[^a-z0-9]+','-',(code+' '+name).lower()).strip('-')
+assert len(set(slug.values()))==101
+FONT='<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Geist:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">'
+used=set()
+for n,s in slug.items():
+    t=open(f'{S}out/local/{n}.html').read()
+    t=re.sub(r'<style>(@font-face\{[^}]*\})+</style>',lambda m:FONT,t,count=1);assert FONT in t
+    t=re.sub(r'<script.*?</script>','',t,flags=re.S)
+    t=re.sub(r'<title>.*?</title>',f'<title>{html.escape(B[n+".dc.html"]["title"])}</title>',t).replace('<html lang="en">','<html lang="en-GB">')
+    used|=set(re.findall(r'file:///tmp/paper-app/art/([^")\' #]+)',t))
+    t=t.replace('file:///tmp/paper-app/art/','../images/')
+    t=re.sub(r'href="(\w+)\.dc\.html"',lambda m:f'href="./{slug[m[1]]}.html"',t)
+    assert 'file://' not in t and '.dc.html' not in t and '/home/' not in t,n
+    t='\n'.join(l.rstrip() for l in t.split('\n')).rstrip()+'\n'
+    open(f'{D}boards/{s}.html','w').write(t)
+    Image.open(f'{S}out/b/{n}.png').convert('RGB').quantize(256,dither=Image.Dither.NONE).save(f'{D}previews/{s}.png',optimize=True)
+for u in used:shutil.copyfile(S+'art/'+u,D+'images/'+u)
+css=re.search(r'<style>.*?</style>',open(W+'paper-pages/index.html').read(),re.S)[0]
+ix=f'<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Paper app · design mockups</title>\n{FONT}\n{css}\n</head>\n<body>\n<h1>Paper app</h1>\n<p>Static design mockups, not app code. See README.md in this folder for the scope and the decisions.</p>\n'
+rd=[]
+for p in C['pages']:
+    ks=[k for k in O if B[k]['page']==p['id']]
+    rd.append(f"### {p['name']}\n\n| Board | Open | Picture | Size |\n|---|---|---|---|")
+    for k in ks:
+        b=B[k];s=slug[k[:-8]];t=html.escape(b['title'])
+        ix+=f'<section>\n<h2><a href="./boards/{s}.html">{t}</a></h2>\n<iframe src="./boards/{s}.html" title="{t}" width="{b["w"]}" height="{b["h"]}" loading="lazy"></iframe>\n</section>\n'
+        rd.append(f"| {b['title']} | [HTML](./boards/{s}.html) | [PNG](./previews/{s}.png) | {b['w']} × {b['h']} |")
+    rd.append('')
+open(D+'index.html','w').write(ix+'</body>\n</html>\n')
+pv=lambda n,a:f'![{a}](./previews/{slug[n]}.png)'
+open(D+'README.md','w').write(f'''# Paper app: design mockups
+
+Static design mockups for Paper, a standalone drawing app that Writer can also use as a
+plugin. They are designs only: nothing here is app code, and none of it is built yet.
+
+Open [`index.html`](./index.html) in a browser to see every board on one page, or open a
+single file in [`boards/`](./boards/). The PNGs in [`previews/`](./previews/) show the same
+boards on GitHub. Links between boards work. Drawing and paper switching work only in the
+original design, not in these copies.
+
+{pv('Main','Main drawing screen on desktop')}
+
+{pv('Tablet','Drawing on a tablet')}
+
+## Decisions
+
+- One panel is open at a time, with at most two bars at the bottom of the screen.
+- Desktop and phone keep the tools at the bottom. Tablets keep them in one column on the left.
+- A Drawing hand setting mirrors any layout for left-handed use.
+- Every button, menu and bar can be moved, hidden or reordered, and layouts can be saved.
+- Blank, dots, grid and ruled are a paper setting that can change at any time, not templates.
+  Line spacing scales with zoom and canvas size. New canvases start blank.
+- Search starts in the box on the left and shows its results in the gallery.
+- Handwriting and freehand notes stay as drawn. There is no AI and no handwriting recognition.
+- Traced pictures are left out of exports unless the person turns that off.
+- The 3D stack is for a later version. Its boards are marked "(later)", and the Stack choice
+  on the New canvas, search and Flipbook boards is not part of the first version.
+- Tidy shapes, which snaps a rough circle into a clean one, is kept and off by default.
+
+## Boards
+
+'''+'\n'.join(rd).rstrip()+'''
+
+The sample drawings, the microscope picture and the sliced cell are invented, not real data.
+''')
+print(len(used),slug['Main'],slug['Tablet'])

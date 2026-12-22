@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Document and PDF reader · design mockup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="design_doc_mode" content="canvas" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:   #111;
+    --ink2:  #404040;
+    --ink3:  #737373;
+    --ink4:  #a3a3a3;
+    --rule:  #e5e5e5;
+    --ruleS: #f0f0f0;
+    --off:   #fafafa;
+    --white: #ffffff;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans:  'Geist', -apple-system, system-ui, sans-serif;
+    --mono:  'Geist Mono', ui-monospace, Menlo, monospace;
+  }
+  html, body { margin:0; padding:0; background:#e9e9e9; font-family:var(--sans); color:var(--ink); }
+  * { box-sizing:border-box; }
+
+  .frame {
+    position:absolute; background:var(--white); border:1px solid var(--rule);
+    box-shadow:0 1px 0 rgba(0,0,0,0.02); display:flex; overflow:hidden;
+  }
+  .frame-label {
+    position:absolute; top:-26px; left:0;
+    font-family:var(--mono); font-size:10px; letter-spacing:1.2px;
+    color:#555; text-transform:uppercase;
+  }
+  .frame-label b { color:#111; font-weight:500; }
+
+  /* world rail */
+  .world-rail {
+    width:64px; flex-shrink:0; border-right:1px solid var(--rule); background:var(--off);
+    padding:14px 0; display:flex; flex-direction:column; align-items:center; gap:14px;
+  }
+  .world-rail .brand { font-family:var(--serif); font-size:22px; color:var(--ink); letter-spacing:-.5px; }
+  .world-rail .world {
+    width:32px; height:32px; background:var(--ink); color:#fff;
+    font-family:var(--sans); font-size:11px; font-weight:500;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .world-rail .add {
+    width:32px; height:32px; border:1px dashed var(--ink4); color:var(--ink4);
+    font-size:16px; display:flex; align-items:center; justify-content:center;
+  }
+  .world-rail .ver {
+    margin-top:auto; font-family:var(--mono); font-size:9px; color:var(--ink4);
+    writing-mode:vertical-rl; transform:rotate(180deg); letter-spacing:1px;
+  }
+
+  /* main: full-width topbar on top; thumbs · content · panel · rail
+     hang BELOW its hairline — side columns never occupy the menu bar. */
+  .main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  .mbody { flex:1; display:flex; min-height:0; }
+  .topbar {
+    height:62px; display:flex; align-items:center; padding:0 24px 0 24px;
+    border-bottom:1px solid var(--ruleS); gap:12px; flex-shrink:0;
+  }
+  .crumb { font-family:var(--sans); font-size:13px; color:var(--ink3); }
+  .crumb .sep { color:var(--ink4); margin:0 8px; }
+  .crumb .here { color:var(--ink); }
+  .modes { margin-left:auto; display:flex; gap:16px; align-items:center; font-family:var(--sans); font-size:12px; color:var(--ink3); }
+  .modes .m.active { color:var(--ink); font-weight:500; }
+  .modes .sep { color:var(--rule); }
+
+  /* side-panel toggle icon — a tiny window with a filled half */
+  .sbic {
+    width:16px; height:12px; border:1.5px solid var(--ink3); position:relative;
+    flex-shrink:0; cursor:pointer;
+  }
+  .sbic.r::after {
+    content:''; position:absolute; top:1px; bottom:1px; right:1px; width:4px;
+    background:var(--ink3);
+  }
+  .sbic.on { border-color:var(--ink); }
+  .sbic.on::after { background:var(--ink); }
+
+  /* thumbnails toggle — a page stack, distinct from the side-panel icon */
+  .tbic { position:relative; width:13px; height:15px; flex-shrink:0; cursor:pointer; }
+  .tbic::before {
+    content:''; position:absolute; left:4px; top:0; width:8px; height:11px;
+    border:1.5px solid var(--ink4); background:var(--white);
+  }
+  .tbic::after {
+    content:''; position:absolute; left:0; top:3px; width:8px; height:11px;
+    border:1.5px solid var(--ink3); background:var(--white);
+  }
+  .tbic.on::after { background:var(--ink); border-color:var(--ink); }
+
+  /* ── side rail — 44px, hangs from the topbar line, glyphs only ── */
+  .r-rail {
+    width:44px; flex-shrink:0; background:var(--white); border-left:1px solid var(--ruleS);
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .r-rail .glyphs {
+    flex:1; display:flex; flex-direction:column; align-items:center;
+    padding:12px 0; gap:4px; width:100%;
+  }
+  .r-rail .rg {
+    position:relative; width:32px; height:32px; display:flex; align-items:center;
+    justify-content:center; color:var(--ink3); font-family:var(--sans); font-size:13px;
+    cursor:pointer;
+  }
+  .r-rail .rg.on { background:var(--ink); color:var(--white); }
+  .r-rail .rg .ct {
+    position:absolute; top:-1px; right:-3px; font-family:var(--mono); font-size:8px;
+    color:var(--ink3); letter-spacing:0;
+  }
+  .r-rail .more { margin-top:auto; letter-spacing:1px; }
+
+  /* ── panel — opens against the rail; head shares the topbar line ── */
+  .r-panel {
+    width:286px; flex-shrink:0; background:var(--white); border-left:1px solid var(--ruleS);
+    display:flex; flex-direction:column; min-height:0;
+  }
+  .r-panel .head {
+    height:48px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between;
+    padding:0 20px; border-bottom:1px solid var(--ruleS);
+  }
+  .r-panel .head .ti { font-family:var(--sans); font-size:13px; font-weight:500; color:var(--ink); }
+  .r-panel .head .n { font-family:var(--mono); font-size:10px; color:var(--ink4); letter-spacing:.8px; }
+  .r-panel .tabs {
+    display:flex; gap:0; border-bottom:1px solid var(--ruleS); flex-shrink:0;
+  }
+  .r-panel .tabs span {
+    flex:1; text-align:center; padding:9px 0; font-family:var(--mono); font-size:8.5px;
+    letter-spacing:1.2px; color:var(--ink4); cursor:pointer;
+  }
+  .r-panel .tabs span.on { color:var(--ink); border-bottom:1px solid var(--ink); margin-bottom:-1px; }
+
+  /* info rows — one line, one fact */
+  .inforow {
+    height:32px; display:flex; align-items:center; padding:0 20px; gap:12px;
+  }
+  .inforow .k { width:88px; font-family:var(--mono); font-size:9px; letter-spacing:1.2px; color:var(--ink4); }
+  .inforow .v { font-family:var(--serif); font-size:13.5px; color:var(--ink); }
+  .inforow .v.mut { color:var(--ink4); font-style:italic; font-size:12px; }
+  .inforow .v.fld { border-bottom:1px solid var(--rule); min-width:90px; }
+  .inforule { height:1px; background:var(--ruleS); margin:8px 20px; }
+
+  .hl-entry { padding:12px 20px 12px 17px; border-left:3px solid transparent; }
+  .hl-entry .q { font-family:var(--serif); font-size:12.5px; color:var(--ink); line-height:1.55; }
+  .hl-entry .t { font-family:var(--mono); font-size:9px; letter-spacing:1px; color:var(--ink4); margin-top:6px; }
+  .hl-group {
+    padding:14px 20px 4px; font-family:var(--mono); font-size:9px;
+    letter-spacing:1.5px; color:var(--ink4);
+  }
+
+  /* thumbnails column — head shares the line, mirror of the rail */
+  .t-col {
+    width:112px; flex-shrink:0; border-right:1px solid var(--ruleS);
+    display:flex; flex-direction:column; min-height:0; background:var(--white);
+  }
+  .t-col .body {
+    flex:1; overflow:hidden; display:flex; flex-direction:column; align-items:center;
+    gap:12px; padding:16px 0 12px;
+  }
+  .t-col .foot {
+    padding:10px 0 16px; text-align:center; font-family:var(--mono); font-size:9px;
+    letter-spacing:1px; color:var(--ink4); border-top:1px solid var(--ruleS);
+  }
+  .thumb { display:flex; flex-direction:column; align-items:center; gap:5px; }
+  .thumb .pg {
+    width:64px; height:84px; background:var(--white); border:1px solid var(--rule);
+    position:relative; padding:7px 8px; display:flex; flex-direction:column; gap:3px;
+  }
+  .thumb.active .pg { border:1.5px solid var(--ink); }
+  .thumb .n { font-family:var(--mono); font-size:9px; letter-spacing:.8px; color:var(--ink4); }
+  .thumb.active .n { color:var(--ink); }
+  .thumb .ln { height:1px; background:var(--ruleS); }
+  .thumb .hl { height:2.5px; }
+
+  /* doc header + annotations */
+  .doc-header { position:absolute; top:70px; left:80px; max-width:680px; }
+  .doc-header h1 { font-family:var(--serif); font-size:44px; font-weight:400; margin:0 0 8px; letter-spacing:-1px; }
+  .doc-header .lede { font-family:var(--serif); font-style:italic; font-size:16px; color:var(--ink3); line-height:1.55; max-width:60ch; }
+  .doc-header .lede b { font-style:normal; font-weight:500; color:var(--ink); }
+  .doc-header .eyebrow { font-family:var(--mono); font-size:10px; letter-spacing:2px; color:var(--ink3); text-transform:uppercase; margin-bottom:12px; }
+  .anno { position:absolute; font-family:var(--mono); font-size:10px; color:var(--ink3); letter-spacing:1px; text-transform:uppercase; line-height:1.7; }
+  .anno b { color:var(--ink); font-weight:500; }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HEADER ══════════════════════════════════════════════════ -->
+<div class="doc-header">
+  <div class="eyebrow">V3 · ONE MECHANISM FOR DOC AND PDF</div>
+  <h1>Rail on by default. One icon hides it.</h1>
+  <div class="lede">
+    The rail is <b>on by default</b>; a <b>side-panel icon in the topbar</b> hides or shows it —
+    remembered per doc. Rail glyphs open panels directly (lit glyph = open panel), the same
+    roster as the panel tabs. PDFs get a matching <b>left icon for page thumbnails</b>,
+    and the reading ground is <b>white</b>.
+  </div>
+</div>
+
+<!-- ═══════ FRAME A · DOC — ⓘ open via rail ══════════════════════════ -->
+<div class="frame" style="left:80px; top:340px; width:1360px; height:820px;">
+  <div class="frame-label">FRAME A · <b>Doc</b> — rail on (default) · ⓘ glyph opened the info panel directly</div>
+
+  <div class="world-rail">
+    <div class="brand">L</div>
+    <div class="world">TX</div>
+    <div class="add">+</div>
+    <div class="ver">0.6.0</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+        <div class="crumb">Report <span class="sep">/</span> <span class="here">Abstract</span></div>
+        <div class="modes">
+          <span class="m active">write</span>
+          <span class="m">read</span>
+          <span class="m">split</span>
+          <span class="m">space</span>
+          <span class="sep">│</span>
+          <span class="m">⌕</span>
+          <span class="m">cite</span>
+          <span class="sep">│</span>
+          <span class="sbic r on"></span>
+        </div>
+    </div>
+
+    <div class="mbody">
+      <div style="flex:1; display:flex; justify-content:center; overflow:hidden; background:var(--white);">
+        <div style="width:600px; padding-top:64px; display:flex; flex-direction:column; gap:16px;">
+          <div style="font-family:var(--serif); font-size:30px; letter-spacing:-.5px;">Abstract</div>
+          <div style="font-family:var(--mono); font-size:9px; letter-spacing:1.5px; color:var(--ink4);">DRAFT · REPORT · UPDATED 25M AGO</div>
+          <div style="font-family:var(--serif); font-size:15px; color:var(--ink2); line-height:1.75; text-wrap:pretty;">
+            We study how cognition unfolds as a trajectory rather than a sequence of
+            discrete states, and ask what a dynamical vocabulary buys the working scientist.
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:6px;">
+            <div style="height:1px; background:var(--rule);"></div>
+            <div style="height:1px; background:var(--rule); width:94%;"></div>
+            <div style="height:1px; background:var(--rule); width:88%;"></div>
+            <div style="height:1px; background:var(--rule);"></div>
+            <div style="height:1px; background:var(--rule); width:72%;"></div>
+          </div>
+        </div>
+      </div>
+
+    <!-- info panel -->
+    <div class="r-panel">
+      <div class="head">
+        <span class="ti">Info</span>
+        <span class="n">ABSTRACT</span>
+      </div>
+      <div class="tabs">
+        <span>OUTLINE</span><span class="on">INFO</span><span>HISTORY</span><span>ACTIONS</span>
+      </div>
+
+      <div style="flex:1; overflow:hidden; padding-top:10px;">
+        <div class="inforow"><span class="k">WORDS</span><span class="v">1,204</span></div>
+        <div class="inforow"><span class="k">CHARACTERS</span><span class="v">7,310</span></div>
+        <div class="inforow"><span class="k">UPDATED</span><span class="v">25m ago</span></div>
+        <div class="inforule"></div>
+        <div class="inforow"><span class="k">SECTION</span><span class="v">Report</span></div>
+        <div class="inforow"><span class="k">STATUS</span><span class="v">Draft&nbsp;&nbsp;<span style="color:var(--ink4); font-family:var(--sans); font-size:11px;">⌄</span></span></div>
+        <div class="inforule"></div>
+        <div class="inforow"><span class="k">WORD LIMIT</span><span class="v fld mut">&nbsp;</span></div>
+        <div class="inforow"><span class="k">CHAR LIMIT</span><span class="v fld mut">&nbsp;</span></div>
+        <div class="inforow"><span class="k">DUE DATE</span><span class="v fld mut">dd / mm / yyyy</span></div>
+      </div>
+
+      <div style="border-top:1px solid var(--ruleS); padding:10px 20px;
+                    font-family:var(--mono); font-size:9px; letter-spacing:1px; color:var(--ink4);">
+        PER-DOC · REMEMBERED
+      </div>
+    </div>
+
+    <!-- doc rail — ⓘ active; roster = the panel tabs -->
+    <div class="r-rail">
+      <div class="glyphs">
+        <div class="rg">☰</div>
+        <div class="rg on">ⓘ</div>
+        <div class="rg">⟲</div>
+        <div class="rg more">⋯</div>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ FRAME B · DOC — rail hidden via the topbar icon ══════════ -->
+<div class="frame" style="left:80px; top:1280px; width:1360px; height:560px;">
+  <div class="frame-label">FRAME B · <b>Doc, rail hidden</b> — the side-panel icon is the only trace; state remembered per doc</div>
+
+  <div class="world-rail">
+    <div class="brand">L</div>
+    <div class="world">TX</div>
+    <div class="add">+</div>
+    <div class="ver">0.6.0</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+        <div class="crumb">Report <span class="sep">/</span> <span class="here">Abstract</span></div>
+        <div class="modes">
+          <span class="m active">write</span>
+          <span class="m">read</span>
+          <span class="m">split</span>
+          <span class="m">space</span>
+          <span class="sep">│</span>
+          <span class="m">⌕</span>
+          <span class="m">cite</span>
+          <span class="sep">│</span>
+          <span class="sbic r"></span>
+        </div>
+    </div>
+
+      <div style="flex:1; display:flex; justify-content:center; overflow:hidden; background:var(--white);">
+        <div style="width:600px; padding-top:64px; display:flex; flex-direction:column; gap:16px;">
+          <div style="font-family:var(--serif); font-size:30px; letter-spacing:-.5px;">Abstract</div>
+          <div style="font-family:var(--serif); font-size:15px; color:var(--ink2); line-height:1.75; text-wrap:pretty;">
+            We study how cognition unfolds as a trajectory rather than a sequence of
+            discrete states, and ask what a dynamical vocabulary buys the working scientist.
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:6px;">
+            <div style="height:1px; background:var(--rule);"></div>
+            <div style="height:1px; background:var(--rule); width:94%;"></div>
+            <div style="height:1px; background:var(--rule); width:88%;"></div>
+          </div>
+        </div>
+      </div>
+  </div>
+</div>
+
+<!-- ═══════ FRAME C · PDF — at rest, white ground ════════════════════ -->
+<div class="frame" style="left:80px; top:1960px; width:1360px; height:940px;">
+  <div class="frame-label">FRAME C · <b>PDF at rest</b> — white ground · left icon for thumbnails · rail carries the ticks</div>
+
+  <div class="world-rail">
+    <div class="brand">L</div>
+    <div class="world">TX</div>
+    <div class="add">+</div>
+    <div class="ver">0.6.0</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+        <span class="tbic"></span>
+        <div class="crumb" style="margin-left:6px;">Library <span class="sep">/</span> <span class="here">Dynamic-Systems-Theor…</span> <span style="color:var(--ink4);">· page 12 of 55</span></div>
+        <div class="modes">
+          <span class="m">write</span>
+          <span class="m active">read</span>
+          <span class="m">split</span>
+          <span class="m">space</span>
+          <span class="sep">│</span>
+          <span class="m">⌕</span>
+          <span class="m">cite</span>
+          <span class="sep">│</span>
+          <span class="sbic r on"></span>
+        </div>
+    </div>
+
+    <div class="mbody">
+      <div style="flex:1; position:relative; background:var(--white); overflow:hidden;
+                   display:flex; justify-content:center;">
+
+        <!-- the page — white on white, held by a hairline -->
+        <div style="width:540px; height:712px; margin-top:52px; background:var(--white);
+                      border:1px solid var(--rule); box-shadow:0 2px 14px rgba(0,0,0,.04);
+                      padding:52px 56px; position:relative; display:flex; flex-direction:column; gap:15px;">
+
+          <div style="font-family:var(--mono); font-size:9px; color:var(--ink4); letter-spacing:1.5px; margin-bottom:6px;">
+            §2.3 · TRAJECTORIES OF CHANGE
+          </div>
+
+          <div style="font-family:var(--serif); font-size:14.5px; color:var(--ink); line-height:1.7; text-wrap:pretty;">
+            <span style="background:#fff3a8;">A dynamic system is one whose state changes over time according to a fixed rule.</span>
+            The behaviour of interest is therefore not a static configuration but a
+            trajectory — the sequence of states the system passes through as time advances.
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="height:1px; background:var(--ruleS);"></div>
+            <div style="height:1px; background:var(--ruleS); width:96%;"></div>
+            <div style="height:1px; background:var(--ruleS); width:88%;"></div>
+            <div style="height:1px; background:var(--ruleS);"></div>
+            <div style="height:1px; background:var(--ruleS); width:92%;"></div>
+          </div>
+
+          <div style="font-family:var(--serif); font-size:14.5px; color:var(--ink); line-height:1.7;">
+            Two features distinguish the trajectory view.
+            <span style="background:#cfe3fa;">First, initial conditions matter: nearby starting points may diverge without limit.</span>
+            <span style="background:#d6ebcf;">Second, the rule itself may depend on history, so the past shapes the response of the present to any new input.</span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="height:1px; background:var(--ruleS);"></div>
+            <div style="height:1px; background:var(--ruleS); width:78%;"></div>
+            <div style="height:1px; background:var(--ruleS);"></div>
+            <div style="height:1px; background:var(--ruleS); width:85%;"></div>
+            <div style="height:1px; background:var(--ruleS); width:92%;"></div>
+            <div style="height:1px; background:var(--ruleS); width:70%;"></div>
+          </div>
+
+          <div style="margin-top:auto; display:flex; justify-content:space-between;
+                        font-family:var(--mono); font-size:9px; color:var(--ink4); letter-spacing:1px;">
+            <span>DYNAMIC SYSTEMS THEORY</span><span>12</span>
+          </div>
+        </div>
+
+        <!-- highlight ticks — on the rail hairline -->
+        <div style="position:absolute; right:0; top:110px; height:560px;">
+          <div style="position:absolute; right:-5px; top:16%; width:9px; height:16px; background:#fff3a8; border:1px solid #d9c95a;"></div>
+          <div style="position:absolute; right:-5px; top:38%; width:9px; height:16px; background:#cfe3fa; border:1px solid #85a5cf;"></div>
+          <div style="position:absolute; right:-5px; top:43%; width:9px; height:16px; background:#d6ebcf; border:1px solid #7da975;"></div>
+        </div>
+
+        <!-- pager -->
+        <div style="position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+                     font-family:var(--mono); font-size:11px; letter-spacing:2px; color:var(--ink3);">
+          ‹&nbsp;&nbsp;&nbsp;12 / 55&nbsp;&nbsp;&nbsp;›
+        </div>
+      </div>
+
+    <!-- pdf rail — at rest; ¶ carries its count -->
+    <div class="r-rail">
+      <div class="glyphs">
+        <div class="rg">¶<span class="ct">4</span></div>
+        <div class="rg">ⓘ</div>
+        <div class="rg">⟲</div>
+        <div class="rg more">⋯</div>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ FRAME D · PDF — thumbnails + highlights open ═════════════ -->
+<div class="frame" style="left:80px; top:3020px; width:1360px; height:940px;">
+  <div class="frame-label">FRAME D · <b>PDF, both sides open</b> — ▤ thumbnails left · ¶ highlights right · all below the menu bar</div>
+
+  <div class="world-rail">
+    <div class="brand">L</div>
+    <div class="world">TX</div>
+    <div class="add">+</div>
+    <div class="ver">0.6.0</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+        <span class="tbic on"></span>
+        <div class="crumb" style="margin-left:6px;">Library <span class="sep">/</span> <span class="here">Dynamic-Systems-Theor…</span></div>
+        <div class="modes">
+          <span class="m">write</span>
+          <span class="m active">read</span>
+          <span class="m">split</span>
+          <span class="m">space</span>
+          <span class="sep">│</span>
+          <span class="m">⌕</span>
+          <span class="m">cite</span>
+          <span class="sep">│</span>
+          <span class="sbic r on"></span>
+        </div>
+    </div>
+
+    <div class="mbody">
+    <!-- thumbnails column — hangs below the menu bar -->
+    <div class="t-col">
+      <div class="body">
+        <div class="thumb">
+          <div class="pg">
+            <div class="ln" style="background:var(--ink3); width:60%;"></div>
+            <div class="ln"></div><div class="ln" style="width:85%;"></div><div class="ln"></div>
+          </div><div class="n">1</div>
+        </div>
+        <div class="thumb">
+          <div class="pg">
+            <div class="ln"></div><div class="ln" style="width:90%;"></div>
+            <div class="hl" style="background:#ffd6e0; width:70%;"></div>
+            <div class="ln" style="width:80%;"></div>
+          </div><div class="n">3</div>
+        </div>
+        <div style="font-family:var(--mono); font-size:9px; color:var(--ink4); letter-spacing:2px;">···</div>
+        <div class="thumb">
+          <div class="pg">
+            <div class="ln"></div><div class="ln" style="width:85%;"></div>
+            <div class="ln" style="width:92%;"></div><div class="ln" style="width:75%;"></div>
+          </div><div class="n">11</div>
+        </div>
+        <div class="thumb active">
+          <div class="pg">
+            <div class="ln" style="background:var(--ink3); width:55%;"></div>
+            <div class="hl" style="background:#fff3a8; width:85%;"></div>
+            <div class="ln"></div>
+            <div class="hl" style="background:#cfe3fa; width:78%;"></div>
+            <div class="hl" style="background:#d6ebcf; width:90%;"></div>
+          </div><div class="n">12</div>
+        </div>
+        <div class="thumb">
+          <div class="pg">
+            <div class="ln"></div><div class="ln" style="width:88%;"></div>
+            <div class="ln" style="width:70%;"></div><div class="ln"></div>
+          </div><div class="n">13</div>
+        </div>
+      </div>
+      <div class="foot">‹ 12 / 55 ›</div>
+    </div>
+
+      <div style="flex:1; position:relative; background:var(--white); overflow:hidden;
+                   display:flex; justify-content:center;">
+
+        <!-- the page -->
+        <div style="width:520px; height:686px; margin-top:52px; background:var(--white);
+                      border:1px solid var(--rule); box-shadow:0 2px 14px rgba(0,0,0,.04);
+                      padding:48px 52px; position:relative; display:flex; flex-direction:column; gap:14px;">
+
+          <div style="font-family:var(--mono); font-size:9px; color:var(--ink4); letter-spacing:1.5px; margin-bottom:6px;">
+            §2.3 · TRAJECTORIES OF CHANGE
+          </div>
+
+          <div style="font-family:var(--serif); font-size:14px; color:var(--ink); line-height:1.7; text-wrap:pretty;">
+            <span style="background:#fff3a8;">A dynamic system is one whose state changes over time according to a fixed rule.</span>
+            The behaviour of interest is therefore not a static configuration but a trajectory.
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="height:1px; background:var(--ruleS);"></div>
+            <div style="height:1px; background:var(--ruleS); width:96%;"></div>
+            <div style="height:1px; background:var(--ruleS); width:88%;"></div>
+            <div style="height:1px; background:var(--ruleS);"></div>
+          </div>
+
+          <div style="font-family:var(--serif); font-size:14px; color:var(--ink); line-height:1.7;">
+            Two features distinguish the trajectory view.
+            <span style="background:#cfe3fa;">First, initial conditions matter: nearby starting points may diverge without limit.</span>
+            <span style="background:#d6ebcf;">Second, the rule itself may depend on history.</span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="height:1px; background:var(--ruleS);"></div>
+            <div style="height:1px; background:var(--ruleS); width:78%;"></div>
+            <div style="height:1px; background:var(--ruleS);"></div>
+            <div style="height:1px; background:var(--ruleS); width:85%;"></div>
+            <div style="height:1px; background:var(--ruleS); width:70%;"></div>
+          </div>
+
+          <div style="margin-top:auto; display:flex; justify-content:space-between;
+                        font-family:var(--mono); font-size:9px; color:var(--ink4); letter-spacing:1px;">
+            <span>DYNAMIC SYSTEMS THEORY</span><span>12</span>
+          </div>
+        </div>
+
+        <!-- pager -->
+        <div style="position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+                     font-family:var(--mono); font-size:11px; letter-spacing:2px; color:var(--ink3);">
+          ‹&nbsp;&nbsp;&nbsp;12 / 55&nbsp;&nbsp;&nbsp;›
+        </div>
+      </div>
+
+    <!-- highlights panel -->
+    <div class="r-panel">
+      <div class="head">
+        <span class="ti">Highlights &amp; notes</span>
+        <span class="n">4</span>
+      </div>
+
+      <div style="flex:1; overflow:hidden;">
+        <div class="hl-group">P. 12</div>
+        <div class="hl-entry" style="border-left-color:#f2df84;">
+          <div class="q">A dynamic system is one whose state changes over time according to a fixed rule.</div>
+          <div class="t">2:04 PM</div>
+        </div>
+        <div class="hl-entry" style="border-left-color:#a8c4e5; background:var(--off);">
+          <div class="q">Initial conditions matter: nearby starting points may diverge without limit.</div>
+          <div class="q" style="font-style:italic; color:var(--ink3); margin-top:6px;">↳ use this for the section on why my model needs a warm-up window.</div>
+          <div class="t">2:07 PM · NOTE</div>
+        </div>
+        <div class="hl-entry" style="border-left-color:#a3c69a;">
+          <div class="q">The rule itself may depend on history, so the past shapes the response of the present…</div>
+          <div class="t">2:09 PM</div>
+        </div>
+        <div class="hl-group">P. 3</div>
+        <div class="hl-entry" style="border-left-color:#e5b3c1;">
+          <div class="q" style="color:var(--ink3);">Cognition is what the whole embodied system does over time…</div>
+          <div class="t">YESTERDAY</div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--ruleS); padding:12px 20px;
+                    display:flex; flex-direction:column; gap:6px;">
+        <span style="font-family:var(--mono); font-size:9px; letter-spacing:1.2px; color:var(--ink);
+                       border-bottom:1px solid var(--ink); padding-bottom:2px; align-self:flex-start;">+ ADD TO BRAIN SPACE</span>
+        <span style="font-family:var(--serif); font-style:italic; font-size:11px; color:var(--ink4);">
+          optional — files the pdf and these 4 as cards
+        </span>
+      </div>
+    </div>
+
+    <!-- pdf rail — ¶ active -->
+    <div class="r-rail">
+      <div class="glyphs">
+        <div class="rg on">¶</div>
+        <div class="rg">ⓘ</div>
+        <div class="rg">⟲</div>
+        <div class="rg more">⋯</div>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ side annotations ═════════════════════════════════════════ -->
+<div class="anno" style="left:1480px; top:340px; max-width:290px;">
+  <b>THE MECHANISM</b> · agreed<br/>
+  <br/>
+  · rail ON by default; the side-panel<br/>
+  &nbsp;&nbsp;icon in the topbar hides / shows it<br/>
+  · the menu bar keeps full width —<br/>
+  &nbsp;&nbsp;rail + panels hang below its line<br/>
+  · each glyph opens its panel directly —<br/>
+  &nbsp;&nbsp;lit glyph = what's open, always<br/>
+  · panel tabs = same roster as glyphs;<br/>
+  &nbsp;&nbsp;two views of one switch<br/>
+  · ⋯ = overflow actions only,<br/>
+  &nbsp;&nbsp;never show / hide
+</div>
+
+<div class="anno" style="left:1480px; top:1280px; max-width:290px;">
+  <b>HIDDEN, NOT LOST</b><br/>
+  <br/>
+  the icon stays in the topbar —<br/>
+  the entry point never disappears;<br/>
+  open / hidden remembered per doc
+</div>
+
+<div class="anno" style="left:1480px; top:1960px; max-width:290px;">
+  <b>PDF ON WHITE</b><br/>
+  <br/>
+  · reading ground is white; the page<br/>
+  &nbsp;&nbsp;is held by a hairline + soft shadow<br/>
+  · left icon = page stack, its own glyph —<br/>
+  &nbsp;&nbsp;opens thumbnails on the left<br/>
+  · ¶ carries its count — answers<br/>
+  &nbsp;&nbsp;"anything there?" without opening<br/>
+  · ticks stay on the rail hairline
+</div>
+
+<div class="anno" style="left:1480px; top:3020px; max-width:290px;">
+  <b>BOTH SIDES OPEN</b><br/>
+  <br/>
+  · topbar spans the whole window;<br/>
+  &nbsp;&nbsp;thumbnails · panel · rail all<br/>
+  &nbsp;&nbsp;start below its hairline<br/>
+  · left side = navigation (pages)<br/>
+  · right side = meaning (highlights,<br/>
+  &nbsp;&nbsp;info, history)<br/>
+  · pager folded under the thumbs<br/>
+  &nbsp;&nbsp;when they're open
+</div>
+
+<!-- ON A PHONE -->
+<section style="position:absolute; left:80px; top:4060px; width:1360px; padding-bottom:80px;">
+  <h2 style="font-family:var(--serif); font-size:36px; font-weight:400; letter-spacing:-.7px; margin:0 0 8px;">On a phone</h2>
+  <p style="font-family:var(--serif); font-style:italic; font-size:16px; color:#595959; line-height:1.55; max-width:62ch; margin:0 0 36px;">The rail and side panels become two buttons at the bottom. Pages on the left, highlights on the right, as on desktop.</p>
+  <writer-phones screens="read,pdf,pdfsel,pdfpages,pdfmarks"></writer-phones>
+</section>
+<script>
+/* writer-phone.js */
+/* Writer phone screens.
+   One file draws every phone mockup, so the pages can't drift apart.
+   Use on any page: <writer-phones screens="write,typing,nav"></writer-phones>
+   or one at a time: <writer-phone screen="write"></writer-phone>
+   Follows the design system: Source Serif 4 for titles and prose, Geist for the
+   interface and 12 px captions, sentence case, square corners, 16 px sheet tops. */
+(function () {
+  if (window.customElements.get('writer-phone')) return;
+  const ICONS = {"arrow-left":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","arrow-up":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","arrow-up-down":"<path d=\"m21 16-4 4-4-4\"/><path d=\"M17 20V4\"/><path d=\"m3 8 4-4 4 4\"/><path d=\"M7 4v16\"/>","battery-full":"<path d=\"M10 10v4\"/><path d=\"M14 10v4\"/><path d=\"M22 14v-4\"/><path d=\"M6 10v4\"/><rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\"/>","bold":"<path d=\"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8\"/>","book-open":"<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>","brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\"/><path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.465\"/><path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.465\"/><path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","chevrons-up-down":"<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/><path d=\"M12 17h.01\"/>","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5v14a9 3 0 0 0 18 0V5\"/><path d=\"M3 12a9 3 0 0 0 18 0\"/>","delete":"<path d=\"M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z\"/><path d=\"m12 9 6 6\"/><path d=\"m18 9-6 6\"/>","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","ellipsis-vertical":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"5\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\"1\"/>","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","folder":"<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>","highlighter":"<path d=\"m9 11-6 6v3h9l3-3\"/><path d=\"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4\"/>","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","italic":"<line x1=\"19\" x2=\"10\" y1=\"4\" y2=\"4\"/><line x1=\"14\" x2=\"5\" y1=\"20\" y2=\"20\"/><line x1=\"15\" x2=\"9\" y1=\"4\" y2=\"20\"/>","keyboard-off":"<path d=\"M20 4a2 2 0 0 1 2 2\"/><path d=\"M22 6v10.41\"/><path d=\"M7 16h9\"/><path d=\"M9.69 4H20\"/><path d=\"M14 8h.01\"/><path d=\"M18 8h.01\"/><path d=\"m2 2 20 20\"/><path d=\"M20 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2\"/><path d=\"M6 8h.01\"/><path d=\"M8 12h.01\"/>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","library":"<path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/>","list":"<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>","maximize-2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","message-square":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/>","minimize-2":"<path d=\"m14 10 7-7\"/><path d=\"M20 10h-6V4\"/><path d=\"m3 21 7-7\"/><path d=\"M4 14h6v6\"/>","notebook-pen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","quote":"<path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/><path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","share":"<path d=\"M12 2v13\"/><path d=\"m16 6-4-4-4 4\"/><path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/>","signal":"<path d=\"M2 20h.01\"/><path d=\"M7 20v-4\"/><path d=\"M12 20v-8\"/><path d=\"M17 20V8\"/><path d=\"M22 4v16\"/>","sliders-horizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","smartphone":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\"/>","undo-2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\"/>","upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","wifi":"<path d=\"M12 20h.01\"/><path d=\"M2 8.82a15 15 0 0 1 20 0\"/><path d=\"M5 12.859a10 10 0 0 1 14 0\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","star-on":"<path fill=\"currentColor\" d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\"/>"};
+  const ic = (n, s = 20, w = 1.75) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+
+  const css = `
+  writer-phone{display:block} writer-phones{display:flex;flex-wrap:wrap;gap:44px 40px;align-items:flex-start}
+  .wp-fig{margin:0;width:406px}
+  .wp-cap{padding:14px 8px 0;min-height:80px;font:500 14px/1.4 'Geist',system-ui,sans-serif;color:#111}
+  .wp-cap span{display:block;margin-top:2px;font:400 13px/1.5 'Geist',system-ui,sans-serif;color:#595959;text-wrap:pretty}
+  .wp{--ink:#111;--ink2:#404040;--ink3:#737373;--ink4:#a3a3a3;--rule:#e5e5e5;--ruleS:#f0f0f0;--off:#fafafa;
+    width:406px;height:860px;padding:8px;background:#000;border-radius:52px;box-sizing:border-box;text-align:left}
+  .wp *{box-sizing:border-box}
+  .wp-s{position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;background:#fff;color:var(--ink);
+    font:400 15px/1.4 'Geist',system-ui,sans-serif;letter-spacing:0;display:flex;flex-direction:column}
+  .wp button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;text-align:left;cursor:pointer;letter-spacing:0}
+  .wp h3,.wp h4,.wp p{margin:0;letter-spacing:0} .wp svg{display:block;flex:none}
+  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:600;font-size:15px;line-height:1.2}
+  .wp-st i{display:flex;gap:5px;align-items:center}
+  .wp-top{height:52px;flex:none;display:flex;align-items:center;padding:0 4px;border-bottom:1px solid var(--rule)}
+  .wp .wp-ib{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+  .wp .wp-ib.on{background:var(--ink);color:#fff}
+  .wp-tt{flex:1;min-width:0;font:500 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  .wp-tt small{font:400 12px/1 'Geist',system-ui,sans-serif;color:var(--ink3);margin-left:8px}
+  .wp-body{flex:1;min-height:0;overflow:hidden;position:relative}
+  .wp-tabs{flex:none;display:flex;height:90px;padding-bottom:34px;border-top:1px solid var(--rule);background:#fff}
+  .wp .wp-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;line-height:1;color:var(--ink3)}
+  .wp .wp-tabs button.on{color:var(--ink);font-weight:500}
+  .wp-home{position:absolute;z-index:9;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111}
+  .wp-doc{padding:28px 24px 0}
+  .wp-doc h3,.wp-h{font:400 30px/1.15 'Source Serif 4',Georgia,serif;letter-spacing:-.5px;text-wrap:balance}
+  .wp-doc p{font:400 18px/1.62 'Source Serif 4',Georgia,serif;color:var(--ink2);margin-top:18px;text-wrap:pretty}
+  .wp-doc h4{font:400 22px/1.25 'Source Serif 4',Georgia,serif;margin-top:26px}
+  .wp-c{font:400 12px/1.4 'Geist',system-ui,sans-serif;color:var(--ink3)}
+  .wp-it{font:italic 400 15px/1.5 'Source Serif 4',Georgia,serif;color:var(--ink3)}
+  .wp-caret{display:inline-block;width:2px;height:22px;background:var(--ink);vertical-align:-4px;margin-left:1px}
+  .wp-sel{background:#d9d9d9} .wp-y{background:#fff3a8} .wp-b{background:#cfe3fa} .wp-g{background:#d6ebcf} .wp-p{background:#ffd6e0}
+  .wp-fmt{flex:none;height:49px;display:flex;align-items:center;padding:0 4px;border-top:1px solid var(--rule);background:#fff}
+  .wp-fmt u{flex:1}
+  .wp .wp-aa{font:400 21px/1 'Source Serif 4',Georgia,serif}
+  .wp-kb{flex:none;height:291px;background:#d4d6db;padding:8px 3px 0;color:#111}
+  .wp-kb div{display:flex;justify-content:center;gap:6px;margin-bottom:11px}
+  .wp-kb b{height:43px;width:33px;border-radius:5px;background:#fff;box-shadow:0 1px 0 #8f9196;font:400 21px/43px system-ui,sans-serif;text-align:center}
+  .wp-kb b.m{background:#b4b8c1;width:43px;font-size:15px;display:flex;align-items:center;justify-content:center} .wp-kb b.w{flex:1;font-size:15px} .wp-kb b.r{width:90px;font-size:15px;background:#b4b8c1}
+  .wp-kb.n b{width:122px;height:47px;font-size:23px;line-height:47px} .wp-kb.n b.z{background:none;box-shadow:none;display:flex;align-items:center;justify-content:center}
+  .wp-scrim{position:absolute;inset:0;background:rgba(17,17,17,.4);z-index:2}
+  .wp-sheet{position:absolute;z-index:3;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:0 0 34px;display:flex;flex-direction:column}
+  .wp-sheet.k{padding-bottom:0}
+  .wp-grab{width:36px;height:4px;border-radius:2px;background:#d4d4d4;margin:8px auto 0;flex:none}
+  .wp-sh{display:flex;align-items:center;min-height:52px;padding:0 4px 0 20px;flex:none}
+  .wp-sh h4{flex:1;font:500 17px/1.2 'Source Serif 4',Georgia,serif}
+  .wp-row{display:flex;align-items:center;gap:14px;min-height:52px;width:100%;padding:0 20px;border-bottom:1px solid var(--ruleS);font-size:16px}
+  .wp .wp-row{padding:0 20px} .wp .wp-row.last{border-bottom:0}
+  .wp-row>span:not(.wp-tg){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wp-row>em{font:400 14px/1.3 'Geist',system-ui,sans-serif;color:var(--ink3);flex:none}
+  .wp-row>svg{color:var(--ink3)} .wp-row.on{font-weight:500;background:var(--off)} .wp-row.on>svg{color:var(--ink)}
+  .wp-grp{padding:20px 20px 6px;font:400 12px/1.4 'Geist',system-ui,sans-serif;color:var(--ink3)}
+  .wp-chips{display:flex;gap:8px}
+  .wp .wp-chips button{height:44px;flex:1;text-align:center;border:1px solid var(--rule);font-size:15px;white-space:nowrap;padding:0 6px}
+  .wp .wp-chips button.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:500}
+  .wp .wp-btn{height:48px;padding:0 20px;border:1px solid var(--ink);font-weight:500;font-size:15px;text-align:center;flex:1}
+  .wp .wp-btn.p{background:var(--ink);color:#fff}
+  .wp .wp-lk{height:44px;font-weight:500;font-size:15px;display:inline-flex;align-items:center;min-width:44px} .wp-lk span{border-bottom:1px solid currentColor;line-height:1.35}
+  .wp-fld{display:flex;align-items:center;gap:10px;height:48px;border-bottom:1px solid var(--rule);font-size:16px;color:var(--ink3)}
+  .wp-fld.f{border-color:var(--ink);color:var(--ink)}
+  .wp-tg{width:44px;height:24px;border-radius:12px;border:1px solid var(--ink4);position:relative;flex:none} .wp-tg::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:9px;background:var(--ink3)}
+  .wp-tg.on{background:var(--ink);border-color:var(--ink)} .wp-tg.on::after{left:22px;background:#fff}
+  .wp-nav{position:absolute;z-index:3;top:0;bottom:0;left:0;width:326px;background:var(--off);display:flex;flex-direction:column}
+  .wp-two{padding:14px 20px;border-bottom:1px solid var(--ruleS);display:block;width:100%}
+  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:500 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
+  .wp-card{position:absolute;background:#fff;border:1px solid var(--rule);padding:12px 14px} .wp-card p{font:400 16px/1.4 'Source Serif 4',Georgia,serif;margin-top:4px}
+  .wp-dlg{position:absolute;z-index:3;left:24px;right:24px;background:#fff;border:1px solid var(--rule);padding:24px}
+  .wp-dlg h4{font:400 24px/1.2 'Source Serif 4',Georgia,serif} .wp-dlg p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink2)} .wp-act{display:flex;gap:10px;margin-top:24px}
+  .wp-mid{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 36px;gap:10px} .wp-mid .wp-btn{flex:none;margin-top:14px}
+  .wp-pg{background:#fff;border:1px solid var(--rule)} .wp-ln{height:1px;background:var(--rule);margin-top:9px}
+  `;
+  const P = (s) => `<p>${s}</p>`;
+  const st = () => `<div class="wp-st"><span>9:41</span><i>${ic('signal', 17, 2.2)}${ic('wifi', 17, 2.2)}${ic('battery-full', 22, 1.8)}</i></div>`;
+  const ib = (n, l, on) => `<button class="wp-ib${on ? ' on' : ''}" aria-label="${l}">${ic(n)}</button>`;
+  const top = (t, o = {}) => `<div class="wp-top">${o.left ?? ib('menu', 'Open navigation')}<div class="wp-tt">${t}</div>${o.right ?? ib('maximize-2', 'Focus mode') + ib('ellipsis', 'This document')}</div>`;
+  const back = (t, right = '') => top(t, { left: ib('arrow-left', 'Back'), right });
+  const TABS = [['pencil', 'Write'], ['book-open', 'Read'], ['brain', 'Brain'], ['quote', 'Cite'], ['ellipsis', 'More']];
+  const tabs = (a) => `<div class="wp-tabs">${TABS.map(([i, l]) => `<button class="${l === a ? 'on' : ''}">${ic(i, 22, l === a ? 2 : 1.6)}${l}</button>`).join('')}</div>`;
+  const kr = (s, a = '', z = '') => `<div>${a}${[...s].map((k) => `<b>${k}</b>`).join('')}${z}</div>`;
+  const kb = (ret = 'return') => `<div class="wp-kb" aria-hidden="true">${kr('qwertyuiop')}${kr('asdfghjkl')}${kr('zxcvbnm', `<b class="m">${ic('arrow-up', 20)}</b>`, `<b class="m">${ic('delete', 20)}</b>`)}<div><b class="r">123</b><b class="w">space</b><b class="r">${ret}</b></div></div>`;
+  const kbn = () => `<div class="wp-kb n" aria-hidden="true">${kr('123')}${kr('456')}${kr('789')}<div><b class="z"></b><b>0</b><b class="z">${ic('delete', 24)}</b></div></div>`;
+  const fmt = (on = []) => `<div class="wp-fmt"><button class="wp-ib wp-aa${on.includes('aa') ? ' on' : ''}" aria-label="Text style">Aa</button>${ib('bold', 'Bold', on.includes('b'))}${ib('italic', 'Italic', on.includes('i'))}${ib('list', 'List', on.includes('l'))}${ib('quote', 'Add a citation', on.includes('c'))}<u></u>${ib('undo-2', 'Undo')}${ib('keyboard-off', 'Hide keyboard')}</div>`;
+  const row = (l, o = {}) => `<button class="wp-row${o.on ? ' on' : ''}${o.last ? ' last' : ''}"${o.h ? ` style="min-height:${o.h}px"` : ''}>${o.i ? ic(o.i) : ''}<span>${l}</span>${o.v ? `<em>${o.v}</em>` : ''}${o.e ? ic(o.e, 18) : ''}</button>`;
+  const grp = (l, s = '') => `<div class="wp-grp" style="${s}">${l}</div>`;
+  const sh = (t, r = ib('x', 'Close')) => `<div class="wp-grab"></div><div class="wp-sh"><h4>${t}</h4>${r}</div>`;
+  const sheet = (h, inner, c = '') => `<div class="wp-scrim"></div><div class="wp-sheet ${c}" style="${h ? `height:${h}px` : ''}">${inner}</div>`;
+  const chips = (a, on) => `<div class="wp-chips">${a.map((l, i) => `<button class="${i === on ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const lk = (l) => `<button class="wp-lk"><span>${l}</span></button>`;
+  const btn = (l, p) => `<button class="wp-btn${p ? ' p' : ''}">${l}</button>`;
+  const body = (h, s = '') => `<div class="wp-body" style="${s}">${h}</div>`;
+  const two = (a, b) => `<button class="wp-two"><strong>${a}</strong><span>${b}</span></button>`;
+  const pad = (h, s = '') => `<div style="padding:0 20px;${s}">${h}</div>`;
+  const foot = (h) => `<div style="margin-top:auto;border-top:1px solid var(--rule);padding:12px 20px 0;display:flex;gap:10px">${h}</div>`;
+  const lines = (n) => Array.from({ length: n }, (_, i) => `<div class="wp-ln" style="width:${[100, 94, 98, 88, 100, 72][i % 6]}%"></div>`).join('');
+
+  const bell = "The bell-keeper";
+  const b1 = 'The bell-keeper rang on the wrong morning.';
+  const b2 = "There were rules about this. Father Ellom kept them in a book the colour of pepper, and the book was supposed to live on the second shelf above the basin where Mira's mother had once kept the salt.";
+  const b3 = 'Mira walked the long way around the square. She did not look at the tower, because the tower had not been wrong in eighty-one years and she did not want to be the one to notice.';
+  const b4 = 'The bell rang again. She counted: one, two, three. It should have been seven.';
+  const story = (x = '') => `<div class="wp-doc"><h3>The bell-keeper\u2019s last morning</h3>${P(b1)}${P(b2)}${P(b3)}${P(b4)}${x}</div>`;
+  const under = (t = bell, d) => st() + top(t) + body(d || story());
+  const pdfName = 'Dynamic systems theory';
+  const pdfPage = (sel) => `<div class="wp-pg" style="margin:14px 14px 0;height:560px;padding:34px 26px;font:400 16px/1.62 'Source Serif 4',Georgia,serif;color:#111;position:relative">
+    <div class="wp-c" style="margin-bottom:14px">2.3 Trajectories of change</div>
+    <span class="wp-y">A dynamic system is one whose state changes over time according to a fixed rule.</span> The behaviour of interest is a trajectory: the sequence of states the system passes through as time advances.
+    <div style="height:14px"></div>Two features distinguish the trajectory view. <span class="${sel ? 'wp-sel' : 'wp-b'}">First, initial conditions matter: nearby starting points may diverge without limit.</span> ${sel ? 'Second, the rule itself may depend on history.' : '<span class="wp-g">Second, the rule itself may depend on history.</span>'}
+    <div style="margin-top:14px">${lines(9)}</div></div>`;
+  const pdfTop = back(`${pdfName}`, ib('search', 'Find in this file') + ib('ellipsis', 'This file'));
+  const pager = (n = 4) => `<div class="wp-tabs"><button>${ic('layout-grid', 22, 1.6)}Pages</button><button style="flex:1.4;color:var(--ink);font-size:15px;gap:0">12 of 55</button><button>${ic('highlighter', 22, 1.6)}Highlights</button></div>`;
+  const cite = (t, a, y) => two(t, `${a}, ${y}`);
+  const cites = [['Development as a dynamic system', 'Smith and Thelen', 2003], ['Whatever next? Predictive brains', 'Clark', 2013], ['The Embodied Mind', 'Varela, Thompson and Rosch', 1991], ['Ph\u00e9nom\u00e9nologie de la perception', 'Merleau-Ponty', 1945], ['The Rhetoric of Aristotle', 'Aristotle', 1877], ['De anima', 'Aristotle', 1907], ['The Importance of Being Earnest', 'Wilde', 1899]];
+  const search = (t, f) => `<div class="wp-fld${f ? ' f' : ''}" style="flex:1">${ic('search', 18)}<span>${t}</span></div>`;
+  const ver = (t, n, s, on) => `<button class="wp-row${on ? ' on' : ''}"><em style="width:46px">${t}</em><span${n ? ` style="font:italic 400 17px/1.3 'Source Serif 4',Georgia,serif"` : ' style="color:var(--ink3)"'}>${n || 'Autosave'}</span>${s ? ic('star-on', 18) : ic('star', 18)}</button>`;
+  const kv = (l, v) => `<div class="wp-row" style="min-height:48px;border:0"><span style="color:var(--ink3);font-size:15px">${l}</span><div style="font-size:16px">${v}</div></div>`;
+  const stats = `<div style="display:flex;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:center">${[['1,204', 'words'], ['6,913', 'characters'], ['6 min', 'to read']].map(([a, b], i) => `<div style="flex:1;padding:14px 0;${i ? 'border-left:1px solid var(--ruleS)' : ''}"><div style="font:400 24px/1.1 'Source Serif 4',Georgia,serif">${a}</div><div class="wp-c" style="margin-top:4px">${b}</div></div>`).join('')}</div>`;
+  const target = `<div style="padding:16px 20px 6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;color:var(--ink3)">Word target</span><span style="font-size:16px">1,204 of 2,000</span></div><div style="height:3px;background:var(--rule);margin-top:12px"><div style="height:3px;width:60%;background:var(--ink)"></div></div><div class="wp-c" style="margin-top:8px">796 to go</div></div>`;
+  const setRow = (l, v, i) => row(l, { v, e: 'chevron-right', i, h: 54 });
+
+  // name: [caption, note, markup, flags]
+  const S = {
+    home: ['Home', 'One tap back to where you stopped.', () => st() + body(`<div style="padding:52px 24px 0"><h3 class="wp-h" style="font-size:40px">LIpsum <i>Writer</i></h3><p class="wp-it" style="font-size:18px;margin-top:10px">A clutter-free space for long-form writing.</p>
+      <button style="display:block;width:100%;margin-top:40px;background:#111;color:#fff;padding:20px"><span style="font-size:14px;color:#d4d4d4">Continue writing</span><strong style="display:block;font:400 24px/1.25 'Source Serif 4',Georgia,serif;margin-top:6px">${bell}</strong><span style="display:block;font-size:14px;color:#d4d4d4;margin-top:4px">Hollowmere, 25 minutes ago</span></button></div>
+      ${grp('Your spaces', 'padding:20px 24px 6px')}<div style="padding:0 4px">${row('Hollowmere', { v: '12 documents', e: 'chevron-right' })}${row('Thesis research', { v: '31 documents', e: 'chevron-right' })}${row('Journal', { v: '94 documents', e: 'chevron-right' })}${row('New space', { i: 'plus', last: 1 })}</div>`) + `<div style="flex:none;display:flex;justify-content:space-between;padding:0 24px 40px">${lk('Settings')}${lk('Sync a device')}${lk('Help')}</div>`],
+    write: ['Writing, at rest', 'Text starts at 18 px. Every button is at least 44 px.', () => under() + tabs('Write')],
+    typing: ['Writing, keyboard open', 'The tabs step aside and a format bar takes their place. Today a phone has no formatting buttons at all.', () => st() + top(bell) + body(`<div class="wp-doc" style="margin-top:-52px">${P(b1)}${P(b2)}${P('Mira walked the long way around the square. She did not look at the tower<span class="wp-caret"></span>')}</div>`) + fmt() + kb()],
+    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:500 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
+      ${[['Manuscript', [['The bell-keeper', 1], ['Chapter 2, Tollhouse'], ['Untitled, Tuesday']]], ['World', [['Characters'], ['Places'], ['Lore and rules']]]].map(([g, r]) => `<div style="display:flex;align-items:flex-end;padding-right:4px"><div class="wp-grp" style="flex:1;padding-bottom:12px">${g}</div>${ib('plus', 'Add to ' + g)}</div>${r.map(([n, on]) => `<div style="display:flex;align-items:center;padding-right:4px;${on ? 'background:#fff;box-shadow:inset 2px 0 0 #111' : ''}"><button style="flex:1;height:48px;padding:0 20px;font-size:16px;${on ? 'font-weight:500' : 'color:var(--ink2)'}">${n}</button>${ib('ellipsis-vertical', n + ' menu').replace('var(--ink)', 'inherit')}</div>`).join('')}`).join('')}</div>
+      <div style="border-top:1px solid var(--rule);padding-bottom:34px">${row('Library', { i: 'library', v: '18' })}${row('Notebooks', { i: 'notebook-pen', v: '3' })}${row('Home', { i: 'house', last: 1 })}</div></div>`],
+    more: ['More', 'Space and app settings only. Anything about the open document sits under its own menu.', () => under() + tabs('More') + sheet(0, sh('More') + grp('Hollowmere', 'padding:4px 20px 6px') + row('Space settings', { i: 'settings' }) + row('Backups', { i: 'history' }) + grp('LIpsum Writer') + row('Settings', { i: 'sliders-horizontal' }) + row('Sync a device', { i: 'smartphone' }) + row('Help', { i: 'circle-help' }) + row('What\u2019s new', { i: 'info', last: 1 }))],
+    focus: ['Focus mode', 'Only the words. Tap the top corner to leave.', () => st() + `<div style="display:flex;justify-content:flex-end;padding:0 4px;height:52px;flex:none">${ib('minimize-2', 'Leave focus mode')}</div>` + body(`<div class="wp-doc" style="padding-top:8px">${P(b1)}${P(b2)}${P(b3)}${P(b4)}</div>`)],
+    brain: ['Brain space', 'Notes stack in one readable column. Add sits by your thumb, with the card types behind it.', () => st() + top('Brain space<small>5 unsorted</small>', { right: ib('search', 'Search notes') }) + body(`<div style="padding:16px;display:grid;gap:12px">${[['Loose end', 'The bell rings on the wrong morning.'], ['Character', 'Mira Voss, 34. Bell-keeper since her mother.'], ['Place', 'The tollhouse is older than the bell.'], ['Question', 'Who else heard three instead of seven?'], ['Loose end', '\u201cAlready late\u201d could open the book.']].map(([k, t]) => `<div class="wp-card" style="position:static"><div class="wp-c">${k}</div><p>${t}</p></div>`).join('')}</div><button class="wp-btn p" style="position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:0 18px">${ic('plus')}Add</button>`, 'background:var(--off)') + tabs('Brain')],
+
+    search: ['Search and commands', 'The command palette, full screen. Results stay above the keyboard.', () => st() + `<div style="display:flex;align-items:center;padding:0 4px 0 20px;height:56px;flex:none">${search('hist<span class="wp-caret"></span>', 1)}${ib('x', 'Close')}</div>` + body(grp('Actions') + row('Version history', { i: 'history' }) + row('Backup history', { i: 'database' }) + grp('Documents') + row('A history of the tollhouse', { i: 'file-text', v: 'World' }) + row('Prehistory of the bell', { i: 'file-text', v: 'Manuscript' }) + grp('Help') + row('How version history works', { i: 'circle-help' })) + kb('go')],
+    docmenu: ['This document', 'The \u22ef menu as a sheet. One place for everything about the open document.', () => under() + tabs('Write') + sheet(0, sh(bell) + row('Search and commands', { i: 'search' }) + row('Info and word target', { i: 'info', v: '1,204 words' }) + row('Version history', { i: 'history' }) + row('Comments', { i: 'message-square', v: '3' }) + row('Rename', { i: 'pencil' }) + row('Move to another section', { i: 'folder', e: 'chevron-right' }) + row('Export', { i: 'share' }) + row('Delete document\u2026', { i: 'x', last: 1 }))],
+    spacemenu: ['Switch space', 'Tap the space name in the navigation.', () => under() + tabs('Write') + sheet(0, sh('Spaces') + row('Hollowmere', { on: 1, e: 'check', v: '12' }) + row('Thesis research', { v: '31' }) + row('Journal', { v: '94' }) + row('New space', { i: 'plus', last: 1 }) + `<div style="border-top:1px solid var(--rule)">${row('Hollowmere settings', { i: 'settings', last: 1 })}</div>`)],
+
+    read: ['Reading a document', 'The text gets the whole screen. Bars hide as you scroll down and return as you scroll up.', () => st() + body(`<div class="wp-doc" style="padding-top:12px"><h4 style="margin:0">Method</h4>${P('We study how cognition unfolds as a <span class="wp-y">trajectory rather than a sequence of discrete states</span>, and ask what a dynamical vocabulary buys the working scientist.')}${P('Each participant completed four sessions over two weeks. Sessions began with a warm-up window, because early responses still carry the starting state.')}<h4>Measures</h4>${P('Reaching movements were recorded at 120 frames a second and reduced to three coordinates per frame.')}${P('Trials with more than five missing frames in a row were removed before analysis.')}</div>`)],
+    pdf: ['Reading a PDF', 'Fits the width, pinch to zoom. Pages and highlights sit by your thumb.', () => st() + pdfTop + body(pdfPage(), 'background:var(--off)') + pager()],
+    pdfsel: ['Highlighting', 'Select text, then pick a colour from the bar. Your phone\u2019s own Copy menu stays clear of it.', () => st() + pdfTop + body(pdfPage(1) + `<div style="position:absolute;left:84px;top:196px;background:#2c2c2e;color:#fff;border-radius:10px;height:40px;display:flex;align-items:center;font-size:14px" aria-hidden="true"><span style="padding:0 16px">Copy</span><span style="padding:0 16px;border-left:1px solid #555">Look up</span></div>`, 'background:var(--off)') + `<div style="border-top:1px solid var(--rule);flex:none;height:90px;padding:0 8px 34px;display:flex;align-items:center">${[['Yellow', '#fff3a8'], ['Pink', '#ffd6e0'], ['Blue', '#cfe3fa'], ['Green', '#d6ebcf'], ['Violet', '#e0cff0']].map(([n, c]) => `<button class="wp-ib" aria-label="${n}"><span style="width:28px;height:28px;background:${c};border:1px solid #8c8c8c"></span></button>`).join('')}<u style="flex:1"></u><button style="height:44px;padding:0 12px;font-weight:500;display:flex;gap:8px;align-items:center">${ic('message-square')}Add note</button></div>`],
+    pdfpages: ['Pages', 'Thumbnails in a sheet, large enough to tell apart.', () => st() + pdfTop + body(pdfPage(), 'background:var(--off)') + sheet(560, sh('Pages') + pad(`<div class="wp-fld" style="margin-bottom:18px"><span style="flex:1">Go to page</span><span>1 to 55</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px 14px">${[10, 11, 12, 13, 14, 15].map((n) => `<button style="display:block;text-align:center" aria-label="Page ${n}"><div class="wp-pg" style="height:142px;padding:14px 12px;${n === 12 ? 'border-color:#111;box-shadow:0 0 0 1px #111' : ''}">${n === 12 ? '<div class="wp-y" style="height:5px"></div><div class="wp-ln"></div><div class="wp-b" style="height:5px;margin-top:9px"></div><div class="wp-g" style="height:5px;margin-top:7px"></div>' : lines(3 + (n % 4))}</div><span class="wp-c" style="display:block;margin-top:6px;${n === 12 ? 'color:#111;font-weight:500' : ''}">${n}</span></button>`).join('')}</div>`))],
+    pdfmarks: ['Highlights and notes', 'Tap one to jump to its page.', () => st() + pdfTop + body(pdfPage(), 'background:var(--off)') + sheet(640, sh('Highlights and notes') + `<div style="flex:1;overflow:hidden">${grp('Page 12', 'padding:4px 20px 6px')}${[['#e8d35a', 'A dynamic system is one whose state changes over time according to a fixed rule.'], ['#7fa9d8', 'Initial conditions matter: nearby starting points may diverge without limit.', 'Use this for why my model needs a warm-up window.'], ['#86b07b', 'The rule itself may depend on history.']].map(([c, q, n]) => `<button style="display:block;width:100%;padding:12px 20px"><span style="display:block;border-left:3px solid ${c};padding-left:14px;font:400 16px/1.5 'Source Serif 4',Georgia,serif">${q}${n ? `<i style="display:block;color:var(--ink3);margin-top:6px">${n}</i>` : ''}</span></button>`).join('')}${grp('Page 3')}<button style="display:block;width:100%;padding:12px 20px"><span style="display:block;border-left:3px solid #d98aa2;padding-left:14px;font:400 16px/1.5 'Source Serif 4',Georgia,serif">Cognition is what the whole embodied system does over time.</span></button></div>` + foot(btn('Add to brain space')))],
+
+    info: ['Info', 'The whole panel in one sheet, with no scrolling.', () => under() + tabs('Write') + sheet(0, sh('Info') + stats + `<div style="padding:16px 20px 0"><div style="font-size:15px;color:var(--ink3);margin-bottom:10px">Status</div>${chips(['Draft', 'Review', 'Final'], 0)}</div>${target}${kv('Due', 'Friday 10 July, in 4 days')}<div style="border-top:1px solid var(--rule);padding:16px 20px 0">${chips(['Serif', 'Sans', 'Mono'], 0)}<div style="height:10px"></div>${chips(['Small', 'Medium', 'Large'], 1)}<div style="font:400 18px/1.5 'Source Serif 4',Georgia,serif;padding:16px 0 12px">The bell-keeper rang on the wrong morning.</div></div>`)],
+    infopeek: ['A quick look', 'The sheet opens this far first. Drag up for the rest, or down to close.', () => under() + sheet(0, sh('Info') + stats + target + '<div style="height:10px"></div>')],
+    infotarget: ['Setting a word target', 'A number pad, with common targets one tap away.', () => under() + sheet(0, sh('Word target') + pad(`<div class="wp-fld f" style="height:60px;font:400 32px/1 'Source Serif 4',Georgia,serif"><span style="flex:1">2,000<span class="wp-caret" style="height:30px"></span></span><span style="font:400 16px/1 'Geist',system-ui,sans-serif;color:var(--ink3)">words</span></div><div style="height:16px"></div>${chips(['500', '1,500', '2,000', '3,000'], 2)}<div style="display:flex;gap:10px;margin:16px 0">${btn('No target')}${btn('Save', 1)}</div>`) + kbn(), 'k')],
+
+    cites: ['Citations', 'Title first, then author and year on one line. No table to scroll sideways.', () => st() + top('Citations<small>92</small>', { right: ib('arrow-up-down', 'Sort') + ib('plus', 'Add a citation') }) + `<div style="padding:4px 20px 0;flex:none">${search('Author, title or year')}</div>` + body(cites.map((c) => cite(...c)).join('')) + tabs('Cite')],
+    citedetail: ['One citation', 'Opens in place of the list. The main action is within reach.', () => st() + back('', ib('pencil', 'Edit') + ib('ellipsis', 'More for this citation')) + body(`<div style="padding:24px 20px"><h3 class="wp-h" style="font-size:28px">Development as a dynamic system</h3><p style="margin-top:12px;font-size:16px;color:var(--ink2)">Smith and Thelen, 2003</p><p class="wp-it" style="margin-top:4px;font-size:16px">Trends in Cognitive Sciences</p></div><div style="border-top:1px solid var(--rule)">${kv('Type', 'Journal article')}${kv('Pages', '343 to 348')}${kv('Used in', '2 documents')}</div><div style="border-top:1px solid var(--rule);padding:16px 20px"><div style="font-size:15px;color:var(--ink3)">In your text</div><p style="font:400 18px/1.5 'Source Serif 4',Georgia,serif;margin-top:6px">(Smith and Thelen, 2003)</p></div>`) + `<div style="flex:none;border-top:1px solid var(--rule);padding:12px 20px 42px;display:flex;gap:10px">${btn('Copy')}${btn('Insert', 1)}</div>`],
+    citeadd: ['Adding a citation', 'Import comes first, because most people have a file.', () => st() + top('Citations<small>92</small>', { right: '' }) + body(cites.map((c) => cite(...c)).join('')) + sheet(0, sh('Add a citation') + row('Import a .bib or .ris file', { i: 'upload', h: 60 }) + row('Paste BibTeX', { i: 'copy', h: 60 }) + row('Type it in', { i: 'pencil', h: 60, last: 1 }))],
+    citeinsert: ['Citing while you write', 'Tap the quote button in the format bar. Your place in the text stays visible.', () => st() + top('Method') + body(`<div class="wp-doc" style="padding-top:14px">${P('Early responses still carry the starting state<span class="wp-caret"></span>').replace('<p>', '<p style="margin:0">')}</div>`) + `<div style="flex:none;border-top:1px solid var(--rule)"><div style="display:flex;align-items:center;padding:0 4px 0 20px">${search('thel<span class="wp-caret"></span>', 1)}${ib('x', 'Close')}</div>${cite('Development as a dynamic system', 'Smith and Thelen', 2003)}${cite('A Dynamic Systems Approach', 'Thelen and Smith', 1994)}</div>` + kb('insert')],
+
+    select: ['Text selected', 'Your phone shows its own Copy menu above the text, so our format bar stays at the bottom.', () => st() + top(bell) + body(`<div class="wp-doc" style="margin-top:-10px">${P(b1)}${P('There were rules about this. <span class="wp-sel">Father Ellom kept them in a book the colour of pepper</span>, and the book was supposed to live on the second shelf.')}</div><div style="position:absolute;left:74px;top:66px;background:#2c2c2e;color:#fff;border-radius:10px;height:40px;display:flex;align-items:center;font-size:14px" aria-hidden="true"><span style="padding:0 14px">Cut</span><span style="padding:0 14px;border-left:1px solid #555">Copy</span><span style="padding:0 14px;border-left:1px solid #555">Paste</span></div>`) + fmt(['i']) + kb()],
+    styles: ['Text styles', 'Aa swaps the keyboard for styles, shown as they will look.', () => st() + top(bell) + body(`<div class="wp-doc" style="margin-top:-10px">${P(b1)}${P('There were rules about this. Father Ellom kept them in a book the colour of pepper.<span class="wp-caret"></span>')}</div>`) + fmt(['aa']) + `<div style="flex:none;height:291px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:64px;padding:0 0 34px">${[['Title', "400 25px 'Source Serif 4'"], ['Heading', "400 21px 'Source Serif 4'"], ['Subheading', "500 17px 'Source Serif 4'"], ['Body', "400 17px 'Source Serif 4'"], ['Quote', "italic 400 17px 'Source Serif 4'"], ['Bulleted list', '400 16px Geist'], ['Numbered list', '400 16px Geist'], ['Clear style', '400 16px Geist']].map(([l, f], i) => `<button style="padding:0 20px;border-bottom:1px solid var(--ruleS);${i % 2 ? 'border-left:1px solid var(--ruleS);' : ''}font:${f},serif;${l === 'Body' ? 'background:#111;color:#fff' : ''}">${l}</button>`).join('')}</div>`],
+    sort: ['Menus become sheets', 'Any drop-down menu opens from the bottom, where your thumb is.', () => st() + top('Citations<small>92</small>', { right: ib('arrow-up-down', 'Sort', 1) + ib('plus', 'Add a citation') }) + body(cites.map((c) => cite(...c)).join('')) + sheet(0, sh('Sort by') + row('Recently added', { on: 1, e: 'check' }) + row('Author') + row('Title') + row('Year', { last: 1 }))],
+    confirm: ['Confirming a delete', 'It says what will happen, and the buttons are full height.', () => under() + `<div class="wp-scrim"></div><div class="wp-dlg" style="top:300px"><h4>Delete \u201c${bell}\u201d?</h4><p>This removes the document and its 14 saved versions. You can\u2019t undo it.</p><div class="wp-act">${btn('Cancel')}${btn('Delete', 1)}</div></div>`],
+    savever: ['A dialog with typing', 'It moves up, so the keyboard never covers the field or the buttons.', () => under() + `<div class="wp-scrim"></div><div class="wp-dlg" style="top:140px"><h4>Name this version</h4><p>It\u2019s kept until you delete it.</p><div class="wp-fld f" style="margin-top:12px"><span>Before the cut<span class="wp-caret"></span></span></div><div class="wp-act">${btn('Cancel')}${btn('Save', 1)}</div></div><div style="position:relative;z-index:3">${kb('save')}</div>`],
+
+    settings: ['Settings', 'A list in place of 19 tabs that scroll sideways. Only four fit on screen today.', () => st() + back('Settings') + body(grp('Writing') + setRow('Typography', 'Serif, medium') + setRow('Editor') + setRow('Info panel') + setRow('Highlight colours') + setRow('Citation style', 'Chicago') + grp('App') + setRow('Appearance', 'Light') + setRow('Accessibility') + setRow('Language', 'English') + grp('Your work') + setRow('Backups', 'Today, 9:12') + setRow('Sync', 'Off') + setRow('Export and import') + setRow('Your data'))],
+    settype: ['One settings page', 'Control under label, full width. The preview stays in view.', () => st() + back('Typography') + body(`<div style="padding:20px;border-bottom:1px solid var(--rule);background:var(--off);font:400 18px/1.55 'Source Serif 4',Georgia,serif">The bell-keeper rang on the wrong morning. There were rules about this.</div><div style="padding:22px 20px"><div style="font-weight:500;margin-bottom:12px">Typeface</div>${chips(['Serif', 'Sans', 'Mono'], 0)}<div style="font-weight:500;margin:26px 0 12px">Text size</div>${chips(['Small', 'Medium', 'Large', 'Largest'], 1)}</div><div class="wp-row" style="border-top:1px solid var(--ruleS);padding:14px 20px"><div style="flex:1"><div style="font-weight:500;font-size:15px">Match my phone\u2019s text size</div><div style="font-size:14px;color:var(--ink3);margin-top:3px">Follows the size set in your phone\u2019s settings.</div></div><span class="wp-tg on"></span></div>`)],
+    backups: ['Backups', 'Restoring keeps your current text as a version too.', () => st() + back('Backups', ib('plus', 'Back up now')) + pad(chips(['All', 'Starred', 'Named'], 0), 'padding-top:16px;flex:none') + body(grp('Today') + ver('9:12', '', 0) + ver('8:40', 'First draft, before Mira leaves', 1) + grp('Yesterday') + ver('22:11', '', 0) + ver('18:02', 'Before the cut', 1) + ver('11:02', '', 0) + grp('Last week') + ver('Fri', '', 0) + ver('Tue', 'Sent to Ellom', 1))],
+    split: ['Split, on a phone', 'Two sides don\u2019t fit, so you see one at a time and swap with a tap. Each keeps its place.', () => st() + `<div style="flex:none;display:flex;height:52px;border-bottom:1px solid var(--rule);padding:0 4px;align-items:center">${ib('arrow-left', 'Leave split')}<div style="flex:1;display:flex;height:46px;border:1px solid var(--ink)"><button style="flex:1;text-align:center;background:#111;color:#fff;font-weight:500">Method</button><button style="flex:1;text-align:center">PDF, page 12</button></div><span style="width:12px"></span></div>` + body(`<div class="wp-doc" style="padding-top:18px">${P('Early responses still carry the starting state, so each session opens with a warm-up window.').replace('<p>', '<p style="margin:0">')}${P('We follow Smith and Thelen (2003) in treating the trajectory, not the endpoint, as the thing to explain.<span class="wp-caret"></span>')}</div>`) + fmt() + kb()],
+    empty: ['An empty space', 'One clear next step.', () => st() + top('Hollowmere', { right: '' }) + body(`<div class="wp-mid"><h3 class="wp-h" style="font-size:26px">Nothing written here yet</h3><p style="font-size:16px;line-height:1.5;color:var(--ink3)">Start a document, or bring in something you wrote elsewhere.</p>${btn('New document', 1)}${lk('Import a file')}</div>`) + tabs('Write')],
+    notfound: ['Page not found', 'The tabs stay, so you can always get out.', () => st() + top('Hollowmere', { right: '' }) + body(`<div class="wp-mid"><h3 class="wp-h" style="font-size:26px">That page has moved or gone</h3><p style="font-size:16px;line-height:1.5;color:var(--ink3)">Your writing is safe. Only this link is broken.</p>${btn('Back to writing', 1)}</div>`) + tabs('')],
+
+    history: ['Version history', 'Side panels open as sheets. One at a time, same as on desktop.', () => under() + sheet(700, sh('Version history') + pad(chips(['All', 'Starred', 'Named'], 0)) + `<div style="flex:1;overflow:hidden">${grp('Today') + ver('22:14', '', 0, 1) + ver('21:30', '', 0) + ver('18:42', 'First draft, before Mira leaves', 1) + ver('14:08', '', 0) + grp('Yesterday') + ver('22:11', '', 0) + ver('11:02', 'Before the cut', 1)}</div>`)],
+    version: ['Looking at an old version', 'Full screen. Added text is green, removed text is struck through.', () => st() + back('Today, 18:42', ib('star-on', 'Starred')) + body(`<div class="wp-doc">${P(b1)}${P('There were rules about this. Father Ellom kept them in a book <span style="background:#FBEBE7;color:#A11808;text-decoration:line-through">the colour of ash</span> <span style="background:#E8EFE6;color:#17695A">the colour of pepper</span>, and the book was supposed to live on the second shelf.')}${P(b3)}</div>`) + `<div style="flex:none;border-top:1px solid var(--rule);padding:12px 20px 42px;display:flex;gap:10px">${btn('Copy text')}${btn('Restore', 1)}</div>`],
+    comments: ['Comments', 'The sheet stops halfway, so the words being discussed stay in view.', () => st() + top(bell) + body(`<div class="wp-doc" style="padding-top:16px">${P('There were rules about this. Father Ellom kept them in <span class="wp-y">a book the colour of pepper</span>, and the book was supposed to live on the second shelf above the basin.').replace('<p>', '<p style="margin:0">')}${P(b3)}</div>`) + `<div class="wp-sheet" style="height:440px;border-top:1px solid var(--rule);box-shadow:0 -8px 24px rgba(0,0,0,.12)">${sh('Comments', `<span style="color:var(--ink3);font-size:14px;padding-right:4px">1 of 3</span>${ib('chevron-right', 'Next comment')}${ib('x', 'Close')}`)}<div style="flex:1;padding:4px 20px"><div style="font-weight:500">Rosa</div><p style="font:400 17px/1.5 'Source Serif 4',Georgia,serif;margin-top:4px">Is pepper black here, or grey? It matters later, when the ash falls.</p><div class="wp-c" style="margin-top:6px">Yesterday</div><div style="font-weight:500;margin-top:18px">You</div><p style="font:400 17px/1.5 'Source Serif 4',Georgia,serif;margin-top:4px">Black. I\u2019ll say so on the first page.</p></div><div style="display:flex;align-items:center;gap:12px;padding:0 20px 8px">${`<div class="wp-fld" style="flex:1">Reply</div>`}${lk('Resolve')}</div></div>`],
+  };
+  // The dark bar at the very bottom belongs to the phone. Everything we draw clears it.
+  function phone(id) {
+    const s = S[id];
+    return s ? `<div class="wp" role="group" aria-label="Phone mockup: ${s[0]}"><div class="wp-s">${s[2]()}<div class="wp-home"></div></div></div>` : '';
+  }
+  const fig = (id, cap = true) => S[id] ? `<figure class="wp-fig">${phone(id)}${cap ? `<figcaption class="wp-cap">${S[id][0]}<span>${S[id][1]}</span></figcaption>` : ''}</figure>` : '';
+  function style() { if (!document.getElementById('wp-css')) { const e = document.createElement('style'); e.id = 'wp-css'; e.textContent = css; document.head.appendChild(e); } }
+  customElements.define('writer-phone', class extends HTMLElement {
+    connectedCallback() { style(); this.innerHTML = fig(this.getAttribute('screen')); }
+  });
+  customElements.define('writer-phones', class extends HTMLElement {
+    connectedCallback() { style(); this.style.zoom = this.getAttribute('scale') || 1; this.innerHTML = (this.getAttribute('screens') || '').split(',').map((s) => fig(s.trim())).join(''); }
+  });
+  window.WRITER_PHONES = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, v[0]]));
+})();
+
+</script>
+
+</body>
+</html>
