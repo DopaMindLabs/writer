@@ -18734,7 +18734,7 @@ function AppIconSet() {
                     color: I_C.ink3, marginTop: 2 } }, a.use))); }))));
 }
 function AppIconSizes() {
-    return (React.createElement(window.DSCard, { name: "Sizes", source: "AppIcon \u00B7 size", desc: "The L reads at 16 px. Use 24 px or bigger where the symbol has to tell apps apart." },
+    return (React.createElement(window.DSCard, { name: "Sizes", source: "AppIcon \u00B7 size", desc: "The L reads at 16 px. Use 32 px or bigger where the symbol has to tell apps apart." },
         React.createElement("div", { style: { display: 'flex', flexDirection: 'column', gap: 20 } }, APP_ICONS.map(function (a) { return (React.createElement("div", { key: a.id, style: { display: 'flex', alignItems: 'flex-end', gap: 24 } }, [96, 64, 48, 32, 24, 16].map(function (s) { return (React.createElement("div", { key: s, style: { width: Math.max(s, 40) } },
             React.createElement(AppIcon, { id: a.id, size: s }),
             React.createElement(IconCaption, null,
@@ -18762,8 +18762,8 @@ function AppIconVersions() {
 function AppIconRules() {
     var rules = [
         ['The L', 'Source Serif 4, upright, regular weight. The same L, at the same size, in every app.'],
-        ['Symbol', 'A Lucide icon in the gap above the foot: notebook, brush, file-text. Level with the top of the L, and never touching it.'],
-        ['Line', '24 px on the 512 px master, round ends. Heavier than inside the apps, so it holds up beside the L.'],
+        ['Symbol', 'In the gap above the foot, level with the top of the L and never touching it. Only the lines it needs: a cover and spine, a brush, a page with one fold.'],
+        ['Line', '14 px on the 512 px master, square corners, no fill. About a quarter as thick as the stem of the L.'],
         ['Height', 'The L is 73% of the square.'],
         ['Position', 'Writer is centred. In the other three the L moves left to make room, to the same spot each time.'],
         ['Shape', 'A plain white square, no rounding or border in the file. The device rounds it.'],
