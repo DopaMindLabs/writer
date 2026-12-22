@@ -30,6 +30,7 @@ sample photos load from the internet; the sample photos are grey boxes in the pi
 - [Part 3](./previews/design-system-3.png)
 - [Part 4](./previews/design-system-4.png)
 - [Part 5](./previews/design-system-5.png)
+- [App icons](./previews/design-system-app-icons.png), SVG files in [`icons/`](./icons/)
 
 ### Design system, rules
 

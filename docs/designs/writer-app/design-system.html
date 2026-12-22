@@ -18690,6 +18690,103 @@ function PatternsSection() {
 window.PatternsSection = PatternsSection;
 </script>
 <script>
+(function () {
+"use strict";
+
+/* ds-icons.jsx */
+"use strict";
+// Lorem Ipsum · Design System — App icons section
+//
+// One upright serif mark per app, black on a plain white square. The files in
+// icons/ are the masters: outlined SVG, so they need no font to render.
+// writer*.svg are copies of the icons the app ships (public/icon*.svg in the
+// writer repo). Paper and PDF are drawn to match them.
+var I_C = window.BW;
+var I_SF = window.SERIF;
+var I_SS = window.SANS;
+var APP_ICONS = [
+    { id: 'writer', name: 'LIpsum Writer', use: 'The writing app.' },
+    { id: 'paper', name: 'Paper', use: 'The drawing app.' },
+    { id: 'pdf', name: 'PDF', use: 'The PDF reader.' },
+];
+// The artwork is a full square. Phones and computers round it themselves, so
+// the rounding and hairline here only show how it looks once installed.
+function AppIcon(_a) {
+    var id = _a.id, _b = _a.size, size = _b === void 0 ? 128 : _b, _c = _a.variant, variant = _c === void 0 ? '' : _c, _d = _a.square, square = _d === void 0 ? false : _d, _e = _a.line, line = _e === void 0 ? true : _e;
+    var app = APP_ICONS.find(function (a) { return a.id === id; });
+    return (React.createElement("img", { src: "icons/".concat(id).concat(variant && '-' + variant, ".svg"), alt: "".concat(app.name, " icon"), width: size, height: size, style: { display: 'block', flex: 'none',
+            borderRadius: square ? 0 : size * 0.22,
+            boxShadow: line ? "0 0 0 1px ".concat(I_C.rule) : 'none' } }));
+}
+function IconCaption(_a) {
+    var children = _a.children;
+    return (React.createElement("div", { style: { fontFamily: I_SS, fontSize: 12, color: I_C.ink3, marginTop: 8 } }, children));
+}
+function AppIconSet() {
+    return (React.createElement(window.DSCard, { name: "App icons", source: "icons/writer.svg \u00B7 paper.svg \u00B7 pdf.svg", desc: "Writer's own L, and two marks drawn to match it.", full: true },
+        React.createElement("div", { style: { display: 'flex', gap: 56, flexWrap: 'wrap', padding: '8px 0' } }, APP_ICONS.map(function (a) { return (React.createElement("div", { key: a.id, style: { width: 168 } },
+            React.createElement(AppIcon, { id: a.id, size: 168 }),
+            React.createElement("div", { style: { fontFamily: I_SF, fontSize: 17, fontWeight: 500,
+                    color: I_C.ink, marginTop: 14 } }, a.name),
+            React.createElement("div", { style: { fontFamily: I_SF, fontStyle: 'italic', fontSize: 13,
+                    color: I_C.ink3, marginTop: 2 } }, a.use))); }))));
+}
+function AppIconSizes() {
+    return (React.createElement(window.DSCard, { name: "Sizes", source: "AppIcon \u00B7 size", desc: "L and P read down to 16 px. Keep PDF at 24 px or bigger." },
+        React.createElement("div", { style: { display: 'flex', flexDirection: 'column', gap: 20 } }, APP_ICONS.map(function (a) { return (React.createElement("div", { key: a.id, style: { display: 'flex', alignItems: 'flex-end', gap: 24 } }, [96, 64, 48, 32, 24, 16].filter(function (s) { return a.id !== 'pdf' || s >= 24; }).map(function (s) { return (React.createElement("div", { key: s, style: { width: Math.max(s, 40) } },
+            React.createElement(AppIcon, { id: a.id, size: s }),
+            React.createElement(IconCaption, null,
+                s,
+                " px"))); }))); }))));
+}
+function AppIconVersions() {
+    var versions = [
+        ['', 'Standard', 'Web, Mac and iPhone'],
+        ['maskable', 'Extra margin', 'Android, which crops to a circle'],
+        ['monochrome', 'One colour', 'Android themed icons'],
+    ];
+    return (React.createElement(window.DSCard, { name: "Versions", source: "icons/*-maskable.svg \u00B7 *-monochrome.svg", desc: "Three files per app, the same three Writer ships." },
+        React.createElement("div", { style: { display: 'flex', flexDirection: 'column', gap: 24 } }, versions.map(function (_a) {
+            var variant = _a[0], label = _a[1], use = _a[2];
+            return (React.createElement("div", { key: label },
+                React.createElement("div", { style: { display: 'flex', gap: 20 } }, APP_ICONS.map(function (a) { return (React.createElement(AppIcon, { key: a.id, id: a.id, size: 80, variant: variant, square: true })); })),
+                React.createElement(IconCaption, null,
+                    label,
+                    ". ",
+                    use,
+                    ".")));
+        }))));
+}
+function AppIconRules() {
+    var rules = [
+        ['Letters', 'Source Serif 4, upright, never italic. Regular for L and P. Semibold for PDF, so the smaller letters look as dark.'],
+        ['Height', 'L and P are 73% of the square. PDF is 29%, so three letters fit.'],
+        ['Position', 'Centred both ways.'],
+        ['Shape', 'A plain white square, no rounding or border in the file. The device rounds it.'],
+        ['Colour', '#111111 on #ffffff. No red for PDF: colour is kept for status.'],
+    ];
+    return (React.createElement(window.DSCard, { name: "How they are drawn", source: "512 px master", desc: "Follow these for the next app and it will sit in the same family." },
+        React.createElement("dl", { style: { margin: 0, width: '100%' } }, rules.map(function (_a, i) {
+            var k = _a[0], v = _a[1];
+            return (React.createElement("div", { key: k, style: { display: 'grid', gridTemplateColumns: '110px 1fr',
+                    gap: 18, padding: '10px 0', alignItems: 'baseline',
+                    borderTop: i ? "1px solid ".concat(I_C.ruleS) : 'none' } },
+                React.createElement("dt", { style: { fontFamily: I_SF, fontSize: 15, color: I_C.ink } }, k),
+                React.createElement("dd", { style: { margin: 0, fontFamily: I_SS, fontSize: 13.5,
+                        color: I_C.ink2, lineHeight: 1.5 } }, v)));
+        }))));
+}
+function AppIconsSection() {
+    return (React.createElement(window.DSSection, { n: 11, id: "app-icons", side: "Writer", title: "App icons", intro: "The launcher icon for each app. Icons inside the apps are Lucide and aren't covered here." },
+        React.createElement(AppIconSet, null),
+        React.createElement(AppIconSizes, null),
+        React.createElement(AppIconVersions, null),
+        React.createElement(AppIconRules, null)));
+}
+Object.assign(window, { AppIcon: AppIcon, AppIconsSection: AppIconsSection });
+})();
+</script>
+<script>
 "use strict";
 
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
@@ -18708,7 +18805,7 @@ var APP_DEFAULTS = /*EDITMODE-BEGIN*/{
   "images": true,
   "color": true
 } /*EDITMODE-END*/;
-var TOC = [['principles', 'Principles'], ['foundations', 'Foundations'], ['atoms', 'Atoms'], ['forms', 'Forms'], ['status', 'Status & feedback'], ['cards', 'Cards'], ['navigation', 'Navigation'], ['writer', 'Writer chrome'], ['patterns', 'Patterns'], ['in-app', 'In the app only']];
+var TOC = [['principles', 'Principles'], ['foundations', 'Foundations'], ['atoms', 'Atoms'], ['forms', 'Forms'], ['status', 'Status & feedback'], ['cards', 'Cards'], ['navigation', 'Navigation'], ['writer', 'Writer chrome'], ['patterns', 'Patterns'], ['in-app', 'In the app only'], ['app-icons', 'App icons']];
 
 // Parts the app has that have no example on this page. A list, not designs:
 // the app's own guide (docs/design-system.md) holds the rules for each.
@@ -18808,7 +18905,7 @@ function DSApp() {
   }, /*#__PURE__*/React.createElement(window.DSToc, {
     items: TOC,
     active: active
-  }), /*#__PURE__*/React.createElement(window.DSPage, null, /*#__PURE__*/React.createElement(window.DSHeader, null), /*#__PURE__*/React.createElement(window.PrinciplesSection, null), /*#__PURE__*/React.createElement(window.FoundationsSection, null), /*#__PURE__*/React.createElement(window.AtomsSection, null), /*#__PURE__*/React.createElement(window.FormsSection, null), /*#__PURE__*/React.createElement(window.StatusSection, null), /*#__PURE__*/React.createElement(window.CardsSection, null), /*#__PURE__*/React.createElement(window.NavigationSection, null), /*#__PURE__*/React.createElement(window.WriterChromeSection, null), /*#__PURE__*/React.createElement(window.PatternsSection, null), /*#__PURE__*/React.createElement(InAppOnlySection, null), /*#__PURE__*/React.createElement("footer", {
+  }), /*#__PURE__*/React.createElement(window.DSPage, null, /*#__PURE__*/React.createElement(window.DSHeader, null), /*#__PURE__*/React.createElement(window.PrinciplesSection, null), /*#__PURE__*/React.createElement(window.FoundationsSection, null), /*#__PURE__*/React.createElement(window.AtomsSection, null), /*#__PURE__*/React.createElement(window.FormsSection, null), /*#__PURE__*/React.createElement(window.StatusSection, null), /*#__PURE__*/React.createElement(window.CardsSection, null), /*#__PURE__*/React.createElement(window.NavigationSection, null), /*#__PURE__*/React.createElement(window.WriterChromeSection, null), /*#__PURE__*/React.createElement(window.PatternsSection, null), /*#__PURE__*/React.createElement(InAppOnlySection, null), /*#__PURE__*/React.createElement(window.AppIconsSection, null), /*#__PURE__*/React.createElement("footer", {
     style: {
       marginTop: 80,
       paddingTop: 28,
