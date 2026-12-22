@@ -4,6 +4,7 @@ import { act, fireEvent } from '@testing-library/react';
 import { renderAtRoute, screen, waitFor } from '@/test/test-utils';
 import { db } from '@/db/db';
 import { FIXED_TIME, sampleMetadata, sampleSpace, serializedBody } from '@/test/fixtures';
+import { stubPhoneViewport } from '@/test/viewport';
 import type { Doc } from '@/db/schema';
 import { useUI } from '@/store/ui';
 
@@ -212,6 +213,43 @@ describe('SplitScreen', () => {
       const pct = useUI.getState().splitDividerPct;
       expect(pct).toBeGreaterThanOrEqual(25);
       expect(pct).toBeLessThanOrEqual(75);
+    });
+  });
+
+  describe('on a phone', () => {
+    beforeEach(() => { stubPhoneViewport(); });
+    afterEach(() => { vi.restoreAllMocks(); });
+
+    it('shows one side at a time and keeps the other mounted', async () => {
+      renderAt('/s/s1/d/d1/split?with=d2');
+      await waitFor(() => { expect(screen.getAllByTestId('editor-stub')).toHaveLength(2); });
+      expect(screen.queryByRole('separator')).not.toBeInTheDocument();
+
+      const left = screen.getByRole('button', { name: 'Left Doc' });
+      const right = screen.getByRole('button', { name: 'Right Doc' });
+      expect(left).toHaveAttribute('aria-pressed', 'true');
+      const [leftEditor, rightEditor] = screen.getAllByTestId('editor-stub');
+      expect(rightEditor.closest('section')).toHaveAttribute('inert');
+
+      await userEvent.click(right);
+      expect(right).toHaveAttribute('aria-pressed', 'true');
+      expect(leftEditor.closest('section')).toHaveAttribute('inert');
+      expect(rightEditor.closest('section')).not.toHaveAttribute('inert');
+      expect(leftEditor).toBeInTheDocument();
+    });
+
+    it.each([
+      ['dump', 'Brain space'],
+      ['citations', 'Citations'],
+      ['library', 'Library'],
+    ])('names the %s side', async (target, name) => {
+      await renderMediaSplit(target);
+      expect(screen.getByTestId('split-side-right')).toHaveTextContent(name);
+    });
+
+    it('offers a way back to the document', async () => {
+      renderAt('/s/s1/d/d1/split?with=dump');
+      expect(await screen.findByRole('link', { name: 'Leave split' })).toHaveAttribute('href', '/s/s1/d/d1');
     });
   });
 });

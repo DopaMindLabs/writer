@@ -10,6 +10,7 @@ import { EDITOR_NODES } from './nodes';
 import { editorTheme } from './editorTheme';
 import { EditorPlugins } from './EditorPlugins';
 import { RestoreBridgePlugin } from './plugins/RestoreBridgePlugin';
+import { useCoarsePointer } from '@/hooks/useCoarsePointer';
 import { useUI } from '@/store/ui';
 import { cn } from '@/lib/utils';
 import {
@@ -63,6 +64,8 @@ export const LexicalEditor = ({
 }: LexicalEditorProps) => {
   const baseEditable = mode !== 'read';
   const editable = baseEditable && !locked;
+  // On touch, focus raises the keyboard over the page someone came to read.
+  const coarsePointer = useCoarsePointer();
   const floatingToolbarEnabled = useUI((s) => s.floatingToolbarEnabled);
   // Bridges the autosave's pending-save flush to the editor handle. Defaults to a
   // no-op so read-only mounts (no AutosavePlugin) simply report no pending edits.
@@ -121,7 +124,7 @@ export const LexicalEditor = ({
                 )}
                 data-testid="document-body"
                 aria-label="Document body"
-                autoFocus={autoFocus && editable}
+                autoFocus={autoFocus && editable && !coarsePointer}
                 readOnly={!editable}
               />
             }

@@ -31,8 +31,7 @@ test('brain tab navigates to /brain-space', async ({ page }) => {
   const tabs = page.getByTestId('mobile-tabs');
   await tabs.getByRole('link', { name: /brain/i }).click();
   await expect(page).toHaveURL(/\/brain-space(\?|$)/);
-  // The canvas renders on phones (mobile notice temporarily disabled).
-  await expect(page.getByTestId('brain-canvas')).toBeVisible();
+  await expect(page.getByTestId('brain-column')).toBeVisible();
 });
 
 test('does not offer a split tab (mobile split is deferred to its own PR)', async ({

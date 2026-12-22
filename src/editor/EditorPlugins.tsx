@@ -7,6 +7,7 @@ import { AutosavePlugin } from './plugins/AutosavePlugin';
 import { EditablePlugin } from './plugins/EditablePlugin';
 import { FloatingToolbarPlugin } from './plugins/FloatingToolbarPlugin';
 import { LimitHighlightPlugin } from './plugins/LimitHighlightPlugin';
+import { PhoneFormatBarPlugin } from './plugins/PhoneFormatBar';
 import type { FlushResult } from '@/lib/collab/flush.types';
 
 interface EditorPluginsProps {
@@ -45,6 +46,7 @@ export const EditorPlugins = ({
       <LimitHighlightPlugin wordLimit={wordLimit} charLimit={charLimit} />
     )}
     {editable && floatingToolbarEnabled && <FloatingToolbarPlugin />}
+    {editable && <PhoneFormatBarPlugin />}
     <EditablePlugin editable={editable} />
   </>
 );

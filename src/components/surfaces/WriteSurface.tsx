@@ -1,5 +1,6 @@
 import { useCallback, useRef } from 'react';
 import { Editor, type EditorMode } from '@/editor/EditorFacade';
+import { FormatBarDock } from '@/editor/plugins/PhoneFormatBar';
 import { updateDocBody } from '@/lib/docs';
 import type { Doc } from '@/db/schema';
 import { useUI, type ReadingWidth } from '@/store/ui';
@@ -29,6 +30,16 @@ const READING_WIDTH_MAX: Record<ReadingWidth, string> = {
   l: 'max-w-[860px]',
 };
 
+/** The limits past which text is marked, or none when marking is off. */
+const useHighlightedLimits = (doc: Doc) => {
+  const { effective } = useEffectiveInspectorConfig(doc.spaceId);
+  const on = effective.highlightOverLimit;
+  return {
+    wordLimit: on && effective.wordLimit ? doc.meta.wordLimit : undefined,
+    charLimit: on && effective.charLimit ? doc.meta.charLimit : undefined,
+  };
+};
+
 export const WriteSurface = ({ doc, mode, locked = false }: WriteSurfaceProps) => {
   const readingWidth = useUI((s) => s.readingWidth);
   const typography = useEffectiveEditorTypography(doc);
@@ -42,12 +53,7 @@ export const WriteSurface = ({ doc, mode, locked = false }: WriteSurfaceProps) =
   // body. A failed reconciliation keeps the editor closed and offers a retry.
   const crdt = useDocCrdtReady(doc.id, doc.body);
 
-  const { effective } = useEffectiveInspectorConfig(doc.spaceId);
-  const highlightOn = effective.highlightOverLimit;
-  const wordLimit =
-    highlightOn && effective.wordLimit ? doc.meta.wordLimit : undefined;
-  const charLimit =
-    highlightOn && effective.charLimit ? doc.meta.charLimit : undefined;
+  const limits = useHighlightedLimits(doc);
 
   useMountBaselineRevision(doc.id, doc.body);
 
@@ -67,43 +73,44 @@ export const WriteSurface = ({ doc, mode, locked = false }: WriteSurfaceProps) =
   if (doc.id === keyErrorDocId()) throw new CloudKeyMismatchError();
 
   return (
-    <div
-      data-tour="tour-editor-main"
-      data-reading-width={readingWidth}
-      className="h-full min-w-0 flex-1 overflow-auto bg-paper px-6 py-12 md:px-12"
-    >
+    <FormatBarDock spaceId={doc.spaceId}>
       <div
-        ref={cursorsContainerRef}
-        data-testid="collab-cursors"
-        className={cn('relative mx-auto w-full', READING_WIDTH_MAX[readingWidth])}
+        data-tour="tour-editor-main"
+        data-reading-width={readingWidth}
+        className="min-h-0 flex-1 overflow-auto bg-paper px-5 py-6 md:px-12 md:py-12"
       >
-        {locked && <LockBanner doc={doc} />}
-        {crdt.state === 'failed' && (
-          <CrdtMountErrorBanner onRetry={crdt.retry} />
-        )}
-        {collab && crdt.state === 'ready' && (
-          <Editor
-            key={`${doc.id}-${mode}-${String(reloadNonce)}`}
-            docId={doc.id}
-            providerFactory={collab.providerFactory}
-            username={collab.username}
-            cursorColor={collab.cursorColor}
-            cursorsContainerRef={cursorsContainerRef}
-            onChange={handleChange}
-            mode={mode}
-            locked={locked}
-            // The body persisted at this mount seeds the autosave baseline, so a
-            // freshly-seeded clean editor is not mistaken for one with unsaved
-            // edits by cloud reconciliation. The editor is keyed above, so this is
-            // captured once per mount and a later pull does not move the baseline.
-            persistedBody={doc.body}
-            wordLimit={wordLimit}
-            charLimit={charLimit}
-            {...typography}
-            placeholder="Start writing…"
-          />
-        )}
+        <div
+          ref={cursorsContainerRef}
+          data-testid="collab-cursors"
+          className={cn('relative mx-auto w-full', READING_WIDTH_MAX[readingWidth])}
+        >
+          {locked && <LockBanner doc={doc} />}
+          {crdt.state === 'failed' && (
+            <CrdtMountErrorBanner onRetry={crdt.retry} />
+          )}
+          {collab && crdt.state === 'ready' && (
+            <Editor
+              key={`${doc.id}-${mode}-${String(reloadNonce)}`}
+              docId={doc.id}
+              providerFactory={collab.providerFactory}
+              username={collab.username}
+              cursorColor={collab.cursorColor}
+              cursorsContainerRef={cursorsContainerRef}
+              onChange={handleChange}
+              mode={mode}
+              locked={locked}
+              // The body persisted at this mount seeds the autosave baseline, so a
+              // freshly-seeded clean editor is not mistaken for one with unsaved
+              // edits by cloud reconciliation. The editor is keyed above, so this is
+              // captured once per mount and a later pull does not move the baseline.
+              persistedBody={doc.body}
+              {...limits}
+              {...typography}
+              placeholder="Start writing…"
+            />
+          )}
+        </div>
       </div>
-    </div>
+    </FormatBarDock>
   );
 };

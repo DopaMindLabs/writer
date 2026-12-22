@@ -27,6 +27,9 @@ import { useUI } from '@/store/ui';
 import { getTemplate } from '@/data/templates';
 import { getNoteType } from '@/data/note-types';
 import { NOTE_KIND_LABEL } from '@/data/note-kinds';
+import { useIsPhone } from '@/hooks/useIsPhone';
+import { BrainSpaceAddButton } from './BrainSpaceAddButton';
+import { BrainSpaceColumn } from './BrainSpaceColumn';
 import { BrainSpaceNote } from './BrainSpaceNote';
 import { BrainSpaceConnection } from './BrainSpaceConnection';
 import { BrainSpaceDetailDrawer } from './BrainSpaceDetailDrawer';
@@ -100,6 +103,7 @@ const ConnectionsLayer = ({
 
 const CanvasEmptyState = () => {
   const { t } = useTranslation('screens');
+  const isPhone = useIsPhone();
   return (
     <div
       data-testid="brain-canvas-empty"
@@ -110,7 +114,7 @@ const CanvasEmptyState = () => {
           {t('brainSpace.canvas.emptyTitle')}
         </TypographyP>
         <TypographyLabel variant="wide" className="mt-1 text-ink-4">
-          {t('brainSpace.canvas.emptyHint')}
+          {t(isPhone ? 'brainSpace.canvas.columnEmptyHint' : 'brainSpace.canvas.emptyHint')}
         </TypographyLabel>
       </div>
     </div>
@@ -156,6 +160,9 @@ const CanvasToolbar = ({ toolbarKinds, onAddNote }: CanvasToolbarProps) => (
     ))}
   </div>
 );
+
+/** The phone column has no canvas to scroll, so new notes start from its corner. */
+const NO_SCROLLER: RefObject<HTMLDivElement | null> = { current: null };
 
 const viewportOrigin = (scroller: HTMLDivElement | null) => ({
   l: scroller ? Math.round(scroller.scrollLeft) : 0,
@@ -211,6 +218,7 @@ const useCanvasInteractions = (
       });
       await db.notes.add(note);
       focusNote(note.id);
+      return note.id;
     },
     [spaceId, noteCount, focusNote, scrollRef],
   );
@@ -312,18 +320,21 @@ const CanvasScroll = ({
   </div>
 );
 
-export const BrainSpaceCanvas = ({ spaceId }: BrainSpaceCanvasProps) => {
+const useToolbarKinds = (spaceId: string): NoteKind[] => {
+  const template = useSpace(spaceId)?.template;
+  return useMemo(() => {
+    const kinds = template ? getTemplate(template)?.noteKinds : undefined;
+    return kinds && kinds.length > 0 ? kinds : [NoteKind.Blank];
+  }, [template]);
+};
+
+const DesktopCanvas = ({ spaceId }: BrainSpaceCanvasProps) => {
   const { t } = useTranslation('screens');
   const notes = useNotes(spaceId);
   const connections = useConnections(spaceId);
-  const space = useSpace(spaceId);
   const focusedNoteId = useUI((s) => s.focusedNoteId);
 
-  const toolbarKinds = useMemo<NoteKind[]>(() => {
-    const tpl = space?.template ? getTemplate(space.template) : undefined;
-    const kinds = tpl?.noteKinds;
-    return kinds && kinds.length > 0 ? kinds : [NoteKind.Blank];
-  }, [space?.template]);
+  const toolbarKinds = useToolbarKinds(spaceId);
 
   const notesById = useMemo(() => {
     const m = new Map<string, Note>();
@@ -380,4 +391,33 @@ export const BrainSpaceCanvas = ({ spaceId }: BrainSpaceCanvasProps) => {
       <BrainSpaceDetailDrawer spaceId={spaceId} />
     </div>
   );
+};
+
+/** The phone's brain space: a column of cards with one Add button. */
+const PhoneBrainSpace = ({ spaceId }: BrainSpaceCanvasProps) => {
+  const notes = useNotes(spaceId);
+  const attachmentsByNote = useNoteAttachmentsBySpace(spaceId);
+  const toolbarKinds = useToolbarKinds(spaceId);
+  const openDetail = useUI((s) => s.openDetail);
+  const { addNote } = useCanvasInteractions(spaceId, notes.length, NO_SCROLLER);
+  return (
+    <div
+      data-tour="tour-brainspace-canvas"
+      data-testid="brain-canvas"
+      className="relative h-full min-w-0 flex-1 overflow-hidden bg-paper"
+    >
+      <BrainSpaceColumn notes={notes} attachmentsByNote={attachmentsByNote} onOpen={openDetail} />
+      {notes.length === 0 && <CanvasEmptyState />}
+      <BrainSpaceAddButton
+        kinds={toolbarKinds}
+        onAdd={(kind) => { void addNote(kind).then(openDetail); }}
+      />
+      <BrainSpaceDetailDrawer spaceId={spaceId} />
+    </div>
+  );
+};
+
+export const BrainSpaceCanvas = ({ spaceId }: BrainSpaceCanvasProps) => {
+  const isPhone = useIsPhone();
+  return isPhone ? <PhoneBrainSpace spaceId={spaceId} /> : <DesktopCanvas spaceId={spaceId} />;
 };

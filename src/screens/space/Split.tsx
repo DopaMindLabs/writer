@@ -30,13 +30,15 @@ import { useSpace } from '@/hooks/useSpaces';
 import { useDocuments, useDocument } from '@/hooks/useDocuments';
 import type { Doc } from '@/db/schema';
 import { useUI } from '@/store/ui';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { useIsPhone } from '@/hooks/useIsPhone';
 import { cn } from '@/lib/utils';
 import { isLockedStatus } from '@/lib/docInspector/status';
 import { routes } from '@/lib/routes';
 import { Select, type SelectOption } from '@/components/ui/Select';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { eyebrowRecipe } from '@/components/ui/Eyebrow.recipe';
+import { PhoneSplitPanes } from './PhoneSplitPanes';
+import type { SplitPanesProps } from './Split.types';
 
 // Lazily loaded so the pdf.js engine chunk the media surface pulls in stays out
 // of the Split chunk — matching how App.tsx code-splits the library/viewer routes.
@@ -68,9 +70,6 @@ const MIN_PCT = 25;
 const MAX_PCT = 75;
 const SNAP_PCT = 50;
 const SNAP_TOLERANCE = 5;
-
-/** Below the md breakpoint in portrait, the panes stack top/bottom. */
-const STACKED_QUERY = '(max-width: 767px) and (orientation: portrait)';
 
 export const SplitScreen = () => {
   const { spaceId, docId } = useParams<{ spaceId: string; docId: string }>();
@@ -137,6 +136,13 @@ const resolveRightPane = (withParam: string | null) => ({
   rightIsSpecial: withParam !== null && isSpecialPane(withParam),
 });
 
+const rightPaneName = (withParam: string | null, doc: Doc | undefined): string => {
+  if (withParam === BRAIN_SPACE_PANE) return 'Brain space';
+  if (withParam === CITATIONS_PANE) return 'Citations';
+  if (withParam === LIBRARY_PANE || withParam?.startsWith(MEDIA_PANE_PREFIX)) return 'Library';
+  return doc?.name ?? '…';
+};
+
 /** Writes the right pane's `with` URL param in place (replace, not push). */
 const useSetPane = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -158,29 +164,34 @@ const SplitMain = ({
   withParam: string | null;
   candidates: Doc[];
 }) => {
-  const { t } = useTranslation('screens');
   const space = useSpace(spaceId);
   const leftDoc = useDocument(docId);
   const pane = resolveRightPane(withParam);
   const rightDoc = useDocument(pane.rightIsSpecial ? null : withParam);
   const setPane = useSetPane();
+  const isPhone = useIsPhone();
 
   const onPickRight = (e: ChangeEvent<HTMLSelectElement>) => {
     setPane(e.target.value);
   };
 
+  const Panes = isPhone ? PhoneSplitPanes : SplitPanes;
+
   return (
     <div className="flex min-w-0 flex-1 flex-col">
-      <Topbar
-        spaceId={spaceId}
-        docId={docId}
-        docName={leftDoc?.name}
-        spaceName={space?.name}
-        mode="split"
-      />
-      <SplitPanes
-        spaceId={spaceId}
-        leftHeader={<span>{t('split.leftPrefix')} {leftDoc?.name ?? '…'}</span>}
+      {!isPhone && (
+        <Topbar
+          spaceId={spaceId}
+          docId={docId}
+          docName={leftDoc?.name}
+          spaceName={space?.name}
+          mode="split"
+        />
+      )}
+      <Panes
+        backTo={routes.docWrite(spaceId, docId)}
+        leftName={leftDoc?.name ?? '…'}
+        rightName={rightPaneName(withParam, rightDoc)}
         leftContent={<SplitLeftPane leftDoc={leftDoc} />}
         rightHeader={
           <SplitRightHeader
@@ -193,10 +204,7 @@ const SplitMain = ({
           <SplitRightContent
             spaceId={spaceId}
             spaceName={space?.name}
-            rightIsBrainSpace={pane.rightIsBrainSpace}
-            rightIsCitations={pane.rightIsCitations}
-            rightIsLibrary={pane.rightIsLibrary}
-            rightMediaId={pane.rightMediaId}
+            {...pane}
             rightDoc={rightDoc}
             onSetPane={setPane}
           />
@@ -352,18 +360,8 @@ const SplitRightContent = ({
   );
 };
 
-interface SplitPanesProps {
-  spaceId: string;
-  leftHeader: React.ReactNode;
-  leftContent: React.ReactNode;
-  rightHeader: React.ReactNode;
-  rightContent: React.ReactNode;
-  aside?: React.ReactNode;
-}
-
 interface DividerControls {
   pct: number;
-  stacked: boolean;
   containerRef: React.RefObject<HTMLElement | null>;
   commitPct: (next: number) => void;
   onPointerDown: (e: ReactPointerEvent<HTMLDivElement>) => void;
@@ -387,7 +385,6 @@ const releaseCapture = (
 
 interface DragState {
   pct: number;
-  stacked: boolean;
   setPct: (n: number) => void;
   containerRef: React.RefObject<HTMLElement | null>;
   draggingRef: React.RefObject<boolean>;
@@ -404,7 +401,7 @@ interface PointerHandlers {
 }
 
 const usePointerHandlers = (state: DragState): PointerHandlers => {
-  const { pct, stacked, setPct, containerRef, draggingRef } = state;
+  const { pct, setPct, containerRef, draggingRef } = state;
   const { prevCursorRef, prevUserSelectRef, commitPct } = state;
 
   const releasePointer = useCallback(() => {
@@ -421,10 +418,10 @@ const usePointerHandlers = (state: DragState): PointerHandlers => {
       draggingRef.current = true;
       prevCursorRef.current = document.body.style.cursor;
       prevUserSelectRef.current = document.body.style.userSelect;
-      document.body.style.cursor = stacked ? 'row-resize' : 'col-resize';
+      document.body.style.cursor = 'col-resize';
       document.body.style.userSelect = 'none';
     },
-    [draggingRef, prevCursorRef, prevUserSelectRef, stacked],
+    [draggingRef, prevCursorRef, prevUserSelectRef],
   );
 
   const onPointerMove = useCallback(
@@ -433,12 +430,10 @@ const usePointerHandlers = (state: DragState): PointerHandlers => {
       const container = containerRef.current;
       if (!container) return;
       const rect = container.getBoundingClientRect();
-      const extent = stacked ? rect.height : rect.width;
-      if (extent === 0) return;
-      const offset = stacked ? e.clientY - rect.top : e.clientX - rect.left;
-      setPct(clampPct((offset / extent) * 100));
+      if (rect.width === 0) return;
+      setPct(clampPct(((e.clientX - rect.left) / rect.width) * 100));
     },
-    [draggingRef, containerRef, setPct, stacked],
+    [draggingRef, containerRef, setPct],
   );
 
   const onPointerUp = useCallback(
@@ -503,7 +498,6 @@ const useKeyboardHandler = (
   );
 
 const useDividerControls = (): DividerControls => {
-  const stacked = useMediaQuery(STACKED_QUERY);
   const storedPct = useUI((s) => s.splitDividerPct);
   const setStoredPct = useUI((s) => s.setSplitDividerPct);
   const [pct, setPct] = useState<number>(storedPct);
@@ -512,28 +506,23 @@ const useDividerControls = (): DividerControls => {
   const prevCursorRef = useRef<string>('');
   const prevUserSelectRef = useRef<string>('');
 
-  // Sync local state when external store changes (e.g., other tabs). The
-  // stacked (portrait phone) layout always starts at an even split rather
-  // than inheriting a divider position dragged on a wide screen.
+  // Sync local state when the external store changes (e.g., other tabs).
   useEffect(() => {
     if (draggingRef.current) return;
-    setPct(stacked ? SNAP_PCT : storedPct);
-  }, [storedPct, stacked]);
+    setPct(storedPct);
+  }, [storedPct]);
 
   const commitPct = useCallback(
     (next: number) => {
       const clamped = clampPct(next);
       setPct(clamped);
-      // Stacked drags stay session-local so they don't clobber the persisted
-      // side-by-side position.
-      if (!stacked) setStoredPct(clamped);
+      setStoredPct(clamped);
     },
-    [setStoredPct, stacked],
+    [setStoredPct],
   );
 
   const pointer = usePointerHandlers({
     pct,
-    stacked,
     setPct,
     containerRef,
     draggingRef,
@@ -543,16 +532,16 @@ const useDividerControls = (): DividerControls => {
   });
   const onKeyDown = useKeyboardHandler(pct, commitPct);
 
-  return { pct, stacked, containerRef, commitPct, onKeyDown, ...pointer };
+  return { pct, containerRef, commitPct, onKeyDown, ...pointer };
 };
 
 const DividerHandle = ({ controls }: { controls: DividerControls }) => {
-  const { pct, stacked, commitPct } = controls;
+  const { pct, commitPct } = controls;
   return (
     <div
       data-testid="split-divider"
       role="separator"
-      aria-orientation={stacked ? 'horizontal' : 'vertical'}
+      aria-orientation="vertical"
       aria-valuemin={MIN_PCT}
       aria-valuemax={MAX_PCT}
       aria-valuenow={Math.round(pct)}
@@ -564,16 +553,10 @@ const DividerHandle = ({ controls }: { controls: DividerControls }) => {
       onPointerCancel={controls.onPointerCancel}
       onKeyDown={controls.onKeyDown}
       onDoubleClick={() => { commitPct(SNAP_PCT); }}
-      className={cn(
-        'group relative flex shrink-0 touch-none items-stretch bg-rule outline-none hover:bg-ink/30 focus-visible:bg-ink/40',
-        stacked ? 'h-1 cursor-row-resize' : 'w-1 cursor-col-resize',
-      )}
+      className="group relative flex w-1 shrink-0 cursor-col-resize touch-none items-stretch bg-rule outline-none hover:bg-ink/30 focus-visible:bg-ink/40"
     >
       <span
-        className={cn(
-          'absolute',
-          stacked ? 'inset-x-0 -top-1.5 h-4' : 'inset-y-0 -left-1.5 w-4',
-        )}
+        className="absolute inset-y-0 -left-1.5 w-4"
         aria-hidden
       />
     </div>
@@ -581,14 +564,15 @@ const DividerHandle = ({ controls }: { controls: DividerControls }) => {
 };
 
 const SplitPanes = ({
-  leftHeader,
+  leftName,
   leftContent,
   rightHeader,
   rightContent,
   aside,
 }: SplitPanesProps) => {
+  const { t } = useTranslation('screens');
   const controls = useDividerControls();
-  const { pct, stacked, containerRef } = controls;
+  const { pct, containerRef } = controls;
 
   return (
     <main
@@ -597,7 +581,7 @@ const SplitPanes = ({
       ref={(el) => {
         containerRef.current = el;
       }}
-      className={cn('flex flex-1 overflow-hidden', stacked && 'flex-col')}
+      className="flex flex-1 overflow-hidden"
     >
       <section
         className="flex min-w-0 flex-col"
@@ -609,7 +593,7 @@ const SplitPanes = ({
             'flex items-center justify-between border-b border-rule px-6 py-1.5',
           )}
         >
-          {leftHeader}
+          <span>{t('split.leftPrefix')} {leftName}</span>
         </div>
         <div className="flex-1 overflow-hidden">{leftContent}</div>
       </section>

@@ -4,7 +4,7 @@ exports[`BrainSpaceDetailDrawer > snapshot > should match the snapshot of the op
 <div
   aria-describedby="radix-_r_*_"
   aria-labelledby="radix-_r_*_"
-  class="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-rule bg-paper shadow-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
+  class="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-rule bg-paper shadow-xl max-md:pb-[max(env(safe-area-inset-bottom),var(--keyboard-inset))] max-md:pt-[env(safe-area-inset-top)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
   data-state="open"
   data-testid="brain-detail-drawer"
   id="radix-_r_*_"
@@ -31,7 +31,7 @@ exports[`BrainSpaceDetailDrawer > snapshot > should match the snapshot of the op
       class="flex min-w-0 flex-1 flex-col gap-1"
     >
       <span
-        class="font-mono tracking-[0.11em] text-[10px] text-ink-4"
+        class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] text-ink-4"
       >
         thought
       </span>
@@ -79,7 +79,7 @@ exports[`BrainSpaceDetailDrawer > snapshot > should match the snapshot of the op
       class="mb-6"
     >
       <label
-        class="text-ink-3 font-normal font-mono tracking-[0.11em] text-[10px] mb-2 block"
+        class="text-ink-3 font-normal font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-2 block"
         for="drawer-body"
       >
         Body
@@ -102,7 +102,7 @@ exports[`BrainSpaceDetailDrawer > snapshot > should match the snapshot of the op
         class="mb-2 flex items-center justify-between"
       >
         <label
-          class="text-ink-3 font-normal font-mono tracking-[0.11em] text-[10px] flex items-center gap-1.5"
+          class="text-ink-3 font-normal font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] flex items-center gap-1.5"
         >
           <svg
             aria-hidden="true"
@@ -198,7 +198,7 @@ exports[`BrainSpaceDetailDrawer > snapshot > should match the snapshot of the op
       class="mb-6"
     >
       <label
-        class="text-ink-3 font-normal font-mono tracking-[0.11em] text-[10px] mb-2 flex items-center gap-1.5"
+        class="text-ink-3 font-normal font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[10px] mb-2 flex items-center gap-1.5"
         for="drawer-doc-link"
       >
         <svg
@@ -296,7 +296,7 @@ exports[`BrainSpaceDetailDrawer > snapshot > should match the snapshot of the op
               Hello
             </span>
             <span
-              class="font-mono tracking-[0.11em] text-[9px] text-ink-4"
+              class="font-mono tracking-[0.11em] max-md:font-sans max-md:text-[13px] max-md:tracking-normal text-[9px] text-ink-4"
             >
               thought
             </span>

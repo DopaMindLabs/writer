@@ -1,5 +1,6 @@
 import {
   $createParagraphNode,
+  $getRoot,
   $getSelection,
   $isRangeSelection,
   FORMAT_TEXT_COMMAND,
@@ -111,6 +112,34 @@ export const toggleList = (
       : INSERT_ORDERED_LIST_COMMAND,
     undefined,
   );
+};
+
+const applyParagraph = (editor: LexicalEditor): void => {
+  if (['bullet', 'number'].includes(readActiveBlockType(editor))) {
+    editor.dispatchCommand(REMOVE_LIST_COMMAND, undefined);
+    return;
+  }
+  editor.update(() => {
+    const selection = $getSelection();
+    if ($isRangeSelection(selection)) $setBlocksType(selection, () => $createParagraphNode());
+  });
+};
+
+/** Sets the block style outright; choosing the current style changes nothing. */
+export const setBlockStyle = (editor: LexicalEditor, style: BlockType): void => {
+  if (readActiveBlockType(editor) === style) return;
+  if (style === 'paragraph') applyParagraph(editor);
+  else if (style === 'quote') toggleQuote(editor);
+  else if (style === 'bullet' || style === 'number') toggleList(editor, style);
+  else applyHeading(editor, style);
+};
+
+/** Inserts at the caret, or at the end when the caret was never placed. */
+export const insertPlainText = (editor: LexicalEditor, text: string): void => {
+  editor.update(() => {
+    const selection = $getSelection() ?? $getRoot().selectEnd();
+    selection.insertText(text);
+  });
 };
 
 export const toggleInlineFormat = (

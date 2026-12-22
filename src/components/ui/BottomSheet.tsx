@@ -15,6 +15,8 @@ import { IconButton } from './icon';
 export interface BottomSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Runs as the sheet leaves, in place of returning focus to what opened it. */
+  onClosed?: () => void;
   title: string;
   children: ReactNode;
   className?: string;
@@ -29,6 +31,7 @@ export interface BottomSheetProps {
 export const BottomSheet = ({
   open,
   onOpenChange,
+  onClosed,
   title,
   children,
   className,
@@ -42,6 +45,13 @@ export const BottomSheet = ({
         <DialogPrimitiveContent
           aria-describedby={undefined}
           data-testid={testId}
+          onCloseAutoFocus={
+            onClosed &&
+            ((e) => {
+              e.preventDefault();
+              onClosed();
+            })
+          }
           className={cn(
             'fixed inset-x-0 bottom-[var(--keyboard-inset)] z-50 flex max-h-[calc(85vh-var(--keyboard-inset))] flex-col rounded-t-2xl bg-paper pb-[env(safe-area-inset-bottom)] text-ink shadow-overlay-sheet outline-none md:hidden',
             'duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom',

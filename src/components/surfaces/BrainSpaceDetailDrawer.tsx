@@ -628,7 +628,7 @@ export const BrainSpaceDetailDrawer = ({ spaceId }: BrainSpaceDetailDrawerProps)
         <DialogPrimitiveContent
           data-testid="brain-detail-drawer"
           className={cn(
-            'fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-rule bg-paper shadow-xl',
+            'fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-rule bg-paper shadow-xl max-md:pb-[max(env(safe-area-inset-bottom),var(--keyboard-inset))] max-md:pt-[env(safe-area-inset-top)]',
             'data-[state=open]:animate-in data-[state=closed]:animate-out',
             'data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right',
           )}

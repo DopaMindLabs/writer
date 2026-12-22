@@ -322,7 +322,8 @@
     "nameLabel": "Document name",
     "renameSave": "Save",
     "move": "Move to another section",
-    "delete": "Delete document…"
+    "delete": "Delete document…",
+    "split": "Split view"
   },
   "spaceSwitcher": {
     "open": "Switch space, {{name}}",
@@ -330,5 +331,30 @@
     "newSpace": "New space",
     "settings": "{{name}} settings",
     "home": "Home"
+  },
+  "formatBar": {
+    "label": "Text formatting",
+    "styles": "Text style",
+    "bold": "Bold",
+    "italic": "Italic",
+    "list": "Bulleted list",
+    "cite": "Add a citation",
+    "undo": "Undo",
+    "hideKeyboard": "Hide keyboard",
+    "style": {
+      "paragraph": "Body",
+      "h1": "Title",
+      "h2": "Heading",
+      "h3": "Subheading",
+      "quote": "Quote",
+      "bullet": "Bulleted list",
+      "number": "Numbered list"
+    }
+  },
+  "citePicker": {
+    "title": "Add a citation",
+    "search": "Search citations",
+    "none": "This space has no citations yet.",
+    "noMatch": "No citations match."
   }
 }

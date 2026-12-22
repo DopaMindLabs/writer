@@ -14,9 +14,6 @@ import { useDocuments } from '@/hooks/useDocuments';
 import { useNotes } from '@/hooks/useNotes';
 import { useUI } from '@/store/ui';
 import { useAutoTour } from '@/tours';
-// Temporarily unused with BrainSpaceMobileNotice (commented out below):
-// import { Link } from '@/components/ui/Link';
-// import { TypographyP } from '@/components/ui/typography';
 import { routes } from '@/lib/routes';
 
 export const BrainSpaceScreen = () => {
@@ -65,7 +62,6 @@ export const BrainSpaceScreen = () => {
           mode="dump"
           fallbackDocId={fallbackDocId}
         />
-        {/* Temporarily disabled: <BrainSpaceMobileNotice spaceId={spaceId} /> */}
         <main
           id="main-content"
           tabIndex={-1}
@@ -84,31 +80,3 @@ export const BrainSpaceScreen = () => {
     </div>
   );
 };
-
-/* Temporarily unused: BrainSpace renders its canvas on phones while we trial
-   it there. Restore the render above if the canvas doesn't hold up on mobile.
-const BrainSpaceMobileNotice = ({ spaceId }: { spaceId: string }) => {
-  const { t } = useTranslation('screens');
-  return (
-    <div className="flex flex-1 items-center justify-center bg-paper px-6 py-10 md:hidden">
-      <div className="max-w-sm text-center">
-        <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-3">
-          {t('dump.title')}
-        </div>
-        <TypographyP variant="tagline" className="mt-3">
-          {t('dump.mobileWarning')}
-        </TypographyP>
-        <TypographyP variant="description" className="mt-2">
-          {t('dump.mobileNote')}
-        </TypographyP>
-        <Link
-          to={routes.spaceWrite(spaceId)}
-          className="mt-6 inline-block font-mono text-[11px] uppercase tracking-wider text-ink underline underline-offset-4 hover:text-ink-2"
-        >
-          {t('dump.openInWrite')}
-        </Link>
-      </div>
-    </div>
-  );
-};
-*/

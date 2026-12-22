@@ -1,0 +1,50 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Brain space on a phone > snapshot > should match the column 1`] = `
+<ul
+  class="absolute inset-0 flex flex-col gap-3 overflow-y-auto bg-paper-2 p-4 pb-24"
+  data-testid="brain-column"
+>
+  <li>
+    <button
+      class="flex w-full flex-col gap-1.5 border border-rule bg-paper p-4 text-left active:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+      data-testid="brain-card-n2"
+      type="button"
+    >
+      <span
+        class="text-[13px] text-ink-3"
+      >
+        thought
+      </span>
+      <span
+        class="line-clamp-6 whitespace-pre-wrap break-words font-serif text-[17px] leading-snug text-ink-2"
+      >
+        Three, not seven
+      </span>
+    </button>
+  </li>
+  <li>
+    <button
+      class="flex w-full flex-col gap-1.5 border border-rule bg-paper p-4 text-left active:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+      data-testid="brain-card-n1"
+      type="button"
+    >
+      <span
+        class="text-[13px] text-ink-3"
+      >
+        thought
+      </span>
+      <span
+        class="font-serif text-[17px] font-medium leading-snug"
+      >
+        Mira
+      </span>
+      <span
+        class="line-clamp-6 whitespace-pre-wrap break-words font-serif text-[17px] leading-snug text-ink-2"
+      >
+        Bell-keeper
+      </span>
+    </button>
+  </li>
+</ul>
+`;
