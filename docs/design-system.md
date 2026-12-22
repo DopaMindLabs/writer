@@ -1291,18 +1291,18 @@ SVG files are in [`docs/designs/writer-app/icons/`](./designs/writer-app/icons/)
 | App | Mark | Standard | Extra margin (Android) | One colour (Android) |
 |---|---|---|---|---|
 | LIpsum Writer | L | `writer.svg` | `writer-maskable.svg` | `writer-monochrome.svg` |
-| LIpsum Notebook | L + N | `notebook.svg` | `notebook-maskable.svg` | `notebook-monochrome.svg` |
-| LIpsum Paper | L + P | `paper.svg` | `paper-maskable.svg` | `paper-monochrome.svg` |
-| LIpsum PDF | L + D | `pdf.svg` | `pdf-maskable.svg` | `pdf-monochrome.svg` |
+| LIpsum Notebook | L + notebook | `notebook.svg` | `notebook-maskable.svg` | `notebook-monochrome.svg` |
+| LIpsum Paper | L + brush | `paper.svg` | `paper-maskable.svg` | `paper-monochrome.svg` |
+| LIpsum PDF | L + page | `pdf.svg` | `pdf-maskable.svg` | `pdf-monochrome.svg` |
 
 Writer's three files are copies of the ones the app ships (`public/icon*.svg`). Notebook, Paper and PDF are drawn to match.
 
 - **The L:** Source Serif 4, upright, never italic, regular (400). The same L, at the same size, in every app. Writer is the L alone.
-- **App letter:** Source Serif 4, upright, semibold (600), just over half the height of the L. It sits in the space above the foot, level with the top, and never touches the L.
-- **Outlined:** the letters are shapes in the SVG, so no font is needed.
+- **Symbol:** a Lucide icon in the gap above the foot (`notebook`, `brush`, `file-text`). Level with the top of the L, and never touching it.
+- **Line:** 24 px on the 512 px master, round ends. Heavier than inside the apps, so it holds up beside the L.
+- **Outlined:** the L is a shape in the SVG, so no font is needed.
 - **Height:** the L is 73% of the square.
 - **Position:** Writer is centred. In the other three the L moves left to make room, to the same spot each time.
-- **PDF is D, for document:** P belongs to Paper, and F looks too much like P when small.
 - **Shape:** a plain white square, no rounding or border in the file. The device rounds it.
 - **Colour:** `#111111` on `#ffffff`. No red for PDF: colour is kept for status.
-- **Size:** the L reads at 16 px. Use 24 px or bigger where the small letter has to tell apps apart.
+- **Size:** the L reads at 16 px. Use 24 px or bigger where the symbol has to tell apps apart.

@@ -18698,7 +18698,7 @@ window.PatternsSection = PatternsSection;
 // Lorem Ipsum · Design System — App icons section
 //
 // The LIpsum suite: every icon carries the same upright serif L, black on a
-// plain white square. Writer is the L alone; the others add a small letter. The files in
+// plain white square. Writer is the L alone; the others add a symbol in its gap. The files in
 // icons/ are the masters: outlined SVG, so they need no font to render.
 // writer*.svg are copies of the icons the app ships (public/icon*.svg in the
 // writer repo). Notebook, Paper and PDF are drawn to match them.
@@ -18725,7 +18725,7 @@ function IconCaption(_a) {
     return (React.createElement("div", { style: { fontFamily: I_SS, fontSize: 12, color: I_C.ink3, marginTop: 8 } }, children));
 }
 function AppIconSet() {
-    return (React.createElement(window.DSCard, { name: "App icons", source: "icons/writer.svg \u00B7 notebook.svg \u00B7 paper.svg \u00B7 pdf.svg", desc: "One suite, one L. Writer is the L alone. The others add their own letter.", full: true },
+    return (React.createElement(window.DSCard, { name: "App icons", source: "icons/writer.svg \u00B7 notebook.svg \u00B7 paper.svg \u00B7 pdf.svg", desc: "One suite, one L. Writer is the L alone. The others put a symbol in its gap.", full: true },
         React.createElement("div", { style: { display: 'flex', gap: 56, flexWrap: 'wrap', padding: '8px 0' } }, APP_ICONS.map(function (a) { return (React.createElement("div", { key: a.id, style: { width: 168 } },
             React.createElement(AppIcon, { id: a.id, size: 168 }),
             React.createElement("div", { style: { fontFamily: I_SF, fontSize: 17, fontWeight: 500,
@@ -18734,7 +18734,7 @@ function AppIconSet() {
                     color: I_C.ink3, marginTop: 2 } }, a.use))); }))));
 }
 function AppIconSizes() {
-    return (React.createElement(window.DSCard, { name: "Sizes", source: "AppIcon \u00B7 size", desc: "The L reads at 16 px. Use 24 px or bigger where the small letter has to tell apps apart." },
+    return (React.createElement(window.DSCard, { name: "Sizes", source: "AppIcon \u00B7 size", desc: "The L reads at 16 px. Use 24 px or bigger where the symbol has to tell apps apart." },
         React.createElement("div", { style: { display: 'flex', flexDirection: 'column', gap: 20 } }, APP_ICONS.map(function (a) { return (React.createElement("div", { key: a.id, style: { display: 'flex', alignItems: 'flex-end', gap: 24 } }, [96, 64, 48, 32, 24, 16].map(function (s) { return (React.createElement("div", { key: s, style: { width: Math.max(s, 40) } },
             React.createElement(AppIcon, { id: a.id, size: s }),
             React.createElement(IconCaption, null,
@@ -18762,10 +18762,10 @@ function AppIconVersions() {
 function AppIconRules() {
     var rules = [
         ['The L', 'Source Serif 4, upright, regular weight. The same L, at the same size, in every app.'],
-        ['App letter', 'Source Serif 4, upright, semibold, just over half the height of the L. It sits in the space above the foot, level with the top, and never touches the L.'],
+        ['Symbol', 'A Lucide icon in the gap above the foot: notebook, brush, file-text. Level with the top of the L, and never touching it.'],
+        ['Line', '24 px on the 512 px master, round ends. Heavier than inside the apps, so it holds up beside the L.'],
         ['Height', 'The L is 73% of the square.'],
         ['Position', 'Writer is centred. In the other three the L moves left to make room, to the same spot each time.'],
-        ['PDF', 'D for document. P belongs to Paper, and F looks too much like P when small.'],
         ['Shape', 'A plain white square, no rounding or border in the file. The device rounds it.'],
         ['Colour', '#111111 on #ffffff. No red for PDF: colour is kept for status.'],
     ];
