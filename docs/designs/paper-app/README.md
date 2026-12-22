@@ -1,0 +1,192 @@
+# Paper app: design mockups
+
+Static design mockups for Paper, a standalone drawing app that Writer can also use as a
+plugin. They are designs only: nothing here is app code, and none of it is built yet.
+
+Open [`index.html`](./index.html) in a browser to see every board on one page, or open a
+single file in [`boards/`](./boards/). The PNGs in [`previews/`](./previews/) show the same
+boards on GitHub. Links between boards work. Drawing and paper switching work only in the
+original design, not in these copies.
+
+![Main drawing screen on desktop](./previews/a-drawing.png)
+
+![Drawing on a tablet](./previews/r1-tablet-drawing.png)
+
+## Decisions
+
+- One panel is open at a time, with at most two bars at the bottom of the screen.
+- Desktop and phone keep the tools at the bottom. Tablets keep them in one column on the left.
+- A Drawing hand setting mirrors any layout for left-handed use.
+- Every button, menu and bar can be moved, hidden or reordered, and layouts can be saved.
+- Blank, dots, grid and ruled are a paper setting that can change at any time, not templates.
+  Line spacing scales with zoom and canvas size. New canvases start blank.
+- Search starts in the box on the left and shows its results in the gallery.
+- Handwriting and freehand notes stay as drawn. There is no AI and no handwriting recognition.
+- Traced pictures are left out of exports unless the person turns that off.
+- The 3D stack is for a later version. Its boards are marked "(later)", and the Stack choice
+  on the New canvas, search and Flipbook boards is not part of the first version.
+
+## Open question
+
+- Tidy shapes, which snaps a rough circle into a clean one, is drawn and off by default. It is
+  not yet decided whether to keep it.
+
+## Boards
+
+### Canvas and tools
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| A · Drawing | [HTML](./boards/a-drawing.html) | [PNG](./previews/a-drawing.png) | 1440 × 880 |
+| I · Select and transform | [HTML](./boards/i-select-and-transform.html) | [PNG](./previews/i-select-and-transform.png) | 1440 × 880 |
+| K · Perspective and rulers | [HTML](./boards/k-perspective-and-rulers.html) | [PNG](./previews/k-perspective-and-rulers.png) | 1440 × 880 |
+| J · Symmetry | [HTML](./boards/j-symmetry.html) | [PNG](./previews/j-symmetry.png) | 1440 × 880 |
+| P · Full screen, dark | [HTML](./boards/p-full-screen-dark.html) | [PNG](./previews/p-full-screen-dark.png) | 1440 × 880 |
+| Q · Inside Writer | [HTML](./boards/q-inside-writer.html) | [PNG](./previews/q-inside-writer.png) | 1440 × 880 |
+| M · Options for each tool | [HTML](./boards/m-options-for-each-tool.html) | [PNG](./previews/m-options-for-each-tool.png) | 960 × 440 |
+
+### Gallery and search
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| B · Gallery | [HTML](./boards/b-gallery.html) | [PNG](./previews/b-gallery.png) | 1440 × 880 |
+| U1 · Gallery, one tag | [HTML](./boards/u1-gallery-one-tag.html) | [PNG](./previews/u1-gallery-one-tag.png) | 1440 × 880 |
+| U2 · Tag several at once | [HTML](./boards/u2-tag-several-at-once.html) | [PNG](./previews/u2-tag-several-at-once.png) | 1440 × 880 |
+| W1 · Search, box chosen | [HTML](./boards/w1-search-box-chosen.html) | [PNG](./previews/w1-search-box-chosen.png) | 1440 × 880 |
+| W2 · Search, results in the gallery | [HTML](./boards/w2-search-results-in-the-gallery.html) | [PNG](./previews/w2-search-results-in-the-gallery.png) | 1440 × 880 |
+| W3 · Find by look, no typing | [HTML](./boards/w3-find-by-look-no-typing.html) | [PNG](./previews/w3-find-by-look-no-typing.png) | 1440 × 880 |
+| W5 · Search, misspelt | [HTML](./boards/w5-search-misspelt.html) | [PNG](./previews/w5-search-misspelt.png) | 1440 × 880 |
+| W4 · Find a tool, inside the More menu | [HTML](./boards/w4-find-a-tool-inside-the-more-menu.html) | [PNG](./previews/w4-find-a-tool-inside-the-more-menu.png) | 1440 × 880 |
+| U3 · Tags on a canvas | [HTML](./boards/u3-tags-on-a-canvas.html) | [PNG](./previews/u3-tags-on-a-canvas.png) | 1440 × 880 |
+
+### Starting and paper
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| X1 · First open, draw straight away | [HTML](./boards/x1-first-open-draw-straight-away.html) | [PNG](./previews/x1-first-open-draw-straight-away.png) | 1440 × 880 |
+| X2 · New canvas, opens with a squiggle | [HTML](./boards/x2-new-canvas-opens-with-a-squiggle.html) | [PNG](./previews/x2-new-canvas-opens-with-a-squiggle.png) | 1440 × 880 |
+| X3 · Same squiggle, five minutes later | [HTML](./boards/x3-same-squiggle-five-minutes-later.html) | [PNG](./previews/x3-same-squiggle-five-minutes-later.png) | 1440 × 880 |
+| X4 · Warm up | [HTML](./boards/x4-warm-up.html) | [PNG](./previews/x4-warm-up.png) | 1440 × 880 |
+| C · New canvas | [HTML](./boards/c-new-canvas.html) | [PNG](./previews/c-new-canvas.png) | 820 × 660 |
+| X5 · Templates | [HTML](./boards/x5-templates.html) | [PNG](./previews/x5-templates.png) | 1080 × 790 |
+| X6 · Paper, switched while drawing | [HTML](./boards/x6-paper-switched-while-drawing.html) | [PNG](./previews/x6-paper-switched-while-drawing.png) | 1440 × 880 |
+| X7 · Zoomed in, paper scales with drawing | [HTML](./boards/x7-zoomed-in-paper-scales-with-drawing.html) | [PNG](./previews/x7-zoomed-in-paper-scales-with-drawing.png) | 1440 × 880 |
+| X8 · Preferences, paper | [HTML](./boards/x8-preferences-paper.html) | [PNG](./previews/x8-preferences-paper.png) | 820 × 610 |
+
+### Brushes and colour
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| D · Brushes | [HTML](./boards/d-brushes.html) | [PNG](./previews/d-brushes.png) | 1440 × 880 |
+| E1 · Brush editor, shape | [HTML](./boards/e1-brush-editor-shape.html) | [PNG](./previews/e1-brush-editor-shape.png) | 900 × 600 |
+| E2 · Brush editor, texture | [HTML](./boards/e2-brush-editor-texture.html) | [PNG](./previews/e2-brush-editor-texture.png) | 900 × 600 |
+| E3 · Brush editor, pen | [HTML](./boards/e3-brush-editor-pen.html) | [PNG](./previews/e3-brush-editor-pen.png) | 900 × 600 |
+| E4 · Brush editor, variation | [HTML](./boards/e4-brush-editor-variation.html) | [PNG](./previews/e4-brush-editor-variation.png) | 900 × 600 |
+| F1 · Colour, wheel | [HTML](./boards/f1-colour-wheel.html) | [PNG](./previews/f1-colour-wheel.png) | 328 × 480 |
+| F2 · Colour, sliders | [HTML](./boards/f2-colour-sliders.html) | [PNG](./previews/f2-colour-sliders.png) | 328 × 480 |
+| F3 · Colour, harmony | [HTML](./boards/f3-colour-harmony.html) | [PNG](./previews/f3-colour-harmony.png) | 328 × 480 |
+| F4 · Colour, palettes | [HTML](./boards/f4-colour-palettes.html) | [PNG](./previews/f4-colour-palettes.png) | 328 × 480 |
+| F5 · Palette library | [HTML](./boards/f5-palette-library.html) | [PNG](./previews/f5-palette-library.png) | 1080 × 744 |
+| F6 · New palette | [HTML](./boards/f6-new-palette.html) | [PNG](./previews/f6-new-palette.png) | 560 × 744 |
+
+### Layers and elements
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| G · Layers | [HTML](./boards/g-layers.html) | [PNG](./previews/g-layers.png) | 1440 × 880 |
+| Y1 · Save layers as an element | [HTML](./boards/y1-save-layers-as-an-element.html) | [PNG](./previews/y1-save-layers-as-an-element.png) | 1440 × 880 |
+| Y2 · Elements beside the canvas | [HTML](./boards/y2-elements-beside-the-canvas.html) | [PNG](./previews/y2-elements-beside-the-canvas.png) | 1440 × 880 |
+| Y3 · Elements library | [HTML](./boards/y3-elements-library.html) | [PNG](./previews/y3-elements-library.png) | 1440 × 880 |
+| H · Adjust colour | [HTML](./boards/h-adjust-colour.html) | [PNG](./previews/h-adjust-colour.png) | 1440 × 880 |
+| Y4 · Export chosen layers | [HTML](./boards/y4-export-chosen-layers.html) | [PNG](./previews/y4-export-chosen-layers.png) | 760 × 552 |
+| N · Export | [HTML](./boards/n-export.html) | [PNG](./previews/n-export.png) | 760 × 552 |
+
+### Trace and annotate
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| T1 · Add a picture | [HTML](./boards/t1-add-a-picture.html) | [PNG](./previews/t1-add-a-picture.png) | 820 × 640 |
+| T2 · Trace over a picture | [HTML](./boards/t2-trace-over-a-picture.html) | [PNG](./previews/t2-trace-over-a-picture.png) | 1440 × 880 |
+| T3 · Annotate a picture | [HTML](./boards/t3-annotate-a-picture.html) | [PNG](./previews/t3-annotate-a-picture.png) | 1440 × 880 |
+| T4 · Annotate by hand | [HTML](./boards/t4-annotate-by-hand.html) | [PNG](./previews/t4-annotate-by-hand.png) | 1440 × 880 |
+
+### Flipbook, 3D stack (later)
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| L · Flipbook | [HTML](./boards/l-flipbook.html) | [PNG](./previews/l-flipbook.png) | 1440 × 880 |
+| Z1 · Stack, draw one slice (later) | [HTML](./boards/z1-stack-draw-one-slice-later.html) | [PNG](./previews/z1-stack-draw-one-slice-later.png) | 1440 × 880 |
+| Z2 · Stack, tilted (later) | [HTML](./boards/z2-stack-tilted-later.html) | [PNG](./previews/z2-stack-tilted-later.png) | 1440 × 880 |
+| Z3 · Stack, cut open at one slice (later) | [HTML](./boards/z3-stack-cut-open-at-one-slice-later.html) | [PNG](./previews/z3-stack-cut-open-at-one-slice-later.png) | 1440 × 880 |
+| Z4 · Export a stack (later) | [HTML](./boards/z4-export-a-stack-later.html) | [PNG](./previews/z4-export-a-stack-later.png) | 760 × 600 |
+
+### Focus
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| V1 · Start focus | [HTML](./boards/v1-start-focus.html) | [PNG](./previews/v1-start-focus.png) | 520 × 520 |
+| V2 · Focus on | [HTML](./boards/v2-focus-on.html) | [PNG](./previews/v2-focus-on.png) | 1440 × 880 |
+| V3 · Focus, time is up | [HTML](./boards/v3-focus-time-is-up.html) | [PNG](./previews/v3-focus-time-is-up.png) | 1440 × 880 |
+
+### Buttons and layouts
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| O · Preferences | [HTML](./boards/o-preferences.html) | [PNG](./previews/o-preferences.png) | 820 × 520 |
+| O2 · Preferences, buttons | [HTML](./boards/o2-preferences-buttons.html) | [PNG](./previews/o2-preferences-buttons.png) | 1080 × 816 |
+| O3 · Preferences, quick menu | [HTML](./boards/o3-preferences-quick-menu.html) | [PNG](./previews/o3-preferences-quick-menu.png) | 1080 × 816 |
+| O4 · Preferences, layer menu | [HTML](./boards/o4-preferences-layer-menu.html) | [PNG](./previews/o4-preferences-layer-menu.png) | 1080 × 816 |
+| O5 · Arrange buttons | [HTML](./boards/o5-arrange-buttons.html) | [PNG](./previews/o5-arrange-buttons.png) | 1440 × 880 |
+| O6 · More menu | [HTML](./boards/o6-more-menu.html) | [PNG](./previews/o6-more-menu.png) | 1440 × 880 |
+| O7 · Layouts | [HTML](./boards/o7-layouts.html) | [PNG](./previews/o7-layouts.png) | 1080 × 816 |
+| O8 · Painting layout in use | [HTML](./boards/o8-painting-layout-in-use.html) | [PNG](./previews/o8-painting-layout-in-use.png) | 1440 × 880 |
+| O9 · Left hand, sides swapped | [HTML](./boards/o9-left-hand-sides-swapped.html) | [PNG](./previews/o9-left-hand-sides-swapped.png) | 1440 × 880 |
+
+### Tablet
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| R1 · Tablet, drawing | [HTML](./boards/r1-tablet-drawing.html) | [PNG](./previews/r1-tablet-drawing.png) | 1194 × 834 |
+| R2 · Tablet, gallery | [HTML](./boards/r2-tablet-gallery.html) | [PNG](./previews/r2-tablet-gallery.png) | 1194 × 834 |
+| R3 · Tablet, layers | [HTML](./boards/r3-tablet-layers.html) | [PNG](./previews/r3-tablet-layers.png) | 1194 × 834 |
+| R4 · Tablet, brushes | [HTML](./boards/r4-tablet-brushes.html) | [PNG](./previews/r4-tablet-brushes.png) | 1194 × 834 |
+| R5 · Tablet, palettes | [HTML](./boards/r5-tablet-palettes.html) | [PNG](./previews/r5-tablet-palettes.png) | 1194 × 834 |
+| R6 · Tablet, trace | [HTML](./boards/r6-tablet-trace.html) | [PNG](./previews/r6-tablet-trace.png) | 1194 × 834 |
+| R7 · Tablet, annotate | [HTML](./boards/r7-tablet-annotate.html) | [PNG](./previews/r7-tablet-annotate.png) | 1194 × 834 |
+| R11 · Tablet, annotate by hand | [HTML](./boards/r11-tablet-annotate-by-hand.html) | [PNG](./previews/r11-tablet-annotate-by-hand.png) | 1194 × 834 |
+| R8 · Tablet, layouts | [HTML](./boards/r8-tablet-layouts.html) | [PNG](./previews/r8-tablet-layouts.png) | 1194 × 834 |
+| R9 · Tablet, focus on | [HTML](./boards/r9-tablet-focus-on.html) | [PNG](./previews/r9-tablet-focus-on.png) | 1194 × 834 |
+| R12 · Tablet, search | [HTML](./boards/r12-tablet-search.html) | [PNG](./previews/r12-tablet-search.png) | 1194 × 834 |
+| R13 · Tablet, new canvas | [HTML](./boards/r13-tablet-new-canvas.html) | [PNG](./previews/r13-tablet-new-canvas.png) | 1194 × 834 |
+| R14 · Tablet, elements | [HTML](./boards/r14-tablet-elements.html) | [PNG](./previews/r14-tablet-elements.png) | 1194 × 834 |
+| R15 · Tablet, stack (later) | [HTML](./boards/r15-tablet-stack-later.html) | [PNG](./previews/r15-tablet-stack-later.png) | 1194 × 834 |
+| R16 · Tablet, first open | [HTML](./boards/r16-tablet-first-open.html) | [PNG](./previews/r16-tablet-first-open.png) | 1194 × 834 |
+| R17 · Tablet, paper | [HTML](./boards/r17-tablet-paper.html) | [PNG](./previews/r17-tablet-paper.png) | 1194 × 834 |
+| R18 · Tablet, more menu | [HTML](./boards/r18-tablet-more-menu.html) | [PNG](./previews/r18-tablet-more-menu.png) | 1194 × 834 |
+| R10 · Tablet, upright | [HTML](./boards/r10-tablet-upright.html) | [PNG](./previews/r10-tablet-upright.png) | 834 × 1194 |
+
+### Phone
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| S1 · Phone, gallery | [HTML](./boards/s1-phone-gallery.html) | [PNG](./previews/s1-phone-gallery.png) | 390 × 844 |
+| S2 · Phone, drawing | [HTML](./boards/s2-phone-drawing.html) | [PNG](./previews/s2-phone-drawing.png) | 390 × 844 |
+| S3 · Phone, brushes | [HTML](./boards/s3-phone-brushes.html) | [PNG](./previews/s3-phone-brushes.png) | 390 × 844 |
+| S4 · Phone, scan a sketch | [HTML](./boards/s4-phone-scan-a-sketch.html) | [PNG](./previews/s4-phone-scan-a-sketch.png) | 390 × 844 |
+| S5 · Phone, time-lapse | [HTML](./boards/s5-phone-time-lapse.html) | [PNG](./previews/s5-phone-time-lapse.png) | 390 × 844 |
+| S6 · Phone, arrange buttons | [HTML](./boards/s6-phone-arrange-buttons.html) | [PNG](./previews/s6-phone-arrange-buttons.png) | 390 × 844 |
+| S7 · Phone, layouts | [HTML](./boards/s7-phone-layouts.html) | [PNG](./previews/s7-phone-layouts.png) | 390 × 844 |
+| S8 · Phone, palettes | [HTML](./boards/s8-phone-palettes.html) | [PNG](./previews/s8-phone-palettes.png) | 390 × 844 |
+| S9 · Phone, trace | [HTML](./boards/s9-phone-trace.html) | [PNG](./previews/s9-phone-trace.png) | 390 × 844 |
+| S10 · Phone, annotate | [HTML](./boards/s10-phone-annotate.html) | [PNG](./previews/s10-phone-annotate.png) | 390 × 844 |
+| S14 · Phone, annotate by hand | [HTML](./boards/s14-phone-annotate-by-hand.html) | [PNG](./previews/s14-phone-annotate-by-hand.png) | 390 × 844 |
+| S11 · Phone, more menu | [HTML](./boards/s11-phone-more-menu.html) | [PNG](./previews/s11-phone-more-menu.png) | 390 × 844 |
+| S12 · Phone, tags | [HTML](./boards/s12-phone-tags.html) | [PNG](./previews/s12-phone-tags.png) | 390 × 844 |
+| S13 · Phone, focus on | [HTML](./boards/s13-phone-focus-on.html) | [PNG](./previews/s13-phone-focus-on.png) | 390 × 844 |
+| S15 · Phone, search | [HTML](./boards/s15-phone-search.html) | [PNG](./previews/s15-phone-search.png) | 390 × 844 |
+| S16 · Phone, first open | [HTML](./boards/s16-phone-first-open.html) | [PNG](./previews/s16-phone-first-open.png) | 390 × 844 |
+| S17 · Phone, new canvas | [HTML](./boards/s17-phone-new-canvas.html) | [PNG](./previews/s17-phone-new-canvas.png) | 390 × 844 |
+| S18 · Phone, elements | [HTML](./boards/s18-phone-elements.html) | [PNG](./previews/s18-phone-elements.png) | 390 × 844 |
+| S19 · Phone, paper | [HTML](./boards/s19-phone-paper.html) | [PNG](./previews/s19-phone-paper.png) | 390 × 844 |
+
+The sample drawings, the microscope picture and the sliced cell are invented, not real data.

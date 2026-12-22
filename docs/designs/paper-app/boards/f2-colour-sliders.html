@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>F2 · Colour, sliders</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Geist:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<style>
+body{margin:0}
+.tk{--paper:#fff;--paper-2:#fafafa;--ink:#111;--ink-2:#404040;--ink-3:#737373;--rule:#e5e5e5;--rule-s:#f0f0f0;--desk:#f4f4f4;--success:#1b9a52;--success-deep:#17695a;font-family:'Geist',system-ui,sans-serif;color:var(--ink);position:relative;overflow:hidden;background:var(--paper);box-sizing:border-box}
+.tk.dark{--paper:#111;--paper-2:#1a1a1a;--ink:#f5f5f5;--ink-2:#c8c8c8;--ink-3:#9a9a9a;--rule:#2c2c2c;--rule-s:#1f1f1f;--desk:#0a0a0a}
+:where(.tk) :where(button,input,select){font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-radius:0}
+:where(.tk) :where(a){color:inherit;text-decoration:none}
+a:hover{color:var(--ink)}
+.g{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-3);flex-shrink:0}
+.g svg{width:16px;height:16px}.lg .g{width:44px;height:44px}.lg .g svg{width:20px;height:20px}
+.g.on,.tk a.g.on{background:var(--ink);color:var(--paper)}
+.vr{width:1px;height:16px;background:var(--rule);margin:0 6px;flex-shrink:0}
+.bar{position:absolute;display:flex;align-items:center;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--rule)}
+.pop{background:var(--paper);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(17 17 17/.09),0 1px 3px rgb(17 17 17/.05);box-sizing:border-box}
+.cap{font-size:12px;line-height:16px;color:var(--ink-3)}
+.t{font-size:13px;line-height:18px;color:var(--ink-2)}.t.b{font-weight:500;color:var(--ink)}
+.ttl{font-family:'Source Serif 4',serif;font-weight:400;letter-spacing:-.2px;margin:0}
+.chip{padding:5px 12px;font-size:12px;line-height:16px;border:1px solid var(--rule)!important;white-space:nowrap}
+.chip.on{border-color:var(--ink)!important;background:var(--ink)!important;color:var(--paper)!important}
+.pri,.sec{height:32px;padding:0 16px!important;font-size:13px!important;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink)!important;box-sizing:border-box}
+.pri,.tk a.pri{background:var(--ink)!important;color:var(--paper)!important}.sec{border-color:var(--rule)!important}
+.hand{font-family:'Caveat',cursive;position:absolute;white-space:nowrap;line-height:1}
+.lg a.ttl{padding:10px 0}.lg [aria-haspopup=listbox]{height:44px!important}
+.r{display:flex;align-items:center}.c{display:flex;flex-direction:column}
+</style>
+</helmet>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-pipette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12"></path> <path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z"></path> <path d="m2 22 .414-.414"></path></symbol><symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 14 4 4-4 4"></path> <path d="m18 2 4 4-4 4"></path> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"></path> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"></path> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"></path></symbol></defs></svg>
+<div class="tk " style="width:328px;height:480px">
+<section role="dialog" aria-label="Colour" class="c" style="height:100%;box-sizing:border-box;border:1px solid var(--rule);padding:14px 20px 16px;gap:18px"><nav aria-label="Colour views" class="r" style="gap:18px;border-bottom:1px solid var(--rule)"><a href="./f1-colour-wheel.html" class="t" style="padding:0 0 8px;">Wheel</a><a href="./f2-colour-sliders.html" aria-current=page class="t" style="padding:0 0 8px;color:var(--ink);font-weight:500;box-shadow:0 1px var(--ink)">Sliders</a><a href="./f3-colour-harmony.html" class="t" style="padding:0 0 8px;">Harmony</a><a href="./f4-colour-palettes.html" class="t" style="padding:0 0 8px;">Palettes</a></nav><div class="c" style="gap:14px"><div class="r" style="gap:10px"><label class="cap" style="width:12px">R</label><div role="slider" tabindex="0" aria-label="R" aria-valuenow="168" aria-valuemin="0" aria-valuemax="360" style="position:relative;flex:1;height:14px;background:linear-gradient(to right,rgb(0 92 68),rgb(255 92 68))"><span style="position:absolute;left:calc(66% - 5px);top:-3px;width:10px;height:20px;border:1px solid #111;background:#fff;box-sizing:border-box"></span></div><span class="cap" style="width:28px;text-align:right">168</span></div><div class="r" style="gap:10px"><label class="cap" style="width:12px">G</label><div role="slider" tabindex="0" aria-label="G" aria-valuenow="92" aria-valuemin="0" aria-valuemax="360" style="position:relative;flex:1;height:14px;background:linear-gradient(to right,rgb(168 0 68),rgb(168 255 68))"><span style="position:absolute;left:calc(36% - 5px);top:-3px;width:10px;height:20px;border:1px solid #111;background:#fff;box-sizing:border-box"></span></div><span class="cap" style="width:28px;text-align:right">92</span></div><div class="r" style="gap:10px"><label class="cap" style="width:12px">B</label><div role="slider" tabindex="0" aria-label="B" aria-valuenow="68" aria-valuemin="0" aria-valuemax="360" style="position:relative;flex:1;height:14px;background:linear-gradient(to right,rgb(168 92 0),rgb(168 92 255))"><span style="position:absolute;left:calc(27% - 5px);top:-3px;width:10px;height:20px;border:1px solid #111;background:#fff;box-sizing:border-box"></span></div><span class="cap" style="width:28px;text-align:right">68</span></div><span style="height:1px;background:var(--rule);margin:4px 0"></span><div role="group" aria-label="Second model" style="display:flex;gap:6px;flex-wrap:wrap;"><button class="chip on" aria-pressed="true">HSL</button><button class="chip" aria-pressed="false">HSV</button></div><div class="r" style="gap:10px"><label class="cap" style="width:12px">H</label><div role="slider" tabindex="0" aria-label="H" aria-valuenow="14°" aria-valuemin="0" aria-valuemax="360" style="position:relative;flex:1;height:14px;background:linear-gradient(to right,red,yellow,lime,cyan,blue,magenta,red)"><span style="position:absolute;left:calc(4% - 5px);top:-3px;width:10px;height:20px;border:1px solid #111;background:#fff;box-sizing:border-box"></span></div><span class="cap" style="width:28px;text-align:right">14°</span></div><div class="r" style="gap:10px"><label class="cap" style="width:12px">S</label><div role="slider" tabindex="0" aria-label="S" aria-valuenow="42" aria-valuemin="0" aria-valuemax="360" style="position:relative;flex:1;height:14px;background:linear-gradient(to right,hsl(14 0% 46%),hsl(14 100% 46%))"><span style="position:absolute;left:calc(42% - 5px);top:-3px;width:10px;height:20px;border:1px solid #111;background:#fff;box-sizing:border-box"></span></div><span class="cap" style="width:28px;text-align:right">42</span></div><div class="r" style="gap:10px"><label class="cap" style="width:12px">L</label><div role="slider" tabindex="0" aria-label="L" aria-valuenow="46" aria-valuemin="0" aria-valuemax="360" style="position:relative;flex:1;height:14px;background:linear-gradient(to right,#000,hsl(14 42% 46%),#fff)"><span style="position:absolute;left:calc(46% - 5px);top:-3px;width:10px;height:20px;border:1px solid #111;background:#fff;box-sizing:border-box"></span></div><span class="cap" style="width:28px;text-align:right">46</span></div></div><span style="flex:1"></span><div class="r" style="gap:12px"><div role="img" aria-label="New and previous colour" style="display:flex;width:64px;height:32px"><span style="flex:1;background:#a85c44"></span><span style="flex:1;background:#566a8c"></span></div><input aria-label="Hex" value="#A85C44" style="width:76px;font-size:13px;height:28px;border-bottom:1px solid var(--rule)"><span style="flex:1"></span><button class="g" aria-label="Random colour" title="Random colour"><svg aria-hidden="true"><use href="#i-shuffle"></use></svg></button><button class="g" aria-label="Pick colour" title="Pick colour"><svg aria-hidden="true"><use href="#i-pipette"></use></svg></button></div></section>
+</div>
+</x-dc>
+
+</body>
+</html>
