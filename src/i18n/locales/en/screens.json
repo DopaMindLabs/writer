@@ -23,7 +23,16 @@
     "syncOnBody": "Your work syncs to the “{{folder}}” folder on this device.",
     "warningTitle": "Pre-release build",
     "warningBody": "No data sync. Everything lives in your browser and clearing its cache loses your work. You can enable sync to a local folder in Universal settings → Local Sync.",
-    "versionLine": "Version {{version}}"
+    "versionLine": "Version {{version}}",
+    "phone": {
+      "spaces": "Your spaces",
+      "documents_one": "{{count}} document",
+      "documents_other": "{{count}} documents",
+      "settings": "Settings",
+      "help": "Help",
+      "about": "About",
+      "links": "More"
+    }
   },
   "about": {
     "back": "back",
@@ -907,7 +916,12 @@
     "code": "404",
     "title": "Lost in the margins",
     "body": "That page doesn't exist (yet).",
-    "goHome": "Go home"
+    "goHome": "Go home",
+    "phone": {
+      "title": "That page has moved or gone",
+      "body": "Your writing is safe. Only this link is broken.",
+      "back": "Back to writing"
+    }
   },
   "templates": {
     "crumb": "01 — A Kind of Room",
@@ -1297,6 +1311,13 @@
       "highlights": "Highlights",
       "info": "Info",
       "bar": "PDF tools"
+    }
+  },
+  "write": {
+    "empty": {
+      "title": "Nothing written here yet",
+      "body": "Start a document. You can name it whenever you like.",
+      "newDocument": "New document"
     }
   }
 }

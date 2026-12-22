@@ -18,7 +18,7 @@ export const AddDocInput = forwardRef<HTMLInputElement, AddDocInputProps>(
     return (
       <div
         className={cn(
-          '-ml-px flex items-center gap-2 border-l-2 border-ink py-1',
+          '-ml-px flex items-center gap-2 border-l-2 border-ink py-1 max-md:min-h-12',
           indented ? 'pl-7 pr-3' : 'px-5',
         )}
       >
@@ -32,7 +32,7 @@ export const AddDocInput = forwardRef<HTMLInputElement, AddDocInputProps>(
           placeholder={t('sidebar.docNamePlaceholder')}
           aria-label={t('sidebar.addDocInputAria')}
           data-testid={`sidebar-section-${sectionId}-add-input`}
-          className="flex-1 text-[13px]"
+          className="flex-1 text-[13px] max-md:text-[16px]"
         />
       </div>
     );

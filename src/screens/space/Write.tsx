@@ -21,12 +21,14 @@ import { MobileTabs } from '@/components/chrome/MobileTabs';
 import { MobileMoreSheet } from '@/components/chrome/MobileMore';
 import { useSpace } from '@/hooks/useSpaces';
 import { useSections, useDocuments, useDocument } from '@/hooks/useDocuments';
+import { useIsPhone } from '@/hooks/useIsPhone';
 import { useUI, type InspectorMode } from '@/store/ui';
 import { isLockedStatus } from '@/lib/docInspector/status';
 import type { Doc, Section } from '@/db/schema';
 import { TypographyMuted, TypographyP } from '@/components/ui/typography';
 import { useAutoTour } from '@/tours';
 import { routes } from '@/lib/routes';
+import { PhoneEmptySpace } from './PhoneEmptySpace';
 
 export const WriteScreen = () => {
   const { spaceId, docId } = useParams<{ spaceId: string; docId?: string }>();
@@ -72,6 +74,7 @@ export const WriteScreen = () => {
         />
         <main id="main-content" tabIndex={-1} className="flex flex-1 overflow-hidden">
           <WriteEditorArea
+            spaceId={spaceId}
             doc={doc}
             editorMode={editorMode}
             loading={contentLoading}
@@ -202,10 +205,12 @@ const isSelectedDocLoading = (
 };
 
 const WriteEditorArea = ({
+  spaceId,
   doc,
   editorMode,
   loading,
 }: {
+  spaceId: string;
   doc: Doc | undefined;
   editorMode: 'focus' | 'write';
   loading: boolean;
@@ -219,7 +224,7 @@ const WriteEditorArea = ({
       />
     );
   if (loading) return <LoadingState />;
-  return <EmptyState />;
+  return <EmptyState spaceId={spaceId} />;
 };
 
 const WriteInspector = ({
@@ -240,7 +245,9 @@ const WriteInspector = ({
   return <DocInspector docName={doc.name} docId={doc.id} />;
 };
 
-const EmptyState = () => {
+const EmptyState = ({ spaceId }: { spaceId: string }) => {
+  const isPhone = useIsPhone();
+  if (isPhone) return <PhoneEmptySpace spaceId={spaceId} />;
   return (
     <div className="flex h-full min-w-0 flex-1 items-center justify-center text-ink-3">
       <div className="text-center">

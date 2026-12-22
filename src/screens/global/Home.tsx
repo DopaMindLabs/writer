@@ -13,12 +13,15 @@ import { routes } from '@/lib/routes';
 import { APP_VERSION_LABEL } from '@/lib/version';
 import { cn } from '@/lib/utils';
 import { useSyncFolder } from '@/hooks/useSyncFolder';
+import { useIsPhone } from '@/hooks/useIsPhone';
 import { useAutoTour } from '@/tours';
+import { PhoneHome } from './PhoneHome';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 
 export const HomeScreen = () => {
   const { t } = useTranslation(['screens', 'common']);
   const peerCatchUp = usePeerCatchUp();
+  const isPhone = useIsPhone();
   const [firstSpaceId, setFirstSpaceId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -39,6 +42,7 @@ export const HomeScreen = () => {
   }, []);
 
   const isEmpty = loaded && !firstSpaceId;
+  if (isPhone) return <PhoneHome loaded={loaded} status={<HomeStatus />} />;
 
   return (
     <div className="flex h-full w-full flex-col overflow-auto bg-paper text-ink">
@@ -125,13 +129,13 @@ const HomeActions = ({
 const HomeStatus = () => {
   const { t } = useTranslation(['screens', 'common']);
   return (
-    <div className="mt-10 flex flex-wrap items-center justify-end gap-1.5">
+    <div className="mt-10 flex flex-wrap items-center justify-end gap-1.5 max-md:mt-6 max-md:justify-start max-md:text-[13px]">
       <Tooltip>
         <TooltipTrigger asChild>
           <span
             tabIndex={0}
             data-testid="home-version-chip"
-            className="cursor-help rounded-sm border border-info bg-info-bg px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-info"
+            className="cursor-help rounded-sm border border-info bg-info-bg px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-info max-md:font-sans max-md:text-[13px] max-md:tracking-normal"
           >
             {APP_VERSION_LABEL}
           </span>
@@ -165,7 +169,7 @@ const SyncStatusChip = () => {
           tabIndex={0}
           data-testid="home-sync-chip"
           className={cn(
-            'cursor-help rounded-sm border px-1.5 py-0.5 font-mono text-[10px] tracking-wider',
+            'cursor-help rounded-sm border px-1.5 py-0.5 font-mono text-[10px] tracking-wider max-md:font-sans max-md:text-[13px] max-md:tracking-normal',
             enabled
               ? 'border-success bg-success-bg text-success'
               : 'border-warning bg-warning-bg text-warning',
