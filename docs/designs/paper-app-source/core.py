@@ -21,7 +21,7 @@ a:hover{color:var(--ink)}
 .chip{padding:5px 12px;font-size:12px;line-height:16px;border:1px solid var(--rule)!important;white-space:nowrap}
 .chip.on{border-color:var(--ink)!important;background:var(--ink)!important;color:var(--paper)!important}
 .pri,.sec{height:32px;padding:0 16px!important;font-size:13px!important;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink)!important;box-sizing:border-box}
-.pri,.tk a.pri{background:var(--ink)!important;color:var(--paper)!important}.sec{border-color:var(--rule)!important}
+.pri,.tk a.pri{background:var(--ink)!important;color:var(--paper)!important}.sec{background:var(--paper);border-color:var(--rule)!important}
 .hand{font-family:'Caveat',cursive;position:absolute;white-space:nowrap;line-height:1}
 .lg a.ttl{padding:10px 0}.lg [aria-haspopup=listbox]{height:44px!important}
 .r{display:flex;align-items:center}.c{display:flex;flex-direction:column}'''
@@ -97,17 +97,26 @@ def sizepanel(w=288,size='12 px',pct=46,op=80,colour='#a85c44',lg=False,head='',
     p=16;iw=w-2*p-2;h=72 if lg else 60
     pic=f'<svg width="{iw}" height="{h}" role="img" aria-label="Stroke at this size and opacity" style="display:block;margin-bottom:{4 if lg else 12}px"><path d="M{px/2+4:.0f} {h*.66:.0f}C{iw*.2:.0f} {h*.08:.0f} {iw*.34:.0f} {h*.08:.0f} {iw*.5:.0f} {h*.5:.0f}S{iw*.8:.0f} {h*.92:.0f} {iw-px/2-4:.0f} {h*.34:.0f}" fill="none" stroke="{colour}" stroke-opacity="{op/100}" stroke-width="{px}" stroke-linecap="round"></path></svg>'
     return f'<section role="dialog" aria-label="Size and opacity" class="pop{" lg" if lg else ""}" style="width:{w}px;padding:{p}px;{st}">{head}{pic}{taper("Size",size,pct,iw,lg=lg)}<div style="height:{4 if lg else 12}px"></div>{taper("Opacity",f"{op}%",op,iw,kind="line",lg=lg)}</section>'
-def top(title='Pyramidal cell',active=None,right=None,back='Gallery.dc.html',saved=True):
+def top(title='Pyramidal cell',active=None,right=None,back='Gallery.dc.html',say=''):
     R=right or [('ruler','Guides','PaperSwitch.dc.html'),('sliders-horizontal','Adjust','Adjust.dc.html'),('layers','Layers','Layers.dc.html'),None,('expand','Full screen','FullScreen.dc.html'),('share','Export','Export.dc.html'),('ellipsis','More','MoreMenu.dc.html')]
     r=''.join(VR if x is None else g(x[0],x[1],x[1]==active,x[2]) for x in R)
-    st=f'<span role="status" class="r" style="gap:6px;font-size:12px;font-weight:500;color:var(--success-deep);margin-left:12px"><span style="color:var(--success);display:flex">{ic("check",12)}</span>Saved</span>' if saved else ''
-    return f'<header class="r" style="height:44px;border-bottom:1px solid var(--rule);padding:0 12px;gap:2px;background:var(--paper);position:relative;box-sizing:border-box">{g("chevron-left","Gallery",False,back)}<h1 class="ttl" style="font-size:15px;margin-left:6px">{title}</h1>{st}<span style="flex:1"></span>{r}</header>'
+    return f'<header class="r" style="height:44px;border-bottom:1px solid var(--rule);padding:0 12px;gap:2px;background:var(--paper);position:relative;box-sizing:border-box">{g("chevron-left","Gallery",False,back)}<h1 class="ttl" style="font-size:15px;margin-left:6px">{title}</h1>{say}<span style="flex:1"></span>{r}</header>'
 def labels(s=1,col='#2b2b2b'):
     L=[(640,96,'apical tuft',34),(250,300,'',0),(735,560,'basal dendrites',34),(545,640,'axon',34),(652,374,'soma',32)]
     return ''.join(f'<span class="hand" style="left:{x*s:.0f}px;top:{y*s:.0f}px;font-size:{z*s:.0f}px;color:{col}">{t}</span>' for x,y,t,z in L if t)
 def sheet(x,y,w,art='neuron',inner='',h=None,lab=True,alt='Ink and watercolour drawing of a nerve cell',st=''):
     h=h or round(w*700/1040)
     return f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:#fff;outline:1px solid var(--rule);{st}">{img(art,"width:100%;height:100%",alt)}{labels(w/1040) if lab else ""}{inner}</div>'
+# one look for the chosen row in any list: thin bar at the left, medium weight, and the panel's other grey behind it
+SELG='background:var(--paper);color:var(--ink);font-weight:500;box-shadow:inset 1px 0 var(--ink)'    # list on a grey panel
+SELW='background:var(--rule-s);color:var(--ink);font-weight:500;box-shadow:inset 1px 0 var(--ink)'   # list on a white panel
+def rowbtn(t,c='pri',st='',href=None):
+    """a word button in a 52 px top row: 36 px to look at, 44 px to touch"""
+    a='a href="'+href+'"' if href else 'button'
+    return f'<{a} style="height:44px;display:flex;align-items:center;flex-shrink:0;{st}"><span class="{c}" style="height:36px;padding:0 14px!important">{t}</span></{a[0] if href else "button"}>'
+def say(text,act,lg=False,fail=True,st='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)'):
+    """the only kind of notice: sits in the top row, plain words, one button. Saving that works says nothing"""
+    return f'<div role="{"alert" if fail else "status"}" class="r" style="gap:{10 if lg else 8}px;white-space:nowrap;{st}">{ic("circle-alert",20 if lg else 16) if fail else ""}<span style="font-size:{14 if lg else 13}px;line-height:18px;color:var(--ink)">{text}</span>{rowbtn(act,"sec","margin-left:4px") if lg else f'<button class="sec" style="height:28px;padding:0 12px!important;margin-left:4px">{act}</button>'}</div>'
 EL=['Pyramidal cell','Interneuron','Astrocyte','Synapse','Axon','Mitochondrion','Curved arrow','Bracket','Scale bar','Asterisk','Number','Pipette','Slide','Blood vessel','Fir tree','Leaf','Cloud','Sun']
 def cut(name,cols,rows,i,w,h,st='',alt=''):
     """one cell of a picture that holds many"""

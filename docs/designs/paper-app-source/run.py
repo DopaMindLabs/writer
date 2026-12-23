@@ -5,14 +5,14 @@ from core import *
 import core,glob
 for f in sorted(glob.glob('b[0-9]*.py')):exec(open(f).read())
 N=None
-layout([('draw','Canvas and tools',['Main','SizePanel','Selection',N,'Perspective','Symmetry','FullScreen',N,'InWriter','ToolOptions']),
-('gallery','Gallery and search',['Gallery','GalleryTag','GallerySelect',N,'SearchOpen','SearchResults','SearchLook',N,'SearchClose','SearchTools','Tags']),
+layout([('draw','Canvas and tools',['Main','SizePanel','SaveFailed',N,'Selection','Perspective','Symmetry',N,'FullScreen','InWriter','ToolOptions']),
+('gallery','Gallery and search',['Gallery','GalleryTag','GallerySelect',N,'GalleryDeleted','Tags','SearchTools',N,'SearchOpen','SearchResults','SearchLook',N,'SearchClose']),
 ('start','Starting and paper',['FirstOpen','BlankCanvas','SquiggleDone',N,'WarmUp','NewCanvas','Templates',N,'PaperSwitch','PaperZoom','PaperPref']),
 ('brushes','Brushes and colour',['Brushes','BrushEditor','BrushTexture',N,'BrushPen','BrushVariation','Colour','ColourSliders','ColourHarmony','ColourPalettes',N,'PaletteLibrary','SavePalette']),
-('layers','Layers and elements',['Layers','SaveElement','Elements',N,'ElementsLibrary','Adjust',N,'ExportLayers','Export']),
+('layers','Layers and elements',['Layers','SaveElement','Elements',N,'ElementsLibrary','Adjust',N,'ExportLayers','Export','ExportFailed']),
 ('pictures','Trace and annotate',['AddPicture','Trace',N,'Annotate','AnnotateHand']),
 ('stack','Flipbook, 3D stack (later)',['Flipbook',N,'Stack','StackTilt','StackCut',N,'StackExport']),
 ('focus','Focus',['FocusStart','FocusOn','FocusEnd']),
 ('buttons','Buttons and layouts',['Preferences','ToolLayout','MenuLayout','LayerMenuLayout',N,'Arrange','MoreMenu','Layouts',N,'PaintingLayout','MinimalLayout','LeftHand']),
-('tablet','Tablet',['Tablet','TabletGallery','TabletLayers',N,'TabletBrushes','TabletPalettes','TabletTrace',N,'TabletAnnotate','TabletAnnotateHand','TabletLayouts',N,'TabletFocus','TabletSearch','TabletBlank',N,'TabletElements','TabletStack','TabletFirst',N,'TabletPaper','TabletMore','TabletUpright',N,'TabletSizePanel','TabletMinimal','TabletMinimalPen',N,'TabletMinimalMore']),
-('phone','Phone',['PhoneGallery','PhoneDraw','PhoneBrushes','PhoneScan','PhoneTimelapse','PhoneLayout',N,'PhoneLayouts','PhonePalettes','PhoneTrace','PhoneAnnotate','PhoneAnnotateHand','PhoneMore',N,'PhoneTags','PhoneFocus','PhoneSearch','PhoneFirst','PhoneBlank','PhoneElements',N,'PhonePaper','PhoneSizePanel','PhoneMinimal'])])
+('tablet','Tablet',['Tablet','TabletGallery','TabletLayers',N,'TabletBrushes','TabletPalettes','TabletTrace',N,'TabletAnnotate','TabletAnnotateHand','TabletLayouts',N,'TabletFocus','TabletSearch','TabletBlank',N,'TabletElements','TabletStack','TabletFirst',N,'TabletPaper','TabletMore','TabletUpright',N,'TabletSizePanel','TabletMinimal','TabletMinimalPen',N,'TabletMinimalMore','TabletSaveFailed']),
+('phone','Phone',['PhoneGallery','PhoneDraw','PhoneBrushes','PhoneScan','PhoneTimelapse','PhoneLayout',N,'PhoneLayouts','PhonePalettes','PhoneTrace','PhoneAnnotate','PhoneAnnotateHand','PhoneMore',N,'PhoneTags','PhoneFocus','PhoneSearch','PhoneFirst','PhoneBlank','PhoneElements',N,'PhonePaper','PhoneSizePanel','PhoneMinimal','PhoneSaveFailed'])])

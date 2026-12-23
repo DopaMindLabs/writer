@@ -1,6 +1,6 @@
 # Paper app boards: source
 
-The Python scripts that build the 109 boards in [`../paper-app/`](../paper-app/README.md).
+The Python scripts that build the 114 boards in [`../paper-app/`](../paper-app/README.md).
 
 1. `bash setup.sh` fetches the icon and font packages, builds every board into
    `/tmp/paper-app/out/project/` and checks them. It must end with `problems: 0`.

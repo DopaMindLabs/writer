@@ -13,7 +13,7 @@ def onsheet(x,y,w,ox='50%',oy='54%'):
 def ppanel(w,th,lg=False):
     t=(w-28-3*8)//4
     return f'<div style="padding:{"14px 14px 12px" if lg else "10px 14px 12px"}">{pk(t,th,13 if lg else 10,8)}<div style="display:{{{{ dl }}}}"><div style="margin-top:14px">{taper("Spacing","7.5 mm",38,w-28,kind="line")}</div><div style="margin:8px 0 6px">{taper("Strength","45%",45,w-28,kind="line")}</div>{sw("Scale with the canvas",True,"min-height:44px" if lg else "")}</div></div>'
-gm2=gm.replace(f'<div style="padding:8px 14px 10px">{pk(43,40,10,8,False,0)}</div>',ppanel(224,40)).replace(gi("box","Two-point perspective",True),gi("box","Two-point perspective",False,"Perspective.dc.html"))
+gm2=gm.replace(f'<div style="padding:8px 14px 10px">{pk(49,44,10,8,False,0)}</div>',ppanel(248,44)).replace(gi("box","Two-point perspective",True),gi("box","Two-point perspective",False,"Perspective.dc.html"))
 assert gm2!=gm
 board('PaperSwitch','X6 · Paper, switched while drawing',1440,880,top(active='Guides')+desk(onsheet(150,28,1040)+toolbar()+lzoom()+gm2),inter=True,css=PKCSS,live={**PK0,'zl':'100%','zoom':'scale(1)',**zlive(1)},script=PSW%1)
 board('PaperZoom','X7 · Zoomed in, paper scales with drawing',1440,880,top()+desk(onsheet(200,28,1040,oy='46%')+toolbar()+lzoom()),inter=True,live={**PK0,'zl':'200%','zoom':'scale(2)',**zlive(2)},script=PSW%2)
@@ -27,10 +27,10 @@ board('PaperPref','X8 · Preferences, paper',820,610,f'''<div role="dialog" aria
 </div></div></div>''',inter=True,css=PKCSS,live={**PK0,'p0':'pk on','p1':'pk','dm':'.35'},script=PSET%0)
 # tablet: panel opens from the top row
 trules=(sep+gm2.split(sep,1)[1].rsplit('</section>',1)[0]).replace('padding:6px 14px','padding:13px 14px')
-tboard('TabletPaper','R17 · Tablet, paper',tt(on='Guides')+tdesk(onsheet(110,41,1040)+tleft()+f'<section role="dialog" aria-label="Guides" class="pop" style="position:absolute;right:12px;top:8px;width:320px">{ppanel(320,64,True)}<div style="padding-bottom:6px">{trules}</div></section>'),css=PKCSS,live={**PK0,'zl':'100%','zoom':'scale(1)',**zlive(1)},script=PSW%1)
+tboard('TabletPaper','R17 · Tablet, paper',tt(on='Guides')+tdesk(onsheet(110,41,1040)+tleft()+f'<section role="dialog" aria-label="Guides" class="pop" style="position:absolute;right:12px;top:8px;width:280px">{ppanel(280,56,True)}<div style="padding-bottom:6px">{trules}</div></section>'),css=PKCSS,live={**PK0,'zl':'100%','zoom':'scale(1)',**zlive(1)},script=PSW%1)
 # phone
-board('PhonePaper','S19 · Phone, paper',390,844,ph+pd.replace('<div style="position:absolute;left:-142px;top:20px',psheets(20)+'<div style="position:absolute;left:-142px;top:20px')+'</main>'+psheet('Paper',330,'',ppanel(386,72,True).replace('padding:14px 14px 12px','padding:12px 16px 12px').replace('width:84px','width:83px')).replace('rgb(17 17 17/.28)','rgb(17 17 17/0)'),inter=True,css=PKCSS,live=PK0,script=PSET%1)
+board('PhonePaper','S19 · Phone, paper',390,844,ph.replace(g('ruler','Guides',False,'PhonePaper.dc.html'),g('ruler','Guides',True,'PhoneDraw.dc.html'))+pd.replace('<div style="position:absolute;left:-142px;top:20px',psheets(20)+'<div style="position:absolute;left:-142px;top:20px')+'</main>'+pabove('Guides',ppanel(390,72,True).replace('padding:14px 14px 12px','padding:16px 16px 12px').replace('width:85px','width:83px').replace('width="362"','width="358"').replace('width:362px','width:358px'))+pbar(),inter=True,css=PKCSS,live=PK0,script=PSET%1)
 
 # tablet: the More menu, same order as desktop
-tmm=mm.replace('padding:6px 14px','padding:13px 14px').replace('height:36px','height:44px').replace('width:216px','width:260px')
+tmm=mm.replace('padding:6px 14px','padding:13px 14px').replace('height:36px','height:44px').replace('width:248px','width:280px')
 tboard('TabletMore','R18 · Tablet, more menu',tt(on='More')+tdesk(base+tleft()+tmm))
