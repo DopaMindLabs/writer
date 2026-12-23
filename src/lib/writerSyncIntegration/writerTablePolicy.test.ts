@@ -85,7 +85,7 @@ describe('classification invariants', () => {
 });
 
 describe('derived sets match the established behaviour', () => {
-  it('derives the row-envelope tables: thirteen content tables plus the account registry', () => {
+  it('derives the row-envelope tables: fourteen content tables plus the account registry', () => {
     expect([...rowEnvelopeTables()].sort()).toEqual(
       [
         'accountDeviceIdentities',
@@ -96,6 +96,7 @@ describe('derived sets match the established behaviour', () => {
         'noteAttachments',
         'notes',
         'palettes',
+        'research',
         'revisions',
         'sections',
         'spaces',

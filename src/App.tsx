@@ -1,5 +1,6 @@
 import type { SyncConfiguration } from 'writer-sync/core';
-import { lazy, Suspense, useMemo, type ReactNode } from 'react';
+import { research } from '@/lib/media/research';
+import { lazy, Suspense, useEffect, useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   createBrowserRouter,
@@ -123,6 +124,8 @@ export const App = ({ syncConfiguration, registerPwa }: AppProps) => {
     [syncConfiguration],
   );
   const { ready, error, resetLocalData } = useAppBoot(coordinator, registerPwa);
+
+  useEffect(() => ready ? research.start() : undefined, [ready]);
 
   if (error) {
     return (

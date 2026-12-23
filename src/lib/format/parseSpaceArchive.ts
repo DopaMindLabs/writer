@@ -16,6 +16,7 @@ import type {
   Note,
   NoteAttachment,
   PdfAnnotation,
+  ResearchRow,
   Revision,
   Section,
   Space,
@@ -34,6 +35,7 @@ import {
   parseMediaItemRecord,
   parseNoteAttachmentRecord,
   parseNoteRecord,
+  parseResearchRecord,
   parsePdfAnnotationRecord,
   parsePaletteRecord,
   parseRevisionRecord,
@@ -55,6 +57,7 @@ export interface ParsedSpaceArchive {
   notes: Note[];
   attachments: NoteAttachment[];
   media: MediaItem[];
+  research: ResearchRow[];
   pdfAnnotations: PdfAnnotation[];
   annotations: Annotation[];
   citations: Citation[];
@@ -159,6 +162,7 @@ const COUNTED_TABLES: readonly (keyof ArchiveManifest['counts'])[] = [
   'notes',
   'noteAttachments',
   'media',
+  'research',
   'pdfAnnotations',
   'annotations',
   'citations',
@@ -180,6 +184,7 @@ const actualCounts = (
   notes: archive.notes.length,
   noteAttachments: archive.attachments.length,
   media: archive.media.length,
+  research: archive.research.length,
   pdfAnnotations: archive.pdfAnnotations.length,
   annotations: archive.annotations.length,
   citations: archive.citations.length,
@@ -278,6 +283,7 @@ const checkReferences = (archive: ParsedSpaceArchive): void => {
     ...archive.notes,
     ...archive.attachments,
     ...archive.media,
+    ...archive.research,
     ...archive.pdfAnnotations,
     ...archive.citations,
     ...archive.connections,
@@ -370,6 +376,7 @@ export const parseSpaceArchive = async (
     notes: await parseTable(zip, 'notes', parseNoteRecord),
     attachments: await bindAttachmentBlobs(zip, await parseAttachmentRecords(zip)),
     media: await bindMediaBlobs(zip, await parseMediaRecords(zip)),
+    research: await parseTable(zip, 'research', parseResearchRecord),
     pdfAnnotations: await parseTable(zip, 'pdfAnnotations', parsePdfAnnotationRecord),
     annotations: await parseTable(zip, 'annotations', parseAnnotationRecord),
     citations: await parseTable(zip, 'citations', parseCitationRecord),

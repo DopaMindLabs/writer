@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { ExternalLink } from '@/components/libs/icons';
 import { IconButton } from '@/components/ui/icon';
 import { TypographyP } from '@/components/ui/typography';
+import {useResearchPaper} from '@/hooks/useResearchPaper';
 import { useMediaItem } from '@/hooks/useMediaItem';
 import { routes } from '@/lib/routes';
 
@@ -17,7 +18,9 @@ export const BrainSpacePdfSource = ({ spaceId, mediaId }: BrainSpacePdfSourcePro
   const { t } = useTranslation('screens');
   const navigate = useNavigate();
   const nameId = useId();
-  const item = useMediaItem(mediaId, spaceId);
+  const local = useMediaItem(mediaId, spaceId);
+  const linked=useResearchPaper(mediaId,spaceId);
+  const item=linked?{id:linked.id,name:linked.title}:local;
   if (item === undefined) return null;
   if (item === null) {
     return (

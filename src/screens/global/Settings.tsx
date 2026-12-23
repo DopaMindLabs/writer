@@ -22,6 +22,7 @@ import { ExportImportTab } from '@/components/settings/tabs/ExportImportTab';
 import { LanguageTab } from '@/components/settings/tabs/LanguageTab';
 import { TypographyTab } from '@/components/settings/tabs/TypographyTab';
 import { ProfileTab } from '@/components/settings/tabs/ProfileTab';
+import { ZoteroTab } from '@/components/settings/tabs/ZoteroTab';
 import { CloudSyncTab } from '@/components/settings/tabs/CloudSyncTab';
 import { AboutTab } from '@/components/settings/tabs/AboutTab';
 import {
@@ -50,6 +51,7 @@ const TAB_IDS = [
   'backups',
   'sync',
   'deviceSync',
+  'zotero',
   'cloudSync',
   'export',
   'data',
@@ -67,6 +69,7 @@ type PlaceholderTabId = Exclude<
   | 'language'
   | 'export'
   | 'typography'
+  | 'zotero'
   | 'cloudSync'
   | 'profile'
   | 'about'
@@ -100,7 +103,7 @@ const GROUPED_TABS: { label: string; ids: readonly TabId[] }[] = [
       'shortcuts',
     ],
   },
-  { label: 'writing', ids: ['palettes', 'citations', 'annotation'] },
+  { label: 'writing', ids: ['palettes', 'citations', 'zotero', 'annotation'] },
   { label: 'data', ids: ['backups', 'sync', 'deviceSync', 'cloudSync', 'export', 'data'] },
   { label: 'profile', ids: ['profile', 'about'] },
 ];
@@ -121,7 +124,10 @@ const buildGroups = (t: TFunction, available: (id: TabId) => boolean): NavTabGro
     tabs: group.ids.filter(available).map((id) => ({ id, label: t(`settings.tabs.${id}`) })),
   }));
 
-const renderSection = (id: TabId): ReactElement => {
+const renderSection = (id: TabId): ReactElement =>
+  id === 'zotero' ? <ZoteroTab /> : renderWriterSection(id);
+
+const renderWriterSection = (id: Exclude<TabId,'zotero'>): ReactElement => {
   if (id === 'editor') return <EditorTab />;
   if (id === 'docInspector') return <DocInspectorTab />;
   if (id === 'accessibility') return <AccessibilityTab />;

@@ -53,8 +53,8 @@ describe('tableRules', () => {
     expect(connections.has('toNoteId')).toBe(true);
   });
 
-  it('lists the thirteen journalled content tables as domain content', () => {
-    expect([...CONTENT_TABLES]).toHaveLength(13);
+  it('lists the fourteen journalled content tables as domain content', () => {
+    expect([...CONTENT_TABLES]).toHaveLength(14);
     expect(CONTENT_TABLES).toContain('noteAttachments');
     expect(CONTENT_TABLES).toContain('writerNotebooks');
     expect(CONTENT_TABLES).toContain('writerNotebookPages');

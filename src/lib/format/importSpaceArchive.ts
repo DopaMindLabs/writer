@@ -13,6 +13,7 @@ const IMPORT_TABLES = [
   db.notes,
   db.noteAttachments,
   db.media,
+  db.research,
   db.pdfAnnotations,
   db.annotations,
   db.citations,
@@ -159,6 +160,10 @@ const remapArchive = (archive: ParsedSpaceArchive): ParsedSpaceArchive => {
     ...remapManuscript(ids, spaceId, archive),
     ...remapAnnex(ids, spaceId, archive),
     ...remapNotebooks(ids, spaceId, archive),
+    research: archive.research.map(row=>{
+      const id=mapId(ids,row.id);
+      return {...row,id,spaceId,paper:{...row.paper,id,scope:spaceId}};
+    }),
   };
 };
 
@@ -192,6 +197,7 @@ const putRemapped = async (archive: ParsedSpaceArchive): Promise<void> => {
   await db.writerNotebookPages.bulkPut(archive.writerNotebookPages.map(remint));
   await db.writerNotebookAssets.bulkPut(archive.writerNotebookAssets.map(remint));
   await db.media.bulkPut(archive.media);
+  await db.research.bulkPut(archive.research.map(remint));
   await db.pdfAnnotations.bulkPut(archive.pdfAnnotations);
   if (archive.docInspectorConfig) {
     await db.docInspectorConfigs.put(archive.docInspectorConfig);

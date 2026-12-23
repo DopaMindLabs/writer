@@ -45,6 +45,7 @@ describe('LoremDB schema', () => {
         'notes',
         'palettes',
         'pdfAnnotations',
+        'research',
         'revisions',
         'sections',
         'settings',

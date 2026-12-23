@@ -46,7 +46,7 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
-    "@dopamindlabs/writer-pdf": "git+https://github.com/DopaMindLabs/writer-pdf.git#994bf48e57a93c074d073fbc7c7b2497f9381753",
+    "@dopamindlabs/writer-pdf": "git+https://github.com/DopaMindLabs/writer-pdf.git#f4f4a3d0ef6c6052a00dc75901c1d857dc1746ba",
     "@fontsource/geist": "^5.3.1",
     "@fontsource/geist-mono": "^5.3.1",
     "@fontsource/source-serif-4": "^5.3.2",

@@ -89,6 +89,7 @@ export const WRITER_TABLE_POLICIES: readonly WriterTablePolicy[] = [
   content('writerNotebookPages', 'space'),
   { ...content('writerNotebookAssets', 'space'), chunkedBlobField: 'blob' },
   content('citations', 'space'),
+  content('research', 'space'),
   content('connections', 'space'),
   content('palettes', 'space'),
   content('annotations', 'document'),

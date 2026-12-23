@@ -1,3 +1,5 @@
+import { useResearchList } from '@/hooks/useResearchList';
+import { ResearchLibrary } from '@/components/media/ResearchLibrary';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -28,7 +30,7 @@ interface MediaLibrarySurfaceProps {
    * navigates to the full-page reader (the default); a split-view host passes
    * this so the PDF opens inside its own pane instead.
    */
-  onOpenItem?: (item: MediaItem) => void;
+  onOpenItem?: (item: Pick<MediaItem, 'id'>) => void;
 }
 
 /** Recent sort is grouped by date; name and pages sorts render as one flat list. */
@@ -48,7 +50,7 @@ const buildSections = (
         ? labels.today
         : group.kind === 'week'
           ? labels.week
-          : group.monthLabel ?? '',
+          : (group.monthLabel ?? ''),
     items: group.items,
   }));
 };
@@ -61,7 +63,7 @@ const openVia =
   (
     navigate: ReturnType<typeof useNavigate>,
     spaceId: string,
-    onOpenItem?: (item: MediaItem) => void,
+    onOpenItem?: (item: Pick<MediaItem, 'id'>) => void,
   ) =>
   (item: MediaItem): void => {
     if (onOpenItem) {
@@ -76,6 +78,20 @@ const openVia =
  * row, the grouped rows, and a footer. Filtering, sorting and grouping are pure
  * (see `libraryView`); this surface owns only the view state and composition.
  */
+const useControls = () => {
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<MediaFilter>('all');
+  const [sort, setSort] = useState<MediaSort>('recent');
+  const controls = (
+    <MediaLibraryControls
+      {...{ query, filter, sort }}
+      onQueryChange={setQuery}
+      onFilterChange={setFilter}
+      onSortChange={setSort}
+    />
+  );
+  return { query, filter, sort, controls };
+};
 export const MediaLibrarySurface = ({ spaceId, onOpenItem }: MediaLibrarySurfaceProps) => {
   const { t } = useTranslation('screens');
   const navigate = useNavigate();
@@ -83,10 +99,7 @@ export const MediaLibrarySurface = ({ spaceId, onOpenItem }: MediaLibrarySurface
   const counts = usePdfAnnotationCounts(spaceId);
   const upload = useMediaUpload(spaceId);
   const drop = useFileDrop(upload.uploadFiles);
-  const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<MediaFilter>('all');
-  const [sort, setSort] = useState<MediaSort>('recent');
-
+  const { query, filter, sort, controls } = useControls();
   const openMedia = openVia(navigate, spaceId, onOpenItem);
 
   const visible = sortMedia(filterMedia(items, counts, filter, query), sort);
@@ -94,7 +107,13 @@ export const MediaLibrarySurface = ({ spaceId, onOpenItem }: MediaLibrarySurface
     today: t('mediaLibrary.list.groupToday'),
     week: t('mediaLibrary.list.groupThisWeek'),
   });
-  const annotationTotal = [...counts.values()].reduce((sum, n) => sum + n, 0);
+  const links = useResearchList(spaceId, query, filter, sort);
+  const total = items.length + links.total;
+  const shown = visible.length + links.active.length;
+  const annotationTotal = items.reduce(
+    (sum, item) => sum + (counts.get(item.id) ?? 0),
+    links.annotations,
+  );
 
   return (
     <section
@@ -106,32 +125,28 @@ export const MediaLibrarySurface = ({ spaceId, onOpenItem }: MediaLibrarySurface
       {drop.dragging && <MediaLibraryDropOverlay />}
       <MediaLibraryHeader
         spaceId={spaceId}
-        pdfCount={items.length}
+        pdfCount={total}
         annotationCount={annotationTotal}
         upload={upload}
       />
-      <MediaLibraryControls
-        query={query}
-        onQueryChange={setQuery}
-        filter={filter}
-        onFilterChange={setFilter}
-        sort={sort}
-        onSortChange={setSort}
+      <ResearchLibrary
+        key={spaceId}
+        spaceId={spaceId}
+        list={links}
+        open={(id) => {
+          if (onOpenItem) onOpenItem({ id });
+          else void navigate(routes.mediaView(spaceId, id));
+        }}
       />
-      {items.length === 0 ? (
-        <EmptyState
-          data-testid="media-library-empty"
-          caption={t('mediaLibrary.emptyCaption')}
-        />
-      ) : visible.length === 0 ? (
-        <EmptyState
-          data-testid="media-library-no-matches"
-          caption={t('mediaLibrary.list.empty')}
-        />
+      {controls}
+      {total === 0 ? (
+        <EmptyState data-testid="media-library-empty" caption={t('mediaLibrary.emptyCaption')} />
+      ) : shown === 0 ? (
+        <EmptyState data-testid="media-library-no-matches" caption={t('mediaLibrary.list.empty')} />
       ) : (
         <MediaLibraryList sections={sections} counts={counts} onOpen={openMedia} />
       )}
-      <MediaLibraryFooter shown={visible.length} total={items.length} />
+      <MediaLibraryFooter shown={shown} total={total} />
     </section>
   );
 };

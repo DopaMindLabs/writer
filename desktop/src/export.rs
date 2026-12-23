@@ -20,6 +20,7 @@ fn export_name(encoded: &str) -> Result<(String, &'static str), &'static str> {
     {
         Some("zip") => "zip",
         Some("bib") => "bib",
+        Some("pdf") => "pdf",
         _ => return Err("Unsupported export format"),
     };
     Ok((name.into_owned(), extension))
@@ -80,6 +81,7 @@ mod tests {
             ("Café notes.zip".into(), "zip")
         );
         assert_eq!(export_name("references.bib").unwrap().1, "bib");
+        assert_eq!(export_name("paper.pdf").unwrap().1, "pdf");
         for name in [
             "..%2Fnotes.zip",
             "dir%5Cnotes.zip",

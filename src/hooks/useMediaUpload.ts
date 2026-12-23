@@ -1,9 +1,12 @@
+import { useConnection } from '@dopamindlabs/writer-pdf/zotero-ui';
+import { research } from '@/lib/media/research';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { addMediaItem, validatePdfFile } from '@/lib/media';
 import type { MediaItem } from '@/db/schema';
 
 export interface MediaUpload {
+  choice?: { remaining: number; file: File; local: () => Promise<void>; next: () => void };
   busy: boolean;
   rejected: string[];
   uploadFiles: (files: File[]) => void;
@@ -18,15 +21,12 @@ export interface MediaUpload {
  * @param onUploaded called with each accepted item — lets the picker dialog
  * select a freshly uploaded PDF without re-querying.
  */
-export const useMediaUpload = (
-  spaceId: string,
-  onUploaded?: (item: MediaItem) => void,
-): MediaUpload => {
+const useLocalUpload = (spaceId: string, onUploaded?: (item: MediaItem) => void) => {
   const { t } = useTranslation('screens');
   const [busy, setBusy] = useState(false);
   const [rejected, setRejected] = useState<string[]>([]);
 
-  const uploadFiles = useCallback(
+  const uploadLocal = useCallback(
     (files: File[]) => {
       const run = async () => {
         setBusy(true);
@@ -42,7 +42,10 @@ export const useMediaUpload = (
                 continue;
               }
               item = await addMediaItem({
-                spaceId, name: file.name, blob: file, pageCount: result.pageCount,
+                spaceId,
+                name: file.name,
+                blob: file,
+                pageCount: result.pageCount,
               });
             } catch {
               failures.push(t('mediaLibrary.upload.reason.failed', { name: file.name }));
@@ -55,7 +58,7 @@ export const useMediaUpload = (
           setBusy(false);
         }
       };
-      void run();
+      return run();
     },
     [spaceId, t, onUploaded],
   );
@@ -64,5 +67,34 @@ export const useMediaUpload = (
     setRejected([]);
   }, []);
 
-  return { busy, rejected, uploadFiles, dismissRejected };
+  return { busy, rejected, dismissRejected, uploadLocal };
+};
+export const useMediaUpload = (spaceId: string, onUploaded?: (item: MediaItem) => void): MediaUpload => {
+  const { busy, rejected, dismissRejected, uploadLocal } = useLocalUpload(spaceId, onUploaded);
+  const { client } = useConnection(research);
+  const [batch, queue] = useState<{ client: typeof client; spaceId: string; files: File[] }>();
+  const files = batch && batch.client === client && batch.spaceId === spaceId ? batch.files : [];
+  const next = () => {
+    queue({ client, spaceId, files: files.slice(1) });
+  };
+  const choice =
+    files.length && client
+      ? {
+          remaining: files.length,
+          file: files[0],
+          local: async () => {
+            await uploadLocal([files[0]]);
+            next();
+          },
+          next,
+        }
+      : undefined;
+  const uploadFiles = useCallback(
+    (selected: File[]) => {
+      if (client) queue({ client, spaceId, files: selected });
+      else void uploadLocal(selected);
+    },
+    [client, spaceId, uploadLocal],
+  );
+  return { busy, rejected, uploadFiles, dismissRejected, choice };
 };

@@ -75,7 +75,13 @@
       "profile": "Profile",
       "about": "About",
       "language": "Language",
+      "zotero": "Zotero",
       "cloudSync": "Cloud sync"
+    },
+    "zotero": {
+      "retention": "Keep removed PDFs for",
+      "days": "{{count}} days",
+      "retentionHint": "After this time, Writer deletes local copies and their marks. Linked research remains in Archived highlights and notes. Zotero keeps its originals."
     },
     "language": {
       "title": "Language",
@@ -1154,9 +1160,9 @@
       "pages_other": "{{count}} pages",
       "openAria": "Open {{name}}",
       "deleteAria": "Delete {{name}}",
-      "deleteTitle": "Delete this PDF?",
-      "deleteDescription": "Its highlights will be deleted, and any notes will keep their text but lose the source.",
-      "deleteConfirm": "Delete",
+      "deleteTitle": "Remove this PDF?",
+      "deleteDescription": "You can put it back with its highlights from Recently removed.",
+      "deleteConfirm": "Remove",
       "deleteCancel": "Cancel"
     },
     "row": {
@@ -1165,7 +1171,7 @@
       "noHighlights": "—",
       "menuAria": "Actions for {{name}}",
       "menuOpen": "Open",
-      "menuDelete": "Delete…"
+      "menuDelete": "Remove…"
     },
     "list": {
       "counts": "{{pdfs}} PDFs · {{annotations}} annotations",

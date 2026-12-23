@@ -509,6 +509,7 @@ describe('buildSpaceMarkdownZipFor', () => {
       writerNotebookPages: [],
       writerNotebookAssets: [],
       media: [],
+      research: [],
       pdfAnnotations: [],
       docInspectorConfig: null,
     };
@@ -558,6 +559,7 @@ describe('buildSpaceMarkdownZipFor', () => {
       writerNotebookPages: [],
       writerNotebookAssets: [],
       media: [],
+      research: [],
       pdfAnnotations: [],
       docInspectorConfig: null,
     };
@@ -599,6 +601,7 @@ describe('buildSpaceMarkdownZipFor', () => {
       writerNotebookPages: [],
       writerNotebookAssets: [],
       media: [],
+      research: [],
       pdfAnnotations: [],
       docInspectorConfig: null,
     };
@@ -654,6 +657,7 @@ describe('buildSpaceMarkdownZipFor', () => {
       writerNotebookPages: [],
       writerNotebookAssets: [],
       media: [],
+      research: [],
       pdfAnnotations: [],
       docInspectorConfig: null,
     };

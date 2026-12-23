@@ -1,3 +1,4 @@
+import {dropIndexes} from '@/lib/media/paperIndex';
 import { db } from '@/db/db';
 import { invariant } from '@/lib/invariant';
 import { restoreDocs, prepareArchiveSeeds, docBodyBaselineKey } from '@/lib/docs';
@@ -14,6 +15,7 @@ const RESTORE_TABLES = [
   db.notes,
   db.noteAttachments,
   db.media,
+  db.research,
   db.pdfAnnotations,
   db.annotations,
   db.citations,
@@ -47,6 +49,8 @@ const deleteSpaceContent = async (spaceId: string): Promise<void> => {
   await db.notes.where({ spaceId }).delete();
   await db.noteAttachments.where({ spaceId }).delete();
   await db.media.where({ spaceId }).delete();
+  await dropIndexes(spaceId);
+  await db.research.where({ spaceId }).delete();
   await db.pdfAnnotations.where({ spaceId }).delete();
   await db.citations.where({ spaceId }).delete();
   await db.connections.where({ spaceId }).delete();
@@ -79,6 +83,7 @@ const putArchiveContent = async (archive: ParsedSpaceArchive): Promise<void> => 
   await db.writerNotebookPages.bulkPut(archive.writerNotebookPages.map(remintedMetadata));
   await db.writerNotebookAssets.bulkPut(archive.writerNotebookAssets.map(remintedMetadata));
   await db.media.bulkPut(archive.media);
+  await db.research.bulkPut(archive.research);
   await db.pdfAnnotations.bulkPut(archive.pdfAnnotations);
   if (archive.docInspectorConfig) {
     await db.docInspectorConfigs.put(archive.docInspectorConfig);

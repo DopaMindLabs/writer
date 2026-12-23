@@ -17,7 +17,7 @@ describe('archive manifest', () => {
   it('builds a manifest with counts for every archived table', async () => {
     const snapshot = await readSpaceSnapshot('s1');
     const manifest = buildManifest(snapshot, WHEN);
-    expect(ARCHIVE_FORMAT_VERSION).toBe(3);
+    expect(ARCHIVE_FORMAT_VERSION).toBe(4);
     expect(manifest.formatVersion).toBe(ARCHIVE_FORMAT_VERSION);
     expect(manifest.exportedAt).toBe(WHEN);
     expect(manifest.space).toEqual({ id: 's1', tag: 'TST', name: 'Test Space' });
@@ -27,6 +27,7 @@ describe('archive manifest', () => {
       notes: 2,
       noteAttachments: 1,
       media: 0,
+      research: 0,
       pdfAnnotations: 0,
       annotations: 1,
       citations: 1,
@@ -55,7 +56,7 @@ describe('archive manifest', () => {
   it('requires the current format and both PDF record counts', async () => {
     const manifest = buildManifest(await readSpaceSnapshot('s1'), WHEN);
     expect(() => parseManifest({ ...manifest, formatVersion: 2 })).toThrow(/Unsupported/);
-    for (const field of ['media', 'pdfAnnotations']) {
+    for (const field of ['media', 'pdfAnnotations', 'research']) {
       const counts = { ...manifest.counts, [field]: undefined };
       expect(() => parseManifest({ ...manifest, counts })).toThrow(field);
     }

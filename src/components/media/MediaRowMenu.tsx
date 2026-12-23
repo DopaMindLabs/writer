@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { deleteMediaCascade } from '@/lib/media';
+import { removeLocalMedia } from '@/lib/media';
 import type { MediaItem } from '@/db/schema';
 
 interface MediaRowMenuProps {
@@ -20,7 +20,7 @@ interface MediaRowMenuProps {
 /**
  * The library row's hover-revealed ⋮ menu: Open and Delete…. Mirrors
  * `DocRowMenu` (Radix dropdown + confirm dialog) and reuses the card's delete
- * copy and the `deleteMediaCascade` facade, so a row deletes exactly as a card did.
+ * copy and the `removeLocalMedia` facade, so a row deletes exactly as a card did.
  */
 export const MediaRowMenu = ({ item, onOpen }: MediaRowMenuProps) => {
   const { t } = useTranslation('screens');
@@ -67,7 +67,7 @@ export const MediaRowMenu = ({ item, onOpen }: MediaRowMenuProps) => {
         confirmLabel={t('mediaLibrary.card.deleteConfirm')}
         cancelLabel={t('mediaLibrary.card.deleteCancel')}
         confirmKind="dangerous"
-        onConfirm={() => { void deleteMediaCascade(item.id); }}
+        onConfirm={() => { void removeLocalMedia(item.id); }}
       />
     </>
   );

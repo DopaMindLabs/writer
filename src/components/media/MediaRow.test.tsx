@@ -70,7 +70,7 @@ describe('MediaRow', () => {
     expect(dataTransfer.effectAllowed).toBe('copy');
   });
 
-  it('deletes via the cascade after confirmation from the row menu', async () => {
+  it('retains the local PDF for undo after removal from the row menu', async () => {
     const item = makeItem();
     await db.media.put(item);
     renderWithProviders(<MediaRow item={item} highlightCount={0} onOpen={vi.fn()} />);
@@ -82,7 +82,9 @@ describe('MediaRow', () => {
 
     await userEvent.click(screen.getByTestId('confirm-dialog-confirm'));
     await waitFor(async () => {
-      expect(await db.media.get('m1')).toBeUndefined();
+      const removed=await db.media.get('m1');
+      expect(removed?.removedAt).toEqual(expect.any(Number));
+      expect(removed?.blob.size).toEqual(item.blob.size);
     });
   });
 });

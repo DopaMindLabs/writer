@@ -31,8 +31,8 @@ export const filePdfToBrainSpace = async (input: {
   invariant(input.spaceId.length > 0, 'filePdfToBrainSpace: spaceId required');
   invariant(input.mediaId.length > 0, 'filePdfToBrainSpace: mediaId required');
   const principal = await currentPrincipal();
-  return db.transaction('rw', db.media, db.notes, async () => {
-    const item = await db.media.get(input.mediaId);
+  return db.transaction('rw', db.media, db.research, db.notes, async () => {
+    const item = await db.media.get(input.mediaId)??await db.research.get(input.mediaId);
     invariant(item?.spaceId === input.spaceId, 'PDF unavailable in this space');
     const at = input.at ?? await readerPosition(input.spaceId);
     const note: Note = {

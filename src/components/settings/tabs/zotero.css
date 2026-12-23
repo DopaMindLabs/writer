@@ -1,0 +1,39 @@
+.zotero {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.zotero :is(label, summary, p) {
+  display: block;
+  margin: 10px 0;
+}
+.zotero :is(input:not([type='checkbox']), textarea, select) {
+  border: 1px solid var(--rule);
+  padding: 6px;
+  max-width: 100%;
+  display: block;
+  width: 100%;
+  background: var(--paper);
+}
+.zotero button:not([class]),
+.zotero a {
+  border: 1px solid var(--rule);
+  padding: 6px 12px;
+  margin: 4px 6px 4px 0;
+  min-height: 40px;
+}
+.zotero :is(h2, h3) {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  margin: 16px 0 6px;
+}
+.zotero li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.zotero pre {
+  white-space: pre-wrap;
+}
+.zotero summary {
+  cursor: pointer;
+}

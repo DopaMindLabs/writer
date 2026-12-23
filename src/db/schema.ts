@@ -111,6 +111,7 @@ export interface Note extends ReplicatedEntityMetadata {
   createdAt: number;
   /** When the note was last opened, if ever (epoch ms). */
   openedAt?: number;
+  removedAt?: number;
   layout?: NoteLayout;
   typeVersion?: string;
   /** Set on PDF source notes; points at a {@link MediaItem}. Unindexed. */
@@ -203,7 +204,7 @@ export interface Revision extends ReplicatedEntityMetadata {
   meta?: Record<string, unknown>;
 }
 
-export type BackupFormat = 'md-zip' | 'archive-v3';
+export type BackupFormat = 'md-zip' | 'archive-v4';
 
 export interface Backup {
   id: string;
@@ -283,6 +284,14 @@ export interface MediaItem {
   /** When the reader last opened this item; unset until first opened. Drives the
    * library's "unread" filter. Not indexed — filtered in memory over the space. */
   openedAt?: number;
+  removedAt?: number;
+}
+
+/** Only validated link metadata and research can travel between Writer devices. */
+export interface ResearchRow extends ReplicatedEntityMetadata {
+  id:string;
+  spaceId:string;
+  paper:import('@dopamindlabs/writer-pdf/library').Paper;
 }
 
 /** The annotator module owns the page-rect type; the schema re-exports it. */

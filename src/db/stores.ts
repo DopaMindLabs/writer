@@ -41,6 +41,7 @@ export const STORES: Record<string, string> = {
   syncConfigs: 'spaceId',
   docInspectorConfigs: 'spaceId',
   media: 'id, spaceId, createdAt, [spaceId+createdAt]',
+  research: 'id, spaceId',
   pdfAnnotations: 'id, mediaId, spaceId, page, createdAt, [mediaId+page]',
 };
 

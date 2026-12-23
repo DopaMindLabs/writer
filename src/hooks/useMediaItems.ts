@@ -19,7 +19,7 @@ export const useMediaItems = (spaceId: string | undefined): MediaItem[] =>
       // memory, per the encryption middleware's cursor-bypass contract.
       const items = await db.media.where('spaceId').equals(spaceId).toArray();
       items.sort((a, b) => a.createdAt - b.createdAt);
-      return items.reverse();
+      return items.reverse().filter(item=>!item.removedAt);
     },
     [spaceId],
     EMPTY,

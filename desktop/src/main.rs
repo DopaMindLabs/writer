@@ -1,3 +1,5 @@
+#[path = "../../node_modules/@dopamindlabs/writer-pdf/lib/zotero.rs"]
+mod zotero;
 mod export;
 #[cfg(any(target_os = "macos", test))]
 mod macos;
@@ -18,7 +20,8 @@ fn is_writer_url(url: &Url) -> bool {
 
 fn main() {
     let app = tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![export::save_export])
+        .plugin(tauri_plugin_opener::init())
+        .invoke_handler(tauri::generate_handler![export::save_export, zotero::zotero_request, zotero::zotero_pdf])
         .setup(|app| {
             let config = &app.config().app.windows[0];
             WebviewWindowBuilder::from_config(app, config)?

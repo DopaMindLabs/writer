@@ -23,6 +23,7 @@ import type {
   DocInspectorConfig,
   MediaItem,
   PdfAnnotation,
+  ResearchRow,
 } from './schema';
 import type { EscrowRecord } from '@/lib/cloud/crypto/keys';
 import type { DeviceRecord } from '@/lib/cloud/devicePolicy';
@@ -91,6 +92,7 @@ export class LoremDB extends Dexie {
   /** Peers this device has paired with — the authentication boundary. */
   trustedDevices!: Table<TrustedDeviceRecord, string>;
   media!: Table<MediaItem, string>;
+  research!: Table<ResearchRow, string>;
   pdfAnnotations!: Table<PdfAnnotation, string>;
   /** Present only on cloud-enabled instances (`options.cloud`). */
   cloudCrypto!: Table<EscrowRecord, string>;

@@ -1,3 +1,7 @@
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '@/db/db';
+import { AddPdf, useConnection } from '@dopamindlabs/writer-pdf/zotero-ui';
+import { research, saveLink } from '@/lib/media/research';
 import { useTranslation } from 'react-i18next';
 import { FileText } from '@/components/libs/icons';
 import { Button } from '@/components/ui/Button';
@@ -18,17 +22,30 @@ interface MediaUploadButtonProps {
   upload?: MediaUpload;
 }
 
-export const MediaUploadButton = ({
-  spaceId,
-  onUploaded,
-  upload,
-}: MediaUploadButtonProps) => {
+export const MediaUploadButton = ({ spaceId, onUploaded, upload }: MediaUploadButtonProps) => {
   const { t } = useTranslation('screens');
   const owned = useMediaUpload(spaceId, onUploaded);
-  const { busy, rejected, uploadFiles, dismissRejected } = upload ?? owned;
+  const { client } = useConnection(research);
+  const links = useLiveQuery(() => db.research.where({ spaceId }).toArray(), [spaceId], []);
+  const { busy, rejected, uploadFiles, dismissRejected, choice } = upload ?? owned;
 
   return (
     <div className="flex flex-col items-start gap-1.5">
+      {choice && client && (
+        <AddPdf
+          key={choice.file.name + client.account + String(choice.remaining)}
+          client={client}
+          file={choice.file}
+          scope={spaceId}
+          papers={links.map((row) => row.paper)}
+          cancel={choice.next}
+          onLocal={choice.local}
+          onLink={async (paper) => {
+            await saveLink(paper);
+            choice.next();
+          }}
+        />
+      )}
       {rejected.length > 0 && (
         <InlineBanner
           kind="warning"
@@ -60,11 +77,7 @@ export const MediaUploadButton = ({
           </Button>
         )}
       </FileInputTrigger>
-      <TypographyP
-        variant="caption"
-        aria-live="polite"
-        data-testid="media-upload-status"
-      >
+      <TypographyP variant="caption" aria-live="polite" data-testid="media-upload-status">
         {busy ? t('mediaLibrary.upload.busy') : ''}
       </TypographyP>
     </div>

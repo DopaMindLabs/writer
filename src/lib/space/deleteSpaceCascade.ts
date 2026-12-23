@@ -1,3 +1,4 @@
+import {dropIndexes} from '@/lib/media/paperIndex';
 import { db } from '@/db/db';
 import { collabSeedKey } from '@/lib/collab/seedKey';
 import { docBodyBaselineKey } from '@/lib/docs';
@@ -25,6 +26,7 @@ export const deleteSpaceCascade = async (spaceId: string): Promise<void> => {
       db.docUpdates,
       db.meta,
       db.media,
+      db.research,
       db.pdfAnnotations,
     ],
     async () => {
@@ -44,6 +46,8 @@ export const deleteSpaceCascade = async (spaceId: string): Promise<void> => {
       }
       await db.docs.where({ spaceId }).delete();
       await db.media.where({ spaceId }).delete();
+      await dropIndexes(spaceId);
+      await db.research.where({ spaceId }).delete();
       await db.pdfAnnotations.where({ spaceId }).delete();
       await db.sections.where({ spaceId }).delete();
       await db.noteAttachments.where({ spaceId }).delete();

@@ -15,7 +15,7 @@ test('the first launch and a saved draft require only the packaged files', async
   });
   await page.goto('/?cloud-sync=on');
   await expect(page.getByTestId('home-start-new-space')).toBeVisible();
-  await expect(page.getByTestId('home-device-sync')).toHaveCount(0);
+  await expect(page.getByTestId('home-device-sync')).toBeVisible();
   await expect(page.locator('link[rel="manifest"]')).toHaveCount(0);
   // With the default macOS settings, WebKit includes links in the tab order with Option-Tab.
   const macWebKit = browserName === 'webkit' && process.platform === 'darwin';
@@ -38,17 +38,19 @@ test('the first launch and a saved draft require only the packaged files', async
   expect([...unexpected]).toEqual([]);
 });
 
-test('settings offer local imports and ignore remote sync links', async ({ page }) => {
+test('settings offer Zotero, local imports and opt-in sync', async ({ page }) => {
   for (const tab of ['deviceSync', 'cloudSync']) {
     await page.goto('/#/settings?tab=' + tab);
-    await expect(page.getByTestId('setting-floating-toolbar')).toBeVisible();
-    await expect(page.getByTestId('pair-device-open')).toHaveCount(0);
+    await expect(page.getByTestId('setting-floating-toolbar')).toHaveCount(0);
+    await expect(page.getByTestId('pair-device-open')).toBeAttached();
   }
+  await page.goto('/#/settings?tab=zotero');
+  await expect(page.getByRole('button',{name:'Connect with Zotero'})).toBeVisible();
   await page.goto('/#/settings?tab=export');
   await expect(page.getByTestId('settings-import-button')).toBeVisible();
-  await expect(page.getByText('Device sync', { exact: true })).toHaveCount(0);
-  await expect(page.getByText('Cloud sync', { exact: true })).toHaveCount(0);
-  await expect(page.getByTestId('pair-device-open')).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Device sync',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Cloud sync',exact:true})).toBeVisible();
+  await expect(page.getByTestId('pair-device-open')).toBeAttached();
 });
 
 test('the local Home screen works with the high-contrast preference', async ({ page }) => {

@@ -78,7 +78,13 @@ export const listMediaBySpace = async (
   // per the encryption middleware's cursor-bypass contract.
   const items = await db.media.where('spaceId').equals(spaceId).toArray();
   items.sort((a, b) => a.createdAt - b.createdAt);
-  return items.reverse();
+  return items.reverse().filter(item=>!item.removedAt);
+};
+
+export const removeLocalMedia=async(id:string):Promise<void>=>{
+  const item=await db.media.get(id);
+  if(item && await db.media.update(id,{removedAt:Date.now()}))
+    window.dispatchEvent(new CustomEvent('writer:remove-pdf',{detail:{id,spaceId:item.spaceId}}));
 };
 
 /**

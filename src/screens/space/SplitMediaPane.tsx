@@ -1,3 +1,5 @@
+import {LinkedReader} from './LinkedReader';
+import {useResearchPaper} from '@/hooks/useResearchPaper';
 import { useEffect } from 'react';
 import { markMediaOpened } from '@/lib/media';
 import { useTranslation } from 'react-i18next';
@@ -27,6 +29,7 @@ export const SplitMediaPane = ({
   onBackToLibrary,
 }: SplitMediaPaneProps) => {
   const { t } = useTranslation('screens');
+  const linked=useResearchPaper(mediaId,spaceId);
   const item = useMediaItem(mediaId, spaceId);
   const view = usePdfViewport();
   const loadedMediaId = item?.id;
@@ -35,6 +38,7 @@ export const SplitMediaPane = ({
     if (loadedMediaId) void markMediaOpened(loadedMediaId);
   }, [loadedMediaId]);
 
+  if(linked)return <LinkedReader key={linked.id} paper={linked} back={onBackToLibrary}/>;
   if (item === undefined) return null;
 
   if (item === null) {

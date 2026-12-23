@@ -58,6 +58,18 @@ easier to read; a wider one fits more on screen.
 Toggle editor behaviours such as the **floating toolbar** to match how you
 prefer to work.
 
+## Zotero
+
+Choose **Settings → Zotero** to connect a personal library for this app.
+Follow Zotero's authorisation page and paste the temporary code back into Writer.
+In an installed app you can also use Zotero Desktop with its local API enabled.
+Check access, pending edits and the last sync here. Choose **Sync now** to
+refresh. Set how long to keep removed PDFs to 7, 30 or 90 days.
+
+Choose papers inside each space's [media library](media-library). Download any
+PDFs you want to keep locally before disconnecting. Disconnect pauses updates
+and retains your research. Reconnect with the same account and method to resume.
+
 ## Related
 
 - [Accessibility](accessibility) — contrast, motion, text size, and focus.

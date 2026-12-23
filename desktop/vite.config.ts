@@ -8,9 +8,9 @@ const localServer = { host: '127.0.0.1', port: 1420, strictPort: true };
 export default defineConfig(({ mode }) => ({
   root: fileURLToPath(new URL('./ui', import.meta.url)),
   publicDir: false,
-  // Keep the browser's router, cloud and test flags out of the bundled app.
-  envDir: false,
-  envPrefix: [],
+  // Only public endpoints and explicit opt-in feature flags reach the native bundle.
+  envDir: fileURLToPath(new URL('../', import.meta.url)),
+  envPrefix: ['VITE_DEXIE_CLOUD_URL', 'VITE_CLOUD_SYNC_FLAG', 'VITE_ZOTERO_BROKER'],
   define: buildInfo(mode),
   plugins: [react()],
   resolve: { tsconfigPaths: true },

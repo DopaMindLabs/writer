@@ -4,6 +4,11 @@ import { useUI } from '@/store/ui';
 import { SettingsScreen } from './Settings';
 
 describe('SettingsScreen', () => {
+  it('offers opt-in Zotero on its own global settings tab', () => {
+    const { getByRole } = renderWithProviders(<SettingsScreen />, { initialEntries: ['/settings?tab=zotero'] });
+    expect(getByRole('heading', { name: 'Zotero' })).toBeVisible();
+    expect(getByRole('button', { name: 'Connect with Zotero' })).toBeEnabled();
+  });
   it('renders the Editor tab by default with the floating-toolbar control', () => {
     const { getByRole, getByText } = renderWithProviders(<SettingsScreen />, {
       initialEntries: ['/settings'],

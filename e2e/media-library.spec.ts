@@ -77,7 +77,7 @@ test('persists media across reload', async ({ page }) => {
   await expect(page.getByText('tiny.pdf')).toBeVisible();
 });
 
-test('deletes a pdf after confirmation', async ({ page }) => {
+test('confirms removal of a local PDF and restores it from Recently removed', async ({ page }) => {
   await gotoLibrary(page);
   await uploadPdf(page, TINY_PDF);
   await expect(page.getByText('tiny.pdf')).toBeVisible();
@@ -88,6 +88,9 @@ test('deletes a pdf after confirmation', async ({ page }) => {
 
   await expect(rows(page)).toHaveCount(0);
   await expect(page.getByTestId('media-library-empty')).toBeVisible();
+  await page.getByText('Recently removed (1)').click();
+  await page.getByRole('button',{name:'Put back'}).click();
+  await expect(rows(page)).toHaveCount(1);
 });
 
 test('the row menu opens the reader', async ({ page }) => {

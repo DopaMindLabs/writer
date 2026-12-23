@@ -18,6 +18,23 @@ library page** and drop them anywhere. PDFs up to **50 MB** are accepted; a file
 that isn't a valid PDF is refused with a short explanation, and nothing else is
 disturbed.
 
+## Link a paper from Zotero
+
+Open **Settings → Zotero** and connect your personal library. In the space
+where you want to use a paper, open **Library → Zotero**. Search or choose
+a collection, then choose the PDF under **Show attachments**. You can also
+link a reference on its own.
+
+Writer fetches the PDF when you open it. Your saved highlights, notes and
+reference stay available if the PDF disappears. Open the paper's Zotero panel
+to review changes, edit the reference or relink the same file. Edits to shared
+notes and highlights appear in Zotero and other linked spaces. Deleting a
+shared mark or child note needs confirmation and allows recovery for 30 days.
+
+When adding a file from your device, choose **Keep local** or **Save to Zotero**.
+Connecting leaves existing local files where they are. To bring in a Writer
+PDF notes export, choose **Import Writer PDF notes**.
+
 ## Finding a PDF
 
 The library lists each PDF as a row with its page count, size, highlight count
@@ -61,13 +78,19 @@ source card showing the filename. You can also drag a library row onto the
 [BrainSpace canvas](brainspace) to place the card where you drop it.
 Choose **Open linked PDF** on the card to return to the reader.
 
-PDFs and their annotations stay on this device. To take them with you, export
-a space archive and import it on the other device.
+Space archives include local PDFs and their annotations. For linked papers
+they include the research you've saved. Reconnect Zotero to open those files.
 
 ## Removing a PDF
 
-Use a row's **⋮** menu to delete a PDF. Deleting removes the PDF and its
-highlights. BrainSpace cards keep your text and show **PDF unavailable**.
+Choose **Remove from this space** on a linked paper. The PDF stays in Zotero.
+If you remove the attachment in Zotero, Writer keeps the saved quotes,
+highlights and notes. You can relink a matching PDF later.
+
+For a local PDF, open the row menu and choose **Remove**. Use **Undo** or
+**Recently removed → Put back** to restore it. After the retention period
+Writer deletes the local file and its highlights. BrainSpace cards keep
+your text. Linked research remains in **Archived highlights and notes**.
 
 ## Related
 

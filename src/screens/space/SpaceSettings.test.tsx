@@ -464,7 +464,7 @@ describe('SpaceSettingsScreen', () => {
         when: FIXED_TIME,
         scope: 's1',
         kind: 'manual',
-        format: 'archive-v3',
+        format: 'archive-v4',
         size: 4,
         payload: new Blob(['junk']),
       });

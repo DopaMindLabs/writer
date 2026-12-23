@@ -31,7 +31,7 @@ export const createSpaceBackup = async (
     when,
     scope: spaceId,
     kind: options.kind ?? 'manual',
-    format: 'archive-v3',
+    format: 'archive-v4',
     size: blob.size,
     payload: blob,
     label: options.label,

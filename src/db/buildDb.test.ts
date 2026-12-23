@@ -25,7 +25,7 @@ const UNSYNCED = [
   'trustedDevices',
   'spaces', 'sections', 'docs', 'notes', 'noteAttachments',
   'writerNotebooks', 'writerNotebookPages', 'writerNotebookAssets',
-  'citations', 'connections', 'palettes', 'annotations', 'revisions',
+  'citations', 'research', 'connections', 'palettes', 'annotations', 'revisions',
 ];
 
 /**

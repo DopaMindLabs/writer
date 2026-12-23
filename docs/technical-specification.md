@@ -389,6 +389,7 @@ Tabbed user-wide preferences. The shell-header wordmark badge (`L`) links back t
 | **Shortcuts** | Active | Keyboard reference. |
 | **Backups** | Active | Backup management. |
 | **Profile** | Active | On-device profile: an editable **display name** and a **presence colour** (five-hue picker). The name and colour label your cursor to collaborators — today across your own tabs on this device (see § 4.2). Stored locally only. Cloud sync lives in its own tab (§ 4.9.1), not here. |
+| **Zotero** | Active | Connect a personal library, check permissions, sync, disconnect and set PDF removal retention. |
 | **About** | Active | Build information and links: app **version**, the **commit** SHA and **build time** embedded at build time (`vite.config.ts` defines → `lib/version`), the licence, and Source / Changelog / Send-feedback links to the repository. |
 
 Mobile: all tabs reflow without horizontal overflow at 390×800.
@@ -1201,10 +1202,9 @@ available across screens and sits behind open dialogues.
 The Backups screen uses the visible space tag in its
 return link's accessible name and the standard section label contrast.
 
-An empty sync provider list keeps local key loading, journal maintenance and
-editing active. Home omits pairing and Settings omits Device sync and Cloud
-sync. Direct links to either unavailable tab show Editor. The desktop app
-has no web manifest, service worker or automatic browser updates.
+The desktop entry uses Writer's provider configuration. Device and Cloud
+sync have their own settings. Zotero is a separate, optional connection.
+The desktop app has no web manifest, service worker or automatic browser updates.
 
 *Covered by* `localStartup.test.tsx`, `desktop/tests/startup.spec.ts`,
 `desktop/tests/export.spec.ts` and the Rust tests in `desktop/src/`.
@@ -1215,10 +1215,22 @@ before relying on persistence across app launches.
 
 ### 4.16 PDF media library & reader
 
-Each space has a **media library** of uploaded PDFs, read and highlighted in a
-dedicated reader. PDFs and their highlights are stored locally in IndexedDB
-(`media` blobs, `pdfAnnotations`) and **never synced**; they travel with the
-space in the Markdown archive.
+Each space has a **media library** for local PDFs and selected Zotero papers.
+Local PDF bytes and their highlights remain in IndexedDB (`media` and
+`pdfAnnotations`). Linked papers use `research`, an encrypted Writer content
+table. Each row holds one space membership, Zotero keys, saved metadata,
+quotations, notes and recovery records. A device can retain a search index and
+thumbnail. The reader loads a linked PDF in memory when opened.
+
+**Zotero.** Use global Settings → Zotero to connect one personal library per
+profile, then Library → Zotero to choose papers per space. The PDF package
+owns authorisation, API access, transfer, reconciliation and the shared
+settings and paper controls. The app supplies persistence, split view and
+citation updates. The server-only `/api/zotero` endpoint exchanges OAuth
+codes. The desktop bridge talks to the local Zotero 10 API. Each connection
+uses its own version and account identity. Only the originating device can
+submit its pending changes. Writer sync and archives omit those operations
+and credentials. See the PDF package's `docs/zotero-setup.md`.
 
 **The engine seam.** Writer imports the shared viewer from
 `@dopamindlabs/writer-pdf`. The package owns React-PDF, the selectable text
@@ -1333,10 +1345,18 @@ check the source belongs to this space and create the note in one transaction.
 A failed save shows a dismissible alert. Cards look up the filename locally
 and offer **Open linked PDF**. Missing sources show **PDF unavailable**.
 
-**Deletion & archive.** Deleting a PDF (`deleteMediaCascade`) removes the item
-and its highlights and **detaches** referencing notes (they keep their text,
-lose the `mediaId`). The version 3 space archive requires media and annotation counts and round-trips media records (with the
-optional `openedAt`), their bytes, and highlights, remapping ids on import.
+**Deletion and archive.** Removal supports Undo and Recently removed.
+After 7, 30 (default) or 90 days, local PDF removal runs `deleteMediaCascade`,
+deleting its bytes and marks and detaching BrainSpace cards while keeping
+their text. A linked paper retains archived research indefinitely. Removing
+it from a space leaves the Zotero attachment and other memberships intact.
+Confirmed individual Zotero note and annotation deletions can be recovered
+for 30 days. Removing the source in Zotero preserves saved research.
+
+Version 4 space archives include local PDFs, annotations and linked research.
+Import remaps paper IDs to the destination space. Linked PDF bytes, the
+local index and credentials stay outside the archive. Older archive versions
+are rejected.
 
 **The annotation module.** Selection and rectangle operations live in
 `@dopamindlabs/writer-pdf/annotations`. This entry point has no dependency

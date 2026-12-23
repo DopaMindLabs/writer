@@ -12,6 +12,7 @@ import type {
   Note,
   NoteAttachment,
   PdfAnnotation,
+  ResearchRow,
   Revision,
   Section,
   Space,
@@ -28,6 +29,7 @@ export interface SpaceSnapshot {
   notes: Note[];
   attachments: NoteAttachment[];
   media: MediaItem[];
+  research: ResearchRow[];
   pdfAnnotations: PdfAnnotation[];
   annotations: Annotation[];
   citations: Citation[];
@@ -47,6 +49,7 @@ const SNAPSHOT_TABLES = [
   db.notes,
   db.noteAttachments,
   db.media,
+  db.research,
   db.pdfAnnotations,
   db.annotations,
   db.citations,
@@ -86,10 +89,8 @@ export const readSpaceSnapshot = async (spaceId: string): Promise<SpaceSnapshot>
         .equals(spaceId)
         .toArray();
       const media = await db.media.where('spaceId').equals(spaceId).toArray();
-      const pdfAnnotations = await db.pdfAnnotations
-        .where('spaceId')
-        .equals(spaceId)
-        .toArray();
+      const research = await db.research.where('spaceId').equals(spaceId).toArray();
+      const pdfAnnotations = await db.pdfAnnotations.where('spaceId').equals(spaceId).toArray();
       const docIds = docs.map((d) => d.id);
       const annotations = docIds.length
         ? await db.annotations.where('docId').anyOf(docIds).toArray()
@@ -119,6 +120,7 @@ export const readSpaceSnapshot = async (spaceId: string): Promise<SpaceSnapshot>
         notes,
         attachments,
         media,
+        research,
         pdfAnnotations,
         annotations,
         citations,

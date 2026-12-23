@@ -101,14 +101,17 @@ still needs to complete the offline launch and VoiceOver checks above.
 
 - The macOS app owns its UI entry, window, navigation policy and bundle. It
   accepts no remote pages and opens no extra web windows. Only the main
-  window can call `save_export`. The app takes bytes and a suggested ZIP or
+  window can call `save_export`. The app takes bytes and a suggested ZIP, PDF or
   BibTeX name from the UI. The system Save panel supplies the destination.
   The UI has no general filesystem permission.
 - The stable bundle identifier is `com.dopamindlabs.lipsumwriter`. Keep it and
   the packaged origin `tauri://localhost` stable across upgrades to preserve
   access to the existing WebKit data store.
-- The desktop entry selects an empty provider list. Local storage, key loading
-  and change tracking remain shared with the web app. To add sync later, supply
-  providers here and test the corresponding permissions and controls.
-- Only the browser entry registers a service worker. The desktop build ignores
-  the web deployment's environment variables and uses hash routes.
+- Device and cloud features use Writer's normal provider configuration.
+  **Settings → Zotero** connects a personal library separately. The desktop
+  bridge accepts scoped requests to Zotero 10 on loopback. The system browser
+  may open the Zotero authorisation page. Configure an HTTPS broker for web
+  sign-in using the instructions in Writer PDF's `docs/zotero-setup.md`.
+- Only the browser entry registers a service worker. The desktop build uses
+  hash routes. The permitted Vite settings cover the cloud endpoint and flag
+  and the public Zotero broker URL. Never supply server secrets to Vite.

@@ -80,6 +80,7 @@ const pwaPlugin = () =>
     workbox: {
       globPatterns: ['**/*.{js,mjs,css,html,svg,png,woff,woff2,wasm}'],
       navigateFallback: 'index.html',
+      navigateFallbackDenylist: [/^\/api\//],
       // The single app chunk (Lexical + Yjs + React) is ~5.5 MB — above
       // Workbox's 2 MiB default. Offline is the point of the precache, so the
       // shell chunk must be admitted; 8 MiB leaves headroom without silently

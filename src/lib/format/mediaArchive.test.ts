@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import {createPaper} from '@dopamindlabs/writer-pdf/library';
+import {saveLink} from '@/lib/media/research';
 import { db } from '@/db/db';
 import { NoteKind, NoteState } from '@/db/schema';
 import { readSpaceSnapshot } from '@/lib/backup/buildSpaceMarkdownZip';
@@ -61,6 +63,20 @@ describe('media in the space archive', () => {
   beforeEach(async () => {
     await seedRichSpace();
     await seedMedia();
+  });
+
+  it('preserves linked research through import and remaps only Writer IDs',async()=>{
+    const paper=createPaper({title:'Linked paper',scope:'s1',source:{kind:'zotero',account:'42',attachmentKey:'ABCD1234'}});
+    await saveLink({...paper,state:'missing'});
+    const archive=await parseSpaceArchive(await archiveBlob());
+    expect(archive.media).toHaveLength(1);
+    expect(archive.research).toHaveLength(1);
+    const {spaceId}=await importSpaceArchive(archive);
+    const row=await db.research.where({spaceId}).first();
+    expect(row?.paper.source).toEqual(paper.source);
+    expect(row?.paper.scope).toBe(spaceId);
+    expect(row?.paper.id).not.toBe(paper.id);
+    expect(row?.paper.state).toBe('missing');
   });
 
   it('round-trips a media item and its bytes through export and parse', async () => {

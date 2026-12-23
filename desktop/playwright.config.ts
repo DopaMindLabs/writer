@@ -9,7 +9,7 @@ export default defineConfig({
   use: { baseURL },
   projects: [
     { name: 'webkit', use: { browserName: 'webkit' } },
-    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'chromium', use: { browserName: 'chromium',launchOptions:{executablePath:process.env.CHROMIUM_PATH} } },
   ],
   webServer: {
     cwd: fileURLToPath(new URL('..', import.meta.url)),

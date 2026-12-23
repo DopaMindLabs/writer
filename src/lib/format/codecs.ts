@@ -1,3 +1,5 @@
+import { paperSchema } from '@dopamindlabs/writer-pdf/library';
+import type { ResearchRow } from '@/db/schema';
 import { invariant } from '@/lib/invariant';
 import { isDocStatus } from '@/lib/docInspector/status';
 import type { HighlightColor } from '@/theme/tokens';
@@ -31,7 +33,7 @@ import {
 import { PDF_MIME } from '@/data/media';
 
 /**
- * Record codecs for the space archive format (v3). Parsers treat their input
+ * Record codecs for the space archive format (v4). Parsers treat their input
  * as untrusted (archives can come from anywhere) and validate every field via
  * invariant() before constructing a clean record object.
  */
@@ -187,7 +189,7 @@ const readEnum = <T extends string>(
 
 /**
  * The provider-neutral sync metadata every archived content record carries
- * (v3 archives serialise rows wholesale, so the fields are always present).
+ * (v4 archives serialise rows wholesale, so the fields are always present).
  * Validated as strictly as any other field: an archive is untrusted input.
  */
 const parseEntityMetadata = (
@@ -333,6 +335,15 @@ export const parseNoteAttachmentRecord = (
   };
 };
 
+export const parseResearchRecord = (value:unknown):ResearchRow=>{
+  const raw=asRaw(value,'research');
+  const paper=paperSchema.parse(raw.paper);
+  const id=readString(raw,'id','research');
+  const spaceId=readString(raw,'spaceId','research');
+  invariant(paper.id===id&&paper.scope===spaceId&&paper.source.kind==='zotero','Invalid Zotero paper');
+  return {...parseEntityMetadata(raw,'research'),id,spaceId,paper};
+};
+
 export const parseWriterNotebookRecord = (value: unknown): WriterNotebook => {
   const raw = asRaw(value, 'writerNotebook');
   return {
@@ -411,6 +422,7 @@ export interface MediaItemRecord {
   createdAt: number;
   updatedAt: number;
   openedAt?: number;
+  removedAt?: number;
   assetPath: string;
 }
 
@@ -429,6 +441,7 @@ export const serializeMediaItem = (
   createdAt: media.createdAt,
   updatedAt: media.updatedAt,
   openedAt: media.openedAt,
+  removedAt:media.removedAt,
   assetPath,
 });
 
@@ -444,6 +457,7 @@ export const parseMediaItemRecord = (value: unknown): MediaItemRecord => {
     createdAt: readNumber(raw, 'createdAt', 'media'),
     updatedAt: readNumber(raw, 'updatedAt', 'media'),
     openedAt: readOptionalNumber(raw, 'openedAt', 'media'),
+    removedAt: readOptionalNumber(raw,'removedAt','media'),
     assetPath: readString(raw, 'assetPath', 'media'),
   };
 };

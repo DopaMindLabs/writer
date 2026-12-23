@@ -87,6 +87,7 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         launchOptions: {
+          executablePath: process.env.CHROMIUM_PATH,
           // A synthetic camera, auto-granted. The pairing scanner's camera path
           // is otherwise unreachable headlessly, and asserting only that it
           // reports "no camera" would leave the path users actually take

@@ -18,5 +18,5 @@ export const useMediaItem = (
   // Dexie retains the last result until the new query resolves on a route change.
   if (item && item.id !== id) return undefined;
   if (item && item.spaceId !== spaceId) return null;
-  return item;
+  return item?.removedAt?null:item;
 };

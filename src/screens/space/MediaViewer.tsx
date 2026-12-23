@@ -1,3 +1,5 @@
+import {LinkedReader} from './LinkedReader';
+import {useResearchPaper} from '@/hooks/useResearchPaper';
 import { useEffect } from 'react';
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { SpaceRail } from '@/components/chrome/SpaceRail';
@@ -23,6 +25,7 @@ export const MediaViewerScreen = () => {
   const [searchParams] = useSearchParams();
   const focused = searchParams.get('focus') === '1';
   const space = useSpace(spaceId);
+  const linked=useResearchPaper(mediaId,spaceId);
   const item = useMediaItem(mediaId, spaceId);
   const lastDocId = useUI((s) => s.currentDocId);
   const setCurrentSpaceId = useUI((s) => s.setCurrentSpaceId);
@@ -40,6 +43,7 @@ export const MediaViewerScreen = () => {
     if (loadedMediaId) void markMediaOpened(loadedMediaId);
   }, [loadedMediaId]);
 
+  if(linked)return <LinkedReader key={linked.id} paper={linked}/>;
   if (!spaceId || !mediaId) return <Navigate to={routes.home()} replace />;
 
   return (

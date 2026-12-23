@@ -22,6 +22,15 @@ outside the app. The sync options below apply to the web app.
   data stays tied to this browser on this device.
 - Clearing your browser's site data will remove your work, so keep backups.
 
+## Linked Zotero papers
+
+You choose which papers to link in each space. Writer can keep a local
+search index and cover preview. Linked PDF files stay in Zotero. Writer
+can sync saved research between your devices. Sign-in details and unsent
+changes stay on the device where you made them. Finish syncing pending
+edits before clearing app data. A backup can contain private quotations
+and notes, so keep it somewhere safe.
+
 ## Exporting
 
 Export your writing to take it with you or keep a safe copy. A whole space

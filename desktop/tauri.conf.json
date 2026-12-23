@@ -25,17 +25,57 @@
       "capabilities": [
         {
           "identifier": "writer-export",
-          "windows": ["main"],
-          "permissions": ["allow-save-export"]
+          "windows": [
+            "main"
+          ],
+          "permissions": [
+            "allow-save-export"
+          ]
+        },
+        {
+          "identifier": "zotero-open",
+          "windows": [
+            "main"
+          ],
+          "permissions": [
+            {
+              "identifier": "opener:allow-open-url",
+              "allow": [
+                {
+                  "url": "https://www.zotero.org/oauth/authorize*"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "identifier": "zotero-desktop",
+          "windows": [
+            "main"
+          ],
+          "platforms": [
+            "linux",
+            "macOS",
+            "windows"
+          ],
+          "permissions": [
+            "allow-zotero-request",
+            "allow-zotero-pdf"
+          ]
         }
       ],
-      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost https://z1jm6a9cd.dexie.cloud wss://z1jm6a9cd.dexie.cloud https://api.zotero.org https://zoterofilestorage.s3.amazonaws.com https://files.zotero.net https://files.zotero.org; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
     }
   },
   "bundle": {
     "active": true,
-    "targets": ["app"],
-    "icon": ["icons/icon.icns", "icons/icon.png"],
+    "targets": [
+      "app"
+    ],
+    "icon": [
+      "icons/icon.icns",
+      "icons/icon.png"
+    ],
     "macOS": {
       "minimumSystemVersion": "13.3"
     }

@@ -10,6 +10,13 @@ Each space has its own citations library for managing references, with full
 - **Bulk-select** to set a type or delete many at once.
 - **Export** the whole library back to `.bib`.
 
+## Using a Zotero reference
+
+Choose **Add to Citations** on a linked reference in the [media library](media-library).
+Writer updates that entry when the linked reference changes. To edit shared
+fields in Zotero, open the paper and choose **Edit reference** in the Zotero
+panel. Removing a citation in Writer leaves the Zotero item in place.
+
 ## Importing references
 
 Paste or import BibTeX and the entries are added to the space's library. The
