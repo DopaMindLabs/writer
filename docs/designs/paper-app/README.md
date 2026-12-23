@@ -30,8 +30,9 @@ original design, not in these copies.
   no other board offers it.
 - Saving is silent: no "Saved" on any board. One notice covers failures and Undo.
 - A window closes with its X and changes nothing. No Cancel, no Done.
-- On tablets and phones, Preferences and other large windows are full pages with a back arrow.
-- One icon has one meaning on every board.
+- Settings is a full page on every device, as in Writer. On tablets and phones other large windows are pages too.
+- Guides, Adjust, Layers, Tags and More open in one side column, so no panel covers the drawing.
+- No words or letters in icons. Back, Full screen, row menus and failure notices use Writer's icons.
 - Tidy shapes, which snaps a rough circle into a clean one, is kept and off by default.
 
 ## Boards
@@ -77,7 +78,7 @@ original design, not in these copies.
 | X5 · Templates | [HTML](./boards/x5-templates.html) | [PNG](./previews/x5-templates.png) | 1080 × 806 |
 | X6 · Paper, switched while drawing | [HTML](./boards/x6-paper-switched-while-drawing.html) | [PNG](./previews/x6-paper-switched-while-drawing.png) | 1440 × 880 |
 | X7 · Zoomed in, paper scales with drawing | [HTML](./boards/x7-zoomed-in-paper-scales-with-drawing.html) | [PNG](./previews/x7-zoomed-in-paper-scales-with-drawing.png) | 1440 × 880 |
-| X8 · Preferences, paper | [HTML](./boards/x8-preferences-paper.html) | [PNG](./previews/x8-preferences-paper.png) | 820 × 610 |
+| X8 · Settings, canvas | [HTML](./boards/x8-settings-canvas.html) | [PNG](./previews/x8-settings-canvas.png) | 1440 × 880 |
 
 ### Brushes and colour
 
@@ -139,13 +140,13 @@ original design, not in these copies.
 
 | Board | Open | Picture | Size |
 |---|---|---|---|
-| O · Preferences | [HTML](./boards/o-preferences.html) | [PNG](./previews/o-preferences.png) | 820 × 520 |
-| O2 · Preferences, buttons | [HTML](./boards/o2-preferences-buttons.html) | [PNG](./previews/o2-preferences-buttons.png) | 1080 × 816 |
-| O3 · Preferences, quick menu | [HTML](./boards/o3-preferences-quick-menu.html) | [PNG](./previews/o3-preferences-quick-menu.png) | 1080 × 816 |
-| O4 · Preferences, layer menu | [HTML](./boards/o4-preferences-layer-menu.html) | [PNG](./previews/o4-preferences-layer-menu.png) | 1080 × 816 |
+| O · Settings, pen and touch | [HTML](./boards/o-settings-pen-and-touch.html) | [PNG](./previews/o-settings-pen-and-touch.png) | 1440 × 880 |
+| O2 · Settings, buttons | [HTML](./boards/o2-settings-buttons.html) | [PNG](./previews/o2-settings-buttons.png) | 1440 × 880 |
+| O3 · Settings, quick menu | [HTML](./boards/o3-settings-quick-menu.html) | [PNG](./previews/o3-settings-quick-menu.png) | 1440 × 880 |
+| O4 · Settings, layer menu | [HTML](./boards/o4-settings-layer-menu.html) | [PNG](./previews/o4-settings-layer-menu.png) | 1440 × 880 |
 | O5 · Arrange buttons | [HTML](./boards/o5-arrange-buttons.html) | [PNG](./previews/o5-arrange-buttons.png) | 1440 × 880 |
 | O6 · More menu | [HTML](./boards/o6-more-menu.html) | [PNG](./previews/o6-more-menu.png) | 1440 × 880 |
-| O7 · Layouts | [HTML](./boards/o7-layouts.html) | [PNG](./previews/o7-layouts.png) | 1080 × 816 |
+| O7 · Settings, layouts | [HTML](./boards/o7-settings-layouts.html) | [PNG](./previews/o7-settings-layouts.png) | 1440 × 880 |
 | O8 · Painting layout in use | [HTML](./boards/o8-painting-layout-in-use.html) | [PNG](./previews/o8-painting-layout-in-use.png) | 1440 × 880 |
 | O10 · Minimal layout in use | [HTML](./boards/o10-minimal-layout-in-use.html) | [PNG](./previews/o10-minimal-layout-in-use.png) | 1440 × 880 |
 | O9 · Left hand, sides swapped | [HTML](./boards/o9-left-hand-sides-swapped.html) | [PNG](./previews/o9-left-hand-sides-swapped.png) | 1440 × 880 |
@@ -162,7 +163,7 @@ original design, not in these copies.
 | R6 · Tablet, trace | [HTML](./boards/r6-tablet-trace.html) | [PNG](./previews/r6-tablet-trace.png) | 1194 × 834 |
 | R7 · Tablet, annotate | [HTML](./boards/r7-tablet-annotate.html) | [PNG](./previews/r7-tablet-annotate.png) | 1194 × 834 |
 | R11 · Tablet, annotate by hand | [HTML](./boards/r11-tablet-annotate-by-hand.html) | [PNG](./previews/r11-tablet-annotate-by-hand.png) | 1194 × 834 |
-| R8 · Tablet, layouts | [HTML](./boards/r8-tablet-layouts.html) | [PNG](./previews/r8-tablet-layouts.png) | 1194 × 834 |
+| R8 · Tablet, settings, layouts | [HTML](./boards/r8-tablet-settings-layouts.html) | [PNG](./previews/r8-tablet-settings-layouts.png) | 1194 × 834 |
 | R9 · Tablet, focus on | [HTML](./boards/r9-tablet-focus-on.html) | [PNG](./previews/r9-tablet-focus-on.png) | 1194 × 834 |
 | R12 · Tablet, search | [HTML](./boards/r12-tablet-search.html) | [PNG](./previews/r12-tablet-search.png) | 1194 × 834 |
 | R13 · Tablet, new canvas | [HTML](./boards/r13-tablet-new-canvas.html) | [PNG](./previews/r13-tablet-new-canvas.png) | 1194 × 834 |
@@ -177,12 +178,12 @@ original design, not in these copies.
 | R21 · Tablet, Minimal, pen pressed again | [HTML](./boards/r21-tablet-minimal-pen-pressed-again.html) | [PNG](./previews/r21-tablet-minimal-pen-pressed-again.png) | 1194 × 834 |
 | R22 · Tablet, Minimal, More menu | [HTML](./boards/r22-tablet-minimal-more-menu.html) | [PNG](./previews/r22-tablet-minimal-more-menu.png) | 1194 × 834 |
 | R23 · Tablet, a change could not be saved | [HTML](./boards/r23-tablet-a-change-could-not-be-saved.html) | [PNG](./previews/r23-tablet-a-change-could-not-be-saved.png) | 1194 × 834 |
-| R24 · Tablet, preferences | [HTML](./boards/r24-tablet-preferences.html) | [PNG](./previews/r24-tablet-preferences.png) | 1194 × 834 |
-| R25 · Tablet, preferences, buttons | [HTML](./boards/r25-tablet-preferences-buttons.html) | [PNG](./previews/r25-tablet-preferences-buttons.png) | 1194 × 834 |
-| R26 · Tablet, preferences, quick menu | [HTML](./boards/r26-tablet-preferences-quick-menu.html) | [PNG](./previews/r26-tablet-preferences-quick-menu.png) | 1194 × 834 |
-| R27 · Tablet, preferences, layer menu | [HTML](./boards/r27-tablet-preferences-layer-menu.html) | [PNG](./previews/r27-tablet-preferences-layer-menu.png) | 1194 × 834 |
-| R28 · Tablet, preferences, pen and touch | [HTML](./boards/r28-tablet-preferences-pen-and-touch.html) | [PNG](./previews/r28-tablet-preferences-pen-and-touch.png) | 1194 × 834 |
-| R29 · Tablet, preferences, upright | [HTML](./boards/r29-tablet-preferences-upright.html) | [PNG](./previews/r29-tablet-preferences-upright.png) | 834 × 1194 |
+| R24 · Tablet, settings, canvas | [HTML](./boards/r24-tablet-settings-canvas.html) | [PNG](./previews/r24-tablet-settings-canvas.png) | 1194 × 834 |
+| R25 · Tablet, settings, buttons | [HTML](./boards/r25-tablet-settings-buttons.html) | [PNG](./previews/r25-tablet-settings-buttons.png) | 1194 × 834 |
+| R26 · Tablet, settings, quick menu | [HTML](./boards/r26-tablet-settings-quick-menu.html) | [PNG](./previews/r26-tablet-settings-quick-menu.png) | 1194 × 834 |
+| R27 · Tablet, settings, layer menu | [HTML](./boards/r27-tablet-settings-layer-menu.html) | [PNG](./previews/r27-tablet-settings-layer-menu.png) | 1194 × 834 |
+| R28 · Tablet, settings, pen and touch | [HTML](./boards/r28-tablet-settings-pen-and-touch.html) | [PNG](./previews/r28-tablet-settings-pen-and-touch.png) | 1194 × 834 |
+| R29 · Tablet, settings, upright | [HTML](./boards/r29-tablet-settings-upright.html) | [PNG](./previews/r29-tablet-settings-upright.png) | 834 × 1194 |
 | R30 · Tablet, new canvas, size | [HTML](./boards/r30-tablet-new-canvas-size.html) | [PNG](./previews/r30-tablet-new-canvas-size.png) | 1194 × 834 |
 | R31 · Tablet, brush editor | [HTML](./boards/r31-tablet-brush-editor.html) | [PNG](./previews/r31-tablet-brush-editor.png) | 1194 × 834 |
 | R32 · Tablet, export | [HTML](./boards/r32-tablet-export.html) | [PNG](./previews/r32-tablet-export.png) | 1194 × 834 |
@@ -215,8 +216,8 @@ original design, not in these copies.
 | S20 · Phone, size and opacity | [HTML](./boards/s20-phone-size-and-opacity.html) | [PNG](./previews/s20-phone-size-and-opacity.png) | 390 × 844 |
 | S21 · Phone, Minimal layout | [HTML](./boards/s21-phone-minimal-layout.html) | [PNG](./previews/s21-phone-minimal-layout.png) | 390 × 844 |
 | S22 · Phone, a change could not be saved | [HTML](./boards/s22-phone-a-change-could-not-be-saved.html) | [PNG](./previews/s22-phone-a-change-could-not-be-saved.png) | 390 × 844 |
-| S23 · Phone, preferences | [HTML](./boards/s23-phone-preferences.html) | [PNG](./previews/s23-phone-preferences.png) | 390 × 844 |
-| S24 · Phone, preferences, canvas | [HTML](./boards/s24-phone-preferences-canvas.html) | [PNG](./previews/s24-phone-preferences-canvas.png) | 390 × 844 |
-| S25 · Phone, preferences, pen and touch | [HTML](./boards/s25-phone-preferences-pen-and-touch.html) | [PNG](./previews/s25-phone-preferences-pen-and-touch.png) | 390 × 844 |
+| S23 · Phone, settings | [HTML](./boards/s23-phone-settings.html) | [PNG](./previews/s23-phone-settings.png) | 390 × 844 |
+| S24 · Phone, settings, canvas | [HTML](./boards/s24-phone-settings-canvas.html) | [PNG](./previews/s24-phone-settings-canvas.png) | 390 × 844 |
+| S25 · Phone, settings, pen and touch | [HTML](./boards/s25-phone-settings-pen-and-touch.html) | [PNG](./previews/s25-phone-settings-pen-and-touch.png) | 390 × 844 |
 
 The sample drawings, the microscope picture and the sliced cell are invented, not real data.

@@ -41,7 +41,7 @@ def firstopen(w,h,pic,ty,fs,bar_,head_,lg):
     alts=''.join(f'<a class="sec" href="{l}" style="height:{bh}px;background:var(--paper);{"font-size:14px!important" if lg else ""}">{n}</a>' for n,l in(('Blank canvas','BlankCanvas.dc.html'),('Trace a picture','AddPicture.dc.html'),('Scan a sketch','AddPicture.dc.html'),('See a sample','Main.dc.html')))
     c="lg" if lg else ""
     return f"""<main style="position:absolute;inset:0;background:#fff;overflow:hidden">{halves(*pic)}{pad(w,h)}
-<div style="display:{{{{ before }}}}"><div class="ttl" style="position:absolute;left:20px;top:20px;font-size:24px;pointer-events:none">Paper</div><div class="r {c}" style="position:absolute;right:{8 if lg else 12}px;top:{13 if lg else 21}px">{g("import","Import")}{g("settings","Preferences",False,"Preferences.dc.html")}</div>
+<div style="display:{{{{ before }}}}"><div class="ttl" style="position:absolute;left:20px;top:20px;font-size:24px;pointer-events:none">Paper</div><div class="r {c}" style="position:absolute;right:{8 if lg else 12}px;top:{13 if lg else 21}px">{g("import","Import")}{g("settings","Settings",False,"PaperPref.dc.html")}</div>
 <div class="r {c}" style="position:absolute;left:0;right:0;top:{ty}px;justify-content:center;gap:10px;pointer-events:none"><h1 class="ttl" style="font-size:{fs}px;line-height:{fs+8}px">Draw the other half</h1><span style="pointer-events:auto;display:flex">{shuf()}</span></div>
 <div class="r" style="position:absolute;left:0;right:0;top:{ty+fs+28}px;justify-content:center;gap:10px;pointer-events:none"><span class="r" style="gap:10px;pointer-events:auto">{alts}</span></div></div>
 <div style="display:{{{{ after }}}}"><div style="position:absolute;left:0;right:0;top:0">{head_}</div>{bar_}</div></main>"""
@@ -118,7 +118,7 @@ board('WarmUp','X4 · Warm up',1440,880,f'<main style="position:absolute;inset:0
 def pfirst():
     row=lambda n,l:f'<a href="{l}" class="r" style="height:52px;padding:0 16px;font-size:14px;border-top:1px solid var(--rule);background:var(--paper)"><span style="flex:1">{n}</span><span style="display:flex;color:var(--ink-3)">{ic("chevron-right",18)}</span></a>'
     return f"""<main style="position:absolute;inset:0;background:#fff;overflow:hidden">{halves(-90,92,570,383)}{pad(390,844)}
-<div style="display:{{{{ before }}}}"><div style="position:absolute;left:0;right:0;top:0">{pt("Paper","",g("import","Import")+g("settings","Preferences"))}</div>
+<div style="display:{{{{ before }}}}"><div style="position:absolute;left:0;right:0;top:0">{pt("Paper","",g("import","Import")+g("settings","Settings",False,"PhonePref.dc.html"))}</div>
 <div class="r lg" style="position:absolute;left:16px;right:8px;top:520px;pointer-events:none"><h2 class="ttl" style="font-size:30px;line-height:38px;flex:1">Draw the other half</h2><span style="pointer-events:auto">{shuf()}</span></div>
 <nav aria-label="Other ways to start" style="position:absolute;left:0;right:0;bottom:24px">{row("Blank canvas","PhoneBlank.dc.html")}{row("Trace a picture","PhoneTrace.dc.html")}{row("Scan a sketch","PhoneScan.dc.html")}{row("See a sample","PhoneDraw.dc.html")}</nav></div>
 <div style="display:{{{{ after }}}}"><div style="position:absolute;left:0;right:0;top:0">{ph.replace("Pyramidal cell","Moth")}</div>{liveundo(pbar().replace("background:#a85c44","background:#161616"))}</div></main>"""

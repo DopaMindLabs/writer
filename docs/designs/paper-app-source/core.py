@@ -4,7 +4,7 @@ for d in(ROOT,LOC):os.makedirs(d,exist_ok=True)
 IDS=dict(l.split() for l in open('/tmp/paper-app/gen/ids.txt'))
 LU='/tmp/paper-app/npm/x_lucide-static-1.94.0/package/icons/'
 CSS='''body{margin:0}
-.tk{--paper:#fff;--paper-2:#fafafa;--ink:#111;--ink-2:#404040;--ink-3:#737373;--rule:#e5e5e5;--rule-s:#f0f0f0;--desk:#f4f4f4;--success:#1b9a52;--success-deep:#17695a;font-family:'Geist',system-ui,sans-serif;color:var(--ink);position:relative;overflow:hidden;background:var(--paper);box-sizing:border-box}
+.tk{--paper:#fff;--paper-2:#fafafa;--ink:#111;--ink-2:#404040;--ink-3:#737373;--rule:#e5e5e5;--rule-s:#f0f0f0;--desk:#f4f4f4;--warn:#e65c00;--success:#1b9a52;--success-deep:#17695a;font-family:'Geist',system-ui,sans-serif;color:var(--ink);position:relative;overflow:hidden;background:var(--paper);box-sizing:border-box}
 .tk.dark{--paper:#111;--paper-2:#1a1a1a;--ink:#f5f5f5;--ink-2:#c8c8c8;--ink-3:#9a9a9a;--rule:#2c2c2c;--rule-s:#1f1f1f;--desk:#0a0a0a}
 :where(.tk) :where(button,input,select){font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-radius:0}
 :where(.tk) :where(a){color:inherit;text-decoration:none}
@@ -21,7 +21,15 @@ a:hover{color:var(--ink)}
 .chip{padding:5px 12px;font-size:12px;line-height:16px;border:1px solid var(--rule)!important;white-space:nowrap}
 .chip.on{border-color:var(--ink)!important;background:var(--ink)!important;color:var(--paper)!important}
 .pri,.sec{height:32px;padding:0 16px!important;font-size:13px!important;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink)!important;box-sizing:border-box}
-.pri,.tk a.pri{background:var(--ink)!important;color:var(--paper)!important}.sec{background:var(--paper);border-color:var(--rule)!important}
+.pri,.tk a.pri{background:var(--ink)!important;color:var(--paper)!important}.sec{background:var(--paper)}
+.sw{position:relative;width:28px;height:16px;border-radius:99px;border:1px solid var(--ink-3);background:var(--paper);flex-shrink:0}
+.sw span{position:absolute;top:1px;left:1px;width:12px;height:12px;border-radius:99px;background:var(--paper);box-shadow:0 0 0 1px var(--ink-3)}
+.sw.on{border-color:var(--ink);background:var(--ink)}.sw.on span{left:13px;box-shadow:none}
+.touch .sw{width:44px;height:24px}.touch .sw span{top:2px;left:2px;width:18px;height:18px}.touch .sw.on span{left:22px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:48px;box-sizing:border-box;border-bottom:1px solid var(--rule-s);font-size:13px;line-height:18px}.srow:last-child{border-bottom:0}.sl{font-weight:500}
+.sgrp{padding:22px 0 4px;margin:0;font-weight:400}
+.touch .srow{font-size:14px;line-height:20px;min-height:52px}.phone .srow{font-size:16px;line-height:22px}.phone .srow [aria-haspopup=listbox]{font-size:16px!important}.phone .sl{font-weight:400}.phone .swl{font-size:16px;line-height:22px}
+.grab{width:36px;height:4px;border-radius:2px;background:#d4d4d4;margin:8px auto 0}
 .hand{font-family:'Caveat',cursive;position:absolute;white-space:nowrap;line-height:1}
 .lg a.ttl{padding:10px 0}.lg [aria-haspopup=listbox]{height:44px!important}
 .r{display:flex;align-items:center}.c{display:flex;flex-direction:column}'''
@@ -68,9 +76,8 @@ def taper(label,val,pct,w=264,show=True,kind='taper',fill='var(--ink)',lg=False)
     kn=f'<rect x="{hx:.0f}.5" y="7.5" width="13" height="29" fill="var(--paper)" stroke="var(--ink)"></rect>' if lg else f'<rect x="{hx:.0f}.5" y="2.5" width="9" height="19" fill="var(--paper)" stroke="var(--ink)"></rect>'
     t=f'<div class="r" style="justify-content:space-between;margin-bottom:{0 if lg else 4}px"><span class="cap" style="color:var(--ink-2)">{label}</span><span class="cap" style="color:var(--ink)">{val}</span></div>' if show else ''
     return f'<div style="width:{w}px">{t}<div role="slider" tabindex="0" aria-label="{label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{pct}" aria-valuetext="{val}"><svg width="{w}" height="{44 if lg else 24}" aria-hidden="true" style="display:block">{s}{kn}</svg></div></div>'
-def sw(label,on,st=''):
-    k='left:13px;background:var(--paper)' if on else 'left:1px;background:var(--paper);box-shadow:0 0 0 1px var(--ink-3)'
-    return f'<div class="r" style="justify-content:space-between;gap:12px;min-height:32px;{st}"><span class="t">{label}</span><button role="switch" aria-checked="{"true" if on else "false"}" aria-label="{label}" style="position:relative;width:28px;height:16px;border-radius:99px;border:1px solid var(--{"ink" if on else "ink-3"});background:var(--{"ink" if on else "paper"});flex-shrink:0"><span style="position:absolute;top:1px;width:12px;height:12px;border-radius:99px;{k}"></span></button></div>'
+def swb(label,on):return f'<button role="switch" aria-checked="{"true" if on else "false"}" aria-label="{label}" class="sw{" on" if on else ""}"><span></span></button>'
+def sw(label,on,st=''):return f'<div class="r" style="justify-content:space-between;gap:12px;min-height:32px;{st}"><span class="t swl">{label}</span>{swb(label,on)}</div>'
 def swatch(c,s=24,on=False,label=''):
     b='box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)' if on else ''
     return f'<button aria-label="{label or c}" aria-pressed="{"true" if on else "false"}" style="width:{s}px;height:{s}px;background:{c};border:1px solid rgb(0 0 0/.12);flex-shrink:0;box-sizing:border-box;{b}"></button>'
@@ -100,9 +107,9 @@ def sizepanel(w=288,size='12 px',pct=46,op=80,colour='#a85c44',lg=False,head='',
     pic=f'<svg width="{iw}" height="{h}" role="img" aria-label="Stroke at this size and opacity" style="display:block;margin-bottom:{4 if lg else 12}px"><path d="M{px/2+4:.0f} {h*.66:.0f}C{iw*.2:.0f} {h*.08:.0f} {iw*.34:.0f} {h*.08:.0f} {iw*.5:.0f} {h*.5:.0f}S{iw*.8:.0f} {h*.92:.0f} {iw-px/2-4:.0f} {h*.34:.0f}" fill="none" stroke="{colour}" stroke-opacity="{op/100}" stroke-width="{px}" stroke-linecap="round"></path></svg>'
     return f'<section role="dialog" aria-label="Size and opacity" class="pop{" lg" if lg else ""}" style="width:{w}px;padding:{p}px;{st}">{head}{pic}{taper("Size",size,pct,iw,lg=lg)}<div style="height:{4 if lg else 12}px"></div>{taper("Opacity",f"{op}%",op,iw,kind="line",lg=lg)}</section>'
 def top(title='Pyramidal cell',active=None,right=None,back='Gallery.dc.html',say=''):
-    R=right or [('ruler','Guides','PaperSwitch.dc.html'),('sliders-horizontal','Adjust','Adjust.dc.html'),('layers','Layers','Layers.dc.html'),None,('expand','Full screen','FullScreen.dc.html'),('share','Export','Export.dc.html'),('ellipsis','More','MoreMenu.dc.html')]
+    R=right or [('ruler','Guides','PaperSwitch.dc.html'),('sliders-horizontal','Adjust','Adjust.dc.html'),('layers','Layers','Layers.dc.html'),None,('maximize-2','Full screen','FullScreen.dc.html'),('share','Export','Export.dc.html'),('ellipsis','More','MoreMenu.dc.html')]
     r=''.join(VR if x is None else g(x[0],x[1],x[1]==active,x[2]) for x in R)
-    return f'<header class="r" style="height:44px;border-bottom:1px solid var(--rule);padding:0 12px;gap:2px;background:var(--paper);position:relative;box-sizing:border-box">{g("chevron-left","Gallery",False,back)}<h1 class="ttl" style="font-size:15px;margin-left:6px">{title}</h1>{say}<span style="flex:1"></span>{r}</header>'
+    return f'<header class="r" style="height:44px;border-bottom:1px solid var(--rule);padding:0 12px;gap:2px;background:var(--paper);position:relative;box-sizing:border-box">{g("arrow-left","Gallery",False,back)}<h1 class="ttl" style="font-size:15px;margin-left:6px">{title}</h1>{say}<span style="flex:1"></span>{r}</header>'
 def labels(s=1,col='#2b2b2b'):
     L=[(640,96,'apical tuft',34),(250,300,'',0),(735,560,'basal dendrites',34),(545,640,'axon',34),(652,374,'soma',32)]
     return ''.join(f'<span class="hand" style="left:{x*s:.0f}px;top:{y*s:.0f}px;font-size:{z*s:.0f}px;color:{col}">{t}</span>' for x,y,t,z in L if t)
@@ -118,12 +125,24 @@ def rowbtn(t,c='pri',st='',href=None):
     return f'<{a} style="height:44px;display:flex;align-items:center;flex-shrink:0;{st}"><span class="{c}" style="height:36px;padding:0 14px!important">{t}</span></{a[0] if href else "button"}>'
 def say(text,act,lg=False,fail=True,st='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)'):
     """the only kind of notice: sits in the top row, plain words, one button. Saving that works says nothing"""
-    return f'<div role="{"alert" if fail else "status"}" class="r" style="gap:{10 if lg else 8}px;white-space:nowrap;{st}">{ic("circle-alert",20 if lg else 16) if fail else ""}<span style="font-size:{14 if lg else 13}px;line-height:18px;color:var(--ink)">{text}</span>{rowbtn(act,"sec","margin-left:4px") if lg else f'<button class="sec" style="height:28px;padding:0 12px!important;margin-left:4px">{act}</button>'}</div>'
+    return f'<div role="{"alert" if fail else "status"}" class="r" style="gap:{10 if lg else 8}px;white-space:nowrap;{st}">{f"""<span style="display:flex;color:var(--warn)">{ic("triangle-alert",20 if lg else 16)}</span>""" if fail else ""}<span style="font-size:{14 if lg else 13}px;line-height:18px;color:var(--ink)">{text}</span>{rowbtn(act,"sec","margin-left:4px") if lg else f'<button class="sec" style="height:28px;padding:0 12px!important;margin-left:4px">{act}</button>'}</div>'
 EL=['Pyramidal cell','Interneuron','Astrocyte','Synapse','Axon','Mitochondrion','Curved arrow','Bracket','Scale bar','Asterisk','Number','Pipette','Slide','Blood vessel','Fir tree','Leaf','Cloud','Sun']
 def cut(name,cols,rows,i,w,h,st='',alt=''):
     """one cell of a picture that holds many"""
     return f'<span style="display:block;position:relative;width:{w}px;height:{h}px;overflow:hidden;flex-shrink:0;{st}"><img src="@@{name}@@" alt="{alt}" style="display:block;position:absolute;left:{-(i%cols)*w}px;top:{-(i//cols)*h}px;width:{cols*w}px;height:{rows*h}px;max-width:none"></span>'
 el=lambda n,w,st='',alt='':cut('elements',6,3,EL.index(n),w,round(w*.8),st,alt)
+SETS=[('Drawing',[('Canvas','PaperPref'),('Buttons','ToolLayout'),('Pen and touch','Preferences')]),('App',[('Appearance',''),('Shortcuts','')]),('Your work',[('Backups',''),('Storage','')])]
+def setpage(on,title,body,right='',lg=False,w=1440,h=880,nw=None,back='Main.dc.html'):
+    """the whole window: sections at the left under Back and the word Settings, one section at the right. Same page on computers and tablets"""
+    nw=nw or(216 if lg else 240);hh=52 if lg else 56;rh=44 if lg else 32;fs=22 if lg else 24
+    li=lambda n,p:f'<a href="{p+".dc.html" if p else "#"}" class="r" {"aria-current=page " if n==on else ""}style="height:{rh}px;padding:0 {16 if lg else 20}px;font-size:{14 if lg else 13}px;color:var(--ink-2);{SELG if n==on else ""}">{n}</a>'
+    nav=''.join(f'<div class="cap" style="padding:{14 if i else 6}px {16 if lg else 20}px 6px">{t}</div>'+''.join(li(*x) for x in xs) for i,(t,xs) in enumerate(SETS))
+    return f'''<div style="display:flex;height:{h}px"><nav aria-label="Settings" class="{"lg" if lg else ""}" style="width:{nw}px;flex-shrink:0;box-sizing:border-box;background:var(--paper-2);border-right:1px solid var(--rule)"><div class="r" style="height:{hh}px;padding:0 {4 if lg else 13}px;gap:{0 if lg else 5}px;margin-bottom:{6 if lg else 10}px">{g("arrow-left","Back",False,back)}<h1 class="ttl" style="font-size:{fs}px">Settings</h1></div>{nav}</nav>
+<main class="{"pg lg" if lg else ""}" style="flex:1;min-width:0;overflow:hidden"><header class="r" style="height:{hh}px;box-sizing:border-box;padding:0 {24 if lg else 40}px;border-bottom:1px solid var(--rule);gap:10px"><h2 class="ttl" style="font-size:{fs}px;flex:1">{title}</h2>{right}</header>{body}</main></div>'''
+def setrow(label,ctl,st=''):return f'<div class="srow" style="{st}"><span class="sl">{label}</span><span class="r" style="flex-shrink:0;gap:6px">{ctl}</span></div>'
+srsw=lambda l,on:setrow(l,swb(l,on))
+srsel=lambda l,v,w=168:setrow(l,select(l,v,f'{w}px',False))
+def sgrp(n,rows,first=False):return f'<section aria-label="{n}"><h3 class="cap sgrp">{n}</h3>{rows}</section>'
 BOARDS={}
 def board(path,title,w,h,body,cls='',inter=False,ptitle=None,css='',live=None,script='renderVals() {{ return {{}}; }}'.replace('{{','{').replace('}}','}')):
     """live = what each {{hole}} shows before anyone touches it, used for the local picture only"""
@@ -145,7 +164,7 @@ def board(path,title,w,h,body,cls='',inter=False,ptitle=None,css='',live=None,sc
 </style>
 </helmet>
 {syms}
-<div class="tk {cls}" style="width:{w}px;height:{h}px">
+<div class="tk{" touch phone" if w==390 else " touch" if w in(834,1194) else ""}{" "+cls if cls else ""}" style="width:{w}px;height:{h}px">
 {body}
 </div>
 </x-dc>

@@ -24,7 +24,7 @@ def nav(items,on):
     return ''.join(f'<a href="{HR_.get(n,"#")}" class="r t" style="gap:10px;padding:6px 20px;{SELG if n==on else ""}">{ic(i,14)}<span style="flex:1">{n}</span><span class="cap">{k}</span></a>' for i,n,k in items)
 TAGS=[('anatomy',2),('field work',3),('thesis',2),('to finish',3)]
 KBD='<span class="cap">⌘K</span>'
-sbox=f'<div style="padding:0 20px 8px"><a href="SearchOpen.dc.html" class="r t" style="height:32px;box-sizing:border-box;gap:8px;padding:0 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink-3)">{ic("search",14)}<span style="flex:1">Search</span>{KBD}</a></div>'
+sbox=f'<div style="padding:0 20px 8px"><a href="SearchOpen.dc.html" class="r t" style="height:32px;box-sizing:border-box;gap:8px;padding:0;border-bottom:1px solid var(--rule);color:var(--ink-3)">{ic("search",14)}<span style="flex:1">Search</span>{KBD}</a></div>'
 side=lambda on='All canvases',n=10:f'''<nav aria-label="Albums and tags" class="c" style="width:224px;flex-shrink:0;border-right:1px solid var(--rule);background:var(--paper-2);box-sizing:border-box">
 <div class="ttl" style="font-size:24px;padding:20px 20px 18px">Paper</div>
 {sbox}
@@ -35,6 +35,11 @@ side=lambda on='All canvases',n=10:f'''<nav aria-label="Albums and tags" class="
 <div class="cap r" style="padding:20px 12px 6px 20px;justify-content:space-between">Tags{g("plus","New tag")}</div>
 {nav([("tag",t,k) for t,k in TAGS],on)}
 <span style="flex:1"></span>
-<div style="padding:12px">{g("settings","Preferences",False,"Preferences.dc.html")}</div></nav>'''
+<div style="padding:12px">{g("settings","Settings",False,"PaperPref.dc.html")}</div></nav>'''
 GAL=f'<div style="display:flex;height:100%">{side()}<main style="flex:1;padding:20px 40px;min-width:0"><div class="r" style="height:32px;margin-bottom:24px"><h1 class="ttl" style="font-size:24px">All canvases</h1><span style="flex:1"></span><span class="r" style="margin-right:-6px">{g("arrow-up-down","Sort")}{g("import","Import")}{g("circle-check","Select several",False,"GallerySelect.dc.html")}</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px">{"".join(tile(*t) for t in tiles)}</div></main></div>'
 board('Gallery','B · Gallery',1440,880,GAL,inter=True)
+
+def dk(p,w=288,st=''):
+    a='class="pop" style="position:absolute;right:12px;top:8px;width:248px';assert p.count(a)==1
+    return p.replace(a,f'style="background:var(--paper);border-left:1px solid var(--rule);box-sizing:border-box;flex-shrink:0;overflow:hidden;{st}width:{w}px')
+dkpg=lambda main,p,h=836,lg=False,w=288:f'<div{" class=lg" if lg else ""} style="display:flex;height:{h}px"><main style="position:relative;flex:1;background:var(--desk);overflow:hidden">{main}</main>{dk(p,w)}</div>'

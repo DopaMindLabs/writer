@@ -68,8 +68,9 @@ original design, not in these copies.
   no other board offers it.
 - Saving is silent: no "Saved" on any board. One notice covers failures and Undo.
 - A window closes with its X and changes nothing. No Cancel, no Done.
-- On tablets and phones, Preferences and other large windows are full pages with a back arrow.
-- One icon has one meaning on every board.
+- Settings is a full page on every device, as in Writer. On tablets and phones other large windows are pages too.
+- Guides, Adjust, Layers, Tags and More open in one side column, so no panel covers the drawing.
+- No words or letters in icons. Back, Full screen, row menus and failure notices use Writer's icons.
 - Tidy shapes, which snaps a rough circle into a clean one, is kept and off by default.
 
 ## Boards

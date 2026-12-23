@@ -13,24 +13,26 @@ def onsheet(x,y,w,ox='50%',oy='54%'):
 def ppanel(w,th,lg=False):
     t=(w-28-3*8)//4
     return f'<div style="padding:{"14px 14px 12px" if lg else "10px 14px 12px"}">{pk(t,th,13 if lg else 10,8)}<div style="display:{{{{ dl }}}}"><div style="margin-top:14px">{taper("Spacing","7.5 mm",38,w-28,kind="line")}</div><div style="margin:8px 0 6px">{taper("Strength","45%",45,w-28,kind="line")}</div>{sw("Scale with the canvas",True,"min-height:44px" if lg else "")}</div></div>'
-gm2=gm.replace(f'<div style="padding:8px 14px 10px">{pk(49,44,10,8,False,0)}</div>',ppanel(248,44)).replace(gi("box","Two-point perspective",True),gi("box","Two-point perspective",False,"Perspective.dc.html"))
+gm2=gm.replace(f'<div style="padding:8px 14px 10px">{pk(59,48,10,8,False,0)}</div>',ppanel(288,48)).replace(gi("box","Two-point perspective",True),gi("box","Two-point perspective",False,"Perspective.dc.html"))
 assert gm2!=gm
-board('PaperSwitch','X6 · Paper, switched while drawing',1440,880,top(active='Guides')+desk(onsheet(150,28,1040)+toolbar()+lzoom()+gm2),inter=True,css=PKCSS,live={**PK0,'zl':'100%','zoom':'scale(1)',**zlive(1)},script=PSW%1)
+board('PaperSwitch','X6 · Paper, switched while drawing',1440,880,top(active='Guides')+dkpg(onsheet(96,40,960)+toolbar()+lzoom(),gm2),inter=True,css=PKCSS,live={**PK0,'zl':'92%','zoom':'scale(1)',**zlive(1)},script=(PSW%1).replace("v.zl = Z[s.z] + '%'","v.zl = Math.round(Z[s.z] * .92) + '%'"))
 board('PaperZoom','X7 · Zoomed in, paper scales with drawing',1440,880,top()+desk(onsheet(200,28,1040,oy='46%')+toolbar()+lzoom()),inter=True,live={**PK0,'zl':'200%','zoom':'scale(2)',**zlive(2)},script=PSW%2)
-_sw3=''.join(swatch(c,24,i==0,n) for i,(c,n) in enumerate((('#b4bcc6','Grey'),('#8fb0d6','Blue'),('#9cc3a5','Green'),('#e3a79b','Red'))))
-board('PaperPref','X8 · Preferences, paper',820,610,f'''<div role="dialog" aria-label="Preferences" class="c" style="height:100%"><div style="padding:14px 16px 14px 20px;border-bottom:1px solid var(--rule)">{hd("Preferences",g("x","Close",False,"Gallery.dc.html"),"h1")}</div><div style="display:flex;flex:1;min-height:0">{prefnav("Canvas")}<div style="flex:1;padding:22px 32px;box-sizing:border-box">
-<div class="cap" style="margin-bottom:10px">Paper for new canvases</div>{pk(133,96,16,16)}
-<div style="opacity:{{{{ dm }}}}"><div style="display:flex;gap:40px;margin-top:24px">{taper("Spacing","7.5 mm",38,270,kind="line")}{taper("Strength","45%",45,270,kind="line")}</div>
-<div class="r" style="margin-top:20px;gap:10px"><span class="t" style="flex:1">Line colour</span>{_sw3}{g("palette","Choose a colour")}</div>
-<div style="margin-top:14px">{sw("Scale with the canvas",True)}{sw("Snap to the lines",False)}{sw("Show in exports",False)}</div></div>
-<div style="border-top:1px solid var(--rule);margin-top:16px;padding-top:18px"><div class="cap" style="margin-bottom:10px">New canvas opens with</div>{chips("New canvas opens with",["Last one used","Squiggle","Blot","Other half","Nothing"],0)}</div>
-</div></div></div>''',inter=True,css=PKCSS,live={**PK0,'p0':'pk on','p1':'pk','dm':'.35'},script=PSET%0)
+LINES=(('#b4bcc6','Grey'),('#8fb0d6','Blue'),('#9cc3a5','Green'),('#e3a79b','Red'))
+def canvasbody(w,m='d'):
+    """m: d computer, t tablet, p phone. On a phone a slider sits under its name"""
+    lg=m!='d';ph=m=='p';gp=12 if ph else 16;t=(w-3*gp)//4 if ph else min(150,(w-3*gp)//4)
+    big=lambda s:s.replace('class="chip','style="height:44px;padding:0 16px" class="chip') if lg else s
+    sl_=lambda n,v,p:f'<div class="srow" style="display:block;padding:12px 0 2px"><div class="r" style="justify-content:space-between"><span class="sl">{n}</span><span class="cap">{v}</span></div>{taper(n,v,p,w,False,"line",lg=True)}</div>' if ph else setrow(n,f'<span class="cap" style="margin-right:8px">{v}</span>{taper(n,v,p,240,False,"line",lg=lg)}')
+    sq=lambda c,i,n:f'<span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center">{swatch(c,28,i==0,n)}</span>' if lg else swatch(c,24,i==0,n)
+    cols=''.join(sq(c,i,n) for i,(c,n) in enumerate(LINES))
+    return sgrp('Paper for new canvases',f'<div style="padding:8px 0 12px">{pk(t,round(t*(.86 if ph else .68)),16 if ph else 18,gp)}</div><div style="opacity:{{{{ dm }}}}">{sl_("Spacing","7.5 mm",38)}{sl_("Strength","45%",45)}'+setrow('Line colour',f'<span class="r" style="gap:{0 if lg else 10}px;margin-right:{-12 if lg else -6}px">{cols}{g("palette","Choose a colour")}</span>')+srsw('Scale with the canvas',True)+srsw('Snap to the lines',False)+srsw('Show in exports',False)+'</div>')+sgrp('New canvas opens with',f'<div style="padding-top:8px">{big(chips("New canvas opens with",["Last one used","Squiggle","Blot","Other half","Nothing"],0))}</div>')
+board('PaperPref','X8 · Settings, canvas',1440,880,setpage('Canvas','Canvas',f'<div style="{SW_}">{canvasbody(800)}</div>'),inter=True,css=PKCSS,live={**PK0,'p0':'pk on','p1':'pk','dm':'.35'},script=PSET%0)
 # tablet: panel opens from the top row
 trules=(sep+gm2.split(sep,1)[1].rsplit('</section>',1)[0]).replace('padding:6px 14px','padding:13px 14px')
-tboard('TabletPaper','R17 · Tablet, paper',tt(on='Guides')+tdesk(onsheet(110,41,1040)+tleft()+f'<section role="dialog" aria-label="Guides" class="pop" style="position:absolute;right:12px;top:8px;width:280px">{ppanel(280,56,True)}<div style="padding-bottom:6px">{trules}</div></section>'),css=PKCSS,live={**PK0,'zl':'100%','zoom':'scale(1)',**zlive(1)},script=PSW%1)
+tboard('TabletPaper','R17 · Tablet, paper',tt(on='Guides')+dkpg(onsheet(90,138,752)+tleft(),f'<section role="dialog" aria-label="Guides" class="pop" style="position:absolute;right:12px;top:8px;width:248px">{ppanel(328,56,True)}<div style="padding-bottom:6px">{trules}</div></section>',782,True,328),css=PKCSS,live={**PK0,'zl':'100%','zoom':'scale(1)',**zlive(1)},script=PSW%1)
 # phone
 board('PhonePaper','S19 · Phone, paper',390,844,ph.replace(g('ruler','Guides',False,'PhonePaper.dc.html'),g('ruler','Guides',True,'PhoneDraw.dc.html'))+pd.replace('<div style="position:absolute;left:-142px;top:20px',psheets(20)+'<div style="position:absolute;left:-142px;top:20px')+'</main>'+pabove('Guides',ppanel(390,72,True).replace('padding:14px 14px 12px','padding:16px 16px 12px').replace('width:85px','width:83px').replace('width="362"','width="358"').replace('width:362px','width:358px'))+pbar(),inter=True,css=PKCSS,live=PK0,script=PSET%1)
 
 # tablet: the More menu, same order as desktop
-tmm=mm.replace('padding:6px 14px','padding:13px 14px').replace('height:36px','height:44px').replace('width:248px','width:280px')
-tboard('TabletMore','R18 · Tablet, more menu',tt(on='More')+tdesk(base+tleft()+tmm))
+tmm=mm.replace('padding:6px 14px','padding:13px 14px').replace('height:36px','height:44px')
+tboard('TabletMore','R18 · Tablet, more menu',tt(on='More')+dkpg(sheet(90,138,752)+tleft(),tmm,782,True,328))

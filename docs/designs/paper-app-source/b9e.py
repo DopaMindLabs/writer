@@ -3,7 +3,7 @@ CKB='background:conic-gradient(#ececec 25%,#fff 0 50%,#ececec 0 75%,#fff 0) 0 0/
 def onrow(P,n,art,**k):
     a=lay(n,art,**k);assert a in P,n
     return P.replace(a,lay(n,art,on=True,**k))
-P3=LAYP.replace(g("ellipsis","Wash options",True),g("ellipsis","Wash options"))
+P3=LAYP.replace(g("ellipsis-vertical","Wash options",True),g("ellipsis-vertical","Wash options"))
 P3=onrow(P3,"Ink","n-ink",ind=20);P3=onrow(P3,"Tint","n-wash",ind=20,clip=True)
 P3=P3.replace('</div></aside>','</div><span style="flex:1"></span><div class="r" style="gap:10px;padding:12px 16px;border-top:1px solid var(--rule)"><a class="sec" href="ExportLayers.dc.html" style="flex:1;padding:0 8px!important">Export</a><a class="pri" href="Elements.dc.html" style="flex:1.6;padding:0 8px!important">Save as element</a></div></aside>')
 savepop=f'''<section role="dialog" aria-label="Save as element" class="pop c" style="position:absolute;right:300px;top:150px;width:300px"><div style="padding:8px 8px 8px 16px;border-bottom:1px solid var(--rule)">{hd("Save as element",g("x","Close",False,"Layers.dc.html"))}</div><div class="c" style="padding:16px;gap:16px"><div style="border:1px solid var(--rule);{CKB}">{img("neuron-clear","width:264px;height:178px;margin:0 auto","The three chosen layers on a clear background")}</div>
@@ -15,7 +15,7 @@ COLL=[('All',18),('Cells',7),('Marks',5),('Lab',2),('Nature',4)]
 cchips=lambda on=0,n=True:f'<div role="group" aria-label="Collection" style="display:flex;gap:6px;flex-wrap:wrap">'+''.join(f'<button class="chip{" on" if i==on else ""}" aria-pressed="{"true" if i==on else "false"}">{a}{f"""<span style="margin-left:6px;opacity:.62">{k}</span>""" if n else ""}</button>' for i,(a,k) in enumerate(COLL))+'</div>'
 def egrid(w,cols,gap,on=None,items=EL):
     return f'<div style="display:grid;grid-template-columns:repeat({cols},{w}px);gap:{gap}px">'+''.join(f'<button aria-label="{n}" title="{n}" aria-pressed="{"true" if n==on else "false"}" style="outline:{"2px solid var(--ink)" if n==on else "1px solid var(--rule)"};background:#fff;padding:0;cursor:grab">{el(n,w)}</button>' for n in items)+'</div>'
-sfield=lambda h,t,fs=13:f'<div class="r" style="height:{h}px;gap:8px;padding:0 10px;border:1px solid var(--rule);color:var(--ink-3)">{ic("search",14 if h<40 else 18)}<input aria-label="{t}" placeholder="{t}" style="flex:1;min-width:0;font-size:{fs}px;color:var(--ink)"></div>'
+sfield=lambda h,t,fs=13:f'<div class="r" style="height:{h}px;gap:8px;border-bottom:1px solid var(--rule);color:var(--ink-3)">{ic("search",14 if h<40 else 18)}<input aria-label="{t}" placeholder="{t}" style="flex:1;min-width:0;font-size:{fs}px;color:var(--ink)"></div>'
 def epanel(w=288,lg=False):
     i=g("plus","New element from selection",False,"SaveElement.dc.html")+g("layout-grid","All elements",False,"ElementsLibrary.dc.html")+g("x","Close",False,"Main.dc.html")
     c=cchips(0,False)
@@ -59,7 +59,7 @@ def sstrip(h=158,faded=None,view='Flat',lg=False,w=104):
     left=f'{k}{VR}{v}'
     right=g("plus","New slice")+g("copy","Duplicate slice")+g("trash-2","Delete slice")+VR+(GH if view=="Flat" else "")+g("images","Import pictures as slices")
     return f'<section aria-label="Slices" class="{"lg" if lg else ""}" style="position:absolute;left:0;right:0;bottom:0;height:{h}px;background:var(--paper);border-top:1px solid var(--rule);box-sizing:border-box"><div class="r" style="height:{hh}px;padding:0 12px 0 16px;gap:2px">{left}<span style="flex:1"></span>{right}</div><div style="display:flex;justify-content:center;gap:12px;padding-top:4px">{c}</div></section>'
-sright=[('ruler','Guides','PaperSwitch.dc.html'),('sliders-horizontal','Adjust','Adjust.dc.html'),('layers','Layers','Layers.dc.html'),None,('expand','Full screen','FullScreen.dc.html'),('share','Export','StackExport.dc.html'),('ellipsis','More','MoreMenu.dc.html')]
+sright=[('ruler','Guides','PaperSwitch.dc.html'),('sliders-horizontal','Adjust','Adjust.dc.html'),('layers','Layers','Layers.dc.html'),None,('maximize-2','Full screen','FullScreen.dc.html'),('share','Export','StackExport.dc.html'),('ellipsis','More','MoreMenu.dc.html')]
 SFLAT=lambda x,y,w,extra='':f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{round(w*520/700)}px;background:#fff;outline:1px solid var(--rule)">{img("stack-flat","width:100%;height:100%","Slice five of a cell, with faint outlines of the slices above and below")}</div>'
 GH=g("layers-2","Show slices above and below",True)
 board('Stack','Z1 · Stack, draw one slice (later)',1440,880,top('Cell in slices',right=sright)+desk(SFLAT(322,24,796)+toolbar(colour='#a85c44',style='left:50%;transform:translateX(-50%);bottom:174px')+zoom('100%','right:16px;bottom:174px')+sstrip()),inter=True)

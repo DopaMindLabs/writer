@@ -2,7 +2,7 @@
 import math as _m
 PGCSS='.pg .t,.pg .chip{font-size:14px;line-height:20px}.pg input{font-size:16px!important}.pg [aria-haspopup=listbox]{font-size:14px!important}'
 def phead(t,right='',back='Main.dc.html'):
-    return f'<header class="r lg" style="height:52px;border-bottom:1px solid var(--rule);padding:0 16px 0 8px;box-sizing:border-box;background:var(--paper)">{g("chevron-left","Back",False,back)}<h1 class="ttl" style="font-size:17px;margin-left:4px">{t}</h1><span style="flex:1"></span><span class="r" style="gap:2px">{right}</span></header>'
+    return f'<header class="r lg" style="height:52px;border-bottom:1px solid var(--rule);padding:0 16px 0 8px;box-sizing:border-box;background:var(--paper)">{g("arrow-left","Back",False,back)}<h1 class="ttl" style="font-size:17px;margin-left:4px">{t}</h1><span style="flex:1"></span><span class="r" style="gap:2px">{right}</span></header>'
 def pside(label,rows,w=232):return f'<nav aria-label="{label}" class="pg" style="width:{w}px;flex-shrink:0;box-sizing:border-box;background:var(--paper-2);border-right:1px solid var(--rule);padding:8px 0">{rows}</nav>'
 def prow1(n,h,on,ht=48):return f'<a href="{h}" class="r t" {"aria-current=page " if on else ""}style="height:{ht}px;padding:0 20px;{SELG if on else ""}">{n}</a>'
 def tpage(path,title,head,side,body,w=1194,h=834,**k):
@@ -12,23 +12,11 @@ ROW='min-height:48px'
 tfield=lambda *a:field(*a).replace('height:28px','height:44px')
 col=lambda w,x,top=28:f'<div style="width:{w}px;margin:0 auto;padding-top:{top}px">{x}</div>'
 sw44=lambda c,on=False,label='':f'<span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center">{swatch(c,28,on,label)}</span>'
-# preferences
-TPREF=[('Canvas','TabletPref.dc.html'),('Buttons and menus','TabletButtons.dc.html'),('Pen and touch','TabletPen.dc.html'),('Shortcuts','#'),('Appearance','#'),('Storage','#'),('Backup','#')]
-tprefnav=lambda on,w=208:pside('Preferences',''.join(prow1(n,h,n==on) for n,h in TPREF),w)
-LINES=(('#b4bcc6','Grey'),('#8fb0d6','Blue'),('#9cc3a5','Green'),('#e3a79b','Red'))
-def paperbody(w,phone=False):
-    gp=12 if phone else 18;t=(w-3*gp)//4;hw=w if phone else (w-40)//2
-    sl_=[taper("Spacing","7.5 mm",38,hw,kind="line",lg=True),taper("Strength","45%",45,hw,kind="line",lg=True)]
-    return f'''<div class="cap" style="margin-bottom:10px">Paper for new canvases</div>{pk(t,round(t*(.86 if phone else .68)),16 if phone else 20,gp)}
-<div style="opacity:{{{{ dm }}}};margin-top:{18 if phone else 22}px">{('<div style="height:4px"></div>').join(sl_) if phone else f'<div style="display:flex;gap:40px">{"".join(sl_)}</div>'}
-<div class="r" style="{ROW};margin-top:4px"><span class="t" style="flex:1">Line colour</span>{"".join(sw44(c,i==0,n) for i,(c,n) in enumerate(LINES))}<span style="margin-right:-12px;display:flex">{g("palette","Choose a colour")}</span></div>
-{sw("Scale with the canvas",True,ROW)}{sw("Snap to the lines",False,ROW)}{sw("Show in exports",False,ROW)}</div>
-<div style="border-top:1px solid var(--rule);margin-top:12px;padding-top:18px"><div class="cap" style="margin-bottom:10px">New canvas opens with</div>{tch(chips("New canvas opens with",["Last one used","Squiggle","Blot","Other half","Nothing"],0))}</div>'''
+# settings
 PGRID=dict(css=PKCSS,live={**PK0,'p1':'pk','p2':'pk on'},script=PSET%2)
-tpage('TabletPref','R24 · Tablet, preferences',phead('Preferences'),tprefnav('Canvas'),col(720,paperbody(720)),**PGRID)
-def tge(n,v):return f'<div class="r" style="justify-content:space-between;height:52px;border-bottom:1px solid var(--rule-s)"><span class="t">{n}</span><div style="width:168px">{select(n,v,line=False)}</div></div>'
-penbody=sw("Draw with the pen only",True,ROW)+sw("Show brush outline",True,ROW)+'<div class="cap" style="margin:18px 0 4px">Gestures</div>'+tge("Two-finger tap","Undo")+tge("Three-finger tap","Redo")+tge("Touch and hold","Pick colour")+tge("Pen double tap","Eraser")+tge("Pen button","Quick menu")
-# buttons and menus: the picture shows the tablet, tools in one column at the left
+tset=lambda on,title,body,right='',w=1194,h=834:setpage(on,title,body,right,True,w,h)
+tboard('TabletPref','R24 · Tablet, settings, canvas',tset('Canvas','Canvas',f'<div style="padding:0 24px">{canvasbody(930,"t")}</div>'),css=PGCSS+PKCSS,**{k:v for k,v in PGRID.items() if k!='css'})
+# buttons: the picture shows the tablet, tools in one column at the left
 def tpreview(sel):
     q=sel=='Quick menu'
     s='<svg width="336" height="234" role="img" aria-label="Small picture of the drawing screen with each bar in its place" style="position:absolute;inset:0"><path d="M0 15.5H336" stroke="#e5e5e5"></path>'
@@ -39,10 +27,8 @@ def tpreview(sel):
     return f'<div style="position:relative;width:336px;height:234px;background:var(--desk);outline:1px solid var(--rule);overflow:hidden"><span style="position:absolute;left:0;top:0;width:100%;height:15px;background:#fff"></span><span style="position:absolute;left:32px;top:40px;width:272px;height:170px;background:#fff;outline:1px solid var(--rule)">{img("neuron-clear","width:252px;height:170px;margin:0 auto;opacity:.45")}</span>{s}</svg></div>'
 TBARS=[('Drawing tools','Left','TabletButtons.dc.html'),('Top bar','Top right','#'),('Colour strip','Hidden','#')]
 TMENUS=[('Quick menu','Pen button','TabletQuick.dc.html'),('Layer menu','Layers panel','TabletLayerMenu.dc.html'),('More menu','Top bar','#')]
-tpick=lambda items,sel:''.join(f'<a href="{h}" {"aria-current=true " if n==sel else ""}class="r t" style="height:44px;padding:0 12px;{SELW if n==sel else ""}"><span style="flex:1">{n}</span><span class="cap" style="font-weight:400">{p}</span></a>' for n,p,h in items)
 def tcolA(sel):
-    return f'''<div style="width:384px;flex-shrink:0;box-sizing:border-box;border-right:1px solid var(--rule);padding:16px 24px"><div class="r" style="margin-bottom:8px;gap:4px"><a href="TabletLayouts.dc.html" class="r t" style="flex:1;height:44px;box-sizing:border-box;border:1px solid var(--rule);padding:0 10px 0 12px;gap:8px"><span class="cap">Layout</span><span style="flex:1;color:var(--ink);font-weight:500">Standard</span>{ic("chevron-right",16)}</a><span style="margin-right:-12px;display:flex">{g("bookmark-plus","Save this layout")}</span></div><div style="margin-bottom:12px">{hand(1,True)}</div>{tpreview(sel)}
-<div class="cap" style="margin:16px 0 4px">Bars</div>{tpick(TBARS,sel)}<div class="cap" style="margin:12px 0 4px">Menus</div>{tpick(TMENUS,sel)}</div>'''
+    return f'''<div style="width:385px;flex-shrink:0;box-sizing:border-box;border-right:1px solid var(--rule);padding:4px 24px 0">{layrow(True)}{hand(1,True)}<div style="margin-top:12px">{tpreview(sel)}</div>{sgrp("Bars",pick(TBARS,sel,True))}{sgrp("Menus",pick(TMENUS,sel,True))}</div>'''
 thd=lambda t:f'<div class="r" style="height:44px"><h2 class="ttl" style="font-size:17px;flex:1">{t}</h2><span style="margin-right:-12px;display:flex">{RST}</span></div>'
 def tlrow(i,n,act):
     if i is None:return '<div class="r" style="height:14px"><span style="flex:1;height:1px;background:var(--rule)"></span></div>'
@@ -50,15 +36,13 @@ def tlrow(i,n,act):
     return f'<div class="r" style="height:44px;gap:10px"><button aria-label="Move {n}" title="Drag to move" style="display:flex;color:var(--ink-3);cursor:grab">{ic("grip-vertical",18)}</button><span style="display:flex;width:20px;justify-content:center;color:var(--ink)">{s}</span><span class="t" style="flex:1;color:var(--ink);white-space:nowrap">{n}</span><span style="margin-right:-12px;display:flex">{g("minus","Take "+n+" off") if act=="-" else g("plus","Add "+n)}</span></div>'
 tcols=lambda a,on,b,off:f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:10px"><div><div class="cap" style="padding-bottom:6px;border-bottom:1px solid var(--rule)">{a}</div>{"".join(tlrow(i,n,"-") for i,n in on)}</div><div><div class="cap" style="padding-bottom:6px;border-bottom:1px solid var(--rule)">{b}</div>{"".join(tlrow(i,n,"+") for i,n in off)}</div></div>'
 def tbuttons(path,title,sel,b):
-    tpage(path,title,phead('Preferences',rowbtn(ic("move",16)+'Arrange buttons','sec','','Arrange.dc.html')),tprefnav('Buttons and menus'),f'<div style="display:flex;height:100%">{tcolA(sel)}<div style="flex:1;min-width:0;padding:12px 32px 0 28px;box-sizing:border-box">{b}</div></div>')
-tbuttons('TabletButtons','R25 · Tablet, preferences, buttons','Drawing tools',f'''{thd("Drawing tools")}<div class="r" style="gap:32px;align-items:flex-end;margin-top:4px"><div style="flex:1">{lbl("Position",select("Position","Left, middle"))}</div>{lbl("Button size",tch(chips("Button size",["Small","Medium","Large"],2,"flex-wrap:nowrap")))}</div>
-<div style="margin-top:6px">{sw("Show names under buttons",False,"min-height:44px")}{sw("Hide while drawing",True,"min-height:44px")}</div>{tcols("On the bar",ON,"Not in use",OFF)}''')
-tdial=dial.replace('width:280px;height:280px','width:280px;height:280px')
+    tboard(path,title,tset('Buttons','Buttons',f'<div style="display:flex;height:782px">{tcolA(sel)}<div style="flex:1;min-width:0;padding:4px 24px 0;box-sizing:border-box">{b}</div></div>',rowbtn(ic("move",16)+'Arrange buttons','sec','','Arrange.dc.html')),css=PGCSS)
+tbuttons('TabletButtons','R25 · Tablet, settings, buttons','Drawing tools',f'''{thd("Drawing tools")}<div>{DTR("Left, middle",2,lambda *a:tch(chips(*a)))}</div>{tcols("On the bar",ON,"Not in use",OFF)}''')
 topts='<div role="radiogroup" aria-label="Button for this spot" style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px">'+''.join(f'<button role="radio" aria-checked="{"true" if on else "false"}" class="r t" style="gap:12px;height:44px;padding:0 12px;text-align:left;{SELW if on else ""}">{ic(i,20)}{n}</button>' for i,n,on in OPT)+'</div>'
-tbuttons('TabletQuick','R26 · Tablet, preferences, quick menu','Quick menu',f'''{thd("Quick menu")}<div class="r" style="gap:32px;align-items:flex-end;margin:4px 0 24px"><div style="flex:1">{lbl("Opens with",select("Opens with","Pen button"))}</div>{lbl("Spots",tch(chips("Spots",["4","6","8"],1)))}</div>{tdial}<div style="margin-top:24px">{topts}</div>''')
-tbuttons('TabletLayerMenu','R27 · Tablet, preferences, layer menu','Layer menu',f'{thd("Layer menu")}<div>{sw("Show icons",True,"min-height:44px")}</div>{tcols("In the menu",MON,"Not in use",MOFF)}')
-tpage('TabletPen','R28 · Tablet, preferences, pen and touch',phead('Preferences'),tprefnav('Pen and touch'),col(720,penbody,16))
-tpage('TabletPrefUpright','R29 · Tablet, preferences, upright',phead('Preferences'),tprefnav('Canvas'),col(562,paperbody(562)),834,1194,**PGRID)
+tbuttons('TabletQuick','R26 · Tablet, settings, quick menu','Quick menu',f'''{thd("Quick menu")}<div style="margin-bottom:24px">{srsel("Opens with","Pen button")}{setrow("Spots",tch(chips("Spots",["4","6","8"],1)))}</div>{dial}<div style="margin-top:24px">{topts}</div>''')
+tbuttons('TabletLayerMenu','R27 · Tablet, settings, layer menu','Layer menu',f'{thd("Layer menu")}<div>{srsw("Show icons",True)}</div>{tcols("In the menu",MON,"Not in use",MOFF)}')
+tboard('TabletPen','R28 · Tablet, settings, pen and touch',tset('Pen and touch','Pen and touch',f'<div style="padding:0 24px">{penbody()}</div>'),css=PGCSS)
+tboard('TabletPrefUpright','R29 · Tablet, settings, upright',setpage('Canvas','Canvas',f'<div style="padding:0 24px">{canvasbody(570,"t")}</div>','',True,834,1194),834,1194,css=PGCSS+PKCSS,**{k:v for k,v in PGRID.items() if k!='css'})
 # new canvas
 tpl_=''.join(f'<button class="r" aria-pressed="{"true" if n=="A4" else "false"}" style="width:100%;height:60px;gap:16px;padding:0 20px;text-align:left;{SELG if n=="A4" else "color:var(--ink-2)"}"><span style="width:40px;display:flex;justify-content:center"><span style="width:{w}px;height:{h}px;border:1px solid currentColor;box-sizing:border-box"></span></span><span style="flex:1;font-size:14px">{n}</span><span class="cap" style="font-weight:400">{d}</span></button>' for n,d,w,h in pres)+f'<button class="r t" style="gap:16px;height:60px;padding:0 20px;width:100%"><span style="width:40px;display:flex;justify-content:center">{ic("bookmark-plus",20)}</span>Save this size</button>'
 tpage('TabletNew','R30 · Tablet, new canvas, size',phead('New canvas',rowbtn('Create','pri','','TabletBlank.dc.html'),'Gallery.dc.html'),pside('Sizes',tpl_,320),col(640,f'''{tch(chips("Kind",["Drawing","Flipbook"],0))}
@@ -84,9 +68,9 @@ tpage('TabletLibrary','R33 · Tablet, palette library',phead('Palettes',g("searc
 # templates
 tpage('TabletTemplates','R34 · Tablet, templates',phead('Templates',rowbtn('Use four panels','pri','','TabletBlank.dc.html'),'TabletBlank.dc.html'),'',f'<div role="radiogroup" aria-label="Templates" style="padding:12px 64px 0"><div class="r" style="justify-content:space-between;margin-bottom:6px"><span class="cap">Ready-made</span><div style="width:230px">{sw("Leave lines out of exports",True,"min-height:44px")}</div></div>{g4("".join(tcell(k,n,k=="panels") for k,n in TPL)).replace("row-gap:8px","row-gap:14px")}<div class="cap" style="margin:18px 0 10px">Saved by you</div>{g4(tcell("two","Thesis, two panels")+tnew4)}</div>')
 # phone: the list first, then one page for each row
-PPREF=[('Canvas','PhonePrefPaper.dc.html'),('Arrange buttons','PhoneLayout.dc.html'),('Pen and touch','PhonePrefPen.dc.html'),('Appearance','#'),('Storage','#'),('Backup','#')]
+PPREF=[('Drawing',[('Canvas','PhonePrefPaper.dc.html'),('Arrange buttons','PhoneLayout.dc.html'),('Pen and touch','PhonePrefPen.dc.html')]),('App',[('Appearance','#')]),('Your work',[('Backups','#'),('Storage','#')])]
 def ppage(path,title,t,back,body,**k):
-    k['css']=PGCSS+k.get('css','');board(path,title,390,844,pt(t,g('chevron-left','Back',False,back))+f'<main class="pg lg" style="height:792px;overflow:hidden">{body}</main>',inter=True,**k)
-ppage('PhonePref','S23 · Phone, preferences','Preferences','PhoneMore.dc.html',''.join(f'<a href="{h}" class="r" style="height:52px;padding:0 16px;border-bottom:1px solid var(--rule-s);font-size:14px"><span style="flex:1">{n}</span><span style="display:flex;color:var(--ink-3)">{ic("chevron-right",16)}</span></a>' for n,h in PPREF))
-ppage('PhonePrefPaper','S24 · Phone, preferences, canvas','Canvas','PhonePref.dc.html',f'<div style="padding:16px 16px 0">{paperbody(358,True)}</div>',**PGRID)
-ppage('PhonePrefPen','S25 · Phone, preferences, pen and touch','Pen and touch','PhonePref.dc.html',f'<div style="padding:8px 16px 0">{penbody}</div>')
+    k['css']=PGCSS+k.get('css','');board(path,title,390,844,pt(t,g('arrow-left','Back',False,back))+f'<main class="pg lg" style="height:792px;overflow:hidden">{body}</main>',inter=True,**k)
+ppage('PhonePref','S23 · Phone, settings','Settings','PhoneMore.dc.html','<div style="padding:0 16px">'+''.join(sgrp(t,''.join(f'<a href="{h}" class="srow"><span class="sl">{n}</span><span style="display:flex;color:var(--ink-3)">{ic("chevron-right",18)}</span></a>' for n,h in xs)) for t,xs in PPREF)+'</div>')
+ppage('PhonePrefPaper','S24 · Phone, settings, canvas','Canvas','PhonePref.dc.html',f'<div style="padding:0 16px">{canvasbody(358,"p")}</div>',css=PKCSS,live=PGRID['live'],script=PGRID['script'])
+ppage('PhonePrefPen','S25 · Phone, settings, pen and touch','Pen and touch','PhonePref.dc.html',f'<div style="padding:0 16px">{penbody(136)}</div>')
