@@ -28,7 +28,7 @@ liveundo=lambda s:s.replace('aria-label="Undo"','aria-label="Undo" onClick="{{ u
 def halves(x,y,w,h):
     st=f'position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;max-width:none'
     two=lambda a,t:f'<img src="@@{a}@@" alt="{t}" style="{st};clip-path:inset(0 50% 0 0)"><img src="@@{a}@@" alt="" style="{st};clip-path:inset(0 0 0 50%);filter:grayscale(1);opacity:.13">'
-    return f'<div style="display:{{{{ h0 }}}}"><img src="@@moth-half@@" alt="A moth, left half painted, right half in dots" style="{st}"></div><div style="display:{{{{ h1 }}}}">{two("neuron-clear","A nerve cell, right half faint")}</div><div style="display:{{{{ h2 }}}}">{two("mandala","A round pattern, right half faint")}</div>'
+    return f'<div style="display:{{{{ h0 }}}}"><img src="@@butterfly-half@@" alt="A pink, blue and white butterfly, left half painted, right half in dots" style="{st}"></div><div style="display:{{{{ h1 }}}}">{two("neuron-clear","A nerve cell, right half faint")}</div><div style="display:{{{{ h2 }}}}">{two("mandala","A round pattern, right half faint")}</div>'
 HALF=lambda w,h:"state = { h: 0, go: false };"+DRAW%(w,h)+"""
   renderVals() {
     const s = this.state, b = (v) => (v ? 'block' : 'none');
@@ -45,8 +45,8 @@ def firstopen(w,h,pic,ty,fs,bar_,head_,lg):
 <div class="r {c}" style="position:absolute;left:0;right:0;top:{ty}px;justify-content:center;gap:10px;pointer-events:none"><h1 class="ttl" style="font-size:{fs}px;line-height:{fs+8}px">Draw the other half</h1><span style="pointer-events:auto;display:flex">{shuf()}</span></div>
 <div class="r" style="position:absolute;left:0;right:0;top:{ty+fs+28}px;justify-content:center;gap:10px;pointer-events:none"><span class="r" style="gap:10px;pointer-events:auto">{alts}</span></div></div>
 <div style="display:{{{{ after }}}}"><div style="position:absolute;left:0;right:0;top:0">{head_}</div>{bar_}</div></main>"""
-board('FirstOpen','X1 · First open, draw straight away',1440,880,firstopen(1440,880,(240,20,960,646),686,40,liveundo(toolbar(colour='#161616')+zoom('100%')),top('Moth'),False),inter=True,live=HV0,script=HALF(1440,880))
-tboard('TabletFirst','R16 · Tablet, first open',firstopen(1194,834,(157,22,880,592),640,36,liveundo(tleft(colour='#161616',y=170)),tt('Moth'),True),live=HV0,script=HALF(1194,834))
+board('FirstOpen','X1 · First open, draw straight away',1440,880,firstopen(1440,880,(240,20,960,646),686,40,liveundo(toolbar(colour='#161616')+zoom('100%')),top('Untitled'),False),inter=True,live=HV0,script=HALF(1440,880))
+tboard('TabletFirst','R16 · Tablet, first open',firstopen(1194,834,(157,22,880,592),640,36,liveundo(tleft(colour='#161616',y=170)),tt('Untitled'),True),live=HV0,script=HALF(1194,834))
 # blank canvas: starters under the paper, gone at the first stroke
 def tpl(k,w=240,h=150):
     L='stroke="#b8b8b8" stroke-width="1"';o=''
@@ -64,7 +64,7 @@ sqv=lambda hole=True,box='0 0 1040 700',st='width:100%;height:100%':f'<svg viewB
 ring4=''.join(f'<circle cx="{16+20*(i%4)}" cy="{20+20*(i//4)}" r="8" fill="none" stroke="#9a9a9a" stroke-dasharray="1.5 2.5"></circle>' for i in range(8))
 def starters(cls='',w=92,h=60,few=False):
     pic=lambda x:f'<span class="th" style="height:{h}px">{x}</span>'
-    I=[('Blank','blank',pic('')),('Squiggle','squiggle',pic(sqv(False,'150 90 740 600'))),('Blot','blot',pic(img('blot','width:100%;height:100%;object-fit:cover'))),('Other half','half',pic(img('moth-half','width:100%;height:100%;object-fit:cover')))]
+    I=[('Blank','blank',pic('')),('Squiggle','squiggle',pic(sqv(False,'150 90 740 600'))),('Blot','blot',pic(img('blot','width:100%;height:100%;object-fit:cover'))),('Other half','half',pic(img('butterfly-half','width:100%;height:100%;object-fit:cover')))]
     L=[('Circles','WarmUp.dc.html',pic(f'<svg viewBox="0 0 92 60" style="display:block;width:100%;height:100%" aria-hidden="true">{ring4}</svg>')),('Picture','AddPicture.dc.html',pic(img('micro','width:100%;height:100%;object-fit:cover'))),('Template','Templates.dc.html',pic(tpl('panels').replace('width="240" height="150"','width="100%" height="100%"')))]
     a=''.join(f'<button class="{{{{ k_{k} }}}}" onClick="{{{{ pick_{k} }}}}" style="width:{w}px">{p}<span class="cap">{n}</span></button>' for n,k,p in I)
     b=''.join(f'<a class="st" href="{l}" style="width:{w}px">{p}<span class="cap">{n}</span></a>' for n,l,p in L)
@@ -72,7 +72,7 @@ def starters(cls='',w=92,h=60,few=False):
 STCSS='.st{display:block;text-align:left;flex-shrink:0}.st .th{display:block;overflow:hidden;background:#fff;outline:1px solid var(--rule);margin-bottom:6px}.st.on .th{outline:2px solid var(--ink)}.st.on .cap{color:var(--ink);font-weight:500}'
 def onpaper(box='0 0 1040 700',mw='100%'):
     f='position:absolute;inset:0'
-    return f'<div style="{f};display:{{{{ s_squiggle }}}}">{sqv(True,box)}</div><div style="{f};display:{{{{ s_blot }}}}"><img src="@@blot@@" alt="A blot of colour" style="display:block;width:100%;height:100%;object-fit:cover;transform:{{{{ turn }}}}"></div><div style="{f};display:{{{{ s_half }}}}"><img src="@@moth-half@@" alt="A moth, left half painted" style="display:block;width:100%;height:100%;object-fit:contain"></div>'
+    return f'<div style="{f};display:{{{{ s_squiggle }}}}">{sqv(True,box)}</div><div style="{f};display:{{{{ s_blot }}}}"><img src="@@blot@@" alt="A blot of colour" style="display:block;width:100%;height:100%;object-fit:cover;transform:{{{{ turn }}}}"></div><div style="{f};display:{{{{ s_half }}}}"><img src="@@butterfly-half@@" alt="A butterfly, left half painted" style="display:block;width:100%;height:100%;object-fit:contain"></div>'
 BLANK=lambda w,h:"state = { k: 'squiggle', i: 0, go: false };"+DRAW%(w,h)+"""
   renderVals() {
     const s = this.state, v = { setCv: this.setCv, down: this.down, move: this.move, up: this.up, undo: this.undo };
@@ -117,11 +117,11 @@ board('WarmUp','X4 · Warm up',1440,880,f'<main style="position:absolute;inset:0
 # phone
 def pfirst():
     row=lambda n,l:f'<a href="{l}" class="r" style="height:52px;padding:0 16px;font-size:14px;border-top:1px solid var(--rule);background:var(--paper)"><span style="flex:1">{n}</span><span style="display:flex;color:var(--ink-3)">{ic("chevron-right",18)}</span></a>'
-    return f"""<main style="position:absolute;inset:0;background:#fff;overflow:hidden">{halves(-90,92,570,383)}{pad(390,844)}
+    return f"""<main style="position:absolute;inset:0;background:#fff;overflow:hidden">{halves(2,140,386,260)}{pad(390,844)}
 <div style="display:{{{{ before }}}}"><div style="position:absolute;left:0;right:0;top:0">{pt("Paper","",g("import","Import")+g("settings","Settings",False,"PhonePref.dc.html"))}</div>
 <div class="r lg" style="position:absolute;left:16px;right:8px;top:520px;pointer-events:none"><h2 class="ttl" style="font-size:30px;line-height:38px;flex:1">Draw the other half</h2><span style="pointer-events:auto">{shuf()}</span></div>
 <nav aria-label="Other ways to start" style="position:absolute;left:0;right:0;bottom:24px">{row("Blank canvas","PhoneBlank.dc.html")}{row("Trace a picture","PhoneTrace.dc.html")}{row("Scan a sketch","PhoneScan.dc.html")}{row("See a sample","PhoneDraw.dc.html")}</nav></div>
-<div style="display:{{{{ after }}}}"><div style="position:absolute;left:0;right:0;top:0">{ph.replace("Pyramidal cell","Moth")}</div>{liveundo(pbar().replace("background:#a85c44","background:#161616"))}</div></main>"""
+<div style="display:{{{{ after }}}}"><div style="position:absolute;left:0;right:0;top:0">{ph.replace("Pyramidal cell","Untitled")}</div>{liveundo(pbar().replace("background:#a85c44","background:#161616"))}</div></main>"""
 board('PhoneFirst','S16 · Phone, first open',390,844,pfirst(),inter=True,live=HV0,script=HALF(390,844))
 _ps=starters(w=84,h=56).replace('WarmUp','PhoneBlank').replace('AddPicture','PhoneTrace').replace('Templates.dc.html','#')
 board('PhoneBlank','S17 · Phone, new canvas',390,844,ph.replace('Pyramidal cell','Untitled')+f'<main style="position:relative;height:720px;background:var(--desk);overflow:hidden">{empty(15,60,360,470,onpaper("210 80 610 700")+pad(360,470))}<div style="display:{{{{ before }}}}"><div class="r lg" style="position:absolute;left:0;right:0;bottom:0;height:112px;box-sizing:border-box;background:var(--paper);border-top:1px solid var(--rule)"><div style="flex:1;min-width:0;overflow:hidden;padding:4px 0 0 14px">{_ps}</div><span style="border-left:1px solid var(--rule);height:111px;display:flex;align-items:center;padding:0 2px">{shuf("Another one")}</span></div></div></main>'+liveundo(pbar().replace('background:#a85c44','background:#161616')),inter=True,css=STCSS,live=BV0,script=BLANK(360,470))

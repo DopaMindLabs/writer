@@ -10,4 +10,4 @@ The Python scripts that build the 128 boards in [`../paper-app/`](../paper-app/R
    `docs/designs/paper-app/`.
 
 - `core.py`: shared styles, icons and the board wrapper. `b1.py` to `b9h.py`: the boards.
-- `art.py`, `art2.py`, `art3.py`, `micro.py`: draw the pictures in `art/`.
+- `art.py`, `art2.py`, `art3.py`, `art4.py`, `micro.py`: draw the pictures in `art/`.
