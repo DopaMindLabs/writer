@@ -1,7 +1,8 @@
 # Paper app: design mockups
 
 Static design mockups for Paper, a standalone drawing app that Writer can also use as a
-plugin. They are designs only: nothing here is app code, and none of it is built yet.
+plugin. They are designs only: nothing here is app code. The app is built in
+[writer-paper](https://github.com/DopaMindLabs/writer-paper).
 
 Open [`index.html`](./index.html) in a browser to see every board on one page, or open a
 single file in [`boards/`](./boards/). The PNGs in [`previews/`](./previews/) show the same
@@ -15,6 +16,8 @@ original design, not in these copies.
 ## Decisions
 
 - One panel is open at a time, with at most two bars at the bottom of the screen.
+- Size and opacity are one button beside Colour. It opens a panel with a real stroke and two flat sliders.
+- The Minimal layout has four buttons and a page that fills the window. Hidden buttons sit at the top of the More menu.
 - Desktop and phone keep the tools at the bottom. Tablets keep them in one column on the left.
 - A Drawing hand setting mirrors any layout for left-handed use.
 - Every button, menu and bar can be moved, hidden or reordered, and layouts can be saved.
@@ -34,6 +37,7 @@ original design, not in these copies.
 | Board | Open | Picture | Size |
 |---|---|---|---|
 | A · Drawing | [HTML](./boards/a-drawing.html) | [PNG](./previews/a-drawing.png) | 1440 × 880 |
+| A2 · Size and opacity | [HTML](./boards/a2-size-and-opacity.html) | [PNG](./previews/a2-size-and-opacity.png) | 1440 × 880 |
 | I · Select and transform | [HTML](./boards/i-select-and-transform.html) | [PNG](./previews/i-select-and-transform.png) | 1440 × 880 |
 | K · Perspective and rulers | [HTML](./boards/k-perspective-and-rulers.html) | [PNG](./previews/k-perspective-and-rulers.png) | 1440 × 880 |
 | J · Symmetry | [HTML](./boards/j-symmetry.html) | [PNG](./previews/j-symmetry.png) | 1440 × 880 |
@@ -136,6 +140,7 @@ original design, not in these copies.
 | O6 · More menu | [HTML](./boards/o6-more-menu.html) | [PNG](./previews/o6-more-menu.png) | 1440 × 880 |
 | O7 · Layouts | [HTML](./boards/o7-layouts.html) | [PNG](./previews/o7-layouts.png) | 1080 × 816 |
 | O8 · Painting layout in use | [HTML](./boards/o8-painting-layout-in-use.html) | [PNG](./previews/o8-painting-layout-in-use.png) | 1440 × 880 |
+| O10 · Minimal layout in use | [HTML](./boards/o10-minimal-layout-in-use.html) | [PNG](./previews/o10-minimal-layout-in-use.png) | 1440 × 880 |
 | O9 · Left hand, sides swapped | [HTML](./boards/o9-left-hand-sides-swapped.html) | [PNG](./previews/o9-left-hand-sides-swapped.png) | 1440 × 880 |
 
 ### Tablet
@@ -160,6 +165,10 @@ original design, not in these copies.
 | R17 · Tablet, paper | [HTML](./boards/r17-tablet-paper.html) | [PNG](./previews/r17-tablet-paper.png) | 1194 × 834 |
 | R18 · Tablet, more menu | [HTML](./boards/r18-tablet-more-menu.html) | [PNG](./previews/r18-tablet-more-menu.png) | 1194 × 834 |
 | R10 · Tablet, upright | [HTML](./boards/r10-tablet-upright.html) | [PNG](./previews/r10-tablet-upright.png) | 834 × 1194 |
+| R19 · Tablet, size and opacity | [HTML](./boards/r19-tablet-size-and-opacity.html) | [PNG](./previews/r19-tablet-size-and-opacity.png) | 1194 × 834 |
+| R20 · Tablet, Minimal layout | [HTML](./boards/r20-tablet-minimal-layout.html) | [PNG](./previews/r20-tablet-minimal-layout.png) | 1194 × 834 |
+| R21 · Tablet, Minimal, pen pressed again | [HTML](./boards/r21-tablet-minimal-pen-pressed-again.html) | [PNG](./previews/r21-tablet-minimal-pen-pressed-again.png) | 1194 × 834 |
+| R22 · Tablet, Minimal, More menu | [HTML](./boards/r22-tablet-minimal-more-menu.html) | [PNG](./previews/r22-tablet-minimal-more-menu.png) | 1194 × 834 |
 
 ### Phone
 
@@ -184,5 +193,7 @@ original design, not in these copies.
 | S17 · Phone, new canvas | [HTML](./boards/s17-phone-new-canvas.html) | [PNG](./previews/s17-phone-new-canvas.png) | 390 × 844 |
 | S18 · Phone, elements | [HTML](./boards/s18-phone-elements.html) | [PNG](./previews/s18-phone-elements.png) | 390 × 844 |
 | S19 · Phone, paper | [HTML](./boards/s19-phone-paper.html) | [PNG](./previews/s19-phone-paper.png) | 390 × 844 |
+| S20 · Phone, size and opacity | [HTML](./boards/s20-phone-size-and-opacity.html) | [PNG](./previews/s20-phone-size-and-opacity.png) | 390 × 844 |
+| S21 · Phone, Minimal layout | [HTML](./boards/s21-phone-minimal-layout.html) | [PNG](./previews/s21-phone-minimal-layout.png) | 390 × 844 |
 
 The sample drawings, the microscope picture and the sliced cell are invented, not real data.

@@ -15,8 +15,8 @@ def ppanel(w,th,lg=False):
     return f'<div style="padding:{"14px 14px 12px" if lg else "10px 14px 12px"}">{pk(t,th,13 if lg else 10,8)}<div style="display:{{{{ dl }}}}"><div style="margin-top:14px">{taper("Spacing","7.5 mm",38,w-28,kind="line")}</div><div style="margin:8px 0 6px">{taper("Strength","45%",45,w-28,kind="line")}</div>{sw("Scale with the canvas",True,"min-height:44px" if lg else "")}</div></div>'
 gm2=gm.replace(f'<div style="padding:8px 14px 10px">{pk(43,40,10,8,False,0)}</div>',ppanel(224,40)).replace(gi("box","Two-point perspective",True),gi("box","Two-point perspective",False,"Perspective.dc.html"))
 assert gm2!=gm
-board('PaperSwitch','X6 · Paper, switched while drawing',1440,880,top(active='Guides')+desk(onsheet(150,28,1040)+vside()+toolbar()+lzoom()+gm2),inter=True,css=PKCSS,live={**PK0,'zl':'100%','zoom':'scale(1)',**zlive(1)},script=PSW%1)
-board('PaperZoom','X7 · Zoomed in, paper scales with drawing',1440,880,top()+desk(onsheet(200,28,1040,oy='46%')+vside()+toolbar()+lzoom()),inter=True,live={**PK0,'zl':'200%','zoom':'scale(2)',**zlive(2)},script=PSW%2)
+board('PaperSwitch','X6 · Paper, switched while drawing',1440,880,top(active='Guides')+desk(onsheet(150,28,1040)+toolbar()+lzoom()+gm2),inter=True,css=PKCSS,live={**PK0,'zl':'100%','zoom':'scale(1)',**zlive(1)},script=PSW%1)
+board('PaperZoom','X7 · Zoomed in, paper scales with drawing',1440,880,top()+desk(onsheet(200,28,1040,oy='46%')+toolbar()+lzoom()),inter=True,live={**PK0,'zl':'200%','zoom':'scale(2)',**zlive(2)},script=PSW%2)
 _sw3=''.join(swatch(c,24,i==0,n) for i,(c,n) in enumerate((('#b4bcc6','Grey'),('#8fb0d6','Blue'),('#9cc3a5','Green'),('#e3a79b','Red'))))
 board('PaperPref','X8 · Preferences, paper',820,610,f'''<div role="dialog" aria-label="Preferences" class="c" style="height:100%"><div style="padding:14px 16px 14px 20px;border-bottom:1px solid var(--rule)">{hd("Preferences",g("x","Close",False,"Gallery.dc.html"),"h1")}</div><div style="display:flex;flex:1;min-height:0">{prefnav("Canvas")}<div style="flex:1;padding:22px 32px;box-sizing:border-box">
 <div class="cap" style="margin-bottom:10px">Paper for new canvases</div>{pk(133,96,16,16)}

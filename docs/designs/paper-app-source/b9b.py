@@ -42,9 +42,9 @@ def handset(k=1.0,w=4):
     n=note(796*k,276*k,'dense here',fs)+note(270*k,250*k,'measure this',fs,-4)+note(850*k,152*k,'second cell?',fs,-3)
     return m,n
 M,N=handset()
-board('AnnotateHand','T4 · Annotate by hand',1440,880,top('Cortex slide')+desk(paper(img('micro','width:1040px;height:700px',ALT)+byhand(1040,700,M,N,(40,656,140,'20 µm'),16))+vside(size=22)+obar('Annotate',annobar('Freehand'))+toolbar('Annotate',RED,tools=PT)+zoom('100%')),inter=True)
+board('AnnotateHand','T4 · Annotate by hand',1440,880,top('Cortex slide')+desk(paper(img('micro','width:1040px;height:700px',ALT)+byhand(1040,700,M,N,(40,656,140,'20 µm'),16))+obar('Annotate',annobar('Freehand'))+toolbar('Annotate',RED,tools=PT,size=22)+zoom('100%')),inter=True)
 M,N=handset(S_)
 tboard('TabletAnnotateHand','R11 · Tablet, annotate by hand',tt('Cortex slide')+tdesk(tpaper(img('micro','width:980px;height:660px',ALT)+byhand(980,660,M,N,(*sc(40,656),132,'20 µm'),16))+tob('Annotate',annobar('Freehand'))+tleft('Annotate',RED,PT,22)))
 pm=loop(301,305,50,42,-.1,3,3.4)+ink([(312,206),(314,222),(311,238),(306,254)],3.4,5)+head(306,254,1.85,13,3.4,6)+ink([(162,108),(150,110),(149,124),(150,160),(149,196),(151,208),(163,211)],3.4,8)
 pn=note(243,172,'dense here',28)+note(54,142,'measure',28,-4)
-board('PhoneAnnotateHand','S14 · Phone, annotate by hand',390,844,ph2+fr(img('micro','position:absolute;'+PS,ALT)+byhand(360,470,pm,pn,(20,444,84,'20 µm'),14))+vside(size=22,top='44%',lg=True).replace('left:16px;top:44%','left:0;top:44%')+prow2('Annotate',g('signature','Freehand',True)+g('tag','Label',False,'PhoneAnnotate.dc.html')+g('move-up-right','Arrow')+num()+g('square','Box')+g('highlighter','Highlight')+g('ruler-dimension-line','Scale bar'))+pb2('Annotate').replace('background:#161616',f'background:{RED}'),inter=True)
+board('PhoneAnnotateHand','S14 · Phone, annotate by hand',390,844,ph2+fr(img('micro','position:absolute;'+PS,ALT)+byhand(360,470,pm,pn,(20,444,84,'20 µm'),14))+prow2('Annotate',g('signature','Freehand',True)+g('tag','Label',False,'PhoneAnnotate.dc.html')+g('move-up-right','Arrow')+num()+g('square','Box')+g('highlighter','Highlight')+g('ruler-dimension-line','Scale bar'))+pb2('Annotate').replace('background:#161616',f'background:{RED}'),inter=True)

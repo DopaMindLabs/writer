@@ -1,4 +1,4 @@
-canvas=lambda ex='',tb=None,z=True,side=True,art=None:top()+desk((art or sheet(200,28,1040))+(vside() if side else '')+(tb or toolbar())+(zoom('100%') if z else '')+ex)
+canvas=lambda ex='',tb=None,z=True,side=True,art=None:top()+desk((art or sheet(200,28,1040))+(tb or toolbar())+(zoom('100%') if z else '')+ex)
 PX='padding:16px;'
 def hd(t,r='',tag='h2'): return f'<div class="r" style="justify-content:space-between;height:28px"><{tag} class="ttl" style="font-size:17px">{t}</{tag}><span class="r">{r}</span></div>'
 # new canvas

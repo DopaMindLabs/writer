@@ -62,7 +62,7 @@ sboard('SearchClose','W5 · Search, misspelt',srch('jelifish',[('Everything',2),
 def mrow(i,t,q,where,on=False,href='#',pin=''):return f'<div class="r" style="{"background:var(--rule-s);" if on else ""}padding-right:8px"><a href="{href}" class="r t"{" aria-current=true" if on else ""} style="flex:1;gap:10px;padding:8px 6px 8px 14px"><span style="display:flex">{ic(i,14)}</span><span style="flex:1">{hl(t,q)}</span><span class="cap">{where}</span></a>{pin}</div>'
 q='flip'
 w4=f'<section role="dialog" aria-label="More" class="pop" style="position:absolute;right:12px;top:8px;width:296px;padding:0 0 6px"><div class="r" style="height:40px;padding:0 6px 0 14px;gap:10px;border-bottom:1px solid var(--rule);margin-bottom:6px;color:var(--ink-3)">{ic("search",14)}<input aria-label="Search tools" value="flip" style="flex:1;min-width:0;font-size:13px;color:var(--ink)">{g("x","Clear search",False,"MoreMenu.dc.html")}</div>'+mrow('flip-vertical-2','Flip view',q,'',True,pin=g('pin','Add Flip view to a bar',False,'ToolLayout.dc.html'))+mrow('flip-vertical-2','Flip across',q,'Layers')+mrow('flip-horizontal-2','Flip down',q,'Layers')+mrow('film','New flipbook',q,'Gallery',href='Flipbook.dc.html')+'</section>'
-board('SearchTools','W4 · Find a tool, inside the More menu',1440,880,top(active='More')+desk(sheet(200,28,1040)+vside()+toolbar()+zoom('100%')+w4),inter=True)
+board('SearchTools','W4 · Find a tool, inside the More menu',1440,880,top(active='More')+desk(sheet(200,28,1040)+toolbar()+zoom('100%')+w4),inter=True)
 # tablet
 q='cell'
 tg=lambda x:x

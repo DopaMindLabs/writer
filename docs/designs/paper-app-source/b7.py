@@ -7,9 +7,9 @@ ALT='Microscope picture of a nerve cell'
 def traced(st):
     return img('micro',f'position:absolute;{st};opacity:.36',ALT+', faded')+img('n-ink',f'position:absolute;{st};{CLIP}','Pen lines traced over part of the cell')
 cur=lambda x,y,r=9:f'<span aria-hidden="true" style="position:absolute;left:{x-r}px;top:{y-r}px;width:{2*r}px;height:{2*r}px;border-radius:50%;border:1px solid #111;box-sizing:border-box;background:rgb(255 255 255/.35)"></span>'
-trace_o=lambda w=110:g('eye','Hide the picture')+sl('Picture strength','36%',36,w)+VR+g('lock','Lock the picture',True)+g('contrast','Black and white')+g('move','Move or turn the picture')
+trace_o=lambda w=110,lg=False:g('eye','Hide the picture')+sl('Picture strength','36%',36,w,lg)+VR+g('lock','Lock the picture',True)+g('contrast','Black and white')+g('move','Move or turn the picture')
 paper=lambda inner:f'<div style="position:absolute;left:200px;top:28px;width:1040px;height:700px;background:#fff;outline:1px solid var(--rule);overflow:hidden">{inner}</div>'
-board('Trace','T2 · Trace over a picture',1440,880,top('Cortex slide')+desk(paper(traced('left:0;top:0;width:1040px;height:700px')+cur(576,431))+vside(size=22)+obar('Picture',trace_o())+toolbar('Brush','#161616',tools=PT)+zoom('100%')),inter=True)
+board('Trace','T2 · Trace over a picture',1440,880,top('Cortex slide')+desk(paper(traced('left:0;top:0;width:1040px;height:700px')+cur(576,431))+obar('Picture',trace_o())+toolbar('Brush','#161616',tools=PT,size=22)+zoom('100%')),inter=True)
 # annotate
 num=lambda s=28:f'<button class="g" aria-label="Number" title="Number"><span style="width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box;font-size:10px;line-height:13px;font-weight:600;text-align:center">1</span></button>'
 def annobar(on='Label',hand='AnnotateHand.dc.html',lab_='Annotate.dc.html'):return g('signature','Freehand',on=='Freehand',None if on=='Freehand' else hand)+g('tag','Label',on=='Label',None if on=='Label' else lab_)+g('move-up-right','Arrow')+num()+VR+g('square','Box')+g('highlighter','Highlight')+g('ruler-dimension-line','Scale bar')+VR+g('eye','Hide annotations')
@@ -29,7 +29,7 @@ def annotated(w,h,labs,nums,box,bar,fs,nr=11):
     s+=''.join(f'<span style="position:absolute;left:{a-nr}px;top:{b-nr}px;width:{2*nr}px;height:{2*nr}px;border-radius:50%;background:#111;color:#fff;font-size:12px;font-weight:600;line-height:{2*nr}px;text-align:center">{i+1}</span>' for i,(a,b) in enumerate(nums))
     return s+''.join(b for _,b in L)
 AL=[((752,84,'Apical tuft',612,112),{}),((752,300,'Cell body',540,412),{'sel':True}),((800,440,'Basal dendrites',768,440),{}),((600,652,'Axon',516,612),{}),((300,262,'Apical dendrite',514,300),{'left':True})]
-board('Annotate','T3 · Annotate a picture',1440,880,top('Cortex slide')+desk(paper(img('micro','width:1040px;height:700px',ALT)+annotated(1040,700,AL,[(108,474),(150,112),(1010,300),(868,672)],(632,396,136,116),(40,656,140,'20 µm'),16))+obar('Annotate',anno_o)+toolbar('Annotate','#111',tools=PT)+zoom('100%')),inter=True)
+board('Annotate','T3 · Annotate a picture',1440,880,top('Cortex slide')+desk(paper(img('micro','width:1040px;height:700px',ALT)+annotated(1040,700,AL,[(108,474),(150,112),(1010,300),(868,672)],(632,396,136,116),(40,656,140,'20 µm'),16))+obar('Annotate',anno_o)+toolbar('Annotate','#111',tools=PT,size=22)+zoom('100%')),inter=True)
 # add a picture
 SRC=[('folder-open','Files'),('images','Photos'),('camera','Camera'),('scan-line','Scan a sketch'),('clipboard','Clipboard'),('brush','Another canvas')]
 srcn=''.join(f'<button class="r t" {"aria-current=true " if n=="Files" else ""}style="width:100%;height:36px;padding:0 20px;gap:10px;text-align:left;{"background:var(--paper);color:var(--ink);font-weight:500;box-shadow:inset 1px 0 var(--ink)" if n=="Files" else ""}">{ic(i,16)}{n}</button>' for i,n in SRC)
@@ -42,9 +42,9 @@ board('AddPicture','T1 · Add a picture',820,640,f'''<div role="dialog" aria-lab
 # phone
 fr=lambda inner:f'<main style="position:relative;height:720px;background:var(--desk);overflow:hidden"><div style="position:absolute;left:15px;top:80px;width:360px;height:470px;background:#fff;outline:1px solid var(--rule);overflow:hidden">{inner}</div>'
 prow2=lambda n,o:f'<div role="group" aria-label="{n} options" class="r lg" style="position:absolute;left:0;right:0;bottom:0;height:52px;padding:0 10px;box-sizing:border-box;background:var(--paper);border-top:1px solid var(--rule);justify-content:space-between">{o}</div></main>'
-pb2=lambda on:pbar('Brush' if on=='Brush' else '').replace(g("pencil-ruler","More tools"),g(AN[0],'Annotate',on=='Annotate',('Phone' if on=='Brush' else '')+'Annotate.dc.html' if on=='Brush' else None)).replace('background:#a85c44','background:#161616')
-ph2=pt('Cortex slide',g('chevron-left','Gallery',False,'PhoneGallery.dc.html'),g('image-plus','Add picture')+g('ellipsis','More',False,'PhoneMore.dc.html'))
+pb2=lambda on:pbar('Brush' if on=='Brush' else '',22).replace(g("pencil-ruler","More tools"),g(AN[0],'Annotate',on=='Annotate',('Phone' if on=='Brush' else '')+'Annotate.dc.html' if on=='Brush' else None)).replace('background:#a85c44','background:#161616')
+ph2=pt('Cortex slide',g('chevron-left','Gallery',False,'PhoneGallery.dc.html'),g('image-plus','Add picture')+g('layers','Layers')+g('ellipsis','More',False,'PhoneMore.dc.html'))
 PS='left:-168px;top:0;width:698px;height:470px;max-width:none'
-board('PhoneTrace','S9 · Phone, trace',390,844,ph2+fr(traced(PS)+cur(219,290,8))+vside(size=22,top='44%',lg=True).replace('left:16px;top:44%','left:0;top:44%')+prow2('Picture',g('eye','Hide the picture')+sl('Picture strength','36%',36,180)+g('contrast','Black and white')+g('lock','Lock the picture',True))+pb2('Brush'),inter=True)
+board('PhoneTrace','S9 · Phone, trace',390,844,ph2+fr(traced(PS)+cur(219,290,8))+prow2('Picture',g('eye','Hide the picture')+sl('Picture strength','36%',36,180,True)+g('contrast','Black and white')+g('lock','Lock the picture',True))+pb2('Brush'),inter=True)
 PLB=[((236,40,'Apical tuft',222,92),{}),((246,196,'Cell body',194,276),{'sel':True}),((214,440,'Axon',178,412),{})]
 board('PhoneAnnotate','S10 · Phone, annotate',390,844,ph2+fr(img('micro','position:absolute;'+PS,ALT)+annotated(360,470,PLB,[],(256,266,92,78),(20,444,84,'20 µm'),14))+prow2('Annotate',g('signature','Freehand',False,'PhoneAnnotateHand.dc.html')+g('tag','Label',True)+g('move-up-right','Arrow')+num()+g('square','Box')+g('highlighter','Highlight')+g('ruler-dimension-line','Scale bar'))+pb2('Annotate'),inter=True)

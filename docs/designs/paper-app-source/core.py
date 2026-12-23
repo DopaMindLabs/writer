@@ -48,19 +48,24 @@ def img(n,style='',alt=''): return f'<img src="@@{n}@@" alt="{alt}" style="displ
 def chips(label,opts,on=0,st=''):
     return f'<div role="group" aria-label="{label}" style="display:flex;gap:6px;flex-wrap:wrap;{st}">'+''.join(f'<button class="chip{" on" if i==on else ""}" aria-pressed="{"true" if i==on else "false"}">{o}</button>' for i,o in enumerate(opts))+'</div>'
 _n=[0]
-def taper(label,val,pct,w=264,show=True,kind='taper',fill='var(--ink)'):
+def taper(label,val,pct,w=264,show=True,kind='taper',fill='var(--ink)',lg=False):
     """thin-to-thick control SP approved; kind=line for neutral values"""
     x=w*pct/100
-    if kind=='taper':
+    if lg:
+        # touch: 44 px tall, wider handle
+        h=lambda q:1+9*q/w
+        s=f'<path d="M0 {22-h(0)}L{w} {22-h(w)}V{22+h(w)}L0 {22+h(0)}Z" fill="var(--rule)"></path><path d="M0 {22-h(0)}L{x:.0f} {22-h(x):.1f}V{22+h(x):.1f}L0 {22+h(0)}Z" fill="{fill}"></path>' if kind=='taper' else f'<rect x="0" y="21.5" width="{w}" height="1" fill="var(--ink-3)"></rect><rect x="0" y="20.5" width="{x:.0f}" height="3" fill="{fill}"></rect>'
+    elif kind=='taper':
         h=lambda q:1+8*q/w
         s=f'<path d="M0 {12-h(0)}L{w} {12-h(w)}V{12+h(w)}L0 {12+h(0)}Z" fill="var(--rule)"></path><path d="M0 {12-h(0)}L{x:.0f} {12-h(x):.1f}V{12+h(x):.1f}L0 {12+h(0)}Z" fill="{fill}"></path>'
     elif kind=='mid':
         a,b=sorted((w/2,x));s=f'<rect x="0" y="11.5" width="{w}" height="1" fill="var(--ink-3)"></rect><rect x="{w/2-.5}" y="7" width="1" height="10" fill="var(--ink-3)"></rect><rect x="{a:.0f}" y="10.5" width="{b-a:.0f}" height="3" fill="{fill}"></rect>'
     else:
         s=f'<rect x="0" y="11.5" width="{w}" height="1" fill="var(--ink-3)"></rect><rect x="0" y="10.5" width="{x:.0f}" height="3" fill="{fill}"></rect>'
-    hx=min(max(x-5,0),w-10)
-    t=f'<div class="r" style="justify-content:space-between;margin-bottom:4px"><span class="cap" style="color:var(--ink-2)">{label}</span><span class="cap">{val}</span></div>' if show else ''
-    return f'<div style="width:{w}px">{t}<div role="slider" tabindex="0" aria-label="{label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{pct}" aria-valuetext="{val}"><svg width="{w}" height="24" aria-hidden="true" style="display:block">{s}<rect x="{hx:.0f}.5" y="2.5" width="9" height="19" fill="var(--paper)" stroke="var(--ink)"></rect></svg></div></div>'
+    hx=min(max(x-(7 if lg else 5),0),w-(14 if lg else 10))
+    kn=f'<rect x="{hx:.0f}.5" y="7.5" width="13" height="29" fill="var(--paper)" stroke="var(--ink)"></rect>' if lg else f'<rect x="{hx:.0f}.5" y="2.5" width="9" height="19" fill="var(--paper)" stroke="var(--ink)"></rect>'
+    t=f'<div class="r" style="justify-content:space-between;margin-bottom:{0 if lg else 4}px"><span class="cap" style="color:var(--ink-2)">{label}</span><span class="cap" style="color:var(--ink)">{val}</span></div>' if show else ''
+    return f'<div style="width:{w}px">{t}<div role="slider" tabindex="0" aria-label="{label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{pct}" aria-valuetext="{val}"><svg width="{w}" height="{44 if lg else 24}" aria-hidden="true" style="display:block">{s}{kn}</svg></div></div>'
 def sw(label,on,st=''):
     k='left:13px;background:var(--paper)' if on else 'left:1px;background:var(--paper);box-shadow:0 0 0 1px var(--ink-3)'
     return f'<div class="r" style="justify-content:space-between;gap:12px;min-height:32px;{st}"><span class="t">{label}</span><button role="switch" aria-checked="{"true" if on else "false"}" aria-label="{label}" style="position:relative;width:28px;height:16px;border-radius:99px;border:1px solid var(--{"ink" if on else "ink-3"});background:var(--{"ink" if on else "paper"});flex-shrink:0"><span style="position:absolute;top:1px;width:12px;height:12px;border-radius:99px;{k}"></span></button></div>'
@@ -73,29 +78,25 @@ def field(label,val,w='100%',unit=''):
 def select(label,val,w='100%',line=True):
     return f'<button aria-haspopup="listbox" aria-label="{label}: {val}" class="r" style="width:{w};height:28px;{"border-bottom:1px solid var(--rule);" if line else ""}justify-content:space-between;font-size:13px">{val}{ic("chevron-down",14)}</button>'
 TOOLS=[('brush','Brush','Brushes.dc.html'),('eraser','Eraser',None),('lasso','Select','Selection.dc.html'),('shapes','Shapes','ToolOptions.dc.html'),('paint-bucket','Fill','ToolOptions.dc.html'),('type','Text','ToolOptions.dc.html')]
-def toolbar(active='Brush',colour='#a85c44',lg=False,style='left:50%;transform:translateX(-50%);bottom:16px',tools=None):
+def toolbar(active='Brush',colour='#a85c44',lg=False,style='left:50%;transform:translateX(-50%);bottom:16px',tools=None,size=46,pop=''):
     s=f'<div role="toolbar" aria-label="Drawing tools" class="bar{" lg" if lg else ""}" style="{style}">'
     s+=''.join(g(i,l,l==active,h) for i,l,h in(tools or TOOLS))+VR
     z=22 if lg else 16
-    s+=f'<a class="g{" on" if active=="Colour" else ""}" href="Colour.dc.html" aria-label="Colour" title="Colour"><span style="width:{z}px;height:{z}px;background:{colour};border:1px solid rgb(0 0 0/.15);box-sizing:border-box"></span></a>'+VR+g('undo-2','Undo')+g('redo-2','Redo')+'</div>'
+    s+=f'<a class="g{" on" if active=="Colour" else ""}" href="Colour.dc.html" aria-label="Colour" title="Colour"><span style="width:{z}px;height:{z}px;background:{colour};border:1px solid rgb(0 0 0/.15);box-sizing:border-box"></span></a>'+(f'<span style="position:relative;display:flex">{sizebtn(size,True,lg=lg)}{pop}</span>' if pop else sizebtn(size,lg=lg))+VR+g('undo-2','Undo')+g('redo-2','Redo')+'</div>'
     return s
 def zoom(p='85%',style='right:16px;bottom:16px'):
     return f'<div role="group" aria-label="Zoom" class="bar" style="{style}">{g("minus","Zoom out")}<button class="cap" aria-label="{p}, back to 100%" style="width:38px;height:28px;text-align:center">{p}</button>{g("plus","Zoom in")}{VR}{g("scan","Fit canvas")}</div>'
-def vside(size=46,op=80,h=56,top='50%',lg=False):
-    """compact size + opacity: a dot above each shows the current value"""
-    W=20 if lg else 16;c=W/2
-    def one(l,p,kind):
-        y=h*(1-p/100)
-        if kind:
-            w=lambda q:.5+3.5*q/h
-            dot=f'<circle cx="{c}" cy="7" r="{1+3.5*p/100:.1f}" fill="var(--ink)"></circle>'
-            bar=f'<path d="M{c-w(h)} 0H{c+w(h)}L{c+w(0)} {h}H{c-w(0)}Z" fill="var(--rule)"></path><path d="M{c-w(h-y):.1f} {y:.0f}H{c+w(h-y):.1f}L{c+w(0)} {h}H{c-w(0)}Z" fill="var(--ink)"></path>'
-        else:
-            ck=''.join(f'<rect x="{c-3+3*i}" y="{3*j}" width="3" height="3"></rect>' for j in range(h//3) for i in range(2) if (i+j)%2)
-            dot=f'<circle cx="{c}" cy="7" r="4" fill="var(--ink)" fill-opacity="{p/100}" stroke="var(--ink-3)" stroke-width=".75"></circle>'
-            bar=f'<g fill="var(--rule)">{ck}</g>'+f'<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ink)"></stop><stop offset="1" stop-color="var(--ink)" stop-opacity="0"></stop></linearGradient></defs><rect x="{c-3}" y="0" width="6" height="{h}" fill="url(#fade)"></rect>'
-        return f'<div role="slider" tabindex="0" aria-orientation="vertical" aria-label="{l}" title="{l}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{p}" style="width:{W}px;height:{h+20}px"><svg width="{W}" height="{h+20}" aria-hidden="true" style="display:block">{dot}<g transform="translate(0 20)">{bar}<rect x="{c-6.5}" y="{y-3:.0f}.5" width="13" height="5" fill="var(--paper)" stroke="var(--ink)"></rect></g></svg></div>'
-    return f'<div class="bar c" style="left:16px;top:{top};transform:translateY(-50%);padding:8px 2px;gap:8px">{one("Size",size,1)}<span style="width:10px;height:1px;background:var(--rule)"></span>{one("Opacity",op,0)}</div>'
+def szi(px=20,pct=46):
+    """a short stroke, as thick as the brush: the picture on the size button"""
+    return f'<svg width="{px}" height="{px}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="{1.5+7*pct/100:.1f}"><path d="M4 16C6 6 10 6 12 12S18 18 20 8"></path></svg>'
+def sizebtn(pct=46,on=False,href='SizePanel.dc.html',lg=False):
+    c='g on' if on else 'g'
+    return f'<a class="{c}" href="{href}" aria-label="Size and opacity" title="Size and opacity" aria-expanded="{"true" if on else "false"}" style="{"" if on else "color:var(--ink)"}">{szi(24 if lg else 18,pct)}</a>'
+def sizepanel(w=288,size='12 px',pct=46,op=80,colour='#a85c44',lg=False,head='',st='',px=12):
+    """real stroke on top, then two sliders with their values"""
+    p=16;iw=w-2*p-2;h=72 if lg else 60
+    pic=f'<svg width="{iw}" height="{h}" role="img" aria-label="Stroke at this size and opacity" style="display:block;margin-bottom:{4 if lg else 12}px"><path d="M{px/2+4:.0f} {h*.66:.0f}C{iw*.2:.0f} {h*.08:.0f} {iw*.34:.0f} {h*.08:.0f} {iw*.5:.0f} {h*.5:.0f}S{iw*.8:.0f} {h*.92:.0f} {iw-px/2-4:.0f} {h*.34:.0f}" fill="none" stroke="{colour}" stroke-opacity="{op/100}" stroke-width="{px}" stroke-linecap="round"></path></svg>'
+    return f'<section role="dialog" aria-label="Size and opacity" class="pop{" lg" if lg else ""}" style="width:{w}px;padding:{p}px;{st}">{head}{pic}{taper("Size",size,pct,iw,lg=lg)}<div style="height:{4 if lg else 12}px"></div>{taper("Opacity",f"{op}%",op,iw,kind="line",lg=lg)}</section>'
 def top(title='Pyramidal cell',active=None,right=None,back='Gallery.dc.html',saved=True):
     R=right or [('ruler','Guides','PaperSwitch.dc.html'),('sliders-horizontal','Adjust','Adjust.dc.html'),('layers','Layers','Layers.dc.html'),None,('expand','Full screen','FullScreen.dc.html'),('share','Export','Export.dc.html'),('ellipsis','More','MoreMenu.dc.html')]
     r=''.join(VR if x is None else g(x[0],x[1],x[1]==active,x[2]) for x in R)

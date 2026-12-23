@@ -1,14 +1,13 @@
 import json,re,os,shutil,html
 from PIL import Image
 S='/tmp/paper-app/';W=os.environ['WRITER']+'/docs/designs/';D=W+'paper-app/'
-shutil.rmtree(D,ignore_errors=True)
-for d in('boards','images','previews'):os.makedirs(D+d)
-C=json.load(open(S+'out/project/canvas.json'));B=C['boards'];O=C['order'];assert len(O)==len(B)==101
+for d in('boards','images','previews'):os.makedirs(D+d,exist_ok=True)
+C=json.load(open(S+'out/project/canvas.json'));B=C['boards'];O=C['order'];assert len(O)==len(B)==109
 slug={}
 for k in O:
     n=k[:-8];code,name=B[k]['title'].split(' · ',1)
     slug[n]=re.sub(r'[^a-z0-9]+','-',(code+' '+name).lower()).strip('-')
-assert len(set(slug.values()))==101
+assert len(set(slug.values()))==109
 FONT='<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Geist:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">'
 used=set()
 for n,s in slug.items():
@@ -40,7 +39,8 @@ pv=lambda n,a:f'![{a}](./previews/{slug[n]}.png)'
 open(D+'README.md','w').write(f'''# Paper app: design mockups
 
 Static design mockups for Paper, a standalone drawing app that Writer can also use as a
-plugin. They are designs only: nothing here is app code, and none of it is built yet.
+plugin. They are designs only: nothing here is app code. The app is built in
+[writer-paper](https://github.com/DopaMindLabs/writer-paper).
 
 Open [`index.html`](./index.html) in a browser to see every board on one page, or open a
 single file in [`boards/`](./boards/). The PNGs in [`previews/`](./previews/) show the same
@@ -54,6 +54,8 @@ original design, not in these copies.
 ## Decisions
 
 - One panel is open at a time, with at most two bars at the bottom of the screen.
+- Size and opacity are one button beside Colour. It opens a panel with a real stroke and two flat sliders.
+- The Minimal layout has four buttons and a page that fills the window. Hidden buttons sit at the top of the More menu.
 - Desktop and phone keep the tools at the bottom. Tablets keep them in one column on the left.
 - A Drawing hand setting mirrors any layout for left-handed use.
 - Every button, menu and bar can be moved, hidden or reordered, and layouts can be saved.

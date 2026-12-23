@@ -12,7 +12,7 @@ PKJS="for (let i = 0; i < 4; i++) { v['p' + i] = i === s.p ? 'pk on' : 'pk'; v['
 PSET="state = { p: %d };\n  renderVals() { const s = this.state, v = {}; "+PKJS+" return v; }"
 psheets=lambda s=26:''.join(f'<div style="position:absolute;inset:0;display:{{{{ s{i} }}}};{pcss(n,s)}"></div>' for i,n in enumerate(PAPERS))
 desk=lambda inner,h=836:f'<main style="position:relative;height:{h}px;background:var(--desk);overflow:hidden">{inner}</main>'
-board('Main','A · Drawing',1440,880,top()+desk(sheet(200,28,1040,alt='Ink and watercolour drawing of a nerve cell with handwritten labels')+vside()+toolbar()+zoom('100%')),inter=True)
+board('Main','A · Drawing',1440,880,top()+desk(sheet(200,28,1040,alt='Ink and watercolour drawing of a nerve cell with handwritten labels')+toolbar()+zoom('100%')),inter=True)
 tiles=[('neuron','Pyramidal cell','Today · 3000 × 2000'),('micro','Cortex slide','Yesterday · 3120 × 2100'),('street','Corner building','Yesterday · A4 landscape'),('jelly','Jellyfish','18 Dec · 3000 × 2000'),('mandala','Twelve-fold study','16 Dec · 2048 × 2048'),('bird','Bird in flight','14 Dec · 24 frames'),('stack-cut','Cell in slices','12 Dec · 9 slices'),('hills','Hills at dusk','11 Dec · 3840 × 2160'),('fern','Fern, field sketch','9 Dec · A5'),('mug','Mug, scanned','2 Dec · 2480 × 3508')]
 def tile(a,t,c,href='Main.dc.html'):
     if a=='bird':href='Flipbook.dc.html'

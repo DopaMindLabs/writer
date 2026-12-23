@@ -1,4 +1,4 @@
-dockmain=lambda panel,sheet_,ex='',act='Brush':f'<div style="display:flex;height:836px"><main style="position:relative;flex:1;background:var(--desk);overflow:hidden">{sheet_}{vside()}{toolbar(act)}{zoom("92%")}{ex}</main>{panel}</div>'
+dockmain=lambda panel,sheet_,ex='',act='Brush':f'<div style="display:flex;height:836px"><main style="position:relative;flex:1;background:var(--desk);overflow:hidden">{sheet_}{toolbar(act)}{zoom("92%")}{ex}</main>{panel}</div>'
 CK='background:conic-gradient(#ececec 25%,#fff 0 50%,#ececec 0 75%,#fff 0) 0 0/8px 8px'
 PENTH='<svg width="48" height="34" viewBox="0 0 48 34" aria-hidden="true" fill="none" stroke="#6f6f6f"><ellipse cx="24" cy="11" rx="12" ry="6"></ellipse><ellipse cx="24" cy="23" rx="13" ry="6"></ellipse><path d="M24 2V32"></path></svg>'
 def lay(n,art,on=False,vis=True,ind=0,extra='',grp=False,clip=False):
@@ -40,7 +40,7 @@ board('Selection','I · Select and transform',1440,880,top()+desk(sheet(200,28,1
 # symmetry
 ax='<svg style="position:absolute;left:0;top:0" width="1040" height="700" viewBox="0 0 1040 700" aria-hidden="true"><g stroke="#566a8c" stroke-width="1.4" stroke-dasharray="8 7">'+''.join(f'<path d="M{520+18*M.cos(M.radians(a)):.0f} {350+18*M.sin(M.radians(a)):.0f}L{520+345*M.cos(M.radians(a)):.0f} {350+345*M.sin(M.radians(a)):.0f}"></path>' for a in range(0,360,30))+'</g><circle cx="520" cy="350" r="17" fill="#fff" stroke="#566a8c" stroke-width="2.6"></circle><circle cx="520" cy="4" r="0"></circle></svg>'
 symb=g('flip-vertical-2','Mirror across')+g('flip-horizontal-2','Mirror down')+g('grid-2x2','Mirror both ways')+g('slash','Mirror at any angle')+g('asterisk','Radial',True)+VR+step('Sectors','12')+VR+g('lock-open','Lock centre and angle')+g('fold-horizontal','Stop strokes at the line')+g('eye','Hide guide')
-board('Symmetry','J · Symmetry',1440,880,top('Twelve-fold study','Guides')+desk(sheet(200,28,1040,"mandala",ax,lab=False,alt="Radial drawing with twelve sectors")+vside()+optbar(symb,l="Symmetry")+toolbar(colour="#855074")+zoom('100%')),inter=True)
+board('Symmetry','J · Symmetry',1440,880,top('Twelve-fold study','Guides')+desk(sheet(200,28,1040,"mandala",ax,lab=False,alt="Radial drawing with twelve sectors")+optbar(symb,l="Symmetry")+toolbar(colour="#855074")+zoom('100%')),inter=True)
 # perspective
 k=860/1040;sx,sy=190,60;vl=(sx-160*k,sy+350*k);vr=(sx+1200*k,sy+350*k)
 ray=''
@@ -54,7 +54,7 @@ def gi(i,n,on=False,href=None):
 gm=f'''<section role="dialog" aria-label="Guides" class="pop" style="position:absolute;right:12px;top:8px;width:224px;padding:6px 0"><div style="padding:8px 14px 10px">{pk(43,40,10,8,False,0)}</div>{sep}
 {gi("ruler","Straight ruler")}{gi("spline","Curved ruler")}{gi("line-squiggle","French curve")}{gi("ellipse","Ellipse")}{sep}{gi("square","One-point perspective")}{gi("box","Two-point perspective",True)}{gi("pyramid","Three-point perspective")}{gi("globe","Fisheye perspective")}{sep}{gi("asterisk","Symmetry",False,"Symmetry.dc.html")}</section>'''
 pb=g('magnet','Snap strokes to the grid',True)+g('lock-open','Lock vanishing points')+g('eye','Hide guide')+VR+f'<span style="display:flex;color:var(--ink-3);padding-left:6px">{ic("grid-3x3",16)}</span><span style="padding:0 14px 0 8px">{taper("Grid density","50%",50,88,False,"line")}</span><span style="display:flex;color:var(--ink-3)">{ic("blend",16)}</span><span style="padding:0 8px">{taper("Grid strength","42%",42,88,False,"line")}</span>'
-board('Perspective','K · Perspective and rulers',1440,880,top('Corner building','Guides')+desk(sheet(sx,sy,860,'street',lab=False,alt='Two-point perspective drawing of a corner building')+pg+vside()+optbar(pb,l='Perspective grid')+toolbar(colour='#566a8c')+gm+zoom('83%')),inter=True,css=PKCSS)
+board('Perspective','K · Perspective and rulers',1440,880,top('Corner building','Guides')+desk(sheet(sx,sy,860,'street',lab=False,alt='Two-point perspective drawing of a corner building')+pg+optbar(pb,l='Perspective grid')+toolbar(colour='#566a8c')+gm+zoom('83%')),inter=True,css=PKCSS)
 # flipbook
 pagekind=lambda on:chips('Pages',['Flipbook','Stack'],on,'flex-wrap:nowrap').replace('<button class="chip" aria-pressed="false">'+['Flipbook','Stack'][1-on]+'</button>',f'<a class="chip" href="{["Flipbook","Stack"][1-on]}.dc.html">{["Flipbook","Stack"][1-on]}</a>')
 fr=''
@@ -68,10 +68,10 @@ tl=f'''<section aria-label="Timeline" style="position:absolute;left:0;right:0;bo
 <div class="r" style="height:26px;border-top:1px solid var(--rule)"><span style="width:156px;flex-shrink:0"></span><div style="display:flex;gap:4px;overflow:hidden">{nums}</div></div>
 {row("Foreground",hold(17),36)}{row("Bird",fr,66)}{row("Background",hold(17),36)}
 <span aria-hidden="true" style="position:absolute;left:{156+2*76+36}px;top:70px;bottom:18px;width:1px;background:var(--ink);opacity:.35"></span></section>'''
-board('Flipbook','L · Flipbook',1440,880,top('Bird in flight')+desk(sheet(345,20,750,'bird-onion',lab=False,alt='Bird drawing with faint previous and next frames')+vside(top='280px')+toolbar(colour='#161616',style='left:50%;transform:translateX(-50%);bottom:248px')+zoom('72%','right:16px;bottom:248px')+tl),inter=True)
+board('Flipbook','L · Flipbook',1440,880,top('Bird in flight')+desk(sheet(345,20,750,'bird-onion',lab=False,alt='Bird drawing with faint previous and next frames')+toolbar(colour='#161616',style='left:50%;transform:translateX(-50%);bottom:248px')+zoom('72%','right:16px;bottom:248px')+tl),inter=True)
 # tool options
 swg=f'<button aria-label="Gradient" style="width:120px;height:20px;border:1px solid var(--rule);background:linear-gradient(to right,#566a8c,#e8e2d6 55%,#a85c44);position:relative;margin:0 6px">'+''.join(f'<span style="position:absolute;left:{p}%;top:-3px;width:8px;height:24px;margin-left:-4px;border:1px solid #111;background:#fff;box-sizing:border-box"></span>' for p in(0,55,100))+'</button>'
-sl=lambda l,v,p,wd=96:f'<span style="padding:0 8px">{taper(l,v,p,wd,False,"line")}</span>'
+sl=lambda l,v,p,wd=96,lg=False:f'<span style="padding:0 8px">{taper(l,v,p,wd,False,"line",lg=lg)}</span>'
 grp=[('Eraser',g('circle','Hard edge',True)+g('circle-dashed','Soft edge')+g('pen-line','Whole strokes')+VR+sl('Strength','100%',100)),
 ('Shapes',g('slash','Line')+g('square','Rectangle',True)+g('ellipse','Ellipse')+g('waypoints','Line by points')+VR+g('proportions','Keep square')+g('brush','Draw with current brush',True)+g('paint-bucket','Fill inside')),
 ('Fill',g('paint-bucket','Flat colour')+g('move-right','Straight gradient',True)+g('circle-dot','Round gradient')+g('lasso','Fill a drawn area')+VR+swg+g('layers','Look at all layers')),

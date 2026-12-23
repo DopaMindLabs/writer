@@ -1,6 +1,6 @@
 # Paper app boards: source
 
-The Python scripts that build the 101 boards in [`../paper-app/`](../paper-app/README.md).
+The Python scripts that build the 109 boards in [`../paper-app/`](../paper-app/README.md).
 
 1. `bash setup.sh` fetches the icon and font packages, builds every board into
    `/tmp/paper-app/out/project/` and checks them. It must end with `problems: 0`.
@@ -9,5 +9,5 @@ The Python scripts that build the 101 boards in [`../paper-app/`](../paper-app/R
    take the pictures, then `WRITER=<path to this repository> python3 repo.py` to replace
    `docs/designs/paper-app/`.
 
-- `core.py`: shared styles, icons and the board wrapper. `b1.py` to `b9f.py`: the boards.
+- `core.py`: shared styles, icons and the board wrapper. `b1.py` to `b9g.py`: the boards.
 - `art.py`, `art2.py`, `art3.py`, `micro.py`: draw the pictures in `art/`.
