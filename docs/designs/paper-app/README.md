@@ -30,6 +30,8 @@ original design, not in these copies.
   no other board offers it.
 - Saving is silent: no "Saved" on any board. One notice covers failures and Undo.
 - A window closes with its X and changes nothing. No Cancel, no Done.
+- On tablets and phones, Preferences and other large windows are full pages with a back arrow.
+- One icon has one meaning on every board.
 - Tidy shapes, which snaps a rough circle into a clean one, is kept and off by default.
 
 ## Boards
@@ -175,6 +177,17 @@ original design, not in these copies.
 | R21 · Tablet, Minimal, pen pressed again | [HTML](./boards/r21-tablet-minimal-pen-pressed-again.html) | [PNG](./previews/r21-tablet-minimal-pen-pressed-again.png) | 1194 × 834 |
 | R22 · Tablet, Minimal, More menu | [HTML](./boards/r22-tablet-minimal-more-menu.html) | [PNG](./previews/r22-tablet-minimal-more-menu.png) | 1194 × 834 |
 | R23 · Tablet, a change could not be saved | [HTML](./boards/r23-tablet-a-change-could-not-be-saved.html) | [PNG](./previews/r23-tablet-a-change-could-not-be-saved.png) | 1194 × 834 |
+| R24 · Tablet, preferences | [HTML](./boards/r24-tablet-preferences.html) | [PNG](./previews/r24-tablet-preferences.png) | 1194 × 834 |
+| R25 · Tablet, preferences, buttons | [HTML](./boards/r25-tablet-preferences-buttons.html) | [PNG](./previews/r25-tablet-preferences-buttons.png) | 1194 × 834 |
+| R26 · Tablet, preferences, quick menu | [HTML](./boards/r26-tablet-preferences-quick-menu.html) | [PNG](./previews/r26-tablet-preferences-quick-menu.png) | 1194 × 834 |
+| R27 · Tablet, preferences, layer menu | [HTML](./boards/r27-tablet-preferences-layer-menu.html) | [PNG](./previews/r27-tablet-preferences-layer-menu.png) | 1194 × 834 |
+| R28 · Tablet, preferences, pen and touch | [HTML](./boards/r28-tablet-preferences-pen-and-touch.html) | [PNG](./previews/r28-tablet-preferences-pen-and-touch.png) | 1194 × 834 |
+| R29 · Tablet, preferences, upright | [HTML](./boards/r29-tablet-preferences-upright.html) | [PNG](./previews/r29-tablet-preferences-upright.png) | 834 × 1194 |
+| R30 · Tablet, new canvas, size | [HTML](./boards/r30-tablet-new-canvas-size.html) | [PNG](./previews/r30-tablet-new-canvas-size.png) | 1194 × 834 |
+| R31 · Tablet, brush editor | [HTML](./boards/r31-tablet-brush-editor.html) | [PNG](./previews/r31-tablet-brush-editor.png) | 1194 × 834 |
+| R32 · Tablet, export | [HTML](./boards/r32-tablet-export.html) | [PNG](./previews/r32-tablet-export.png) | 1194 × 834 |
+| R33 · Tablet, palette library | [HTML](./boards/r33-tablet-palette-library.html) | [PNG](./previews/r33-tablet-palette-library.png) | 1194 × 834 |
+| R34 · Tablet, templates | [HTML](./boards/r34-tablet-templates.html) | [PNG](./previews/r34-tablet-templates.png) | 1194 × 834 |
 
 ### Phone
 
@@ -202,5 +215,8 @@ original design, not in these copies.
 | S20 · Phone, size and opacity | [HTML](./boards/s20-phone-size-and-opacity.html) | [PNG](./previews/s20-phone-size-and-opacity.png) | 390 × 844 |
 | S21 · Phone, Minimal layout | [HTML](./boards/s21-phone-minimal-layout.html) | [PNG](./previews/s21-phone-minimal-layout.png) | 390 × 844 |
 | S22 · Phone, a change could not be saved | [HTML](./boards/s22-phone-a-change-could-not-be-saved.html) | [PNG](./previews/s22-phone-a-change-could-not-be-saved.png) | 390 × 844 |
+| S23 · Phone, preferences | [HTML](./boards/s23-phone-preferences.html) | [PNG](./previews/s23-phone-preferences.png) | 390 × 844 |
+| S24 · Phone, preferences, canvas | [HTML](./boards/s24-phone-preferences-canvas.html) | [PNG](./previews/s24-phone-preferences-canvas.png) | 390 × 844 |
+| S25 · Phone, preferences, pen and touch | [HTML](./boards/s25-phone-preferences-pen-and-touch.html) | [PNG](./previews/s25-phone-preferences-pen-and-touch.png) | 390 × 844 |
 
 The sample drawings, the microscope picture and the sliced cell are invented, not real data.

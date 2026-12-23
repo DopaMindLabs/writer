@@ -55,6 +55,8 @@ def taper(label,val,pct,w=264,show=True,kind='taper',fill='var(--ink)',lg=False)
         # touch: 44 px tall, wider handle
         h=lambda q:1+9*q/w
         s=f'<path d="M0 {22-h(0)}L{w} {22-h(w)}V{22+h(w)}L0 {22+h(0)}Z" fill="var(--rule)"></path><path d="M0 {22-h(0)}L{x:.0f} {22-h(x):.1f}V{22+h(x):.1f}L0 {22+h(0)}Z" fill="{fill}"></path>' if kind=='taper' else f'<rect x="0" y="21.5" width="{w}" height="1" fill="var(--ink-3)"></rect><rect x="0" y="20.5" width="{x:.0f}" height="3" fill="{fill}"></rect>'
+        if kind=='mid':
+            a,b=sorted((w/2,x));s=f'<rect x="0" y="21.5" width="{w}" height="1" fill="var(--ink-3)"></rect><rect x="{w/2-.5}" y="15" width="1" height="14" fill="var(--ink-3)"></rect><rect x="{a:.0f}" y="20.5" width="{b-a:.0f}" height="3" fill="{fill}"></rect>'
     elif kind=='taper':
         h=lambda q:1+8*q/w
         s=f'<path d="M0 {12-h(0)}L{w} {12-h(w)}V{12+h(w)}L0 {12+h(0)}Z" fill="var(--rule)"></path><path d="M0 {12-h(0)}L{x:.0f} {12-h(x):.1f}V{12+h(x):.1f}L0 {12+h(0)}Z" fill="{fill}"></path>'

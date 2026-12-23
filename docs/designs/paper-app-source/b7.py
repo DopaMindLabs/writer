@@ -12,7 +12,7 @@ paper=lambda inner:f'<div style="position:absolute;left:200px;top:28px;width:104
 board('Trace','T2 · Trace over a picture',1440,880,top('Cortex slide')+desk(paper(traced('left:0;top:0;width:1040px;height:700px')+cur(576,431))+obar('Picture',trace_o())+toolbar('Brush','#161616',tools=PT,size=22)+zoom('100%')),inter=True)
 # annotate
 num=lambda s=28:f'<button class="g" aria-label="Number" title="Number"><span style="width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box;font-size:10px;line-height:13px;font-weight:600;text-align:center">1</span></button>'
-def annobar(on='Label',hand='AnnotateHand.dc.html',lab_='Annotate.dc.html'):return g('signature','Freehand',on=='Freehand',None if on=='Freehand' else hand)+g('tag','Label',on=='Label',None if on=='Label' else lab_)+g('move-up-right','Arrow')+num()+VR+g('square','Box')+g('highlighter','Highlight')+g('ruler-dimension-line','Scale bar')+VR+g('eye','Hide annotations')
+def annobar(on='Label',hand='AnnotateHand.dc.html',lab_='Annotate.dc.html'):return g('signature','Freehand',on=='Freehand',None if on=='Freehand' else hand)+g('case-sensitive','Label',on=='Label',None if on=='Label' else lab_)+g('move-up-right','Arrow')+num()+VR+g('square','Box')+g('highlighter','Highlight')+g('ruler-dimension-line','Scale bar')+VR+g('eye','Hide annotations')
 anno_o=annobar()
 def lab(x,y,t,ax,ay,fs=16,left=False,sel=False):
     """label at x,y (text start, or text end when left) with a line to ax,ay"""
@@ -47,4 +47,4 @@ ph2=pt('Cortex slide',g('chevron-left','Gallery',False,'PhoneGallery.dc.html'),g
 PS='left:-168px;top:0;width:698px;height:470px;max-width:none'
 board('PhoneTrace','S9 · Phone, trace',390,844,ph2+fr(traced(PS)+cur(219,290,8))+prow2('Picture',g('eye','Hide the picture')+sl('Picture strength','36%',36,150,True)+g('lock','Lock the picture',True)+g('contrast','Black and white')+g('move','Move or turn the picture'))+pb2('Brush'),inter=True)
 PLB=[((236,40,'Apical tuft',222,92),{}),((246,196,'Cell body',194,276),{'sel':True}),((214,440,'Axon',178,412),{})]
-board('PhoneAnnotate','S10 · Phone, annotate',390,844,ph2+fr(img('micro','position:absolute;'+PS,ALT)+annotated(360,470,PLB,[],(256,266,92,78),(20,444,84,'20 µm'),14))+prow2('Annotate',g('signature','Freehand',False,'PhoneAnnotateHand.dc.html')+g('tag','Label',True)+g('move-up-right','Arrow')+num()+g('square','Box')+g('highlighter','Highlight')+g('ruler-dimension-line','Scale bar')+g('eye','Hide annotations'))+pb2('Annotate'),inter=True)
+board('PhoneAnnotate','S10 · Phone, annotate',390,844,ph2+fr(img('micro','position:absolute;'+PS,ALT)+annotated(360,470,PLB,[],(256,266,92,78),(20,444,84,'20 µm'),14))+prow2('Annotate',g('signature','Freehand',False,'PhoneAnnotateHand.dc.html')+g('case-sensitive','Label',True)+g('move-up-right','Arrow')+num()+g('square','Box')+g('highlighter','Highlight')+g('ruler-dimension-line','Scale bar')+g('eye','Hide annotations'))+pb2('Annotate'),inter=True)

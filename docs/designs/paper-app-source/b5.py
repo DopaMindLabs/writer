@@ -35,7 +35,7 @@ def lrow(i,n,act,h=34):
     a=g('minus','Take '+n+' off') if act=='-' else g('plus','Add '+n)
     return f'<div class="r" style="height:{h}px;gap:8px"><button aria-label="Move {n}" title="Drag to move" style="color:var(--ink-3);display:flex;cursor:grab;width:14px">{ic("grip-vertical",14)}</button><span style="display:flex;color:var(--ink)">{SWA if n=="Colour" else szi(16) if i=="size" else ic(i,16)}</span><span class="t" style="flex:1;color:var(--ink)">{n}</span>{a}</div>'
 ON=[('brush','Brush'),('eraser','Eraser'),('lasso','Select'),('shapes','Shapes'),('paint-bucket','Fill'),('type','Text'),(None,''),('square','Colour'),('size','Size and opacity'),(None,''),('undo-2','Undo'),('redo-2','Redo')]
-OFF=[('pipette','Pick colour'),('hand','Move canvas'),('flip-vertical-2','Flip view'),('spline','Steady'),('ruler','Guides'),('layers','Layers'),('image-plus','Add picture'),('blocks','Elements'),('message-square-text','Annotate'),('focus','Focus'),('separator-vertical','Divider')]
+OFF=[('pipette','Pick colour'),('hand','Move canvas'),('flip-vertical-2','Flip view'),('anchor','Steady'),('ruler','Guides'),('layers','Layers'),('image-plus','Add picture'),('blocks','Elements'),('message-square-text','Annotate'),('focus','Focus'),('separator-vertical','Divider')]
 lbl=lambda l,x:f'<div><div class="cap" style="margin-bottom:6px">{l}</div>{x}</div>'
 colB=f'''{hd("Drawing tools",RST)}
 <div class="r" style="gap:24px;align-items:flex-end;margin-top:14px"><div style="width:180px">{lbl("Position",select("Position","Bottom, centre"))}</div>{lbl("Button size",chips("Button size",["Small","Medium","Large"],0,"flex-wrap:nowrap"))}</div>
@@ -56,7 +56,7 @@ colB=f'''{hd("Quick menu",RST)}
 <div class="r" style="gap:24px;align-items:flex-end;margin:14px 0 16px"><div style="width:196px">{lbl("Opens with",select("Opens with","Pen button"))}</div>{lbl("Spots",chips("Spots",["4","6","8"],1))}</div>
 {dial}<div style="margin-top:16px">{opts}</div>'''
 shell('MenuLayout','O3 · Preferences, quick menu','Quick menu',colB)
-MON=[('pencil','Rename'),('copy','Duplicate'),('palette','Colour label'),(None,''),('blocks','Save as element'),('share','Export layer'),(None,''),('corner-left-down','Clip to layer below'),('circle-dashed','Mask selection'),('arrow-down-to-line','Merge down'),(None,''),('flip-vertical-2','Flip across'),('flip-horizontal-2','Flip down'),(None,''),('eraser','Clear'),('trash-2','Delete')]
+MON=[('pencil','Rename'),('copy','Duplicate'),('palette','Colour label'),(None,''),('blocks','Save as element'),('share','Export layer'),(None,''),('corner-left-down','Clip to layer below'),('eclipse','Mask selection'),('arrow-down-to-line','Merge down'),(None,''),('flip-vertical-2','Flip across'),('flip-horizontal-2','Flip down'),(None,''),('eraser','Clear'),('trash-2','Delete')]
 MOFF=[('lock','Lock layer'),('eye-off','Hide other layers'),('arrow-up-to-line','Move to top'),('folder-plus','Put in a group'),('scan','Select contents'),('contrast','Invert colours'),('separator-horizontal','Divider')]
 colB=f'''{hd("Layer menu",RST)}<div style="margin-top:8px">{sw("Show icons",True)}{sw("Show keyboard shortcuts",True)}</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:12px"><div><div class="cap" style="padding-bottom:6px;border-bottom:1px solid var(--rule)">In the menu</div>{"".join(lrow(i,n,"-") for i,n in MON)}</div><div><div class="cap" style="padding-bottom:6px;border-bottom:1px solid var(--rule)">Not in use</div>{"".join(lrow(i,n,"+") for i,n in MOFF)}</div></div>'''
