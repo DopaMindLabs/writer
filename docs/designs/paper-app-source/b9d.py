@@ -28,7 +28,7 @@ liveundo=lambda s:s.replace('aria-label="Undo"','aria-label="Undo" onClick="{{ u
 def halves(x,y,w,h):
     st=f'position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;max-width:none'
     two=lambda a,t:f'<img src="@@{a}@@" alt="{t}" style="{st};clip-path:inset(0 50% 0 0)"><img src="@@{a}@@" alt="" style="{st};clip-path:inset(0 0 0 50%);filter:grayscale(1);opacity:.13">'
-    return f'<div style="display:{{{{ h0 }}}}"><img src="@@butterfly-half@@" alt="A pink, blue and white butterfly, left half painted, right half in dots" style="{st}"></div><div style="display:{{{{ h1 }}}}">{two("neuron-clear","A nerve cell, right half faint")}</div><div style="display:{{{{ h2 }}}}">{two("mandala","A round pattern, right half faint")}</div>'
+    return f'<div style="display:{{{{ h0 }}}}"><img src="@@butterfly-half@@" alt="A butterfly in pastel pink, white and blue, left half painted, right half in dots" style="{st}"></div><div style="display:{{{{ h1 }}}}">{two("neuron-clear","A nerve cell, right half faint")}</div><div style="display:{{{{ h2 }}}}">{two("mandala","A round pattern, right half faint")}</div>'
 HALF=lambda w,h:"state = { h: 0, go: false };"+DRAW%(w,h)+"""
   renderVals() {
     const s = this.state, b = (v) => (v ? 'block' : 'none');

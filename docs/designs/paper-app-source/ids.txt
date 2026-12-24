@@ -44,6 +44,6 @@ stack-slices 0a7de3e5a47c259e6ca7c4e8f0da742a
 stack-tilt 0ee47b348c964c9572a968e0e7a3d8fe
 stack-cut d6095a4178eaf6e348a53b27ca4a32e8
 stack-turn 60447972fc6f04e70b8ccb132c82b0ab
-butterfly-half c6683b604ec4cf1a089c0848c48ef5fd
+butterfly-half 64b097242dbb5d225e9a3a25abdcf9e6
 blot 72afcec85360c219b35b587b90c8cb51
 flamingo 477517151d966870cfaa36c22e107d23
