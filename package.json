@@ -91,7 +91,7 @@
     "react-router-dom": "^7.18.7",
     "remark-gfm": "^4.0.1",
     "tailwind-merge": "^3.7.3",
-    "typescript": "^6.0.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "y-protocols": "^1.0.7",
     "yjs": "^13.6.33",
     "zustand": "^5.1.0"
@@ -114,6 +114,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
