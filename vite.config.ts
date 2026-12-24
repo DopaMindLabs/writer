@@ -117,6 +117,9 @@ export default defineConfig(({ command, mode }) => ({
     // `virtual:pwa-register` exists only inside a vite-plugin-pwa build; unit
     // tests resolve it to a stub so the suite stays hermetic.
     alias: {
+      // jsdom has no asset server. Let fetch load the real parser bytes from a data URL.
+      '@retorquere/bibtex-parser/bibtex_parser_bg.wasm?url':
+        '@retorquere/bibtex-parser/bibtex_parser_bg.wasm?url&inline',
       'virtual:pwa-register': new URL(
         './src/test/pwaRegisterStub.ts',
         import.meta.url,

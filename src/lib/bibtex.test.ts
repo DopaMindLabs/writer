@@ -35,6 +35,15 @@ const SAMPLE = `
 `;
 
 describe('parseBibtexText', () => {
+  it('initialises the parser for simultaneous first imports', async () => {
+    const [book, article] = await Promise.all([
+      parseBibtexText('@book{first, title={First}}', 's1', PRINCIPAL),
+      parseBibtexText('@article{second, title={Second}}', 's2', PRINCIPAL),
+    ]);
+    expect(book).toMatchObject([{ key: 'first', type: 'book', spaceId: 's1' }]);
+    expect(article).toMatchObject([{ key: 'second', type: 'article', spaceId: 's2' }]);
+  });
+
   it('parses entries with mapped types', async () => {
     const out = await parseBibtexText(SAMPLE, 's1', PRINCIPAL);
     const byKey = Object.fromEntries(out.map((c) => [c.key, c]));
