@@ -61,7 +61,7 @@ export const PairingCodeScanner = ({
     }
   };
 
-  const incomplete = progress !== null && progress.text === null && progress.total !== null;
+  const incomplete = progress?.text === null && progress.total !== null;
 
   return (
     <div className="flex flex-col gap-4" data-testid="pairing-code-scanner">

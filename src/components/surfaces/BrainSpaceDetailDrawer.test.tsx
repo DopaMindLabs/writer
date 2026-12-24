@@ -473,9 +473,9 @@ describe('BrainSpaceDetailDrawer', () => {
       await screen.findByTestId('brain-detail-drawer-attachments-image-a1');
       expect(screen.queryByTestId('image-lightbox-image')).not.toBeInTheDocument();
       await user.click(
-        screen.getByTestId('brain-detail-drawer-attachments-image-a1-open'),
+        await screen.findByTestId('brain-detail-drawer-attachments-image-a1-open'),
       );
-      expect(screen.getByTestId('image-lightbox-image')).toBeInTheDocument();
+      expect(await screen.findByTestId('image-lightbox-image')).toBeInTheDocument();
     });
   });
 });

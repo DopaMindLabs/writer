@@ -1,4 +1,4 @@
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen, waitFor } from '@/test/test-utils';
 import userEvent from '@testing-library/user-event';
 import {
   Popover,
@@ -32,6 +32,20 @@ describe('Popover primitives', () => {
     expect(await screen.findByText('hello popover')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'close' }));
     expect(screen.queryByText('hello popover')).not.toBeInTheDocument();
+  });
+
+  it('moves focus into the popover and returns it to the trigger on Escape', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Harness />);
+    const trigger = screen.getByRole('button', { name: 'open' });
+    await user.tab();
+    expect(trigger).toHaveFocus();
+    await user.keyboard('{Enter}');
+    const close = await screen.findByRole('button', { name: 'close' });
+    await waitFor(() => { expect(close).toHaveFocus(); });
+    await user.keyboard('{Escape}');
+    await waitFor(() => { expect(trigger).toHaveFocus(); });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   describe('snapshot', () => {
