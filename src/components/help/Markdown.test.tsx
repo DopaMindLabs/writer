@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { renderWithProviders as render, screen } from '@/test/test-utils';
-import * as platform from '@/lib/shortcuts/platform';
+import * as platform from 'writer-ui/platform';
 import { Markdown } from './Markdown';
 
 const onPlatform = (apple: boolean) =>

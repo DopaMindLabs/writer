@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '@/components/ui/Button';
+import { Button } from 'writer-ui/Button';
 import { PageNav } from './PageNav';
 
 const meta = {

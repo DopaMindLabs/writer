@@ -16,7 +16,7 @@ import {
   ChevronRight,
   Copy,
   X,
-} from '@/components/libs/icons';
+} from 'writer-ui/icons';
 import { usePagedCitations } from '@/hooks/useCitations';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import {
@@ -33,19 +33,19 @@ import {
   newEntityMetadata,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { setCitationsType } from '@/lib/citations/citationRepository';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 import { useFileDownload } from '@/lib/fileDownloadContext';
 import { appLogger } from '@/lib/appLogger';
 import type { Citation } from '@/db/schema';
-import { TypographyMuted, TypographyP } from '@/components/ui/typography';
-import { Button } from '@/components/ui/Button';
-import { IconButton } from '@/components/ui/icon';
-import { TextArea } from '@/components/ui/TextArea';
-import { SearchField } from '@/components/ui/SearchField';
-import { Checkbox } from '@/components/ui/Checkbox';
-import { Label } from '@/components/ui/Label';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { eyebrowRecipe } from '@/components/ui/Eyebrow.recipe';
+import { TypographyMuted, TypographyP } from 'writer-ui/typography';
+import { Button } from 'writer-ui/Button';
+import { IconButton } from 'writer-ui/icon';
+import { TextArea } from 'writer-ui/TextArea';
+import { SearchField } from 'writer-ui/SearchField';
+import { Checkbox } from 'writer-ui/Checkbox';
+import { Label } from 'writer-ui/Label';
+import { Eyebrow } from 'writer-ui/Eyebrow';
+import { eyebrowRecipe } from 'writer-ui/recipes';
 
 export type CitationsDensity = 'comfortable' | 'compact';
 

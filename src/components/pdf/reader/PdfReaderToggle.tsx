@@ -1,6 +1,6 @@
 import { useUI, DEFAULT_PDF_READER_PREF } from '@/store/ui';
-import { IconButton } from '@/components/ui/icon';
-import type { LucideIcon } from '@/components/libs/icons';
+import { IconButton } from 'writer-ui/icon';
+import type { LucideIcon } from 'writer-ui/icons';
 
 interface PdfReaderToggleProps {
   mediaId: string;

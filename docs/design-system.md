@@ -18,6 +18,8 @@
   cross-reference the original prototypes.
 - **Props are documented as `name: type — description`.** Defaults are noted where they exist.
 - **States** (rest / hover / active / dark) appear under each component below.
+- **Shared primitives** live in [`writer-ui`](../packages/writer-ui/README.md). Import the
+  public subpath for the component, such as `writer-ui/Button` or `writer-ui/dialog`.
 - **Storybook is the executable component catalogue.** Run `npm run storybook` and use each
   component's `*.stories.tsx` states alongside this specification. The theme toolbar in
   [`.storybook/preview.tsx`](../.storybook/preview.tsx) exposes `light`, `dark`, `hc-light` and
@@ -156,7 +158,7 @@ sans UI, and mono meta.
 
 > **In this repo:** font families are wired in [`tailwind.config.ts`](../tailwind.config.ts)
 > (`font-sans` = Geist, `font-serif` = Source Serif 4, `font-mono` = Geist Mono). Heading and
-> body presets live in `src/components/ui/typography/`. The user-preference exception (editor
+> body presets live in `packages/writer-ui/src/typography/`. The user-preference exception (editor
 > body typeface and size) is plumbed through `src/lib/editorTypography.ts` and applied via the
 > `--editor-font-family` and `--editor-size-scale` CSS custom properties on the editor surface
 > in `src/editor/LexicalEditor.tsx`; defaults resolve via `useEffectiveEditorTypography`.
@@ -190,7 +192,7 @@ Tiny mono micro-label. Sits above every titled block.
 - Pair with a serif title — never with another mono line.
 - Length: short.
 
-> **In this repo:** `src/components/ui/Eyebrow.tsx`.
+> **In this repo:** `packages/writer-ui/src/Eyebrow.tsx`.
 
 ---
 
@@ -212,8 +214,8 @@ Borderless icon in a 28 px hit-zone.
 | `title` | string | — |
 | `italic` | boolean | `false` |
 
-> **In this repo:** `src/components/ui/Glyph.tsx`. Icons come from
-> [`@/components/libs/icons`](../src/components/libs/icons.ts) (lucide-react re-exports).
+> **In this repo:** `packages/writer-ui/src/Glyph.tsx`. Icons come from
+> [`writer-ui/icons`](../packages/writer-ui/src/icons.ts) (lucide-react re-exports).
 
 ---
 
@@ -228,7 +230,7 @@ default would be an undersized tap target.
 | `on` | boolean | `false` |
 | `size` | `'sm' \| 'md'` | `'sm'` |
 
-> **In this repo:** `src/components/ui/PillToggle.tsx`.
+> **In this repo:** `packages/writer-ui/src/PillToggle.tsx`.
 
 ---
 
@@ -249,7 +251,7 @@ A row of small hairline-bordered options. Active fills ink.
 Also supports a **value-based** mode (`options: { label: string; value: number }[]` + `value`
 + `onChange(value)`) for non-positional choices such as the sync-interval picker.
 
-> **In this repo:** `src/components/ui/Chip.tsx` + `src/components/ui/ChipGroup.tsx`.
+> **In this repo:** `packages/writer-ui/src/Chip.tsx` + `packages/writer-ui/src/ChipGroup.tsx`.
 
 ---
 
@@ -262,7 +264,7 @@ Horizontal or vertical hairline.
 | `v` | boolean | `false` | If true, vertical (1 px wide, stretches via `alignSelf: stretch`). |
 | `light` | boolean | `false` | If true, uses `Color.ruleS` instead of `Color.rule`. |
 
-> **In this repo:** `src/components/ui/separator.tsx` (Radix Separator wrapper).
+> **In this repo:** `packages/writer-ui/src/separator.tsx` (Radix Separator wrapper).
 
 ---
 
@@ -277,7 +279,7 @@ variant="empty"`) — this is the small inline card used in Settings.
 | `title` | string | — | Optional eyebrow-style heading (via `TypographyLabel`). |
 | `caption` | string | — | Body caption (via `TypographyP variant="caption"`). |
 
-> **In this repo:** `src/components/ui/EmptyState.tsx`.
+> **In this repo:** `packages/writer-ui/src/EmptyState.tsx`.
 
 ---
 
@@ -300,7 +302,7 @@ Square image tile rendered from a `Blob`. Frames the image with a hairline `rule
 | `size` | `"sm" \| "md"` | `"md"` | `sm` ≈ 48 px (card strip), `md` ≈ 80 px (drawer grid). |
 | `onRemove` | `() => void` | — | When set, shows the hover-revealed remove control. |
 
-> **In this repo:** `src/components/ui/ImageThumb.tsx`.
+> **In this repo:** `packages/writer-ui/src/ImageThumb.tsx`.
 
 #### `FileInputTrigger`
 
@@ -319,7 +321,7 @@ the hover-revealed `IconButton`).
 | `onPick` | `(files: File[]) => void` | — | Called with chosen files; the input resets after. |
 | `children` | `(open) => ReactNode` | — | Render prop wiring `open()` to a DS button. |
 
-> **In this repo:** `src/components/ui/FileInputTrigger.tsx`. Rejected files (wrong type, over
+> **In this repo:** `packages/writer-ui/src/FileInputTrigger.tsx`. Rejected files (wrong type, over
 > size) surface through the existing `InlineBanner kind="warning"` — the status palette is the
 > only colour exception, per §1.2.
 
@@ -355,7 +357,7 @@ semantics — `<DropdownMenuItem asChild>` gives it `role="menuitem"` and arrow-
 `<PopoverClose asChild>` makes it dismiss the panel — so every menu shares one row grammar
 instead of hand-rolling its own.
 
-> **In this repo:** `src/components/ui/MenuItem.tsx` (+ `MenuItem.recipe.ts`).
+> **In this repo:** `packages/writer-ui/src/MenuItem.tsx` (+ `MenuItem.recipe.ts`).
 
 ---
 
@@ -374,7 +376,7 @@ default.
 - When that list is long enough to need filtering, put a **`SearchableMenuList` (§3.8b)** inside
   the `DropdownMenuSubContent` rather than a bare stack of rows.
 
-> **In this repo:** `src/components/ui/dropdown-menu.tsx` re-exports `DropdownMenuSub` /
+> **In this repo:** `packages/writer-ui/src/dropdown-menu.tsx` re-exports `DropdownMenuSub` /
 > `DropdownMenuSubTrigger` / `DropdownMenuSubContent` (Radix `DropdownMenu.Sub*`, styled in
 > `dropdown-menu.components.tsx`).
 
@@ -407,7 +409,7 @@ or render it standalone.
 | `emptyLabel` | `string` | — | Shown when the filter matches nothing. |
 | `autoFocus` | boolean | `true` | Focus the search input on mount. |
 
-> **In this repo:** `src/components/ui/SearchableMenuList/` (`SearchableMenuList.tsx` +
+> **In this repo:** `packages/writer-ui/src/SearchableMenuList/` (`SearchableMenuList.tsx` +
 > `SearchableMenuOptions.tsx` / `SearchableMenuOption.tsx` rows + `useSearchableMenu.ts`).
 
 ---
@@ -431,8 +433,8 @@ or stored.
 Renders a semantic `<kbd>`. The handler side stays on `event.metaKey || event.ctrlKey`
 (§11); `Kbd` is its display companion.
 
-> **In this repo:** `src/components/ui/Kbd.tsx`, backed by
-> `src/lib/shortcuts/platform.ts` (`isApplePlatform` / `getModifierLabel`, injectable for
+> **In this repo:** `packages/writer-ui/src/Kbd.tsx`, backed by
+> `packages/writer-ui/src/platform.ts` (`isApplePlatform` / `getModifierLabel`, injectable for
 > tests).
 
 ---
@@ -452,7 +454,7 @@ onto the same recipe.
 | `tone` | `"ink3" \| "ink4"` | `"ink3"` | Label colour. |
 | `asChild` | boolean | `false` | Render as the provided element (e.g. an `<h2>` for a labelled landmark). |
 
-> **In this repo:** `src/components/ui/SectionLabel.tsx` (over `Eyebrow` /
+> **In this repo:** `packages/writer-ui/src/SectionLabel.tsx` (over `Eyebrow` /
 > `Eyebrow.recipe.ts`).
 
 ---
@@ -476,8 +478,8 @@ from `Color.rule` to `Color.ink`; no thickening, no glow.
 | `disabled` | boolean | `false` | Off-tint background, `Color.ink4` text. |
 | `error` | boolean | `false` | Baseline darkens. Pair with `FieldError`. |
 
-> **In this repo:** `src/components/ui/TextField.tsx` (and the lower-level
-> `src/components/ui/input.tsx`).
+> **In this repo:** `packages/writer-ui/src/TextField.tsx` (and the lower-level
+> `packages/writer-ui/src/input.tsx`).
 
 ---
 
@@ -495,7 +497,7 @@ Serif body, line-height 1.55. `resize: vertical`.
 | `placeholder` | string | `""` |
 | `disabled` | boolean | `false` |
 
-> **In this repo:** `src/components/ui/TextArea.tsx`.
+> **In this repo:** `packages/writer-ui/src/TextArea.tsx`.
 
 ---
 
@@ -509,7 +511,7 @@ value.
 | `value` | string | `""` |
 | `placeholder` | string | `"title, writer, or call number…"` |
 
-> **In this repo:** `src/components/ui/SearchField.tsx`.
+> **In this repo:** `packages/writer-ui/src/SearchField.tsx`.
 
 ---
 
@@ -523,7 +525,7 @@ fit one line.
 | `options` | `string[]` | `[]` |
 | `value` | string | `options[0]` |
 
-> **In this repo:** `src/components/ui/Select.tsx`.
+> **In this repo:** `packages/writer-ui/src/Select.tsx`.
 
 ---
 
@@ -548,7 +550,7 @@ Four styled kinds, plus a `bare` escape hatch. Square corners always.
 | `size` | `"sm" \| "md" \| "lg" \| "none"` | `"md"` |
 | `disabled` | boolean | `false` |
 
-> **In this repo:** `src/components/ui/Button.tsx` — implemented with `cva`
+> **In this repo:** `packages/writer-ui/src/Button.tsx` — implemented with `cva`
 > (`buttonRecipe`) over the exact `kind` × `size` matrix above, `rounded-none`, token-backed
 > classes (`bg-ink text-paper`, `border-ink`, …). Supports `asChild` (Radix `Slot`).
 
@@ -565,7 +567,7 @@ label to its right (no orphan checkboxes).
 | `label` | string | — | Sans-13 label, ink2. |
 | `disabled` | boolean | `false` | 50% opacity, not-allowed cursor. |
 
-> **In this repo:** `src/components/ui/Checkbox.tsx`.
+> **In this repo:** `packages/writer-ui/src/Checkbox.tsx`.
 
 ---
 
@@ -582,7 +584,7 @@ active.
 | `options` | `string[]` | `[]` |
 | `active` | number | `0` |
 
-> **In this repo:** `src/components/ui/RadioRow.tsx`.
+> **In this repo:** `packages/writer-ui/src/RadioRow.tsx`.
 
 ---
 
@@ -600,7 +602,7 @@ column + optional mono error below the control. Bottom hairline divider (`Color.
 | `error` | string | Mono 10, ink. Sits under the control. Prefix `✕` is added. |
 | `children` | node | The control (TextField / Select / RadioRow / Checkbox / etc). |
 
-> **In this repo:** `src/components/ui/FormRow.tsx`.
+> **In this repo:** `packages/writer-ui/src/FormRow.tsx`.
 
 ---
 
@@ -613,7 +615,7 @@ a 1-px-ink underline; rows inside.
 |---|---|---|
 | `label` | string | Eyebrow text, e.g. `"Account · 03"`. |
 
-> **In this repo:** `src/components/ui/Fieldset.tsx`.
+> **In this repo:** `packages/writer-ui/src/Fieldset.tsx`.
 
 ---
 
@@ -630,7 +632,7 @@ styling). Speaks epoch milliseconds at its boundary while the native control sho
 | `min` / `max` | `number` (epoch ms) | Optional selectable bounds. |
 | `error` | boolean | Hairline error tone. |
 
-> **In this repo:** `src/components/ui/DateField.tsx`.
+> **In this repo:** `packages/writer-ui/src/DateField.tsx`.
 
 ---
 
@@ -684,7 +686,7 @@ themes and mapped in [`tailwind.config.ts`](../tailwind.config.ts):
 | Success | `--success` | `--success-bg` | `text-success`, `bg-success-bg` |
 | Info | `--info` | `--info-bg` | `text-info`, `bg-info-bg` |
 
-**Implemented feedback components** (`src/components/ui/`, built on the two-token form):
+**Implemented feedback components** (`packages/writer-ui/src/`, built on the two-token form):
 
 | Component | Use |
 |---|---|
@@ -710,7 +712,7 @@ themes and mapped in [`tailwind.config.ts`](../tailwind.config.ts):
 > change-tracking surface must reuse these tokens, never hard-coded greens/reds.
 
 > **Icons, not glyphs.** The §5.1 glyph column is realised with lucide icon components from
-> `@/components/libs/icons` (`success → Check`, `error → X`, `warning → AlertTriangle`,
+> `writer-ui/icons` (`success → Check`, `error → X`, `warning → AlertTriangle`,
 > `info → Info`) rendered via the `Icon` wrapper — never Unicode characters.
 
 > **Gap → DS update.** `success` and `info` were added at the token level to close the
@@ -731,10 +733,10 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 
 | Primitive | Source | Use it for |
 |---|---|---|
-| **Dialog** | `src/components/ui/dialog.tsx` | A centred modal task (compose `DialogContent` + `DialogHeader`/`DialogTitle`/`DialogDescription`). Default `max-w-lg`; override the `className` width as needed (e.g. `HelpPalette`, `VersionHistoryModal`). |
-| **ConfirmDialog** | `src/components/ui/ConfirmDialog.tsx` | A yes/no confirm for an irreversible or destructive action. Two `Button`s: `secondary` cancel + a confirm whose `confirmKind` is `dangerous` for destructive verbs. Autofocuses confirm; wires `aria-describedby`. |
-| **Popover** | `src/components/ui/popover.tsx` | A small panel anchored to a trigger (Quick Settings, Space menu). Not modal. |
-| **ContextMenu** | `src/components/ui/context-menu.tsx` | Right-click / long-press actions on a specific object (e.g. remove / recolour / annotate a highlight). Opens at the pointer; a `ContextMenuRadioGroup` holds mutually-exclusive choices. **Never the only path to an action** — always provide a visible affordance too. |
+| **Dialog** | `packages/writer-ui/src/dialog.tsx` | A centred modal task (compose `DialogContent` + `DialogHeader`/`DialogTitle`/`DialogDescription`). Default `max-w-lg`; override the `className` width as needed (e.g. `HelpPalette`, `VersionHistoryModal`). |
+| **ConfirmDialog** | `packages/writer-ui/src/ConfirmDialog.tsx` | A yes/no confirm for an irreversible or destructive action. Two `Button`s: `secondary` cancel + a confirm whose `confirmKind` is `dangerous` for destructive verbs. Autofocuses confirm; wires `aria-describedby`. |
+| **Popover** | `packages/writer-ui/src/popover.tsx` | A small panel anchored to a trigger (Quick Settings, Space menu). Not modal. |
+| **ContextMenu** | `packages/writer-ui/src/context-menu.tsx` | Right-click / long-press actions on a specific object (e.g. remove / recolour / annotate a highlight). Opens at the pointer; a `ContextMenuRadioGroup` holds mutually-exclusive choices. **Never the only path to an action** — always provide a visible affordance too. |
 | **Bottom sheet** | `src/components/chrome/MobileMore/MobileMoreSheet.tsx` | The mobile-only slide-up menu. The one place radius is allowed (16 px scrim corners, per §1/§2.3). |
 
 **Rules**
@@ -969,7 +971,7 @@ meaning.
 
 The full-screen Settings view is built from three primitives.
 
-**`SettingsTabs`** — left rail listing setting groups (Editor · Account · Typography · Theme ·
+**`NavTabs`** — left rail listing setting groups (Editor · Account · Typography · Theme ·
 Shortcuts · Backups). **`SettingRow`** — two-column row (label + control); `hint` renders as
 small italic-serif under the label. **`Chip`** (settings) — small inline chip, used inside
 SettingRows for choice fields.
@@ -981,8 +983,8 @@ SettingRows for choice fields.
 > Don't confuse `Chip` (settings) with the chips described in §3.4: `Chip` carries a soft
 > border at rest and inverts on `active`.
 >
-> **In this repo:** `src/components/settings/SettingsTabs.tsx`, `SettingRow.tsx`, and the
-> `Chip` / `ChipGroup` primitives under `src/components/ui/`.
+> **In this repo:** `NavTabs`, `SettingRow`, `Chip`, `ChipGroup`, `ComingSoonRow` and
+> `PlaceholderPrimitives` live in `packages/writer-ui/src/`. Writer supplies translated labels.
 
 ---
 
@@ -1029,7 +1031,7 @@ writing screen sits inside this.
 
 | Source file | Owns |
 |---|---|
-| `lorem-bw-v2.jsx` | `Color` tokens (`BW`), `Type` tokens (`SERIF/SANS/MONO`), `Win` window frame, `WorldRail` (v2 form), `ModeToggle`, `WriteSurface`, `DumpCanvas`, the annotation system (`HL`, `CmtMark`, `SideCmt`, `AnnoPanel`, `FormatPopover`, `HL_COLORS`), settings primitives (`SettingsTabs`, `SettingRow`, `Chip`). |
+| `lorem-bw-v2.jsx` | `Color` tokens (`BW`), `Type` tokens (`SERIF/SANS/MONO`), `Win` window frame, `WorldRail` (v2 form), `ModeToggle`, `WriteSurface`, `DumpCanvas`, the annotation system (`HL`, `CmtMark`, `SideCmt`, `AnnoPanel`, `FormatPopover`, `HL_COLORS`), settings primitives (`NavTabs`, `SettingRow`, `Chip`). |
 | `lorem-bw-v2-mobile.jsx` | `Phone` chassis (writer), `MobileTopbar`, `MobileTabs`. |
 | `final.jsx` | The canonical writer chrome — `FRail`, `FSidebar`, `FTopbar`, `FInspector`, `FInspectorIcons`, `FShell`, `QuickSettingsPop`. Local-only: `Glyph`, `Toggle`, `Chips`. |
 | `ds-foundations.jsx` · `ds-atoms.jsx` · `ds-forms.jsx` · `ds-status.jsx` · `ds-writer.jsx` | Section bodies for the design-system page. |
@@ -1111,9 +1113,9 @@ animations are near-instant under reduced motion (`src/index.css`), and the guid
 
 ### 11.5 Primitives & rules
 
-- **`SkipLink`** (`src/components/ui/SkipLink.tsx`) — "skip to content" bypass link, hidden
+- **`SkipLink`** (`packages/writer-ui/src/SkipLink.tsx`) — "skip to content" bypass link, hidden
   until focused. Render first in the app shell, pointing at the main landmark `id`.
-- **`VisuallyHidden`** (`src/components/ui/VisuallyHidden.tsx`) — named primitive for
+- **`VisuallyHidden`** (`packages/writer-ui/src/VisuallyHidden.tsx`) — named primitive for
   screen-reader-only text, composed from the Radix VisuallyHidden primitive. Use it instead of
   hand-rolling `sr-only`.
 - Every interactive element must be keyboard operable with a visible focus indicator, carry an

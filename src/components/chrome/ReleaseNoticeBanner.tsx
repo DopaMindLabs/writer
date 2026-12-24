@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from '@/components/ui/InlineBanner';
+import { InlineBanner } from 'writer-ui/InlineBanner';
 import { useNow } from '@/hooks/useNow';
 import {
   daysUntilNextRelease,
   NEXT_RELEASE_AT,
   NEXT_RELEASE_LABEL,
 } from '@/lib/releaseSchedule';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { Eyebrow } from 'writer-ui/Eyebrow';
 
 export interface ReleaseNoticeBannerProps {
   /** Injectable clock for tests/stories; defaults to the real, ticking time. */

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/Button';
-import { InlineBanner } from '@/components/ui/InlineBanner';
+import { Button } from 'writer-ui/Button';
+import { InlineBanner } from 'writer-ui/InlineBanner';
 
 /**
  * The confirmation gate: both devices show six digits derived from the pairing

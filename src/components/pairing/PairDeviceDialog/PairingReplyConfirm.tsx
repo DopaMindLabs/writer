@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { PairingVerification } from '@/components/pairing/PairingVerification/PairingVerification';
-import { Button } from '@/components/ui/Button';
+import { Button } from 'writer-ui/Button';
 
 /**
  * The reading device's verification gate, with the way back to its reply.

@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import type { DragEndEvent } from '@/components/libs/dnd';
+import type { DragEndEvent } from 'writer-ui/dnd';
 import type { Doc, Section } from '@/db/schema';
 import { sampleMetadata } from '@/test/fixtures';
 import { useSidebarDrag } from './useSidebarDrag';

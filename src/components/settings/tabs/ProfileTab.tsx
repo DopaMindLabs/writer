@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from '@/components/settings/SettingRow';
+import { SettingRow } from 'writer-ui/SettingRow';
 import { TabHeader } from '@/components/settings/TabHeader';
-import { TextField } from '@/components/ui/TextField';
+import { TextField } from 'writer-ui/TextField';
 import { useProfile } from '@/lib/profile/useProfile';
 import { updateProfile } from '@/lib/profile/profile';
 import { PresenceHuePicker } from './PresenceHuePicker';

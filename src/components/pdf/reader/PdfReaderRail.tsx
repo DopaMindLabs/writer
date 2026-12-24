@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Icon } from '@/components/ui/icon';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { Pilcrow, Info } from '@/components/libs/icons';
-import { cn } from '@/lib/utils';
+import { Icon } from 'writer-ui/icon';
+import { Eyebrow } from 'writer-ui/Eyebrow';
+import { Pilcrow, Info } from 'writer-ui/icons';
+import { cn } from 'writer-ui/cn';
 import type { PdfReaderPanel } from '@/store/ui';
 import type { PdfAnnotation } from '@/db/schema';
 import { PdfRailTicks } from './PdfRailTicks';

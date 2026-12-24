@@ -11,9 +11,9 @@ import {
   Settings,
   Smartphone,
   Sparkles,
-} from '@/components/libs/icons';
-import { Link } from '@/components/ui/Link';
-import { cn } from '@/lib/utils';
+} from 'writer-ui/icons';
+import { Link } from 'writer-ui/Link';
+import { cn } from 'writer-ui/cn';
 import { routes } from '@/lib/routes';
 import {
   getArticlesByCategory,
@@ -21,7 +21,7 @@ import {
   type HelpCategory,
 } from '@/lib/help/registry';
 import { getHelpDoc } from '@/lib/help/content';
-import { SectionLabel } from '@/components/ui/SectionLabel';
+import { SectionLabel } from 'writer-ui/SectionLabel';
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Sparkles,

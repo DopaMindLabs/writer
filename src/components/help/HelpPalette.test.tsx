@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, waitFor } from '@/test/test-utils';
 import { HelpPalette } from './HelpPalette';
 import { useHelp } from '@/store/help';
-import * as platform from '@/lib/shortcuts/platform';
+import * as platform from 'writer-ui/platform';
 
 describe('HelpPalette', () => {
   beforeEach(() => {

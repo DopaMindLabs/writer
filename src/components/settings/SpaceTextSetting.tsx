@@ -1,5 +1,5 @@
-import { SettingRow } from '@/components/settings/SettingRow';
-import { TextField } from '@/components/ui/TextField';
+import { SettingRow } from 'writer-ui/SettingRow';
+import { TextField } from 'writer-ui/TextField';
 
 interface SpaceTextSettingProps {
   label: string;

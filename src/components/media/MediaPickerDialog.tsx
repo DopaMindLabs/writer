@@ -6,8 +6,8 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { TypographyP } from '@/components/ui/typography';
+} from 'writer-ui/dialog';
+import { TypographyP } from 'writer-ui/typography';
 import { useMediaItems } from '@/hooks/useMediaItems';
 import { MediaUploadButton } from './MediaUploadButton';
 import { MediaPickerRow } from './MediaPickerRow';

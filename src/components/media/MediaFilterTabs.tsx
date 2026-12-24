@@ -4,8 +4,8 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from '@/components/ui/tooltip';
-import { cn } from '@/lib/utils';
+} from 'writer-ui/tooltip';
+import { cn } from 'writer-ui/cn';
 import type { MediaFilter } from '@/lib/media/libraryView';
 
 interface MediaFilterTabsProps {

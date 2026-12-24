@@ -6,7 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from '@/components/ui/dialog';
+} from 'writer-ui/dialog';
 // A pure NFKC normaliser, not backend behaviour — imported from its own module
 // rather than routed through a capability.
 import { canonicalisePassphrase } from '@/lib/cloud/crypto/keys';

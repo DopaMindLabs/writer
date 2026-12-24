@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { TabHeader } from '@/components/settings/TabHeader';
-import { SettingRow } from '@/components/settings/SettingRow';
-import { RadioRow, type RadioOption } from '@/components/ui/RadioRow';
-import { ChipGroup } from '@/components/ui/ChipGroup';
-import { PillToggle } from '@/components/ui/PillToggle';
-import { Button } from '@/components/ui/Button';
+import { SettingRow } from 'writer-ui/SettingRow';
+import { RadioRow, type RadioOption } from 'writer-ui/RadioRow';
+import { ChipGroup } from 'writer-ui/ChipGroup';
+import { PillToggle } from 'writer-ui/PillToggle';
+import { Button } from 'writer-ui/Button';
 import { useUI, type Theme } from '@/store/ui';
 import { useA11y } from '@/store/a11y';
 import {

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/Button';
-import { Checkbox } from '@/components/ui/Checkbox';
-import { InlineBanner } from '@/components/ui/InlineBanner';
+import { Button } from 'writer-ui/Button';
+import { Checkbox } from 'writer-ui/Checkbox';
+import { InlineBanner } from 'writer-ui/InlineBanner';
 
 export interface CloudSignInAckFieldsProps {
   acknowledged: boolean;

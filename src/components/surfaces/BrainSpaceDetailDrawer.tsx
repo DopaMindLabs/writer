@@ -7,7 +7,7 @@ import {
   Link2,
   Trash2,
   X,
-} from '@/components/libs/icons';
+} from 'writer-ui/icons';
 import {
   DialogPrimitiveContent,
   DialogPrimitiveDescription,
@@ -15,7 +15,7 @@ import {
   DialogPrimitivePortal,
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
-} from '@/components/ui/dialog.primitives';
+} from 'writer-ui/dialog-parts';
 import { db } from '@/db/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import { deleteNoteWithCascade } from '@/db/seed';
@@ -36,20 +36,20 @@ import {
   type NoteAttachment,
 } from '@/db/schema';
 import { routes } from '@/lib/routes';
-import { TextField } from '@/components/ui/TextField';
-import { TextArea } from '@/components/ui/TextArea';
-import { Select } from '@/components/ui/Select';
-import { Label } from '@/components/ui/Label';
-import { Button } from '@/components/ui/Button';
-import { Icon, IconButton } from '@/components/ui/icon';
-import { FileInputTrigger } from '@/components/ui/FileInputTrigger';
-import { ImageThumb } from '@/components/ui/ImageThumb';
-import { ImageLightbox, type LightboxImage } from '@/components/ui/ImageLightbox';
-import { InlineBanner } from '@/components/ui/InlineBanner';
-import { TypographyLabel } from '@/components/ui/typography';
-import { cn } from '@/lib/utils';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { eyebrowRecipe } from '@/components/ui/Eyebrow.recipe';
+import { TextField } from 'writer-ui/TextField';
+import { TextArea } from 'writer-ui/TextArea';
+import { Select } from 'writer-ui/Select';
+import { Label } from 'writer-ui/Label';
+import { Button } from 'writer-ui/Button';
+import { Icon, IconButton } from 'writer-ui/icon';
+import { FileInputTrigger } from 'writer-ui/FileInputTrigger';
+import { ImageThumb } from 'writer-ui/ImageThumb';
+import { ImageLightbox, type LightboxImage } from 'writer-ui/ImageLightbox';
+import { InlineBanner } from 'writer-ui/InlineBanner';
+import { TypographyLabel } from 'writer-ui/typography';
+import { cn } from 'writer-ui/cn';
+import { Eyebrow } from 'writer-ui/Eyebrow';
+import { eyebrowRecipe } from 'writer-ui/recipes';
 
 interface BrainSpaceDetailDrawerProps {
   spaceId: string;

@@ -6,10 +6,10 @@ import { createSpaceBackup } from '@/lib/backup/createSpaceBackup';
 import { useFileDownload } from '@/lib/fileDownloadContext';
 import { routes } from '@/lib/routes';
 import { ComingSoon } from '@/components/settings/ComingSoon';
-import { PopoverClose } from '@/components/ui/popover';
-import { Link } from '@/components/ui/Link';
-import { cn } from '@/lib/utils';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { PopoverClose } from 'writer-ui/popover';
+import { Link } from 'writer-ui/Link';
+import { cn } from 'writer-ui/cn';
+import { Eyebrow } from 'writer-ui/Eyebrow';
 
 interface SpaceMenuPopoverProps {
   space: Space;

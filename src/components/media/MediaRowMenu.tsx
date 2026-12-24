@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MoreVertical } from '@/components/libs/icons';
-import { IconButton } from '@/components/ui/icon';
+import { MoreVertical } from 'writer-ui/icons';
+import { IconButton } from 'writer-ui/icon';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+} from 'writer-ui/dropdown-menu';
+import { ConfirmDialog } from 'writer-ui/ConfirmDialog';
 import { deleteMediaCascade } from '@/lib/media';
 import type { MediaItem } from '@/db/schema';
 

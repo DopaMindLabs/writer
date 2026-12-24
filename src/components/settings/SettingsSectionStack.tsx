@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { motionReduced } from '@/theme/a11y-prefs';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 
 export interface SettingsSection {
   id: string;

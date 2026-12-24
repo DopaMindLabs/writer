@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { FileText } from '@/components/libs/icons';
-import { Button } from '@/components/ui/Button';
-import { Icon } from '@/components/ui/icon';
-import { FileInputTrigger } from '@/components/ui/FileInputTrigger';
-import { InlineBanner } from '@/components/ui/InlineBanner';
-import { TypographyP } from '@/components/ui/typography';
+import { FileText } from 'writer-ui/icons';
+import { Button } from 'writer-ui/Button';
+import { Icon } from 'writer-ui/icon';
+import { FileInputTrigger } from 'writer-ui/FileInputTrigger';
+import { InlineBanner } from 'writer-ui/InlineBanner';
+import { TypographyP } from 'writer-ui/typography';
 import { PDF_ACCEPT_ATTR } from '@/data/media';
 import { useMediaUpload, type MediaUpload } from '@/hooks/useMediaUpload';
 import type { MediaItem } from '@/db/schema';

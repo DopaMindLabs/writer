@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from '@/components/ui/InlineBanner';
+import { InlineBanner } from 'writer-ui/InlineBanner';
 import { CloudKeyConflictDialog } from './CloudKeyConflictDialog';
 
 export interface CloudKeyConflictSectionProps {

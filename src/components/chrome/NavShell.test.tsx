@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, waitFor } from '@/test/test-utils';
 import { seedMultipleSpaces, sampleSpace } from '@/test/fixtures';
 import { NavShell } from './NavShell';
-import type { NavTabGroup } from './NavTabs';
+import type { NavTabGroup } from 'writer-ui/NavTabs';
 
 const groups: NavTabGroup[] = [
   {

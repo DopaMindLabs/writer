@@ -4,8 +4,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/Button';
+} from 'writer-ui/dialog';
+import { Button } from 'writer-ui/Button';
 import { SecretField } from './SecretField';
 
 export interface CloudKeyConflictUnlockStepProps {

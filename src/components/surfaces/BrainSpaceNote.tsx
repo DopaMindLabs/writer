@@ -18,7 +18,7 @@ import {
   Maximize2,
   Trash2,
   X,
-} from '@/components/libs/icons';
+} from 'writer-ui/icons';
 import { db } from '@/db/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import { deleteNoteWithCascade } from '@/db/seed';
@@ -39,17 +39,17 @@ import {
 } from '@/data/note-types';
 import { IMAGE_ACCEPT_ATTR, MAX_NOTE_IMAGES } from '@/data/note-attachments';
 import { addNoteImages, deleteNoteAttachment } from '@/lib/note-attachments';
-import { useObjectUrl } from '@/hooks/useObjectUrl';
+import { useObjectUrl } from 'writer-ui/useObjectUrl';
 import { assertNever } from '@/lib/invariant';
 import { routes } from '@/lib/routes';
-import { IconButton } from '@/components/ui/icon';
-import { FileInputTrigger } from '@/components/ui/FileInputTrigger';
-import { ImageThumb } from '@/components/ui/ImageThumb';
-import { ImageLightbox, type LightboxImage } from '@/components/ui/ImageLightbox';
-import { TextField } from '@/components/ui/TextField';
-import { TextArea } from '@/components/ui/TextArea';
-import { cn } from '@/lib/utils';
-import { eyebrowRecipe } from '@/components/ui/Eyebrow.recipe';
+import { IconButton } from 'writer-ui/icon';
+import { FileInputTrigger } from 'writer-ui/FileInputTrigger';
+import { ImageThumb } from 'writer-ui/ImageThumb';
+import { ImageLightbox, type LightboxImage } from 'writer-ui/ImageLightbox';
+import { TextField } from 'writer-ui/TextField';
+import { TextArea } from 'writer-ui/TextArea';
+import { cn } from 'writer-ui/cn';
+import { eyebrowRecipe } from 'writer-ui/recipes';
 
 const MIN_W = 120;
 const MIN_H = 60;

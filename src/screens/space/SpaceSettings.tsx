@@ -4,7 +4,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { assertNever } from '@/lib/invariant';
-import { Trash2 } from '@/components/libs/icons';
+import { Trash2 } from 'writer-ui/icons';
 import { useSpace } from '@/hooks/useSpaces';
 import { useBackups } from '@/hooks/useBackups';
 import { useDeleteSpace } from '@/hooks/useDeleteSpace';
@@ -13,19 +13,19 @@ import { db } from '@/db/db';
 import { renameSpace, retagSpace } from '@/lib/space/spaceRepository';
 import type { Backup, Space } from '@/db/schema';
 import { NavShell } from '@/components/chrome/NavShell';
-import type { NavTabGroup } from '@/components/chrome/NavTabs';
+import type { NavTabGroup } from 'writer-ui/NavTabs';
 import { SettingsSectionStack } from '@/components/settings/SettingsSectionStack';
 import { TabHeader } from '@/components/settings/TabHeader';
-import { TypographyH2, TypographyP } from '@/components/ui/typography';
+import { TypographyH2, TypographyP } from 'writer-ui/typography';
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/Button';
-import { StatusGlyph } from '@/components/ui/StatusGlyph';
+} from 'writer-ui/dialog';
+import { Button } from 'writer-ui/Button';
+import { StatusGlyph } from 'writer-ui/StatusGlyph';
 import { createSpaceBackup } from '@/lib/backup/createSpaceBackup';
 import { backupFilename } from '@/lib/backup/buildSpaceMarkdownZip';
 import { useFileDownload } from '@/lib/fileDownloadContext';

@@ -1,10 +1,10 @@
 import { useDeferredValue, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SearchField } from '@/components/ui/SearchField';
-import { Link } from '@/components/ui/Link';
+import { SearchField } from 'writer-ui/SearchField';
+import { Link } from 'writer-ui/Link';
 import { routes } from '@/lib/routes';
 import { searchHelp, type HelpSearchResult } from '@/lib/help/search';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { Eyebrow } from 'writer-ui/Eyebrow';
 
 interface HelpResultListProps {
   readonly results: readonly HelpSearchResult[];

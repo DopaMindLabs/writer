@@ -1,4 +1,4 @@
-import { Pencil, BookOpen, Brain, Quote, MoreHorizontal } from '@/components/libs/icons';
+import { Pencil, BookOpen, Brain, Quote, MoreHorizontal } from 'writer-ui/icons';
 import { useUI } from '@/store/ui';
 import { routes } from '@/lib/routes';
 

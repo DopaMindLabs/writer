@@ -1,9 +1,9 @@
-import { Plus } from '@/components/libs/icons';
+import { Plus } from 'writer-ui/icons';
 import { useTranslation } from 'react-i18next';
 import { useSpaces } from '@/hooks/useSpaces';
 import { routes } from '@/lib/routes';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { Link } from '@/components/ui/Link';
+import { Tooltip, TooltipContent, TooltipTrigger } from 'writer-ui/tooltip';
+import { Link } from 'writer-ui/Link';
 import { SpaceRailHeader } from './SpaceRailHeader';
 import { SpaceRailTile } from './SpaceRailTile';
 import { SpaceRailSettings } from './SpaceRailSettings';

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/Button';
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { Button } from 'writer-ui/Button';
+import { ConfirmDialog } from 'writer-ui/ConfirmDialog';
 import { CloudResetErrorBanner } from './CloudResetErrorBanner';
 
 /**

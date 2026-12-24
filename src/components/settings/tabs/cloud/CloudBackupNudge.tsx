@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useCloudObservable } from '@/lib/cloud/cloudObservable';
 import { cloudCurrentUser } from '@/lib/cloud/cloudClient';
 import { useHasLocalSyncedData } from '@/hooks/useHasLocalSyncedData';
-import { InlineBanner } from '@/components/ui/InlineBanner';
+import { InlineBanner } from 'writer-ui/InlineBanner';
 
 export interface CloudBackupNudgeProps {
   hasKey: boolean;

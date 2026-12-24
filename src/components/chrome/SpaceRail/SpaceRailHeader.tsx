@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { routes } from '@/lib/routes';
 import { APP_VERSION_LABEL } from '@/lib/version';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { Link } from '@/components/ui/Link';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { Tooltip, TooltipContent, TooltipTrigger } from 'writer-ui/tooltip';
+import { Link } from 'writer-ui/Link';
+import { Eyebrow } from 'writer-ui/Eyebrow';
 
 export const SpaceRailHeader = () => {
   const { t } = useTranslation('screens');

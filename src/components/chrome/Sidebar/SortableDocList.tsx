@@ -1,7 +1,7 @@
 import {
   SortableContext,
   verticalListSortingStrategy,
-} from '@/components/libs/dnd';
+} from 'writer-ui/dnd';
 import type { Doc } from '@/db/schema';
 import { SortableDoc } from './SortableDoc';
 

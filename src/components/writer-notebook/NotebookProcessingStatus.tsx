@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from '@/components/ui/InlineBanner';
+import { InlineBanner } from 'writer-ui/InlineBanner';
 
 interface NotebookProcessingStatusProps {
   readonly processing: boolean;

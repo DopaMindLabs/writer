@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { TypographyP } from '@/components/ui/typography';
+import { Eyebrow } from 'writer-ui/Eyebrow';
+import { TypographyP } from 'writer-ui/typography';
 
 interface PdfReaderPanelProps {
   title: string;

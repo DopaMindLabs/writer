@@ -1,6 +1,6 @@
 import { renameDoc } from '@/lib/docs';
 import type { Doc } from '@/db/schema';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 import { DocRowMenu } from '@/components/chrome/DocRowMenu';
 import { DocLinkBody } from './DocLinkBody';
 import { useInlineRename } from './useInlineRename';

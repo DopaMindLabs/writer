@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { Maximize2, X } from '@/components/libs/icons';
+import { Maximize2, X } from 'writer-ui/icons';
 import { useNavigate } from 'react-router-dom';
 import { useUI } from '@/store/ui';
 import { useSpace } from '@/hooks/useSpaces';
-import { IconButton } from '@/components/ui/icon';
+import { IconButton } from 'writer-ui/icon';
 import { CitationsPane } from './CitationsPane';
 import { routes } from '@/lib/routes';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { Eyebrow } from 'writer-ui/Eyebrow';
 
 interface CitationsSidePanelProps {
   spaceId: string;

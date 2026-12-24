@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Plus } from '@/components/libs/icons';
-import { Button } from '@/components/ui/Button';
-import { TextField } from '@/components/ui/TextField';
+import { Plus } from 'writer-ui/icons';
+import { Button } from 'writer-ui/Button';
+import { TextField } from 'writer-ui/TextField';
 import type { AddSectionController } from './Sidebar.types';
 
 export const AddSectionRow = ({ add }: { add: AddSectionController }) => {

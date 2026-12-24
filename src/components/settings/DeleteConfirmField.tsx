@@ -1,6 +1,6 @@
-import { Label } from '@/components/ui/Label';
-import { eyebrowRecipe } from '@/components/ui/Eyebrow.recipe';
-import { cn } from '@/lib/utils';
+import { Label } from 'writer-ui/Label';
+import { eyebrowRecipe } from 'writer-ui/recipes';
+import { cn } from 'writer-ui/cn';
 
 interface DeleteConfirmFieldProps {
   label: string;

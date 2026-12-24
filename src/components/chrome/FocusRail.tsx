@@ -1,20 +1,20 @@
-import { MoreVertical } from '@/components/libs/icons';
+import { MoreVertical } from 'writer-ui/icons';
 import { useTranslation } from 'react-i18next';
 import { useSpaces } from '@/hooks/useSpaces';
 import { routes } from '@/lib/routes';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@/components/ui/tooltip';
+} from 'writer-ui/tooltip';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@/components/ui/popover';
-import { IconButton } from '@/components/ui/icon';
-import { Link } from '@/components/ui/Link';
+} from 'writer-ui/popover';
+import { IconButton } from 'writer-ui/icon';
+import { Link } from 'writer-ui/Link';
 import { QuickSettingsPopover } from './QuickSettings';
 
 interface FocusRailProps {

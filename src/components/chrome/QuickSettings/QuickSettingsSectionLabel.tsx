@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { SectionLabel as UISectionLabel } from '@/components/ui/SectionLabel';
+import { SectionLabel as UISectionLabel } from 'writer-ui/SectionLabel';
 
 interface SectionLabelProps {
   children: ReactNode;

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { Eyebrow } from 'writer-ui/Eyebrow';
 
 /**
  * The dashed drop target shown over the library while a file is dragged onto the

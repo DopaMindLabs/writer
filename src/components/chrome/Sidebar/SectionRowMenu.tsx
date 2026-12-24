@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MoreVertical } from '@/components/libs/icons';
-import { IconButton } from '@/components/ui/icon';
+import { MoreVertical } from 'writer-ui/icons';
+import { IconButton } from 'writer-ui/icon';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from 'writer-ui/dropdown-menu';
 import type { Section } from '@/db/schema';
 import { useDeferredMenuAction } from '@/components/chrome/useDeferredMenuAction';
 import { DeleteSectionDialog } from './DeleteSectionDialog';

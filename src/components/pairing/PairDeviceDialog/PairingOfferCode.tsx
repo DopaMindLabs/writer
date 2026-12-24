@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { PairingCodeDisplay } from '@/components/pairing/PairingCodeDisplay/PairingCodeDisplay';
-import { Button } from '@/components/ui/Button';
-import { StatusGlyph } from '@/components/ui/StatusGlyph';
-import { TypographyMuted } from '@/components/ui/typography';
+import { Button } from 'writer-ui/Button';
+import { StatusGlyph } from 'writer-ui/StatusGlyph';
+import { TypographyMuted } from 'writer-ui/typography';
 import type { PairingExchange } from './usePairingExchange';
 
 /**

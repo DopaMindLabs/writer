@@ -2,10 +2,10 @@ import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useImportSpace } from '@/hooks/useImportSpace';
 import { TabHeader } from '@/components/settings/TabHeader';
-import { SettingRow } from '@/components/settings/SettingRow';
+import { SettingRow } from 'writer-ui/SettingRow';
 import { ComingSoonRow } from '@/components/settings/ComingSoonRow';
-import { Button } from '@/components/ui/Button';
-import { StatusGlyph } from '@/components/ui/StatusGlyph';
+import { Button } from 'writer-ui/Button';
+import { StatusGlyph } from 'writer-ui/StatusGlyph';
 import { StoragePersistenceRow } from '@/components/settings/tabs/StoragePersistenceRow';
 
 export const ExportImportTab = () => {

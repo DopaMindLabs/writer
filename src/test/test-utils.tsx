@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react';
 import { render, type RenderOptions } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { TooltipProvider } from '@/components/ui/tooltip';
+import { TooltipProvider } from 'writer-ui/tooltip';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 
 interface ProvidersProps {

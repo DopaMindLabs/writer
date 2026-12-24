@@ -96,6 +96,10 @@ External packages     (dexie, yjs, lexical, zustand, …)
 - `src/lib/cloud/cloudClient.ts` remains the only module that touches `db.cloud`, and is now
   an implementation detail of the Dexie Cloud adapter.
 - `src/lib/docs/docRepository.ts` is the single write path for the `docs` table.
+- [`writer-ui`](../packages/writer-ui/README.md) owns the shared React primitives, Radix
+  wrappers, icons, drag-and-drop bindings and styling helpers. Screens and feature components
+  import its public subpaths. Writer supplies theme tokens, translations and the offline QR
+  scanner. The package has no imports from the app.
 - `packages/writer-notebook` is the reusable Notebook domain/browser package. It does not import
   Writer, React, Dexie, Lexical, Yjs or `writer-sync`; `src/lib/writerNotebookIntegration/` is the
   host composition boundary that adds space scope, Dexie transactions and replication metadata.
@@ -454,6 +458,7 @@ Route mounts WriteScreen / ReadScreen / SplitScreen
 | Editor | Unit | `src/editor/**/*.test.{ts,tsx}` |
 | Hooks | Unit | `src/hooks/**/*.test.{ts,tsx}` |
 | Stores | Unit | `src/store/**/*.test.ts` |
+| UI primitives | Unit, snapshot and consumer | `packages/writer-ui/{src,test}/**/*.test.{ts,tsx}` |
 | Theme / a11y | Unit + snapshot | `src/theme/**/*.test.ts` |
 | E2E — collab | Playwright | `e2e/multi-tab-sync.spec.ts`, `e2e/cloud-crdt-recovery.spec.ts`, `e2e/cloud-sync.spec.ts` |
 | E2E — editor | Playwright | `e2e/editor.spec.ts`, `e2e/persistence.spec.ts` |

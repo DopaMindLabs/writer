@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { Chip } from '@/components/ui/Chip';
+import { Chip } from 'writer-ui/Chip';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@/components/ui/tooltip';
+} from 'writer-ui/tooltip';
 import type { InspectorToggle } from '@/db/schema';
 
 interface InspectorToggleSelectorProps {

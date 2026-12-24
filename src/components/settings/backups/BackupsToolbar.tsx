@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/Button';
-import { TypographyP } from '@/components/ui/typography';
+import { Button } from 'writer-ui/Button';
+import { TypographyP } from 'writer-ui/typography';
 import { MAX_BACKUPS_PER_SPACE } from '@/lib/backup/createSpaceBackup';
 
 interface BackupsToolbarProps {

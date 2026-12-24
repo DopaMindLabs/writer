@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { DndContext } from '@/components/libs/dnd';
+import { DndContext } from 'writer-ui/dnd';
 import { renderWithProviders, screen } from '@/test/test-utils';
 import type { Doc } from '@/db/schema';
 import { sampleMetadata } from '@/test/fixtures';

@@ -24,18 +24,18 @@ Use the token-backed Tailwind classes from `tailwind.config.ts` / `src/index.css
 **Never hard-code a hex colour or a raw `px` value** for anything a token covers.
 
 ### Primitives
-Build from `src/components/ui/` — Button, TextField, Select, Checkbox, RadioRow,
+Build from `packages/writer-ui/src/` — Button, TextField, Select, Checkbox, RadioRow,
 FormRow, Fieldset, Chip / ChipGroup, dialog, popover, tooltip, tabs, `InlineBanner`,
 `StatusGlyph`, `StatusBadge`, `SkipLink`, `VisuallyHidden`.
 
-Survey `docs/design-system.md` component tables **and** `src/components/ui/` before
-writing new markup. If no suitable primitive exists, add it under `src/components/ui/`
+Survey `docs/design-system.md` component tables **and** `packages/writer-ui/src/` before
+writing new markup. If no suitable primitive exists, add it under `packages/writer-ui/src/`
 and update `docs/design-system.md` — do not work around the gap.
 
 ### Composition helpers
-`cva` from `@/components/libs/variants`, `cn` from `@/lib/utils`, Radix wrappers from
-`@/components/libs/primitives`, icons from `@/components/libs/icons`, drag-and-drop from
-`@/components/libs/dnd` (never raw `lucide-react` or `@dnd-kit/*` imports).
+`cva` from `writer-ui/variants`, `cn` from `writer-ui/cn`, Radix wrappers from
+`writer-ui` subpaths such as `writer-ui/dialog`, icons from `writer-ui/icons`,
+drag-and-drop from `writer-ui/dnd` (never raw `lucide-react` or `@dnd-kit/*` imports).
 
 ## Accessibility requirements (every UI change)
 

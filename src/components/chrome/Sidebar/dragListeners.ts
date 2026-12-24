@@ -2,7 +2,7 @@ import type { DragEvent, KeyboardEvent, SyntheticEvent } from 'react';
 import type {
   DraggableAttributes,
   DraggableSyntheticListeners,
-} from '@/components/libs/dnd';
+} from 'writer-ui/dnd';
 
 /**
  * Interactive descendants that must never begin a row drag: the kebab trigger

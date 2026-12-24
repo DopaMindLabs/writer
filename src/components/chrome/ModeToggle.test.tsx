@@ -1,6 +1,6 @@
 import { fireEvent } from '@testing-library/react';
 import { renderWithProviders, screen } from '@/test/test-utils';
-import * as platform from '@/lib/shortcuts/platform';
+import * as platform from 'writer-ui/platform';
 import { FocusToggle, ModeTabs } from './ModeToggle';
 
 describe('ModeTabs', () => {

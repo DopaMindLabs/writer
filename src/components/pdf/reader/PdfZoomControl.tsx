@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { IconButton } from '@/components/ui/icon';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { ZoomIn, ZoomOut } from '@/components/libs/icons';
+import { IconButton } from 'writer-ui/icon';
+import { Eyebrow } from 'writer-ui/Eyebrow';
+import { ZoomIn, ZoomOut } from 'writer-ui/icons';
 
 interface PdfZoomControlProps {
   /** Current page scale (1 = 100%). */

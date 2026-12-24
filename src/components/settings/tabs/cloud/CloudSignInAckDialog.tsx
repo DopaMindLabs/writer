@@ -6,7 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from '@/components/ui/dialog';
+} from 'writer-ui/dialog';
 import { CloudSignInAckFields } from './CloudSignInAckFields';
 
 export interface CloudSignInAckDialogProps {

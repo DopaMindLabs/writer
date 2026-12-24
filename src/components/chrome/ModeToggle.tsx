@@ -2,7 +2,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useCallback, useEffect, type ComponentType, type SVGProps } from 'react';
 import { useTranslation } from 'react-i18next';
 import { invariant } from '@/lib/invariant';
-import { formatChord } from '@/lib/shortcuts/formatChord';
+import { formatChord } from 'writer-ui/formatChord';
 import {
   BookOpen,
   Brain,
@@ -10,10 +10,10 @@ import {
   Maximize2,
   Minimize2,
   Pencil,
-} from '@/components/libs/icons';
-import { cn } from '@/lib/utils';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { Link } from '@/components/ui/Link';
+} from 'writer-ui/icons';
+import { cn } from 'writer-ui/cn';
+import { Tooltip, TooltipContent, TooltipTrigger } from 'writer-ui/tooltip';
+import { Link } from 'writer-ui/Link';
 import { routes } from '@/lib/routes';
 
 export type Mode = 'write' | 'focus' | 'read' | 'split' | 'dump';

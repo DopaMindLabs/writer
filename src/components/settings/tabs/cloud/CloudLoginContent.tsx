@@ -4,10 +4,10 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { TextField } from '@/components/ui/TextField';
-import { Button } from '@/components/ui/Button';
-import { InlineBanner } from '@/components/ui/InlineBanner';
+} from 'writer-ui/dialog';
+import { TextField } from 'writer-ui/TextField';
+import { Button } from 'writer-ui/Button';
+import { InlineBanner } from 'writer-ui/InlineBanner';
 import type { DXCUserInteraction } from '@/lib/cloud/cloudClient';
 
 interface Field {

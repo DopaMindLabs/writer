@@ -1,6 +1,6 @@
 import { useMatch } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from '@/components/ui/InlineBanner';
+import { InlineBanner } from 'writer-ui/InlineBanner';
 import { useDocuments } from '@/hooks/useDocuments';
 import { useWriterNotebookSummaries } from '@/hooks/useWriterNotebooks';
 import { getTemplate } from '@/data/templates';

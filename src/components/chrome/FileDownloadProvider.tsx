@@ -1,7 +1,7 @@
 import { useCallback, useState, type PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from '@/components/ui/InlineBanner';
-import { NoticeDock } from '@/components/ui/NoticeDock';
+import { InlineBanner } from 'writer-ui/InlineBanner';
+import { NoticeDock } from 'writer-ui/NoticeDock';
 import { FileDownloadContext } from '@/lib/fileDownloadContext';
 
 interface FileDownloadProps {

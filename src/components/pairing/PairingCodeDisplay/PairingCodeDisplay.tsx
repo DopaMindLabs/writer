@@ -1,10 +1,10 @@
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { splitIntoQrParts } from 'writer-sync/pairing';
-import { InlineBanner } from '@/components/ui/InlineBanner';
-import { Label } from '@/components/ui/Label';
-import { QrCode } from '@/components/ui/QrCode';
-import { TextArea } from '@/components/ui/TextArea';
+import { InlineBanner } from 'writer-ui/InlineBanner';
+import { Label } from 'writer-ui/Label';
+import { QrCode } from 'writer-ui/QrCode';
+import { TextArea } from 'writer-ui/TextArea';
 import { PairingCodePager } from './PairingCodePager';
 
 /**

@@ -199,20 +199,20 @@ System" design spec. When adding or changing any component or feature, verify it
   px colour** — there is a token for it.
 - **Survey the whole catalogue before choosing a primitive.** When planning *any* UI
   addition or change — even a single line of copy — read the full component inventory first
-  (`docs/design-system.md` component tables and `src/components/ui/`, mirrored in Storybook)
+  (`docs/design-system.md` component tables and `packages/writer-ui/src/`, mirrored in Storybook)
   and pick the primitive whose **documented use** matches the intent: a persistent notice is
   `InlineBanner`, inline status is `StatusGlyph`, row state is `StatusBadge`, meta/blurb voice
   is the `caption` typography, and so on. Never choose by copying whatever the neighbouring
   code happens to use.
-- **Compose, don't reinvent.** Build from the existing primitives in `src/components/ui/`
+- **Compose, don't reinvent.** Build from the existing primitives in `packages/writer-ui/src/`
   (Button, TextField, Select, Checkbox, RadioRow, FormRow, Fieldset, Chip/ChipGroup, dialog,
-  popover, tooltip, tabs, …). Style variants with `cva` (`@/components/libs/variants`) + `cn`
-  (`@/lib/utils`); use Radix wrappers from `@/components/libs/primitives` and icons from
-  `@/components/libs/icons`. Don't duplicate a primitive or reach for a raw `lucide-react`
-  import.
+  popover, tooltip, tabs, …). Import from public subpaths such as `writer-ui/Button`
+  and `writer-ui/dialog`. Style variants with `cva` (`writer-ui/variants`) and `cn`
+  (`writer-ui/cn`). Use icons from `writer-ui/icons` and drag-and-drop from `writer-ui/dnd`.
+  Don't duplicate a primitive or reach for a raw `lucide-react` import.
 - **Raise gaps, don't work around them.** If no suitable primitive or token exists, **do not**
   hard-code a one-off. Give feedback that the design system must be extended — add the
-  primitive under `src/components/ui/` and update `docs/design-system.md` to match — so the DS
+  primitive under `packages/writer-ui/src/` and update `docs/design-system.md` to match — so the DS
   stays the source of truth and the gap is addressed, not buried.
 - **HOCs must be composed from and consistent with the DS** — its primitives and tokens, not
   bespoke markup or colours.

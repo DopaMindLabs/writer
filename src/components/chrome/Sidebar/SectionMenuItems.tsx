@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
+import { DropdownMenuItem } from 'writer-ui/dropdown-menu';
 
 interface SectionMenuItemsProps {
   sectionId: string;

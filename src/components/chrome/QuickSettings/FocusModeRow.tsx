@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
-import { PillToggle } from '@/components/ui/PillToggle';
-import { Kbd } from '@/components/ui/Kbd';
+import { PillToggle } from 'writer-ui/PillToggle';
+import { Kbd } from 'writer-ui/Kbd';
 import { QuickSettingRow } from './QuickSettingRow';
 
 export const FocusModeRow = () => {

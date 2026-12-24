@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from '@/components/ui/InlineBanner';
-import { TypographyP } from '@/components/ui/typography';
+import { InlineBanner } from 'writer-ui/InlineBanner';
+import { TypographyP } from 'writer-ui/typography';
 
 interface PdfViewerStatusProps {
   status: 'loading' | 'error';

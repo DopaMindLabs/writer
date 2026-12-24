@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import type { SyncEntry } from '@/db/schema';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { EmptyState } from '@/components/ui/EmptyState';
-import { StatusBadge } from '@/components/ui/StatusBadge';
-import { TypographyLabel } from '@/components/ui/typography';
+import { Eyebrow } from 'writer-ui/Eyebrow';
+import { EmptyState } from 'writer-ui/EmptyState';
+import { StatusBadge } from 'writer-ui/StatusBadge';
+import { TypographyLabel } from 'writer-ui/typography';
 import { formatBytes, formatRelativeTime } from './syncFormat';
 
 interface SyncHistoryTableProps {

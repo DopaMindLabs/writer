@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { DragEndEvent } from '@/components/libs/dnd';
+import type { DragEndEvent } from 'writer-ui/dnd';
 import { moveDoc } from '@/lib/docs';
 import { reorderSection } from '@/lib/sections';
 import type { Doc, Section } from '@/db/schema';

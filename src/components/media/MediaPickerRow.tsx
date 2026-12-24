@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { TypographyP } from '@/components/ui/typography';
+import { Button } from 'writer-ui/Button';
+import { Eyebrow } from 'writer-ui/Eyebrow';
+import { TypographyP } from 'writer-ui/typography';
 import { formatBytes } from '@/components/settings/sync/syncFormat';
 import type { MediaItem } from '@/db/schema';
 

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { HelpCircle } from '@/components/libs/icons';
-import { Link } from '@/components/ui/Link';
-import { cn } from '@/lib/utils';
+import { HelpCircle } from 'writer-ui/icons';
+import { Link } from 'writer-ui/Link';
+import { cn } from 'writer-ui/cn';
 import { routes } from '@/lib/routes';
 
 export interface LearnMoreProps {

@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MoreHorizontal } from '@/components/libs/icons';
-import { IconButton } from '@/components/ui/icon';
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { MoreHorizontal } from 'writer-ui/icons';
+import { IconButton } from 'writer-ui/icon';
+import { ConfirmDialog } from 'writer-ui/ConfirmDialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from 'writer-ui/dropdown-menu';
 
 interface NotebookPageMenuProps {
   readonly canMoveEarlier: boolean;

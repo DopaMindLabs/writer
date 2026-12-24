@@ -4,7 +4,7 @@ import animate from 'tailwindcss-animate';
 
 const config: Config = {
   darkMode: ['class', '[data-theme="dark"]'],
-  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  content: ['./index.html', './src/**/*.{ts,tsx}', './packages/writer-ui/src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {

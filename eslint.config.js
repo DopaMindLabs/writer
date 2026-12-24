@@ -115,8 +115,9 @@ export default tseslint.config(
       'src/**/*.test.{ts,tsx}',
       'src/**/*.stories.{ts,tsx}',
       'src/test/**',
-      'packages/*/src/**/*.test.ts',
-      'packages/*/test/**/*.ts',
+      'packages/*/src/**/*.test.{ts,tsx}',
+      'packages/*/src/**/*.stories.{ts,tsx}',
+      'packages/*/test/**/*.{ts,tsx}',
       'e2e/**/*.ts',
       '.storybook/**/*.{ts,tsx}',
     ],
@@ -171,6 +172,17 @@ export default tseslint.config(
         'error',
         {
           patterns: [
+            {
+              group: [
+                '@dnd-kit/*',
+                '@radix-ui/*',
+                'lucide-react',
+                'class-variance-authority',
+                'clsx',
+                'tailwind-merge',
+              ],
+              message: 'Use the shared components and helpers exported by writer-ui.',
+            },
             {
               regex: '^\\.\\./',
               message:

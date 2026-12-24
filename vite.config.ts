@@ -145,15 +145,17 @@ export default defineConfig(({ command, mode }) => ({
           include: ['src/**/*.test.{ts,tsx}'],
         },
       },
-      // The standalone packages need neither the app database nor a browser.
+      // Only the UI package needs a DOM. No workspace needs Writer's database.
       ...readdirSync(new URL('./packages', import.meta.url), { withFileTypes: true })
         .filter((entry) => entry.isDirectory())
         .map(({ name }) => ({
           extends: true,
           test: {
             name,
-            environment: 'node',
-            include: [`packages/${name}/{src,test}/**/*.test.ts`],
+            ...(name === 'writer-ui'
+              ? { environment: 'jsdom', setupFiles: ['./src/test/setupDom.ts'] }
+              : { environment: 'node' }),
+            include: [`packages/${name}/{src,test}/**/*.test.{ts,tsx}`],
           },
         })),
     ],
@@ -170,6 +172,7 @@ export default defineConfig(({ command, mode }) => ({
         '**/*.d.ts',
         'packages/*/src/**/*.test.{ts,tsx}',
         'packages/*/src/**/*.types.ts',
+        'packages/*/src/**/*.stories.{ts,tsx}',
         'src/db/schema.ts',
         'src/data/templates/types.ts',
         'src/main.tsx',

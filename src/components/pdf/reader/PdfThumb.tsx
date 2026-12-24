@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { Eyebrow } from 'writer-ui/Eyebrow';
 import { swatchRecipe } from '@dopamindlabs/writer-pdf/annotations';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 import type { HighlightColor } from '@/theme/tokens';
 
 interface PdfThumbProps {

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { Kbd } from '@/components/ui/Kbd';
+import { Kbd } from 'writer-ui/Kbd';
 import { SectionLabel } from './QuickSettingsSectionLabel';
 import { ThemeRow } from './ThemeRow';
 import { ReadingWidthRow } from './ReadingWidthRow';

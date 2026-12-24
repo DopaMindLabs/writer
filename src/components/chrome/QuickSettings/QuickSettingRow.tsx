@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useCoarsePointer } from '@/hooks/useCoarsePointer';
-import { cn } from '@/lib/utils';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { cn } from 'writer-ui/cn';
+import { Eyebrow } from 'writer-ui/Eyebrow';
 
 export interface QuickSettingRowProps {
   label: string;

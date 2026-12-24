@@ -1,21 +1,21 @@
 import { useDeferredValue, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowUpRight } from '@/components/libs/icons';
+import { ArrowUpRight } from 'writer-ui/icons';
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { SearchField } from '@/components/ui/SearchField';
-import { Kbd } from '@/components/ui/Kbd';
-import { Link } from '@/components/ui/Link';
+} from 'writer-ui/dialog';
+import { SearchField } from 'writer-ui/SearchField';
+import { Kbd } from 'writer-ui/Kbd';
+import { Link } from 'writer-ui/Link';
 import { routes } from '@/lib/routes';
 import { useHelp } from '@/store/help';
 import { searchHelp, type HelpSearchResult } from '@/lib/help/search';
 import { HelpResultList } from './HelpSearch';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { Eyebrow } from 'writer-ui/Eyebrow';
 
 const SHORTCUTS: readonly { readonly keys: string; readonly labelKey: string }[] = [
   { keys: 'mod+k', labelKey: 'shortcuts.help' },

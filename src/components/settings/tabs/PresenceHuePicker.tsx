@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 import { PRESENCE_HUES, type PresenceHue } from '@/lib/profile/profile';
 import { nextHueIndexForKey } from './presenceHueKeyboard';
 

@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { TabHeader } from '@/components/settings/TabHeader';
-import { SettingRow } from '@/components/settings/SettingRow';
+import { SettingRow } from 'writer-ui/SettingRow';
 import { INSPECTOR_TOGGLE_ROWS } from '@/components/settings/docInspectorRows';
 import { InspectorToggleSelector } from '@/components/settings/InspectorToggleSelector';
-import { Chip } from '@/components/ui/Chip';
+import { Chip } from 'writer-ui/Chip';
 import { useGlobalInspectorConfig } from '@/hooks/useDocInspectorConfig';
 import {
   setGlobalToggle,

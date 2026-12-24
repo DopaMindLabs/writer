@@ -7,9 +7,9 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { TextField } from '@/components/ui/TextField';
-import { Button } from '@/components/ui/Button';
+} from 'writer-ui/dialog';
+import { TextField } from 'writer-ui/TextField';
+import { Button } from 'writer-ui/Button';
 import { useUI } from '@/store/ui';
 import { db } from '@/db/db';
 import { createRevision } from '@/lib/revisions';

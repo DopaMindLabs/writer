@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { updateDocTypography } from '@/lib/docs';
 import type { Doc } from '@/db/schema';
-import { Button } from '@/components/ui/Button';
+import { Button } from 'writer-ui/Button';
 import type { EditorFont, EditorSize } from '@/lib/editorTypography';
 import { useUI } from '@/store/ui';
 import { FontRow } from './EditorTypographyControl/FontRow';

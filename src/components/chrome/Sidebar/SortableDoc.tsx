@@ -1,6 +1,6 @@
-import { CSS, useSortable } from '@/components/libs/dnd';
+import { CSS, useSortable } from 'writer-ui/dnd';
 import type { Doc } from '@/db/schema';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 import { DocLink } from './DocLink';
 import { surfaceDragProps } from './dragListeners';
 

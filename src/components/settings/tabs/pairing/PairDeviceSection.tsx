@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from '@/components/settings/SettingRow';
-import { Button } from '@/components/ui/Button';
+import { SettingRow } from 'writer-ui/SettingRow';
+import { Button } from 'writer-ui/Button';
 import { setJournalRetentionDays } from '@/lib/writerSyncIntegration/journalRetentionPreference';
 import { useJournalRetention } from '@/lib/writerSyncIntegration/useJournalRetention';
 import { JournalRetentionSelector } from './JournalRetentionSelector';

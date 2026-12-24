@@ -7,11 +7,11 @@ import {
   DialogPrimitivePortal,
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
-} from '@/components/ui/dialog.primitives';
+} from 'writer-ui/dialog-parts';
 import { useUI } from '@/store/ui';
 import { SpaceRail } from '@/components/chrome/SpaceRail';
 import { Sidebar } from '@/components/chrome/Sidebar';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 
 interface MobileNavDrawerProps {
   spaceId: string;

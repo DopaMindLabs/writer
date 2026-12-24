@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { DialogPrimitiveClose } from '@/components/ui/dialog.primitives';
+import { DialogPrimitiveClose } from 'writer-ui/dialog-parts';
 import { useUI } from '@/store/ui';
 
 export const InspectorItem = () => {

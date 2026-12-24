@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from '@/components/ui/Link';
+import { Link } from 'writer-ui/Link';
 import type { Doc } from '@/db/schema';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 import { DocRenameField } from './DocRenameField';
 import type { InlineRename } from './Sidebar.types';
 

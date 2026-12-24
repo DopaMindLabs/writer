@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from '@/components/ui/Link';
+import { Link } from 'writer-ui/Link';
 import {
   TypographyH1,
   TypographyLabel,
   TypographyMuted,
-} from '@/components/ui/typography';
+} from 'writer-ui/typography';
 import { routes } from '@/lib/routes';
 
 export const NotFoundScreen = () => {

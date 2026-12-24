@@ -21,7 +21,7 @@ import {
 } from '@/hooks/useNoteAttachments';
 import { useConnections } from '@/hooks/useConnections';
 import { useCanvasPdfDrop } from '@/hooks/useCanvasPdfDrop';
-import { InlineBanner } from '@/components/ui/InlineBanner';
+import { InlineBanner } from 'writer-ui/InlineBanner';
 import { useSpace } from '@/hooks/useSpaces';
 import { useUI } from '@/store/ui';
 import { getTemplate } from '@/data/templates';
@@ -38,7 +38,7 @@ import {
   type Connection,
   type NoteAttachment,
 } from '@/db/schema';
-import { TypographyLabel, TypographyP } from '@/components/ui/typography';
+import { TypographyLabel, TypographyP } from 'writer-ui/typography';
 
 interface BrainSpaceCanvasProps {
   spaceId: string;

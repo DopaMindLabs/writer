@@ -1,5 +1,5 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import * as platform from '@/lib/shortcuts/platform';
+import * as platform from 'writer-ui/platform';
 import { searchHelp } from './search';
 
 describe('searchHelp', () => {

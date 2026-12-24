@@ -6,10 +6,10 @@ import {
   History,
   MoreHorizontal,
   X,
-} from '@/components/libs/icons';
+} from 'writer-ui/icons';
 import { useUI, type InspectorSection } from '@/store/ui';
-import { IconButton } from '@/components/ui/icon';
-import { cn } from '@/lib/utils';
+import { IconButton } from 'writer-ui/icon';
+import { cn } from 'writer-ui/cn';
 
 const ITEMS: { id: InspectorSection; Icon: typeof List }[] = [
   { id: 'outline', Icon: List },

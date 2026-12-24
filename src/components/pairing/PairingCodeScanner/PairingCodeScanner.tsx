@@ -7,8 +7,9 @@ import {
   type QrCollectionProgress,
 } from 'writer-sync/pairing';
 import type { QrScanner } from 'writer-qr/scan';
-import { QrScanInput } from '@/components/ui/QrScanInput/QrScanInput';
-import { StatusGlyph } from '@/components/ui/StatusGlyph';
+import { QrScanInput } from 'writer-ui/QrScanInput';
+import { StatusGlyph } from 'writer-ui/StatusGlyph';
+import { createAppQrScanner } from '@/lib/qr/appQrScanner';
 
 /**
  * Reads the other device's pairing code, symbol by symbol.
@@ -43,6 +44,7 @@ export const PairingCodeScanner = ({
   requestCamera,
 }: PairingCodeScannerProps) => {
   const { t } = useTranslation('screens');
+  const [detector] = useState(() => scanner ?? createAppQrScanner());
   const collector = useRef(createQrPartCollector());
   const [progress, setProgress] = useState<QrCollectionProgress | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
@@ -67,7 +69,7 @@ export const PairingCodeScanner = ({
     <div className="flex flex-col gap-4" data-testid="pairing-code-scanner">
       <QrScanInput
         onScan={handleScan}
-        scanner={scanner}
+        scanner={detector}
         requestCamera={requestCamera}
         cameraLabel={t('settings.pairing.scan.cameraLabel')}
         cameraStartLabel={t('settings.pairing.scan.cameraStartLabel')}

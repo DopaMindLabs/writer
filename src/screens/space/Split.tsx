@@ -31,12 +31,12 @@ import { useDocuments, useDocument } from '@/hooks/useDocuments';
 import type { Doc } from '@/db/schema';
 import { useUI } from '@/store/ui';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 import { isLockedStatus } from '@/lib/docInspector/status';
 import { routes } from '@/lib/routes';
-import { Select, type SelectOption } from '@/components/ui/Select';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { eyebrowRecipe } from '@/components/ui/Eyebrow.recipe';
+import { Select, type SelectOption } from 'writer-ui/Select';
+import { Eyebrow } from 'writer-ui/Eyebrow';
+import { eyebrowRecipe } from 'writer-ui/recipes';
 
 // Lazily loaded so the pdf.js engine chunk the media surface pulls in stays out
 // of the Split chunk — matching how App.tsx code-splits the library/viewer routes.

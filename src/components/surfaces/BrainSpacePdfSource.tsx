@@ -1,9 +1,9 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { ExternalLink } from '@/components/libs/icons';
-import { IconButton } from '@/components/ui/icon';
-import { TypographyP } from '@/components/ui/typography';
+import { ExternalLink } from 'writer-ui/icons';
+import { IconButton } from 'writer-ui/icon';
+import { TypographyP } from 'writer-ui/typography';
 import { useMediaItem } from '@/hooks/useMediaItem';
 import { routes } from '@/lib/routes';
 

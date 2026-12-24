@@ -5,9 +5,9 @@ import {
   DialogPrimitivePortal,
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
-} from '@/components/ui/dialog.primitives';
+} from 'writer-ui/dialog-parts';
 import { useUI } from '@/store/ui';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 import { MobileInspectorDrawer } from '@/components/chrome/MobileInspectorDrawer';
 import { MenuSection } from './MenuSection';
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { EmptyState } from '@/components/ui/EmptyState';
+import { EmptyState } from 'writer-ui/EmptyState';
 import { MediaLibraryHeader } from '@/components/media/MediaLibraryHeader';
 import { MediaLibraryDropOverlay } from '@/components/media/MediaLibraryDropOverlay';
 import { MediaLibraryControls } from '@/components/media/MediaLibraryControls';

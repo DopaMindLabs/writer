@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from '@/components/settings/SettingRow';
-import { Button } from '@/components/ui/Button';
+import { SettingRow } from 'writer-ui/SettingRow';
+import { Button } from 'writer-ui/Button';
 
 interface SyncFolderRowProps {
   folderName: string | null;

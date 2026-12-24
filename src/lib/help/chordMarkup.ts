@@ -1,5 +1,5 @@
-import { formatChord } from '@/lib/shortcuts/formatChord';
-import type { PlatformNavigator } from '@/lib/shortcuts/platform';
+import { formatChord } from 'writer-ui/formatChord';
+import type { PlatformNavigator } from 'writer-ui/platform';
 
 /**
  * Help articles write a shortcut as an inline code span holding a

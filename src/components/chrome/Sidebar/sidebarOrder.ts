@@ -1,4 +1,4 @@
-import { arrayMove } from '@/components/libs/dnd';
+import { arrayMove } from 'writer-ui/dnd';
 import type { Doc, Section } from '@/db/schema';
 import type { SidebarDrop } from './resolveSidebarDrop';
 

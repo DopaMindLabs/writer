@@ -8,7 +8,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from 'writer-ui/dropdown-menu';
 import { DocSectionSubmenu } from './DocSectionSubmenu';
 
 const NOTES_SECTION: Section = {

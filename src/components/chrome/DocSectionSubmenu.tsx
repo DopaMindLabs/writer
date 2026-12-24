@@ -4,8 +4,8 @@ import {
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
-} from '@/components/ui/dropdown-menu';
-import { SearchableMenuList } from '@/components/ui/SearchableMenuList';
+} from 'writer-ui/dropdown-menu';
+import { SearchableMenuList } from 'writer-ui/SearchableMenuList';
 import { useSections } from '@/hooks/useDocuments';
 import { moveDoc } from '@/lib/docs';
 import type { Doc } from '@/db/schema';

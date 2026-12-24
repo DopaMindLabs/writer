@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ChipGroup, type ChipGroupOption } from '@/components/ui/ChipGroup';
+import { ChipGroup, type ChipGroupOption } from 'writer-ui/ChipGroup';
 import { RETENTION_OPTIONS } from '@/lib/writerSyncIntegration/journalRetentionPreference';
 
 export interface JournalRetentionSelectorProps {

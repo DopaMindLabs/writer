@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { EmptyState } from '@/components/ui/EmptyState';
-import { InlineBanner } from '@/components/ui/InlineBanner';
+import { EmptyState } from 'writer-ui/EmptyState';
+import { InlineBanner } from 'writer-ui/InlineBanner';
 import type { DeviceLinkStates } from '@/lib/writerSyncIntegration/peerLinkStatus';
 import type { TrustedDeviceEntry } from '@/lib/writerSyncIntegration/useTrustedDevices';
 import { TrustedDeviceRow } from './TrustedDeviceRow';

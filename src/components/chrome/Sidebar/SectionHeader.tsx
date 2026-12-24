@@ -1,13 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import { renameSection, isWorkshopLabel, isWorkshopSection } from '@/lib/sections';
 import type { Section } from '@/db/schema';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 import type { DragActivator } from './Sidebar.types';
 import { surfaceDragProps } from './dragListeners';
 import { useInlineRename } from './useInlineRename';
 import { SectionLabel } from './SectionLabel';
 import { SectionRowMenu } from './SectionRowMenu';
-import { eyebrowRecipe } from '@/components/ui/Eyebrow.recipe';
+import { eyebrowRecipe } from 'writer-ui/recipes';
 
 interface SectionHeaderProps {
   section: Section;

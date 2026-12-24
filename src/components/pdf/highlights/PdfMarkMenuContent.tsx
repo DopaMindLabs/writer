@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { ContextMenuRadioGroup } from '@/components/ui/context-menu';
+import { ContextMenuRadioGroup } from 'writer-ui/context-menu';
 import {
   ContextMenuItem,
   ContextMenuRadioItem,
   ContextMenuSeparator,
-} from '@/components/ui/context-menu';
+} from 'writer-ui/context-menu';
 import type { PdfAnnotation } from '@/db/schema';
 import type { HighlightColor } from '@/theme/tokens';
 import type { StripColor } from '@dopamindlabs/writer-pdf/annotations';

@@ -5,7 +5,7 @@ import {
   sortableKeyboardCoordinates,
   useSensor,
   useSensors,
-} from '@/components/libs/dnd';
+} from 'writer-ui/dnd';
 
 /**
  * Sensors shared by the sidebar's sortable lists. Mouse drags activate on

@@ -6,13 +6,13 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from '@/components/ui/dialog';
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { PillToggle } from '@/components/ui/PillToggle';
-import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { Pin, RotateCcw } from '@/components/libs/icons';
-import { IconButton } from '@/components/ui/icon';
+} from 'writer-ui/dialog';
+import { ConfirmDialog } from 'writer-ui/ConfirmDialog';
+import { PillToggle } from 'writer-ui/PillToggle';
+import { Button } from 'writer-ui/Button';
+import { Eyebrow } from 'writer-ui/Eyebrow';
+import { Pin, RotateCcw } from 'writer-ui/icons';
+import { IconButton } from 'writer-ui/icon';
 import { useUI, type DiffMode } from '@/store/ui';
 import { useRevisions } from '@/hooks/useRevisions';
 import { db } from '@/db/db';
@@ -24,7 +24,7 @@ import {
   lexicalJsonToPlainText,
   restoreRevision,
 } from '@/lib/revisions';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 import { appLogger } from '@/lib/appLogger';
 import {
   formatRevisionAge,

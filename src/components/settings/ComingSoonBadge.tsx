@@ -1,21 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/lib/utils';
+import { ComingSoonBadge as Badge, type ComingSoonBadgeProps } from 'writer-ui/ComingSoonBadge';
 
-interface ComingSoonBadgeProps {
-  className?: string;
-}
-
-export const ComingSoonBadge = ({ className }: ComingSoonBadgeProps) => {
+export const ComingSoonBadge = (props: Omit<ComingSoonBadgeProps, 'label'>) => {
   const { t } = useTranslation('screens');
-  return (
-    <span
-      data-testid="coming-soon-badge"
-      className={cn(
-        'inline-block bg-paper-2 px-1.5 py-0.5 font-mono text-[9px] tracking-wider text-ink-3',
-        className,
-      )}
-    >
-      {t('settings.comingSoonBadge')}
-    </span>
-  );
+  return <Badge {...props} label={t('settings.comingSoonBadge')} />;
 };

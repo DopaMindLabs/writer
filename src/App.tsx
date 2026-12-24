@@ -6,10 +6,10 @@ import {
   createHashRouter,
   RouterProvider,
 } from 'react-router-dom';
-import { TooltipProvider } from '@/components/ui/tooltip';
+import { TooltipProvider } from 'writer-ui/tooltip';
 import { BootErrorScreen } from '@/components/chrome/BootErrorScreen';
 import { RootLayout } from '@/components/chrome/RootLayout';
-import { TypographyMuted } from '@/components/ui/typography';
+import { TypographyMuted } from 'writer-ui/typography';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { A11yPreferenceProvider } from '@/theme/A11yPreferenceProvider';
 import { SyncScheduler } from '@/lib/sync/SyncScheduler';

@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { ComingSoon } from '@/components/settings/ComingSoon';
-import { MenuItem } from '@/components/ui/MenuItem';
-import { PopoverClose } from '@/components/ui/popover';
-import { Link } from '@/components/ui/Link';
+import { MenuItem } from 'writer-ui/MenuItem';
+import { PopoverClose } from 'writer-ui/popover';
+import { Link } from 'writer-ui/Link';
 import { SectionLabel } from './QuickSettingsSectionLabel';
 import { popoverAppMenuLink } from './appMenuLinks';
 

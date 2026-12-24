@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 import type { BlockType } from '@/editor/formatting';
 
 export interface FloatingToolbarProps {

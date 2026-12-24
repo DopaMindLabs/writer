@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from '@/components/settings/SettingRow';
+import { SettingRow } from 'writer-ui/SettingRow';
 import { TabHeader } from '@/components/settings/TabHeader';
-import { LanguagePicker } from '@/components/ui/LanguagePicker';
+import { LanguagePicker } from '@/components/LanguagePicker';
 
 export const LanguageTab = () => {
   const { t } = useTranslation('screens');

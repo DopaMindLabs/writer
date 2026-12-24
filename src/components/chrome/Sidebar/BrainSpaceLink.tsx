@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from '@/components/ui/Link';
+import { Link } from 'writer-ui/Link';
 import { routes } from '@/lib/routes';
-import { cn } from '@/lib/utils';
+import { cn } from 'writer-ui/cn';
 
 export const BrainSpaceLink = ({
   spaceId,
@@ -40,7 +40,7 @@ export const BrainSpaceLink = ({
         className="inline-flex h-3 min-w-3 items-center justify-center font-mono text-[10px] text-ink-4"
       >
         {/* TODO: replace the ◦/◌ text glyphs with a proper SVG icon (see
-            @/components/libs/icons) so the count marker isn't font-dependent. */}
+            writer-ui/icons) so the count marker isn't font-dependent. */}
         {count > 0 ? `${String(count)}◦` : '◌'}
       </span>
     </Link>

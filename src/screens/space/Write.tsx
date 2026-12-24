@@ -24,7 +24,7 @@ import { useSections, useDocuments, useDocument } from '@/hooks/useDocuments';
 import { useUI, type InspectorMode } from '@/store/ui';
 import { isLockedStatus } from '@/lib/docInspector/status';
 import type { Doc, Section } from '@/db/schema';
-import { TypographyMuted, TypographyP } from '@/components/ui/typography';
+import { TypographyMuted, TypographyP } from 'writer-ui/typography';
 import { useAutoTour } from '@/tours';
 import { routes } from '@/lib/routes';
 

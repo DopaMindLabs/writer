@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/Button';
-import { TypographyMuted } from '@/components/ui/typography';
+import { Button } from 'writer-ui/Button';
+import { TypographyMuted } from 'writer-ui/typography';
 
 /**
  * The choice that opens the dialog: show a code, or scan the other device's.

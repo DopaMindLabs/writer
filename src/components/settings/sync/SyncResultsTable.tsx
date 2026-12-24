@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { StatusBadge } from '@/components/ui/StatusBadge';
-import { TypographyLabel } from '@/components/ui/typography';
+import { StatusBadge } from 'writer-ui/StatusBadge';
+import { TypographyLabel } from 'writer-ui/typography';
 import type { SpaceSyncResult } from '@/lib/sync/folderSync';
 
 interface SyncResultsTableProps {

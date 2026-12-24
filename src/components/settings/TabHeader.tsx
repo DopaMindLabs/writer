@@ -3,7 +3,7 @@ import {
   TypographyH1,
   TypographyLabel,
   TypographyP,
-} from '@/components/ui/typography';
+} from 'writer-ui/typography';
 
 interface TabHeaderProps {
   titleKey: string;

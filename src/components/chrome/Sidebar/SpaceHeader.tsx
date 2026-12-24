@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/Button';
-import { TextField } from '@/components/ui/TextField';
+import { Button } from 'writer-ui/Button';
+import { TextField } from 'writer-ui/TextField';
 import { renameSpace } from '@/lib/space/spaceRepository';
 import type { Space } from '@/db/schema';
 import { SpaceMenu } from './SpaceMenu';

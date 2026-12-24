@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { SearchField } from '@/components/ui/SearchField';
+import { SearchField } from 'writer-ui/SearchField';
 import { MediaFilterTabs } from './MediaFilterTabs';
 import { MediaSortMenu } from './MediaSortMenu';
 import type { MediaFilter, MediaSort } from '@/lib/media/libraryView';

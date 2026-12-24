@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/Button';
+import { Button } from 'writer-ui/Button';
 
 export interface CloudEncryptionControlsProps {
   hasKey: boolean;

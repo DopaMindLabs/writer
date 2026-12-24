@@ -3,11 +3,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/Button';
-import { TextField } from '@/components/ui/TextField';
-import { Label } from '@/components/ui/Label';
-import { InlineBanner } from '@/components/ui/InlineBanner';
+} from 'writer-ui/dialog';
+import { Button } from 'writer-ui/Button';
+import { TextField } from 'writer-ui/TextField';
+import { Label } from 'writer-ui/Label';
+import { InlineBanner } from 'writer-ui/InlineBanner';
 
 export interface CloudKeyConflictEraseStepProps {
   error: string | null;

@@ -1,6 +1,6 @@
 import type { Preview, Decorator, Loader } from '@storybook/react-vite';
 import { MemoryRouter } from 'react-router-dom';
-import { TooltipProvider } from '@/components/ui/tooltip';
+import { TooltipProvider } from 'writer-ui/tooltip';
 import { db } from '@/db/db';
 import {
   seedBasicSpace,

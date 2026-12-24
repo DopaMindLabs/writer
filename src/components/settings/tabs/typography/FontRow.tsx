@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from '@/components/settings/SettingRow';
-import { Chip } from '@/components/ui/Chip';
+import { SettingRow } from 'writer-ui/SettingRow';
+import { Chip } from 'writer-ui/Chip';
 import { useUI } from '@/store/ui';
 import { EDITOR_FONTS, editorFontStack } from '@/lib/editorTypography';
 

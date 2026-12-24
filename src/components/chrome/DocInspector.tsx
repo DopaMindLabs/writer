@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight, Pin, RotateCcw } from '@/components/libs/icons';
+import { ChevronRight, Pin, RotateCcw } from 'writer-ui/icons';
 import { useUI, type InspectorSection } from '@/store/ui';
 import { useRevisions } from '@/hooks/useRevisions';
 import { useDocument, useSections } from '@/hooks/useDocuments';
@@ -25,20 +25,20 @@ import type { InspectorToggleKey } from '@/lib/docInspector/features';
 import { appLogger } from '@/lib/appLogger';
 import { ComingSoon } from '@/components/settings/ComingSoon';
 import { EditorTypographyControl } from '@/components/docInspector/EditorTypographyControl';
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { Button } from '@/components/ui/Button';
-import { Kbd } from '@/components/ui/Kbd';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { IconButton } from '@/components/ui/icon';
-import { Select } from '@/components/ui/Select';
-import { TextField } from '@/components/ui/TextField';
-import { DateField } from '@/components/ui/DateField';
-import { cn } from '@/lib/utils';
+import { ConfirmDialog } from 'writer-ui/ConfirmDialog';
+import { Button } from 'writer-ui/Button';
+import { Kbd } from 'writer-ui/Kbd';
+import { Eyebrow } from 'writer-ui/Eyebrow';
+import { IconButton } from 'writer-ui/icon';
+import { Select } from 'writer-ui/Select';
+import { TextField } from 'writer-ui/TextField';
+import { DateField } from 'writer-ui/DateField';
+import { cn } from 'writer-ui/cn';
 import {
   formatRevisionAge,
   formatRevisionSubtitle,
 } from './revisionDisplay';
-import { eyebrowRecipe } from '@/components/ui/Eyebrow.recipe';
+import { eyebrowRecipe } from 'writer-ui/recipes';
 
 const TABS: InspectorSection[] = ['outline', 'info', 'history', 'actions'];
 

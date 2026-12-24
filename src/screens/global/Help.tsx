@@ -1,15 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { NavShell } from '@/components/chrome/NavShell';
-import type { NavTabDef, NavTabGroup } from '@/components/chrome/NavTabs';
-import { Card } from '@/components/ui/card';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { LanguagePicker } from '@/components/ui/LanguagePicker';
-import { Link } from '@/components/ui/Link';
+import type { NavTabDef, NavTabGroup } from 'writer-ui/NavTabs';
+import { Card } from 'writer-ui/card';
+import { Eyebrow } from 'writer-ui/Eyebrow';
+import { LanguagePicker } from '@/components/LanguagePicker';
+import { Link } from 'writer-ui/Link';
 import {
   TypographyH1,
   TypographyLead,
-} from '@/components/ui/typography';
+} from 'writer-ui/typography';
 import { invariant } from '@/lib/invariant';
 import { routes } from '@/lib/routes';
 import {
@@ -20,7 +20,7 @@ import {
 import { getHelpDoc } from '@/lib/help/content';
 import { HelpArticle } from '@/components/help/HelpArticle';
 import { HelpSearch } from '@/components/help/HelpSearch';
-import { SectionLabel } from '@/components/ui/SectionLabel';
+import { SectionLabel } from 'writer-ui/SectionLabel';
 
 const OVERVIEW_ID = 'overview';
 

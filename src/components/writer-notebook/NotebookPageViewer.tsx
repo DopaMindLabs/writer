@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { PageRotation } from 'writer-notebook/core';
 import { useTranslation } from 'react-i18next';
-import { useObjectUrl } from '@/hooks/useObjectUrl';
+import { useObjectUrl } from 'writer-ui/useObjectUrl';
 import { useSafeVectorDocument } from '@/hooks/useSafeVectorDocument';
-import { InlineBanner } from '@/components/ui/InlineBanner';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { InlineBanner } from 'writer-ui/InlineBanner';
+import { Tabs, TabsList, TabsTrigger } from 'writer-ui/tabs';
 import { SafeVectorPage } from './SafeVectorPage';
 
 interface NotebookPageViewerProps {

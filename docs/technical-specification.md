@@ -22,7 +22,7 @@
 
 **Tech stack.** React 19, Vite, TypeScript, Lexical (editor), Dexie (IndexedDB), Zustand (state), Tailwind, Radix UI primitives, Driver.js (tours), i18next (i18n).
 
-**Design system.** UI tokens, principles, and primitives are documented in [design-system.md](./design-system.md) — the single source of truth for components under `src/components/ui/` and the chrome/settings/surfaces that compose them.
+**Design system.** UI tokens, principles, and primitives are documented in [design-system.md](./design-system.md) — the single source of truth for components under `packages/writer-ui/src/` and the chrome/settings/surfaces that compose them.
 
 **License.** PolyForm Noncommercial 1.0.0 — free for personal, research, non-profit use.
 
@@ -1385,7 +1385,7 @@ words elsewhere (`Ctrl+\`). This holds in the chrome, in settings copy that name
 shortcut as an inline `kbd:` code span holding a platform-neutral chord (`kbd:mod+\`); the
 article renderer shows it as a `Kbd`, and search excerpts show the same formatted text.
 
-*Covered by:* `ui/Kbd.test.tsx`, `help/Markdown.test.tsx`, `lib/help/search.test.ts`,
+*Covered by:* `packages/writer-ui/src/Kbd.test.tsx`, `help/Markdown.test.tsx`, `lib/help/search.test.ts`,
 `lib/help/content.test.ts`, `settings/placeholders/GlobalSettingsPlaceholders.test.tsx`,
 `e2e/help.spec.ts`.
 
@@ -1425,7 +1425,7 @@ article renderer shows it as a `Kbd`, and search excerpts show the same formatte
 - **Screens:** `App`, `Write`, `Focus`, `Read`, `Split`, `Home`, `About`, `Templates`, `Citations`, `BrainSpace`, `Settings`, `SpaceSettings`, `NotFound`.
 - **Chrome:** `Topbar`, `Sidebar`, `WriterNotebookLink`, `SpaceRail`, `FocusRail`, `MobileNavDrawer`, `ModeToggle`, `PageNav`.
 - **Surfaces:** `WriteSurface`, `BrainSpaceCanvas`, `BrainSpaceNote`, `BrainSpaceDetailDrawer`, `CitationsPane`, `CitationsSidePanel`, notebook rail/viewer/toolbar/page actions and safe-vector renderer.
-- **Settings primitives:** `SettingRow`, `SettingsTabs`, `Chip`, `ComingSoonRow`.
+- **Settings primitives:** `SettingRow`, `NavTabs`, `Chip`, `ComingSoonRow`.
 - **UI base (snapshots):** button, card, dialog, input, scroll-area, separator, tabs, tooltip, block-quote, dropdown-menu.
 - **Hooks:** `useCitations`, `useConnections`, `useDocuments`, `useNotes`, `useSpaces`, `useBackups`.
 - **Store:** `ui` (Zustand).

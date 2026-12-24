@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { SectionLabel } from '@/components/ui/SectionLabel';
+import { SectionLabel } from 'writer-ui/SectionLabel';
 
 export const MenuGroup = ({
   label,

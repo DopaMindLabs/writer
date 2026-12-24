@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useUI, type ReadingWidth } from '@/store/ui';
-import { Chip } from '@/components/ui/Chip';
+import { Chip } from 'writer-ui/Chip';
 import { QuickSettingRow } from './QuickSettingRow';
 
 export const ReadingWidthRow = () => {
