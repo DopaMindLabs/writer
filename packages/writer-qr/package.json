@@ -13,7 +13,7 @@
     "test": "TZ=UTC vitest run --root ."
   },
   "dependencies": {
-    "barcode-detector": "^3.0.5",
+    "barcode-detector": "^3.2.6",
     "uqr": "^0.1.2"
   }
 }
