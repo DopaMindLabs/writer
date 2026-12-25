@@ -5,7 +5,7 @@ import {
   deletePdfAnnotation,
   setPdfAnnotationColor,
   setPdfAnnotationNote,
-} from '@/lib/pdf-annotations';
+} from '@/features/pdf-reader/utils/pdf-annotations';
 import { useAnnotator, type PdfSelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 import { usePdfAnnotations } from './usePdfAnnotations';
 import type { PdfAnnotation, PdfAnnotationKind } from '@/db/schema';

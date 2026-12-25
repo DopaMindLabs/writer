@@ -7,9 +7,9 @@ import { PdfMarkMenuContent } from './PdfMarkMenuContent';
 import { PdfMarkNoteEditor } from './PdfMarkNoteEditor';
 import { swatchRecipe, type StripColor } from '@dopamindlabs/writer-pdf/annotations';
 import { HL_COLORS, type HighlightColor } from '@/app/theme/tokens';
-import { markIdAtPoint } from '@/lib/pdf/markHitTest';
+import { markIdAtPoint } from '@/features/pdf-reader/utils/markHitTest';
 import type { PdfAnnotation } from '@/db/schema';
-import type { PdfAnnotator } from '@/hooks/usePdfAnnotator';
+import type { PdfAnnotator } from '@/features/pdf-reader/hooks/usePdfAnnotator';
 
 const COLOR_IDS = Object.keys(HL_COLORS) as HighlightColor[];
 

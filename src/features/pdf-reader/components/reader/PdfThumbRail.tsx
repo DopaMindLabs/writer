@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { usePdfThumbnails } from '@/hooks/usePdfThumbnails';
+import { usePdfThumbnails } from '@/features/pdf-reader/hooks/usePdfThumbnails';
 import { PdfThumb } from './PdfThumb';
 import { PdfThumbPager } from './PdfThumbPager';
 import { useThumbVisibility } from './useThumbVisibility';

@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderWithProviders, screen, fireEvent, waitFor } from '@/shared/testing/test-utils';
 import { AnnotationLayer } from '@dopamindlabs/writer-pdf/annotations';
 import type { PdfAnnotation } from '@/db/schema';
-import type { PdfAnnotator } from '@/hooks/usePdfAnnotator';
+import type { PdfAnnotator } from '@/features/pdf-reader/hooks/usePdfAnnotator';
 import { PdfMarkContextMenu } from './PdfMarkContextMenu';
 
 const mark = (overrides: Partial<PdfAnnotation> = {}): PdfAnnotation => ({

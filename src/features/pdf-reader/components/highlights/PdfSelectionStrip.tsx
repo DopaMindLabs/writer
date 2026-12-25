@@ -7,7 +7,7 @@ import {
   type PdfSelectionCapture,
 } from '@dopamindlabs/writer-pdf/annotations';
 import { HL_COLORS, type HighlightColor } from '@/app/theme/tokens';
-import type { PdfAnnotator } from '@/hooks/usePdfAnnotator';
+import type { PdfAnnotator } from '@/features/pdf-reader/hooks/usePdfAnnotator';
 
 const COLOR_IDS = Object.keys(HL_COLORS) as HighlightColor[];
 

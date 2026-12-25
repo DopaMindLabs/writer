@@ -8,7 +8,7 @@ import {
 import type { PdfAnnotation } from '@/db/schema';
 import type { HighlightColor } from '@/app/theme/tokens';
 import type { StripColor } from '@dopamindlabs/writer-pdf/annotations';
-import type { PdfAnnotator } from '@/hooks/usePdfAnnotator';
+import type { PdfAnnotator } from '@/features/pdf-reader/hooks/usePdfAnnotator';
 
 export interface PdfMarkMenuContentProps {
   mark: PdfAnnotation;

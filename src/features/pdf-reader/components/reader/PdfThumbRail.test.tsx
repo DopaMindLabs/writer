@@ -8,7 +8,7 @@ const { requestPage, thumbsRef } = vi.hoisted(() => ({
   requestPage: vi.fn(),
   thumbsRef: { current: {} as Record<number, string> },
 }));
-vi.mock('@/hooks/usePdfThumbnails', () => ({
+vi.mock('@/features/pdf-reader/hooks/usePdfThumbnails', () => ({
   usePdfThumbnails: () => ({ thumbs: thumbsRef.current, requestPage }),
 }));
 

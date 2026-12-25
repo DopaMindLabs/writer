@@ -1,11 +1,11 @@
 import { useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PdfViewer } from '@/components/pdf/PdfViewer/PdfViewer';
+import { PdfViewer } from '@/features/pdf-reader/components/PdfViewer/PdfViewer';
 import { AnnotationLayer, useTextSelection, type AnnotatorAnnotation } from '@dopamindlabs/writer-pdf/annotations';
-import { PdfSelectionStrip } from '@/components/pdf/highlights/PdfSelectionStrip';
-import { PdfMarkContextMenu } from '@/components/pdf/highlights/PdfMarkContextMenu';
-import { usePdfAnnotator } from '@/hooks/usePdfAnnotator';
-import { getPdfMarkLabel } from '@/lib/pdf/pdfMarkLabel';
+import { PdfSelectionStrip } from '@/features/pdf-reader/components/highlights/PdfSelectionStrip';
+import { PdfMarkContextMenu } from '@/features/pdf-reader/components/highlights/PdfMarkContextMenu';
+import { usePdfAnnotator } from '@/features/pdf-reader/hooks/usePdfAnnotator';
+import { getPdfMarkLabel } from '@/features/pdf-reader/utils/pdfMarkLabel';
 
 interface MediaViewerPdfProps {
   mediaId: string;

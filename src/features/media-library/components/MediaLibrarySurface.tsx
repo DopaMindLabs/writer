@@ -8,7 +8,7 @@ import { MediaLibraryControls } from './MediaLibraryControls';
 import { MediaLibraryList, type MediaSection } from './MediaLibraryList';
 import { MediaLibraryFooter } from './MediaLibraryFooter';
 import { useMediaItems } from '@/features/media-library/hooks/useMediaItems';
-import { usePdfAnnotationCounts } from '@/hooks/usePdfAnnotationCounts';
+import { usePdfAnnotationCounts } from '@/features/pdf-reader/hooks/usePdfAnnotationCounts';
 import { useMediaUpload } from '@/features/media-library/hooks/useMediaUpload';
 import { useFileDrop } from '@/shared/hooks/useFileDrop';
 import {

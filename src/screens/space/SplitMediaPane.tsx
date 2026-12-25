@@ -5,7 +5,7 @@ import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
 import { usePdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import { useMediaItem } from '@/features/media-library/hooks/useMediaItem';
 import { MediaReaderToolbar } from '@/features/media-library/components/MediaReaderToolbar';
-import { PdfReaderSurface } from './PdfReaderSurface';
+import { PdfReaderSurface } from '@/features/pdf-reader/components/PdfReaderSurface';
 
 interface SplitMediaPaneProps {
   spaceId: string;

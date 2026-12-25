@@ -1,6 +1,6 @@
 import { MIN_SCALE, MAX_SCALE, type PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
-import { PdfPager } from '@/components/pdf/reader/PdfPager';
-import { PdfZoomControl } from '@/components/pdf/reader/PdfZoomControl';
+import { PdfPager } from '@/features/pdf-reader/components/reader/PdfPager';
+import { PdfZoomControl } from '@/features/pdf-reader/components/reader/PdfZoomControl';
 import { MediaViewerPdf } from './MediaViewerPdf';
 import type { MediaItem } from '@/db/schema';
 import { cn } from '@dopamindlabs/writer-ui/cn';

@@ -1,13 +1,13 @@
 import { useUI, DEFAULT_PDF_READER_PREF, type PdfReaderPanel } from '@/store/ui';
-import { usePdfAnnotations } from '@/hooks/usePdfAnnotations';
+import { usePdfAnnotations } from '@/features/pdf-reader/hooks/usePdfAnnotations';
 import { useTranslation } from 'react-i18next';
-import { usePdfFiling } from '@/hooks/usePdfFiling';
+import { usePdfFiling } from '@/features/pdf-reader/hooks/usePdfFiling';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { MIN_SCALE, MAX_SCALE, type PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
-import { PdfReaderRail } from '@/components/pdf/reader/PdfReaderRail';
-import { PdfReaderPanelHost } from '@/components/pdf/reader/PdfReaderPanelHost';
-import { PdfReaderOverflowMenu } from '@/components/pdf/reader/PdfReaderOverflowMenu';
-import { PdfThumbRail } from '@/components/pdf/reader/PdfThumbRail';
+import { PdfReaderRail } from '@/features/pdf-reader/components/reader/PdfReaderRail';
+import { PdfReaderPanelHost } from '@/features/pdf-reader/components/reader/PdfReaderPanelHost';
+import { PdfReaderOverflowMenu } from '@/features/pdf-reader/components/reader/PdfReaderOverflowMenu';
+import { PdfThumbRail } from '@/features/pdf-reader/components/reader/PdfThumbRail';
 import { PdfReaderPageArea } from './PdfReaderPageArea';
 import type { MediaItem } from '@/db/schema';
 

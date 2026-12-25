@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { countPdfAnnotationsBySpace } from '@/lib/pdf-annotations';
+import { countPdfAnnotationsBySpace } from '@/features/pdf-reader/utils/pdf-annotations';
 
 const EMPTY = new Map<string, number>();
 

@@ -2,8 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnnotationList, borderRecipe, type AnnotatorAnnotation } from '@dopamindlabs/writer-pdf/annotations';
 import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
-import { usePdfAnnotations } from '@/hooks/usePdfAnnotations';
-import { formatAnnotationTimestamp } from '@/lib/pdf/annotationTimestamp';
+import { usePdfAnnotations } from '@/features/pdf-reader/hooks/usePdfAnnotations';
+import { formatAnnotationTimestamp } from '@/features/pdf-reader/utils/annotationTimestamp';
 import type { HighlightColor } from '@/app/theme/tokens';
 
 interface PdfHighlightsPanelContentProps {

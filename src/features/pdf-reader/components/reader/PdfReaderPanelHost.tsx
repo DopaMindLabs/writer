@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { PdfReaderPanel } from './PdfReaderPanel';
 import { PdfInfoPanelContent } from './PdfInfoPanelContent';
-import { PdfHighlightsPanelContent } from '@/components/pdf/highlights/PdfHighlightsPanelContent';
+import { PdfHighlightsPanelContent } from '@/features/pdf-reader/components/highlights/PdfHighlightsPanelContent';
 import type { PdfReaderPanel as PdfReaderPanelKind } from '@/store/ui';
 import type { MediaItem } from '@/db/schema';
 
