@@ -1,3 +1,4 @@
+import { textContrastRatio } from './_contrast';
 import { test, expect } from './_helpers';
 import { reseedAndGoHome, gotoFirstDoc } from './_helpers';
 import type { Page } from '@playwright/test';
@@ -88,4 +89,23 @@ test('flags an overdue due date', async ({ page }) => {
   await dueDate.fill('2020-01-01');
   await expect(dueDate).toHaveValue('2020-01-01');
   await expect(dueDate).toHaveAttribute('aria-invalid', 'true');
+});
+
+test('Read inspector labels meet the text contrast target in each theme', async ({ page }) => {
+  await gotoFirstDoc(page);
+  await openInspectorInfo(page);
+  await page.getByRole('link', { name: 'read', exact: true }).click();
+  await expect(page.getByTestId('document-body')).toHaveAttribute('contenteditable', 'false');
+  const label = page.getByTestId('doc-inspector-info').getByText('Info', { exact: true });
+  await expect(label).toBeVisible();
+
+  await page.getByRole('button', { name: /LIpsum Writer/i }).first().click();
+  for (const theme of ['light', 'dark', 'hc-light', 'hc-dark']) {
+    await page.getByTestId(`quick-settings-theme-${theme}`).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    await expect.poll(
+      () => textContrastRatio(label, '[data-testid="doc-inspector"]'),
+      { message: theme },
+    ).toBeGreaterThanOrEqual(theme.startsWith('hc-') ? 7 : 4.5);
+  }
 });

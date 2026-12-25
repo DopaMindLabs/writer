@@ -256,7 +256,12 @@ Four modes, selected from the topbar tabs:
 | **Read** | `/read` | Standard chrome | `contenteditable="false"` |
 | **Split** | `/split` | Two panes | Left editable; right configurable |
 
-*Covered by:* `view-modes.spec.ts`, `Write.test.tsx`, `Focus.test.tsx`, `Read.test.tsx`, `Split.test.tsx`, `ModeToggle.test.tsx`.
+Switching modes preserves the latest edit even before the autosave delay expires.
+In Read, the inspector shows document details as read-only text and hides History.
+Its Info heading must reach a contrast ratio of at least 4.5:1 in light and dark
+themes and 7:1 in both high-contrast themes.
+
+*Covered by:* `view-modes.spec.ts`, `view-modes-switch.spec.ts`, `doc-inspector.spec.ts`, `Write.test.tsx`, `Focus.test.tsx`, `Read.test.tsx`, `Split.test.tsx`, `ModeToggle.test.tsx`.
 
 ---
 

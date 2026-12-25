@@ -34,7 +34,7 @@ export const EditorTypographyControl = ({
   return (
     <div data-testid="inspector-typography" className="mt-4">
       <div className="mb-2 flex items-center justify-between">
-        <span className="font-mono text-[9px] uppercase tracking-wider text-ink-4">
+        <span className="font-mono text-[9px] uppercase tracking-wider text-ink-2">
           {t('inspector.typography.title')}
         </span>
         {hasOverride && (

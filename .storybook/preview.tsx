@@ -8,6 +8,7 @@ import {
   seedBrainSpaceCanvas,
   seedDocWithRevisions,
 } from '@/shared/testing/fixtures/fixtures';
+import '@/app/i18n';
 import '@/app/fonts';
 import '@/app/styles/index.css';
 

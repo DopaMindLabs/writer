@@ -96,7 +96,7 @@ exports[`snapshot > matches the open inspector drawer 1`] = `
         class="px-4 py-3.5"
       >
         <div
-          class="font-mono tracking-[0.11em] text-[9px] text-ink-4 mb-2"
+          class="font-mono tracking-[0.11em] text-[9px] text-ink-2 mb-2"
         >
           Outline
            ·

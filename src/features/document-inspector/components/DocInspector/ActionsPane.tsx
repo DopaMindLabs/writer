@@ -8,7 +8,7 @@ export const ActionsPane = () => {
 
   return (
     <div className="py-2">
-      <Eyebrow size={9} tone="ink4" className="px-4 pb-1 pt-2">
+      <Eyebrow size={9} tone="ink2" className="px-4 pb-1 pt-2">
         {t('inspector.actions.label')}
       </Eyebrow>
       <ComingSoon overlay hint={t('inspector.expand')}>

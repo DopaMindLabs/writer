@@ -27,13 +27,13 @@ export const RevisionRowActions = ({ revision }: { revision: Revision }) => {
         icon={Pin}
         label={t(revision.pinned ? 'inspector.history.unpin' : 'inspector.history.pin')}
         onClick={togglePin}
-        className={cn('h-5 w-5', revision.pinned ? 'text-ink' : 'text-ink-4')}
+        className={cn('h-5 w-5', revision.pinned ? 'text-ink' : 'text-ink-3')}
       />
       <IconButton
         icon={RotateCcw}
         label={t('inspector.history.restore')}
         onClick={() => { setConfirmOpen(true); }}
-        className="h-5 w-5 text-ink-4"
+        className="h-5 w-5 text-ink-3"
       />
       <ConfirmDialog
         open={confirmOpen}

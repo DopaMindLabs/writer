@@ -5,6 +5,9 @@ document's structure, and its **Info** tab shows live details about the document
 writing and lets you set a few optional limits and a status. You choose which of these
 fields appear — universally and per space — so the inspector only shows what you care about.
 
+In **Read**, the **Info** tab shows your status and limits as text. Switch to **Write**
+to change them or open **History**.
+
 ## The outline
 
 The **Outline** tab lists the document's headings in order, indented by level, so you can

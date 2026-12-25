@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useUI } from '@/core/state/ui';
 import { sampleDoc } from '@/shared/testing/fixtures/fixtures';
 import { ReadInspector } from './ReadInspector';
 
@@ -20,4 +21,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Expanded: Story = {};
+export const Info: Story = {
+  beforeEach: () => {
+    const { inspectorSection } = useUI.getState();
+    useUI.setState({ inspectorSection: 'info' });
+    return () => { useUI.setState({ inspectorSection }); };
+  },
+};
 export const Icons: Story = { args: { inspectorMode: 'icons' } };

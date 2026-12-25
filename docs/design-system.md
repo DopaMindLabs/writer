@@ -844,6 +844,11 @@ The right-hand drawer opened from `⋯`. Two forms.
 
 **Tabs** (in expanded form): `outline` · `info` · `history` · `actions`.
 
+Section headings use `Eyebrow` with `tone="ink2"` on `paper-2`. Outline levels and
+revision actions use `ink-3` so they stay legible in light and dark themes.
+See the Read inspector in [light](images/inspector/after-light.png) and
+[dark](images/inspector/after-dark.png) themes.
+
 | Prop | Type | Default |
 |---|---|---|
 | `section` | `"outline" \| "info" \| "history" \| "actions"` | `"outline"` |

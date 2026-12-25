@@ -15,7 +15,7 @@ export const OutlinePane = ({ docId }: { docId: string }) => {
   );
   return (
     <div className="px-4 py-3.5">
-      <Eyebrow size={9} tone="ink4" className="mb-2">
+      <Eyebrow size={9} tone="ink2" className="mb-2">
         {t('inspector.outline.title')} ·{' '}
         {t('inspector.outline.sectionSummary', { count: entries.length })}
       </Eyebrow>
