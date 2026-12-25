@@ -1,6 +1,6 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
-import type { LucideIcon } from './icons';
-import { cn } from './cn';
+import type { LucideIcon } from './icons.js';
+import { cn } from './cn.js';
 
 export type IconSize = 'xs' | 'sm' | 'md';
 

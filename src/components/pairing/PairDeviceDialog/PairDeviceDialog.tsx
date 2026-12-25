@@ -6,7 +6,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from 'writer-ui/dialog';
+} from '@dopamindlabs/writer-ui/dialog';
 import { PairDeviceDialogBody } from './PairDeviceDialogBody';
 import { usePairingExchange, type UsePairingExchangeOptions } from './usePairingExchange';
 

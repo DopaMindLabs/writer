@@ -1,5 +1,5 @@
 import { forwardRef, useId, type HTMLAttributes } from 'react';
-import { cn } from './cn';
+import { cn } from './cn.js';
 
 export interface RadioOption {
   value: string;

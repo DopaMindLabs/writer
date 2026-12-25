@@ -3,11 +3,11 @@ export {
   DialogPrimitiveTrigger as DialogTrigger,
   DialogPrimitivePortal as DialogPortal,
   DialogPrimitiveClose as DialogClose,
-} from './dialog.primitives';
+} from './dialog.primitives.js';
 export {
   DialogOverlay,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from './dialog.components';
+} from './dialog.components.js';

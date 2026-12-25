@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { ChevronDown } from 'writer-ui/icons';
-import { Eyebrow } from 'writer-ui/Eyebrow';
+import { ChevronDown } from '@dopamindlabs/writer-ui/icons';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from 'writer-ui/dropdown-menu';
+} from '@dopamindlabs/writer-ui/dropdown-menu';
 import type { MediaSort } from '@/lib/media/libraryView';
 
 interface MediaSortMenuProps {

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { markMediaOpened } from '@/lib/media';
 import { useTranslation } from 'react-i18next';
-import { EmptyState } from 'writer-ui/EmptyState';
+import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
 import { usePdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import { useMediaItem } from '@/hooks/useMediaItem';
 import { MediaReaderToolbar } from './MediaReaderToolbar';

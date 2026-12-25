@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from 'writer-ui/InlineBanner';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 
 /**
  * The assertive notice shown when a document's CRDT could not be reconciled for

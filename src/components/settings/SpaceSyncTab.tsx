@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import type { Space } from '@/db/schema';
 import { TabHeader } from '@/components/settings/TabHeader';
-import { SettingRow } from 'writer-ui/SettingRow';
-import { EmptyState } from 'writer-ui/EmptyState';
-import { StatusGlyph } from 'writer-ui/StatusGlyph';
+import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
+import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
+import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import { useSyncFolder } from '@/hooks/useSyncFolder';
 import {
   useDefaultInterval,

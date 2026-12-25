@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { SectionLabel } from 'writer-ui/SectionLabel';
+import { SectionLabel } from '@dopamindlabs/writer-ui/SectionLabel';
 import { WorkshopLinks } from '@/components/chrome/WorkshopLinks';
 
 export const WorkshopFallback = ({

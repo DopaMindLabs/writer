@@ -1,12 +1,10 @@
+import { writerUiResolve } from '#writer-ui-config';
 import type { StorybookConfig } from '@storybook/react-vite';
 import { fileURLToPath } from 'node:url';
 import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
-  stories: [
-    '../src/**/*.stories.@(ts|tsx)',
-    '../packages/writer-ui/src/**/*.stories.@(ts|tsx)',
-  ],
+  stories: ['../src/**/*.stories.@(ts|tsx)'],
   addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
   framework: {
     name: '@storybook/react-vite',
@@ -15,7 +13,11 @@ const config: StorybookConfig = {
   viteFinal: (viteConfig) =>
     mergeConfig(viteConfig, {
       resolve: {
-        alias: { '@': fileURLToPath(new URL('../src', import.meta.url)) },
+        ...writerUiResolve,
+        alias: [
+          ...writerUiResolve.alias,
+          { find: '@', replacement: fileURLToPath(new URL('../src', import.meta.url)) },
+        ],
       },
     }),
 };

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { PopoverClose } from 'writer-ui/popover';
-import { Link } from 'writer-ui/Link';
+import { PopoverClose } from '@dopamindlabs/writer-ui/popover';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 import { useCoarsePointer } from '@/hooks/useCoarsePointer';
 
 export interface QuickLinkProps {

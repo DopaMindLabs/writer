@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { act } from '@testing-library/react';
 import { renderWithProviders, screen } from '@/test/test-utils';
 import userEvent from '@testing-library/user-event';
-import { Files, PanelRight } from 'writer-ui/icons';
+import { Files, PanelRight } from '@dopamindlabs/writer-ui/icons';
 import { useUI } from '@/store/ui';
 import { PdfReaderToggle } from './PdfReaderToggle';
 

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from 'writer-ui/InlineBanner';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 
 /**
  * Shown once this device's own slot has been revoked from another device.

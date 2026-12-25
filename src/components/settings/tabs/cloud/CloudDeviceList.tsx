@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { ConfirmDialog } from 'writer-ui/ConfirmDialog';
-import { EmptyState } from 'writer-ui/EmptyState';
-import { SectionLabel } from 'writer-ui/SectionLabel';
-import { TypographyP } from 'writer-ui/typography';
+import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
+import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
+import { SectionLabel } from '@dopamindlabs/writer-ui/SectionLabel';
+import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { CloudDeviceListRow } from './CloudDeviceListRow';
 import { useDeviceList } from './useDeviceList';
 import { useDeviceRemoval } from './useDeviceRemoval';

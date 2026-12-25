@@ -1,7 +1,7 @@
 import { forwardRef, type HTMLAttributes } from 'react';
-import { cn } from './cn';
-import { eyebrowRecipe, type EyebrowVariantProps } from './Eyebrow.recipe';
-import { SlotPrimitive } from './slot.primitives';
+import { cn } from './cn.js';
+import { eyebrowRecipe, type EyebrowVariantProps } from './Eyebrow.recipe.js';
+import { SlotPrimitive } from './slot.primitives.js';
 
 export interface EyebrowProps
   extends HTMLAttributes<HTMLDivElement>,

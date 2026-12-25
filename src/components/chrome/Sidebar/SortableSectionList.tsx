@@ -10,8 +10,8 @@ import {
   type DragCancelEvent,
   type DragEndEvent,
   type DragStartEvent,
-} from 'writer-ui/dnd';
-import { VisuallyHidden } from 'writer-ui/VisuallyHidden';
+} from '@dopamindlabs/writer-ui/dnd';
+import { VisuallyHidden } from '@dopamindlabs/writer-ui/VisuallyHidden';
 import type { Doc, Section } from '@/db/schema';
 import type { WriterNotebookSummary } from '@/hooks/useWriterNotebooks';
 import type { AddController } from './Sidebar.types';

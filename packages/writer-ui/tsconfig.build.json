@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "customConditions": [],
+    "types": ["react", "react-dom"],
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "noEmit": false,
+    "noEmitOnError": true,
+    "declaration": true
+  },
+  "include": ["src"],
+  "exclude": ["**/*.test.*", "**/*.stories.*", "**/*.fixture.*"]
+}

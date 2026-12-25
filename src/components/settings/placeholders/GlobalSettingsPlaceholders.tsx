@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from 'writer-ui/SettingRow';
+import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { TabHeader } from '@/components/settings/TabHeader';
-import { Kbd } from 'writer-ui/Kbd';
-import { formatChord } from 'writer-ui/formatChord';
-import { TypographyLabel } from 'writer-ui/typography';
+import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
+import { formatChord } from '@dopamindlabs/writer-ui/formatChord';
+import { TypographyLabel } from '@dopamindlabs/writer-ui/typography';
 import {
   PlaceholderAccentDots,
   PlaceholderChips,
@@ -12,8 +12,8 @@ import {
   PlaceholderSwatchRow,
   PlaceholderThemeCards,
   PlaceholderToggle,
-} from 'writer-ui/PlaceholderPrimitives';
-import { Eyebrow } from 'writer-ui/Eyebrow';
+} from '@dopamindlabs/writer-ui/PlaceholderPrimitives';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export const GeneralPlaceholder = () => {
   const { t } = useTranslation('screens');

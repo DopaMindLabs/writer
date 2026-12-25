@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { useRouteError } from 'react-router-dom';
-import { Button } from 'writer-ui/Button';
+import { Button } from '@dopamindlabs/writer-ui/Button';
 import {
   TypographyLabel,
   TypographyMuted,
   TypographyP,
-} from 'writer-ui/typography';
+} from '@dopamindlabs/writer-ui/typography';
 import { isCloudKeyError, resetCloudDevice } from '@/lib/cloud/cloudClient';
 import { routes } from '@/lib/routes';
 import { CloudKeyErrorScreen } from './CloudKeyErrorScreen';

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { QrScanner } from 'writer-qr/scan';
+import type { QrScanner } from './QrScanner.js';
 
 /**
  * The camera half of reading a pairing code: hold the stream, sample frames, and

@@ -6,9 +6,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from 'writer-ui/dialog';
-import { Button } from 'writer-ui/Button';
-import { Checkbox } from 'writer-ui/Checkbox';
+} from '@dopamindlabs/writer-ui/dialog';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { Checkbox } from '@dopamindlabs/writer-ui/Checkbox';
 
 export interface RecoveryCodeDialogProps {
   code: string;

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from 'writer-ui/Button';
+import { Button } from '@dopamindlabs/writer-ui/Button';
 import { ComingSoon } from './ComingSoon';
 
 const meta = {

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Select } from './Select';
+import { Select } from './Select.js';
 
 const getOptionLabel = (code: string): string => {
   try {

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from 'writer-ui/InlineBanner';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 
 /**
  * The hard block shown to a third device while the sync beta runs: the account's

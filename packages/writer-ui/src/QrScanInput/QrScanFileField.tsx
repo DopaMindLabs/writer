@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { QrScanner } from 'writer-qr/scan';
+import type { QrScanner } from './QrScanner.js';
 
 /**
  * Read a pairing code from a photograph.

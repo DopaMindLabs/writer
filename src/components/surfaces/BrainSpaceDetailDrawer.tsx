@@ -7,7 +7,7 @@ import {
   Link2,
   Trash2,
   X,
-} from 'writer-ui/icons';
+} from '@dopamindlabs/writer-ui/icons';
 import {
   DialogPrimitiveContent,
   DialogPrimitiveDescription,
@@ -15,7 +15,7 @@ import {
   DialogPrimitivePortal,
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
-} from 'writer-ui/dialog-parts';
+} from '@dopamindlabs/writer-ui/dialog-parts';
 import { db } from '@/db/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import { deleteNoteWithCascade } from '@/db/seed';
@@ -36,20 +36,20 @@ import {
   type NoteAttachment,
 } from '@/db/schema';
 import { routes } from '@/lib/routes';
-import { TextField } from 'writer-ui/TextField';
-import { TextArea } from 'writer-ui/TextArea';
-import { Select } from 'writer-ui/Select';
-import { Label } from 'writer-ui/Label';
-import { Button } from 'writer-ui/Button';
-import { Icon, IconButton } from 'writer-ui/icon';
-import { FileInputTrigger } from 'writer-ui/FileInputTrigger';
-import { ImageThumb } from 'writer-ui/ImageThumb';
-import { ImageLightbox, type LightboxImage } from 'writer-ui/ImageLightbox';
-import { InlineBanner } from 'writer-ui/InlineBanner';
-import { TypographyLabel } from 'writer-ui/typography';
-import { cn } from 'writer-ui/cn';
-import { Eyebrow } from 'writer-ui/Eyebrow';
-import { eyebrowRecipe } from 'writer-ui/recipes';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
+import { Select } from '@dopamindlabs/writer-ui/Select';
+import { Label } from '@dopamindlabs/writer-ui/Label';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
+import { FileInputTrigger } from '@dopamindlabs/writer-ui/FileInputTrigger';
+import { ImageThumb } from '@dopamindlabs/writer-ui/ImageThumb';
+import { ImageLightbox, type LightboxImage } from '@dopamindlabs/writer-ui/ImageLightbox';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
+import { TypographyLabel } from '@dopamindlabs/writer-ui/typography';
+import { cn } from '@dopamindlabs/writer-ui/cn';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
+import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 
 interface BrainSpaceDetailDrawerProps {
   spaceId: string;

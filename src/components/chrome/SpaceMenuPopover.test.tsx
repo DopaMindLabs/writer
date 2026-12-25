@@ -1,8 +1,8 @@
 import { render, screen, act, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { TooltipProvider } from 'writer-ui/tooltip';
-import { Popover, PopoverContent, PopoverTrigger } from 'writer-ui/popover';
+import { TooltipProvider } from '@dopamindlabs/writer-ui/tooltip';
+import { Popover, PopoverContent, PopoverTrigger } from '@dopamindlabs/writer-ui/popover';
 import { db } from '@/db/db';
 import { sampleSpace } from '@/test/fixtures';
 import type { Backup } from '@/db/schema';

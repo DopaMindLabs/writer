@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from 'writer-ui/Button';
-import { InlineBanner } from 'writer-ui/InlineBanner';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { SecretField } from './SecretField';
 
 export interface PassphraseUnlockFieldsProps {

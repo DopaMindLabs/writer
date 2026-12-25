@@ -16,7 +16,7 @@ import {
   ChevronRight,
   Copy,
   X,
-} from 'writer-ui/icons';
+} from '@dopamindlabs/writer-ui/icons';
 import { usePagedCitations } from '@/hooks/useCitations';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import {
@@ -33,19 +33,19 @@ import {
   newEntityMetadata,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { setCitationsType } from '@/lib/citations/citationRepository';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { useFileDownload } from '@/lib/fileDownloadContext';
 import { appLogger } from '@/lib/appLogger';
 import type { Citation } from '@/db/schema';
-import { TypographyMuted, TypographyP } from 'writer-ui/typography';
-import { Button } from 'writer-ui/Button';
-import { IconButton } from 'writer-ui/icon';
-import { TextArea } from 'writer-ui/TextArea';
-import { SearchField } from 'writer-ui/SearchField';
-import { Checkbox } from 'writer-ui/Checkbox';
-import { Label } from 'writer-ui/Label';
-import { Eyebrow } from 'writer-ui/Eyebrow';
-import { eyebrowRecipe } from 'writer-ui/recipes';
+import { TypographyMuted, TypographyP } from '@dopamindlabs/writer-ui/typography';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
+import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
+import { Checkbox } from '@dopamindlabs/writer-ui/Checkbox';
+import { Label } from '@dopamindlabs/writer-ui/Label';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
+import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 
 export type CitationsDensity = 'comfortable' | 'compact';
 

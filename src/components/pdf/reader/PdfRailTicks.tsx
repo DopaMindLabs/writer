@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { swatchRecipe } from '@dopamindlabs/writer-pdf/annotations';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { PdfAnnotation } from '@/db/schema';
 
 interface PdfRailTicksProps {

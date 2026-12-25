@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 import type { ComponentProps } from 'react';
-import { DndContext } from 'writer-ui/dnd';
+import { DndContext } from '@dopamindlabs/writer-ui/dnd';
 import { renderWithProviders, screen } from '@/test/test-utils';
 import { sampleDoc, sampleSection } from '@/test/fixtures';
 import type { Section } from '@/db/schema';

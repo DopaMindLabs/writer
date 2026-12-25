@@ -7,9 +7,9 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from 'writer-ui/dialog';
-import { TextField } from 'writer-ui/TextField';
-import { Button } from 'writer-ui/Button';
+} from '@dopamindlabs/writer-ui/dialog';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { Button } from '@dopamindlabs/writer-ui/Button';
 import { useUI } from '@/store/ui';
 import { db } from '@/db/db';
 import { createRevision } from '@/lib/revisions';

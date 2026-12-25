@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { Space } from '@/db/schema';
 import { formatSpaceAge } from './sidebarHelpers';
-import { Eyebrow } from 'writer-ui/Eyebrow';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export const SpaceSubtitle = ({ space }: { space: Space | undefined }) => {
   const { t } = useTranslation('chrome');

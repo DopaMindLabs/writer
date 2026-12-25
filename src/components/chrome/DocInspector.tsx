@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight, Pin, RotateCcw } from 'writer-ui/icons';
+import { ChevronRight, Pin, RotateCcw } from '@dopamindlabs/writer-ui/icons';
 import { useUI, type InspectorSection } from '@/store/ui';
 import { useRevisions } from '@/hooks/useRevisions';
 import { useDocument, useSections } from '@/hooks/useDocuments';
@@ -25,20 +25,20 @@ import type { InspectorToggleKey } from '@/lib/docInspector/features';
 import { appLogger } from '@/lib/appLogger';
 import { ComingSoon } from '@/components/settings/ComingSoon';
 import { EditorTypographyControl } from '@/components/docInspector/EditorTypographyControl';
-import { ConfirmDialog } from 'writer-ui/ConfirmDialog';
-import { Button } from 'writer-ui/Button';
-import { Kbd } from 'writer-ui/Kbd';
-import { Eyebrow } from 'writer-ui/Eyebrow';
-import { IconButton } from 'writer-ui/icon';
-import { Select } from 'writer-ui/Select';
-import { TextField } from 'writer-ui/TextField';
-import { DateField } from 'writer-ui/DateField';
-import { cn } from 'writer-ui/cn';
+import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
+import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { Select } from '@dopamindlabs/writer-ui/Select';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { DateField } from '@dopamindlabs/writer-ui/DateField';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import {
   formatRevisionAge,
   formatRevisionSubtitle,
 } from './revisionDisplay';
-import { eyebrowRecipe } from 'writer-ui/recipes';
+import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 
 const TABS: InspectorSection[] = ['outline', 'info', 'history', 'actions'];
 

@@ -3,7 +3,7 @@ import type { DragEvent, KeyboardEvent, SyntheticEvent } from 'react';
 import type {
   DraggableAttributes,
   DraggableSyntheticListeners,
-} from 'writer-ui/dnd';
+} from '@dopamindlabs/writer-ui/dnd';
 import { surfaceDragProps } from './dragListeners';
 
 const attributes = {

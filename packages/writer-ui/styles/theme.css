@@ -1,0 +1,58 @@
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-rule: var(--rule);
+  --color-rule-s: var(--rule-s);
+  --color-accent: var(--accent);
+  --color-hl-yellow: var(--hl-yellow);
+  --color-hl-pink: var(--hl-pink);
+  --color-hl-blue: var(--hl-blue);
+  --color-hl-green: var(--hl-green);
+  --color-hl-ash: var(--hl-ash);
+  --color-presence-1: var(--presence-1);
+  --color-presence-2: var(--presence-2);
+  --color-presence-3: var(--presence-3);
+  --color-presence-4: var(--presence-4);
+  --color-presence-5: var(--presence-5);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-scrim: var(--scrim);
+  --color-scrim-drawer: var(--scrim-drawer);
+  --font-sans: Geist, system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+@utility shadow-overlay-tooltip {
+  box-shadow: var(--shadow-overlay-tooltip);
+}
+
+@utility shadow-overlay-popover {
+  box-shadow: var(--shadow-overlay-popover);
+}
+
+@utility shadow-overlay-dialog {
+  box-shadow: var(--shadow-overlay-dialog);
+}
+
+@utility shadow-overlay-drawer {
+  box-shadow: var(--shadow-overlay-drawer);
+}
+
+@utility shadow-overlay-drawer-start {
+  box-shadow: var(--shadow-overlay-drawer-start);
+}
+
+@utility shadow-overlay-sheet {
+  box-shadow: var(--shadow-overlay-sheet);
+}

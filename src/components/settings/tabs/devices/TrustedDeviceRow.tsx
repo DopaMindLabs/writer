@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { StatusBadge } from 'writer-ui/StatusBadge';
-import { TypographyP } from 'writer-ui/typography';
+import { StatusBadge } from '@dopamindlabs/writer-ui/StatusBadge';
+import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import {
   formatJoinedAt,
   formatLastSeen,

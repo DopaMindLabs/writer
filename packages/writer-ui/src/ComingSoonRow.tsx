@@ -1,9 +1,9 @@
-import { HelpCircle } from './icons';
-import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip';
-import { Checkbox } from './Checkbox';
-import { IconButton } from './icon';
-import { SettingRow } from './SettingRow';
-import { ComingSoonBadge } from './ComingSoonBadge';
+import { HelpCircle } from './icons.js';
+import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
+import { Checkbox } from './Checkbox.js';
+import { IconButton } from './icon.js';
+import { SettingRow } from './SettingRow.js';
+import { ComingSoonBadge } from './ComingSoonBadge.js';
 
 export interface ComingSoonRowProps {
   readonly label: string;

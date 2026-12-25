@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Topbar } from '@/components/chrome/Topbar';
-import { PanelRight } from 'writer-ui/icons';
+import { PanelRight } from '@dopamindlabs/writer-ui/icons';
 import { PdfReaderToggle } from '@/components/pdf/reader/PdfReaderToggle';
 import { PdfReaderFocusToggle } from '@/components/pdf/reader/PdfReaderFocusToggle';
 import { MediaReaderToolbar } from './MediaReaderToolbar';

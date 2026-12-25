@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import { TextField } from 'writer-ui/TextField';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
 
 export interface SecretFieldProps {
   label: string;

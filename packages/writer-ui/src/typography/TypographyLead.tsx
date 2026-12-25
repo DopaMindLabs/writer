@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { TypographyP, type TypographyPProps } from './TypographyP';
+import { TypographyP, type TypographyPProps } from './TypographyP.js';
 
 export type TypographyLeadProps = Omit<TypographyPProps, 'variant'>;
 

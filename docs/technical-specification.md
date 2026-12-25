@@ -22,7 +22,7 @@
 
 **Tech stack.** React 19, Vite, TypeScript, Lexical (editor), Dexie (IndexedDB), Zustand (state), Tailwind, Radix UI primitives, Driver.js (tours), i18next (i18n).
 
-**Design system.** UI tokens, principles, and primitives are documented in [design-system.md](./design-system.md) — the single source of truth for components under `packages/writer-ui/src/` and the chrome/settings/surfaces that compose them.
+**Design system.** [Writer UI](../packages/writer-ui/docs/design-system.md) owns the shared controls and tokens. [Writer's design system](./design-system.md) describes how the app composes them into screens.
 
 **License.** PolyForm Noncommercial 1.0.0 — free for personal, research, non-profit use.
 

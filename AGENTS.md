@@ -187,13 +187,12 @@ new table.
 
 ## Design system (read before building UI)
 
-[`docs/design-system.md`](./docs/design-system.md) is the **single source of truth** for
-design tokens, principles, and UI primitives, adapted from the canonical "Lorem Ipsum — Design
-System" design spec. When adding or changing any component or feature, verify it aligns:
+[`docs/design-system.md`](./docs/design-system.md) covers Writer screens and compositions.
+[Writer UI](packages/writer-ui/docs/design-system.md) defines the shared tokens and primitives. When adding or changing any component or feature, verify it aligns:
 
 - **Verify alignment.** Use the design tokens (the token-backed Tailwind classes
   `ink`/`paper`/`rule`/`accent`/`hl-*`/`warning`/`danger`/`success`/`info` from
-  `tailwind.config.ts`, backed by `src/index.css`) and follow the principles: hairline grammar,
+  `packages/writer-ui/styles/theme.css`, backed by `packages/writer-ui/styles/tokens.css`) and follow the principles: hairline grammar,
   grayscale palette with status as the only colour exception, three type families (Geist /
   Source Serif 4 / Geist Mono), square corners, borderless icons. **Never hard-code a hex or
   px colour** — there is a token for it.
@@ -206,9 +205,9 @@ System" design spec. When adding or changing any component or feature, verify it
   code happens to use.
 - **Compose, don't reinvent.** Build from the existing primitives in `packages/writer-ui/src/`
   (Button, TextField, Select, Checkbox, RadioRow, FormRow, Fieldset, Chip/ChipGroup, dialog,
-  popover, tooltip, tabs, …). Import from public subpaths such as `writer-ui/Button`
-  and `writer-ui/dialog`. Style variants with `cva` (`writer-ui/variants`) and `cn`
-  (`writer-ui/cn`). Use icons from `writer-ui/icons` and drag-and-drop from `writer-ui/dnd`.
+  popover, tooltip, tabs, …). Import from public subpaths such as `@dopamindlabs/writer-ui/Button`
+  and `@dopamindlabs/writer-ui/dialog`. Style variants with `cva` (`@dopamindlabs/writer-ui/variants`) and `cn`
+  (`@dopamindlabs/writer-ui/cn`). Use icons from `@dopamindlabs/writer-ui/icons` and drag-and-drop from `@dopamindlabs/writer-ui/dnd`.
   Don't duplicate a primitive or reach for a raw `lucide-react` import.
 - **Raise gaps, don't work around them.** If no suitable primitive or token exists, **do not**
   hard-code a one-off. Give feedback that the design system must be extended — add the

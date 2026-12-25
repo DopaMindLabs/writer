@@ -1,5 +1,5 @@
-import { formatChord } from 'writer-ui/formatChord';
-import type { PlatformNavigator } from 'writer-ui/platform';
+import { formatChord } from '@dopamindlabs/writer-ui/formatChord';
+import type { PlatformNavigator } from '@dopamindlabs/writer-ui/platform';
 
 /**
  * Help articles write a shortcut as an inline code span holding a

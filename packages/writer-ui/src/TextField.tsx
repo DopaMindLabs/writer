@@ -1,6 +1,6 @@
 import { forwardRef, type InputHTMLAttributes } from 'react';
-import { cva, type VariantProps } from './variants';
-import { cn } from './cn';
+import { cva, type VariantProps } from './variants.js';
+import { cn } from './cn.js';
 
 const textFieldRecipe = cva(
   'block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed',

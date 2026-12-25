@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Files, PanelRight } from 'writer-ui/icons';
+import { Files, PanelRight } from '@dopamindlabs/writer-ui/icons';
 import { PdfReaderToggle } from './PdfReaderToggle';
 
 const meta = {

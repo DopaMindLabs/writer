@@ -3,11 +3,9 @@
 **Version:** 0.1 (draft)
 **Date:** May 2026
 
-> Adapted from the canonical "Lorem Ipsum — Design System" design spec. This copy documents
-> the **LIpsum Writer** surface only; reading-and-publishing surfaces are out of scope for
-> this repository and have been omitted. This document is the **single source of truth** for
-> the design tokens, principles, and primitives used in this app. New components and features
-> must align with it — see [`AGENTS.md`](../AGENTS.md) for the alignment rules agents follow.
+> This document covers Writer screens, layout and use of shared components.
+> [Writer UI](../packages/writer-ui/docs/design-system.md) defines the shared tokens,
+> interaction conventions and component APIs.
 
 ---
 
@@ -18,13 +16,11 @@
   cross-reference the original prototypes.
 - **Props are documented as `name: type — description`.** Defaults are noted where they exist.
 - **States** (rest / hover / active / dark) appear under each component below.
-- **Shared primitives** live in [`writer-ui`](../packages/writer-ui/README.md). Import the
-  public subpath for the component, such as `writer-ui/Button` or `writer-ui/dialog`.
-- **Storybook is the executable component catalogue.** Run `npm run storybook` and use each
-  component's `*.stories.tsx` states alongside this specification. The theme toolbar in
-  [`.storybook/preview.tsx`](../.storybook/preview.tsx) exposes `light`, `dark`, `hc-light` and
-  `hc-dark`; [`.storybook/main.ts`](../.storybook/main.ts) enables the accessibility and docs
-  addons. This document owns the design rules; Storybook shows their implemented states.
+- **Shared primitives** live in [`@dopamindlabs/writer-ui`](../packages/writer-ui/README.md). Import the
+  public subpath for the component, such as `@dopamindlabs/writer-ui/Button` or `@dopamindlabs/writer-ui/dialog`.
+- Run `npm run storybook -w @dopamindlabs/writer-ui` for component states, themes and
+  accessibility checks. Run `npm run storybook` for Writer screens. To use both at once,
+  start the second catalogue with `-- --port 6007`.
 
 ---
 
@@ -131,10 +127,10 @@ sans UI, and mono meta.
 | `Color.ink` | `#111111` | Headlines, primary text, inverted fills (chip-on). |
 | `Color.black` | `#000000` | Reserved for the device chassis only. |
 
-> **In this repo:** these map to CSS custom properties in [`src/index.css`](../src/index.css)
+> **Writer UI** · These map to CSS custom properties in [`tokens.css`](../packages/writer-ui/styles/tokens.css)
 > (`--paper` = white, `--paper-2` = off, `--ink`/`--ink-2`/`--ink-3`/`--ink-4`, `--rule`,
 > `--rule-s`, `--accent`) and to Tailwind colour utilities in
-> [`tailwind.config.ts`](../tailwind.config.ts) (`bg-paper`, `text-ink-2`, `border-rule`, …).
+> [`theme.css`](../packages/writer-ui/styles/theme.css) (`bg-paper`, `text-ink-2`, `border-rule`, …).
 > Four themes are defined: `light`, `dark`, `hc-light`, `hc-dark` (via `data-theme`). Always
 > use the token-backed classes; never hard-code a hex value.
 
@@ -156,7 +152,7 @@ sans UI, and mono meta.
 - **Italic-serif** is the "voice" treatment — used for blurbs, pull-quotes, captions.
 - **Mono italics don't exist.** Mono is always upright.
 
-> **In this repo:** font families are wired in [`tailwind.config.ts`](../tailwind.config.ts)
+> **Writer UI** · Font families are wired in [`theme.css`](../packages/writer-ui/styles/theme.css)
 > (`font-sans` = Geist, `font-serif` = Source Serif 4, `font-mono` = Geist Mono). Heading and
 > body presets live in `packages/writer-ui/src/typography/`. The user-preference exception (editor
 > body typeface and size) is plumbed through `src/lib/editorTypography.ts` and applied via the
@@ -192,7 +188,7 @@ Tiny mono micro-label. Sits above every titled block.
 - Pair with a serif title — never with another mono line.
 - Length: short.
 
-> **In this repo:** `packages/writer-ui/src/Eyebrow.tsx`.
+> **Writer UI** · `packages/writer-ui/src/Eyebrow.tsx`.
 
 ---
 
@@ -214,8 +210,8 @@ Borderless icon in a 28 px hit-zone.
 | `title` | string | — |
 | `italic` | boolean | `false` |
 
-> **In this repo:** `packages/writer-ui/src/Glyph.tsx`. Icons come from
-> [`writer-ui/icons`](../packages/writer-ui/src/icons.ts) (lucide-react re-exports).
+> **Writer UI** · `packages/writer-ui/src/Glyph.tsx`. Icons come from
+> [`@dopamindlabs/writer-ui/icons`](../packages/writer-ui/src/icons.ts) (lucide-react re-exports).
 
 ---
 
@@ -230,7 +226,7 @@ default would be an undersized tap target.
 | `on` | boolean | `false` |
 | `size` | `'sm' \| 'md'` | `'sm'` |
 
-> **In this repo:** `packages/writer-ui/src/PillToggle.tsx`.
+> **Writer UI** · `packages/writer-ui/src/PillToggle.tsx`.
 
 ---
 
@@ -251,7 +247,7 @@ A row of small hairline-bordered options. Active fills ink.
 Also supports a **value-based** mode (`options: { label: string; value: number }[]` + `value`
 + `onChange(value)`) for non-positional choices such as the sync-interval picker.
 
-> **In this repo:** `packages/writer-ui/src/Chip.tsx` + `packages/writer-ui/src/ChipGroup.tsx`.
+> **Writer UI** · `packages/writer-ui/src/Chip.tsx` + `packages/writer-ui/src/ChipGroup.tsx`.
 
 ---
 
@@ -264,7 +260,7 @@ Horizontal or vertical hairline.
 | `v` | boolean | `false` | If true, vertical (1 px wide, stretches via `alignSelf: stretch`). |
 | `light` | boolean | `false` | If true, uses `Color.ruleS` instead of `Color.rule`. |
 
-> **In this repo:** `packages/writer-ui/src/separator.tsx` (Radix Separator wrapper).
+> **Writer UI** · `packages/writer-ui/src/separator.tsx` (Radix Separator wrapper).
 
 ---
 
@@ -279,7 +275,7 @@ variant="empty"`) — this is the small inline card used in Settings.
 | `title` | string | — | Optional eyebrow-style heading (via `TypographyLabel`). |
 | `caption` | string | — | Body caption (via `TypographyP variant="caption"`). |
 
-> **In this repo:** `packages/writer-ui/src/EmptyState.tsx`.
+> **Writer UI** · `packages/writer-ui/src/EmptyState.tsx`.
 
 ---
 
@@ -302,7 +298,7 @@ Square image tile rendered from a `Blob`. Frames the image with a hairline `rule
 | `size` | `"sm" \| "md"` | `"md"` | `sm` ≈ 48 px (card strip), `md` ≈ 80 px (drawer grid). |
 | `onRemove` | `() => void` | — | When set, shows the hover-revealed remove control. |
 
-> **In this repo:** `packages/writer-ui/src/ImageThumb.tsx`.
+> **Writer UI** · `packages/writer-ui/src/ImageThumb.tsx`.
 
 #### `FileInputTrigger`
 
@@ -321,7 +317,7 @@ the hover-revealed `IconButton`).
 | `onPick` | `(files: File[]) => void` | — | Called with chosen files; the input resets after. |
 | `children` | `(open) => ReactNode` | — | Render prop wiring `open()` to a DS button. |
 
-> **In this repo:** `packages/writer-ui/src/FileInputTrigger.tsx`. Rejected files (wrong type, over
+> **Writer UI** · `packages/writer-ui/src/FileInputTrigger.tsx`. Rejected files (wrong type, over
 > size) surface through the existing `InlineBanner kind="warning"` — the status palette is the
 > only colour exception, per §1.2.
 
@@ -357,7 +353,7 @@ semantics — `<DropdownMenuItem asChild>` gives it `role="menuitem"` and arrow-
 `<PopoverClose asChild>` makes it dismiss the panel — so every menu shares one row grammar
 instead of hand-rolling its own.
 
-> **In this repo:** `packages/writer-ui/src/MenuItem.tsx` (+ `MenuItem.recipe.ts`).
+> **Writer UI** · `packages/writer-ui/src/MenuItem.tsx` (+ `MenuItem.recipe.ts`).
 
 ---
 
@@ -376,7 +372,7 @@ default.
 - When that list is long enough to need filtering, put a **`SearchableMenuList` (§3.8b)** inside
   the `DropdownMenuSubContent` rather than a bare stack of rows.
 
-> **In this repo:** `packages/writer-ui/src/dropdown-menu.tsx` re-exports `DropdownMenuSub` /
+> **Writer UI** · `packages/writer-ui/src/dropdown-menu.tsx` re-exports `DropdownMenuSub` /
 > `DropdownMenuSubTrigger` / `DropdownMenuSubContent` (Radix `DropdownMenu.Sub*`, styled in
 > `dropdown-menu.components.tsx`).
 
@@ -409,7 +405,7 @@ or render it standalone.
 | `emptyLabel` | `string` | — | Shown when the filter matches nothing. |
 | `autoFocus` | boolean | `true` | Focus the search input on mount. |
 
-> **In this repo:** `packages/writer-ui/src/SearchableMenuList/` (`SearchableMenuList.tsx` +
+> **Writer UI** · `packages/writer-ui/src/SearchableMenuList/` (`SearchableMenuList.tsx` +
 > `SearchableMenuOptions.tsx` / `SearchableMenuOption.tsx` rows + `useSearchableMenu.ts`).
 
 ---
@@ -433,7 +429,7 @@ or stored.
 Renders a semantic `<kbd>`. The handler side stays on `event.metaKey || event.ctrlKey`
 (§11); `Kbd` is its display companion.
 
-> **In this repo:** `packages/writer-ui/src/Kbd.tsx`, backed by
+> **Writer UI** · `packages/writer-ui/src/Kbd.tsx`, backed by
 > `packages/writer-ui/src/platform.ts` (`isApplePlatform` / `getModifierLabel`, injectable for
 > tests).
 
@@ -454,7 +450,7 @@ onto the same recipe.
 | `tone` | `"ink3" \| "ink4"` | `"ink3"` | Label colour. |
 | `asChild` | boolean | `false` | Render as the provided element (e.g. an `<h2>` for a labelled landmark). |
 
-> **In this repo:** `packages/writer-ui/src/SectionLabel.tsx` (over `Eyebrow` /
+> **Writer UI** · `packages/writer-ui/src/SectionLabel.tsx` (over `Eyebrow` /
 > `Eyebrow.recipe.ts`).
 
 ---
@@ -478,7 +474,7 @@ from `Color.rule` to `Color.ink`; no thickening, no glow.
 | `disabled` | boolean | `false` | Off-tint background, `Color.ink4` text. |
 | `error` | boolean | `false` | Baseline darkens. Pair with `FieldError`. |
 
-> **In this repo:** `packages/writer-ui/src/TextField.tsx` (and the lower-level
+> **Writer UI** · `packages/writer-ui/src/TextField.tsx` (and the lower-level
 > `packages/writer-ui/src/input.tsx`).
 
 ---
@@ -497,7 +493,7 @@ Serif body, line-height 1.55. `resize: vertical`.
 | `placeholder` | string | `""` |
 | `disabled` | boolean | `false` |
 
-> **In this repo:** `packages/writer-ui/src/TextArea.tsx`.
+> **Writer UI** · `packages/writer-ui/src/TextArea.tsx`.
 
 ---
 
@@ -511,7 +507,7 @@ value.
 | `value` | string | `""` |
 | `placeholder` | string | `"title, writer, or call number…"` |
 
-> **In this repo:** `packages/writer-ui/src/SearchField.tsx`.
+> **Writer UI** · `packages/writer-ui/src/SearchField.tsx`.
 
 ---
 
@@ -525,7 +521,7 @@ fit one line.
 | `options` | `string[]` | `[]` |
 | `value` | string | `options[0]` |
 
-> **In this repo:** `packages/writer-ui/src/Select.tsx`.
+> **Writer UI** · `packages/writer-ui/src/Select.tsx`.
 
 ---
 
@@ -550,7 +546,7 @@ Four styled kinds, plus a `bare` escape hatch. Square corners always.
 | `size` | `"sm" \| "md" \| "lg" \| "none"` | `"md"` |
 | `disabled` | boolean | `false` |
 
-> **In this repo:** `packages/writer-ui/src/Button.tsx` — implemented with `cva`
+> **Writer UI** · `packages/writer-ui/src/Button.tsx` — implemented with `cva`
 > (`buttonRecipe`) over the exact `kind` × `size` matrix above, `rounded-none`, token-backed
 > classes (`bg-ink text-paper`, `border-ink`, …). Supports `asChild` (Radix `Slot`).
 
@@ -567,7 +563,7 @@ label to its right (no orphan checkboxes).
 | `label` | string | — | Sans-13 label, ink2. |
 | `disabled` | boolean | `false` | 50% opacity, not-allowed cursor. |
 
-> **In this repo:** `packages/writer-ui/src/Checkbox.tsx`.
+> **Writer UI** · `packages/writer-ui/src/Checkbox.tsx`.
 
 ---
 
@@ -584,7 +580,7 @@ active.
 | `options` | `string[]` | `[]` |
 | `active` | number | `0` |
 
-> **In this repo:** `packages/writer-ui/src/RadioRow.tsx`.
+> **Writer UI** · `packages/writer-ui/src/RadioRow.tsx`.
 
 ---
 
@@ -602,7 +598,7 @@ column + optional mono error below the control. Bottom hairline divider (`Color.
 | `error` | string | Mono 10, ink. Sits under the control. Prefix `✕` is added. |
 | `children` | node | The control (TextField / Select / RadioRow / Checkbox / etc). |
 
-> **In this repo:** `packages/writer-ui/src/FormRow.tsx`.
+> **Writer UI** · `packages/writer-ui/src/FormRow.tsx`.
 
 ---
 
@@ -615,7 +611,7 @@ a 1-px-ink underline; rows inside.
 |---|---|---|
 | `label` | string | Eyebrow text, e.g. `"Account · 03"`. |
 
-> **In this repo:** `packages/writer-ui/src/Fieldset.tsx`.
+> **Writer UI** · `packages/writer-ui/src/Fieldset.tsx`.
 
 ---
 
@@ -632,7 +628,7 @@ styling). Speaks epoch milliseconds at its boundary while the native control sho
 | `min` / `max` | `number` (epoch ms) | Optional selectable bounds. |
 | `error` | boolean | Hairline error tone. |
 
-> **In this repo:** `packages/writer-ui/src/DateField.tsx`.
+> **Writer UI** · `packages/writer-ui/src/DateField.tsx`.
 
 ---
 
@@ -676,8 +672,8 @@ colour for legibility on tint, and hover/active states).
 ### 5.2 Implementation status in this repo
 
 This repo currently ships a **pragmatic two-token form** of each role rather than the full
-tint/base/deep triad. Tokens are defined in [`src/index.css`](../src/index.css) across all four
-themes and mapped in [`tailwind.config.ts`](../tailwind.config.ts):
+tint/base/deep triad. Tokens are defined in [`tokens.css`](../packages/writer-ui/styles/tokens.css) across all four
+themes and mapped in [`theme.css`](../packages/writer-ui/styles/theme.css):
 
 | Role | Foreground token | Background token | Tailwind classes |
 |---|---|---|---|
@@ -712,7 +708,7 @@ themes and mapped in [`tailwind.config.ts`](../tailwind.config.ts):
 > change-tracking surface must reuse these tokens, never hard-coded greens/reds.
 
 > **Icons, not glyphs.** The §5.1 glyph column is realised with lucide icon components from
-> `writer-ui/icons` (`success → Check`, `error → X`, `warning → AlertTriangle`,
+> `@dopamindlabs/writer-ui/icons` (`success → Check`, `error → X`, `warning → AlertTriangle`,
 > `info → Info`) rendered via the `Icon` wrapper — never Unicode characters.
 
 > **Gap → DS update.** `success` and `info` were added at the token level to close the
@@ -961,7 +957,7 @@ meaning.
 | `slate` | `#cdd6e0` |
 | `rose` | `#f3d4dd` |
 
-> **In this repo:** the shipped highlight palette lives in [`src/index.css`](../src/index.css)
+> **Writer UI** · The shipped highlight palette lives in [`tokens.css`](../packages/writer-ui/styles/tokens.css)
 > as `--hl-yellow`, `--hl-pink`, `--hl-blue`, `--hl-green`, `--hl-ash` (mapped to `hl-*`
 > Tailwind colours). High-contrast themes override these for accessibility.
 
@@ -1010,9 +1006,9 @@ selections, and name flags. Not semantic, and never used for hierarchy, branding
 - **Motion.** Caret and name-flag transitions are gated by `data-motion` /
   `prefers-reduced-motion`.
 
-> **In this repo:** defined in [`src/index.css`](../src/index.css) as `--presence-1 …
+> **Writer UI** · Defined in [`tokens.css`](../packages/writer-ui/styles/tokens.css) as `--presence-1 …
 > --presence-5` across `:root`, `[data-theme='dark']`, and both `hc-*` blocks, mapped to the
-> `presence-1 … presence-5` Tailwind colours in `tailwind.config.ts`.
+> `presence-1 … presence-5` Tailwind colours in [`theme.css`](../packages/writer-ui/styles/theme.css).
 
 ---
 
@@ -1073,8 +1069,8 @@ Accessibility preferences are orthogonal `data-*` modifiers that compose with th
 | `data-link-underline` | `auto` · `always` | `always` underlines links (don't rely on colour alone — WCAG 1.4.1). |
 | `data-focus` | `standard` · `enhanced` | `enhanced` thickens the focus ring (`--focus-ring-width`) and paints an extra `--accent` outline. |
 
-> **In this repo:** tokens + override blocks live in [`src/index.css`](../src/index.css); the
-> preference state is in `src/store/a11y.ts` (key `lorem-a11y`, separate from `lorem-ui`),
+> Writer imports the default tokens and applies preference overrides in [`src/index.css`](../src/index.css).
+> The preference state is in `src/store/a11y.ts` (key `lorem-a11y`, separate from `lorem-ui`),
 > applied by `src/theme/A11yPreferenceProvider.tsx` via `src/theme/a11y-prefs.ts`. The
 > user-facing controls live in the Settings **Accessibility** tab.
 

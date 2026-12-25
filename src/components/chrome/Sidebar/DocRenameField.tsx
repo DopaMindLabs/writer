@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { TextField } from 'writer-ui/TextField';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import type { Doc } from '@/db/schema';
 import type { InlineRename } from './Sidebar.types';
 

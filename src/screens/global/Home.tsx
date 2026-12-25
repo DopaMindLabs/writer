@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { db } from '@/db/db';
-import { BlockQuote } from 'writer-ui/block-quote';
-import { Link } from 'writer-ui/Link';
-import { TypographyH1, TypographyP } from 'writer-ui/typography';
+import { BlockQuote } from '@dopamindlabs/writer-ui/block-quote';
+import { Link } from '@dopamindlabs/writer-ui/Link';
+import { TypographyH1, TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { PageNav } from '@/components/chrome/PageNav';
 import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
 import { HomeDeviceSyncLink } from '@/components/chrome/HomeDeviceSyncLink';
 import { ReleaseNoticeBanner } from '@/components/chrome/ReleaseNoticeBanner';
-import { Tooltip, TooltipContent, TooltipTrigger } from 'writer-ui/tooltip';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
 import { routes } from '@/lib/routes';
 import { APP_VERSION_LABEL } from '@/lib/version';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { useSyncFolder } from '@/hooks/useSyncFolder';
 import { useAutoTour } from '@/tours';
-import { Eyebrow } from 'writer-ui/Eyebrow';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export const HomeScreen = () => {
   const { t } = useTranslation(['screens', 'common']);

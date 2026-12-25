@@ -1,20 +1,20 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { MoreVertical } from 'writer-ui/icons';
-import { ConfirmDialog } from 'writer-ui/ConfirmDialog';
-import { IconButton } from 'writer-ui/icon';
-import { Link } from 'writer-ui/Link';
-import { TextField } from 'writer-ui/TextField';
+import { MoreVertical } from '@dopamindlabs/writer-ui/icons';
+import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
+import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { Link } from '@dopamindlabs/writer-ui/Link';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from 'writer-ui/dropdown-menu';
+} from '@dopamindlabs/writer-ui/dropdown-menu';
 import type { WriterNotebook } from '@/db/schema';
 import { routes } from '@/lib/routes';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { createWriterNotebookSdk } from '@/lib/writerNotebookIntegration';
 import { useDeferredMenuAction } from '@/components/chrome/useDeferredMenuAction';
 import { useInlineRename } from './useInlineRename';

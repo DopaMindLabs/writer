@@ -2,7 +2,7 @@ import type { KeyboardEvent, RefObject } from 'react';
 import type {
   DraggableAttributes,
   DraggableSyntheticListeners,
-} from 'writer-ui/dnd';
+} from '@dopamindlabs/writer-ui/dnd';
 
 /**
  * The props a sortable wrapper hands to the element that should act as the drag

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { QrScanner } from 'writer-qr/scan';
-import { InlineBanner } from 'writer-ui/InlineBanner';
-import { StatusGlyph } from 'writer-ui/StatusGlyph';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
+import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import { PairingVerification } from '@/components/pairing/PairingVerification/PairingVerification';
 import { PairingOfferStep } from './PairingOfferStep';
 import { PairingReplyStep } from './PairingReplyStep';

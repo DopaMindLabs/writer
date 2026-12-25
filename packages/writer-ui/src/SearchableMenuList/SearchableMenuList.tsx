@@ -1,12 +1,12 @@
-import { SearchField } from '../SearchField';
-import { SearchableMenuOptions } from './SearchableMenuOptions';
-import { useSearchableMenu } from './useSearchableMenu';
-import type { SearchableMenuListProps } from './SearchableMenuList.types';
+import { SearchField } from '../SearchField.js';
+import { SearchableMenuOptions } from './SearchableMenuOptions.js';
+import { useSearchableMenu } from './useSearchableMenu.js';
+import type { SearchableMenuListProps } from './SearchableMenuList.types.js';
 
 export type {
   SearchableMenuItem,
   SearchableMenuListProps,
-} from './SearchableMenuList.types';
+} from './SearchableMenuList.types.js';
 
 /**
  * A search input over a filterable list of single-select rows — the "searchable

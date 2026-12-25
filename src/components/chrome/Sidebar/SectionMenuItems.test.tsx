@@ -5,7 +5,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from 'writer-ui/dropdown-menu';
+} from '@dopamindlabs/writer-ui/dropdown-menu';
 import { SectionMenuItems } from './SectionMenuItems';
 
 const setup = (

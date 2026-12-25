@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from 'writer-ui/InlineBanner';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { useFolderPermission } from '@/hooks/useSync';
 import { requestFolderPermission } from '@/lib/sync/folderSync';
 

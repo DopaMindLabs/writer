@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from 'writer-ui/Button';
-import { InlineBanner } from 'writer-ui/InlineBanner';
-import { TypographyLabel } from 'writer-ui/typography';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
+import { TypographyLabel } from '@dopamindlabs/writer-ui/typography';
 import { CloudDeviceResetControl } from './CloudDeviceResetControl';
 
 export interface CloudKeyErrorScreenProps {

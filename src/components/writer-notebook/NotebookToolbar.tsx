@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from 'writer-ui/Button';
-import { FileInputTrigger } from 'writer-ui/FileInputTrigger';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { FileInputTrigger } from '@dopamindlabs/writer-ui/FileInputTrigger';
 import { SUPPORTED_PAGE_IMAGE_MIME_TYPES } from 'writer-notebook/browser';
 
 interface NotebookToolbarProps {

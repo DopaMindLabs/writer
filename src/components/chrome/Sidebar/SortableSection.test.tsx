@@ -1,14 +1,14 @@
 import { vi } from 'vitest';
 import type { ComponentProps } from 'react';
-import { DndContext, useSortable } from 'writer-ui/dnd';
+import { DndContext, useSortable } from '@dopamindlabs/writer-ui/dnd';
 import { renderWithProviders, screen } from '@/test/test-utils';
 import { sampleDoc, sampleSection } from '@/test/fixtures';
 import type { AddController } from './Sidebar.types';
 import { SortableSection } from './SortableSection';
 
 const useSortableSpy = vi.hoisted(() => vi.fn());
-vi.mock('writer-ui/dnd', async (orig) => {
-  const real = await orig<typeof import('writer-ui/dnd')>();
+vi.mock('@dopamindlabs/writer-ui/dnd', async (orig) => {
+  const real = await orig<typeof import('@dopamindlabs/writer-ui/dnd')>();
   return {
     ...real,
     useSortable: (args: Parameters<typeof useSortable>[0]) => {

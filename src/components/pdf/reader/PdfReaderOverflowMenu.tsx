@@ -6,9 +6,9 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from 'writer-ui/dropdown-menu';
-import { IconButton } from 'writer-ui/icon';
-import { MoreHorizontal } from 'writer-ui/icons';
+} from '@dopamindlabs/writer-ui/dropdown-menu';
+import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { MoreHorizontal } from '@dopamindlabs/writer-ui/icons';
 import { routes } from '@/lib/routes';
 
 interface PdfReaderOverflowMenuProps {

@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import type { QrScanner } from 'writer-qr/scan';
 import { PairingCodeScanner } from '@/components/pairing/PairingCodeScanner/PairingCodeScanner';
-import { Button } from 'writer-ui/Button';
-import { StatusGlyph } from 'writer-ui/StatusGlyph';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import type { PairingExchange } from './usePairingExchange';
 
 /**

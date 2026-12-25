@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, X } from './icons';
+import { ChevronLeft, ChevronRight, X } from './icons.js';
 import {
   DialogPrimitiveContent,
   DialogPrimitiveDescription,
@@ -7,11 +7,11 @@ import {
   DialogPrimitivePortal,
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
-} from './dialog.primitives';
-import { IconButton } from './icon';
-import { useObjectUrl } from './useObjectUrl';
-import { cn } from './cn';
-import { Eyebrow } from './Eyebrow';
+} from './dialog.primitives.js';
+import { IconButton } from './icon.js';
+import { useObjectUrl } from './useObjectUrl.js';
+import { cn } from './cn.js';
+import { Eyebrow } from './Eyebrow.js';
 
 export interface LightboxImage {
   blob: Blob;

@@ -1,5 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
-import { cn } from './cn';
+import { cn } from './cn.js';
 
 /** Track / knob geometry per size. `sm` is the historical default. */
 const SIZES = {

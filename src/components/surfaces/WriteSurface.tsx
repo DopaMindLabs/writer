@@ -10,7 +10,7 @@ import { useEffectiveInspectorConfig } from '@/hooks/useDocInspectorConfig';
 import { useEffectiveEditorTypography } from '@/hooks/useEffectiveEditorTypography';
 import { useMountBaselineRevision } from '@/hooks/useMountBaselineRevision';
 import { captureAutoRevision } from '@/lib/revisions';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { appLogger } from '@/lib/appLogger';
 import { CloudKeyMismatchError } from '@/lib/cloud/crypto/errors';
 import { keyErrorDocId } from '@/lib/boot/e2eFaults';

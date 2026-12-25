@@ -5,8 +5,8 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from './dialog';
-import { Button, type ButtonKind } from './Button';
+} from './dialog.js';
+import { Button, type ButtonKind } from './Button.js';
 
 export interface ConfirmDialogProps {
   open: boolean;

@@ -1,9 +1,9 @@
 import { forwardRef } from 'react';
-import { cn } from './cn';
+import { cn } from './cn.js';
 import {
   PopoverPrimitiveContent,
   PopoverPrimitivePortal,
-} from './popover.primitives';
+} from './popover.primitives.js';
 
 export const PopoverContent = forwardRef<
   React.ComponentRef<typeof PopoverPrimitiveContent>,

@@ -15,8 +15,8 @@ import { useNotes } from '@/hooks/useNotes';
 import { useUI } from '@/store/ui';
 import { useAutoTour } from '@/tours';
 // Temporarily unused with BrainSpaceMobileNotice (commented out below):
-// import { Link } from 'writer-ui/Link';
-// import { TypographyP } from 'writer-ui/typography';
+// import { Link } from '@dopamindlabs/writer-ui/Link';
+// import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { routes } from '@/lib/routes';
 
 export const BrainSpaceScreen = () => {

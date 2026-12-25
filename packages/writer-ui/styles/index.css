@@ -1,0 +1,46 @@
+@layer writer-theme, writer-base, writer-utilities;
+@import 'tailwindcss/theme.css' layer(writer-theme);
+@import 'tailwindcss/utilities.css' layer(writer-utilities) source(none);
+@import './tokens.css' layer(writer-theme);
+@import './theme.css';
+@source '../src';
+@source not '../src/**/*.test.{ts,tsx}';
+@source not '../src/**/__snapshots__';
+@plugin 'tailwindcss-animate';
+
+/* Supply the sizing and border defaults used by the controls without a page reset. */
+@layer writer-base {
+  :where(.font-sans, .font-serif, .font-mono, .border-rule, .bg-paper, .bg-ink, .ring-ink) {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+  }
+
+  :where(button, input, select, textarea):where(.font-sans, .inline-flex, .border-rule, .bg-paper) {
+    background-color: transparent;
+    color: inherit;
+    border: 0 solid;
+    padding: 0;
+    font: inherit;
+  }
+
+  :where(p, h1, h2, label):where(.font-serif, .font-sans, .font-mono) {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) :is(.transition-colors, .transition-opacity, .transition-transform,
+    .transition, [class*='animate-in'], [class*='animate-out'], .animate-spin) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-motion='reduced'] :is(.transition-colors, .transition-opacity, .transition-transform,
+  .transition, [class*='animate-in'], [class*='animate-out'], .animate-spin) {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

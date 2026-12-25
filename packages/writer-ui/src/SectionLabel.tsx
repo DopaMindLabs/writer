@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { Eyebrow, type EyebrowProps } from './Eyebrow';
+import { Eyebrow, type EyebrowProps } from './Eyebrow.js';
 
 export interface SectionLabelProps
   extends Omit<EyebrowProps, 'size' | 'tone'> {

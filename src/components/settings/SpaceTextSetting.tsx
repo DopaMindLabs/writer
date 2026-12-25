@@ -1,5 +1,5 @@
-import { SettingRow } from 'writer-ui/SettingRow';
-import { TextField } from 'writer-ui/TextField';
+import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
 
 interface SpaceTextSettingProps {
   label: string;

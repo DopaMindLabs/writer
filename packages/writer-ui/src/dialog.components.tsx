@@ -1,6 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
-import { X } from './icons';
-import { cn } from './cn';
+import { X } from './icons.js';
+import { cn } from './cn.js';
 import {
   DialogPrimitiveClose,
   DialogPrimitiveContent,
@@ -8,7 +8,7 @@ import {
   DialogPrimitiveOverlay,
   DialogPrimitivePortal,
   DialogPrimitiveTitle,
-} from './dialog.primitives';
+} from './dialog.primitives.js';
 
 export const DialogOverlay = forwardRef<
   React.ComponentRef<typeof DialogPrimitiveOverlay>,

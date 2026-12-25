@@ -1,15 +1,15 @@
 import { useTranslation } from 'react-i18next';
-import { Settings } from 'writer-ui/icons';
+import { Settings } from '@dopamindlabs/writer-ui/icons';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from 'writer-ui/tooltip';
+} from '@dopamindlabs/writer-ui/tooltip';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from 'writer-ui/popover';
+} from '@dopamindlabs/writer-ui/popover';
 import type { Space } from '@/db/schema';
 import { SpaceMenuPopover } from '@/components/chrome/SpaceMenuPopover';
 

@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import type { Template } from '@/data/templates';
-import { TypographyH1 } from 'writer-ui/typography';
+import { TypographyH1 } from '@dopamindlabs/writer-ui/typography';
 import { TemplateCard } from './TemplateCard';
-import { Eyebrow } from 'writer-ui/Eyebrow';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export interface TemplatesBodyProps {
   templates: Template[];

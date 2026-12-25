@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { TextField } from 'writer-ui/TextField';
-import { Label } from 'writer-ui/Label';
-import { eyebrowRecipe } from 'writer-ui/recipes';
-import { cn } from 'writer-ui/cn';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { Label } from '@dopamindlabs/writer-ui/Label';
+import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 
 export interface TemplatesFooterFieldsProps {
   name: string;

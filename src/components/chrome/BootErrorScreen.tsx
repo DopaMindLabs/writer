@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from 'writer-ui/Button';
-import { ConfirmDialog } from 'writer-ui/ConfirmDialog';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
 import {
   TypographyLabel,
   TypographyMuted,
   TypographyP,
-} from 'writer-ui/typography';
+} from '@dopamindlabs/writer-ui/typography';
 
 export interface BootErrorScreenProps {
   error: Error;

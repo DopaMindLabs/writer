@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Chip } from 'writer-ui/Chip';
+import { Chip } from '@dopamindlabs/writer-ui/Chip';
 import type { Doc } from '@/db/schema';
 import { EDITOR_SIZES, type EditorSize } from '@/lib/editorTypography';
 

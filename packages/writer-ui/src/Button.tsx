@@ -1,10 +1,10 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
-import { type VariantProps } from './variants';
-import { cn } from './cn';
-import { buttonRecipe } from './Button.recipe';
-import { SlotPrimitive } from './slot.primitives';
+import { type VariantProps } from './variants.js';
+import { cn } from './cn.js';
+import { buttonRecipe } from './Button.recipe.js';
+import { SlotPrimitive } from './slot.primitives.js';
 
-export type { ButtonKind, ButtonSize } from './Button.recipe';
+export type { ButtonKind, ButtonSize } from './Button.recipe.js';
 
 export interface ButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement>,

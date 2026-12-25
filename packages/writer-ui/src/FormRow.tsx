@@ -6,8 +6,8 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from 'react';
-import { cn } from './cn';
-import { Eyebrow } from './Eyebrow';
+import { cn } from './cn.js';
+import { Eyebrow } from './Eyebrow.js';
 
 export interface FormRowProps extends HTMLAttributes<HTMLDivElement> {
   label: ReactNode;

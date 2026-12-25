@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { TOUR_IDS, TOURS, type TourId } from '@/tours/tours';
 import { useTour } from '@/tours/useTour';
 import { getCompleted } from '@/tours/storage';
-import { MenuItem } from 'writer-ui/MenuItem';
-import { Kbd } from 'writer-ui/Kbd';
-import { PopoverClose } from 'writer-ui/popover';
+import { MenuItem } from '@dopamindlabs/writer-ui/MenuItem';
+import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
+import { PopoverClose } from '@dopamindlabs/writer-ui/popover';
 import { useCoarsePointer } from '@/hooks/useCoarsePointer';
 import { SectionLabel } from './QuickSettingsSectionLabel';
 

@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from 'writer-ui/SettingRow';
+import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { TabHeader } from '@/components/settings/TabHeader';
 import {
   PlaceholderChips,
   PlaceholderInput,
   PlaceholderSwatchRow,
-} from 'writer-ui/PlaceholderPrimitives';
-import { Eyebrow } from 'writer-ui/Eyebrow';
+} from '@dopamindlabs/writer-ui/PlaceholderPrimitives';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 const PALETTE_ITEMS: [string, string][] = [
   ['evidence', '#fff3a8'],

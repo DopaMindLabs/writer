@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { Library } from 'writer-ui/icons';
-import { Link } from 'writer-ui/Link';
-import { Icon } from 'writer-ui/icon';
+import { Library } from '@dopamindlabs/writer-ui/icons';
+import { Link } from '@dopamindlabs/writer-ui/Link';
+import { Icon } from '@dopamindlabs/writer-ui/icon';
 import { routes } from '@/lib/routes';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface MediaLibraryLinkProps {
   spaceId: string;

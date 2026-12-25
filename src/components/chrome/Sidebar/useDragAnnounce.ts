@@ -4,7 +4,7 @@ import type {
   DragCancelEvent,
   DragEndEvent,
   DragStartEvent,
-} from 'writer-ui/dnd';
+} from '@dopamindlabs/writer-ui/dnd';
 import type { Doc, Section } from '@/db/schema';
 import { resolveSidebarDrop } from './resolveSidebarDrop';
 import { dropMessage, type DragLabels } from './dragAnnounceText';

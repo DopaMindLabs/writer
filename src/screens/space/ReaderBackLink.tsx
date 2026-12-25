@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'writer-ui/Link';
-import { Icon } from 'writer-ui/icon';
-import { ArrowLeft } from 'writer-ui/icons';
+import { Link } from '@dopamindlabs/writer-ui/Link';
+import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ArrowLeft } from '@dopamindlabs/writer-ui/icons';
 import { routes } from '@/lib/routes';
 
 interface ReaderBackLinkProps {

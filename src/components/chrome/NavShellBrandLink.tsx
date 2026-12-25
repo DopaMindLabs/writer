@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { Space } from '@/db/schema';
 import { routes } from '@/lib/routes';
-import { Link } from 'writer-ui/Link';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 
 interface NavShellBrandLinkProps {
   isSpace: boolean;

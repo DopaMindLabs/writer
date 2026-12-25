@@ -2,4 +2,4 @@ export {
   SearchableMenuList,
   type SearchableMenuItem,
   type SearchableMenuListProps,
-} from './SearchableMenuList';
+} from './SearchableMenuList.js';

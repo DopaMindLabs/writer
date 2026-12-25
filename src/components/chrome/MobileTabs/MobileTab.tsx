@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'writer-ui/Link';
-import { cn } from 'writer-ui/cn';
+import { Link } from '@dopamindlabs/writer-ui/Link';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { TabItem } from './useTabItems';
-import { Eyebrow } from 'writer-ui/Eyebrow';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export const MobileTab = ({ item, active }: { item: TabItem; active: boolean }) => {
   const { t } = useTranslation('chrome');

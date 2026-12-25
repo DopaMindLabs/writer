@@ -11,7 +11,7 @@ import { editorTheme } from './editorTheme';
 import { EditorPlugins } from './EditorPlugins';
 import { RestoreBridgePlugin } from './plugins/RestoreBridgePlugin';
 import { useUI } from '@/store/ui';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import {
   editorFontStack,
   type EditorFont,

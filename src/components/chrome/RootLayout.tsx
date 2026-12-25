@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import { SkipLink } from 'writer-ui/SkipLink';
+import { SkipLink } from '@dopamindlabs/writer-ui/SkipLink';
 import { HelpPalette } from '@/components/help/HelpPalette';
 import { PwaUpdateBanner } from '@/components/chrome/PwaUpdateBanner';
 import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';

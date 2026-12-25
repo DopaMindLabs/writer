@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from 'writer-ui/Button';
-import { TextField } from 'writer-ui/TextField';
-import { cn } from 'writer-ui/cn';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { InlineRename } from './Sidebar.types';
-import { eyebrowRecipe } from 'writer-ui/recipes';
+import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 
 interface SectionLabelProps {
   sectionId: string;

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { TypographyH1 } from 'writer-ui/typography';
-import { Eyebrow } from 'writer-ui/Eyebrow';
+import { TypographyH1 } from '@dopamindlabs/writer-ui/typography';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { MediaUploadButton } from './MediaUploadButton';
 import type { MediaUpload } from '@/hooks/useMediaUpload';
 

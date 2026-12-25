@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from './variants';
+import { cva, type VariantProps } from './variants.js';
 
 /**
  * The mono micro-label voice — tracked, tight leading. Shared by

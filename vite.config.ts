@@ -1,10 +1,11 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vite';
+import { writerUiResolve } from '#writer-ui-config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { readdirSync } from 'node:fs';
 import { buildInfo } from './scripts/buildInfo.ts';
-import { vercelHeaders } from './scripts/vite-plugin-vercel-headers';
+import { vercelHeaders } from './scripts/vite-plugin-vercel-headers.ts';
 
 /**
  * Installable PWA with a prompt-based update flow. The generated service
@@ -97,6 +98,9 @@ export default defineConfig(({ command, mode }) => ({
       : process.env.VITE_BASE ?? '/',
   plugins: [react(), pwaPlugin(), vercelHeaders()],
   resolve: {
+    ...writerUiResolve,
+    conditions: ['module', 'browser', 'development|production'],
+    mainFields: ['browser', 'module', 'main'],
     tsconfigPaths: true,
   },
   server: {
@@ -153,7 +157,7 @@ export default defineConfig(({ command, mode }) => ({
           test: {
             name,
             ...(name === 'writer-ui'
-              ? { environment: 'jsdom', setupFiles: ['./src/test/setupDom.ts'] }
+              ? { environment: 'jsdom', setupFiles: ['./packages/writer-ui/test/setupDom.ts'] }
               : { environment: 'node' }),
             include: [`packages/${name}/{src,test}/**/*.test.{ts,tsx}`],
           },

@@ -1,19 +1,20 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useCallback, useEffect, type ComponentType, type SVGProps } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { invariant } from '@/lib/invariant';
-import { formatChord } from 'writer-ui/formatChord';
+import { formatChord } from '@dopamindlabs/writer-ui/formatChord';
 import {
+  type LucideIcon,
   BookOpen,
   Brain,
   Columns2,
   Maximize2,
   Minimize2,
   Pencil,
-} from 'writer-ui/icons';
-import { cn } from 'writer-ui/cn';
-import { Tooltip, TooltipContent, TooltipTrigger } from 'writer-ui/tooltip';
-import { Link } from 'writer-ui/Link';
+} from '@dopamindlabs/writer-ui/icons';
+import { cn } from '@dopamindlabs/writer-ui/cn';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/lib/routes';
 
 export type Mode = 'write' | 'focus' | 'read' | 'split' | 'dump';
@@ -47,7 +48,7 @@ const TABS: TabDef[] = [
   { key: 'dump', labelKey: 'modeToggle.space', perDoc: false },
 ];
 
-const TAB_ICONS: Record<TabKey, ComponentType<SVGProps<SVGSVGElement>>> = {
+const TAB_ICONS: Record<TabKey, LucideIcon> = {
   write: Pencil,
   read: BookOpen,
   split: Columns2,

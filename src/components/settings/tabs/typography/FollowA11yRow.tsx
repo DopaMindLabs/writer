@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from 'writer-ui/SettingRow';
-import { PillToggle } from 'writer-ui/PillToggle';
+import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
+import { PillToggle } from '@dopamindlabs/writer-ui/PillToggle';
 import { useUI } from '@/store/ui';
 
 export const FollowA11yRow = () => {

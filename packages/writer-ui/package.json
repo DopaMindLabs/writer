@@ -1,77 +1,351 @@
 {
-  "name": "writer-ui",
-  "version": "0.0.0",
+  "name": "@dopamindlabs/writer-ui",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Shared React primitives for Writer, styled with the host’s design tokens.",
+  "description": "Accessible React components, themes and design tokens for the Writer family.",
+  "license": "SEE LICENSE IN LICENSE",
+  "files": [
+    "dist",
+    "styles/tokens.css",
+    "docs"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
-    "./Button": "./src/Button.tsx",
-    "./Checkbox": "./src/Checkbox.tsx",
-    "./Chip": "./src/Chip.tsx",
-    "./ChipGroup": "./src/ChipGroup.tsx",
-    "./ComingSoonBadge": "./src/ComingSoonBadge.tsx",
-    "./ComingSoonRow": "./src/ComingSoonRow.tsx",
-    "./ConfirmDialog": "./src/ConfirmDialog.tsx",
-    "./DateField": "./src/DateField.tsx",
-    "./EmptyState": "./src/EmptyState.tsx",
-    "./Eyebrow": "./src/Eyebrow.tsx",
-    "./Fieldset": "./src/Fieldset.tsx",
-    "./FileInputTrigger": "./src/FileInputTrigger.tsx",
-    "./FormRow": "./src/FormRow.tsx",
-    "./Glyph": "./src/Glyph.tsx",
-    "./ImageLightbox": "./src/ImageLightbox.tsx",
-    "./ImageThumb": "./src/ImageThumb.tsx",
-    "./InlineBanner": "./src/InlineBanner.tsx",
-    "./Kbd": "./src/Kbd.tsx",
-    "./Label": "./src/Label.tsx",
-    "./LanguagePicker": "./src/LanguagePicker.tsx",
-    "./Link": "./src/Link.tsx",
-    "./MenuItem": "./src/MenuItem.tsx",
-    "./NavTabs": "./src/NavTabs.tsx",
-    "./NoticeDock": "./src/NoticeDock.tsx",
-    "./PillToggle": "./src/PillToggle.tsx",
-    "./PlaceholderPrimitives": "./src/PlaceholderPrimitives.tsx",
-    "./QrCode": "./src/QrCode.tsx",
-    "./QrScanInput": "./src/QrScanInput/QrScanInput.tsx",
-    "./RadioRow": "./src/RadioRow.tsx",
-    "./SearchField": "./src/SearchField.tsx",
-    "./SearchableMenuList": "./src/SearchableMenuList/index.ts",
-    "./SectionLabel": "./src/SectionLabel.tsx",
-    "./Select": "./src/Select.tsx",
-    "./SettingRow": "./src/SettingRow.tsx",
-    "./SkipLink": "./src/SkipLink.tsx",
-    "./StatusBadge": "./src/StatusBadge.tsx",
-    "./StatusGlyph": "./src/StatusGlyph.tsx",
-    "./TextArea": "./src/TextArea.tsx",
-    "./TextField": "./src/TextField.tsx",
-    "./VisuallyHidden": "./src/VisuallyHidden.tsx",
-    "./block-quote": "./src/block-quote.tsx",
-    "./card": "./src/card.tsx",
-    "./cn": "./src/cn.ts",
-    "./context-menu": "./src/context-menu.tsx",
-    "./dialog": "./src/dialog.tsx",
-    "./dialog-parts": "./src/dialog.primitives.ts",
-    "./dnd": "./src/dnd.ts",
-    "./dropdown-menu": "./src/dropdown-menu.tsx",
-    "./formatChord": "./src/formatChord.ts",
-    "./icon": "./src/icon.tsx",
-    "./icons": "./src/icons.ts",
-    "./input": "./src/input.tsx",
-    "./platform": "./src/platform.ts",
-    "./popover": "./src/popover.tsx",
-    "./recipes": "./src/recipes.ts",
-    "./scroll-area": "./src/scroll-area.tsx",
-    "./separator": "./src/separator.tsx",
-    "./statusRole": "./src/statusRole.ts",
-    "./tabs": "./src/tabs.tsx",
-    "./tooltip": "./src/tooltip.tsx",
-    "./typography": "./src/typography/index.ts",
-    "./useObjectUrl": "./src/useObjectUrl.ts",
-    "./variants": "./src/variants.ts"
+    ".": {
+      "writer-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./Button": {
+      "writer-source": "./src/Button.tsx",
+      "types": "./dist/Button.d.ts",
+      "default": "./dist/Button.js"
+    },
+    "./Checkbox": {
+      "writer-source": "./src/Checkbox.tsx",
+      "types": "./dist/Checkbox.d.ts",
+      "default": "./dist/Checkbox.js"
+    },
+    "./Chip": {
+      "writer-source": "./src/Chip.tsx",
+      "types": "./dist/Chip.d.ts",
+      "default": "./dist/Chip.js"
+    },
+    "./ChipGroup": {
+      "writer-source": "./src/ChipGroup.tsx",
+      "types": "./dist/ChipGroup.d.ts",
+      "default": "./dist/ChipGroup.js"
+    },
+    "./ComingSoonBadge": {
+      "writer-source": "./src/ComingSoonBadge.tsx",
+      "types": "./dist/ComingSoonBadge.d.ts",
+      "default": "./dist/ComingSoonBadge.js"
+    },
+    "./ComingSoonRow": {
+      "writer-source": "./src/ComingSoonRow.tsx",
+      "types": "./dist/ComingSoonRow.d.ts",
+      "default": "./dist/ComingSoonRow.js"
+    },
+    "./ConfirmDialog": {
+      "writer-source": "./src/ConfirmDialog.tsx",
+      "types": "./dist/ConfirmDialog.d.ts",
+      "default": "./dist/ConfirmDialog.js"
+    },
+    "./DateField": {
+      "writer-source": "./src/DateField.tsx",
+      "types": "./dist/DateField.d.ts",
+      "default": "./dist/DateField.js"
+    },
+    "./EmptyState": {
+      "writer-source": "./src/EmptyState.tsx",
+      "types": "./dist/EmptyState.d.ts",
+      "default": "./dist/EmptyState.js"
+    },
+    "./Eyebrow": {
+      "writer-source": "./src/Eyebrow.tsx",
+      "types": "./dist/Eyebrow.d.ts",
+      "default": "./dist/Eyebrow.js"
+    },
+    "./Fieldset": {
+      "writer-source": "./src/Fieldset.tsx",
+      "types": "./dist/Fieldset.d.ts",
+      "default": "./dist/Fieldset.js"
+    },
+    "./FileInputTrigger": {
+      "writer-source": "./src/FileInputTrigger.tsx",
+      "types": "./dist/FileInputTrigger.d.ts",
+      "default": "./dist/FileInputTrigger.js"
+    },
+    "./FormRow": {
+      "writer-source": "./src/FormRow.tsx",
+      "types": "./dist/FormRow.d.ts",
+      "default": "./dist/FormRow.js"
+    },
+    "./Glyph": {
+      "writer-source": "./src/Glyph.tsx",
+      "types": "./dist/Glyph.d.ts",
+      "default": "./dist/Glyph.js"
+    },
+    "./ImageLightbox": {
+      "writer-source": "./src/ImageLightbox.tsx",
+      "types": "./dist/ImageLightbox.d.ts",
+      "default": "./dist/ImageLightbox.js"
+    },
+    "./ImageThumb": {
+      "writer-source": "./src/ImageThumb.tsx",
+      "types": "./dist/ImageThumb.d.ts",
+      "default": "./dist/ImageThumb.js"
+    },
+    "./InlineBanner": {
+      "writer-source": "./src/InlineBanner.tsx",
+      "types": "./dist/InlineBanner.d.ts",
+      "default": "./dist/InlineBanner.js"
+    },
+    "./Kbd": {
+      "writer-source": "./src/Kbd.tsx",
+      "types": "./dist/Kbd.d.ts",
+      "default": "./dist/Kbd.js"
+    },
+    "./Label": {
+      "writer-source": "./src/Label.tsx",
+      "types": "./dist/Label.d.ts",
+      "default": "./dist/Label.js"
+    },
+    "./LanguagePicker": {
+      "writer-source": "./src/LanguagePicker.tsx",
+      "types": "./dist/LanguagePicker.d.ts",
+      "default": "./dist/LanguagePicker.js"
+    },
+    "./Link": {
+      "writer-source": "./src/Link.tsx",
+      "types": "./dist/Link.d.ts",
+      "default": "./dist/Link.js"
+    },
+    "./MenuItem": {
+      "writer-source": "./src/MenuItem.tsx",
+      "types": "./dist/MenuItem.d.ts",
+      "default": "./dist/MenuItem.js"
+    },
+    "./NavTabs": {
+      "writer-source": "./src/NavTabs.tsx",
+      "types": "./dist/NavTabs.d.ts",
+      "default": "./dist/NavTabs.js"
+    },
+    "./NoticeDock": {
+      "writer-source": "./src/NoticeDock.tsx",
+      "types": "./dist/NoticeDock.d.ts",
+      "default": "./dist/NoticeDock.js"
+    },
+    "./PillToggle": {
+      "writer-source": "./src/PillToggle.tsx",
+      "types": "./dist/PillToggle.d.ts",
+      "default": "./dist/PillToggle.js"
+    },
+    "./PlaceholderPrimitives": {
+      "writer-source": "./src/PlaceholderPrimitives.tsx",
+      "types": "./dist/PlaceholderPrimitives.d.ts",
+      "default": "./dist/PlaceholderPrimitives.js"
+    },
+    "./QrCode": {
+      "writer-source": "./src/QrCode.tsx",
+      "types": "./dist/QrCode.d.ts",
+      "default": "./dist/QrCode.js"
+    },
+    "./QrScanInput": {
+      "writer-source": "./src/QrScanInput/QrScanInput.tsx",
+      "types": "./dist/QrScanInput/QrScanInput.d.ts",
+      "default": "./dist/QrScanInput/QrScanInput.js"
+    },
+    "./RadioRow": {
+      "writer-source": "./src/RadioRow.tsx",
+      "types": "./dist/RadioRow.d.ts",
+      "default": "./dist/RadioRow.js"
+    },
+    "./SearchField": {
+      "writer-source": "./src/SearchField.tsx",
+      "types": "./dist/SearchField.d.ts",
+      "default": "./dist/SearchField.js"
+    },
+    "./SearchableMenuList": {
+      "writer-source": "./src/SearchableMenuList/index.ts",
+      "types": "./dist/SearchableMenuList/index.d.ts",
+      "default": "./dist/SearchableMenuList/index.js"
+    },
+    "./SectionLabel": {
+      "writer-source": "./src/SectionLabel.tsx",
+      "types": "./dist/SectionLabel.d.ts",
+      "default": "./dist/SectionLabel.js"
+    },
+    "./Select": {
+      "writer-source": "./src/Select.tsx",
+      "types": "./dist/Select.d.ts",
+      "default": "./dist/Select.js"
+    },
+    "./SettingRow": {
+      "writer-source": "./src/SettingRow.tsx",
+      "types": "./dist/SettingRow.d.ts",
+      "default": "./dist/SettingRow.js"
+    },
+    "./SkipLink": {
+      "writer-source": "./src/SkipLink.tsx",
+      "types": "./dist/SkipLink.d.ts",
+      "default": "./dist/SkipLink.js"
+    },
+    "./StatusBadge": {
+      "writer-source": "./src/StatusBadge.tsx",
+      "types": "./dist/StatusBadge.d.ts",
+      "default": "./dist/StatusBadge.js"
+    },
+    "./StatusGlyph": {
+      "writer-source": "./src/StatusGlyph.tsx",
+      "types": "./dist/StatusGlyph.d.ts",
+      "default": "./dist/StatusGlyph.js"
+    },
+    "./TextArea": {
+      "writer-source": "./src/TextArea.tsx",
+      "types": "./dist/TextArea.d.ts",
+      "default": "./dist/TextArea.js"
+    },
+    "./TextField": {
+      "writer-source": "./src/TextField.tsx",
+      "types": "./dist/TextField.d.ts",
+      "default": "./dist/TextField.js"
+    },
+    "./VisuallyHidden": {
+      "writer-source": "./src/VisuallyHidden.tsx",
+      "types": "./dist/VisuallyHidden.d.ts",
+      "default": "./dist/VisuallyHidden.js"
+    },
+    "./block-quote": {
+      "writer-source": "./src/block-quote.tsx",
+      "types": "./dist/block-quote.d.ts",
+      "default": "./dist/block-quote.js"
+    },
+    "./card": {
+      "writer-source": "./src/card.tsx",
+      "types": "./dist/card.d.ts",
+      "default": "./dist/card.js"
+    },
+    "./cn": {
+      "writer-source": "./src/cn.ts",
+      "types": "./dist/cn.d.ts",
+      "default": "./dist/cn.js"
+    },
+    "./context-menu": {
+      "writer-source": "./src/context-menu.tsx",
+      "types": "./dist/context-menu.d.ts",
+      "default": "./dist/context-menu.js"
+    },
+    "./dialog": {
+      "writer-source": "./src/dialog.tsx",
+      "types": "./dist/dialog.d.ts",
+      "default": "./dist/dialog.js"
+    },
+    "./dialog-parts": {
+      "writer-source": "./src/dialog.primitives.ts",
+      "types": "./dist/dialog.primitives.d.ts",
+      "default": "./dist/dialog.primitives.js"
+    },
+    "./dnd": {
+      "writer-source": "./src/dnd.ts",
+      "types": "./dist/dnd.d.ts",
+      "default": "./dist/dnd.js"
+    },
+    "./dropdown-menu": {
+      "writer-source": "./src/dropdown-menu.tsx",
+      "types": "./dist/dropdown-menu.d.ts",
+      "default": "./dist/dropdown-menu.js"
+    },
+    "./formatChord": {
+      "writer-source": "./src/formatChord.ts",
+      "types": "./dist/formatChord.d.ts",
+      "default": "./dist/formatChord.js"
+    },
+    "./icon": {
+      "writer-source": "./src/icon.tsx",
+      "types": "./dist/icon.d.ts",
+      "default": "./dist/icon.js"
+    },
+    "./icons": {
+      "writer-source": "./src/icons.ts",
+      "types": "./dist/icons.d.ts",
+      "default": "./dist/icons.js"
+    },
+    "./input": {
+      "writer-source": "./src/input.tsx",
+      "types": "./dist/input.d.ts",
+      "default": "./dist/input.js"
+    },
+    "./platform": {
+      "writer-source": "./src/platform.ts",
+      "types": "./dist/platform.d.ts",
+      "default": "./dist/platform.js"
+    },
+    "./popover": {
+      "writer-source": "./src/popover.tsx",
+      "types": "./dist/popover.d.ts",
+      "default": "./dist/popover.js"
+    },
+    "./recipes": {
+      "writer-source": "./src/recipes.ts",
+      "types": "./dist/recipes.d.ts",
+      "default": "./dist/recipes.js"
+    },
+    "./scroll-area": {
+      "writer-source": "./src/scroll-area.tsx",
+      "types": "./dist/scroll-area.d.ts",
+      "default": "./dist/scroll-area.js"
+    },
+    "./separator": {
+      "writer-source": "./src/separator.tsx",
+      "types": "./dist/separator.d.ts",
+      "default": "./dist/separator.js"
+    },
+    "./statusRole": {
+      "writer-source": "./src/statusRole.ts",
+      "types": "./dist/statusRole.d.ts",
+      "default": "./dist/statusRole.js"
+    },
+    "./tabs": {
+      "writer-source": "./src/tabs.tsx",
+      "types": "./dist/tabs.d.ts",
+      "default": "./dist/tabs.js"
+    },
+    "./tooltip": {
+      "writer-source": "./src/tooltip.tsx",
+      "types": "./dist/tooltip.d.ts",
+      "default": "./dist/tooltip.js"
+    },
+    "./typography": {
+      "writer-source": "./src/typography/index.ts",
+      "types": "./dist/typography/index.d.ts",
+      "default": "./dist/typography/index.js"
+    },
+    "./useObjectUrl": {
+      "writer-source": "./src/useObjectUrl.ts",
+      "types": "./dist/useObjectUrl.d.ts",
+      "default": "./dist/useObjectUrl.js"
+    },
+    "./variants": {
+      "writer-source": "./src/variants.ts",
+      "types": "./dist/variants.d.ts",
+      "default": "./dist/variants.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./styles/tokens.css"
   },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "TZ=UTC vitest run --root ../.. --config vite.config.ts --project writer-ui"
+    "build": "tsc -p tsconfig.build.json && node scripts/build-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test scripts .storybook",
+    "test": "vitest run",
+    "test:package": "npm run build && node --test test/local-package.test.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:package && npm run build-storybook"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -89,12 +363,52 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.91.0",
-    "tailwind-merge": "^3.7.3",
-    "writer-qr": "0.0.0"
+    "tailwind-merge": "^3.7.3"
   },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react-router-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@fontsource/geist": "5.3.1",
+    "@fontsource/geist-mono": "5.3.1",
+    "@fontsource/source-serif-4": "5.3.2",
+    "@storybook/addon-a11y": "11.0.5",
+    "@storybook/addon-docs": "11.0.5",
+    "@storybook/react": "11.0.5",
+    "@storybook/react-vite": "11.0.5",
+    "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "7.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.0",
+    "jsdom": "31.3.0",
+    "postcss": "8.5.35",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.7",
+    "storybook": "11.0.5",
+    "tailwindcss": "4.3.5",
+    "tailwindcss-animate": "1.0.7",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "uqr": "0.1.3",
+    "vite": "8.4.3",
+    "vitest": "5.1.2"
   }
 }

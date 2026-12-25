@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from 'writer-ui/InlineBanner';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 
 /**
  * Persistent notice under the backups history pointing file-based restore at

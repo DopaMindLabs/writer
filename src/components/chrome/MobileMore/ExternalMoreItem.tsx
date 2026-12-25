@@ -1,5 +1,5 @@
-import { DialogPrimitiveClose } from 'writer-ui/dialog-parts';
-import { Link } from 'writer-ui/Link';
+import { DialogPrimitiveClose } from '@dopamindlabs/writer-ui/dialog-parts';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 
 export const ExternalMoreItem = ({ href, label }: { href: string; label: string }) => {
   return (

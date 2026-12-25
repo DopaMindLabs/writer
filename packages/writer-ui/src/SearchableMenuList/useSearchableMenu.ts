@@ -1,5 +1,5 @@
 import { useId, useMemo, useState, type KeyboardEvent } from 'react';
-import type { SearchableMenuItem } from './SearchableMenuList.types';
+import type { SearchableMenuItem } from './SearchableMenuList.types.js';
 
 const includesLabel = (label: string, query: string): boolean =>
   label.toLowerCase().includes(query.trim().toLowerCase());

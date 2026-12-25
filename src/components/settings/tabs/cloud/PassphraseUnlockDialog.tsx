@@ -5,7 +5,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from 'writer-ui/dialog';
+} from '@dopamindlabs/writer-ui/dialog';
 import { PassphraseUnlockFields } from './PassphraseUnlockFields';
 import { usePassphraseUnlockForm, type UnlockAction } from './usePassphraseUnlockForm';
 

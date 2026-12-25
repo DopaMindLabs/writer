@@ -1,5 +1,5 @@
 import type { Template } from '@/data/templates';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { TemplateCardTitle } from './TemplateCardTitle';
 
 export interface TemplateCardProps {

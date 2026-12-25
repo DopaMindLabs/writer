@@ -1,7 +1,7 @@
 import { forwardRef, type SelectHTMLAttributes } from 'react';
-import { ChevronDown } from './icons';
-import { cva, type VariantProps } from './variants';
-import { cn } from './cn';
+import { ChevronDown } from './icons.js';
+import { cva, type VariantProps } from './variants.js';
+import { cn } from './cn.js';
 
 export interface SelectOption {
   value: string;

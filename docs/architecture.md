@@ -96,10 +96,11 @@ External packages     (dexie, yjs, lexical, zustand, …)
 - `src/lib/cloud/cloudClient.ts` remains the only module that touches `db.cloud`, and is now
   an implementation detail of the Dexie Cloud adapter.
 - `src/lib/docs/docRepository.ts` is the single write path for the `docs` table.
-- [`writer-ui`](../packages/writer-ui/README.md) owns the shared React primitives, Radix
+- [`@dopamindlabs/writer-ui`](../packages/writer-ui/README.md) owns the shared React primitives, Radix
   wrappers, icons, drag-and-drop bindings and styling helpers. Screens and feature components
-  import its public subpaths. Writer supplies theme tokens, translations and the offline QR
-  scanner. The package has no imports from the app.
+  import its public subpaths. Vite and TypeScript use the workspace’s `writer-source`
+  exports directly. The library owns the default themes. Writer owns the selected theme, fonts,
+  translated content, QR encoder and offline scanner. The package has no imports from the app.
 - `packages/writer-notebook` is the reusable Notebook domain/browser package. It does not import
   Writer, React, Dexie, Lexical, Yjs or `writer-sync`; `src/lib/writerNotebookIntegration/` is the
   host composition boundary that adds space scope, Dexie transactions and replication metadata.

@@ -1,8 +1,8 @@
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Maximize2, Minimize2 } from 'writer-ui/icons';
-import { Tooltip, TooltipContent, TooltipTrigger } from 'writer-ui/tooltip';
-import { Link } from 'writer-ui/Link';
+import { Maximize2, Minimize2 } from '@dopamindlabs/writer-ui/icons';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 
 /**
  * The reader's focus toggle: always present in the topbar's trailing slot, it

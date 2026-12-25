@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'writer-ui/Link';
-import { TypographyLabel } from 'writer-ui/typography';
+import { Link } from '@dopamindlabs/writer-ui/Link';
+import { TypographyLabel } from '@dopamindlabs/writer-ui/typography';
 import { routes } from '@/lib/routes';
 
 /**

@@ -11,9 +11,9 @@ import {
   Settings,
   Smartphone,
   Sparkles,
-} from 'writer-ui/icons';
-import { Link } from 'writer-ui/Link';
-import { cn } from 'writer-ui/cn';
+} from '@dopamindlabs/writer-ui/icons';
+import { Link } from '@dopamindlabs/writer-ui/Link';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { routes } from '@/lib/routes';
 import {
   getArticlesByCategory,
@@ -21,7 +21,7 @@ import {
   type HelpCategory,
 } from '@/lib/help/registry';
 import { getHelpDoc } from '@/lib/help/content';
-import { SectionLabel } from 'writer-ui/SectionLabel';
+import { SectionLabel } from '@dopamindlabs/writer-ui/SectionLabel';
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Sparkles,

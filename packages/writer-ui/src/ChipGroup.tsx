@@ -1,4 +1,4 @@
-import { Chip } from './Chip';
+import { Chip } from './Chip.js';
 
 interface ChipGroupBaseProps {
   label?: string;

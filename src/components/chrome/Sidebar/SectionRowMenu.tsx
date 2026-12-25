@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MoreVertical } from 'writer-ui/icons';
-import { IconButton } from 'writer-ui/icon';
+import { MoreVertical } from '@dopamindlabs/writer-ui/icons';
+import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from 'writer-ui/dropdown-menu';
+} from '@dopamindlabs/writer-ui/dropdown-menu';
 import type { Section } from '@/db/schema';
 import { useDeferredMenuAction } from '@/components/chrome/useDeferredMenuAction';
 import { DeleteSectionDialog } from './DeleteSectionDialog';

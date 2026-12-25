@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import type { Backup } from '@/db/schema';
 import { isRestorableBackup } from '@/hooks/useRestoreBackup';
-import { Button } from 'writer-ui/Button';
-import { Eyebrow } from 'writer-ui/Eyebrow';
-import { EmptyState } from 'writer-ui/EmptyState';
-import { TypographyLabel } from 'writer-ui/typography';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
+import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
+import { TypographyLabel } from '@dopamindlabs/writer-ui/typography';
 
 interface BackupsHistoryTableProps {
   backups: Backup[];

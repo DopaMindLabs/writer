@@ -1,16 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { QrScanner } from 'writer-qr/scan';
+import type { QrScanner } from './QrScanner.js';
 import { QrScanInput } from './QrScanInput';
 
 const scannerReturning = (values: string[]): QrScanner => ({
-  capability: () => Promise.resolve('native'),
   scanImage: () => Promise.resolve(values),
 });
 
 const failingScanner = (): QrScanner => ({
-  capability: () => Promise.resolve('polyfill'),
   scanImage: () => Promise.reject(new Error('decode failed')),
 });
 

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from 'writer-ui/InlineBanner';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { SyncPhase } from 'writer-sync/core';
 
 export interface CloudKeylessPendingBannerProps {

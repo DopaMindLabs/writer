@@ -5,10 +5,10 @@ import {
   TypographyH1,
   TypographyH2,
   TypographyP,
-} from 'writer-ui/typography';
-import { BlockQuote } from 'writer-ui/block-quote';
-import { Kbd } from 'writer-ui/Kbd';
-import { Link } from 'writer-ui/Link';
+} from '@dopamindlabs/writer-ui/typography';
+import { BlockQuote } from '@dopamindlabs/writer-ui/block-quote';
+import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/lib/routes';
 import { chordOf } from '@/lib/help/chordMarkup';
 import { slugify } from '@/lib/help/content';

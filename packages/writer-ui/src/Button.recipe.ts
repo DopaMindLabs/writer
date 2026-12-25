@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from './variants';
+import { cva, type VariantProps } from './variants.js';
 
 export const buttonRecipe = cva(
   'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50',

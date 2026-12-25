@@ -21,12 +21,24 @@ A local-first, browser-based writing app built with React, Vite, and TypeScript.
 
 ## Run locally
 
+Run these commands from the repository root with Node 24 and npm.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The dev server starts at http://localhost:5173.
+Writer starts at http://localhost:5173. The root lockfile includes
+[Writer UI](packages/writer-ui/README.md), a private npm workspace under
+`packages/writer-ui/`. A single checkout contains the app and its design system.
+
+Import components through public paths such as
+`import { Button } from '@dopamindlabs/writer-ui/Button'`. Vite, TypeScript,
+Vitest, Storybook and the desktop UI resolve these imports to the package source.
+Changes to components and theme tokens appear in the dev server without a package build.
+
+Run `npm run check -w @dopamindlabs/writer-ui` to check the library independently
+or `npm run storybook -w @dopamindlabs/writer-ui` to browse its components.
 
 ## macOS prototype
 

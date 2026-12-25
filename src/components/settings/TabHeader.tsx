@@ -3,7 +3,7 @@ import {
   TypographyH1,
   TypographyLabel,
   TypographyP,
-} from 'writer-ui/typography';
+} from '@dopamindlabs/writer-ui/typography';
 
 interface TabHeaderProps {
   titleKey: string;

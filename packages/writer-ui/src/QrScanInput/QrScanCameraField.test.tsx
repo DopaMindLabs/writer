@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { QrScanner } from 'writer-qr/scan';
+import type { QrScanner } from './QrScanner.js';
 import { QrScanCameraField } from './QrScanCameraField';
 import { CAMERA_CONSTRAINTS } from './useCameraScan';
 
@@ -27,12 +27,10 @@ const streamOf = (tracks: { stop: () => void }[]): MediaStream =>
   ({ getTracks: () => tracks }) as unknown as MediaStream;
 
 const scannerFinding = (values: string[]): QrScanner => ({
-  capability: () => Promise.resolve('native'),
   scanImage: () => Promise.resolve(values),
 });
 
 const failingScanner = (): QrScanner => ({
-  capability: () => Promise.resolve('native'),
   scanImage: () => Promise.reject(new Error('undecodable frame')),
 });
 

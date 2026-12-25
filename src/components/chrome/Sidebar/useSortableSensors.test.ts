@@ -5,7 +5,7 @@ import {
   MouseSensor,
   TouchSensor,
   sortableKeyboardCoordinates,
-} from 'writer-ui/dnd';
+} from '@dopamindlabs/writer-ui/dnd';
 import { useSortableSensors } from './useSortableSensors';
 
 describe('useSortableSensors', () => {

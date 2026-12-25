@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { exampleEncoder } from './QrCode.fixture';
 import { QrCode } from './QrCode';
 
 /** A realistic single-symbol pairing payload, as slice 2A.3's codec emits. */
@@ -7,7 +8,7 @@ const PAIRING_PAYLOAD = `W1:ICEiIyQlJicoKSorLC0uLw:1/1:${'eJwrSS0uUS9KLEjNyclXKM
 const meta = {
   title: 'Atoms/QrCode',
   component: QrCode,
-  args: { value: 'https://example.test/hello', label: 'Example code' },
+  args: { encode: exampleEncoder, value: 'https://example.test/hello', label: 'Example code' },
   argTypes: {
     ecc: { control: 'inline-radio', options: ['L', 'M', 'Q', 'H'] },
   },

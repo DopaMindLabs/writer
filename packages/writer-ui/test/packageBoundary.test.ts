@@ -16,7 +16,8 @@ describe('writer-ui', () => {
       return importedFiles.flatMap(({ fileName }) => {
         const outside = fileName.startsWith('.') &&
           !resolve(dirname(path), fileName).startsWith(source + sep);
-        return outside || fileName.startsWith('@/') ? [`${file} imports ${fileName}`] : [];
+        const writerImport = /^(?:@\/|writer-|@dopamindlabs\/writer-)/.test(fileName);
+        return outside || writerImport ? [`${file} imports ${fileName}`] : [];
       });
     });
     expect(violations).toEqual([]);

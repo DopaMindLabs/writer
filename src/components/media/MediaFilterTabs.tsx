@@ -4,8 +4,8 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from 'writer-ui/tooltip';
-import { cn } from 'writer-ui/cn';
+} from '@dopamindlabs/writer-ui/tooltip';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { MediaFilter } from '@/lib/media/libraryView';
 
 interface MediaFilterTabsProps {

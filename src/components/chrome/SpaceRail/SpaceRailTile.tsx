@@ -1,8 +1,8 @@
 import { useSpaces } from '@/hooks/useSpaces';
 import { routes } from '@/lib/routes';
-import { cn } from 'writer-ui/cn';
-import { Tooltip, TooltipContent, TooltipTrigger } from 'writer-ui/tooltip';
-import { Link } from 'writer-ui/Link';
+import { cn } from '@dopamindlabs/writer-ui/cn';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 
 interface SpaceRailTileProps {
   space: ReturnType<typeof useSpaces>[number];

@@ -1,15 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { QrScanner } from 'writer-qr/scan';
+import type { QrScanner } from './QrScanner.js';
 import { QrScanInput } from './QrScanInput';
 
 /** Stand-in decoders, so the story needs no camera and no WASM. */
 const finds = (payload: string): QrScanner => ({
-  capability: () => Promise.resolve('native'),
   scanImage: () => Promise.resolve([payload]),
 });
 
 const findsNothing: QrScanner = {
-  capability: () => Promise.resolve('polyfill'),
   scanImage: () => Promise.resolve([]),
 };
 

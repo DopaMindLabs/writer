@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { PairingCodeDisplay } from '@/components/pairing/PairingCodeDisplay/PairingCodeDisplay';
-import { Button } from 'writer-ui/Button';
-import { TypographyMuted } from 'writer-ui/typography';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { TypographyMuted } from '@dopamindlabs/writer-ui/typography';
 
 /**
  * The reply itself, once the reading device has been asked for it.

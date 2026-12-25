@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from 'writer-ui/SettingRow';
-import { StatusGlyph } from 'writer-ui/StatusGlyph';
+import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
+import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import { useStoragePersistence } from '@/hooks/useStoragePersistence';
 import type { StoragePersistence } from '@/lib/pwa/persistentStorage';
-import type { StatusKind } from 'writer-ui/statusRole';
+import type { StatusKind } from '@dopamindlabs/writer-ui/statusRole';
 
 const PERSISTENCE_GLYPHS: Record<
   StoragePersistence,

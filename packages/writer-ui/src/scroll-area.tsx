@@ -1,12 +1,12 @@
 import { forwardRef } from 'react';
-import { cn } from './cn';
+import { cn } from './cn.js';
 import {
   ScrollAreaPrimitiveCorner,
   ScrollAreaPrimitiveRoot,
   ScrollAreaPrimitiveScrollbar,
   ScrollAreaPrimitiveThumb,
   ScrollAreaPrimitiveViewport,
-} from './scroll-area.primitives';
+} from './scroll-area.primitives.js';
 
 export const ScrollArea = forwardRef<
   React.ComponentRef<typeof ScrollAreaPrimitiveRoot>,

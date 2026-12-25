@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ComingSoonRow as Row, type ComingSoonRowProps } from 'writer-ui/ComingSoonRow';
+import { ComingSoonRow as Row, type ComingSoonRowProps } from '@dopamindlabs/writer-ui/ComingSoonRow';
 
 type Props = Omit<ComingSoonRowProps, 'helpLabel' | 'badgeLabel'>;
 

@@ -1,3 +1,4 @@
+import { writerUiResolve } from '#writer-ui-config';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
@@ -13,7 +14,7 @@ export default defineConfig(({ mode }) => ({
   envPrefix: [],
   define: buildInfo(mode),
   plugins: [react()],
-  resolve: { tsconfigPaths: true },
+  resolve: { ...writerUiResolve, tsconfigPaths: true },
   optimizeDeps: { exclude: ['@dopamindlabs/writer-pdf'] },
   server: {
     ...localServer,

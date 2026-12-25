@@ -1,6 +1,6 @@
 import { forwardRef, type FieldsetHTMLAttributes, type ReactNode } from 'react';
-import { cn } from './cn';
-import { eyebrowRecipe } from './Eyebrow.recipe';
+import { cn } from './cn.js';
+import { eyebrowRecipe } from './Eyebrow.recipe.js';
 
 export interface FieldsetProps
   extends Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, 'children'> {

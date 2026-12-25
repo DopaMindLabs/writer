@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { Button } from 'writer-ui/Button';
+import { Button } from '@dopamindlabs/writer-ui/Button';
 import { useFileDownload } from '@/lib/fileDownloadContext';
 import { FileDownloadProvider } from './FileDownloadProvider';
 

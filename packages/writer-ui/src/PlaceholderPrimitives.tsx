@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { cn } from './cn';
-import { Eyebrow } from './Eyebrow';
+import { cn } from './cn.js';
+import { Eyebrow } from './Eyebrow.js';
 
 export const PlaceholderToggle = ({ on = false }: { on?: boolean }) => {
   return (

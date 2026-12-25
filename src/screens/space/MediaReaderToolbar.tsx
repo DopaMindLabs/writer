@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Files } from 'writer-ui/icons';
+import { Files } from '@dopamindlabs/writer-ui/icons';
 import { PdfReaderToggle } from '@/components/pdf/reader/PdfReaderToggle';
 import { ReaderBackLink } from './ReaderBackLink';
 

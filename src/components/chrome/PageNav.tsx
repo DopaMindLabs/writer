@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft } from 'writer-ui/icons';
-import { eyebrowRecipe } from 'writer-ui/recipes';
-import { Link } from 'writer-ui/Link';
+import { ArrowLeft } from '@dopamindlabs/writer-ui/icons';
+import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 import { PRIMARY_NAV, routes } from '@/lib/routes';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface PageNavProps {
   showBack?: boolean;

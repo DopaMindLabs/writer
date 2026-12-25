@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from 'writer-ui/Button';
-import { TypographyMuted } from 'writer-ui/typography';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { TypographyMuted } from '@dopamindlabs/writer-ui/typography';
 import { PairingReplyCode } from './PairingReplyCode';
 import { PairingReplyConfirm } from './PairingReplyConfirm';
 import type { PairingExchange } from './usePairingExchange';

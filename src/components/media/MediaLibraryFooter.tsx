@@ -1,5 +1,5 @@
 import { useTranslation, Trans } from 'react-i18next';
-import { Eyebrow } from 'writer-ui/Eyebrow';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 interface MediaLibraryFooterProps {
   shown: number;

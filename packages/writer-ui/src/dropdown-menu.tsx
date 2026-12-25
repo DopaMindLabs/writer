@@ -3,7 +3,7 @@ export {
   DropdownMenuPrimitiveTrigger as DropdownMenuTrigger,
   DropdownMenuPrimitivePortal as DropdownMenuPortal,
   DropdownMenuPrimitiveSub as DropdownMenuSub,
-} from './dropdown-menu.primitives';
+} from './dropdown-menu.primitives.js';
 export {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -11,4 +11,4 @@ export {
   DropdownMenuSeparator,
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
-} from './dropdown-menu.components';
+} from './dropdown-menu.components.js';

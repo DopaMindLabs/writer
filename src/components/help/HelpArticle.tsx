@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { TypographyH1, TypographyP } from 'writer-ui/typography';
-import { Link } from 'writer-ui/Link';
+import { TypographyH1, TypographyP } from '@dopamindlabs/writer-ui/typography';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/lib/routes';
 import { getArticleMeta } from '@/lib/help/registry';
 import { getHelpDoc, type HelpDoc, type HelpHeading } from '@/lib/help/content';
 import { Markdown } from './Markdown';
-import { Eyebrow } from 'writer-ui/Eyebrow';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 interface OnThisPageProps {
   readonly slug: string;

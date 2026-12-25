@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { FileText } from 'writer-ui/icons';
-import { Button } from 'writer-ui/Button';
-import { Icon } from 'writer-ui/icon';
-import { FileInputTrigger } from 'writer-ui/FileInputTrigger';
-import { InlineBanner } from 'writer-ui/InlineBanner';
-import { TypographyP } from 'writer-ui/typography';
+import { FileText } from '@dopamindlabs/writer-ui/icons';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { FileInputTrigger } from '@dopamindlabs/writer-ui/FileInputTrigger';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
+import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { PDF_ACCEPT_ATTR } from '@/data/media';
 import { useMediaUpload, type MediaUpload } from '@/hooks/useMediaUpload';
 import type { MediaItem } from '@/db/schema';

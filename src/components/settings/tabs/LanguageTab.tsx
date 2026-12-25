@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from 'writer-ui/SettingRow';
+import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { TabHeader } from '@/components/settings/TabHeader';
 import { LanguagePicker } from '@/components/LanguagePicker';
 

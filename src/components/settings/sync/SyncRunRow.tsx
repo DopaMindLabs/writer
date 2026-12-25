@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from 'writer-ui/SettingRow';
-import { Button } from 'writer-ui/Button';
-import { TypographyP } from 'writer-ui/typography';
+import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { formatRelativeTime } from './syncFormat';
 
 interface SyncRunRowProps {

@@ -1,7 +1,7 @@
 import { forwardRef, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TextField } from 'writer-ui/TextField';
-import { cn } from 'writer-ui/cn';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface AddDocInputProps {
   sectionId: string;

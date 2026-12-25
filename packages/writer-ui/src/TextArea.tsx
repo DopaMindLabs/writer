@@ -1,6 +1,6 @@
 import { forwardRef, type TextareaHTMLAttributes } from 'react';
-import { cva, type VariantProps } from './variants';
-import { cn } from './cn';
+import { cva, type VariantProps } from './variants.js';
+import { cn } from './cn.js';
 
 const textAreaRecipe = cva(
   'block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed',

@@ -1,0 +1,7 @@
+body,
+.sb-show-main,
+.docs-story {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: Geist, system-ui, sans-serif;
+}

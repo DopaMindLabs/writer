@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { Space } from '@/db/schema';
 import { SpaceRail } from './SpaceRail';
 import { NavShellHeader, type NavShellVariant } from './NavShellHeader';
-import { NavTabs, type NavTabGroup } from 'writer-ui/NavTabs';
+import { NavTabs, type NavTabGroup } from '@dopamindlabs/writer-ui/NavTabs';
 
 interface NavShellProps {
   variant: NavShellVariant;

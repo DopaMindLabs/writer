@@ -3,7 +3,7 @@ import { PdfPager } from '@/components/pdf/reader/PdfPager';
 import { PdfZoomControl } from '@/components/pdf/reader/PdfZoomControl';
 import { MediaViewerPdf } from './MediaViewerPdf';
 import type { MediaItem } from '@/db/schema';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface PdfReaderPageAreaProps {
   spaceId: string;

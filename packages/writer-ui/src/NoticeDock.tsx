@@ -1,5 +1,5 @@
 import { forwardRef, type HTMLAttributes } from 'react';
-import { cn } from './cn';
+import { cn } from './cn.js';
 
 /**
  * A fixed place for a notice that must be visible from anywhere without

@@ -1,6 +1,6 @@
 import { type ComponentPropsWithoutRef } from 'react';
-import { SlotPrimitive } from './slot.primitives';
-import { cn } from './cn';
+import { SlotPrimitive } from './slot.primitives.js';
+import { cn } from './cn.js';
 
 type VisuallyHiddenProps = ComponentPropsWithoutRef<'span'> & {
   /** Apply the treatment to the single child element instead of a wrapper. */

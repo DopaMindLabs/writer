@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BookOpen, HelpCircle, Check } from 'writer-ui/icons';
+import { BookOpen, HelpCircle, Check } from '@dopamindlabs/writer-ui/icons';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,9 +9,9 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from 'writer-ui/dropdown-menu';
+} from '@dopamindlabs/writer-ui/dropdown-menu';
 import { routes } from '@/lib/routes';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { TOUR_IDS, TOURS, type TourId } from './tours';
 import { useTour } from './useTour';
 import { getCompleted } from './storage';

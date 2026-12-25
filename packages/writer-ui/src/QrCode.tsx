@@ -1,9 +1,13 @@
 import { useMemo, type SVGAttributes } from 'react';
-import { encodeQrSvg, type QrEccLevel } from 'writer-qr/encode';
-import { cn } from './cn';
+import { cn } from './cn.js';
 
-/**
- * A QR symbol, rendered from geometry rather than an image.
+export type QrEccLevel = 'L' | 'M' | 'Q' | 'H';
+export type QrEncoder = (
+  value: string,
+  options: { readonly ecc: QrEccLevel },
+) => { readonly viewBox: string; readonly path: string };
+
+/** A QR symbol, rendered from geometry rather than an image.
  *
  * The encoder returns a path and a viewBox and nothing else — no colour, no
  * size — so the symbol inherits `currentColor` and scales with its container.
@@ -17,6 +21,8 @@ import { cn } from './cn';
  */
 
 export interface QrCodeProps extends Omit<SVGAttributes<SVGSVGElement>, 'children'> {
+  /** The host supplies the encoder and owns its payload limits. */
+  encode: QrEncoder;
   /** The exact text a scanner should read back. */
   value: string;
   /** Accessible name, e.g. "Pairing offer code". */
@@ -28,6 +34,7 @@ export interface QrCodeProps extends Omit<SVGAttributes<SVGSVGElement>, 'childre
 }
 
 export const QrCode = ({
+  encode,
   value,
   label,
   ecc = 'L',
@@ -39,11 +46,11 @@ export const QrCode = ({
   // — and worth it, since a symbol of this size is thousands of path segments.
   const geometry = useMemo(() => {
     try {
-      return encodeQrSvg(value, { ecc });
+      return encode(value, { ecc });
     } catch {
       return null;
     }
-  }, [value, ecc]);
+  }, [encode, value, ecc]);
 
   if (geometry === null) {
     return (

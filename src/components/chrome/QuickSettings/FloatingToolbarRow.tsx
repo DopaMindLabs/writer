@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useUI } from '@/store/ui';
-import { PillToggle } from 'writer-ui/PillToggle';
+import { PillToggle } from '@dopamindlabs/writer-ui/PillToggle';
 import { QuickSettingRow } from './QuickSettingRow';
 
 export const FloatingToolbarRow = () => {

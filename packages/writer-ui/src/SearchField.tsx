@@ -6,8 +6,8 @@ import {
   type ChangeEvent,
   type InputHTMLAttributes,
 } from 'react';
-import { Search, X } from './icons';
-import { cn } from './cn';
+import { Search, X } from './icons.js';
+import { cn } from './cn.js';
 
 export interface SearchFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {

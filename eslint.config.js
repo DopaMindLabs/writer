@@ -148,6 +148,7 @@ export default tseslint.config(
 
   {
     files: ['**/*.{js,cjs,mjs}'],
+    languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } },
     extends: [tseslint.configs.disableTypeChecked],
   },
 
@@ -181,7 +182,7 @@ export default tseslint.config(
                 'clsx',
                 'tailwind-merge',
               ],
-              message: 'Use the shared components and helpers exported by writer-ui.',
+              message: 'Use the shared components and helpers exported by @dopamindlabs/writer-ui.',
             },
             {
               regex: '^\\.\\./',

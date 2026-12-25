@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Eyebrow } from 'writer-ui/Eyebrow';
-import { TypographyP } from 'writer-ui/typography';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
+import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { formatBytes } from '@/components/settings/sync/syncFormat';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface PdfInfoPanelContentProps {
   name: string;

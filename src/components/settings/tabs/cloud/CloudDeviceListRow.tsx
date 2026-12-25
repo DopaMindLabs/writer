@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { TypographyP } from 'writer-ui/typography';
+import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { CloudDeviceAction } from './CloudDeviceAction';
 import { CloudDeviceBadges } from './CloudDeviceBadges';
 import { formatJoinedAt, formatLastSeen } from './deviceTimestamps';

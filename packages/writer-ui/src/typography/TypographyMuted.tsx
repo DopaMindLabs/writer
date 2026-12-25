@@ -1,6 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
-import { cva, type VariantProps } from '../variants';
-import { cn } from '../cn';
+import { cva, type VariantProps } from '../variants.js';
+import { cn } from '../cn.js';
 
 const typographyMutedVariants = cva('text-ink-3', {
   variants: {

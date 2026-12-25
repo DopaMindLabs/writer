@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import type { DragEndEvent, DragStartEvent } from 'writer-ui/dnd';
+import type { DragEndEvent, DragStartEvent } from '@dopamindlabs/writer-ui/dnd';
 import type { Doc, Section } from '@/db/schema';
 import { sampleMetadata } from '@/test/fixtures';
 import { useDragAnnounce } from './useDragAnnounce';

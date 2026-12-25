@@ -3,7 +3,7 @@ import { useCloudObservable } from '@/lib/cloud/cloudObservable';
 import { cloudUserInteraction, cloudCurrentUser } from '@/lib/cloud/cloudClient';
 import { useSyncStatus } from '@/lib/writerSyncIntegration/useSyncStatus';
 import { useEscrowPresence } from '@/lib/writerSyncIntegration/useEscrowPresence';
-import { InlineBanner } from 'writer-ui/InlineBanner';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { useKeyMismatch } from '@/hooks/useKeyMismatch';
 import { useCloudPanelState } from './useCloudPanelState';
 import { useCloudPanelFlags } from './useCloudPanelFlags';

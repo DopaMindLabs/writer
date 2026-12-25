@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from 'writer-ui/Button';
-import { Eyebrow } from 'writer-ui/Eyebrow';
-import { TypographyP } from 'writer-ui/typography';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
+import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { formatBytes } from '@/components/settings/sync/syncFormat';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { MEDIA_DND_TYPE } from '@/data/dnd';
 import { MediaRowMenu } from './MediaRowMenu';
 import type { MediaItem } from '@/db/schema';

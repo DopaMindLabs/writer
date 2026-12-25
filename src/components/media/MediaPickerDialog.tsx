@@ -6,8 +6,8 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from 'writer-ui/dialog';
-import { TypographyP } from 'writer-ui/typography';
+} from '@dopamindlabs/writer-ui/dialog';
+import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { useMediaItems } from '@/hooks/useMediaItems';
 import { MediaUploadButton } from './MediaUploadButton';
 import { MediaPickerRow } from './MediaPickerRow';

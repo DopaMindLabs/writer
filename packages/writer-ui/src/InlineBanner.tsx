@@ -1,9 +1,9 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
-import { cva, type VariantProps } from './variants';
-import { cn } from './cn';
-import { X } from './icons';
-import { Icon } from './icon';
-import { STATUS_ICON, type StatusKind } from './statusRole';
+import { cva, type VariantProps } from './variants.js';
+import { cn } from './cn.js';
+import { X } from './icons.js';
+import { Icon } from './icon.js';
+import { STATUS_ICON, type StatusKind } from './statusRole.js';
 
 const inlineBannerRecipe = cva(
   'flex items-start gap-3 border-l-[3px] px-4 py-3',

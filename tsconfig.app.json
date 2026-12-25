@@ -6,6 +6,7 @@
     "module": "ESNext",
     "skipLibCheck": true,
     "moduleResolution": "bundler",
+    "customConditions": ["writer-source"],
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "moduleDetection": "force",
@@ -40,8 +41,6 @@
     "packages/writer-qr/src",
     "packages/writer-qr/test",
     "packages/writer-notebook/src",
-    "packages/writer-notebook/test",
-    "packages/writer-ui/src",
-    "packages/writer-ui/test"
+    "packages/writer-notebook/test"
   ]
 }

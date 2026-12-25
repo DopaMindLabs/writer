@@ -1,6 +1,6 @@
-import { cva, type VariantProps } from './variants';
-import { cn } from './cn';
-import { formatChord } from './formatChord';
+import { cva, type VariantProps } from './variants.js';
+import { cn } from './cn.js';
+import { formatChord } from './formatChord.js';
 
 const kbdRecipe = cva('font-mono', {
   variants: {

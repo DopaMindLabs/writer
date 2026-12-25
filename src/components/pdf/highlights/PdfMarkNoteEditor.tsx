@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from 'writer-ui/InlineBanner';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { SelectionStripNoteEditor, swatchRecipe } from '@dopamindlabs/writer-pdf/annotations';
 import type { PdfAnnotation } from '@/db/schema';
 

@@ -1,6 +1,6 @@
-import type { QrScanner } from 'writer-qr/scan';
-import { Button } from '../Button';
-import { useCameraScan, type CameraScanState } from './useCameraScan';
+import type { QrScanner } from './QrScanner.js';
+import { Button } from '../Button.js';
+import { useCameraScan, type CameraScanState } from './useCameraScan.js';
 
 /**
  * Read a pairing code with the camera.

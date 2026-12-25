@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
-import { CSS, useSortable } from 'writer-ui/dnd';
+import { CSS, useSortable } from '@dopamindlabs/writer-ui/dnd';
 import { isWorkshopSection } from '@/lib/sections';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { SidebarSection } from './SidebarSection';
 
 type SortableSectionProps = Omit<

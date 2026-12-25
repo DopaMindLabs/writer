@@ -1,10 +1,11 @@
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { encodeQrSvg } from 'writer-qr/encode';
 import { splitIntoQrParts } from 'writer-sync/pairing';
-import { InlineBanner } from 'writer-ui/InlineBanner';
-import { Label } from 'writer-ui/Label';
-import { QrCode } from 'writer-ui/QrCode';
-import { TextArea } from 'writer-ui/TextArea';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
+import { Label } from '@dopamindlabs/writer-ui/Label';
+import { QrCode } from '@dopamindlabs/writer-ui/QrCode';
+import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { PairingCodePager } from './PairingCodePager';
 
 /**
@@ -64,6 +65,7 @@ export const PairingCodeDisplay = ({
           thing a camera has to resolve, and every extra pixel helps. */}
       <div className="w-80 max-w-full self-center text-ink">
         <QrCode
+          encode={encodeQrSvg}
           value={symbol}
           label={t(`settings.pairing.qrLabel.${kind}`)}
           unencodableLabel={t('settings.pairing.tooLarge')}

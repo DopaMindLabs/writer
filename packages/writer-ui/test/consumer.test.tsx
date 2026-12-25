@@ -1,15 +1,15 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
-import { Button } from 'writer-ui/Button';
+import { Button } from '@dopamindlabs/writer-ui/Button';
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from 'writer-ui/dialog';
-import { SearchField } from 'writer-ui/SearchField';
+} from '@dopamindlabs/writer-ui/dialog';
+import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
 
 it('composes a keyboard-operable search dialog using only the public package', async () => {
   const user = userEvent.setup();

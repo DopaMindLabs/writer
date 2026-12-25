@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { Space } from '@/db/schema';
 import { NavShellBrandLink } from './NavShellBrandLink';
-import { Eyebrow } from 'writer-ui/Eyebrow';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export type NavShellVariant = 'global' | 'space';
 

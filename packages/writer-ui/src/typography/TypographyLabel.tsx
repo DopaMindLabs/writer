@@ -1,7 +1,7 @@
 import { forwardRef, type HTMLAttributes } from 'react';
-import { cva, type VariantProps } from '../variants';
-import { cn } from '../cn';
-import { SlotPrimitive } from '../slot.primitives';
+import { cva, type VariantProps } from '../variants.js';
+import { cn } from '../cn.js';
+import { SlotPrimitive } from '../slot.primitives.js';
 
 const typographyLabelVariants = cva('font-mono text-ink-3', {
   variants: {

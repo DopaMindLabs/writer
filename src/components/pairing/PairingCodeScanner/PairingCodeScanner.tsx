@@ -7,8 +7,8 @@ import {
   type QrCollectionProgress,
 } from 'writer-sync/pairing';
 import type { QrScanner } from 'writer-qr/scan';
-import { QrScanInput } from 'writer-ui/QrScanInput';
-import { StatusGlyph } from 'writer-ui/StatusGlyph';
+import { QrScanInput } from '@dopamindlabs/writer-ui/QrScanInput';
+import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import { createAppQrScanner } from '@/lib/qr/appQrScanner';
 
 /**

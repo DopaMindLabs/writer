@@ -3,11 +3,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from 'writer-ui/dialog';
-import { Button } from 'writer-ui/Button';
-import { TextField } from 'writer-ui/TextField';
-import { Label } from 'writer-ui/Label';
-import { InlineBanner } from 'writer-ui/InlineBanner';
+} from '@dopamindlabs/writer-ui/dialog';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { Label } from '@dopamindlabs/writer-ui/Label';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 
 export interface CloudKeyConflictEraseStepProps {
   error: string | null;

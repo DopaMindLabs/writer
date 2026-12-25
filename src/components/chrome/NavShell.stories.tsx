@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { sampleSpace } from '@/test/fixtures';
 import { TabHeader } from '@/components/settings/TabHeader';
 import { NavShell } from './NavShell';
-import type { NavTabGroup } from 'writer-ui/NavTabs';
+import type { NavTabGroup } from '@dopamindlabs/writer-ui/NavTabs';
 
 const groups: NavTabGroup[] = [
   {

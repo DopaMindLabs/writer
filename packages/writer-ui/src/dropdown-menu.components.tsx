@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
-import { cn } from './cn';
-import { ChevronRight } from './icons';
-import { eyebrowRecipe } from './Eyebrow.recipe';
+import { cn } from './cn.js';
+import { ChevronRight } from './icons.js';
+import { eyebrowRecipe } from './Eyebrow.recipe.js';
 import {
   DropdownMenuPrimitiveContent,
   DropdownMenuPrimitiveItem,
@@ -10,7 +10,7 @@ import {
   DropdownMenuPrimitiveSeparator,
   DropdownMenuPrimitiveSubContent,
   DropdownMenuPrimitiveSubTrigger,
-} from './dropdown-menu.primitives';
+} from './dropdown-menu.primitives.js';
 
 // Shared so the floating panel (Content) and the nested submenu panel
 // (SubContent) stay visually identical — one grammar for every menu surface.

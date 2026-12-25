@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import type { QrScanner } from 'writer-qr/scan';
-import { cn } from '../cn';
-import { QrScanCameraField } from './QrScanCameraField';
-import { QrScanFileField } from './QrScanFileField';
-import { QrScanPasteField } from './QrScanPasteField';
+import type { QrScanner } from './QrScanner.js';
+import { cn } from '../cn.js';
+import { QrScanCameraField } from './QrScanCameraField.js';
+import { QrScanFileField } from './QrScanFileField.js';
+import { QrScanPasteField } from './QrScanPasteField.js';
+
+export type { QrScanner } from './QrScanner.js';
 
 /**
  * The three ways to read a pairing code: point a camera at it, upload a photo,

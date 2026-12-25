@@ -1,4 +1,4 @@
-import { Dialog, DialogContent } from 'writer-ui/dialog';
+import { Dialog, DialogContent } from '@dopamindlabs/writer-ui/dialog';
 import { adoptAccountKey, eraseSyncedContent } from '@/lib/cloud/cloudClient';
 import { CloudKeyConflictUnlockStep } from './CloudKeyConflictUnlockStep';
 import { CloudKeyConflictEraseStep } from './CloudKeyConflictEraseStep';

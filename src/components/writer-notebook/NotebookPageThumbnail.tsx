@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { useObjectUrl } from 'writer-ui/useObjectUrl';
-import { cn } from 'writer-ui/cn';
+import { useObjectUrl } from '@dopamindlabs/writer-ui/useObjectUrl';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface NotebookPageThumbnailProps {
   readonly blob: Blob;

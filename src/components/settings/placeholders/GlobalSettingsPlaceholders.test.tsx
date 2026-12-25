@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import { renderWithProviders, screen } from '@/test/test-utils';
 import * as Placeholders from './GlobalSettingsPlaceholders';
-import * as platform from 'writer-ui/platform';
+import * as platform from '@dopamindlabs/writer-ui/platform';
 
 const COMPONENTS: (keyof typeof Placeholders)[] = [
   'GeneralPlaceholder',

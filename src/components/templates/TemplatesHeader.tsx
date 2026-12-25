@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft } from 'writer-ui/icons';
-import { Link } from 'writer-ui/Link';
+import { ArrowLeft } from '@dopamindlabs/writer-ui/icons';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/lib/routes';
-import { Eyebrow } from 'writer-ui/Eyebrow';
-import { eyebrowRecipe } from 'writer-ui/recipes';
-import { cn } from 'writer-ui/cn';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
+import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 
 /** The New-space screen header: a back link home and the screen label. */
 export const TemplatesHeader = () => {

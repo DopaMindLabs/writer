@@ -1,4 +1,4 @@
-import { Eyebrow } from 'writer-ui/Eyebrow';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { MediaRow } from './MediaRow';
 import type { MediaItem } from '@/db/schema';
 

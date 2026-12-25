@@ -4,11 +4,11 @@ import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from 'react';
-import { Check, X, type LucideIcon } from './icons';
-import { cn } from './cn';
-import { Icon } from './icon';
-import { menuItemRecipe } from './MenuItem.recipe';
-import { SlotPrimitive } from './slot.primitives';
+import { Check, X, type LucideIcon } from './icons.js';
+import { cn } from './cn.js';
+import { Icon } from './icon.js';
+import { menuItemRecipe } from './MenuItem.recipe.js';
+import { SlotPrimitive } from './slot.primitives.js';
 
 export interface MenuItemProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> {

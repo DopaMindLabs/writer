@@ -1,10 +1,10 @@
 import { forwardRef } from 'react';
-import { cn } from './cn';
+import { cn } from './cn.js';
 import {
   TabsPrimitiveContent,
   TabsPrimitiveList,
   TabsPrimitiveTrigger,
-} from './tabs.primitives';
+} from './tabs.primitives.js';
 
 export const TabsList = forwardRef<
   React.ComponentRef<typeof TabsPrimitiveList>,

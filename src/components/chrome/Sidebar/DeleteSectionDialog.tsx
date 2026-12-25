@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ConfirmDialog } from 'writer-ui/ConfirmDialog';
+import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
 import { deleteSectionCascade } from '@/lib/sections';
 import { routes } from '@/lib/routes';
 import type { Section } from '@/db/schema';

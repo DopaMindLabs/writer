@@ -7,11 +7,11 @@ import {
   DialogPrimitivePortal,
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
-} from 'writer-ui/dialog-parts';
+} from '@dopamindlabs/writer-ui/dialog-parts';
 import { useUI } from '@/store/ui';
 import { useDocument } from '@/hooks/useDocuments';
 import { DocInspector } from './DocInspector';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface MobileInspectorDrawerProps {
   docId: string | null;

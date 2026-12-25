@@ -1,9 +1,9 @@
 import { forwardRef } from 'react';
-import { cn } from './cn';
+import { cn } from './cn.js';
 import {
   TooltipPrimitiveContent,
   TooltipPrimitivePortal,
-} from './tooltip.primitives';
+} from './tooltip.primitives.js';
 
 export const TooltipContent = forwardRef<
   React.ComponentRef<typeof TooltipPrimitiveContent>,

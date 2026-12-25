@@ -1,12 +1,12 @@
-import { MoreVertical } from 'writer-ui/icons';
+import { MoreVertical } from '@dopamindlabs/writer-ui/icons';
 import { useTranslation } from 'react-i18next';
-import { cn } from 'writer-ui/cn';
-import { Tooltip, TooltipContent, TooltipTrigger } from 'writer-ui/tooltip';
+import { cn } from '@dopamindlabs/writer-ui/cn';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from 'writer-ui/popover';
+} from '@dopamindlabs/writer-ui/popover';
 import { QuickSettingsPopover } from '@/components/chrome/QuickSettings';
 
 export const SpaceRailSettings = () => {

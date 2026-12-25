@@ -5,8 +5,8 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from 'writer-ui/dialog';
-import { Button } from 'writer-ui/Button';
+} from '@dopamindlabs/writer-ui/dialog';
+import { Button } from '@dopamindlabs/writer-ui/Button';
 
 interface RestoreBackupDialogProps {
   open: boolean;

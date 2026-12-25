@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { EmptyState } from 'writer-ui/EmptyState';
-import { InlineBanner } from 'writer-ui/InlineBanner';
+import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import type { DeviceLinkStates } from '@/lib/writerSyncIntegration/peerLinkStatus';
 import type { TrustedDeviceEntry } from '@/lib/writerSyncIntegration/useTrustedDevices';
 import { TrustedDeviceRow } from './TrustedDeviceRow';

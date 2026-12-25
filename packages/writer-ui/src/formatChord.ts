@@ -1,4 +1,4 @@
-import { isApplePlatform, type PlatformNavigator } from './platform';
+import { isApplePlatform, type PlatformNavigator } from './platform.js';
 
 const tokenLabel = (token: string, apple: boolean): string => {
   const key = token.toLowerCase();

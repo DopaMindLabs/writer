@@ -7,7 +7,7 @@ import {
 import { act, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, within } from '@/test/test-utils';
-import * as platform from 'writer-ui/platform';
+import * as platform from '@dopamindlabs/writer-ui/platform';
 import { useUI, type InspectorSection } from '@/store/ui';
 import { db } from '@/db/db';
 import type { Doc, Revision } from '@/db/schema';

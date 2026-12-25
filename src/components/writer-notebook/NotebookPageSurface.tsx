@@ -1,6 +1,6 @@
 import type { WriterNotebookAsset, WriterNotebookPage } from '@/db/schema';
 import { useTranslation } from 'react-i18next';
-import { InlineBanner } from 'writer-ui/InlineBanner';
+import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { NotebookEmptyState } from './NotebookEmptyState';
 import { NotebookPageRail } from './NotebookPageRail';
 import { NotebookPageViewer } from './NotebookPageViewer';

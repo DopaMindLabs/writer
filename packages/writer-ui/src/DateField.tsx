@@ -1,5 +1,5 @@
 import { forwardRef, type ChangeEvent, type InputHTMLAttributes } from 'react';
-import { TextField } from './TextField';
+import { TextField } from './TextField.js';
 
 const pad = (value: number): string => String(value).padStart(2, '0');
 

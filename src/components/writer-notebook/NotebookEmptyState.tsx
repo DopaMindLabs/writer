@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { EmptyState } from 'writer-ui/EmptyState';
+import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
 
 export const NotebookEmptyState = () => {
   const { t } = useTranslation('screens');

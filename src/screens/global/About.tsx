@@ -1,13 +1,13 @@
 import { useTranslation } from 'react-i18next';
-import { Info, Smile, Lightbulb } from 'writer-ui/icons';
-import { BlockQuote } from 'writer-ui/block-quote';
-import { Link } from 'writer-ui/Link';
+import { Info, Smile, Lightbulb } from '@dopamindlabs/writer-ui/icons';
+import { BlockQuote } from '@dopamindlabs/writer-ui/block-quote';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 import {
   TypographyH1,
   TypographyLabel,
   TypographyLead,
   TypographyP,
-} from 'writer-ui/typography';
+} from '@dopamindlabs/writer-ui/typography';
 import { PageNav } from '@/components/chrome/PageNav';
 import { EXTERNAL_LINKS } from '@/lib/routes';
 import { APP_VERSION_LABEL } from '@/lib/version';

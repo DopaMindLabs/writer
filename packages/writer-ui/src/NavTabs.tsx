@@ -1,5 +1,5 @@
-import { cn } from './cn';
-import { SectionLabel } from './SectionLabel';
+import { cn } from './cn.js';
+import { SectionLabel } from './SectionLabel.js';
 
 export interface NavTabDef {
   id: string;

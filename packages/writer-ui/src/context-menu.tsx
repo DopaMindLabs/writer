@@ -3,11 +3,11 @@ export {
   ContextMenuPrimitiveTrigger as ContextMenuTrigger,
   ContextMenuPrimitivePortal as ContextMenuPortal,
   ContextMenuPrimitiveRadioGroup as ContextMenuRadioGroup,
-} from './context-menu.primitives';
+} from './context-menu.primitives.js';
 export {
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuRadioItem,
   ContextMenuLabel,
   ContextMenuSeparator,
-} from './context-menu.components';
+} from './context-menu.components.js';

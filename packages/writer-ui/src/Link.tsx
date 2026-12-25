@@ -5,9 +5,9 @@ import {
   type LinkProps as RouterLinkProps,
   type NavLinkProps as RouterNavLinkProps,
 } from 'react-router-dom';
-import { cn } from './cn';
-import { buttonRecipe } from './Button.recipe';
-import { type ButtonKind, type ButtonSize } from './Button';
+import { cn } from './cn.js';
+import { buttonRecipe } from './Button.recipe.js';
+import { type ButtonKind, type ButtonSize } from './Button.js';
 
 interface CommonProps {
   kind?: ButtonKind;

@@ -14,12 +14,12 @@ metadata:
 
 ## Design system (read first)
 
-`docs/design-system.md` is the single source of truth for tokens, primitives, and
-principles. Read the relevant sections before choosing any component or colour; use
+Use `docs/design-system.md` for app design and `packages/writer-ui/docs/design-system.md`
+for shared tokens and primitives. Read the relevant sections before choosing any component or colour; use
 Storybook as the executable catalogue of implemented component states.
 
 ### Tokens
-Use the token-backed Tailwind classes from `tailwind.config.ts` / `src/index.css`:
+Use the token-backed Tailwind classes from `packages/writer-ui/styles/theme.css` and `packages/writer-ui/styles/tokens.css`:
 `ink`, `paper`, `rule`, `accent`, `hl-*`, `warning`, `danger`, `success`, `info`.
 **Never hard-code a hex colour or a raw `px` value** for anything a token covers.
 
@@ -33,9 +33,9 @@ writing new markup. If no suitable primitive exists, add it under `packages/writ
 and update `docs/design-system.md` — do not work around the gap.
 
 ### Composition helpers
-`cva` from `writer-ui/variants`, `cn` from `writer-ui/cn`, Radix wrappers from
-`writer-ui` subpaths such as `writer-ui/dialog`, icons from `writer-ui/icons`,
-drag-and-drop from `writer-ui/dnd` (never raw `lucide-react` or `@dnd-kit/*` imports).
+`cva` from `@dopamindlabs/writer-ui/variants`, `cn` from `@dopamindlabs/writer-ui/cn`, Radix wrappers from
+`@dopamindlabs/writer-ui` subpaths such as `@dopamindlabs/writer-ui/dialog`, icons from `@dopamindlabs/writer-ui/icons`,
+drag-and-drop from `@dopamindlabs/writer-ui/dnd` (never raw `lucide-react` or `@dnd-kit/*` imports).
 
 ## Accessibility requirements (every UI change)
 

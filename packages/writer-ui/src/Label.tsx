@@ -1,6 +1,6 @@
 import { forwardRef, type LabelHTMLAttributes } from 'react';
-import { cva, type VariantProps } from './variants';
-import { cn } from './cn';
+import { cva, type VariantProps } from './variants.js';
+import { cn } from './cn.js';
 
 const labelRecipe = cva('font-sans text-[13px] leading-tight', {
   variants: {

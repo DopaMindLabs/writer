@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { LanguagePicker as Picker, type LanguagePickerProps } from 'writer-ui/LanguagePicker';
+import { LanguagePicker as Picker, type LanguagePickerProps } from '@dopamindlabs/writer-ui/LanguagePicker';
 import { supportedLngs } from '@/i18n/resources';
 
 type Props = Omit<LanguagePickerProps, 'languages' | 'value' | 'onChange'>;

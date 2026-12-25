@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { StatusBadge } from 'writer-ui/StatusBadge';
+import { StatusBadge } from '@dopamindlabs/writer-ui/StatusBadge';
 
 export interface CloudDeviceBadgesProps {
   isThisDevice: boolean;

@@ -1,5 +1,5 @@
-import { SearchableMenuOption } from './SearchableMenuOption';
-import type { SearchableMenuItem } from './SearchableMenuList.types';
+import { SearchableMenuOption } from './SearchableMenuOption.js';
+import type { SearchableMenuItem } from './SearchableMenuList.types.js';
 
 interface SearchableMenuOptionsProps {
   /** Already filtered to the current query. */

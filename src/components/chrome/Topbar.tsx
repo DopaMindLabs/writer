@@ -1,18 +1,18 @@
 import { useSearchParams } from 'react-router-dom';
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Quote, Menu, Search, PanelRight } from 'writer-ui/icons';
+import { Quote, Menu, Search, PanelRight } from '@dopamindlabs/writer-ui/icons';
 import { renameDoc } from '@/lib/docs';
 import { useUI } from '@/store/ui';
-import { Tooltip, TooltipContent, TooltipTrigger } from 'writer-ui/tooltip';
-import { IconButton } from 'writer-ui/icon';
-import { Link } from 'writer-ui/Link';
-import { TextField } from 'writer-ui/TextField';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
+import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { Link } from '@dopamindlabs/writer-ui/Link';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { ComingSoon } from '@/components/settings/ComingSoon';
 import { routes } from '@/lib/routes';
 import { ModeTabs, FocusToggle, type Mode } from './ModeToggle';
 import { MobileNavDrawer } from './MobileNav';
-import { cn } from 'writer-ui/cn';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface BaseTopbarProps {
   spaceId: string;

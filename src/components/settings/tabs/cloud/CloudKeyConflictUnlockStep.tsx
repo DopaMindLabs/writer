@@ -4,8 +4,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from 'writer-ui/dialog';
-import { Button } from 'writer-ui/Button';
+} from '@dopamindlabs/writer-ui/dialog';
+import { Button } from '@dopamindlabs/writer-ui/Button';
 import { SecretField } from './SecretField';
 
 export interface CloudKeyConflictUnlockStepProps {

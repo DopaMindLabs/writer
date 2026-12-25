@@ -1,8 +1,8 @@
 import { forwardRef, type HTMLAttributes } from 'react';
-import { cva, type VariantProps } from './variants';
-import { cn } from './cn';
-import { Icon } from './icon';
-import { STATUS_ICON, type StatusKind } from './statusRole';
+import { cva, type VariantProps } from './variants.js';
+import { cn } from './cn.js';
+import { Icon } from './icon.js';
+import { STATUS_ICON, type StatusKind } from './statusRole.js';
 
 const statusGlyphRecipe = cva('inline-flex items-center gap-1.5', {
   variants: {
