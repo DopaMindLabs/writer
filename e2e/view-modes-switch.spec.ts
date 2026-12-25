@@ -30,10 +30,15 @@ test('mode tabs and focus toggle move between doc views', async ({ page }) => {
   await expect(body).toBeEditable();
   await expect(body).toContainText('Last edit before switching.');
 
+  await body.click();
+  await page.keyboard.press('Control+End');
+  await page.keyboard.insertText('Another edit before Focus.');
   await page.getByTestId('focus-toggle').click();
   await expect(page).toHaveURL(/focus=1/);
+  await expect(body).toContainText('Another edit before Focus.');
   await page.getByTestId('focus-toggle').click();
   await expect(page).not.toHaveURL(/focus=1/);
   await page.reload();
   await expect(body).toContainText('Last edit before switching.');
+  await expect(body).toContainText('Another edit before Focus.');
 });

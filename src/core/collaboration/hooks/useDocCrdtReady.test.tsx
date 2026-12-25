@@ -135,6 +135,30 @@ describe('useDocCrdtReady', () => {
     expect(result.current).toEqual({ state: 'ready', body: canonicalSeed(DOC, typed) });
   });
 
+  it('reads the new autosave baseline when a restore remounts the same document', async () => {
+    const initial = canon('before restore');
+    const restored = canon('restored in another tab');
+    await db.docs.add(makeDoc(DOC, initial));
+    await seedDocCrdt(DOC, initial);
+    await writeDocBodyBaseline(DOC, initial);
+    const { result, rerender } = renderHook(
+      (key) => useDocCrdtReady(DOC, key),
+      { initialProps: 'd1-write-0' },
+    );
+    await waitFor(() => {
+      expect(result.current).toEqual({ state: 'ready', body: initial });
+    });
+
+    await updateDocBody(DOC, restored);
+    await collabStore.deleteDoc(DOC);
+    await seedDocCrdt(DOC, restored);
+    rerender('d1-write-1');
+    expect(result.current.state).toBe('pending');
+    await waitFor(() => {
+      expect(result.current).toEqual({ state: 'ready', body: restored });
+    });
+  });
+
   it('does not re-run reconciliation (or remount) when only the body changes', async () => {
     await db.docs.add(makeDoc(DOC, BODY));
     await seedDocCrdt(DOC, BODY);

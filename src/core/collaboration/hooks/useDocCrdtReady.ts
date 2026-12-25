@@ -22,21 +22,21 @@ const toError = (value: unknown): Error =>
  * Gate the editor mount until the document's CRDT log has been reconciled against
  * its current row body. A failed reconciliation keeps the editor closed rather
  * than mounting over an empty or stale Y.Doc (which a later autosave could persist
- * over the real body). Key the gate on the document alone. The queued read
- * supplies the body, so a later autosave does not remount the editor.
+ * over the real body). Use the editor's React key so a mode change or a restore
+ * gets a fresh baseline. An ordinary autosave leaves that key unchanged.
  */
-export const useDocCrdtReady = (docId: string): DocCrdtReadiness => {
+export const useDocCrdtReady = (docId: string, editorKey = docId): DocCrdtReadiness => {
   const [readiness, setReadiness] = useState<DocCrdtReadiness>({ state: 'pending' });
   const [attempt, setAttempt] = useState(0);
-  const [lastDocId, setLastDocId] = useState(docId);
+  const [lastEditorKey, setLastEditorKey] = useState(editorKey);
 
   // Adjust during render (React's sanctioned pattern for prop-driven state):
-  // switching documents must not commit a frame that still carries the previous
-  // doc's `ready` — that stale frame mounts the new editor once, the effect
+  // a new editor must not commit a frame that still carries the previous
+  // editor's `ready` — that stale frame mounts the new editor once, the effect
   // below then unmounts it (`pending`), and reconciliation remounts it: a
   // visible flash on every doc switch.
-  if (lastDocId !== docId) {
-    setLastDocId(docId);
+  if (lastEditorKey !== editorKey) {
+    setLastEditorKey(editorKey);
     setReadiness({ state: 'pending' });
   }
 
@@ -62,7 +62,7 @@ export const useDocCrdtReady = (docId: string): DocCrdtReadiness => {
     return () => {
       active = false;
     };
-  }, [docId, attempt, retry]);
+  }, [docId, editorKey, attempt, retry]);
 
   return readiness;
 };

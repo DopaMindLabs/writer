@@ -495,7 +495,8 @@ independently ~600 ms later (or on unmount/flush).
 Route mounts WriteScreen / ReadScreen / SplitScreen
   (FocusScreen redirects to Write with ?focus=1)
   → useCollab() → CollabConfig (providerFactory, username, cursorColor)
-  → useDocCrdtReady(docId) waits for the document's reconciliation queue
+  → useDocCrdtReady(docId, editorKey) waits for the document's reconciliation queue
+      → repeat when the mode changes or another tab signals a restore
       → read the body, local baseline and update log in one read-only transaction
       → compare the snapshot outside the transaction and reconcile any differences
   → <EditorFacade> mounts with providerFactory and the reconciled body as its save baseline

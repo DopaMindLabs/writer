@@ -37,10 +37,11 @@ export const WriteSurface = ({ doc, mode, locked = false }: WriteSurfaceProps) =
   // Bumped when another tab resets this doc's CRDT state (e.g. backup restore),
   // remounting the editor so it reloads the fresh seed instead of a stale Y.Doc.
   const reloadNonce = useDocReloadNonce(doc.id);
+  const editorKey = `${doc.id}-${mode}-${String(reloadNonce)}`;
   // Hold the editor back until the CRDT log is reconciled — a doc whose log was
   // wiped (cloud sign-out) must not mount blank and autosave empty over its real
   // body. A failed reconciliation keeps the editor closed and offers a retry.
-  const crdt = useDocCrdtReady(doc.id);
+  const crdt = useDocCrdtReady(doc.id, editorKey);
 
   const { effective } = useEffectiveInspectorConfig(doc.spaceId);
   const highlightOn = effective.highlightOverLimit;
@@ -78,12 +79,10 @@ export const WriteSurface = ({ doc, mode, locked = false }: WriteSurfaceProps) =
         className={cn('relative mx-auto w-full', READING_WIDTH_MAX[readingWidth])}
       >
         {locked && <LockBanner doc={doc} />}
-        {crdt.state === 'failed' && (
-          <CrdtMountErrorBanner onRetry={crdt.retry} />
-        )}
+        {crdt.state === 'failed' && <CrdtMountErrorBanner onRetry={crdt.retry} />}
         {collab && crdt.state === 'ready' && (
           <Editor
-            key={`${doc.id}-${mode}-${String(reloadNonce)}`}
+            key={editorKey}
             docId={doc.id}
             providerFactory={collab.providerFactory}
             username={collab.username}
