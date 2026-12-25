@@ -136,13 +136,23 @@ own workflow; this section is canonical.
 
 All user-facing copy and documentation use **British English** — e.g. _colour_, _organise_,
 _customise_, _behaviour_, _centre_, _licence_ (`-ce` for nouns), _-ise_ not _-ize_. This applies to UI strings
-(`src/i18n/locales/en/*.json`), Help Center articles (`src/help/content/en/*.md`), comments,
+(`src/app/i18n/locales/en/*.json`), Help Center articles (`src/features/help/content/en/*.md`), comments,
 and docs.
 
 - **Exceptions:** code identifiers, URL slugs, and CSS/token names stay as written (they are
   identifiers, not prose), as do established product/proper names already used across the app
   (e.g. **Help Center**). Don't rename a slug just to spell it the British way.
 - When adding or editing copy, match the British spellings already in surrounding text.
+
+## Source layout
+
+Keep the five folders in [the architecture guide](docs/architecture.md#source-layout).
+Routes and providers belong in `src/app/`. Keep product code in `src/features/`,
+platform services in `src/core/`, Lexical in `src/editor/` and Writer-specific helpers
+in `src/shared/`. Import another feature through its root or a
+[named public entry point](scripts/featureImports.mjs). Shared production code
+must stay independent of features. Reusable design system components belong in
+[Writer UI](https://github.com/DopaMindLabs/writer-ui). The root `npm ci` installs the revision pinned in `package.json`.
 
 ## Sync engine boundary (read before touching sync)
 
@@ -152,9 +162,8 @@ public subpaths — `writer-sync/core`, `writer-sync/crypto`, `writer-sync/opera
 `packages/writer-sync/package.json` is the source of truth). Bounded QR carriage lives in
 the separate **`packages/writer-qr/`** package, consumed through `writer-qr/encode` and
 `writer-qr/scan`. Writer-specific wiring — table policy, materialisation, configuration,
-boot and React context — lives in **`src/lib/writerSyncIntegration/`**. The old
-`src/lib/syncProviders/` and `src/lib/writerSync/` directories no longer exist; do not
-recreate either name.
+boot and React context — lives in **`src/core/sync/`**. The app supplies
+`src/app/providers/WriterSyncProvider.tsx`. Keep one reusable engine in the package.
 
 - The package must never import from the app: no `@/` alias, no path into `src/`, no React,
   Dexie, Yjs or Lexical, no `node:` builtin, and no wildcard re-export. These are enforced by
@@ -169,11 +178,11 @@ recreate either name.
 
 ## Database schema versions (read before touching `STORES`)
 
-`LoremDB` (`src/db/LoremDB.ts`) declares **one** Dexie version. New tables and index
-changes go straight into `STORES` (`src/db/stores.ts`) under that single `version(1)` —
+`LoremDB` (`src/core/database/LoremDB.ts`) declares **one** Dexie version. New tables and index
+changes go straight into `STORES` (`src/core/database/stores.ts`) under that single `version(1)` —
 do **not** add a `version(2)`, an `upgrade()` callback, or any other migration path. The
 same applies to the other device-local databases (`lipsum-cloud-keystore`,
-`lipsum-device-vault`). This is enforced: `src/db/db.test.ts` and `src/db/buildDb.test.ts`
+`lipsum-device-vault`). This is enforced: `src/core/database/db.test.ts` and `src/core/database/buildDb.test.ts`
 assert `verno === 1`.
 
 Writer has no users. There is no installed data to preserve and no backward compatibility
@@ -181,39 +190,40 @@ to keep — if a local database goes stale, wipe and reseed it (`?reseed=1`) rat
 writing a migration.
 
 Every table in `STORES` must also be classified in
-`src/lib/writerSyncIntegration/writerTablePolicy.ts` — an unclassified table fails
+`src/core/sync/metadata/writerTablePolicy.ts` — an unclassified table fails
 `writerTablePolicy.test.ts`. That classification, not a version number, is what guards a
 new table.
 
 ## Design system (read before building UI)
 
-[`docs/design-system.md`](./docs/design-system.md) is the **single source of truth** for
-design tokens, principles, and UI primitives, adapted from the canonical "Lorem Ipsum — Design
-System" design spec. When adding or changing any component or feature, verify it aligns:
+[`docs/design-system.md`](./docs/design-system.md) covers Writer screens and compositions.
+[Writer UI](https://github.com/DopaMindLabs/writer-ui/blob/develop/docs/design-system.md) defines the shared tokens and primitives. When adding or changing any component or feature, verify it aligns:
 
 - **Verify alignment.** Use the design tokens (the token-backed Tailwind classes
   `ink`/`paper`/`rule`/`accent`/`hl-*`/`warning`/`danger`/`success`/`info` from
-  `tailwind.config.ts`, backed by `src/index.css`) and follow the principles: hairline grammar,
+  `@dopamindlabs/writer-ui/tailwind.css`, backed by `@dopamindlabs/writer-ui/tokens.css`) and follow the principles: hairline grammar,
   grayscale palette with status as the only colour exception, three type families (Geist /
   Source Serif 4 / Geist Mono), square corners, borderless icons. **Never hard-code a hex or
   px colour** — there is a token for it.
 - **Survey the whole catalogue before choosing a primitive.** When planning *any* UI
   addition or change — even a single line of copy — read the full component inventory first
-  (`docs/design-system.md` component tables and `src/components/ui/`, mirrored in Storybook)
+  (`docs/design-system.md` component tables and [Writer UI components](https://github.com/DopaMindLabs/writer-ui/tree/develop/src), mirrored in Storybook)
   and pick the primitive whose **documented use** matches the intent: a persistent notice is
   `InlineBanner`, inline status is `StatusGlyph`, row state is `StatusBadge`, meta/blurb voice
   is the `caption` typography, and so on. Never choose by copying whatever the neighbouring
   code happens to use.
-- **Compose, don't reinvent.** Build from the existing primitives in `src/components/ui/`
+- **Compose, don't reinvent.** Build from the existing primitives in `@dopamindlabs/writer-ui`
   (Button, TextField, Select, Checkbox, RadioRow, FormRow, Fieldset, Chip/ChipGroup, dialog,
-  popover, tooltip, tabs, …). Style variants with `cva` (`@/components/libs/variants`) + `cn`
-  (`@/lib/utils`); use Radix wrappers from `@/components/libs/primitives` and icons from
-  `@/components/libs/icons`. Don't duplicate a primitive or reach for a raw `lucide-react`
-  import.
+  popover, tooltip, tabs, …). Import from public subpaths such as `@dopamindlabs/writer-ui/Button`
+  and `@dopamindlabs/writer-ui/dialog`. Style variants with `cva` (`@dopamindlabs/writer-ui/variants`) and `cn`
+  (`@dopamindlabs/writer-ui/cn`). Use named actions from `@dopamindlabs/writer-ui/icon` and drag-and-drop from `@dopamindlabs/writer-ui/dnd`.
+  Pass translated labels, state and app callbacks to Writer UI. Keep shared icon choices, focus styles
+  and control behaviour in the library.
+  Don't duplicate a primitive or reach for a raw `lucide-react` import.
 - **Raise gaps, don't work around them.** If no suitable primitive or token exists, **do not**
   hard-code a one-off. Give feedback that the design system must be extended — add the
-  primitive under `src/components/ui/` and update `docs/design-system.md` to match — so the DS
-  stays the source of truth and the gap is addressed, not buried.
+  primitive in the Writer UI repository, update the pinned dependency and document its
+  use in `docs/design-system.md`.
 - **HOCs must be composed from and consistent with the DS** — its primitives and tokens, not
   bespoke markup or colours.
 - **Scope.** Reading-and-publishing surfaces are out of scope for this repo and are omitted
@@ -275,7 +285,7 @@ is checked in review.
   updated `coverage-baseline.json`.
 - `npm run test:e2e:coverage` gates CI on every pull request update and on pushes to `main`
   and `develop`. Run it locally only to commit floors that a coverage improvement raises.
-- `src/editor/**` and `src/tours/**` are excluded from e2e coverage (covered by unit tests); the
+- `src/editor/**` and `src/features/onboarding/**` are excluded from e2e coverage (covered by unit tests); the
   95% target / 85% floor applies to the rest of the app.
 
 ### Running e2e (agents: headless; related specs locally, full suite in CI)
@@ -497,12 +507,12 @@ code. User-facing behaviour changes ship with a help update, the same way they s
 a test. When planning a feature, identify which help article(s) it adds or changes; when
 implementing, update them in the same PR.
 
-- **Author/edit** prose in `src/help/content/en/<slug>.md` (plain markdown; the first
+- **Author/edit** prose in `src/features/help/content/en/<slug>.md` (plain markdown; the first
   `#` line is the article title). Add translations later as
-  `src/help/content/<locale>/<slug>.md`; missing locales fall back to English.
-- **Register** metadata in `src/lib/help/registry.ts`: `category`, `keywords`,
+  `src/features/help/content/<locale>/<slug>.md`; missing locales fall back to English.
+- **Register** metadata in `src/features/help/registry.ts`: `category`, `keywords`,
   `featureArea`, and an optional `tourId`.
-- **Enforcement:** `src/lib/help/registry.test.ts` fails if any `featureArea` or guided
+- **Enforcement:** `src/features/help/registry.test.ts` fails if any `featureArea` or guided
   tour lacks an article, or a registered slug has no English body. Treat a red coverage
   test as a missing doc, not a test to weaken.
 - **Reviewers** should check that feature PRs include the corresponding help change.

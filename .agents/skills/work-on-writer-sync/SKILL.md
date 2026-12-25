@@ -21,10 +21,10 @@ provider-specific transport or durability. Identify the layer before editing it:
 
 | Layer | Owns | Location |
 |---|---|---|
-| Engine | provider contracts, operation frames, convergence, pairing and crypto | `packages/writer-sync/` when present |
-| Writer integration | table policy, materialisation, boot/config and React context | `src/lib/writerSyncIntegration/` when present; otherwise `src/lib/writerSync/` |
-| Peer provider | WebRTC transport, realtime/discovery | `packages/writer-sync/src/providers/webrtc/` when present |
-| Cloud provider | durable Dexie Cloud transport, account/escrow integration | `src/lib/cloud/` |
+| Engine | provider contracts, operation frames, convergence, pairing and crypto | `packages/writer-sync/` |
+| Writer integration | table policy, materialisation, boot/config and React context | `src/core/sync/` and `src/app/providers/WriterSyncProvider.tsx` |
+| Peer provider | WebRTC transport, realtime/discovery | `packages/writer-sync/src/providers/webrtc/` |
+| Cloud provider | durable Dexie Cloud transport, account/escrow integration | `src/core/cloud/` |
 
 The engine is intentionally independent of Writer. It must not import app code,
 React, Dexie, Yjs or Lexical. Writer-specific tables and UI belong in the integration
@@ -35,15 +35,14 @@ as part of unrelated cloud work. Work within the existing provider boundary unle
 task explicitly introduces or ports the engine.
 
 Same-browser editor CRDT behaviour is handled by `work-on-editor-collaboration`.
-Folder export under `src/lib/sync/` is a separate feature.
+Folder export under `src/core/sync/folder-sync/` is a separate feature.
 
 ## Public capability model
 
 UI and hooks consume sync behaviour through `useSyncCapability(...)` rather than depending on
 Dexie Cloud-shaped types. With the reusable engine present, the hook lives in
-`src/lib/writerSyncIntegration/syncCoordinatorContext.ts` and provider-neutral contracts live
-under `packages/writer-sync/src/core/`. Before that port, use `src/lib/writerSync/` and
-`src/lib/syncProviders/`. A provider advertises only the capabilities it genuinely supports.
+`src/core/sync/coordination/syncCoordinatorContext.ts` and provider-neutral contracts live
+under `packages/writer-sync/src/core/`. A provider advertises only the capabilities it genuinely supports.
 
 Do not fabricate a provider-neutral contract merely to hide an existing provider call.
 If a surface needs a capability that does not exist — for example account/session or
@@ -94,10 +93,8 @@ For every table or field change, decide independently:
 4. how a peer validates and materialises it;
 5. which tests prove those decisions.
 
-When `src/lib/writerSyncIntegration/writerTablePolicy.ts` exists, classify replication there;
-provider lists derive from that policy. Before the integration port, the decisions are
-`UNSYNCED` in `src/db/buildDb.ts` and `SYNCED_TABLES` in
-`src/lib/cloud/crypto/tableRules.ts`; they are complementary, not mirror lists.
+Classify replication in `src/core/sync/metadata/writerTablePolicy.ts`.
+Check the derived provider lists in `src/core/database/buildDb.ts` and `src/core/cloud/crypto/tableRules.ts`.
 
 `cloudCrypto` is a special synced escrow envelope. It is already wrapped and must not be
 treated as ordinary plaintext content.
@@ -125,9 +122,9 @@ crypto middleware/vault.
 
 | Risk | Guard |
 |---|---|
-| Escrow mismatch | `src/lib/cloud/escrowReconcile.ts` |
-| Keyless sign-in | `src/lib/cloud/keylessGuard.ts` |
-| Key mismatch | `src/lib/cloud/crypto/keyMismatch.ts` |
+| Escrow mismatch | `src/core/cloud/escrowReconcile.ts` |
+| Keyless sign-in | `src/core/cloud/keylessGuard.ts` |
+| Key mismatch | `src/core/cloud/crypto/keyMismatch.ts` |
 | Plain synced rows | pre-encryption/plaintext detection in cloud setup |
 | Sync feedback loop | never write a synced row merely because a sync/read settled |
 

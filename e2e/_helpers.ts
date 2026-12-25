@@ -91,6 +91,30 @@ export const getFirstSpaceIdFromHome = async (page: Page): Promise<string> => {
   return match[1];
 };
 
+export const openCitations = async (page: Page): Promise<void> => {
+  const spaceId = await getFirstSpaceIdFromHome(page);
+  await page.goto(`/#/s/${spaceId}/citations`);
+  await expect(page.getByTestId('citations-pane')).toBeVisible();
+};
+
+export const addBibtexCitation = async (page: Page, bibtex: string): Promise<void> => {
+  await page.getByRole('button', { name: '+ Add' }).click();
+  const form = page.getByTestId('citations-manual-add');
+  await expect(form).toBeVisible();
+  await page.getByTestId('citations-manual-add-input').fill(bibtex);
+  await page.getByTestId('citations-manual-add-submit').click();
+  await expect(form).not.toBeVisible();
+};
+
+export const openAbstractInSplitView = async (page: Page): Promise<string> => {
+  const spaceId = await getFirstSpaceIdFromHome(page);
+  await page.goto(`/#/s/${spaceId}`);
+  await page.getByRole('link', { name: /^Abstract/ }).click();
+  await page.getByRole('link', { name: 'Split', exact: true }).click();
+  await page.waitForURL(/with=dump/);
+  return page.url();
+};
+
 export const gotoFirstDoc = async (
   page: Page,
 ): Promise<{ spaceId: string; docId: string }> => {

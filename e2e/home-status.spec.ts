@@ -48,7 +48,7 @@ test('the header device sync link stays within a narrow mobile viewport', async 
 });
 
 test.describe('release notice banner', () => {
-  // 23 August 2026, 22:00 CEST — mirrored from src/lib/releaseSchedule.ts.
+  // 23 August 2026, 22:00 CEST — mirrored from src/core/config/releaseSchedule.ts.
   const RELEASE_AT = Date.UTC(2026, 7, 23, 20, 0, 0);
   const DAY_MS = 24 * 60 * 60 * 1000;
 

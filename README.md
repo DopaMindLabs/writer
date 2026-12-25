@@ -15,18 +15,38 @@ A local-first, browser-based writing app built with React, Vite, and TypeScript.
 ## Requirements
 
 - Node.js 22.13 or later in the 22.x series, or Node.js 24+ (used in CI)
-- npm (the project uses `package-lock.json`)
+- npm and Git for installing the dependencies in `package-lock.json`
 - A modern browser with IndexedDB support
 - For e2e tests: Playwright browsers, installed via `npx playwright install`
 
 ## Run locally
 
+Run these commands from the repository root with Node 24 and npm.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The dev server starts at http://localhost:5173.
+Writer starts at http://localhost:5173. The root `npm ci` installs
+[Writer UI](https://github.com/DopaMindLabs/writer-ui) from the GitHub commit
+pinned in `package.json` and builds it automatically. Keep npm lifecycle scripts enabled.
+Import components through public paths such as
+`import { Button } from '@dopamindlabs/writer-ui/Button'`.
+
+Run `npm run storybook` here for Writer screens. To work on shared controls,
+follow the [Writer UI development guide](https://github.com/DopaMindLabs/writer-ui#develop-the-library).
+After the library change lands on `develop`, update the commit in `package.json`,
+run `npm install --package-lock-only` followed by `npm ci`, and commit both npm files.
+Vercel also runs `npm ci` so cached files from an older revision cannot shadow new components or icons.
+
+## Source layout
+
+The [architecture guide](docs/architecture.md#source-layout) maps the five folders
+under `src/`. Start with `app/` for routes and providers, `features/` for product
+work, `core/` for storage and sync, `editor/` for Lexical and `shared/` for
+Writer-specific helpers. Each feature exposes its public imports through its
+root or a [named entry point](scripts/featureImports.mjs).
 
 ## macOS prototype
 
@@ -41,7 +61,7 @@ with Node.js and npm.
 - `npm run build` — type-check and build for production
 - `npm run preview` — preview the production build locally
 - `npm run typecheck` — TypeScript check only
-- `npm run lint` — ESLint (coding-standards gate; see below)
+- `npm run lint` — ESLint and the feature import checks
 - `npm run lint:fix` — ESLint with autofix
 - `npm run test` — run unit tests (Vitest, watch mode, `TZ=UTC`)
 - `npm run test:run` — run unit tests once (CI mode)

@@ -1,6 +1,10 @@
 import type { Page } from '@playwright/test';
-import { test, expect } from './_helpers';
-import { reseedAndGoHome, getFirstSpaceIdFromHome } from './_helpers';
+import {
+  test,
+  expect,
+  reseedAndGoHome,
+  openCitations,
+} from './_helpers';
 
 const CITATION_A = `@article{paneSmith2021,
   author = {Smith, Jane},
@@ -18,19 +22,18 @@ test.beforeEach(async ({ page }) => {
   await reseedAndGoHome(page);
 });
 
-async function addBibtex(page: Page, bibtex: string): Promise<void> {
-  await page.getByRole('button', { name: '+ add' }).click();
+const importCitation = async (page: Page, bibtex: string): Promise<void> => {
+  await page.getByRole('button', { name: '+ Add' }).click();
   await page.getByPlaceholder(/@article\{/).fill(bibtex);
   await page.getByRole('button', { name: /add citation/i }).click();
   await expect(page.getByRole('status')).toContainText(/Imported \d+ citation/i);
-}
+};
 
 test('expand a citation, edit it via Cmd+Enter, and reject duplicate tags', async ({ page }) => {
-  const spaceId = await getFirstSpaceIdFromHome(page);
-  await page.goto(`/#/s/${spaceId}/citations`);
+  await openCitations(page);
 
-  await addBibtex(page, CITATION_A);
-  await addBibtex(page, CITATION_B);
+  await importCitation(page, CITATION_A);
+  await importCitation(page, CITATION_B);
 
   await page.getByRole('button', { name: 'View citation paneSmith2021' }).click();
   const detail = page.locator('div[data-testid^="citation-detail-"]');
@@ -51,7 +54,7 @@ test('expand a citation, edit it via Cmd+Enter, and reject duplicate tags', asyn
   await editor.getByLabel('Tag').fill('paneSmith2021v2');
   await editor.getByLabel('Year').fill('2025');
   await editor.getByLabel('Type').selectOption('book');
-  await editor.getByRole('button', { name: /^save$/ }).click();
+  await editor.getByRole('button', { name: /^Save$/ }).click();
 
   await expect(page.getByRole('status')).toContainText(/Updated 1 citation/i);
   await expect(page.getByText('paneSmith2021v2').first()).toBeVisible();
@@ -65,10 +68,9 @@ test('expand a citation, edit it via Cmd+Enter, and reject duplicate tags', asyn
 });
 
 test('Escape cancels an in-progress citation edit without saving', async ({ page }) => {
-  const spaceId = await getFirstSpaceIdFromHome(page);
-  await page.goto(`/#/s/${spaceId}/citations`);
+  await openCitations(page);
 
-  await addBibtex(page, CITATION_A);
+  await importCitation(page, CITATION_A);
 
   await page.getByRole('button', { name: 'View citation paneSmith2021' }).click();
   await page
@@ -86,11 +88,10 @@ test('Escape cancels an in-progress citation edit without saving', async ({ page
 });
 
 test('bulk-selects citations, sets type, and bulk-deletes via confirm dialog', async ({ page }) => {
-  const spaceId = await getFirstSpaceIdFromHome(page);
-  await page.goto(`/#/s/${spaceId}/citations`);
+  await openCitations(page);
 
-  await addBibtex(page, CITATION_A);
-  await addBibtex(page, CITATION_B);
+  await importCitation(page, CITATION_A);
+  await importCitation(page, CITATION_B);
 
   const bulkBar = page.getByRole('region', { name: /Bulk actions/i });
   await expect(bulkBar).toHaveCount(0);
@@ -109,32 +110,30 @@ test('bulk-selects citations, sets type, and bulk-deletes via confirm dialog', a
   );
 
   page.once('dialog', (d) => void d.accept());
-  await bulkBar.getByRole('button', { name: /^delete$/ }).click();
+  await bulkBar.getByRole('button', { name: /^Delete$/ }).click();
   await expect(page.getByRole('status')).toContainText(/Deleted 2 citations/i);
   await expect(page.getByText(/no citations yet/i)).toBeVisible();
   await expect(bulkBar).toHaveCount(0);
 });
 
 test('bulk-bar clear button deselects without deleting', async ({ page }) => {
-  const spaceId = await getFirstSpaceIdFromHome(page);
-  await page.goto(`/#/s/${spaceId}/citations`);
+  await openCitations(page);
 
-  await addBibtex(page, CITATION_A);
+  await importCitation(page, CITATION_A);
   await page.getByRole('checkbox', { name: 'Select citation paneSmith2021' }).check();
 
   const bulkBar = page.getByRole('region', { name: /Bulk actions/i });
   await expect(bulkBar).toBeVisible();
-  await bulkBar.getByRole('button', { name: /^clear$/ }).click();
+  await bulkBar.getByRole('button', { name: /^Clear$/ }).click();
 
   await expect(bulkBar).toHaveCount(0);
   await expect(page.getByText('paneSmith2021').first()).toBeVisible();
 });
 
 test('manual add accepts a plain title (non-BibTeX) and creates a misc citation', async ({ page }) => {
-  const spaceId = await getFirstSpaceIdFromHome(page);
-  await page.goto(`/#/s/${spaceId}/citations`);
+  await openCitations(page);
 
-  await page.getByRole('button', { name: '+ add' }).click();
+  await page.getByRole('button', { name: '+ Add' }).click();
   await page.getByPlaceholder(/@article\{/).fill('A free-form citation title');
   await page.getByRole('button', { name: /add citation/i }).click();
 

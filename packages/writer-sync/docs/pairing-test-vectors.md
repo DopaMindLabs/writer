@@ -167,7 +167,7 @@ code = uint32be(sas) mod 1 000 000, zero-padded to 6 digits
 ```
 
 The salt is the empty string — zero bytes, not a zero byte — matching the HKDF
-usage already in `src/lib/cloud/crypto/keys.ts`.
+usage already in `src/core/cloud/crypto/keys.ts`.
 
 | Transcript (from §3) | Code |
 |---|---|

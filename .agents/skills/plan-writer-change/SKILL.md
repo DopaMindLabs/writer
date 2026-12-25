@@ -18,15 +18,15 @@ Read the relevant section of `docs/technical-specification.md` before doing
 anything else. The spec is the authoritative description of intended behaviour.
 
 ### 2. Trace the full feature stack
-Start from the route in `src/App.tsx` and walk down:
+Start from the route in `src/app/App.tsx` and walk down:
 
 ```
-Route (src/lib/routes.ts)
-  → Screen (src/screens/)
-    → Hook / facade (src/hooks/, src/lib/)
-      → Store (src/store/) or DB (src/db/)
+Route (src/app/routes/routes.ts)
+  → Screen (src/app/screens/)
+    → Feature entry point (src/features/) or core service (src/core/)
+      → Store (src/core/state/) or DB (src/core/database/)
         → Tests (*.test.ts / *.test.tsx)
-          → Help article (src/help/content/en/*.md)
+          → Help article (src/features/help/content/en/*.md)
             → Spec section (docs/technical-specification.md)
 ```
 
@@ -73,7 +73,7 @@ Output format:
 - <test file> — <what to assert>
 
 ## Help articles to add or update
-- src/help/content/en/<slug>.md — <user task answered and sections added or changed>
+- src/features/help/content/en/<slug>.md — <user task answered and sections added or changed>
 
 ## Spec sections to update
 - docs/technical-specification.md §<section> — <change>

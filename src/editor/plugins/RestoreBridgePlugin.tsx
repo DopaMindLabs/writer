@@ -1,8 +1,8 @@
 import { useEffect, type RefObject } from 'react';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
-import { registerEditorHandle } from '@/lib/collab/editorRegistry';
-import { collabStore } from '@/lib/collab/collabStore';
-import type { FlushResult } from '@/lib/collab/flush.types';
+import { registerEditorHandle } from '@/core/collaboration/editorRegistry';
+import { collabStore } from '@/core/collaboration/collabStore';
+import type { FlushResult } from '@/core/collaboration/flush.types';
 
 interface RestoreBridgePluginProps {
   docId: string;

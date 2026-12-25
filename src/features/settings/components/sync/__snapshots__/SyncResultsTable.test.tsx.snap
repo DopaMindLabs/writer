@@ -1,0 +1,95 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SyncResultsTable > snapshot > should match the snapshot of the per-space results table 1`] = `
+<div>
+  <div
+    class="mt-6"
+  >
+    <h3
+      class="font-sans text-[12px] text-ink-3"
+    >
+      Last run
+    </h3>
+    <table
+      class="mt-3 w-full border-collapse text-[13px]"
+      data-testid="sync-results"
+    >
+      <tbody>
+        <tr
+          class="border-b border-rule"
+          data-testid="sync-result-s1"
+        >
+          <td
+            class="py-2.5 text-[13px] text-ink"
+          >
+            Novel
+          </td>
+          <td
+            class="py-2.5 text-right"
+          >
+            <span
+              class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-success-base/26 bg-success-bg text-success px-1.5 py-1"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-check h-3 w-3 text-success-base"
+                fill="none"
+                height="24"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              />
+              <span>
+                Synced
+              </span>
+            </span>
+          </td>
+        </tr>
+        <tr
+          class="border-b border-rule"
+          data-testid="sync-result-s2"
+        >
+          <td
+            class="py-2.5 text-[13px] text-ink"
+          >
+            Essays
+          </td>
+          <td
+            class="py-2.5 text-right"
+          >
+            <span
+              class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-danger-base/26 bg-danger-bg text-danger px-1.5 py-1"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-x h-3 w-3 text-danger-base"
+                fill="none"
+                height="24"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              />
+              <span>
+                Failed
+              </span>
+            </span>
+            <span
+              class="ml-2 font-sans text-[12px] text-ink-3"
+            >
+              disk full
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+`;

@@ -1,13 +1,14 @@
-# Lorem Ipsum — Design System
+# Writer screens and layout
 
-**Version:** 0.1 (draft)
-**Date:** May 2026
+[Writer UI](https://github.com/DopaMindLabs/writer-ui/blob/develop/docs/design-system.md)
+is the design system shared across apps. It defines the tokens, themes, icons, components,
+keyboard interactions and accessibility behaviour. This guide describes how Writer uses
+those components to build its screens.
 
-> Adapted from the canonical "Lorem Ipsum — Design System" design spec. This copy documents
-> the **LIpsum Writer** surface only; reading-and-publishing surfaces are out of scope for
-> this repository and have been omitted. This document is the **single source of truth** for
-> the design tokens, principles, and primitives used in this app. New components and features
-> must align with it — see [`AGENTS.md`](../AGENTS.md) for the alignment rules agents follow.
+When a control needs a new variant or shared behaviour, add it to Writer UI and document
+it in the library's Storybook. Keep document state, translations, routes and commands in
+Writer. A restore button, for example, gets its appearance and activation behaviour from
+Writer UI. Writer supplies the label, asks for confirmation and restores the selected revision.
 
 ---
 
@@ -18,31 +19,31 @@
   cross-reference the original prototypes.
 - **Props are documented as `name: type — description`.** Defaults are noted where they exist.
 - **States** (rest / hover / active / dark) appear under each component below.
-- **Storybook is the executable component catalogue.** Run `npm run storybook` and use each
-  component's `*.stories.tsx` states alongside this specification. The theme toolbar in
-  [`.storybook/preview.tsx`](../.storybook/preview.tsx) exposes `light`, `dark`, `hc-light` and
-  `hc-dark`; [`.storybook/main.ts`](../.storybook/main.ts) enables the accessibility and docs
-  addons. This document owns the design rules; Storybook shows their implemented states.
+- **Shared controls and layouts** live in [`@dopamindlabs/writer-ui`](https://github.com/DopaMindLabs/writer-ui). Import the
+  public subpath for the component, such as `@dopamindlabs/writer-ui/Button` or `@dopamindlabs/writer-ui/dialog`.
+- Run `npm run storybook` in Writer UI for component states, themes and accessibility checks.
+  Run the same command in Writer for app screens. To use both at once,
+  start the second catalogue with `-- --port 6007`.
 
 ---
 
 ## 1. Principles
 
-The design system is built around these rules. Most decisions downstream are derivable from
-them.
+Apply these Writer UI conventions when composing screens.
 
 1. **Hairline grammar, no ornament.** Two rule weights (1 px `#e5e5e5` and 1 px `#f0f0f0`);
    nothing thicker. No shadows except on the desktop window chrome. No gradients. No rounded
    corners except the 8 px on the desktop window itself and 16 px on mobile bottom-sheet tops.
 2. **Pure grayscale palette; a few typed colour exceptions.** The ink scale is strict
    black-to-white. The only typed colour exceptions are the **status palette** (error · warning ·
-   success · info, §5), the **annotation highlight palette** (§7.4), and the **presence hues**
-   (§7.6) — each confined to one purpose (feedback, annotation, collaboration presence). Never in
-   branding, layout, or hierarchy.
-3. **Three families, no more.** Source Serif 4 is editorial (titles, prose, captions). Geist
-   is UI (buttons, nav labels). Geist Mono is meta (eyebrows, dates, counts, shortcuts).
-4. **Borderless icons.** Glyphs sit in 28 px hit zones with transparent backgrounds at rest;
-   "on" inverts colour. Hover paints a faint background, never a stroke.
+   success · info, §5), the **annotation highlight palette** (§7.4), the **presence hues**
+   (§7.6), and the proposed **pen colours** (§7.7) — each confined to one purpose (feedback,
+   annotation, collaboration presence, handwriting). Never in branding, layout, or hierarchy.
+3. **Three families, no more.** Source Serif 4 is editorial (titles, prose, blurbs). Geist
+   is UI (buttons, nav labels) and captions (labels, dates, counts, shortcuts). Geist Mono is
+   for code and file names only.
+4. **Borderless icons.** Writer UI icons sit in 28 px hit zones with transparent backgrounds at
+   rest; "on" inverts colour. Hover paints a faint background, never a stroke.
 5. **Affordances are explicit, not algorithmic.** Reading-time pills, continue-bars, a
    length+mood filter. Nothing is hidden behind a rank.
 
@@ -60,10 +61,12 @@ them.
   window has a shadow.
 - **A brand accent colour for hierarchy.** If a primary CTA needs emphasis, flip it to a solid
   ink fill. Never introduce a brand accent. The status palette (§5), annotation highlights
-  (§7.4), and presence hues (§7.6) are the only typed colour exceptions, each for its stated
-  purpose.
-- **Decorative emoji or stroked icons.** Icons are typographic glyphs (`⌕ ⤢ ⋯ ⋮ ◐ §`) on
-  transparent grounds.
+  (§7.4), presence hues (§7.6), and pen colours (§7.7, proposed) are the only typed colour
+  exceptions, each for its stated purpose.
+- **Emoji or typed symbols as icons.** Use Writer UI line icons on transparent backgrounds. The
+  typed symbols (`⌕ ⤢ ⋯ ⋮ ◐ §`) in this guide stand in for them.
+- **Full uppercase.** Use sentence case everywhere. Capitals stay only for initials,
+  abbreviations, Roman numerals, and code or colour values.
 - **More than two type sizes per block.** Eyebrow + title + body — that's the upper bound. If
   you need a third size, you're building a new block.
 - **Soft tints for status.** Status is text + glyph, not a coloured pill. The tinted-colour
@@ -76,8 +79,8 @@ them.
 |---|---|---|
 | `Color.ink` | Headlines · primary text · inverted fills | Use sparingly. Save for the thing the eye should land on first. |
 | `Color.ink2` | Body prose | Default for paragraphs longer than one line. Easier on the eye than ink. |
-| `Color.ink3` | Meta · captions · italic-serif voice · ghost links | The "second voice." Italic serif at this tone carries blurbs and marginalia. |
-| `Color.ink4` | Micro-meta · counts · shortcuts | The faintest readable colour. Counts, "⌘S". |
+| `Color.ink3` | Captions (labels, dates, counts, shortcuts) · italic-serif voice · ghost links | The "second voice." Italic serif at this tone carries blurbs and marginalia. |
+| `Color.ink4` | Disabled text · placeholders | Too faint for captions (2.5:1 on white). |
 | `Color.off` | Sidebar tint · side rails · settings grounds | Visually steps back without introducing a divider. |
 | `Color.white` | Page ground · cards | The page; the surface a card sits on. |
 | `Color.rule` | Hairline dividers | The default 1-px line everywhere. |
@@ -85,21 +88,23 @@ them.
 
 ### 1.4 When to use which family
 
-**`Type.serif` · Source Serif 4** — headlines, prose, captions, blurbs, pull-quotes.
+**`Type.serif` · Source Serif 4** — headlines, prose, blurbs, pull-quotes.
 - Titles always weight 400 (regular). Never 700.
 - Body prose 14–18 px, line-height 1.5–1.65, `ink2`.
-- Italic serif carries the "voice" — blurbs, captions, pull-quotes, second-place meta lines.
+- Italic serif carries the "voice" — blurbs, hints, pull-quotes, second-place meta lines.
 - Use `text-wrap: balance` on headlines and `text-wrap: pretty` on prose.
 
-**`Type.sans` · Geist** — buttons, nav labels, mode tabs, settings labels.
-- UI text only. Never set body prose in sans **by default**.
+**`Type.sans` · Geist** — buttons, nav labels, mode tabs, settings labels, captions.
+- UI text and captions. Never set body prose in sans **by default**.
+- **Captions** (eyebrows, section labels, dates, counts, shortcuts) are 12 px, `ink3`, with no
+  added letter-spacing, in sentence case. Casing comes from the string, not from
+  `text-transform`.
 - Weight 400 at rest, 500 when active or interactive.
 - Primary CTA: ink fill + white text. Secondary: 1 px underline.
 
-**`Type.mono` · Geist Mono** — eyebrows, dates, counts, shortcuts.
-- 9–11 px, letter-spaced 0.6–1.2. Casing comes from the string, not from `text-transform`.
+**`Type.mono` · Geist Mono** — code and file names.
 - Mono italics don't exist. Mono is always upright.
-- Use for meta only — never as a substitute for sans UI text **by default**.
+- Never use it for labels, dates or counts. Those are captions, in Geist.
 
 **User-preference exception (editor body only).** The editor body typeface and
 size are user-selectable from **Universal settings → Typography** (with a
@@ -109,7 +114,7 @@ per-document override in the Document inspector). The user can choose **serif**
 for body prose in sans or mono — every other surface (UI chrome, navigation,
 headings inside a document, the help centre, other reading surfaces) keeps the
 fixed role described above. Components must still default to serif body prose,
-sans UI, and mono meta.
+sans UI, and sans captions.
 
 ---
 
@@ -123,16 +128,16 @@ sans UI, and mono meta.
 | `Color.off` | `#fafafa` | Sidebar tint, side rails, settings card grounds. |
 | `Color.rule` | `#e5e5e5` | Standard hairline rule. Cards, dividers, default borders. |
 | `Color.ruleS` | `#f0f0f0` | Softer rule within tinted areas (sidebar internal dividers). |
-| `Color.ink4` | `#a3a3a3` | Micro-meta — hint shortcuts, counts. |
-| `Color.ink3` | `#737373` | Meta, captions, blurbs, "italic-serif voice." |
+| `Color.ink4` | `#a3a3a3` | Disabled text, placeholders. |
+| `Color.ink3` | `#737373` | Captions, blurbs, "italic-serif voice." |
 | `Color.ink2` | `#404040` | Body prose. |
 | `Color.ink` | `#111111` | Headlines, primary text, inverted fills (chip-on). |
 | `Color.black` | `#000000` | Reserved for the device chassis only. |
 
-> **In this repo:** these map to CSS custom properties in [`src/index.css`](../src/index.css)
+> **Writer UI** · These map to CSS custom properties in [`tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css)
 > (`--paper` = white, `--paper-2` = off, `--ink`/`--ink-2`/`--ink-3`/`--ink-4`, `--rule`,
 > `--rule-s`, `--accent`) and to Tailwind colour utilities in
-> [`tailwind.config.ts`](../tailwind.config.ts) (`bg-paper`, `text-ink-2`, `border-rule`, …).
+> [`theme.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.css) (`bg-paper`, `text-ink-2`, `border-rule`, …).
 > Four themes are defined: `light`, `dark`, `hc-light`, `hc-dark` (via `data-theme`). Always
 > use the token-backed classes; never hard-code a hex value.
 
@@ -140,24 +145,24 @@ sans UI, and mono meta.
 
 | Family | Weights | Italics | Used for |
 |---|---|---|---|
-| `Type.serif` — Source Serif 4 | 300 · 400 · 500 · 600 · 700 | yes | Headlines, prose, captions, blurbs. |
-| `Type.sans` — Geist | 300 · 400 · 500 · 600 · 700 | — | Buttons, nav labels, mode tabs. |
-| `Type.mono` — Geist Mono | 400 · 500 | — | Eyebrows, dates, counts, all meta. |
+| `Type.serif` — Source Serif 4 | 300 · 400 · 500 · 600 · 700 | yes | Headlines, prose, blurbs. |
+| `Type.sans` — Geist | 300 · 400 · 500 · 600 · 700 | — | Buttons, nav labels, mode tabs, all captions. |
+| `Type.mono` — Geist Mono | 400 · 500 | — | Code and file names. |
 
 **Type rules**
 
-- **Eyebrows** are mono, 9–10 px, `Color.ink3`, letter-spaced 0.8–1.2. They sit above titled
-  blocks. Casing belongs to the content, not to `text-transform`.
+- **Eyebrows** are captions: Geist, 12 px, `Color.ink3`, no added letter-spacing, sentence case.
+  They sit above titled blocks. Casing belongs to the content, not to `text-transform`.
 - **Titles** are serif, weight 400 (regular) — never weight 700. Letter-spacing -0.3 to -1.2
   depending on size. Use `text-wrap: balance`.
 - **Body prose** is serif, 14–18 px, `Color.ink2`, line-height 1.5–1.65, `text-wrap: pretty`.
-- **Italic-serif** is the "voice" treatment — used for blurbs, pull-quotes, captions.
+- **Italic-serif** is the "voice" treatment — used for blurbs, hints, pull-quotes.
 - **Mono italics don't exist.** Mono is always upright.
 
-> **In this repo:** font families are wired in [`tailwind.config.ts`](../tailwind.config.ts)
+> **Writer UI** · Font families are wired in [`theme.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.css)
 > (`font-sans` = Geist, `font-serif` = Source Serif 4, `font-mono` = Geist Mono). Heading and
-> body presets live in `src/components/ui/typography/`. The user-preference exception (editor
-> body typeface and size) is plumbed through `src/lib/editorTypography.ts` and applied via the
+> body presets live in [`src/typography/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src/typography). The user-preference exception (editor
+> body typeface and size) is plumbed through `src/editor/theme/editorTypography.ts` and applied via the
 > `--editor-font-family` and `--editor-size-scale` CSS custom properties on the editor surface
 > in `src/editor/LexicalEditor.tsx`; defaults resolve via `useEffectiveEditorTypography`.
 
@@ -168,29 +173,52 @@ sans UI, and mono meta.
 - **No 2 px rules.** When a stronger separator is needed, use `1px solid Color.ink`.
 - **Radius:** `0` everywhere by default. `8 px` on the desktop window frame only. `16 px` on
   the rounded scrim corners of mobile bottom sheets.
+- **Two exceptions, as drawn on the Design System page.** The marker on the active sidebar row or
+  tab is 2 px, and the space tiles in the rail keep a 6 px radius. Status banners also carry a
+  3 px rail (§5).
 
 ---
 
 ## 3. Atoms
 
+Import controls from `@dopamindlabs/writer-ui` or a public component entry. Writer supplies translated
+labels, data and callbacks. The library handles artwork, keyboard and pointer activation, focus styles
+and accessible states.
+
+```tsx
+import { IconButton } from '@dopamindlabs/writer-ui/icon';
+
+<IconButton
+  icon="restore"
+  label={t('inspector.history.restore')}
+  onClick={() => setConfirmOpen(true)}
+/>
+```
+
+- Use `Button` for standard actions and `ButtonBase` from the same entry for a card or canvas control
+  with a custom layout. Both default to `type="button"`. Set `type="submit"` explicitly in forms.
+- Use `EditTextField` for labelled inline fields, `NativeSelect` from `/Select` for compact or edit pickers,
+  and `FileInputTrigger` for file selection. Their callbacks supply the text, value or files to the app.
+- Use `InspectorRail` and `InspectorPanel` from `/InspectorRail` with the same section IDs and labels.
+  Writer chooses the visible sections, supplies their contents and persists the selection.
+
 ### 3.1 `Eyebrow`
 
-Tiny mono micro-label. Sits above every titled block.
+Small caption label. Sits above every titled block.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` | node | — | The label text, in the casing the translation supplies. |
-| `size` | number | `10` | Font size in px. Common values: 9, 10. |
+| `children` | node | — | The label text, in sentence case, as the translation supplies it. |
 | `tone` | `"ink" \| "ink2" \| "ink3" \| "ink4" \| "paper" \| "inherit"` | `"ink3"` | Colour token (ink only — status is never tinted into a label). `inherit` names no colour, for a label whose colour is owned by a parent state (an active tab, a hovered row). |
 | `asChild` | boolean | `false` | Render through Radix `Slot` so the style lands on the child element (e.g. a `<th>`/`<td>`). |
 
 **Usage rules**
 
-- Letter-spaced 1.0–1.2. Casing comes from the string, never from `text-transform`: uppercasing in CSS applies a Latin convention to every locale, is wrong for scripts that have no case, and cannot be overridden by a translator.
-- Pair with a serif title — never with another mono line.
+- No added letter-spacing, and never full uppercase. Casing comes from the string, never from `text-transform`: uppercasing in CSS applies a Latin convention to every locale, is wrong for scripts that have no case, and cannot be overridden by a translator.
+- Pair with a serif title — never with another caption line.
 - Length: short.
 
-> **In this repo:** `src/components/ui/Eyebrow.tsx`.
+> **Writer UI** · [`src/Eyebrow.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Eyebrow.tsx).
 
 ---
 
@@ -200,9 +228,9 @@ Borderless icon in a 28 px hit-zone.
 
 | State | Colour | Weight |
 |---|---|---|
-| **REST** | `Color.ink3` | 400 |
-| **ON** | `Color.ink` | 600 |
-| **ITALIC** | as above but family = serif italic; used for the `?` help glyph. |
+| **Rest** | `Color.ink3` | 400 |
+| **On** | `Color.ink` | 600 |
+| **Italic** | as above but family = serif italic; used for the `?` help glyph. |
 
 | Prop | Type | Default |
 |---|---|---|
@@ -212,8 +240,9 @@ Borderless icon in a 28 px hit-zone.
 | `title` | string | — |
 | `italic` | boolean | `false` |
 
-> **In this repo:** `src/components/ui/Glyph.tsx`. Icons come from
-> [`@/components/libs/icons`](../src/components/libs/icons.ts) (lucide-react re-exports).
+> Import `Icon` and `IconButton` from [`@dopamindlabs/writer-ui/icon`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/icon.tsx).
+> Pass a shared [action name](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/iconNames.ts).
+> Decorative icons are hidden from assistive technology. Label standalone icons that convey information.
 
 ---
 
@@ -228,7 +257,7 @@ default would be an undersized tap target.
 | `on` | boolean | `false` |
 | `size` | `'sm' \| 'md'` | `'sm'` |
 
-> **In this repo:** `src/components/ui/PillToggle.tsx`.
+> **Writer UI** · [`src/PillToggle.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/PillToggle.tsx).
 
 ---
 
@@ -249,7 +278,7 @@ A row of small hairline-bordered options. Active fills ink.
 Also supports a **value-based** mode (`options: { label: string; value: number }[]` + `value`
 + `onChange(value)`) for non-positional choices such as the sync-interval picker.
 
-> **In this repo:** `src/components/ui/Chip.tsx` + `src/components/ui/ChipGroup.tsx`.
+> **Writer UI** · [`src/Chip.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Chip.tsx) + [`src/ChipGroup.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/ChipGroup.tsx).
 
 ---
 
@@ -262,7 +291,7 @@ Horizontal or vertical hairline.
 | `v` | boolean | `false` | If true, vertical (1 px wide, stretches via `alignSelf: stretch`). |
 | `light` | boolean | `false` | If true, uses `Color.ruleS` instead of `Color.rule`. |
 
-> **In this repo:** `src/components/ui/separator.tsx` (Radix Separator wrapper).
+> **Writer UI** · [`src/separator.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/separator.tsx) (Radix Separator wrapper).
 
 ---
 
@@ -277,7 +306,7 @@ variant="empty"`) — this is the small inline card used in Settings.
 | `title` | string | — | Optional eyebrow-style heading (via `TypographyLabel`). |
 | `caption` | string | — | Body caption (via `TypographyP variant="caption"`). |
 
-> **In this repo:** `src/components/ui/EmptyState.tsx`.
+> **Writer UI** · [`src/EmptyState.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/EmptyState.tsx).
 
 ---
 
@@ -300,7 +329,7 @@ Square image tile rendered from a `Blob`. Frames the image with a hairline `rule
 | `size` | `"sm" \| "md"` | `"md"` | `sm` ≈ 48 px (card strip), `md` ≈ 80 px (drawer grid). |
 | `onRemove` | `() => void` | — | When set, shows the hover-revealed remove control. |
 
-> **In this repo:** `src/components/ui/ImageThumb.tsx`.
+> **Writer UI** · [`src/ImageThumb.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/ImageThumb.tsx).
 
 #### `FileInputTrigger`
 
@@ -319,7 +348,7 @@ the hover-revealed `IconButton`).
 | `onPick` | `(files: File[]) => void` | — | Called with chosen files; the input resets after. |
 | `children` | `(open) => ReactNode` | — | Render prop wiring `open()` to a DS button. |
 
-> **In this repo:** `src/components/ui/FileInputTrigger.tsx`. Rejected files (wrong type, over
+> **Writer UI** · [`src/FileInputTrigger.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/FileInputTrigger.tsx). Rejected files (wrong type, over
 > size) surface through the existing `InlineBanner kind="warning"` — the status palette is the
 > only colour exception, per §1.2.
 
@@ -331,7 +360,7 @@ A single row inside a menu (a `DropdownMenu`, or a `Popover` acting as an action
 menu is a **list, not a card**: the row has no background at rest; hover and keyboard
 highlight paint the faint `paper-2` wash and darken the label from `ink-2` to `ink` (and the
 leading glyph from `ink-3` to `ink`). Square corners, sans 13 px label, an optional 14-px
-leading glyph slot, and an optional trailing slot — a mono `Kbd` shortcut, or a `Check` when
+leading glyph slot, and an optional trailing slot — a `Kbd` shortcut, or a `Check` when
 `checked`. A `checked` row exposes `data-checked` for callers that style or query row state.
 Set `checkPosition="leading"` for a menu of peers where each row can be ticked (a guided-tour
 replay list): the tick moves to a reserved leading gutter so ticked and unticked rows align,
@@ -342,7 +371,7 @@ the `ConfirmDialog` footer alone (§4.5, §5a).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` | `ReactNode` | — | Row label (omitted in `asChild` mode). |
-| `icon` | `LucideIcon` | — | Leading glyph; ignored when `danger` is set. |
+| `icon` | `IconName` | — | Leading icon. A destructive action supplies its own icon. |
 | `shortcut` | `ReactNode` | — | Trailing hint (compose a `Kbd`); hidden when `checked` under the default trailing tick. |
 | `danger` | boolean | `false` | Destructive row: shows the `X` icon. |
 | `checked` | boolean | `false` | Shows a `Check` and reflects on the row as `data-checked`. |
@@ -355,7 +384,7 @@ semantics — `<DropdownMenuItem asChild>` gives it `role="menuitem"` and arrow-
 `<PopoverClose asChild>` makes it dismiss the panel — so every menu shares one row grammar
 instead of hand-rolling its own.
 
-> **In this repo:** `src/components/ui/MenuItem.tsx` (+ `MenuItem.recipe.ts`).
+> **Writer UI** · [`src/MenuItem.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/MenuItem.tsx) (+ `MenuItem.recipe.ts`).
 
 ---
 
@@ -374,7 +403,7 @@ default.
 - When that list is long enough to need filtering, put a **`SearchableMenuList` (§3.8b)** inside
   the `DropdownMenuSubContent` rather than a bare stack of rows.
 
-> **In this repo:** `src/components/ui/dropdown-menu.tsx` re-exports `DropdownMenuSub` /
+> **Writer UI** · [`src/dropdown-menu.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/dropdown-menu.tsx) re-exports `DropdownMenuSub` /
 > `DropdownMenuSubTrigger` / `DropdownMenuSubContent` (Radix `DropdownMenu.Sub*`, styled in
 > `dropdown-menu.components.tsx`).
 
@@ -407,14 +436,14 @@ or render it standalone.
 | `emptyLabel` | `string` | — | Shown when the filter matches nothing. |
 | `autoFocus` | boolean | `true` | Focus the search input on mount. |
 
-> **In this repo:** `src/components/ui/SearchableMenuList/` (`SearchableMenuList.tsx` +
+> **Writer UI** · [`src/SearchableMenuList/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src/SearchableMenuList) (`SearchableMenuList.tsx` +
 > `SearchableMenuOptions.tsx` / `SearchableMenuOption.tsx` rows + `useSearchableMenu.ts`).
 
 ---
 
 ### 3.9 `Kbd`
 
-A keyboard-shortcut hint in the mono meta voice (10 px, `ink-4`, letter-spaced). The
+A keyboard-shortcut hint in the caption style (Geist 12 px, `ink-3`). The
 modifier is **derived from the running platform at render** — ⌘ on macOS, Ctrl on
 Linux/Windows — so each user sees the key they actually press. Write chords
 platform-neutrally and never hard-code a glyph: `mod` resolves to the platform modifier,
@@ -426,33 +455,32 @@ or stored.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `keys` | string | — | A platform-neutral chord (`mod`/`shift`/`alt`/`enter` + keys, `+`-joined). |
-| `variant` | `'hint' \| 'inline'` | `'hint'` | `hint` is the meta voice beside a control; `inline` sits in running prose (mono at `0.85em`, `ink`), as a Help article renders a `kbd:` chord span. |
+| `variant` | `'hint' \| 'inline'` | `'hint'` | `hint` is the caption style beside a control; `inline` sits in running prose (mono at `0.85em`, `ink`), as a Help article renders a `kbd:` chord span. |
 
 Renders a semantic `<kbd>`. The handler side stays on `event.metaKey || event.ctrlKey`
 (§11); `Kbd` is its display companion.
 
-> **In this repo:** `src/components/ui/Kbd.tsx`, backed by
-> `src/lib/shortcuts/platform.ts` (`isApplePlatform` / `getModifierLabel`, injectable for
+> **Writer UI** · [`src/Kbd.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Kbd.tsx), backed by
+> [`src/platform.ts`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/platform.ts) (`isApplePlatform` / `getModifierLabel`, injectable for
 > tests).
 
 ---
 
 ### 3.10 `SectionLabel`
 
-The one mono heading for a group of rows — the "Appearance" / "Writing" labels in
+The one caption heading for a group of rows — the "Appearance" / "Writing" labels in
 Quick Settings, the group eyebrows inside menus, the settings-nav group headings. It is a
 named specialisation of `Eyebrow` (§3.1) that shares the same recipe
-(`Eyebrow.recipe.ts`), narrowed to the group-label sizes and tones — so every section label
+(`Eyebrow.recipe.ts`), narrowed to the group-label tones — so every section label
 reads identically instead of being hand-rolled per surface. `DropdownMenuLabel` is rebased
 onto the same recipe.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `9 \| 10` | `10` | `9` for the tightest group eyebrow, `10` for a standard section label. |
-| `tone` | `"ink3" \| "ink4"` | `"ink3"` | Label colour. |
+| `tone` | `"ink3" \| "ink4"` | `"ink3"` | Label colour. Use `ink3`; `ink4` is too faint for a caption. |
 | `asChild` | boolean | `false` | Render as the provided element (e.g. an `<h2>` for a labelled landmark). |
 
-> **In this repo:** `src/components/ui/SectionLabel.tsx` (over `Eyebrow` /
+> **Writer UI** · [`src/SectionLabel.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/SectionLabel.tsx) (over `Eyebrow` /
 > `Eyebrow.recipe.ts`).
 
 ---
@@ -460,7 +488,7 @@ onto the same recipe.
 ## 4. Forms
 
 Every form primitive follows the same rule set: hairline borders, ink fill on active focus,
-mono micro-labels, italic-serif hints, square corners.
+small captions, italic-serif hints, square corners.
 
 ### 4.1 `TextField`
 
@@ -474,10 +502,10 @@ from `Color.rule` to `Color.ink`; no thickening, no glow.
 | `value` | string | `""` | Default value. |
 | `placeholder` | string | `""` | Placeholder text. |
 | `disabled` | boolean | `false` | Off-tint background, `Color.ink4` text. |
-| `error` | boolean | `false` | Baseline darkens. Pair with `FieldError`. |
+| `error` | boolean | `false` | Baseline takes the error base colour, still 1 px. Pair with a `FormRow` error. |
 
-> **In this repo:** `src/components/ui/TextField.tsx` (and the lower-level
-> `src/components/ui/input.tsx`).
+> **Writer UI** · [`src/TextField.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/TextField.tsx) (and the lower-level
+> [`src/input.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/input.tsx)).
 
 ---
 
@@ -495,7 +523,7 @@ Serif body, line-height 1.55. `resize: vertical`.
 | `placeholder` | string | `""` |
 | `disabled` | boolean | `false` |
 
-> **In this repo:** `src/components/ui/TextArea.tsx`.
+> **Writer UI** · [`src/TextArea.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/TextArea.tsx).
 
 ---
 
@@ -509,7 +537,7 @@ value.
 | `value` | string | `""` |
 | `placeholder` | string | `"title, writer, or call number…"` |
 
-> **In this repo:** `src/components/ui/SearchField.tsx`.
+> **Writer UI** · [`src/SearchField.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/SearchField.tsx).
 
 ---
 
@@ -523,7 +551,7 @@ fit one line.
 | `options` | `string[]` | `[]` |
 | `value` | string | `options[0]` |
 
-> **In this repo:** `src/components/ui/Select.tsx`.
+> **Writer UI** · [`src/Select.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Select.tsx).
 
 ---
 
@@ -548,7 +576,7 @@ Four styled kinds, plus a `bare` escape hatch. Square corners always.
 | `size` | `"sm" \| "md" \| "lg" \| "none"` | `"md"` |
 | `disabled` | boolean | `false` |
 
-> **In this repo:** `src/components/ui/Button.tsx` — implemented with `cva`
+> **Writer UI** · [`src/Button.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Button.tsx) — implemented with `cva`
 > (`buttonRecipe`) over the exact `kind` × `size` matrix above, `rounded-none`, token-backed
 > classes (`bg-ink text-paper`, `border-ink`, …). Supports `asChild` (Radix `Slot`).
 
@@ -556,8 +584,8 @@ Four styled kinds, plus a `bare` escape hatch. Square corners always.
 
 ### 4.6 `Checkbox`
 
-A 14×14 hairline square. On state fills ink with a small inset `✓`. Always pair with a sans-13
-label to its right (no orphan checkboxes).
+A 14×14 square with a 1 px `ink-3` border, so an empty box is easy to find. On state fills ink
+with a small inset tick. Always pair with a sans-13 label to its right (no orphan checkboxes).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -565,14 +593,14 @@ label to its right (no orphan checkboxes).
 | `label` | string | — | Sans-13 label, ink2. |
 | `disabled` | boolean | `false` | 50% opacity, not-allowed cursor. |
 
-> **In this repo:** `src/components/ui/Checkbox.tsx`.
+> **Writer UI** · [`src/Checkbox.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Checkbox.tsx).
 
 ---
 
 ### 4.7 `RadioRow`
 
-Two-or-three mutually-exclusive choices with a name. Hairline-circle dots, ink fill when
-active.
+Two-or-three mutually-exclusive choices with a name. Circles with a 1 px `ink-3` border, ink fill
+when active.
 
 > When the options have no name (e.g. text-size S/M/L), reach for `ChipGroup` instead.
 > `RadioRow` is for named pickers like *Light / Dark / Match system*.
@@ -582,7 +610,7 @@ active.
 | `options` | `string[]` | `[]` |
 | `active` | number | `0` |
 
-> **In this repo:** `src/components/ui/RadioRow.tsx`.
+> **Writer UI** · [`src/RadioRow.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/RadioRow.tsx).
 
 ---
 
@@ -591,29 +619,29 @@ active.
 The standard label-on-left, control-on-right layout used in every Settings panel.
 
 **Composition**: 200-px label column (Geist 13/500) + optional italic-serif hint + flex control
-column + optional mono error below the control. Bottom hairline divider (`Color.ruleS`).
+column + optional caption error below the control. Bottom hairline divider (`Color.ruleS`).
 
 | Prop | Type | Description |
 |---|---|---|
 | `label` | string | Sans 13/500 label. |
 | `hint` | string | Italic-serif 12, ink3. Sits under the label. |
-| `error` | string | Mono 10, ink. Sits under the control. Prefix `✕` is added. |
+| `error` | string | A `StatusGlyph` of kind `error` (§5), announced as an alert. Sits under the control. |
 | `children` | node | The control (TextField / Select / RadioRow / Checkbox / etc). |
 
-> **In this repo:** `src/components/ui/FormRow.tsx`.
+> **Writer UI** · [`src/FormRow.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/FormRow.tsx).
 
 ---
 
 ### 4.9 `Fieldset`
 
-A grouping wrapper inside a multi-section form (Settings · Onboarding). Mono eyebrow on top with
+A grouping wrapper inside a multi-section form (Settings · Onboarding). Caption eyebrow on top with
 a 1-px-ink underline; rows inside.
 
 | Prop | Type | Description |
 |---|---|---|
 | `label` | string | Eyebrow text, e.g. `"Account · 03"`. |
 
-> **In this repo:** `src/components/ui/Fieldset.tsx`.
+> **Writer UI** · [`src/Fieldset.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Fieldset.tsx).
 
 ---
 
@@ -630,7 +658,47 @@ styling). Speaks epoch milliseconds at its boundary while the native control sho
 | `min` / `max` | `number` (epoch ms) | Optional selectable bounds. |
 | `error` | boolean | Hairline error tone. |
 
-> **In this repo:** `src/components/ui/DateField.tsx`.
+> **Writer UI** · [`src/DateField.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/DateField.tsx).
+
+---
+
+### 4.11 `Slider` and stepped values (proposed)
+
+> **Status: proposed, not yet in [`src/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src).** Raised by the paper-page designs, where
+> stroke width is one smooth control.
+
+A value the user tunes along a range takes one of two forms:
+
+| Form | Use for | Example |
+|---|---|---|
+| `Slider` | A quality judged by eye, where any point in the range is useful | Stroke width |
+| Steps in a `ChipGroup` (§3.4) | Three to four values that look clearly different | Opacity: *40% · 60% · 80% · 100%* |
+
+**`Slider` with a tapered track (stroke width).** The track is a wedge, thin at the left and
+thick at the right, so its shape shows what dragging does. The taper is a shape and never a
+colour gradient.
+
+- **Track.** `paper` fill with a 1 px `ink-3` outline. `rule` is too faint to mark the edge of
+  a control. The part up to the thumb is solid `ink`.
+- **Thumb.** Upright rectangle, square corners, `paper` fill, 1 px `ink` border, no shadow.
+- **Readout.** The current value as a caption (Geist 12, `ink-3`), right-aligned on the label
+  row (*22 px*).
+- **Limits.** Each tool sets its own minimum and maximum, and keeps its own last value.
+- **Pointer.** Drag the thumb, or press anywhere on the track to jump there, so dragging is
+  never the only way (WCAG SC 2.5.7). The hit area is at least 28 px high.
+- **Keyboard.** Arrow keys step by one, Page Up / Page Down by a larger step, Home / End go to
+  the limits.
+- **Assistive technology.** `role="slider"` with a name, the current value, both limits, and a
+  spoken value with its unit (*22 pixels*).
+
+Pair either form with a live preview of the result (e.g. a sample stroke) so the choice can be
+judged without leaving the panel.
+
+> **Gap → DS update.** Add `Slider` under [`src/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src), built on Radix Slider through
+> `@/components/libs/primitives`, with a `.test.tsx` and a `.stories.tsx`. Radix Slider is not
+> a dependency yet.
+>
+> **First use:** the paper-page tool settings (width for pen, pencil, and highlighter).
 
 ---
 
@@ -649,8 +717,8 @@ colour for legibility on tint, and hover/active states).
 | Role | Tint | Base | Deep | Used for |
 |---|---|---|---|---|
 | **Error** | `#FBEBE7` | `#E8341A` (chili) | `#A11808` | Field errors, danger toasts, destructive confirms. |
-| **Warning** | `#FAEFD4` | `#F4B41A` (saffron) | `#9A7005` | About-to-overwrite notices, quota nudges, "unsaved changes". |
-| **Success** | `#E8EFE6` | `#A7B92E` (chartreuse) | `#677515` | "Saved", "Sent", finished imports. |
+| **Warning** | `#FFEBD6` (peach) | `#F4B41A` (saffron) | `#E65C00` (orange) | About-to-overwrite notices, quota nudges, "unsaved changes". |
+| **Success** | `#E8EFE6` | `#1B9A52` (emerald) | `#17695A` (viridis) | "Saved", "Sent", finished imports. |
 | **Info** | `#E7ECF4` | `#1F86D6` (electric blue) | `#14568F` | Tips, "what's new", neutral notices; alpha build status badge and banner. |
 
 **Glyph pairing** (used inside components, never standalone):
@@ -669,22 +737,43 @@ colour for legibility on tint, and hover/active states).
 - The same role is used for the matching verb everywhere: *success* for "saved", *warning* for
   "unsaved", *error* for "failed", *info* for "noticed". Avoid mixing roles for ambiguous
   states.
+- **Warning is the exception to base and deep.** Its icons and borders use deep `#E65C00`, and
+  its text is `ink` (`#111111`), because the orange is too light for small text.
 - When in doubt, fall back to **info**. It's the only role that doesn't carry urgency.
+
+**Contrast** of each role's text colour (deep, or `ink` for warning):
+
+| Role | On its tint | On white |
+|---|---|---|
+| Error | 6.9:1 | 7.9:1 |
+| Warning | 16.3:1 | 18.9:1 |
+| Success | 5.6:1 | 6.6:1 |
+| Info | 6.4:1 | 7.6:1 |
+
+> **Warning orange is for icons and borders only.** On the warning tint it reaches 3.1:1, which
+> passes the 3:1 minimum for non-text parts but not the 4.5:1 minimum for small text (§11.3).
+>
+> **Open: dark and high-contrast values.** These steps are for the light theme. `dark` and
+> `hc-*` have no agreed tint, base and deep yet, so they keep the shipped tokens (§5.2).
 
 ### 5.2 Implementation status in this repo
 
-This repo currently ships a **pragmatic two-token form** of each role rather than the full
-tint/base/deep triad. Tokens are defined in [`src/index.css`](../src/index.css) across all four
-themes and mapped in [`tailwind.config.ts`](../tailwind.config.ts):
+Each role ships as three tokens: text, base (icons and borders) and tint. The `light` theme uses
+the §5.1 values. `dark` and `hc-*` have no agreed palette yet, so there base repeats the text
+colour. Tokens are defined in [`tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css) across all four themes and
+mapped in [`theme.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.css):
 
-| Role | Foreground token | Background token | Tailwind classes |
-|---|---|---|---|
-| Error / danger | `--danger` | `--danger-bg` | `text-danger`, `bg-danger-bg` |
-| Warning | `--warning` | `--warning-bg` | `text-warning`, `bg-warning-bg` |
-| Success | `--success` | `--success-bg` | `text-success`, `bg-success-bg` |
-| Info | `--info` | `--info-bg` | `text-info`, `bg-info-bg` |
+| Role | Text | Base (icons, borders) | Tint | Tailwind classes |
+|---|---|---|---|---|
+| Error / danger | `--danger` | `--danger-base` | `--danger-bg` | `text-danger`, `border-danger-base`, `bg-danger-bg` |
+| Warning | `--warning` | `--warning-base` | `--warning-bg` | `text-warning`, `border-warning-base`, `bg-warning-bg` |
+| Success | `--success` | `--success-base` | `--success-bg` | `text-success`, `border-success-base`, `bg-success-bg` |
+| Info | `--info` | `--info-base` | `--info-bg` | `text-info`, `border-info-base`, `bg-info-bg` |
 
-**Implemented feedback components** (`src/components/ui/`, built on the two-token form):
+In `light`, `--warning` is ink and `--warning-base` is the orange `#E65C00`, following the warning
+exception in §5.1. The saffron base has no token because nothing uses it.
+
+**Implemented feedback components** ([`src/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src), built on these tokens):
 
 | Component | Use |
 |---|---|
@@ -702,23 +791,19 @@ themes and mapped in [`tailwind.config.ts`](../tailwind.config.ts):
 > must interrupt is a dialog, not a dock.
 
 > **Semantic use: diff highlighting.** The version-history diff viewer
-> (`VersionHistoryModal`) reuses the success/danger two-token form to mark
+> (`VersionHistoryModal`) reuses the success/danger text and tint tokens to mark
 > **added** text (`bg-success-bg text-success`) and **removed** text
 > (`bg-danger-bg text-danger` + `line-through`). This is a deliberate semantic
 > extension of the status palette — added/removed reads the same way "saved" and
 > "error" do — and stays within the grayscale-plus-status rule. Any future diff or
 > change-tracking surface must reuse these tokens, never hard-coded greens/reds.
 
-> **Icons, not glyphs.** The §5.1 glyph column is realised with lucide icon components from
-> `@/components/libs/icons` (`success → Check`, `error → X`, `warning → AlertTriangle`,
-> `info → Info`) rendered via the `Icon` wrapper — never Unicode characters.
+> Pass `success`, `error`, `warning` or `info` to the shared status component. Writer UI supplies the icon.
 
 > **Gap → DS update.** `success` and `info` were added at the token level to close the
 > four-role gap; `StatusGlyph`/`StatusBadge`/`InlineBanner` are now implemented (above). The
-> spec's full three-step (tint/base/deep) model and the remaining components (`FieldError`,
-> `Toast`) are a **future extension**: build them — and extend these tokens to the triad —
-> when richer status UI is needed, rather than hard-coding one-off status colours at the call
-> site.
+> remaining components (`FieldError`, `Toast`) are a **future extension**: build them when richer
+> status UI is needed, rather than hard-coding one-off status colours at the call site.
 
 ---
 
@@ -731,11 +816,11 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 
 | Primitive | Source | Use it for |
 |---|---|---|
-| **Dialog** | `src/components/ui/dialog.tsx` | A centred modal task (compose `DialogContent` + `DialogHeader`/`DialogTitle`/`DialogDescription`). Default `max-w-lg`; override the `className` width as needed (e.g. `HelpPalette`, `VersionHistoryModal`). |
-| **ConfirmDialog** | `src/components/ui/ConfirmDialog.tsx` | A yes/no confirm for an irreversible or destructive action. Two `Button`s: `secondary` cancel + a confirm whose `confirmKind` is `dangerous` for destructive verbs. Autofocuses confirm; wires `aria-describedby`. |
-| **Popover** | `src/components/ui/popover.tsx` | A small panel anchored to a trigger (Quick Settings, Space menu). Not modal. |
-| **ContextMenu** | `src/components/ui/context-menu.tsx` | Right-click / long-press actions on a specific object (e.g. remove / recolour / annotate a highlight). Opens at the pointer; a `ContextMenuRadioGroup` holds mutually-exclusive choices. **Never the only path to an action** — always provide a visible affordance too. |
-| **Bottom sheet** | `src/components/chrome/MobileMore/MobileMoreSheet.tsx` | The mobile-only slide-up menu. The one place radius is allowed (16 px scrim corners, per §1/§2.3). |
+| **Dialog** | [`src/dialog.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/dialog.tsx) | A centred modal task (compose `DialogContent` + `DialogHeader`/`DialogTitle`/`DialogDescription`). Default `max-w-lg`; override the `className` width as needed (e.g. `HelpPalette`, `VersionHistoryModal`). |
+| **ConfirmDialog** | [`src/ConfirmDialog.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/ConfirmDialog.tsx) | A yes/no confirm for an irreversible or destructive action. Two `Button`s: `secondary` cancel + a confirm whose `confirmKind` is `dangerous` for destructive verbs. Autofocuses confirm; wires `aria-describedby`. |
+| **Popover** | [`src/popover.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/popover.tsx) | A small panel anchored to a trigger (Quick Settings, Space menu). Not modal. |
+| **ContextMenu** | [`src/context-menu.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/context-menu.tsx) | Right-click / long-press actions on a specific object (e.g. remove / recolour / annotate a highlight). Opens at the pointer; a `ContextMenuRadioGroup` holds mutually-exclusive choices. **Never the only path to an action** — always provide a visible affordance too. |
+| **Bottom sheet** | `src/app/navigation/MobileMore/MobileMoreSheet.tsx` | The mobile-only slide-up menu. The one place radius is allowed (16 px scrim corners, per §1/§2.3). |
 
 **Rules**
 - **Never** use `window.alert` / `window.confirm` / `window.prompt`. For a confirm, use
@@ -770,14 +855,14 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 
 | State | Behaviour |
 |---|---|
-| **REST** | All glyphs borderless. |
-| **QUICK SETTINGS OPEN** | `⋮` flips to ink fill; popover renders to the right. |
+| **Rest** | All glyphs borderless. |
+| **Quick settings open** | `⋮` flips to ink fill; popover renders to the right. |
 
 | Prop | Type | Default |
 |---|---|---|
 | `open` | boolean | `false` |
 
-> **In this repo:** `src/components/chrome/SpaceRail.tsx` (+ `FocusRail.tsx` for the compact
+> **In this repo:** `src/app/navigation/SpaceRail/SpaceRail.tsx` (+ `FocusRail.tsx` for the compact
 > Focus-mode form).
 
 ---
@@ -788,16 +873,42 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 
 | State | Behaviour |
 |---|---|
-| **REST** | Title only; ⚙ hidden. |
-| **HOVER** | Title gets white ground; borderless ⚙ fades in; right-side tooltip "SPACE SETTINGS". |
-| **OPEN** | ⚙ inverts to ink fill; popover below the title row with rename/settings/backups/etc. |
+| **Rest** | Title only; ⚙ hidden. |
+| **Hover** | Title gets white ground; borderless ⚙ fades in; right-side tooltip "Space settings". |
+| **Open** | ⚙ inverts to ink fill; popover below the title row with rename/settings/backups/etc. |
 
 | Prop | Type | Default |
 |---|---|---|
 | `state` | `"rest" \| "hover" \| "open"` | `"rest"` |
 | `menuOpen` | boolean | `false` |
 
-> **In this repo:** `src/components/chrome/Sidebar.tsx`.
+> **In this repo:** `src/app/navigation/Sidebar/Sidebar.tsx`.
+
+---
+
+### 6.2a Nested row (`SidebarSubsections`, proposed)
+
+> **Status: on the Design System page, not yet in this repo.** The first use here is folders
+> in a notebook's page rail.
+
+A row that opens and closes to show what it holds. One nesting level, no more: a subsection
+holds documents, and a notebook folder holds pages.
+
+| State | Behaviour |
+|---|---|
+| **Open** | `ChevronDown`, label, no count. Its contents sit below, indented. |
+| **Closed** | `ChevronRight`, label, count on the right. |
+| **Hover / focus** | `rule-s` ground, label darkens to `ink`, and `+` and `⋮` replace the count. Always shown on touch. |
+| **Menu open** | `⋮` inverts to ink fill, with the menu (§3.8) below it. |
+| **Renaming** | The label becomes a text field in the same row, with a 1 px `ink` underline. Enter saves, Escape cancels. |
+
+- **Label.** Sans 12, weight 500, `ink-3`.
+- **Count.** A caption: Geist 12, `ink-3`. An empty row shows `0`.
+- **Menu order.** Add, then rename and move, then delete last under a divider with the `X` icon.
+- **Deleting** removes the grouping only, never what it holds. The label ends in "…" because a
+  `ConfirmDialog` follows.
+- **Assistive technology.** The row is a `button` with `aria-expanded`; `+` and `⋮` are separate
+  buttons, each at least 24 px square and named after the row.
 
 ---
 
@@ -808,9 +919,9 @@ search · `cite` · ⤢ focus · ⋯ inspector.
 
 | State | Behaviour |
 |---|---|
-| **DEFAULT** | Write mode active. |
-| **FOCUS ON** | The ⤢ glyph inverts. |
-| **INSPECTOR OPEN** | The ⋯ glyph inverts. |
+| **Default** | Write mode active. |
+| **Focus on** | The ⤢ glyph inverts. |
+| **Inspector open** | The ⋯ glyph inverts. |
 
 | Prop | Type | Default |
 |---|---|---|
@@ -818,7 +929,7 @@ search · `cite` · ⤢ focus · ⋯ inspector.
 | `focus` | boolean | `false` |
 | `inspectorOpen` | boolean | `false` |
 
-> **In this repo:** `src/components/chrome/Topbar.tsx`.
+> **In this repo:** `src/app/navigation/Topbar.tsx`.
 
 ---
 
@@ -831,7 +942,7 @@ The text-based mode switcher. Three modes; active is underlined.
 | `value` | `"write" \| "split" \| "dump"` | `"write"` |
 | `focus` | boolean | `false` |
 
-> **In this repo:** `src/components/chrome/ModeToggle.tsx`.
+> **In this repo:** `src/app/navigation/ModeToggle.tsx`.
 
 ---
 
@@ -846,12 +957,19 @@ The right-hand drawer opened from `⋯`. Two forms.
 
 **Tabs** (in expanded form): `outline` · `info` · `history` · `actions`.
 
+Section headings use the default `Eyebrow` (`ink-3`) on `paper-2`, as every other caption
+does. Outline levels and revision actions use `ink-3` too, so they stay legible in every theme.
+See the Read inspector in [light](images/inspector/after-light.png) and
+[dark](images/inspector/after-dark.png) themes.
+
 | Prop | Type | Default |
 |---|---|---|
 | `section` | `"outline" \| "info" \| "history" \| "actions"` | `"outline"` |
 
-> **In this repo:** `src/components/chrome/DocInspector.tsx` +
-> `src/components/chrome/DocInspectorIcons.tsx`.
+> **In this repo:** `src/features/document-inspector/components/DocInspector.tsx` +
+> `src/features/document-inspector/components/DocInspectorIcons.tsx`. Writer supplies the available sections
+> and stores the selection. [InspectorRail](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/InspectorRail.tsx)
+> renders the icon buttons and expand and collapse controls.
 
 ---
 
@@ -868,7 +986,7 @@ Mobile chrome for the writer. Compact, 60-px tall.
 | `docName` | string | `"The bell-keeper"` |
 | `menuOpen` | boolean | `false` |
 
-> **In this repo:** `src/components/chrome/MobileNavDrawer.tsx` + `MobileMore/MobileMoreSheet.tsx`.
+> **In this repo:** `src/app/navigation/MobileNav/MobileNavDrawer.tsx` + `src/app/navigation/MobileMore/MobileMoreSheet.tsx`.
 
 ---
 
@@ -882,7 +1000,7 @@ Bottom tab strip on writer mobile.
 |---|---|---|
 | `active` | string | `"write"` |
 
-> **In this repo:** `src/components/chrome/MobileTabs.tsx`.
+> **In this repo:** `src/app/navigation/MobileTabs/MobileTabs.tsx`.
 
 ---
 
@@ -898,7 +1016,7 @@ The central writing canvas.
 | `focus` | boolean | `false` | Focus mode (620 px max, larger top padding, no breadcrumb). |
 | `breadcrumb` | string | — | Optional breadcrumb above the title. |
 
-> **In this repo:** `src/components/surfaces/WriteSurface.tsx`.
+> **In this repo:** `src/features/writing/components/WriteSurface.tsx`.
 
 ---
 
@@ -919,7 +1037,7 @@ The dotted canvas for freeform thoughts/characters/places/lore.
 | `compact` | boolean | `false` |
 | `withSelection` | boolean | `false` |
 
-> **In this repo:** `src/components/surfaces/BrainSpaceCanvas.tsx` (+ `BrainSpaceNote.tsx`,
+> **In this repo:** `src/features/brain-space/components/BrainSpaceCanvas.tsx` (+ `BrainSpaceNote.tsx`,
 > `BrainSpaceConnection.tsx`, `BrainSpaceDetailDrawer.tsx`).
 
 ---
@@ -945,23 +1063,45 @@ highlight; lets the user change the highlight colour.
 
 ---
 
-### 7.4 Highlight colours (`HL_COLORS`)
+### 7.4 Highlight colours (`--hl-*`)
 
-Named tonal palette, not semantic. The names are mood-y on purpose so readers attach their own
-meaning.
+Named tonal palette, not semantic. Readers attach their own meaning.
 
-| Name | Hex |
+| Name | Light theme |
 |---|---|
-| `yellow` | `#fff3c2` |
-| `peach` | `#ffd9c2` |
-| `sage` | `#d8e6d4` |
-| `ash` | `#e5e5e5` |
-| `slate` | `#cdd6e0` |
-| `rose` | `#f3d4dd` |
+| `yellow` | `#fff3a8` |
+| `pink` | `#ffd6e0` |
+| `blue` | `#cfe3fa` |
+| `green` | `#d6ebcf` |
+| `ash` | `#e0cff0` (pale violet) |
 
-> **In this repo:** the shipped highlight palette lives in [`src/index.css`](../src/index.css)
-> as `--hl-yellow`, `--hl-pink`, `--hl-blue`, `--hl-green`, `--hl-ash` (mapped to `hl-*`
+> **Writer UI** · These are the shipped values in [`tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css) as
+> `--hl-yellow`, `--hl-pink`, `--hl-blue`, `--hl-green` and `--hl-ash` (mapped to `hl-*`
 > Tailwind colours). High-contrast themes override these for accessibility.
+
+**Dark theme (gap).** `[data-theme='dark']` does not override the `hl-*` tokens, so the dark
+theme paints the light pastel tints on a `#111111` page. Behind light (`--ink` `#f5f5f5`) text
+or handwriting, a pastel tint makes the words hard to read, and it glares on the dark ground. The
+highlighter tool on paper pages (§7.7) shows the problem most clearly, because it draws the tint
+under light handwriting.
+
+> **Gap → DS update (proposed, not yet in [`styles/tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css)).** Add `hl-*` overrides to the
+> `dark` block: deep, low-lightness tints that keep `--ink` text readable on top. Proposed
+> values, with the contrast of dark-theme `--ink` (`#f5f5f5`) on each:
+>
+> | Token | Proposed dark value | `--ink` on it |
+> |---|---|---|
+> | `--hl-yellow` | `#4a4318` | 9.1:1 |
+> | `--hl-pink` | `#4d2a34` | 11.4:1 |
+> | `--hl-blue` | `#1d3449` | 11.7:1 |
+> | `--hl-green` | `#23381e` | 11.6:1 |
+> | `--hl-ash` | `#3b2d4b` | 11.6:1 |
+>
+> Every value clears the 4.5:1 AA floor for normal text with room to spare. Like the light
+> tints (about 1.1:1 against white), these are tints, not borders: each sits about 1.5–1.9:1
+> against the dark page, enough to read as a highlight without competing with the text. Ship
+> them with a `contrast.test.ts` case that asserts `--ink` on each `hl-*` token is at least
+> 4.5:1 in `dark`.
 
 ---
 
@@ -969,7 +1109,7 @@ meaning.
 
 The full-screen Settings view is built from three primitives.
 
-**`SettingsTabs`** — left rail listing setting groups (Editor · Account · Typography · Theme ·
+**`NavTabs`** — left rail listing setting groups (Editor · Account · Typography · Theme ·
 Shortcuts · Backups). **`SettingRow`** — two-column row (label + control); `hint` renders as
 small italic-serif under the label. **`Chip`** (settings) — small inline chip, used inside
 SettingRows for choice fields.
@@ -981,8 +1121,8 @@ SettingRows for choice fields.
 > Don't confuse `Chip` (settings) with the chips described in §3.4: `Chip` carries a soft
 > border at rest and inverts on `active`.
 >
-> **In this repo:** `src/components/settings/SettingsTabs.tsx`, `SettingRow.tsx`, and the
-> `Chip` / `ChipGroup` primitives under `src/components/ui/`.
+> **In this repo:** `NavTabs`, `SettingRow`, `Chip`, `ChipGroup`, `ComingSoonRow` and
+> `PlaceholderPrimitives` live in [`src/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src). Writer supplies translated labels.
 
 ---
 
@@ -1004,13 +1144,59 @@ selections, and name flags. Not semantic, and never used for hierarchy, branding
 - **Contrast.** Presence marks are non-text graphical objects. Each hue follows the same
   per-theme floor as the status palette against `--paper` — **≥ 3:1** in light/dark (WCAG SC
   1.4.11) and **≥ 7:1** in the high-contrast themes — with values running deeper or lighter to
-  suit the ground. Enforced by `src/theme/contrast.test.ts`.
+  suit the ground. Enforced by `src/app/theme/contrast.test.ts`.
 - **Motion.** Caret and name-flag transitions are gated by `data-motion` /
   `prefers-reduced-motion`.
 
-> **In this repo:** defined in [`src/index.css`](../src/index.css) as `--presence-1 …
+> **Writer UI** · Defined in [`tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css) as `--presence-1 …
 > --presence-5` across `:root`, `[data-theme='dark']`, and both `hc-*` blocks, mapped to the
-> `presence-1 … presence-5` Tailwind colours in `tailwind.config.ts`.
+> `presence-1 … presence-5` Tailwind colours in [`theme.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.css).
+
+---
+
+### 7.7 Pen colours (`--pen-1 … --pen-4`, proposed)
+
+> **Status: proposed, not yet in [`styles/tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css).** Raised by the paper-page designs (a blank
+> handwriting page beside photo import in a notebook). Until these tokens land, paper pages
+> offer the default pen and pencil only.
+
+A small palette reserved for **handwritten strokes on notebook paper pages**. Like the
+highlight palette (§7.4) it colours user content, not chrome: never hierarchy, branding,
+status, or selection.
+
+| Tool | Default colour |
+|---|---|
+| Pen | `--ink` (flips with the theme) |
+| Pencil | `--ink-3` (graphite) |
+| Highlighter | `hl-*` (§7.4), see-through |
+
+Four extra pen hues sit beside the default. The proposed values reuse the presence hues per
+theme, so they are already contrast-checked against each ground:
+
+| Token | Hue | Light | Dark | HC light | HC dark |
+|---|---|---|---|---|---|
+| `--pen-1` | terracotta | `#a85c44` | `#d59680` | `#8f3f28` | `#ff9c7a` |
+| `--pen-2` | slate blue | `#566a8c` | `#93a6c6` | `#33507f` | `#7ab0ff` |
+| `--pen-3` | moss | `#5f7347` | `#9fb283` | `#3a5a24` | `#86d46a` |
+| `--pen-4` | plum | `#855074` | `#c294b0` | `#743c60` | `#e59ccb` |
+
+Contrast against `--paper`, by theme: light 4.9 / 5.5 / 5.2 / 6.2 : 1; dark 7.6 / 7.7 /
+8.2 / 7.3 : 1; hc-light 7.2 / 8.1 / 7.9 / 8.2 : 1; hc-dark 10.3 / 9.5 / 11.6 / 9.9 : 1.
+
+- **Why separate tokens.** Presence hues (§7.6) are reserved for collaboration. Sharing the
+  values is fine; sharing the tokens is not, because a remote caret must never look like
+  a pen stroke on the page.
+- **Storage.** A stroke stores the token name (`pen-2`, `ink`, `hl-yellow`), never a hex
+  value, so saved strokes re-theme with light, dark, and high-contrast.
+- **Contrast.** Strokes are non-text graphical objects: **≥ 3:1** against `--paper` in
+  light/dark (WCAG SC 1.4.11) and **≥ 7:1** in the high-contrast themes. When the tokens
+  land, add them to `src/app/theme/contrast.test.ts` beside the presence hues.
+- **Swatches.** Pick from a square swatch row built on `ChipGroup` (one active, keyboard
+  from the primitive), each swatch labelled with its hue name for assistive technology.
+
+> **Gap → DS update.** Add `--pen-1 … --pen-4` to [`styles/tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css) across `:root`,
+> `[data-theme='dark']`, and both `hc-*` blocks, map them to `pen-1 … pen-4` Tailwind
+> colours in `tailwind.config.ts`, and extend `contrast.test.ts`.
 
 ---
 
@@ -1029,7 +1215,7 @@ writing screen sits inside this.
 
 | Source file | Owns |
 |---|---|
-| `lorem-bw-v2.jsx` | `Color` tokens (`BW`), `Type` tokens (`SERIF/SANS/MONO`), `Win` window frame, `WorldRail` (v2 form), `ModeToggle`, `WriteSurface`, `DumpCanvas`, the annotation system (`HL`, `CmtMark`, `SideCmt`, `AnnoPanel`, `FormatPopover`, `HL_COLORS`), settings primitives (`SettingsTabs`, `SettingRow`, `Chip`). |
+| `lorem-bw-v2.jsx` | `Color` tokens (`BW`), `Type` tokens (`SERIF/SANS/MONO`), `Win` window frame, `WorldRail` (v2 form), `ModeToggle`, `WriteSurface`, `DumpCanvas`, the annotation system (`HL`, `CmtMark`, `SideCmt`, `AnnoPanel`, `FormatPopover`, `HL_COLORS`), settings primitives (`NavTabs`, `SettingRow`, `Chip`). |
 | `lorem-bw-v2-mobile.jsx` | `Phone` chassis (writer), `MobileTopbar`, `MobileTabs`. |
 | `final.jsx` | The canonical writer chrome — `FRail`, `FSidebar`, `FTopbar`, `FInspector`, `FInspectorIcons`, `FShell`, `QuickSettingsPop`. Local-only: `Glyph`, `Toggle`, `Chips`. |
 | `ds-foundations.jsx` · `ds-atoms.jsx` · `ds-forms.jsx` · `ds-status.jsx` · `ds-writer.jsx` | Section bodies for the design-system page. |
@@ -1044,11 +1230,9 @@ Things this spec doesn't pin down — open for next iteration:
    tuning.
 2. **Accent colour for serious calls-to-action** — currently all CTAs are either ink-fill
    buttons or hairline-underlined links. Will this hold for things like "Publish"?
-3. **Iconography vocabulary.** The glyphs (⌕, ⤢, ⋯, ⋮, ◐, §) work in the current product but
-   won't scale. We may need a small custom SVG set once the surface area grows.
-4. **Status palette depth.** Whether to expand the repo's two-token status roles (§5.2) into
-   the spec's full tint/base/deep triad, and to build the feedback components, when richer
-   status UI lands.
+3. **Iconography vocabulary.** Writer UI supplies shared icons. Typed symbols in this guide illustrate their placement.
+4. **Dark and high-contrast status palette.** Agree tint, base and text values for `dark` and
+   `hc-*` (§5.2).
 
 ---
 
@@ -1071,9 +1255,9 @@ Accessibility preferences are orthogonal `data-*` modifiers that compose with th
 | `data-link-underline` | `auto` · `always` | `always` underlines links (don't rely on colour alone — WCAG 1.4.1). |
 | `data-focus` | `standard` · `enhanced` | `enhanced` thickens the focus ring (`--focus-ring-width`) and paints an extra `--accent` outline. |
 
-> **In this repo:** tokens + override blocks live in [`src/index.css`](../src/index.css); the
-> preference state is in `src/store/a11y.ts` (key `lorem-a11y`, separate from `lorem-ui`),
-> applied by `src/theme/A11yPreferenceProvider.tsx` via `src/theme/a11y-prefs.ts`. The
+> Writer imports the default tokens and applies preference overrides in [`src/app/styles/index.css`](../src/app/styles/index.css).
+> The preference state is in `src/core/state/accessibility.ts` (key `lorem-a11y`, separate from `lorem-ui`),
+> applied by `src/app/providers/A11yPreferenceProvider.tsx` via `src/app/theme/a11y-prefs.ts`. The
 > user-facing controls live in the Settings **Accessibility** tab.
 
 ### 11.2 Tokens
@@ -1086,36 +1270,52 @@ token-backed arbitrary classes (e.g.
 — never hard-code a size, leading, focus width, or transition duration that a preference should
 govern.
 
+**Keyboard focus.** Every control shows one thin ink line, `--focus-ring-width` wide, when it is
+reached by keyboard. A base rule for `:focus-visible` draws it, so a control needs no focus class
+of its own. Invalid fields keep their error border while the outline shows focus.
+Tabs, links and buttons do not show it after a click or a tap. The browser's own ring is
+not used.
+
 ### 11.3 Contrast policy
 
 - **`light` / `dark`: WCAG 2.2 AA minimum.** For text covered by SC 1.4.3, require ≥4.5:1 for
   normal text and ≥3:1 for large text, subject to the criterion's exceptions. For non-text UI
   covered by SC 1.4.11, require ≥3:1 where applicable.
-- **`light` / `dark`:** core text already exceeds the AA target (≈26:1). The
-  `light` status palette has known gaps: `--danger` (~3.2:1 on its tint) and
-  `--success`-on-tint fall below even the 4.5:1 small-text AA threshold. Treat these as gaps to
-  close, not intentional exceptions to preserve.
+- **`light` / `dark`:** core text already exceeds the AA target (≈26:1). Status text meets
+  4.5:1 on paper and on its tint; status icons and borders meet 3:1 on both.
 - **`hc-light` / `hc-dark`: WCAG 2.2 AAA enhanced contrast.** For text covered by SC 1.4.6,
   require ≥7:1 for normal text and ≥4.5:1 for large text, subject to the criterion's exceptions.
   These themes retain the stronger status and highlight overrides.
-- `src/theme/contrast.test.ts` currently asserts ≥7:1 in `hc-*` and a ≥3:1 floor elsewhere.
-  That default-theme threshold is a **regression floor, not the AA target**; strengthen it as
-  the known token gaps are fixed.
+- `src/app/theme/contrast.test.ts` asserts these floors for the status tokens: 4.5:1 for text and
+  3:1 for icons and borders in `light`/`dark`, and 7:1 for both in `hc-*`.
 
 ### 11.4 Motion
 
 `prefers-reduced-motion` and the `data-motion` preference gate animation. CSS transitions and
-animations are near-instant under reduced motion (`src/index.css`), and the guided tours
+animations are near-instant under reduced motion (`src/app/styles/index.css`), and the guided tours
 (driver.js) disable smooth-scrolling via `tourMotionReduced()` in
-`src/tours/driver-setup.ts` — both honour `reduced`/`full`/OS in the same order.
+`src/features/onboarding/tours/driver-setup.ts` — both honour `reduced`/`full`/OS in the same order.
 
 ### 11.5 Primitives & rules
 
-- **`SkipLink`** (`src/components/ui/SkipLink.tsx`) — "skip to content" bypass link, hidden
+- **`SkipLink`** ([`src/SkipLink.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/SkipLink.tsx)) — "skip to content" bypass link, hidden
   until focused. Render first in the app shell, pointing at the main landmark `id`.
-- **`VisuallyHidden`** (`src/components/ui/VisuallyHidden.tsx`) — named primitive for
+- **`VisuallyHidden`** ([`src/VisuallyHidden.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/VisuallyHidden.tsx)) — named primitive for
   screen-reader-only text, composed from the Radix VisuallyHidden primitive. Use it instead of
   hand-rolling `sr-only`.
 - Every interactive element must be keyboard operable with a visible focus indicator, carry an
   accessible name, and use correct ARIA (labels, roles, `aria-live`, `aria-describedby`,
   landmarks). Animations must respect `data-motion` / `prefers-reduced-motion`.
+
+---
+
+## 12. App icons
+
+[Writer UI](https://github.com/DopaMindLabs/writer-ui/blob/develop/docs/design-system.md#app-icons)
+owns the launcher artwork, variants and drawing conventions. Check the marks in its Storybook under
+**Foundations → AppIcons**. For toolbars and menus, pass action names to Writer UI.
+See **Foundations → InterfaceIcons** for examples.
+
+Writer uses the monogram. Vite selects the `monogram-` files from [the web catalogue](https://github.com/DopaMindLabs/writer-ui/tree/develop/icons/web)
+and serves them without the prefix so existing PWA, favicon and Apple touch icon URLs stay valid.
+Tauri reads `monogram.icns` and `monogram.png` from [the desktop catalogue](https://github.com/DopaMindLabs/writer-ui/tree/develop/icons/desktop).

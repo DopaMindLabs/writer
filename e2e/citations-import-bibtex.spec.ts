@@ -1,19 +1,16 @@
-import { test, expect } from './_helpers';
-import { reseedAndGoHome, getFirstSpaceIdFromHome } from './_helpers';
+import {
+  test,
+  expect,
+  reseedAndGoHome,
+  openCitations,
+} from './_helpers';
 
 test.beforeEach(async ({ page }) => {
   await reseedAndGoHome(page);
 });
 
-const gotoCitations = async (page: import('@playwright/test').Page) => {
-  const spaceId = await getFirstSpaceIdFromHome(page);
-  await page.goto(`/#/s/${spaceId}/citations`);
-  await expect(page.getByTestId('citations-pane')).toBeVisible();
-  return spaceId;
-};
-
 test('import a multi-entry bibtex file with various types', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
 
   const initialCount = await page.locator('[data-testid^="citation-row-"]').count();
 
@@ -78,7 +75,7 @@ test('import a multi-entry bibtex file with various types', async ({ page }) => 
 });
 
 test('importing duplicate citations reports skipped count', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
 
   // Import once
   const bibContent = `
@@ -108,7 +105,7 @@ test('importing duplicate citations reports skipped count', async ({ page }) => 
 });
 
 test('importing invalid bibtex shows error status', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
 
   const fileInput = page.getByTestId('citations-file-input');
   await fileInput.setInputFiles({
@@ -123,7 +120,7 @@ test('importing invalid bibtex shows error status', async ({ page }) => {
 });
 
 test('search citations filters rows', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
 
   // First import some citations so we have rows to filter
   const bibContent = `
@@ -155,7 +152,7 @@ test('search citations filters rows', async ({ page }) => {
 });
 
 test('bibtex with booklet type is imported as book', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
 
   const bibContent = `
 @booklet{pamphlet2024,
@@ -175,7 +172,7 @@ test('bibtex with booklet type is imported as book', async ({ page }) => {
 });
 
 test('bibtex with date field instead of year is handled', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
 
   const bibContent = `
 @article{dateonly2025,

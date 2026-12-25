@@ -28,7 +28,7 @@ test('export space markdown zip contains proper structure', async ({ page }) => 
   await page.goto(`/#/s/${spaceId}/citations`);
   await expect(page.getByTestId('citations-pane')).toBeVisible();
 
-  await page.getByRole('button', { name: '+ add' }).click();
+  await page.getByRole('button', { name: '+ Add' }).click();
   const form = page.getByTestId('citations-manual-add');
   await expect(form).toBeVisible();
   await page.getByTestId('citations-manual-add-input').fill(`@article{zipCit2024, author={Zip}, title={Zip Citation}, year={2024}}`);

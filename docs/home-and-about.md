@@ -10,15 +10,15 @@ Previously `/` was a `BootScreen` that auto-navigated to the user's most recent 
 
 | Path     | Component                                       | Purpose                               |
 | -------- | ----------------------------------------------- | ------------------------------------- |
-| `/`      | [HomeScreen](../src/screens/Home.tsx)           | Landing page with primary actions.    |
-| `/about` | [AboutScreen](../src/screens/About.tsx)         | Creator note, status, license, source. |
+| `/`      | [HomeScreen](../src/app/screens/global/Home.tsx)           | Landing page with primary actions.    |
+| `/about` | [AboutScreen](../src/app/screens/global/About.tsx)         | Creator note, status, license, source. |
 
-Wired up in [src/App.tsx](../src/App.tsx).
+Wired up in [src/app/App.tsx](../src/app/App.tsx).
 
 ## Home page behavior
 
 - **Continue writing →** renders only when at least one world exists. The most recent world is fetched on mount via `db.worlds.orderBy('updatedAt').reverse().first()`.
-- **Start a new world →** always renders; links to `/new` ([TemplatesScreen](../src/screens/Templates.tsx)).
+- **Start a new world →** always renders; links to `/new` ([TemplatesScreen](../src/app/screens/global/Templates.tsx)).
 - Bottom row: `About` link, `GitHub` link (placeholder), and an "alpha · local only" chip.
 
 ## About page content
@@ -27,18 +27,18 @@ Static page with sections for the maker's note (ADHD/Autism framing), status (al
 
 ## In-app navigation
 
-[Sidebar.tsx](../src/components/chrome/Sidebar.tsx) has a pinned footer block (Home / About / GitHub) below the scrollable document list. It uses the same `font-mono text-[10px] uppercase` treatment as the `PRIVATE · LOCAL` chip in the sidebar header so it reads as chrome.
+[Sidebar.tsx](../src/app/navigation/Sidebar/Sidebar.tsx) has a pinned footer block (Home / About / GitHub) below the scrollable document list. It uses the same `font-mono text-[10px] uppercase` treatment as the `PRIVATE · LOCAL` chip in the sidebar header so it reads as chrome.
 
 ## Placeholders to fill in
 
 The GitHub URL appears three times as `href="#"` with a `TODO` comment:
 
-- [src/screens/Home.tsx](../src/screens/Home.tsx)
-- [src/screens/About.tsx](../src/screens/About.tsx) (Source section)
-- [src/components/chrome/Sidebar.tsx](../src/components/chrome/Sidebar.tsx) (footer)
+- [src/app/screens/global/Home.tsx](../src/app/screens/global/Home.tsx)
+- [src/app/screens/global/About.tsx](../src/app/screens/global/About.tsx) (Source section)
+- [src/app/navigation/Sidebar/Sidebar.tsx](../src/app/navigation/Sidebar/Sidebar.tsx) (footer)
 
 Replace all three when the public repo URL is available.
 
 ## Styling
 
-Reuses existing Tailwind theme tokens (`bg-paper`, `text-ink*`, `border-rule`, `font-serif`, `font-mono`). No new tokens, fonts, or CSS variables introduced. Both pages render correctly in light and dark themes via the existing [ThemeProvider](../src/theme/ThemeProvider.tsx).
+Reuses existing Tailwind theme tokens (`bg-paper`, `text-ink*`, `border-rule`, `font-serif`, `font-mono`). No new tokens, fonts, or CSS variables introduced. Both pages render correctly in light and dark themes via the existing [ThemeProvider](../src/app/providers/ThemeProvider.tsx).

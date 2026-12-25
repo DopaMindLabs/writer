@@ -6,20 +6,20 @@ import { ContentEditable } from '@lexical/react/LexicalContentEditable';
 import { CollaborationPlugin } from '@lexical/react/LexicalCollaborationPlugin';
 import { LexicalCollaboration } from '@lexical/react/LexicalCollaborationContext';
 import { LexicalErrorBoundary } from '@lexical/react/LexicalErrorBoundary';
-import { EDITOR_NODES } from './nodes';
-import { editorTheme } from './editorTheme';
+import { EDITOR_NODES } from './nodes/nodes';
+import { editorTheme } from './theme/editorTheme';
 import { EditorPlugins } from './EditorPlugins';
 import { RestoreBridgePlugin } from './plugins/RestoreBridgePlugin';
-import { useUI } from '@/store/ui';
-import { cn } from '@/lib/utils';
+import { useUI } from '@/core/state/ui';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import {
   editorFontStack,
   type EditorFont,
   type EditorSize,
-} from '@/lib/editorTypography';
-import { appLogger } from '@/lib/appLogger';
-import type { ProviderFactory } from '@/lib/collab/yjs/providerFactory';
-import { NO_FLUSH, type FlushResult } from '@/lib/collab/flush.types';
+} from '@/editor/theme/editorTypography';
+import { appLogger } from '@/core/logging/appLogger';
+import type { ProviderFactory } from '@/core/collaboration/yjs/providerFactory';
+import { NO_FLUSH, type FlushResult } from '@/core/collaboration/flush.types';
 import type { EditorMode } from './EditorFacade';
 
 interface LexicalEditorProps {

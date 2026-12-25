@@ -1,8 +1,10 @@
-import { test, expect } from './_helpers';
 import {
+  test,
+  expect,
   reseedAndGoHome,
   getFirstSpaceIdFromHome,
   openSectionAddDoc,
+  openAbstractInSplitView,
 } from './_helpers';
 
 test.beforeEach(async ({ page }) => {
@@ -17,7 +19,7 @@ test('split view renders both panes, divider responds to keyboard, and right pan
   await page.getByRole('link', { name: /^Abstract/ }).click();
   await page.waitForURL(new RegExp(`/s/${spaceId}/d/`));
 
-  await page.getByRole('link', { name: 'split', exact: true }).click();
+  await page.getByRole('link', { name: 'Split', exact: true }).click();
   await page.waitForURL(/\/split/);
 
   await page.waitForURL(/with=dump/);
@@ -145,17 +147,8 @@ test('sidebar Brain space link navigates to /brain-space and marks itself active
   await expect(brainLink).toHaveClass(/border-ink/);
 });
 
-const openSplitUrl = async (page: import('@playwright/test').Page) => {
-  const spaceId = await getFirstSpaceIdFromHome(page);
-  await page.goto(`/#/s/${spaceId}`);
-  await page.getByRole('link', { name: /^Abstract/ }).click();
-  await page.getByRole('link', { name: 'split', exact: true }).click();
-  await page.waitForURL(/with=dump/);
-  return page.url();
-};
-
 test('portrait phone stacks the split panes top and bottom', async ({ page }) => {
-  const splitUrl = await openSplitUrl(page);
+  const splitUrl = await openAbstractInSplitView(page);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(splitUrl);
@@ -175,7 +168,7 @@ test('portrait phone stacks the split panes top and bottom', async ({ page }) =>
 });
 
 test('landscape phone keeps the split panes side by side', async ({ page }) => {
-  const splitUrl = await openSplitUrl(page);
+  const splitUrl = await openAbstractInSplitView(page);
 
   // Sub-md width in landscape orientation: panes stay side by side.
   await page.setViewportSize({ width: 740, height: 390 });

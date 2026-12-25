@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { asDeviceId, asOperationId } from 'writer-sync/core';
 import type { SyncInboxEntry } from 'writer-sync/operations';
-import type { LoremDB } from '../src/db/LoremDB';
+import type { LoremDB } from '../src/core/database/LoremDB';
 import { test, expect } from './_helpers';
 import { getFirstSpaceIdFromHome, openCoveredContext, openCoveredPage, reseedAndGoHome } from './_helpers';
 import { pair } from './_pairing';

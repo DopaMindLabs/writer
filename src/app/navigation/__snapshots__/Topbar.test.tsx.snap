@@ -1,0 +1,452 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Topbar > snapshot > should match the snapshot across all variants > citations 1`] = `
+<div>
+  <header
+    class="flex h-10 shrink-0 items-center gap-2 border-b border-rule bg-paper px-3 md:gap-3 md:px-4"
+    data-testid="topbar"
+  >
+    <button
+      aria-label="Open navigation"
+      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink md:hidden"
+      data-testid="topbar-open-nav"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-menu h-4 w-4"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      />
+    </button>
+    <div
+      class="flex min-w-0 items-center gap-1.5 font-serif text-[14px] text-ink-3"
+    >
+      <span
+        class="hidden md:inline"
+      >
+        Test
+      </span>
+    </div>
+    <div
+      class="flex-1"
+    />
+    <span
+      aria-disabled="true"
+      class="relative max-w-full cursor-not-allowed items-center align-middle outline-none focus-visible:ring-1 focus-visible:ring-ink hidden md:inline-flex"
+      data-coming-soon="true"
+      data-state="closed"
+      tabindex="0"
+    >
+      <span
+        aria-hidden="true"
+        class="pointer-events-none inline-flex max-w-full items-center opacity-60"
+      >
+        <span
+          aria-label="Find in doc"
+          class="inline-flex h-7 w-7 items-center justify-center text-ink-3"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-search h-3.5 w-3.5"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          />
+        </span>
+      </span>
+    </span>
+    <a
+      aria-label="Citations"
+      class="hidden items-center px-2 py-1 font-sans text-[12px] transition-colors md:inline-flex text-ink hover:bg-paper-2"
+      data-discover="true"
+      data-testid="topbar-citations"
+      data-tour="tour-topbar-citations"
+      href="/s/s1/citations"
+    >
+      <span>
+        Citations
+      </span>
+    </a>
+  </header>
+</div>
+`;
+
+exports[`Topbar > snapshot > should match the snapshot across all variants > focus 1`] = `
+<div>
+  <header
+    class="flex h-10 shrink-0 items-center gap-2 border-b border-rule bg-paper px-3 md:gap-3 md:px-4"
+    data-testid="topbar"
+  >
+    <button
+      aria-label="Open navigation"
+      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink md:hidden"
+      data-testid="topbar-open-nav"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-menu h-4 w-4"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      />
+    </button>
+    <div
+      class="flex min-w-0 items-center gap-1.5 font-serif text-[14px] text-ink-3"
+    >
+      <button
+        class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink min-w-0 cursor-text truncate text-left font-medium text-ink hover:text-ink"
+        data-testid="topbar-doc-name"
+        title="Rename doc (double-click)"
+        type="button"
+      >
+        Sample
+      </button>
+    </div>
+    <div
+      class="flex-1"
+    />
+    <div
+      class="hidden items-center md:inline-flex"
+      data-tour="tour-topbar-modes"
+    >
+      <nav
+        class="inline-flex items-center font-sans text-[12px] gap-1"
+      >
+        <a
+          aria-current="page"
+          aria-label="Write"
+          class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink"
+          data-discover="true"
+          data-state="closed"
+          href="/s/s1/d/d1?focus=1"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-pencil h-3.5 w-3.5"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          />
+        </a>
+        <a
+          aria-label="Read"
+          class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink"
+          data-discover="true"
+          data-state="closed"
+          href="/s/s1/d/d1/read?focus=1"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-book-open h-3.5 w-3.5"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          />
+        </a>
+        <a
+          aria-label="Split"
+          class="h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink hidden md:inline-flex"
+          data-discover="true"
+          data-state="closed"
+          href="/s/s1/d/d1/split?focus=1"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-columns-2 lucide-columns h-3.5 w-3.5"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          />
+        </a>
+        <a
+          aria-label="Space"
+          class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink"
+          data-discover="true"
+          data-state="closed"
+          href="/s/s1/brain-space?focus=1"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-brain h-3.5 w-3.5"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          />
+        </a>
+      </nav>
+    </div>
+    <button
+      aria-label="Citations"
+      class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink hidden h-7 w-7 items-center justify-center transition-colors md:inline-flex text-ink-3 hover:bg-paper-2 hover:text-ink"
+      data-state="closed"
+      data-testid="topbar-citations"
+      data-tour="tour-topbar-citations"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-quote h-3.5 w-3.5"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      />
+    </button>
+    <a
+      aria-label="Exit focus mode"
+      class="inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+      data-discover="true"
+      data-state="closed"
+      data-testid="focus-toggle"
+      href="/s/s1/d/d1"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-minimize-2 h-3.5 w-3.5"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      />
+    </a>
+  </header>
+</div>
+`;
+
+exports[`Topbar > snapshot > should match the snapshot across all variants > write 1`] = `
+<div>
+  <header
+    class="flex h-10 shrink-0 items-center gap-2 border-b border-rule bg-paper px-3 md:gap-3 md:px-4"
+    data-testid="topbar"
+  >
+    <button
+      aria-label="Open navigation"
+      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink md:hidden"
+      data-testid="topbar-open-nav"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-menu h-4 w-4"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      />
+    </button>
+    <div
+      class="flex min-w-0 items-center gap-1.5 font-serif text-[14px] text-ink-3"
+    >
+      <span
+        class="hidden md:inline"
+      >
+        Test
+      </span>
+      <span
+        class="hidden text-ink-3 md:inline"
+      >
+        /
+      </span>
+      <button
+        class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink min-w-0 cursor-text truncate text-left font-medium text-ink hover:text-ink"
+        data-testid="topbar-doc-name"
+        title="Rename doc (double-click)"
+        type="button"
+      >
+        Sample
+      </button>
+    </div>
+    <div
+      class="flex-1"
+    />
+    <div
+      class="hidden items-center md:inline-flex"
+      data-tour="tour-topbar-modes"
+    >
+      <nav
+        class="inline-flex items-center font-sans text-[12px] gap-4"
+      >
+        <a
+          class="pb-0.5 transition-colors border-b border-ink font-medium text-ink"
+          data-discover="true"
+          href="/s/s1/d/d1"
+        >
+          Write
+        </a>
+        <a
+          class="pb-0.5 transition-colors text-ink-3 hover:text-ink"
+          data-discover="true"
+          href="/s/s1/d/d1/read"
+        >
+          Read
+        </a>
+        <a
+          class="pb-0.5 transition-colors text-ink-3 hover:text-ink hidden md:inline"
+          data-discover="true"
+          href="/s/s1/d/d1/split"
+        >
+          Split
+        </a>
+        <a
+          class="pb-0.5 transition-colors text-ink-3 hover:text-ink"
+          data-discover="true"
+          href="/s/s1/brain-space"
+        >
+          Space
+        </a>
+      </nav>
+    </div>
+    <span
+      aria-hidden="true"
+      class="hidden h-3.5 w-px bg-rule md:inline-block"
+    />
+    <span
+      aria-disabled="true"
+      class="relative max-w-full cursor-not-allowed items-center align-middle outline-none focus-visible:ring-1 focus-visible:ring-ink hidden md:inline-flex"
+      data-coming-soon="true"
+      data-state="closed"
+      tabindex="0"
+    >
+      <span
+        aria-hidden="true"
+        class="pointer-events-none inline-flex max-w-full items-center opacity-60"
+      >
+        <span
+          aria-label="Find in doc"
+          class="inline-flex h-7 w-7 items-center justify-center text-ink-3"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-search h-3.5 w-3.5"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          />
+        </span>
+      </span>
+    </span>
+    <button
+      aria-label="Citations"
+      class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink hidden items-center px-2 py-1 font-sans text-[12px] transition-colors md:inline-flex text-ink-3 hover:bg-paper-2 hover:text-ink"
+      data-testid="topbar-citations"
+      data-tour="tour-topbar-citations"
+      type="button"
+    >
+      <span>
+        Citations
+      </span>
+    </button>
+    <a
+      aria-label="Enter focus mode"
+      class="inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+      data-discover="true"
+      data-state="closed"
+      data-testid="focus-toggle"
+      href="/s/s1/d/d1?focus=1"
+      title="Focus (Ctrl+\\)"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-maximize-2 h-3.5 w-3.5"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      />
+    </a>
+    <button
+      aria-label="Doc inspector"
+      aria-pressed="false"
+      class="items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink hidden md:inline-flex"
+      data-state="closed"
+      data-testid="topbar-inspector-toggle"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-panel-right h-3.5 w-3.5"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      />
+    </button>
+  </header>
+</div>
+`;

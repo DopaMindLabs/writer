@@ -3,6 +3,10 @@ import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
+import { featureImports } from './scripts/featureImports.mjs';
+
+// The legacy onboarding style exception does not exempt it from import checks.
+const legacyTours = ['src/features/onboarding/**'];
 
 export default tseslint.config(
   {
@@ -24,16 +28,21 @@ export default tseslint.config(
       'playwright.preview.setup.ts',
       'playwright.preview.teardown.ts',
       'eslint.config.js',
-      'src/tours/**',
     ],
   },
 
-  js.configs.recommended,
-  ...tseslint.configs.strictTypeChecked,
-  ...tseslint.configs.stylisticTypeChecked,
+  {
+    ignores: legacyTours,
+    extends: [
+      js.configs.recommended,
+      ...tseslint.configs.strictTypeChecked,
+      ...tseslint.configs.stylisticTypeChecked,
+    ],
+  },
 
   {
     files: ['**/*.{ts,tsx}'],
+    ignores: legacyTours,
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -103,6 +112,7 @@ export default tseslint.config(
 
   {
     files: ['src/editor/**/*.{ts,tsx}'],
+    ignores: ['src/editor/theme/editorTypography.ts'],
     rules: {
       'max-lines-per-function': 'off',
       complexity: 'off',
@@ -114,9 +124,10 @@ export default tseslint.config(
     files: [
       'src/**/*.test.{ts,tsx}',
       'src/**/*.stories.{ts,tsx}',
-      'src/test/**',
-      'packages/*/src/**/*.test.ts',
-      'packages/*/test/**/*.ts',
+      'src/shared/testing/**',
+      'packages/*/src/**/*.test.{ts,tsx}',
+      'packages/*/src/**/*.stories.{ts,tsx}',
+      'packages/*/test/**/*.{ts,tsx}',
       'e2e/**/*.ts',
       '.storybook/**/*.{ts,tsx}',
     ],
@@ -147,6 +158,7 @@ export default tseslint.config(
 
   {
     files: ['**/*.{js,cjs,mjs}'],
+    languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } },
     extends: [tseslint.configs.disableTypeChecked],
   },
 
@@ -165,16 +177,49 @@ export default tseslint.config(
   },
 
   {
-    files: ['src/**/*.{ts,tsx}', '.storybook/**/*.{ts,tsx}'],
+    files: ['src/**/*.tsx'],
+    ignores: ['**/*.test.tsx', '**/*.spec.tsx', '**/*.stories.tsx'],
     rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'JSXOpeningElement[name.name=/^(button|input|label|select|option|textarea|dialog|fieldset|a)$/]',
+          message: 'Import the corresponding control from @dopamindlabs/writer-ui.',
+        },
+      ],
+    },
+  },
+
+  {
+    files: ['src/**/*.{ts,tsx}', '.storybook/**/*.{ts,tsx}'],
+    languageOptions: {
+      parser: tseslint.parser,
+      parserOptions: { tsconfigRootDir: import.meta.dirname },
+    },
+    plugins: { writer: { rules: { 'feature-imports': featureImports } } },
+    rules: {
+      'writer/feature-imports': 'error',
       'no-restricted-imports': [
         'error',
         {
           patterns: [
             {
+              group: [
+                '@dnd-kit/*',
+                '@radix-ui/*',
+                'lucide-react',
+                'lucide-react/*',
+                '@dopamindlabs/writer-ui/icons',
+                'class-variance-authority',
+                'clsx',
+                'tailwind-merge',
+              ],
+              message: 'Use the shared components and helpers exported by @dopamindlabs/writer-ui.',
+            },
+            {
               regex: '^\\.\\./',
               message:
-                'Use the "@/" path alias instead of a relative parent import (e.g. "@/test/test-utils").',
+                'Use the "@/" path alias instead of a relative parent import (e.g. "@/shared/testing/test-utils").',
             },
           ],
         },
