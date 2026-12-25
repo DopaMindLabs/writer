@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '@/core/database/db';
 import { appLogger } from '@/core/logging/appLogger';
-import { registerEditorHandle } from '@/lib/collab/editorRegistry';
+import { registerEditorHandle } from '@/core/collaboration/editorRegistry';
 import { writeDocBodyBaseline } from '@/features/documents/services';
 import {
   addDocWithoutCrdt,

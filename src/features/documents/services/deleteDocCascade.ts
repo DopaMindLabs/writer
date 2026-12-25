@@ -1,7 +1,7 @@
 import { db } from '@/core/database/db';
 import type { LoremDB } from '@/core/database/LoremDB';
 import { invariant } from '@/shared/utils/invariant';
-import { collabStore } from '@/lib/collab/collabStore';
+import { collabStore } from '@/core/collaboration/collabStore';
 import {
   currentPrincipal,
   touchedMetadataFields,

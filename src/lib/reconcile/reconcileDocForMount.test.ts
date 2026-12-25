@@ -5,7 +5,7 @@ import {
   readDocBodyBaseline,
   deleteDocBodyBaseline,
 } from '@/features/documents/services';
-import { registerEditorHandle } from '@/lib/collab/editorRegistry';
+import { registerEditorHandle } from '@/core/collaboration/editorRegistry';
 import {
   addDocWithoutCrdt,
   canon,

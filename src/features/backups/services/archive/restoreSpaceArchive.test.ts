@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as Y from 'yjs';
 import { db } from '@/core/database/db';
-import { onDocReload } from '@/lib/collab/docReloadChannel';
-import { collabSeedKey } from '@/lib/collab/seedKey';
-import { seedFromLexicalJson } from '@/lib/collab/yjs/seed';
+import { onDocReload } from '@/core/collaboration/docReloadChannel';
+import { collabSeedKey } from '@/core/collaboration/seedKey';
+import { seedFromLexicalJson } from '@/core/collaboration/yjs/seed';
 import {
   readSpaceSnapshot,
   type SpaceSnapshot,

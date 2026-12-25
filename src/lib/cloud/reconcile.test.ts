@@ -13,9 +13,9 @@ import { createElement as h, createRef, type RefObject } from 'react';
 import type { SyncState, UserLogin } from 'dexie-cloud-addon';
 import { db } from '@/core/database/db';
 import { EMPTY_LEXICAL_JSON } from '@/features/documents/services';
-import { registerEditorHandle } from '@/lib/collab/editorRegistry';
-import { collabStore } from '@/lib/collab/collabStore';
-import { NO_FLUSH, type FlushResult } from '@/lib/collab/flush.types';
+import { registerEditorHandle } from '@/core/collaboration/editorRegistry';
+import { collabStore } from '@/core/collaboration/collabStore';
+import { NO_FLUSH, type FlushResult } from '@/core/collaboration/flush.types';
 import {
   RECONCILE_FIXED_TIME as FIXED_TIME,
   addDocWithoutCrdt,

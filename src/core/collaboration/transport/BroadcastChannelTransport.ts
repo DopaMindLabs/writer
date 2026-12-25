@@ -1,4 +1,4 @@
-import type { SyncTransport } from '@/lib/collab/types';
+import type { SyncTransport } from '@/core/collaboration/types';
 
 /**
  * A {@link SyncTransport} over a `BroadcastChannel` — the same-browser transport

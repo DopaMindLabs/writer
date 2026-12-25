@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { broadcastDocReload } from '@/lib/collab/docReloadChannel';
+import { broadcastDocReload } from '@/core/collaboration/docReloadChannel';
 import { useDocReloadNonce } from './useDocReloadNonce';
 
 const settle = async (): Promise<void> => {

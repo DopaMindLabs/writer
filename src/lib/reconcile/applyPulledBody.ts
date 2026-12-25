@@ -1,5 +1,5 @@
-import { collabStore } from '@/lib/collab/collabStore';
-import { getEditorHandle } from '@/lib/collab/editorRegistry';
+import { collabStore } from '@/core/collaboration/collabStore';
+import { getEditorHandle } from '@/core/collaboration/editorRegistry';
 import { acceptPulledDocBody, seedDocCrdt } from '@/features/documents/services';
 import type { Reconcilable, ReconcileResult } from './reconcile.types';
 

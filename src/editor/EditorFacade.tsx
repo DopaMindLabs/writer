@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import type { ProviderFactory } from '@/lib/collab/yjs/providerFactory';
+import type { ProviderFactory } from '@/core/collaboration/yjs/providerFactory';
 import { LexicalEditor } from './LexicalEditor';
 import type { EditorFont, EditorSize } from '@/lib/editorTypography';
 

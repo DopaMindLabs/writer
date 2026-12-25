@@ -1,8 +1,8 @@
 import { db } from '@/core/database/db';
 import type { Doc } from '@/core/database/schema';
 import { seedDocCrdt } from '@/features/documents/services';
-import { serializeDocSnapshot } from '@/lib/collab/yjs/snapshot';
-import { seedFromLexicalJson } from '@/lib/collab/yjs/seed';
+import { serializeDocSnapshot } from '@/core/collaboration/yjs/snapshot';
+import { seedFromLexicalJson } from '@/core/collaboration/yjs/seed';
 import { sampleMetadata, serializedBody } from './fixtures';
 
 /**

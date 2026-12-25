@@ -18,8 +18,8 @@ import {
   type EditorSize,
 } from '@/lib/editorTypography';
 import { appLogger } from '@/core/logging/appLogger';
-import type { ProviderFactory } from '@/lib/collab/yjs/providerFactory';
-import { NO_FLUSH, type FlushResult } from '@/lib/collab/flush.types';
+import type { ProviderFactory } from '@/core/collaboration/yjs/providerFactory';
+import { NO_FLUSH, type FlushResult } from '@/core/collaboration/flush.types';
 import type { EditorMode } from './EditorFacade';
 
 interface LexicalEditorProps {

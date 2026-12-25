@@ -2,7 +2,7 @@ import { vi, afterEach } from 'vitest';
 import dexieCloud from 'dexie-cloud-addon';
 import { db } from '@/core/database/db';
 import { LoremDB } from '@/core/database/LoremDB';
-import { collabSeedKey } from '@/lib/collab/seedKey';
+import { collabSeedKey } from '@/core/collaboration/seedKey';
 import { docBodyBaselineKey } from './docBodyBaseline';
 import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
 import {

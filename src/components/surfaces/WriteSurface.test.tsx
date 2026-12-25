@@ -12,7 +12,7 @@ const editorMocks = vi.hoisted(() => ({
   retry: (): void => undefined,
 }));
 
-vi.mock('@/hooks/useCollab', () => ({
+vi.mock('@/core/collaboration/hooks/useCollab', () => ({
   useCollab: () => ({
     providerFactory: () => ({}),
     username: 'Ada',
@@ -23,7 +23,7 @@ vi.mock('@/hooks/useCollab', () => ({
 // The CRDT-seed gate is exercised in its own hook test + e2e; here it is forced
 // ready by default so the editor-wiring assertions stay synchronous, and toggled
 // to pending/failed in the dedicated gate tests below.
-vi.mock('@/hooks/useDocCrdtReady', () => ({
+vi.mock('@/core/collaboration/hooks/useDocCrdtReady', () => ({
   useDocCrdtReady: () =>
     editorMocks.crdtState === 'failed'
       ? { state: 'failed', error: new Error('gate failed'), retry: editorMocks.retry }
@@ -103,7 +103,7 @@ describe('WriteSurface', () => {
   });
 
   it('remounts the editor when another tab signals a reload for this doc', async () => {
-    const { broadcastDocReload } = await import('@/lib/collab/docReloadChannel');
+    const { broadcastDocReload } = await import('@/core/collaboration/docReloadChannel');
     editorMocks.mountCount = 0;
     render(<WriteSurface doc={doc} mode="write" />);
     expect(editorMocks.mountCount).toBe(1);
@@ -116,7 +116,7 @@ describe('WriteSurface', () => {
   });
 
   it('does not remount when the reload is for a different doc', async () => {
-    const { broadcastDocReload } = await import('@/lib/collab/docReloadChannel');
+    const { broadcastDocReload } = await import('@/core/collaboration/docReloadChannel');
     editorMocks.mountCount = 0;
     render(<WriteSurface doc={doc} mode="write" />);
     expect(editorMocks.mountCount).toBe(1);

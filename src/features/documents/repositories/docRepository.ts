@@ -3,8 +3,8 @@ import type { Doc } from '@/core/database/schema';
 import { invariant } from '@/shared/utils/invariant';
 import { countWords } from '@/editor/wordCount';
 import { newId } from '@/shared/utils/ids';
-import { collabStore } from '@/lib/collab/collabStore';
-import { seedFromLexicalJson } from '@/lib/collab/yjs/seed';
+import { collabStore } from '@/core/collaboration/collabStore';
+import { seedFromLexicalJson } from '@/core/collaboration/yjs/seed';
 import type { PrincipalId } from 'writer-sync/core';
 import {
   currentPrincipal,

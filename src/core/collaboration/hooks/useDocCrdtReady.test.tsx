@@ -4,9 +4,9 @@ import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { db } from '@/core/database/db';
 import { sampleMetadata, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { seedDocCrdt, writeDocBodyBaseline } from '@/features/documents/services';
-import { collabStore } from '@/lib/collab/collabStore';
-import { serializeDocSnapshot } from '@/lib/collab/yjs/snapshot';
-import { seedFromLexicalJson } from '@/lib/collab/yjs/seed';
+import { collabStore } from '@/core/collaboration/collabStore';
+import { serializeDocSnapshot } from '@/core/collaboration/yjs/snapshot';
+import { seedFromLexicalJson } from '@/core/collaboration/yjs/seed';
 import { reconcileDocForMount as realReconcile } from '@/lib/reconcile/reconcileDocForMount';
 import type { MountReconcileAction } from '@/lib/reconcile';
 

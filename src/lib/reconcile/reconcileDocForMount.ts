@@ -1,5 +1,5 @@
-import { collabStore } from '@/lib/collab/collabStore';
-import { serializeDocSnapshot } from '@/lib/collab/yjs/snapshot';
+import { collabStore } from '@/core/collaboration/collabStore';
+import { serializeDocSnapshot } from '@/core/collaboration/yjs/snapshot';
 import {
   acceptPulledDocBody,
   readDocBodyBaseline,

@@ -7,7 +7,7 @@ import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionCompose
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import { AutosavePlugin } from './AutosavePlugin';
 import { serializeState } from '@/editor/serialize';
-import { NO_FLUSH, type FlushResult } from '@/lib/collab/flush.types';
+import { NO_FLUSH, type FlushResult } from '@/core/collaboration/flush.types';
 
 const CaptureEditor = ({ onReady }: { onReady: (e: LexicalEditor) => void }) => {
   const [editor] = useLexicalComposerContext();

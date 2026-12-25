@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { SyncTransport } from '@/lib/collab/types';
+import type { SyncTransport } from '@/core/collaboration/types';
 import { createBroadcastChannelTransport } from './BroadcastChannelTransport';
 
 const settle = (): Promise<void> =>

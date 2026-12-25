@@ -11,7 +11,7 @@ import * as platform from '@dopamindlabs/writer-ui/platform';
 import { useUI, type InspectorSection } from '@/core/state/ui';
 import { db } from '@/core/database/db';
 import type { Doc, Revision } from '@/core/database/schema';
-import { registerEditorHandle } from '@/lib/collab/editorRegistry';
+import { registerEditorHandle } from '@/core/collaboration/editorRegistry';
 import { DocInspector } from './DocInspector';
 
 const SECTIONS: InspectorSection[] = ['outline', 'info', 'history', 'actions'];

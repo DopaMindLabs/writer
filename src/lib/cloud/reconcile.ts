@@ -1,9 +1,9 @@
 import { db } from '@/core/database/db';
 import type { Doc } from '@/core/database/schema';
 import type { SyncState, UserLogin } from 'dexie-cloud-addon';
-import { collabStore } from '@/lib/collab/collabStore';
-import { serializeDocSnapshot } from '@/lib/collab/yjs/snapshot';
-import { getEditorHandle, mountedDocIds } from '@/lib/collab/editorRegistry';
+import { collabStore } from '@/core/collaboration/collabStore';
+import { serializeDocSnapshot } from '@/core/collaboration/yjs/snapshot';
+import { getEditorHandle, mountedDocIds } from '@/core/collaboration/editorRegistry';
 import {
   applyPulledBody,
   runUnderSyncApplyLock,
@@ -11,7 +11,7 @@ import {
   type ReconcileResult,
 } from '@/lib/reconcile';
 import { createRevision } from '@/features/revisions/services';
-import { NO_FLUSH, type FlushResult } from '@/lib/collab/flush.types';
+import { NO_FLUSH, type FlushResult } from '@/core/collaboration/flush.types';
 import { cloudSyncState, cloudSyncComplete, cloudCurrentUser } from './cloudClient';
 import { onDeviceKeyRingChange } from './crypto/keyStore';
 import {

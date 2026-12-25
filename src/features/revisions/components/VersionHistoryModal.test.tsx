@@ -11,7 +11,7 @@ import {
   sampleSection,
   serializedBody,
 } from '@/shared/testing/fixtures/fixtures';
-import { registerEditorHandle } from '@/lib/collab/editorRegistry';
+import { registerEditorHandle } from '@/core/collaboration/editorRegistry';
 import { VersionHistoryModal } from './VersionHistoryModal';
 
 const doc: Doc = {

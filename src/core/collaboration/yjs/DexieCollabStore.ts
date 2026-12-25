@@ -1,8 +1,8 @@
 import Dexie from 'dexie';
 import * as Y from 'yjs';
 import { db } from '@/core/database/db';
-import type { CollabStore } from '@/lib/collab/types';
-import { collabSeedKey } from '@/lib/collab/seedKey';
+import type { CollabStore } from '@/core/collaboration/types';
+import { collabSeedKey } from '@/core/collaboration/seedKey';
 
 /**
  * Dexie-backed {@link CollabStore}: a document's CRDT history is an append-only

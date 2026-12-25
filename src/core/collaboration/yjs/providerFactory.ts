@@ -1,8 +1,8 @@
 import * as Y from 'yjs';
 import type { Provider } from '@lexical/yjs';
 import type { Profile } from '@/core/profile/profile';
-import type { CollabStore, PresenceState } from '@/lib/collab/types';
-import { createBroadcastChannelTransport } from '@/lib/collab/transport/BroadcastChannelTransport';
+import type { CollabStore, PresenceState } from '@/core/collaboration/types';
+import { createBroadcastChannelTransport } from '@/core/collaboration/transport/BroadcastChannelTransport';
 import { createYjsProvider } from './YjsProvider';
 
 /** The factory shape the Lexical `CollaborationPlugin` calls per document. */

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { onDocReload } from '@/lib/collab/docReloadChannel';
+import { onDocReload } from '@/core/collaboration/docReloadChannel';
 
 /**
  * A counter that increments whenever another tab resets this document's CRDT

@@ -13,7 +13,7 @@ import type {
   CollabStore,
   PresenceState,
   SyncTransport,
-} from '@/lib/collab/types';
+} from '@/core/collaboration/types';
 import { createProviderEmitter, type ProviderEmitter } from './providerEmitter';
 
 const MSG_SYNC = 0;
