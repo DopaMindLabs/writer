@@ -1,5 +1,5 @@
 import type { MediaItem } from '@/db/schema';
-import { PDF_MIME } from '@/data/media';
+import { PDF_MIME } from '@/features/media-library/data/media';
 
 export const samplePdf: MediaItem = {
   id: 'm1',

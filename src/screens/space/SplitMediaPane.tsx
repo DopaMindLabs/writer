@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { markMediaOpened } from '@/lib/media';
+import { markMediaOpened } from '@/features/media-library/utils/media';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
 import { usePdfViewport } from '@dopamindlabs/writer-pdf/viewport';
-import { useMediaItem } from '@/hooks/useMediaItem';
-import { MediaReaderToolbar } from './MediaReaderToolbar';
+import { useMediaItem } from '@/features/media-library/hooks/useMediaItem';
+import { MediaReaderToolbar } from '@/features/media-library/components/MediaReaderToolbar';
 import { PdfReaderSurface } from './PdfReaderSurface';
 
 interface SplitMediaPaneProps {

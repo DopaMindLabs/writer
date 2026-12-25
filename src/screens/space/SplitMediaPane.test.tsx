@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
-import { PDF_MIME } from '@/data/media';
+import { PDF_MIME } from '@/features/media-library/data/media';
 import type { MediaItem } from '@/db/schema';
 
 // The reader surface pulls the pdf.js engine transitively; mock the adapter

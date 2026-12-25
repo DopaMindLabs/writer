@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { PDF_MIME } from '@/data/media';
+import { PDF_MIME } from '@/features/media-library/data/media';
 import type { MediaItem } from '@/db/schema';
 import { PdfReaderPanelHost } from './PdfReaderPanelHost';
 

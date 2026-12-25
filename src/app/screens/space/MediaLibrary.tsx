@@ -7,7 +7,7 @@ import { Topbar } from '@/app/navigation/Topbar';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
 import { PdfReaderFocusToggle } from '@/components/pdf/reader/PdfReaderFocusToggle';
-import { MediaLibrarySurface } from '@/components/surfaces/MediaLibrarySurface';
+import { MediaLibrarySurface } from '@/features/media-library/components/MediaLibrarySurface';
 import { useSpace } from '@/hooks/useSpaces';
 import { useUI } from '@/store/ui';
 import { routes } from '@/app/routes/routes';

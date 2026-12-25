@@ -40,7 +40,7 @@ import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 // Lazily loaded so the pdf.js engine chunk the media surface pulls in stays out
 // of the Split chunk — matching how App.tsx code-splits the library/viewer routes.
 const MediaLibrarySurface = lazy(() =>
-  import('@/components/surfaces/MediaLibrarySurface').then((m) => ({
+  import('@/features/media-library/components/MediaLibrarySurface').then((m) => ({
     default: m.MediaLibrarySurface,
   })),
 );

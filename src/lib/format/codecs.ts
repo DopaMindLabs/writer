@@ -28,7 +28,7 @@ import {
   type WriterNotebookAsset,
   type WriterNotebookPage,
 } from '@/db/schema';
-import { PDF_MIME } from '@/data/media';
+import { PDF_MIME } from '@/features/media-library/data/media';
 
 /**
  * Record codecs for the space archive format (v3). Parsers treat their input

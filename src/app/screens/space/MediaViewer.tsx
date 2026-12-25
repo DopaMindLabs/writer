@@ -3,13 +3,13 @@ import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { SpaceRail } from '@/app/navigation/SpaceRail';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
-import { MediaViewerContent } from '@/screens/space/MediaViewerContent';
-import { MediaReaderTopbar } from '@/screens/space/MediaReaderTopbar';
+import { MediaViewerContent } from '@/features/media-library/components/MediaViewerContent';
+import { MediaReaderTopbar } from '@/features/media-library/components/MediaReaderTopbar';
 import { usePdfViewport } from '@dopamindlabs/writer-pdf/viewport';
-import { useMediaItem } from '@/hooks/useMediaItem';
+import { useMediaItem } from '@/features/media-library/hooks/useMediaItem';
 import { useSpace } from '@/hooks/useSpaces';
 import { useUI } from '@/store/ui';
-import { markMediaOpened } from '@/lib/media';
+import { markMediaOpened } from '@/features/media-library/utils/media';
 import { routes } from '@/app/routes/routes';
 
 /**

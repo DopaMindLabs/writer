@@ -29,7 +29,7 @@ import { act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderAtRoute, screen, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
-import { PDF_MIME } from '@/data/media';
+import { PDF_MIME } from '@/features/media-library/data/media';
 import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
 import { useUI } from '@/store/ui';
 import type { MediaItem } from '@/db/schema';
