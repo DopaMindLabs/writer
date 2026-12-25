@@ -8,7 +8,7 @@ import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
 import { useSpace } from '@/hooks/useSpaces';
 import { useUI } from '@/store/ui';
-import { CitationsPane } from '@/components/surfaces/CitationsPane';
+import { CitationsPane } from '@/features/citations';
 import { useAutoTour } from '@/tours';
 import { routes } from '@/app/routes/routes';
 

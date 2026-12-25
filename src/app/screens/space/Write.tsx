@@ -12,7 +12,7 @@ import { Sidebar } from '@/app/navigation/Sidebar';
 import { FocusRail } from '@/app/navigation/FocusRail';
 import { Topbar } from '@/app/navigation/Topbar';
 import { WriteSurface } from '@/components/surfaces/WriteSurface';
-import { CitationsSidePanel } from '@/components/surfaces/CitationsSidePanel';
+import { CitationsSidePanel } from '@/features/citations';
 import { DocInspector } from '@/components/chrome/DocInspector';
 import { DocInspectorIcons } from '@/components/chrome/DocInspectorIcons';
 import { VersionHistoryModal } from '@/components/chrome/VersionHistoryModal';

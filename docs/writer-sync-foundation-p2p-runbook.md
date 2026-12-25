@@ -401,7 +401,7 @@ Do not map `createdBy` to Dexie `owner`. Dexie `owner` is an authorisation overr
    - `src/hooks/useSpaces.ts`
    - `src/hooks/useNotes.ts`
    - `src/hooks/useNoteAttachments.ts`
-   - `src/hooks/useCitations.ts`
+   - `src/features/citations/hooks/useCitations.ts`
    - `src/hooks/useConnections.ts`
    - `src/hooks/useRevisions.ts`
    - `src/lib/revisions/`

@@ -22,6 +22,9 @@ describe('Writer source structure', () => {
     'test/**', 'types/**', 'theme/**', 'i18n/**', 'lib/boot/**', 'lib/routes.*',
     'components/errors/**', 'components/LanguagePicker.*', 'screens/global/**',
     'components/chrome/{Sidebar,SpaceRail,QuickSettings,MobileNav,MobileMore,MobileTabs}/**',
+    'components/surfaces/Citations{Pane,SidePanel}.*',
+    'components/surfaces/__snapshots__/Citations{Pane,SidePanel}.*',
+    'hooks/useCitations.*', 'lib/citations/**', 'lib/bibtex.*',
   ])('keeps the retired path src/%s empty', (pattern) => {
     const files = globSync(pattern, { cwd: 'src', withFileTypes: true })
       .filter((entry) => entry.isFile())

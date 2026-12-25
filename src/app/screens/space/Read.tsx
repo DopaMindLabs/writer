@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { FocusRail } from '@/app/navigation/FocusRail';
 import { Topbar } from '@/app/navigation/Topbar';
 import { WriteSurface } from '@/components/surfaces/WriteSurface';
-import { CitationsSidePanel } from '@/components/surfaces/CitationsSidePanel';
+import { CitationsSidePanel } from '@/features/citations';
 import { DocInspector } from '@/components/chrome/DocInspector';
 import { DocInspectorIcons } from '@/components/chrome/DocInspectorIcons';
 import { MobileTabs } from '@/app/navigation/MobileTabs';

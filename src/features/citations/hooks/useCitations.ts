@@ -1,7 +1,7 @@
 import Dexie from 'dexie';
 import { db } from '@/db/db';
 import type { Citation } from '@/db/schema';
-import { useEncryptedLiveQuery } from './useEncryptedLiveQuery';
+import { useEncryptedLiveQuery } from '@/hooks/useEncryptedLiveQuery';
 
 export const useCitations = (
   spaceId: string | null | undefined,

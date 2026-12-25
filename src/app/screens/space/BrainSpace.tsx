@@ -6,7 +6,7 @@ import { Sidebar } from '@/app/navigation/Sidebar';
 import { FocusRail } from '@/app/navigation/FocusRail';
 import { Topbar } from '@/app/navigation/Topbar';
 import { BrainSpaceCanvas } from '@/components/surfaces/BrainSpaceCanvas';
-import { CitationsSidePanel } from '@/components/surfaces/CitationsSidePanel';
+import { CitationsSidePanel } from '@/features/citations';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
 import { useSpace } from '@/hooks/useSpaces';

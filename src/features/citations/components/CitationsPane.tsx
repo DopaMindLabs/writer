@@ -17,14 +17,14 @@ import {
   Copy,
   X,
 } from '@dopamindlabs/writer-ui/icons';
-import { usePagedCitations } from '@/hooks/useCitations';
+import { usePagedCitations } from '@/features/citations/hooks/useCitations';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 import {
   parseBibtexFile,
   parseBibtexText,
   importCitations,
   serializeCitationsToBibtex,
-} from '@/lib/bibtex';
+} from '@/features/citations/utils/bibtex';
 import { db } from '@/db/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import { newId } from '@/shared/utils/ids';
@@ -32,7 +32,7 @@ import {
   currentPrincipal,
   newEntityMetadata,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
-import { setCitationsType } from '@/lib/citations/citationRepository';
+import { setCitationsType } from '@/features/citations/repositories/citationRepository';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { useFileDownload } from '@/shared/utils/files/fileDownloadContext';
 import { appLogger } from '@/lib/appLogger';

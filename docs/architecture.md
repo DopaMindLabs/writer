@@ -19,6 +19,7 @@ Both entry points import [App](../src/app/App.tsx). The `@/` alias resolves from
 | `src/app/layouts/`, `navigation/` and `errors/` | App shell, sidebar, mobile controls and error screens |
 | `src/app/providers/`, `theme/`, `styles/`, `fonts/`, `i18n/` and `shortcuts/` | Preferences, app styling, translations and global shortcuts |
 | `src/shared/` | Writer-specific components, hooks, utilities, constants, declarations and test helpers |
+| `src/features/citations/` | Citation pane and drawer, queries, storage and BibTeX handling |
 | `src/editor/` | Lexical editor and plugins |
 
 The migration leaves feature components and services in their existing directories
@@ -27,6 +28,13 @@ For example, the media viewer route lives in `src/app/screens/space/` and its re
 components remain in `src/screens/space/`. The design system is an independent npm
 workspace in `packages/writer-ui/`. The [layout test](../src/shared/testing/sourceLayout.test.ts)
 checks for new top-level folders and retired paths.
+
+### Feature entry points
+
+The [citations feature](../src/features/citations/index.ts) exports `CitationsPane` and
+`CitationsSidePanel`. Screens import them through `@/features/citations`. The app owns the
+[route](../src/app/screens/space/Citations.tsx) and navigation. The feature owns the full
+and compact views, the drawer, queries, persistence and BibTeX conversion.
 
 ### Application entries and boot sequence
 
