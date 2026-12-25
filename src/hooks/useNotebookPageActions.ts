@@ -5,6 +5,8 @@ import { createWriterNotebookSdk } from '@/lib/writerNotebookIntegration';
 
 interface NotebookPageActionOptions {
   readonly spaceId: string;
+  readonly allPages?: readonly NotebookPage[];
+  readonly onEmpty?: () => void;
   readonly pages: readonly NotebookPage[];
   readonly selected: NotebookPage | undefined;
   readonly selectPage: (pageId: string) => void;
@@ -36,12 +38,15 @@ export const useNotebookPageActions = (options: NotebookPageActionOptions) => {
     options.selectPage(target.id);
   };
   const rotate = (): void => {
-    if (!selected) return;
+    if (!selected || selected.kind === 'ink') return;
     run(async () => { await sdk.rotatePage(selected.id, nextRotation(selected.rotation)); });
   };
   const move = (destination: number): void => {
     if (!selected) return;
-    run(async () => { await sdk.movePage(selected.id, destination); });
+    const adjacent = pageAt(options.pages, destination);
+    if (!adjacent) return;
+    const position = options.allPages?.findIndex((p) => p.id === adjacent.id) ?? destination;
+    run(async () => { await sdk.movePage(selected.id, position); });
   };
   const deletePage = (): void => {
     if (!selected) return;
@@ -55,6 +60,7 @@ export const useNotebookPageActions = (options: NotebookPageActionOptions) => {
       } else {
         setFocusPageId(null);
         setFocusAddAction(true);
+        options.onEmpty?.();
       }
     });
   };

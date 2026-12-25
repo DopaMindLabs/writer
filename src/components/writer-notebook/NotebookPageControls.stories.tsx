@@ -12,3 +12,6 @@ type Story = StoryObj<typeof meta>;
 
 export const MiddlePage: Story = {};
 export const FirstPage: Story = { args: { pageNumber: 1 } };
+export const ThumbnailsHidden: Story = {
+  args: { folderName: 'Bayes nets', strip: { visible: false, toggle: () => {} } },
+};

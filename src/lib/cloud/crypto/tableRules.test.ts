@@ -122,3 +122,12 @@ describe('encryption coverage vs content lifecycle', () => {
     expect(CONTENT_TABLES).not.toContain('pdfAnnotations');
   });
 });
+
+it('keeps notebook folder names and page membership out of plaintext routing data', () => {
+  const fields = plaintextFieldsFor('writerNotebookAssets');
+  for (const field of ['pageId', 'size', 'strokeId', 'blob', 'mime', 'kind']) {
+    expect(fields.has(field)).toBe(false);
+  }
+  expect(plaintextFieldsFor('writerNotebooks').has('folders')).toBe(false);
+  expect(plaintextFieldsFor('writerNotebookPages').has('folderId')).toBe(false);
+});

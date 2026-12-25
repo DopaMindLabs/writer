@@ -7,6 +7,7 @@ interface ChipGroupBaseProps {
 
 export interface ChipGroupIndexProps extends ChipGroupBaseProps {
   options: string[];
+  swatches?: readonly string[];
   active: number;
   onChange?: (index: number) => void;
 }
@@ -55,9 +56,15 @@ export const ChipGroup = (props: ChipGroupProps) => {
         <Chip
           key={option}
           active={index === active}
+          aria-label={props.swatches ? option : undefined}
+          title={props.swatches ? option : undefined}
+          className={props.swatches ? 'relative h-7 w-7 p-0 text-[0] focus-visible:ring-offset-2' : undefined}
+          style={props.swatches ? { backgroundColor: props.swatches[index] } : undefined}
           onClick={() => onChange?.(index)}
         >
-          {option}
+          {props.swatches ? (index === active ? (
+            <span aria-hidden className="flex h-4 w-4 items-center justify-center bg-paper text-[11px] text-ink">✓</span>
+          ) : null) : option}
         </Chip>
       ))}
     </div>

@@ -40,6 +40,12 @@ class MemoryNotebookStore implements NotebookStore {
   private editPage = (change: PagePosition | PageRotationChange): NotebookPage => {
     const current = this.pages.get(change.id);
     if (current?.notebookId !== change.notebookId) throw new Error('Unknown page');
+    if (current.kind === 'ink') {
+      if ('rotation' in change) throw new Error('Cannot rotate ink');
+      const moved = { ...current, ...change };
+      this.pages.set(moved.id, moved);
+      return moved;
+    }
     const page = { ...current, ...change };
     this.pages.set(page.id, page);
     return page;
@@ -84,6 +90,9 @@ describe('a consumer outside Writer', () => {
       width: 1200,
       height: 1600,
     });
+    const ink = await sdk.addPaperPage(notebook.id);
+    expect(ink).toMatchObject({ kind: 'ink', order: 1, guide: 'off' });
+    await expect(sdk.rotatePage(ink.id, 90)).rejects.toThrow('cannot rotate');
     await sdk.rotatePage(page.id, 90);
     const vector = serialiseSafeVectorDocument({
       version: 1,
@@ -102,6 +111,10 @@ describe('a consumer outside Writer', () => {
       },
     });
 
+    await expect(sdk.attachVector({
+      pageId: ink.id, vector: { blob: vector, mime: SAFE_VECTOR_DOCUMENT_MIME },
+      vectorisation: { engine: 'test', engineVersion: '1', preset: 'notes', presetVersion: 1 },
+    })).rejects.toThrow('cannot take a photo vector');
     expect((await sdk.listNotebooks()).map(({ title }) => title)).toEqual(['Field notes']);
     expect((await sdk.listPages(notebook.id))[0]?.rotation).toBe(90);
     expect(await store.getAsset(page.sourceAssetId)).toMatchObject({ kind: 'source' });

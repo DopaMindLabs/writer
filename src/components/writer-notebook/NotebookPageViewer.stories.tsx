@@ -15,3 +15,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Rotated: Story = { args: { rotation: 90 } };
+export const InvalidVector: Story = {
+  args: { vectorBlob: new Blob(['{}'], { type: 'application/json' }) },
+};

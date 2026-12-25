@@ -25,3 +25,12 @@ describe('NotebookToolbar', () => {
     expect(screen.getByRole('button', { name: 'Choose photos' })).toHaveFocus();
   });
 });
+
+it('offers a blank page beside photo import with the same capacity guard', () => {
+  const onBlank = vi.fn();
+  const view = render(<NotebookToolbar onFiles={vi.fn()} onBlank={onBlank} disabled={false} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Blank page' }));
+  expect(onBlank).toHaveBeenCalledOnce();
+  view.rerender(<NotebookToolbar onFiles={vi.fn()} onBlank={onBlank} disabled />);
+  expect(screen.getByRole('button', { name: 'Blank page' })).toBeDisabled();
+});

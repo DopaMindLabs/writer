@@ -22,7 +22,7 @@ exports[`SpaceRail > renders rail with seeded spaces and active highlight 1`] = 
       0.0.0-test
     </span>
     <a
-      class="relative flex h-9 w-9 items-center justify-center rounded-md font-mono text-[10px] font-medium tracking-wider transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
+      class="relative flex h-9 w-9 items-center justify-center font-sans text-xs font-medium tracking-normal transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
       data-discover="true"
       data-state="closed"
       data-testid="space-rail-space-s3"
@@ -31,7 +31,7 @@ exports[`SpaceRail > renders rail with seeded spaces and active highlight 1`] = 
       CCC
     </a>
     <a
-      class="relative flex h-9 w-9 items-center justify-center rounded-md font-mono text-[10px] font-medium tracking-wider transition-colors bg-ink text-paper"
+      class="relative flex h-9 w-9 items-center justify-center font-sans text-xs font-medium tracking-normal transition-colors bg-ink text-paper"
       data-discover="true"
       data-state="closed"
       data-testid="space-rail-space-s2"
@@ -43,7 +43,7 @@ exports[`SpaceRail > renders rail with seeded spaces and active highlight 1`] = 
       />
     </a>
     <a
-      class="relative flex h-9 w-9 items-center justify-center rounded-md font-mono text-[10px] font-medium tracking-wider transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
+      class="relative flex h-9 w-9 items-center justify-center font-sans text-xs font-medium tracking-normal transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"
       data-discover="true"
       data-state="closed"
       data-testid="space-rail-space-s1"

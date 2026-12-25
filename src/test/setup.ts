@@ -60,6 +60,16 @@ if (typeof URL !== 'undefined') {
   u.revokeObjectURL = () => {};
 }
 
+// jsdom has no layout. Radix measures the slider thumb on mount, and
+// Playwright exercises the actual track geometry and pointer capture.
+if (typeof ResizeObserver === 'undefined') {
+  globalThis.ResizeObserver = class implements ResizeObserver {
+    observe(): void {}
+    unobserve(): void {}
+    disconnect(): void {}
+  };
+}
+
 if (typeof globalThis !== 'undefined' && !('IntersectionObserver' in globalThis)) {
   // jsdom ships no IntersectionObserver; a no-op keeps components that lazily
   // observe (e.g. the thumbnail rail) from throwing. Tests that need to drive

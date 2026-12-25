@@ -58,7 +58,7 @@ interface SortableSectionListProps {
   onBrainSpace: boolean;
   onMediaLibrary: boolean;
   notesCount: number;
-  notebooks: readonly WriterNotebookSummary[];
+  notebooks: readonly WriterNotebookSummary[] | undefined;
   activeNotebookId: string | null;
   canManage: boolean;
   docHref: (docId: string) => string;

@@ -1023,6 +1023,7 @@ describe('Sidebar', () => {
       // snapshot deterministically captures the populated state.
       await screen.findByText('Test Space');
       await screen.findByText('Sample Doc');
+      await screen.findByRole('button', { name: 'Notebook' });
       // dnd-kit puts an inline `transition` on whichever sortable it has
       // measured, and which one that is depends on when its layout effects
       // settle — so the attribute lands on a different element between runs and

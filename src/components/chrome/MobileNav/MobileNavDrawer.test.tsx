@@ -91,11 +91,16 @@ describe('snapshot', () => {
     });
     await openAfterMount();
     await screen.findByText('Sample Doc');
+    await screen.findByRole('button', { name: 'Notebook' });
     // The rail's spaces resolve from a live query of their own, so waiting on
     // the document list alone snapshots a drawer that is still filling in. On a
     // fast enough machine that race is lost every time.
     await screen.findByTestId('space-rail-space-s1');
     const dialog = document.body.querySelector('[role="dialog"]');
+    // As in the desktop sidebar, dnd-kit can measure either sortable first.
+    for (const sortable of dialog?.querySelectorAll('[data-testid$="-sortable"]') ?? []) {
+      sortable.removeAttribute('style');
+    }
     expect(dialog).toMatchSnapshot();
   });
 });

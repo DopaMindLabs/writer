@@ -2,6 +2,7 @@ import type { ReplicatedEntityMetadata } from 'writer-sync/core';
 import { remintedMetadata } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { db } from '@/db/db';
 import { newId } from '@/lib/ids';
+import { inkAssetId } from '@/lib/writerNotebookIntegration/inkAssetId';
 import { createDocs, prepareArchiveSeeds } from '@/lib/docs';
 import type { ParsedSpaceArchive } from './parseSpaceArchive';
 
@@ -119,21 +120,27 @@ const remapAnnex = (
     : null,
 });
 
-const remapNotebooks = (
+const remapNotebooks = async (
   ids: IdMap,
   spaceId: string,
   archive: ParsedSpaceArchive,
-): Pick<
+): Promise<Pick<
   ParsedSpaceArchive,
   'writerNotebooks' | 'writerNotebookPages' | 'writerNotebookAssets'
-> => ({
+>> => ({
   writerNotebooks: archive.writerNotebooks.map((notebook) => ({
     ...notebook,
     id: mapId(ids, notebook.id),
+    ...(notebook.folders ? { folders: notebook.folders.map((folder) => ({ ...folder, id: mapId(ids, folder.id) })) } : {}),
     spaceId,
   })),
-  writerNotebookPages: archive.writerNotebookPages.map((page) => ({
+  writerNotebookPages: archive.writerNotebookPages.map((page) => page.kind === 'ink' ? {
     ...page,
+    ...(page.folderId ? { folderId: mapId(ids, page.folderId) } : {}),
+    id: mapId(ids, page.id), notebookId: mapId(ids, page.notebookId), spaceId,
+  } : ({
+    ...page,
+    ...(page.folderId ? { folderId: mapId(ids, page.folderId) } : {}),
     id: mapId(ids, page.id),
     notebookId: mapId(ids, page.notebookId),
     spaceId,
@@ -141,16 +148,16 @@ const remapNotebooks = (
     thumbnailAssetId: mapId(ids, page.thumbnailAssetId),
     vectorAssetId: page.vectorAssetId ? mapId(ids, page.vectorAssetId) : undefined,
   })),
-  writerNotebookAssets: archive.writerNotebookAssets.map((asset) => ({
-    ...asset,
-    id: mapId(ids, asset.id),
-    notebookId: mapId(ids, asset.notebookId),
-    pageId: mapId(ids, asset.pageId),
-    spaceId,
+  writerNotebookAssets: await Promise.all(archive.writerNotebookAssets.map(async (asset) => {
+    const pageId = mapId(ids, asset.pageId);
+    const id = asset.kind === 'ink' && asset.strokeId
+      ? await inkAssetId(pageId, asset.strokeId)
+      : mapId(ids, asset.id);
+    return { ...asset, id, pageId, notebookId: mapId(ids, asset.notebookId), spaceId };
   })),
 });
 
-const remapArchive = (archive: ParsedSpaceArchive): ParsedSpaceArchive => {
+const remapArchive = async (archive: ParsedSpaceArchive): Promise<ParsedSpaceArchive> => {
   const ids: IdMap = new Map();
   const spaceId = mapId(ids, archive.space.id);
   return {
@@ -158,7 +165,7 @@ const remapArchive = (archive: ParsedSpaceArchive): ParsedSpaceArchive => {
     space: { ...archive.space, id: spaceId },
     ...remapManuscript(ids, spaceId, archive),
     ...remapAnnex(ids, spaceId, archive),
-    ...remapNotebooks(ids, spaceId, archive),
+    ...await remapNotebooks(ids, spaceId, archive),
   };
 };
 
@@ -206,7 +213,7 @@ const putRemapped = async (archive: ParsedSpaceArchive): Promise<void> => {
 export const importSpaceArchive = async (
   archive: ParsedSpaceArchive,
 ): Promise<{ spaceId: string }> => {
-  const remapped = remapArchive(archive);
+  const remapped = await remapArchive(archive);
   const writeSeeds = prepareArchiveSeeds(remapped.docs);
   await db.transaction('rw', IMPORT_TABLES, async () => {
     await putRemapped(remapped);

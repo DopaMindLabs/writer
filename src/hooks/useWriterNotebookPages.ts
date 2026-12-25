@@ -1,4 +1,6 @@
+import { useMemo } from 'react';
 import { db } from '@/db/db';
+import { createNotebookAssetReader } from '@/lib/writerNotebookIntegration/notebookAssets';
 import type { WriterNotebookAsset, WriterNotebookPage } from '@/db/schema';
 import { useKeyedEncryptedLiveQuery } from './useEncryptedLiveQuery';
 
@@ -28,15 +30,17 @@ export const useWriterNotebookPages = (
 export const useWriterNotebookAssets = (
   spaceId: string | null | undefined,
   notebookId: string | null | undefined,
-): WriterNotebookAsset[] | undefined =>
-  useKeyedEncryptedLiveQuery(
+): WriterNotebookAsset[] | undefined => {
+  const readAssets = useMemo(() => notebookId ? createNotebookAssetReader(db, notebookId) : undefined, [notebookId]);
+  return useKeyedEncryptedLiveQuery(
     notebookKey(spaceId, notebookId),
     async () => {
-      if (!spaceId || !notebookId) return [];
+      if (!spaceId || !notebookId || !readAssets) return [];
       const notebook = await db.writerNotebooks.get(notebookId);
       if (notebook?.spaceId !== spaceId) return [];
-      const rows = await db.writerNotebookAssets.where('notebookId').equals(notebookId).toArray();
+      const rows = await readAssets();
       return rows.filter((row) => row.spaceId === spaceId);
     },
     [],
   );
+};
