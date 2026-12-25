@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { NotebookPage, PageRotation } from 'writer-notebook/core';
 import { errorMessage } from '@/shared/utils/errorMessage';
-import { createWriterNotebookSdk } from '@/lib/writerNotebookIntegration';
+import { createWriterNotebookSdk } from '@/features/notebook/adapters';
 
 interface NotebookPageActionOptions {
   readonly spaceId: string;

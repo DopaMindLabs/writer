@@ -15,7 +15,7 @@ import {
 import type { WriterNotebook } from '@/db/schema';
 import { routes } from '@/app/routes/routes';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { createWriterNotebookSdk } from '@/lib/writerNotebookIntegration';
+import { createWriterNotebookSdk } from '@/features/notebook/adapters';
 import { useDeferredMenuAction } from '@/app/navigation/useDeferredMenuAction';
 import { useInlineRename } from './useInlineRename';
 

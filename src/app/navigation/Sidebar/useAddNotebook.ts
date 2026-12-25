@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { errorMessage } from '@/shared/utils/errorMessage';
 import { routes } from '@/app/routes/routes';
-import { createWriterNotebookSdk } from '@/lib/writerNotebookIntegration';
+import { createWriterNotebookSdk } from '@/features/notebook/adapters';
 
 export const useAddNotebook = (spaceId: string) => {
   const { t } = useTranslation('chrome');

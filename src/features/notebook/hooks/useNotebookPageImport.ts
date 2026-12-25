@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { processPageImage } from 'writer-notebook/browser';
 import { errorMessage } from '@/shared/utils/errorMessage';
-import { createWriterNotebookSdk, WRITER_NOTEBOOK_LIMITS } from '@/lib/writerNotebookIntegration';
+import { createWriterNotebookSdk, WRITER_NOTEBOOK_LIMITS } from '@/features/notebook/adapters';
 
 const PAGE_IMAGE_LIMITS = {
   maxSourceBytes: WRITER_NOTEBOOK_LIMITS.maxSourceBytes,

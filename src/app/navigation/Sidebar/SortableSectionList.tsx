@@ -13,7 +13,7 @@ import {
 } from '@dopamindlabs/writer-ui/dnd';
 import { VisuallyHidden } from '@dopamindlabs/writer-ui/VisuallyHidden';
 import type { Doc, Section } from '@/db/schema';
-import type { WriterNotebookSummary } from '@/hooks/useWriterNotebooks';
+import type { WriterNotebookSummary } from '@/features/notebook/hooks/useWriterNotebooks';
 import type { AddController } from './Sidebar.types';
 import { SortableSection } from './SortableSection';
 import { useSortableSensors } from './useSortableSensors';

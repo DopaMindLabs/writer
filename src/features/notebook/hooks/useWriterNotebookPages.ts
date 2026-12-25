@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
 import type { WriterNotebookAsset, WriterNotebookPage } from '@/db/schema';
-import { useKeyedEncryptedLiveQuery } from './useEncryptedLiveQuery';
+import { useKeyedEncryptedLiveQuery } from '@/hooks/useEncryptedLiveQuery';
 
 const notebookKey = (
   spaceId: string | null | undefined,
