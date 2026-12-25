@@ -9,7 +9,7 @@ import {
   runUnderSyncApplyLock,
   type Reconcilable,
   type ReconcileResult,
-} from '@/lib/reconcile';
+} from '@/core/sync/reconciliation';
 import { createRevision } from '@/features/revisions/services';
 import { NO_FLUSH, type FlushResult } from '@/core/collaboration/flush.types';
 import { cloudSyncState, cloudSyncComplete, cloudCurrentUser } from './cloudClient';
@@ -35,11 +35,11 @@ export type { ReconcileTrigger } from './reconcileStatus';
  * Lossless CRDT-level merge is a recorded Stage 3 open decision, not attempted here.
  *
  * Scope: the sync-driven sweep only. The mount-time gate that runs regardless of
- * any provider lives in `@/lib/reconcile`, which also owns the shared
+ * any provider lives in `@/core/sync/reconciliation`, which also owns the shared
  * {@link applyPulledBody} primitive both paths apply a winning body through.
  */
 
-export type { ReconcileResult } from '@/lib/reconcile';
+export type { ReconcileResult } from '@/core/sync/reconciliation';
 
 const reconcileDoc = async (doc: Reconcilable): Promise<ReconcileResult | null> => {
   const updates = await collabStore.loadAll(doc.id);

@@ -27,7 +27,7 @@ import {
 import { AutosavePlugin } from '@/editor/plugins/AutosavePlugin';
 import { EDITOR_NODES } from '@/editor/nodes';
 import { serializeState } from '@/editor/serialize';
-import { runUnderSyncApplyLock } from '@/lib/reconcile';
+import { runUnderSyncApplyLock } from '@/core/sync/reconciliation';
 import {
   reconcilePulledDocs,
   reconcileWithStatus,

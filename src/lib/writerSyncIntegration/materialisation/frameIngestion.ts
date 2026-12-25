@@ -1,6 +1,6 @@
 import type { LoremDB } from '@/core/database/LoremDB';
 import { onDeviceKeyRingChange, deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
-import { runUnderSyncApplyLock } from '@/lib/reconcile';
+import { runUnderSyncApplyLock } from '@/core/sync/reconciliation';
 import type { DeviceId, SyncObservable } from 'writer-sync/core';
 import {
   AttachmentChunksPendingError,

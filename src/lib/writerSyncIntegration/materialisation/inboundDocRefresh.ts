@@ -1,7 +1,7 @@
 import type { LoremDB } from '@/core/database/LoremDB';
 import { appLogger } from '@/core/logging/appLogger';
 import { broadcastDocReload } from '@/core/collaboration/docReloadChannel';
-import { reconcileDocForMount } from '@/lib/reconcile';
+import { reconcileDocForMount } from '@/core/sync/reconciliation';
 
 /**
  * Make a document a peer just wrote visible where it is being read.

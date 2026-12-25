@@ -7,11 +7,11 @@ import { seedDocCrdt, writeDocBodyBaseline } from '@/features/documents/services
 import { collabStore } from '@/core/collaboration/collabStore';
 import { serializeDocSnapshot } from '@/core/collaboration/yjs/snapshot';
 import { seedFromLexicalJson } from '@/core/collaboration/yjs/seed';
-import { reconcileDocForMount as realReconcile } from '@/lib/reconcile/reconcileDocForMount';
-import type { MountReconcileAction } from '@/lib/reconcile';
+import { reconcileDocForMount as realReconcile } from '@/core/sync/reconciliation/reconcileDocForMount';
+import type { MountReconcileAction } from '@/core/sync/reconciliation';
 
 const reconcileMock = vi.fn(realReconcile);
-vi.mock('@/lib/reconcile', () => ({
+vi.mock('@/core/sync/reconciliation', () => ({
   reconcileDocForMount: (docId: string, body: string) => reconcileMock(docId, body),
 }));
 

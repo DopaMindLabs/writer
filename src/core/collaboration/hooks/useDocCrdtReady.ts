@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { reconcileDocForMount } from '@/lib/reconcile';
+import { reconcileDocForMount } from '@/core/sync/reconciliation';
 import { crdtMountFailDocId } from '@/app/bootstrap/e2eFaults';
 
 /**
