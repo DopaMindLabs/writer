@@ -1,4 +1,4 @@
-import type { InspectorToggleKey } from '@/lib/docInspector/features';
+import type { InspectorToggleKey } from '@/features/document-inspector/utils/features';
 
 export interface InspectorToggleRow {
   key: InspectorToggleKey;

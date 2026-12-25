@@ -5,8 +5,8 @@ import {
   DEFAULT_GLOBAL_CONFIG,
   GLOBAL_INSPECTOR_ID,
   resolveAll,
-} from '@/lib/docInspector/config';
-import type { InspectorToggleKey } from '@/lib/docInspector/features';
+} from '@/features/document-inspector/utils/config';
+import type { InspectorToggleKey } from '@/features/document-inspector/utils/features';
 
 export const useGlobalInspectorConfig = (): DocInspectorConfig =>
   useLiveQuery(() => db.docInspectorConfigs.get(GLOBAL_INSPECTOR_ID), []) ??

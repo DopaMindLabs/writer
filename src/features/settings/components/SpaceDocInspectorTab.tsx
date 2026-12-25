@@ -4,8 +4,8 @@ import { TabHeader } from '@/features/settings/components/TabHeader';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { InspectorToggleSelector } from '@/features/settings/components/InspectorToggleSelector';
 import { INSPECTOR_TOGGLE_ROWS } from '@/features/settings/components/docInspectorRows';
-import { useEffectiveInspectorConfig } from '@/hooks/useDocInspectorConfig';
-import { setSpaceToggle } from '@/lib/docInspector/config';
+import { useEffectiveInspectorConfig } from '@/features/document-inspector/hooks/useDocInspectorConfig';
+import { setSpaceToggle } from '@/features/document-inspector/utils/config';
 
 export const SpaceDocInspectorTab = ({ space }: { space: Space }) => {
   const { t } = useTranslation('screens');

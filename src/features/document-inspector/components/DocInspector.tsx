@@ -7,7 +7,7 @@ import { useDocument, useSections } from '@/features/documents/hooks/useDocument
 import {
   useEffectiveInspectorConfig,
   useGlobalInspectorConfig,
-} from '@/hooks/useDocInspectorConfig';
+} from '@/features/document-inspector/hooks/useDocInspectorConfig';
 import { db } from '@/db/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import type { Doc, Revision } from '@/db/schema';
@@ -18,13 +18,13 @@ import {
   lexicalJsonToPlainText,
   restoreRevision,
 } from '@/lib/revisions';
-import { enabledStages } from '@/lib/docInspector/config';
-import { lexicalJsonToOutline, type OutlineEntry } from '@/lib/docInspector/outline';
-import { resolveStatus } from '@/lib/docInspector/status';
-import type { InspectorToggleKey } from '@/lib/docInspector/features';
+import { enabledStages } from '@/features/document-inspector/utils/config';
+import { lexicalJsonToOutline, type OutlineEntry } from '@/features/document-inspector/utils/outline';
+import { resolveStatus } from '@/features/document-inspector/utils/status';
+import type { InspectorToggleKey } from '@/features/document-inspector/utils/features';
 import { appLogger } from '@/lib/appLogger';
 import { ComingSoon } from '@/features/settings';
-import { EditorTypographyControl } from '@/components/docInspector/EditorTypographyControl';
+import { EditorTypographyControl } from './EditorTypographyControl';
 import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
@@ -37,7 +37,7 @@ import { cn } from '@dopamindlabs/writer-ui/cn';
 import {
   formatRevisionAge,
   formatRevisionSubtitle,
-} from './revisionDisplay';
+} from '@/components/chrome/revisionDisplay';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 
 const TABS: InspectorSection[] = ['outline', 'info', 'history', 'actions'];

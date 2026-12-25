@@ -4,14 +4,14 @@ import { FocusRail } from '@/app/navigation/FocusRail';
 import { Topbar } from '@/app/navigation/Topbar';
 import { WriteSurface } from '@/components/surfaces/WriteSurface';
 import { CitationsSidePanel } from '@/features/citations';
-import { DocInspector } from '@/components/chrome/DocInspector';
-import { DocInspectorIcons } from '@/components/chrome/DocInspectorIcons';
+import { DocInspector } from '@/features/document-inspector/components/DocInspector';
+import { DocInspectorIcons } from '@/features/document-inspector/components/DocInspectorIcons';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
 import { useSpace } from '@/features/spaces/hooks/useSpaces';
 import { useDocument } from '@/features/documents/hooks/useDocuments';
 import { useUI, type InspectorMode } from '@/store/ui';
-import { isLockedStatus } from '@/lib/docInspector/status';
+import { isLockedStatus } from '@/features/document-inspector/utils/status';
 import type { Doc } from '@/db/schema';
 import { routes } from '@/app/routes/routes';
 

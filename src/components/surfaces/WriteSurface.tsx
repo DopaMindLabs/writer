@@ -6,7 +6,7 @@ import { useUI, type ReadingWidth } from '@/store/ui';
 import { useCollab } from '@/hooks/useCollab';
 import { useDocCrdtReady } from '@/hooks/useDocCrdtReady';
 import { useDocReloadNonce } from '@/hooks/useDocReloadNonce';
-import { useEffectiveInspectorConfig } from '@/hooks/useDocInspectorConfig';
+import { useEffectiveInspectorConfig } from '@/features/document-inspector/hooks/useDocInspectorConfig';
 import { useEffectiveEditorTypography } from '@/hooks/useEffectiveEditorTypography';
 import { useMountBaselineRevision } from '@/hooks/useMountBaselineRevision';
 import { captureAutoRevision } from '@/lib/revisions';

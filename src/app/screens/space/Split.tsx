@@ -31,7 +31,7 @@ import type { Doc } from '@/db/schema';
 import { useUI } from '@/store/ui';
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { isLockedStatus } from '@/lib/docInspector/status';
+import { isLockedStatus } from '@/features/document-inspector/utils/status';
 import { routes } from '@/app/routes/routes';
 import { Select, type SelectOption } from '@dopamindlabs/writer-ui/Select';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
