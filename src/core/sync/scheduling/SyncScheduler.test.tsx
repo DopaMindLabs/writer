@@ -4,7 +4,7 @@ import { render } from '@testing-library/react';
 const isFolderSyncSupported = vi.fn<() => boolean>(() => true);
 const runDueSyncs = vi.fn<() => Promise<void>>();
 
-vi.mock('./folderSync', () => ({
+vi.mock('@/core/sync/folder-sync/folderSync', () => ({
   isFolderSyncSupported: () => isFolderSyncSupported(),
 }));
 vi.mock('./runDueSyncs', () => ({

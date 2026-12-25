@@ -12,7 +12,7 @@ import { RootLayout } from '@/app/layouts/RootLayout';
 import { TypographyMuted } from '@dopamindlabs/writer-ui/typography';
 import { ThemeProvider } from '@/app/providers/ThemeProvider';
 import { A11yPreferenceProvider } from '@/app/providers/A11yPreferenceProvider';
-import { SyncScheduler } from '@/lib/sync/SyncScheduler';
+import { SyncScheduler } from '@/core/sync/scheduling/SyncScheduler';
 import { WriterSyncProvider } from '@/lib/writerSyncIntegration/WriterSyncProvider';
 import { createWriterSyncCoordinator } from '@/lib/writerSyncIntegration/createWriterSyncCoordinator';
 import { useAppBoot } from '@/app/bootstrap/useAppBoot';

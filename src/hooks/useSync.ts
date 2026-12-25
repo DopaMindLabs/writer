@@ -6,7 +6,7 @@ import {
   DEFAULT_INTERVAL_MIN,
   INHERIT_INTERVAL,
   getWritePermissionState,
-} from '@/lib/sync/folderSync';
+} from '@/core/sync/folder-sync/folderSync';
 
 export const useDefaultInterval = (): number =>
   useLiveQuery(async () => {

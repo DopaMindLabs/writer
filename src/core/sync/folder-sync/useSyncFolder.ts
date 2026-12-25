@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/core/database/db';
-import { getLastSyncedAt, isFolderSyncSupported } from '@/lib/sync/folderSync';
+import { getLastSyncedAt, isFolderSyncSupported } from './folderSync';
 
 export interface SyncFolderState {
   supported: boolean;

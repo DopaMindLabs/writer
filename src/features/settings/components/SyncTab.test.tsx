@@ -1,12 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, fireEvent, waitFor } from '@testing-library/react';
 import { renderWithProviders } from '@/shared/testing/test-utils';
-import type { SyncFolderState } from '@/hooks/useSyncFolder';
-import type { SyncRunResult } from '@/lib/sync/folderSync';
+import type { SyncFolderState } from '@/core/sync/folder-sync/useSyncFolder';
+import type { SyncRunResult } from '@/core/sync/folder-sync/folderSync';
 import type { Space } from '@/core/database/schema';
 
 const useSyncFolder = vi.fn<() => SyncFolderState>();
-vi.mock('@/hooks/useSyncFolder', () => ({
+vi.mock('@/core/sync/folder-sync/useSyncFolder', () => ({
   useSyncFolder: () => useSyncFolder(),
 }));
 
@@ -31,7 +31,7 @@ const pickSyncFolder = vi.fn<(...a: unknown[]) => Promise<{ name: string }>>();
 const forgetSyncFolder = vi.fn<(...a: unknown[]) => Promise<void>>();
 const setDefaultIntervalMin = vi.fn<(...a: unknown[]) => Promise<void>>();
 const syncAllSpacesToFolder = vi.fn<(...a: unknown[]) => Promise<SyncRunResult>>();
-vi.mock('@/lib/sync/folderSync', () => ({
+vi.mock('@/core/sync/folder-sync/folderSync', () => ({
   pickSyncFolder: (...args: unknown[]) => pickSyncFolder(...args),
   forgetSyncFolder: (...args: unknown[]) => forgetSyncFolder(...args),
   setDefaultIntervalMin: (...args: unknown[]) => setDefaultIntervalMin(...args),

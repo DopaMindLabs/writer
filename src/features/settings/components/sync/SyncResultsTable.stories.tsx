@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { SpaceSyncResult } from '@/lib/sync/folderSync';
+import type { SpaceSyncResult } from '@/core/sync/folder-sync/folderSync';
 import { SyncResultsTable } from './SyncResultsTable';
 
 const results: SpaceSyncResult[] = [

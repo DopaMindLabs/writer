@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { screen } from '@testing-library/react';
 import { renderWithProviders } from '@/shared/testing/test-utils';
-import type { SpaceSyncResult } from '@/lib/sync/folderSync';
+import type { SpaceSyncResult } from '@/core/sync/folder-sync/folderSync';
 import { SyncResultsTable } from './SyncResultsTable';
 
 const results: SpaceSyncResult[] = [

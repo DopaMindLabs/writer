@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { INHERIT_INTERVAL } from '@/lib/sync/folderSync';
+import { INHERIT_INTERVAL } from '@/core/sync/folder-sync/folderSync';
 import { IntervalSelector } from './IntervalSelector';
 
 const meta = {

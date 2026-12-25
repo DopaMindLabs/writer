@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { useFolderPermission } from '@/hooks/useSync';
-import { requestFolderPermission } from '@/lib/sync/folderSync';
+import { requestFolderPermission } from '@/core/sync/folder-sync/folderSync';
 
 export const SyncPermissionHint = ({
   folderName,

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { isFolderSyncSupported } from './folderSync';
+import { isFolderSyncSupported } from '@/core/sync/folder-sync/folderSync';
 import { runDueSyncs } from './runDueSyncs';
 
 const TICK_MS = 60_000;

@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
-import type { WritePermissionState } from '@/lib/sync/folderSync';
+import type { WritePermissionState } from '@/core/sync/folder-sync/folderSync';
 
 const getWritePermissionState =
   vi.fn<() => Promise<WritePermissionState>>();
-vi.mock('@/lib/sync/folderSync', async (orig) => ({
-  ...(await orig<typeof import('@/lib/sync/folderSync')>()),
+vi.mock('@/core/sync/folder-sync/folderSync', async (orig) => ({
+  ...(await orig<typeof import('@/core/sync/folder-sync/folderSync')>()),
   getWritePermissionState: () => getWritePermissionState(),
 }));
 

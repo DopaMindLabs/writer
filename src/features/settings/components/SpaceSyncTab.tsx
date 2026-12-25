@@ -4,14 +4,14 @@ import { TabHeader } from '@/features/settings/components/TabHeader';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
-import { useSyncFolder } from '@/hooks/useSyncFolder';
+import { useSyncFolder } from '@/core/sync/folder-sync/useSyncFolder';
 import {
   useDefaultInterval,
   useSpaceInterval,
   useSyncHistory,
 } from '@/hooks/useSync';
-import { useFolderSyncActions } from '@/hooks/useFolderSyncActions';
-import { setSpaceIntervalMin } from '@/lib/sync/folderSync';
+import { useFolderSyncActions } from '@/core/sync/folder-sync/useFolderSyncActions';
+import { setSpaceIntervalMin } from '@/core/sync/folder-sync/folderSync';
 import { IntervalSelector } from '@/features/settings/components/sync/IntervalSelector';
 import { SyncFolderRow } from '@/features/settings/components/sync/SyncFolderRow';
 import { SyncRunRow } from '@/features/settings/components/sync/SyncRunRow';

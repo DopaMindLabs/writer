@@ -11,7 +11,7 @@ vi.mock('@/hooks/useSync', () => ({
 }));
 
 const requestFolderPermission = vi.fn<(...a: unknown[]) => Promise<boolean>>();
-vi.mock('@/lib/sync/folderSync', () => ({
+vi.mock('@/core/sync/folder-sync/folderSync', () => ({
   requestFolderPermission: (...a: unknown[]) => requestFolderPermission(...a),
 }));
 

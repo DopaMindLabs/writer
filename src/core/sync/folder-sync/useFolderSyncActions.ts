@@ -5,7 +5,7 @@ import {
   syncAllSpacesToFolder,
   syncOneSpace,
   type SpaceSyncResult,
-} from '@/lib/sync/folderSync';
+} from './folderSync';
 import { isAbort } from '@/features/settings/sync';
 import { errorMessage } from '@/shared/utils/errorMessage';
 

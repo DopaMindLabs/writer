@@ -12,7 +12,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui
 import { routes } from '@/app/routes/routes';
 import { APP_VERSION_LABEL } from '@/core/config/version';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { useSyncFolder } from '@/hooks/useSyncFolder';
+import { useSyncFolder } from '@/core/sync/folder-sync/useSyncFolder';
 import { useAutoTour } from '@/features/onboarding';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 

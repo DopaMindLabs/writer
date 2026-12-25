@@ -16,7 +16,7 @@ const intervalMapOf =
   (ids: string[]): Promise<Map<string, number>> =>
     Promise.resolve(new Map(ids.map((id) => [id, min])));
 
-vi.mock('./folderSync', () => ({
+vi.mock('@/core/sync/folder-sync/folderSync', () => ({
   isFolderSyncSupported: () => isFolderSyncSupported(),
   getSyncFolderHandle: () => getSyncFolderHandle(),
   ensureWritePermission: (...a: unknown[]) => ensureWritePermission(...a),

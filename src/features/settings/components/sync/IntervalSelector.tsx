@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { ChipGroup, type ChipGroupOption } from '@dopamindlabs/writer-ui/ChipGroup';
-import { INHERIT_INTERVAL, INTERVAL_OPTIONS } from '@/lib/sync/folderSync';
+import { INHERIT_INTERVAL, INTERVAL_OPTIONS } from '@/core/sync/folder-sync/folderSync';
 import { intervalLabel } from './syncFormat';
 
 interface IntervalSelectorProps {

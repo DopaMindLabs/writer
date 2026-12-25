@@ -2,14 +2,14 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/core/database/db';
 import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
-import { DEFAULT_INTERVAL_MIN, INHERIT_INTERVAL } from '@/lib/sync/folderSync';
+import { DEFAULT_INTERVAL_MIN, INHERIT_INTERVAL } from '@/core/sync/folder-sync/folderSync';
 import {
   useDefaultInterval,
   useFolderPermission,
   useSpaceInterval,
   useSyncHistory,
 } from './useSync';
-import { useSyncFolder } from './useSyncFolder';
+import { useSyncFolder } from '@/core/sync/folder-sync/useSyncFolder';
 
 describe('useSync hooks', () => {
   beforeEach(async () => {

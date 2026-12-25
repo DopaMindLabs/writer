@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StatusBadge } from '@dopamindlabs/writer-ui/StatusBadge';
 import { TypographyLabel } from '@dopamindlabs/writer-ui/typography';
-import type { SpaceSyncResult } from '@/lib/sync/folderSync';
+import type { SpaceSyncResult } from '@/core/sync/folder-sync/folderSync';
 
 interface SyncResultsTableProps {
   results: SpaceSyncResult[];

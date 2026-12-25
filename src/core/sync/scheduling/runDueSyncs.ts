@@ -6,7 +6,7 @@ import {
   getSyncFolderHandle,
   isFolderSyncSupported,
   syncSpaceToFolder,
-} from './folderSync';
+} from '@/core/sync/folder-sync/folderSync';
 
 export const runDueSyncs = async (): Promise<void> => {
   if (!isFolderSyncSupported()) return;

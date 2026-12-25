@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 
-vi.mock('@/lib/sync/folderSync', () => ({
+vi.mock('./folderSync', () => ({
   pickSyncFolder: vi.fn(),
   forgetSyncFolder: vi.fn(),
   syncAllSpacesToFolder: vi.fn(),
@@ -12,7 +12,7 @@ import {
   pickSyncFolder,
   syncAllSpacesToFolder,
   syncOneSpace,
-} from '@/lib/sync/folderSync';
+} from './folderSync';
 import { useFolderSyncActions } from './useFolderSyncActions';
 
 const mocked = {
