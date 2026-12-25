@@ -9,7 +9,7 @@ import { MobileMoreSheet } from '@/app/navigation/MobileMore';
 import { useSpace } from '@/hooks/useSpaces';
 import { useUI } from '@/store/ui';
 import { CitationsPane } from '@/features/citations';
-import { useAutoTour } from '@/tours';
+import { useAutoTour } from '@/features/onboarding';
 import { routes } from '@/app/routes/routes';
 
 export const CitationsScreen = () => {

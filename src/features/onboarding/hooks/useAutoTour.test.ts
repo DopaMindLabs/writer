@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { useAutoTour } from './useAutoTour';
-import { markCompleted, resetAll, setAutoOptOut } from './storage';
-import * as driverSetup from './driver-setup';
+import { markCompleted, resetAll, setAutoOptOut } from '@/features/onboarding/tours/storage';
+import * as driverSetup from '@/features/onboarding/tours/driver-setup';
 
 describe('useAutoTour', () => {
   beforeEach(() => {

@@ -274,7 +274,7 @@ is checked in review.
   updated `coverage-baseline.json`.
 - `npm run test:e2e:coverage` gates CI on every pull request update and on pushes to `main`
   and `develop`. Run it locally only to commit floors that a coverage improvement raises.
-- `src/editor/**` and `src/tours/**` are excluded from e2e coverage (covered by unit tests); the
+- `src/editor/**` and `src/features/onboarding/**` are excluded from e2e coverage (covered by unit tests); the
   95% target / 85% floor applies to the rest of the app.
 
 ### Running e2e (agents: headless; related specs locally, full suite in CI)

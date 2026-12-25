@@ -25,7 +25,7 @@ import { useUI, type InspectorMode } from '@/store/ui';
 import { isLockedStatus } from '@/lib/docInspector/status';
 import type { Doc, Section } from '@/db/schema';
 import { TypographyMuted, TypographyP } from '@dopamindlabs/writer-ui/typography';
-import { useAutoTour } from '@/tours';
+import { useAutoTour } from '@/features/onboarding';
 import { routes } from '@/app/routes/routes';
 
 export const WriteScreen = () => {

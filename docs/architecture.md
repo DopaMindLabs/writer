@@ -20,6 +20,7 @@ Both entry points import [App](../src/app/App.tsx). The `@/` alias resolves from
 | `src/app/providers/`, `theme/`, `styles/`, `fonts/`, `i18n/` and `shortcuts/` | Preferences, app styling, translations and global shortcuts |
 | `src/shared/` | Writer-specific components, hooks, utilities, constants, declarations and test helpers |
 | `src/features/citations/` | Citation pane and drawer, queries, storage and BibTeX handling |
+| `src/features/onboarding/` | Guided tours, replay hooks, menu and progress storage |
 | `src/editor/` | Lexical editor and plugins |
 
 The migration leaves feature components and services in their existing directories
@@ -42,6 +43,10 @@ space's rows before matching encrypted fields or sorting an export.
 [`citationRepository.ts`](../src/features/citations/repositories/citationRepository.ts)
 owns writes, duplicate checks and replication metadata. [BibTeX conversion](../src/features/citations/utils/bibtex.ts)
 works on citation fields without accessing the database or the current user.
+
+The [onboarding feature](../src/features/onboarding/index.ts) supplies guided tours to screens
+and Quick Settings. Tour IDs connect the steps to help articles and saved progress in
+`lipsum-tours`. The app owns the triggers and the translated tour text.
 
 ### Application entries and boot sequence
 

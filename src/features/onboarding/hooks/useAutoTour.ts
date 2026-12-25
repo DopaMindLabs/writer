@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TOURS, type TourId } from './tours';
-import { runTour } from './driver-setup';
-import { isAutoOptOut, isCompleted } from './storage';
+import { TOURS, type TourId } from '@/features/onboarding/tours/tours';
+import { runTour } from '@/features/onboarding/tours/driver-setup';
+import { isAutoOptOut, isCompleted } from '@/features/onboarding/tours/storage';
 
 interface UseAutoTourOptions {
   disabled?: boolean;

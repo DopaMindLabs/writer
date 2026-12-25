@@ -4,14 +4,14 @@ import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from '@/shared/testing/test-utils';
 
 const runTourMock = vi.fn();
-vi.mock('./driver-setup', () => ({
+vi.mock('@/features/onboarding/tours/driver-setup', () => ({
   runTour: (...args: unknown[]) => runTourMock(...args),
   runTourById: (...args: unknown[]) => runTourMock(...args),
 }));
 
 import { HelpMenu } from './HelpMenu';
-import { markCompleted, getCompleted, TOURS_STORAGE_KEY } from './storage';
-import { TOUR_IDS } from './tours';
+import { markCompleted, getCompleted, TOURS_STORAGE_KEY } from '@/features/onboarding/tours/storage';
+import { TOUR_IDS } from '@/features/onboarding/tours/tours';
 
 const openMenu = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.click(screen.getByLabelText('Help & tours'));

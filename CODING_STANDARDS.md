@@ -37,7 +37,7 @@ domain rules in those sources rather than copying them here.
 
 These are pre-existing, config-level scope settings — **not** licence to add new exemptions:
 
-- `src/tours/` (driver.js guided tours) is exempt and not linted.
+- `src/features/onboarding/` (driver.js guided tours) is exempt and not linted.
 - `src/editor/` (Lexical) keeps all correctness rules but relaxes the size limits, because
   the editor API forces large or recursive node walks.
 - Tests, stories, and e2e specs relax size limits and allow `!` and floating promises.

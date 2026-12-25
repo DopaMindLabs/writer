@@ -7,7 +7,7 @@ import {
   getArticlesByCategory,
 } from './registry';
 import { hasHelpDoc } from './content';
-import { TOUR_IDS } from '@/tours/tours';
+import { TOUR_IDS } from '@/features/onboarding';
 
 describe('help registry coverage', () => {
   it('documents every feature area with at least one article', () => {

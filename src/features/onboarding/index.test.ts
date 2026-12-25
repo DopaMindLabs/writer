@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as tours from './index';
 
-describe('src/tours barrel', () => {
+describe('onboarding exports', () => {
   it('re-exports the tour registry, the hooks, the help menu and the storage helpers', () => {
     expect(tours.TOUR_IDS).toBeDefined();
     expect(tours.TOURS).toBeDefined();

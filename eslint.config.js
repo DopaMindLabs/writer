@@ -24,7 +24,7 @@ export default tseslint.config(
       'playwright.preview.setup.ts',
       'playwright.preview.teardown.ts',
       'eslint.config.js',
-      'src/tours/**',
+      'src/features/onboarding/**',
     ],
   },
 

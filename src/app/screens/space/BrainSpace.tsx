@@ -13,7 +13,7 @@ import { useSpace } from '@/hooks/useSpaces';
 import { useDocuments } from '@/hooks/useDocuments';
 import { useNotes } from '@/hooks/useNotes';
 import { useUI } from '@/store/ui';
-import { useAutoTour } from '@/tours';
+import { useAutoTour } from '@/features/onboarding';
 // Temporarily unused with BrainSpaceMobileNotice (commented out below):
 // import { Link } from '@dopamindlabs/writer-ui/Link';
 // import { TypographyP } from '@dopamindlabs/writer-ui/typography';

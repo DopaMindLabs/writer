@@ -9,10 +9,9 @@ import { QuickSettingsPopover } from './QuickSettingsPopover';
 const replayMock = vi.fn();
 const getCompletedMock = vi.fn<() => string[]>(() => ['welcome']);
 
-vi.mock('@/tours/useTour', () => ({
+vi.mock('@/features/onboarding', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/features/onboarding')>(),
   useTour: () => ({ replay: replayMock }),
-}));
-vi.mock('@/tours/storage', () => ({
   getCompleted: () => getCompletedMock(),
 }));
 
@@ -150,10 +149,11 @@ describe('QuickSettingsPopover', () => {
   describe('focus toggle', () => {
     it('should add and remove ?focus=1 from the URL when toggled', async () => {
       renderWithProviders(<Harness />, { initialEntries: ['/s/s1/d/d1'] });
+      const toggle = screen.getByTestId('quick-settings-focus-toggle');
       expect(screen.getByTestId('probe-search').textContent).toBe('');
-      await userEvent.click(screen.getByTestId('quick-settings-focus-toggle'));
+      await act(() => userEvent.click(toggle));
       expect(screen.getByTestId('probe-search').textContent).toBe('focus=1');
-      await userEvent.click(screen.getByTestId('quick-settings-focus-toggle'));
+      await act(() => userEvent.click(toggle));
       expect(screen.getByTestId('probe-search').textContent).toBe('');
     });
 
@@ -235,7 +235,8 @@ describe('QuickSettingsPopover', () => {
       expect(screen.getByTestId('probe-pathname').textContent).toBe(
         '/s/s1/d/d1',
       );
-      await userEvent.click(screen.getByTestId('quick-settings-full-settings'));
+      const settings = screen.getByTestId('quick-settings-full-settings');
+      await act(() => userEvent.click(settings));
       expect(screen.getByTestId('probe-pathname').textContent).toBe(
         '/settings',
       );
@@ -251,7 +252,7 @@ describe('QuickSettingsPopover', () => {
       expect(screen.getByTestId('probe-pathname').textContent).toBe(
         '/s/s1/d/d1',
       );
-      await userEvent.click(help);
+      await act(() => userEvent.click(help));
       expect(screen.getByTestId('probe-pathname').textContent).toBe('/help');
     });
   });

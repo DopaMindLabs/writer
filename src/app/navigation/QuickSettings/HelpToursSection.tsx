@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TOUR_IDS, TOURS, type TourId } from '@/tours/tours';
-import { useTour } from '@/tours/useTour';
-import { getCompleted } from '@/tours/storage';
+import { getCompleted, TOUR_IDS, TOURS, type TourId, useTour } from '@/features/onboarding';
 import { MenuItem } from '@dopamindlabs/writer-ui/MenuItem';
 import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
 import { PopoverClose } from '@dopamindlabs/writer-ui/popover';

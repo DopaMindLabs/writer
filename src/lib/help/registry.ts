@@ -1,4 +1,4 @@
-import type { TourId } from '@/tours/tours';
+import type { TourId } from '@/features/onboarding';
 
 export const FEATURE_AREAS = [
   'getting-started',

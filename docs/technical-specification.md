@@ -1087,7 +1087,7 @@ Four themes: `light`, `dark`, `hc-light`, `hc-dark`. Applied via `data-theme` on
 - **Quick settings surface:** The popover's controls live in the rail's Quick Settings popover, reached from the rail's **⋮** button — on mobile the rail travels inside the nav drawer, so the popover opens from there. Order: **Writing** (the focus and floating-toolbar toggles, reading as one group with no hairline between them), a **Settings** group holding the **universal settings** and **account** links, **Appearance** (theme and reading width), the guided-tour list, and the **help** link — styled like the other links — directly above the **More** group. There is no footer. Keyboard-shortcut hints (focus `mod+\`, help `mod+?`, universal settings `mod+,`) are rendered via `Kbd` so the modifier matches the running platform (⌘ on Apple, Ctrl elsewhere), and are hidden on any coarse pointer. The popover caps its height to the available viewport space and scrolls internally, so the links at its bottom stay reachable in a short window.
 - **Persistence:** Completed tour IDs are stored in `localStorage` under `lipsum-tours`. A `resetAll` utility clears them.
 
-*Covered by:* `tours/HelpMenu.test.tsx`, `tours/storage.test.ts`, `tours/useTour.test.ts`, `tours/useAutoTour.test.ts`, `app/navigation/QuickSettings/QuickSettingsPopover.test.tsx`.
+*Covered by:* `features/onboarding/components/HelpMenu.test.tsx`, `features/onboarding/tours/storage.test.ts`, `features/onboarding/hooks/useTour.test.ts`, `features/onboarding/hooks/useAutoTour.test.ts`, `app/navigation/QuickSettings/QuickSettingsPopover.test.tsx`, `e2e/quick-settings.spec.ts`.
 
 ---
 

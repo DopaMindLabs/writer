@@ -41,7 +41,7 @@ export default defineConfig({
             if (/(^|\/)src\/main\.tsx$/.test(path)) return false;
             if (path.includes('src/editor/')) return false;
             if (path.includes('src/shared/testing/')) return false;
-            if (path.includes('src/tours/')) return false;
+            if (path.includes('src/features/onboarding/')) return false;
             if (path.includes('.test.')) return false;
             if (path.includes('__snapshots__')) return false;
             return true;

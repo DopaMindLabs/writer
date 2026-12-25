@@ -1,7 +1,7 @@
 import { renderHook, act } from '@testing-library/react';
 import { useTour } from './useTour';
-import * as driverSetup from './driver-setup';
-import { markCompleted, resetAll } from './storage';
+import * as driverSetup from '@/features/onboarding/tours/driver-setup';
+import { markCompleted, resetAll } from '@/features/onboarding/tours/storage';
 
 describe('useTour', () => {
   beforeEach(() => {

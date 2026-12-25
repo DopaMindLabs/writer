@@ -12,9 +12,9 @@ import {
 } from '@dopamindlabs/writer-ui/dropdown-menu';
 import { routes } from '@/app/routes/routes';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { TOUR_IDS, TOURS, type TourId } from './tours';
-import { useTour } from './useTour';
-import { getCompleted } from './storage';
+import { TOUR_IDS, TOURS, type TourId } from '@/features/onboarding/tours/tours';
+import { useTour } from '@/features/onboarding/hooks/useTour';
+import { getCompleted } from '@/features/onboarding/tours/storage';
 
 export const HelpMenu = () => {
   const { t } = useTranslation('tours');

@@ -1105,7 +1105,7 @@ govern.
 `prefers-reduced-motion` and the `data-motion` preference gate animation. CSS transitions and
 animations are near-instant under reduced motion (`src/app/styles/index.css`), and the guided tours
 (driver.js) disable smooth-scrolling via `tourMotionReduced()` in
-`src/tours/driver-setup.ts` — both honour `reduced`/`full`/OS in the same order.
+`src/features/onboarding/tours/driver-setup.ts` — both honour `reduced`/`full`/OS in the same order.
 
 ### 11.5 Primitives & rules
 

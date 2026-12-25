@@ -77,7 +77,7 @@ boundary.
 - **85% is the hard floor** — if 95% is genuinely unreachable (browser APIs, unsimulatable
   failures), stop and report back to the user before proceeding. State which files fall
   short, the exact percentages, and why.
-- `src/editor/**` and `src/tours/**` are excluded from e2e coverage (covered by unit tests).
+- `src/editor/**` and `src/features/onboarding/**` are excluded from e2e coverage (covered by unit tests).
 
 ## Targeted test commands
 

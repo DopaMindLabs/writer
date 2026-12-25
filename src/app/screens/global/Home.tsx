@@ -13,7 +13,7 @@ import { routes } from '@/app/routes/routes';
 import { APP_VERSION_LABEL } from '@/lib/version';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { useSyncFolder } from '@/hooks/useSyncFolder';
-import { useAutoTour } from '@/tours';
+import { useAutoTour } from '@/features/onboarding';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export const HomeScreen = () => {
