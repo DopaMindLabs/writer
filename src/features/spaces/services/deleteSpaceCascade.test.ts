@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
-import { EMPTY_LEXICAL_JSON } from '@/lib/docs/emptyBody';
-import { docBodyBaselineKey } from '@/lib/docs';
+import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
+import { docBodyBaselineKey } from '@/features/documents/services';
 import { collabSeedKey } from '@/lib/collab/seedKey';
 import { deleteSpaceCascade } from './deleteSpaceCascade';
 import { FIXED_TIME, sampleMetadata } from '@/shared/testing/fixtures/fixtures';

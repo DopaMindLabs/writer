@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import { Editor, type EditorMode } from '@/editor/EditorFacade';
-import { updateDocBody } from '@/lib/docs';
+import { updateDocBody } from '@/features/documents/services';
 import type { Doc } from '@/db/schema';
 import { useUI, type ReadingWidth } from '@/store/ui';
 import { useCollab } from '@/hooks/useCollab';
@@ -14,7 +14,7 @@ import { cn } from '@dopamindlabs/writer-ui/cn';
 import { appLogger } from '@/lib/appLogger';
 import { CloudKeyMismatchError } from '@/lib/cloud/crypto/errors';
 import { keyErrorDocId } from '@/app/bootstrap/e2eFaults';
-import { LockBanner } from '@/shared/components/LockBanner';
+import { LockBanner } from '@/features/documents/components/LockBanner';
 import { CrdtMountErrorBanner } from './CrdtMountErrorBanner';
 
 interface WriteSurfaceProps {

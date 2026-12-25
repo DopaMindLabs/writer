@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import type { WriterNotebook, WriterNotebookAsset, WriterNotebookPage } from '@/db/schema';
-import { useSpace } from '@/hooks/useSpaces';
+import { useSpace } from '@/features/spaces/hooks/useSpaces';
 import { useUI } from '@/store/ui';
 import { WRITER_NOTEBOOK_LIMITS } from '@/features/notebook/adapters';
 import { useNotebookPageImport } from './useNotebookPageImport';

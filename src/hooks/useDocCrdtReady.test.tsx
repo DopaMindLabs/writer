@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { db } from '@/db/db';
 import { sampleMetadata, serializedBody } from '@/shared/testing/fixtures/fixtures';
-import { seedDocCrdt, writeDocBodyBaseline } from '@/lib/docs';
+import { seedDocCrdt, writeDocBodyBaseline } from '@/features/documents/services';
 import { collabStore } from '@/lib/collab/collabStore';
 import { serializeDocSnapshot } from '@/lib/collab/yjs/snapshot';
 import { seedFromLexicalJson } from '@/lib/collab/yjs/seed';

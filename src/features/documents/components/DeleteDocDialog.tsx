@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
-import { deleteDocCascade } from '@/lib/docs';
+import { deleteDocCascade } from '@/features/documents/services';
 import { routes } from '@/app/routes/routes';
 import type { Doc } from '@/db/schema';
 

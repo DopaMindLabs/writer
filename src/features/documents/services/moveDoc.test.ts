@@ -1,7 +1,7 @@
 import { db } from '@/db/db';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { EMPTY_LEXICAL_JSON } from './emptyBody';
-import { moveDoc } from './docRepository';
+import { moveDoc } from '@/features/documents/repositories/docRepository';
 
 const putDoc = (id: string, sectionId: string, order?: number) =>
   db.docs.put({

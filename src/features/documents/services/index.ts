@@ -15,7 +15,7 @@ export {
   updateDocTypography,
   type CreateDocInput,
   type MoveDocInput,
-} from './docRepository';
+} from '@/features/documents/repositories/docRepository';
 export {
   docBodyBaselineKey,
   readDocBodyBaseline,

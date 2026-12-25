@@ -4,11 +4,11 @@ import type { Space } from '@/db/schema';
 const navigate = vi.fn();
 vi.mock('react-router-dom', () => ({ useNavigate: () => navigate }));
 
-vi.mock('@/lib/space/deleteSpaceCascade', () => ({
+vi.mock('@/features/spaces/services/deleteSpaceCascade', () => ({
   deleteSpaceCascade: vi.fn(),
 }));
 
-import { deleteSpaceCascade } from '@/lib/space/deleteSpaceCascade';
+import { deleteSpaceCascade } from '@/features/spaces/services/deleteSpaceCascade';
 import { useDeleteSpace } from './useDeleteSpace';
 
 const space = { id: 's1', name: 'Novel' } as Space;

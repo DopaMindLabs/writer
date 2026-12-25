@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
 import { collabSeedKey } from '@/lib/collab/seedKey';
-import { docBodyBaselineKey } from '@/lib/docs';
+import { docBodyBaselineKey } from '@/features/documents/services';
 
 export const deleteSpaceCascade = async (spaceId: string): Promise<void> => {
   await db.transaction(

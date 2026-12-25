@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '@/db/db';
 import { appLogger } from '@/lib/appLogger';
 import { registerEditorHandle } from '@/lib/collab/editorRegistry';
-import { writeDocBodyBaseline } from '@/lib/docs';
+import { writeDocBodyBaseline } from '@/features/documents/services';
 import {
   addDocWithoutCrdt,
   canon,

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ChevronRight, Pin, RotateCcw } from '@dopamindlabs/writer-ui/icons';
 import { useUI, type InspectorSection } from '@/store/ui';
 import { useRevisions } from '@/hooks/useRevisions';
-import { useDocument, useSections } from '@/hooks/useDocuments';
+import { useDocument, useSections } from '@/features/documents/hooks/useDocuments';
 import {
   useEffectiveInspectorConfig,
   useGlobalInspectorConfig,
@@ -11,7 +11,7 @@ import {
 import { db } from '@/db/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import type { Doc, Revision } from '@/db/schema';
-import { updateDocMeta } from '@/lib/docs';
+import { updateDocMeta } from '@/features/documents/services';
 import {
   countCharacters,
   countWords,

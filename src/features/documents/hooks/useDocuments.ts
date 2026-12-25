@@ -3,7 +3,7 @@ import type { Doc, Section } from '@/db/schema';
 import {
   useEncryptedLiveQuery,
   useKeyedEncryptedLiveQuery,
-} from './useEncryptedLiveQuery';
+} from '@/hooks/useEncryptedLiveQuery';
 
 export const useSections = (
   spaceId: string | null | undefined,

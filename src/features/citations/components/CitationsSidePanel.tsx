@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Maximize2, X } from '@dopamindlabs/writer-ui/icons';
 import { useNavigate } from 'react-router-dom';
 import { useUI } from '@/store/ui';
-import { useSpace } from '@/hooks/useSpaces';
+import { useSpace } from '@/features/spaces/hooks/useSpaces';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { CitationsPane } from './CitationsPane';
 import { routes } from '@/app/routes/routes';

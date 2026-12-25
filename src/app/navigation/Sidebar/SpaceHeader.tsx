@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
-import { renameSpace } from '@/lib/space/spaceRepository';
+import { renameSpace } from '@/features/spaces/repositories/spaceRepository';
 import type { Space } from '@/db/schema';
 import { SpaceMenu } from './SpaceMenu';
 import { SpaceSubtitle } from './SpaceSubtitle';

@@ -14,8 +14,8 @@ import {
   updateDocBody,
   updateDocMeta,
 } from './docRepository';
-import { readDocBodyBaseline } from './docBodyBaseline';
-import { EMPTY_LEXICAL_JSON } from './emptyBody';
+import { readDocBodyBaseline } from '@/features/documents/services/docBodyBaseline';
+import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
 
 describe('docRepository', () => {
   beforeEach(async () => {

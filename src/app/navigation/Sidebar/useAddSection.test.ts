@@ -4,10 +4,10 @@ import type { KeyboardEvent } from 'react';
 import type { Section } from '@/db/schema';
 
 const { createSectionMock } = vi.hoisted(() => ({
-  createSectionMock: vi.fn<typeof import('@/lib/sections').createSection>(),
+  createSectionMock: vi.fn<typeof import('@/features/sections/services').createSection>(),
 }));
-vi.mock('@/lib/sections', async (orig) => ({
-  ...(await orig<typeof import('@/lib/sections')>()),
+vi.mock('@/features/sections/services', async (orig) => ({
+  ...(await orig<typeof import('@/features/sections/services')>()),
   createSection: createSectionMock,
 }));
 

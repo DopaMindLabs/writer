@@ -20,7 +20,7 @@ import { db } from '@/db/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import { deleteNoteWithCascade } from '@/db/seed';
 import { useUI } from '@/store/ui';
-import { useDocuments } from '@/hooks/useDocuments';
+import { useDocuments } from '@/features/documents/hooks/useDocuments';
 import { useConnectionsForNote } from '@/features/brain-space/hooks/useConnections';
 import { useNoteAttachments } from '@/features/brain-space/hooks/useNoteAttachments';
 import { useEncryptedLiveQuery } from '@/hooks/useEncryptedLiveQuery';

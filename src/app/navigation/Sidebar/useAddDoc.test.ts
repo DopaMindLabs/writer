@@ -5,11 +5,11 @@ import type { Doc, Space } from '@/db/schema';
 
 const { navigateMock, createDocMock } = vi.hoisted(() => ({
   navigateMock: vi.fn(),
-  createDocMock: vi.fn<typeof import('@/lib/docs').createDoc>(),
+  createDocMock: vi.fn<typeof import('@/features/documents/services').createDoc>(),
 }));
 vi.mock('react-router-dom', () => ({ useNavigate: () => navigateMock }));
-vi.mock('@/lib/docs', async (orig) => ({
-  ...(await orig<typeof import('@/lib/docs')>()),
+vi.mock('@/features/documents/services', async (orig) => ({
+  ...(await orig<typeof import('@/features/documents/services')>()),
   createDoc: createDocMock,
 }));
 

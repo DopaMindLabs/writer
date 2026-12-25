@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
-import { setDocStatus } from '@/lib/docs';
+import { setDocStatus } from '@/features/documents/services';
 import type { Doc } from '@/db/schema';
 
 /**

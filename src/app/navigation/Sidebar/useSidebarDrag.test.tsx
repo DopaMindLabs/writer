@@ -9,12 +9,12 @@ const { moveDocMock, reorderSectionMock } = vi.hoisted(() => ({
   moveDocMock: vi.fn(),
   reorderSectionMock: vi.fn(),
 }));
-vi.mock('@/lib/docs', async (orig) => ({
-  ...(await orig<typeof import('@/lib/docs')>()),
+vi.mock('@/features/documents/services', async (orig) => ({
+  ...(await orig<typeof import('@/features/documents/services')>()),
   moveDoc: moveDocMock,
 }));
-vi.mock('@/lib/sections', async (orig) => ({
-  ...(await orig<typeof import('@/lib/sections')>()),
+vi.mock('@/features/sections/services', async (orig) => ({
+  ...(await orig<typeof import('@/features/sections/services')>()),
   reorderSection: reorderSectionMock,
 }));
 

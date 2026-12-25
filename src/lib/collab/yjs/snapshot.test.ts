@@ -6,7 +6,7 @@ import {
   createEditor,
 } from 'lexical';
 import { EDITOR_NODES } from '@/editor/nodes';
-import { EMPTY_LEXICAL_JSON } from '@/lib/docs/emptyBody';
+import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
 import { seedFromLexicalJson } from './seed';
 import { serializeDocSnapshot } from './snapshot';
 

@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useSpace } from '@/hooks/useSpaces';
-import { useSections } from '@/hooks/useDocuments';
+import { useSpace } from '@/features/spaces/hooks/useSpaces';
+import { useSections } from '@/features/documents/hooks/useDocuments';
 import { useNotes } from '@/features/brain-space/hooks/useNotes';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { SidebarProps } from './Sidebar.types';

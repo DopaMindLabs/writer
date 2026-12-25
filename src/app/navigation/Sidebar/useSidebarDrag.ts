@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DragEndEvent } from '@dopamindlabs/writer-ui/dnd';
-import { moveDoc } from '@/lib/docs';
-import { reorderSection } from '@/lib/sections';
+import { moveDoc } from '@/features/documents/services';
+import { reorderSection } from '@/features/sections/services';
 import type { Doc, Section } from '@/db/schema';
 import { resolveSidebarDrop, type SidebarDrop } from './resolveSidebarDrop';
 import {

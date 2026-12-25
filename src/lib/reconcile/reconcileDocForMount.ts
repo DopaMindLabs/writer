@@ -4,7 +4,7 @@ import {
   acceptPulledDocBody,
   readDocBodyBaseline,
   updateDocBody,
-} from '@/lib/docs';
+} from '@/features/documents/services';
 import { createRevision } from '@/lib/revisions';
 import { applyPulledBody } from './applyPulledBody';
 import type {

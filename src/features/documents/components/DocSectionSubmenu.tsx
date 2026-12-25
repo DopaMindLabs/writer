@@ -6,8 +6,8 @@ import {
   DropdownMenuSubTrigger,
 } from '@dopamindlabs/writer-ui/dropdown-menu';
 import { SearchableMenuList } from '@dopamindlabs/writer-ui/SearchableMenuList';
-import { useSections } from '@/hooks/useDocuments';
-import { moveDoc } from '@/lib/docs';
+import { useSections } from '@/features/documents/hooks/useDocuments';
+import { moveDoc } from '@/features/documents/services';
 import type { Doc } from '@/db/schema';
 
 interface DocSectionSubmenuProps {

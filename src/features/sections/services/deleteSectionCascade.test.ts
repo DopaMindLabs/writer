@@ -3,7 +3,7 @@ import dexieCloud from 'dexie-cloud-addon';
 import { db } from '@/db/db';
 import { LoremDB } from '@/db/LoremDB';
 import { collabSeedKey } from '@/lib/collab/seedKey';
-import { docBodyBaselineKey } from '@/lib/docs';
+import { docBodyBaselineKey } from '@/features/documents/services';
 import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
 import {
   deviceKeyProvider,

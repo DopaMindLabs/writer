@@ -1,6 +1,6 @@
 import { collabStore } from '@/lib/collab/collabStore';
 import { getEditorHandle } from '@/lib/collab/editorRegistry';
-import { acceptPulledDocBody, seedDocCrdt } from '@/lib/docs';
+import { acceptPulledDocBody, seedDocCrdt } from '@/features/documents/services';
 import type { Reconcilable, ReconcileResult } from './reconcile.types';
 
 /** Clear the stale CRDT lineage and reseed from the pulled body (unmounted doc). */

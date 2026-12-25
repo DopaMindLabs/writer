@@ -3,7 +3,7 @@ import * as Y from 'yjs';
 import { createHeadlessEditor } from '@lexical/headless';
 import { $getRoot, $createParagraphNode, $createTextNode } from 'lexical';
 import { EDITOR_NODES } from '@/editor/nodes';
-import { EMPTY_LEXICAL_JSON } from '@/lib/docs/emptyBody';
+import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
 import { seedFromLexicalJson } from './seed';
 
 /** Build a serialized Lexical body of plain-text paragraphs via a headless editor. */

@@ -11,8 +11,8 @@ import {
   newEntityMetadata,
   touchedMetadataFields,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
-import { writeDocBodyBaseline } from './docBodyBaseline';
-import { EMPTY_LEXICAL_JSON } from './emptyBody';
+import { writeDocBodyBaseline } from '@/features/documents/services/docBodyBaseline';
+import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
 
 /**
  * The single write path for the `docs` table. Every mutation of a document —

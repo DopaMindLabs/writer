@@ -8,7 +8,7 @@ import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
 import { PdfReaderFocusToggle } from '@/features/pdf-reader/components/reader/PdfReaderFocusToggle';
 import { MediaLibrarySurface } from '@/features/media-library/components/MediaLibrarySurface';
-import { useSpace } from '@/hooks/useSpaces';
+import { useSpace } from '@/features/spaces/hooks/useSpaces';
 import { useUI } from '@/store/ui';
 import { routes } from '@/app/routes/routes';
 

@@ -1,5 +1,5 @@
 import { db } from '@/db/db';
-import { useEncryptedLiveQuery } from './useEncryptedLiveQuery';
+import { useEncryptedLiveQuery } from '@/hooks/useEncryptedLiveQuery';
 
 export const useSpaces = () => {
   return useEncryptedLiveQuery(

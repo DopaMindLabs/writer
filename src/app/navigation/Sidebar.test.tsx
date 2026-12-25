@@ -7,7 +7,7 @@ import {
   within,
 } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
-import { EMPTY_LEXICAL_JSON } from '@/lib/docs/emptyBody';
+import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
 import {
   FIXED_TIME,
   sampleMetadata,

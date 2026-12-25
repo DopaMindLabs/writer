@@ -17,8 +17,8 @@ vi.mock('react-router-dom', async (importOriginal) => {
 const { deleteDocCascadeMock } = vi.hoisted(() => ({
   deleteDocCascadeMock: vi.fn(),
 }));
-vi.mock('@/lib/docs', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/lib/docs')>();
+vi.mock('@/features/documents/services', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/features/documents/services')>();
   return { ...actual, deleteDocCascade: deleteDocCascadeMock };
 });
 

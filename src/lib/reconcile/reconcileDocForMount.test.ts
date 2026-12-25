@@ -4,7 +4,7 @@ import {
   writeDocBodyBaseline,
   readDocBodyBaseline,
   deleteDocBodyBaseline,
-} from '@/lib/docs';
+} from '@/features/documents/services';
 import { registerEditorHandle } from '@/lib/collab/editorRegistry';
 import {
   addDocWithoutCrdt,

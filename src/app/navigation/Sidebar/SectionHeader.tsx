@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { renameSection, isWorkshopLabel, isWorkshopSection } from '@/lib/sections';
+import { renameSection, isWorkshopLabel, isWorkshopSection } from '@/features/sections/services';
 import type { Section } from '@/db/schema';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { DragActivator } from './Sidebar.types';

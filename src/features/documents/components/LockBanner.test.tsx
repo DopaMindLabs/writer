@@ -4,11 +4,11 @@ import { render } from '@/shared/testing/test-utils';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import type { Doc } from '@/db/schema';
 
-vi.mock('@/lib/docs', () => ({
+vi.mock('@/features/documents/services', () => ({
   setDocStatus: vi.fn(async () => {}),
 }));
 
-const { setDocStatus } = await import('@/lib/docs');
+const { setDocStatus } = await import('@/features/documents/services');
 const { LockBanner } = await import('./LockBanner');
 
 const doc: Doc = {

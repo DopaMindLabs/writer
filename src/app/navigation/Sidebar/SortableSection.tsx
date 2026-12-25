@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 import { CSS, useSortable } from '@dopamindlabs/writer-ui/dnd';
-import { isWorkshopSection } from '@/lib/sections';
+import { isWorkshopSection } from '@/features/sections/services';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { SidebarSection } from './SidebarSection';
 

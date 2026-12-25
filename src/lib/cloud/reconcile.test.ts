@@ -12,7 +12,7 @@ import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext
 import { createElement as h, createRef, type RefObject } from 'react';
 import type { SyncState, UserLogin } from 'dexie-cloud-addon';
 import { db } from '@/db/db';
-import { EMPTY_LEXICAL_JSON } from '@/lib/docs';
+import { EMPTY_LEXICAL_JSON } from '@/features/documents/services';
 import { registerEditorHandle } from '@/lib/collab/editorRegistry';
 import { collabStore } from '@/lib/collab/collabStore';
 import { NO_FLUSH, type FlushResult } from '@/lib/collab/flush.types';

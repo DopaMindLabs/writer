@@ -13,7 +13,7 @@ import {
   invalidateCachedRing,
   saveDeviceKeyRing,
 } from '@/lib/cloud/crypto/keyStore';
-import { updateDocBody } from '@/lib/docs/docRepository';
+import { updateDocBody } from '@/features/documents/repositories/docRepository';
 import { sampleDoc, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { createWriterSyncCoordinator } from './createWriterSyncCoordinator';
 import * as livePeerSync from './livePeerSync';

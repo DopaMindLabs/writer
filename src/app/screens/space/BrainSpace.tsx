@@ -9,8 +9,8 @@ import { BrainSpaceCanvas } from '@/features/brain-space/components/BrainSpaceCa
 import { CitationsSidePanel } from '@/features/citations';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
-import { useSpace } from '@/hooks/useSpaces';
-import { useDocuments } from '@/hooks/useDocuments';
+import { useSpace } from '@/features/spaces/hooks/useSpaces';
+import { useDocuments } from '@/features/documents/hooks/useDocuments';
 import { useNotes } from '@/features/brain-space/hooks/useNotes';
 import { useUI } from '@/store/ui';
 import { useAutoTour } from '@/features/onboarding';

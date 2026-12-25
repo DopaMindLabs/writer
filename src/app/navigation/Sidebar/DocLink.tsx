@@ -1,7 +1,7 @@
-import { renameDoc } from '@/lib/docs';
+import { renameDoc } from '@/features/documents/services';
 import type { Doc } from '@/db/schema';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { DocRowMenu } from '@/components/chrome/DocRowMenu';
+import { DocRowMenu } from '@/features/documents/components/DocRowMenu';
 import { DocLinkBody } from './DocLinkBody';
 import { useInlineRename } from './useInlineRename';
 

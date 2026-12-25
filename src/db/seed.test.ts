@@ -6,7 +6,7 @@ import {
 } from './seed';
 import { NoteKind, NoteState } from './schema';
 import { TemplateStage, type Template } from '@/features/templates/data';
-import { EMPTY_LEXICAL_JSON } from '@/lib/docs';
+import { EMPTY_LEXICAL_JSON } from '@/features/documents/services';
 import { FIXED_TIME, sampleMetadata, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { isParseableBody } from '@/lib/revisions';
 
