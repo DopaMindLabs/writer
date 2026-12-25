@@ -7,7 +7,7 @@ import { useCollab } from '@/core/collaboration/hooks/useCollab';
 import { useDocCrdtReady } from '@/core/collaboration/hooks/useDocCrdtReady';
 import { useDocReloadNonce } from '@/core/collaboration/hooks/useDocReloadNonce';
 import { useEffectiveInspectorConfig } from '@/features/document-inspector/hooks/useDocInspectorConfig';
-import { useEffectiveEditorTypography } from '@/hooks/useEffectiveEditorTypography';
+import { useEffectiveEditorTypography } from '@/features/writing/hooks/useEffectiveEditorTypography';
 import { useMountBaselineRevision } from '@/features/revisions/hooks/useMountBaselineRevision';
 import { captureAutoRevision } from '@/features/revisions/services';
 import { cn } from '@dopamindlabs/writer-ui/cn';

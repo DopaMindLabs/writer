@@ -11,7 +11,7 @@ import { SpaceRail } from '@/app/navigation/SpaceRail';
 import { Sidebar } from '@/app/navigation/Sidebar';
 import { FocusRail } from '@/app/navigation/FocusRail';
 import { Topbar } from '@/app/navigation/Topbar';
-import { WriteSurface } from '@/components/surfaces/WriteSurface';
+import { WriteSurface } from '@/features/writing/components/WriteSurface';
 import { CitationsSidePanel } from '@/features/citations';
 import { DocInspector } from '@/features/document-inspector/components/DocInspector';
 import { DocInspectorIcons } from '@/features/document-inspector/components/DocInspectorIcons';

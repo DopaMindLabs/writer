@@ -2,17 +2,15 @@ import { Navigate, useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { FocusRail } from '@/app/navigation/FocusRail';
 import { Topbar } from '@/app/navigation/Topbar';
-import { WriteSurface } from '@/components/surfaces/WriteSurface';
+import { WriteSurface } from '@/features/writing/components/WriteSurface';
+import { ReadInspector } from '@/features/reading';
 import { CitationsSidePanel } from '@/features/citations';
-import { DocInspector } from '@/features/document-inspector/components/DocInspector';
-import { DocInspectorIcons } from '@/features/document-inspector/components/DocInspectorIcons';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
 import { useSpace } from '@/features/spaces/hooks/useSpaces';
 import { useDocument } from '@/features/documents/hooks/useDocuments';
-import { useUI, type InspectorMode } from '@/core/state/ui';
+import { useUI } from '@/core/state/ui';
 import { isLockedStatus } from '@/features/document-inspector/utils/status';
-import type { Doc } from '@/core/database/schema';
 import { routes } from '@/app/routes/routes';
 
 export const ReadScreen = () => {
@@ -66,21 +64,5 @@ export const ReadScreen = () => {
         <MobileMoreSheet spaceId={spaceId} docId={docId} />
       </div>
     </div>
-  );
-};
-
-const ReadInspector = ({
-  doc,
-  inspectorMode,
-  citationsDrawerOpen,
-}: {
-  doc: Doc | undefined;
-  inspectorMode: InspectorMode;
-  citationsDrawerOpen: boolean;
-}) => {
-  if (!doc || citationsDrawerOpen || inspectorMode === 'none') return null;
-  if (inspectorMode === 'icons') return <DocInspectorIcons hideHistory />;
-  return (
-    <DocInspector docName={doc.name} docId={doc.id} hideHistory readOnly />
   );
 };

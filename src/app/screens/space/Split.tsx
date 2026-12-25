@@ -22,7 +22,7 @@ import { FocusRail } from '@/app/navigation/FocusRail';
 import { Topbar } from '@/app/navigation/Topbar';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
-import { WriteSurface } from '@/components/surfaces/WriteSurface';
+import { WriteSurface } from '@/features/writing/components/WriteSurface';
 import { BrainSpaceCanvas } from '@/features/brain-space/components/BrainSpaceCanvas';
 import { CitationsPane, CitationsSidePanel } from '@/features/citations';
 import { useSpace } from '@/features/spaces/hooks/useSpaces';
@@ -46,7 +46,7 @@ const MediaLibrarySurface = lazy(() =>
 );
 
 const SplitMediaPane = lazy(() =>
-  import('@/screens/space/SplitMediaPane').then((m) => ({ default: m.SplitMediaPane })),
+  import('@/features/split-view/components/SplitMediaPane').then((m) => ({ default: m.SplitMediaPane })),
 );
 
 const BRAIN_SPACE_PANE = 'dump';
