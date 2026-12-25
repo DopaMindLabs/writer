@@ -6,9 +6,12 @@ import type {
   NotebookAsset,
   NotebookAssetInput,
   NotebookPage,
+  InkPage,
+  PhotoPage,
   PageRotation,
 } from './notebook.types';
 import type { NotebookClock, NotebookIdSource, NotebookStore } from './notebookStore';
+import { checkFolder } from './folders';
 import { movePage, sortPages } from './pageOrder';
 import { SAFE_VECTOR_DOCUMENT_MIME } from './safeVectorSerialisation';
 
@@ -24,7 +27,8 @@ export interface NotebookSdk {
   listPages(notebookId: string): Promise<readonly NotebookPage[]>;
   createNotebook(title: string): Promise<Notebook>;
   renameNotebook(id: string, title: string): Promise<Notebook>;
-  addPage(input: AddPageInput): Promise<NotebookPage>;
+  addPage(input: AddPageInput): Promise<PhotoPage>;
+  addPaperPage(notebookId: string, folderId?: string): Promise<InkPage>;
   attachVector(input: AttachVectorInput): Promise<NotebookPage>;
   rotatePage(pageId: string, rotation: PageRotation): Promise<NotebookPage>;
   movePage(pageId: string, destination: number): Promise<readonly NotebookPage[]>;
@@ -122,6 +126,19 @@ const createNotebookSdkInternal = (options: NotebookSdkOptions, limits: Notebook
     await options.store.updateNotebook(notebook);
     return notebook;
   },
+  addPaperPage: async (notebookId, folderId) => {
+    checkFolder(await requireNotebook(options.store, notebookId), folderId);
+    const pages = await options.store.listPages(notebookId);
+    if (pages.length >= limits.maxPagesPerNotebook) throw new RangeError('Notebook page limit reached');
+    const now = options.clock.now();
+    const page: InkPage = {
+      id: options.ids.next(), notebookId, order: pages.length, kind: 'ink',
+      ...(folderId ? { folderId } : {}),
+      guide: 'off', createdAt: now, updatedAt: now,
+    };
+    await options.store.insertPageBundle(page, []);
+    return page;
+  },
   addPage: async (input) => addPage(options, limits, input),
   attachVector: async (input) => attachVector(options, limits, input),
   rotatePage: async (pageId, rotation) => rotatePage(options, pageId, rotation),
@@ -134,8 +151,8 @@ const addPage = async (
   options: NotebookSdkOptions,
   limits: NotebookLimits,
   input: AddPageInput,
-): Promise<NotebookPage> => {
-  await requireNotebook(options.store, input.notebookId);
+): Promise<PhotoPage> => {
+  checkFolder(await requireNotebook(options.store, input.notebookId), input.folderId);
   const existing = await options.store.listPages(input.notebookId);
   if (existing.length >= limits.maxPagesPerNotebook) throw new RangeError('Notebook page limit reached');
   assertDimensions(input, limits);
@@ -147,6 +164,7 @@ const addPage = async (
   const thumbnailId = options.ids.next();
   const page: NotebookPage = {
     id: pageId, notebookId: input.notebookId, order: existing.length,
+    ...(input.folderId ? { folderId: input.folderId } : {}),
     sourceAssetId: sourceId, thumbnailAssetId: thumbnailId, width: input.width,
     height: input.height, rotation: 0, createdAt: now, updatedAt: now,
   };
@@ -162,6 +180,7 @@ const attachVector = async (
   input: AttachVectorInput,
 ): Promise<NotebookPage> => {
   const current = await requirePage(options.store, input.pageId);
+  if (current.kind === 'ink') throw new TypeError('An ink page cannot take a photo vector');
   assertAsset(input.vector, limits.maxVectorBytes, 'vector');
   const now = options.clock.now();
   const assetId = current.vectorAssetId ?? options.ids.next();
@@ -177,6 +196,7 @@ const rotatePage = async (
   rotation: PageRotation,
 ): Promise<NotebookPage> => {
   const current = await requirePage(options.store, pageId);
+  if (current.kind === 'ink') throw new TypeError('An ink page cannot rotate');
   return options.store.setPageRotation({
     id: current.id, notebookId: current.notebookId, rotation, updatedAt: options.clock.now(),
   });

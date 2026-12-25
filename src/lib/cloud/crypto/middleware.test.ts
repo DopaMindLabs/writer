@@ -1002,3 +1002,18 @@ describe('the resolver receives the full scope-key context', () => {
     }
   });
 });
+
+it('seals folders and page membership and restores them on read', async () => {
+  const folders = [{ id: 'private-folder', title: 'Private lectures' }];
+  const scope = { accessScopeId: 's1', spaceId: 's1', updatedAt: 1 };
+  await table('writerNotebooks').put({ ...scope, id: 'book', folders });
+  await table('writerNotebookPages').put({ ...scope, id: 'page', notebookId: 'book', folderId: folders[0].id });
+  for (const [name, id] of [['writerNotebooks', 'book'], ['writerNotebookPages', 'page']]) {
+    const raw = await readRaw(name, id);
+    expect(raw?.[CIPHER_FIELD]).toBeDefined();
+    expect(JSON.stringify(raw)).not.toContain('private-folder');
+    expect(JSON.stringify(raw)).not.toContain('Private lectures');
+  }
+  expect(await table('writerNotebooks').get('book')).toMatchObject({ folders });
+  expect(await table('writerNotebookPages').get('page')).toMatchObject({ folderId: folders[0].id });
+});

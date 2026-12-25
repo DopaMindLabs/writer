@@ -99,6 +99,21 @@ External packages     (dexie, yjs, lexical, zustand, …)
 - `packages/writer-notebook` is the reusable Notebook domain/browser package. It does not import
   Writer, React, Dexie, Lexical, Yjs or `writer-sync`; `src/lib/writerNotebookIntegration/` is the
   host composition boundary that adds space scope, Dexie transactions and replication metadata.
+- [`@dopamindlabs/writer-paper`](https://github.com/DopaMindLabs/writer-paper) is pinned to a Git commit in package.json.
+  It owns the handwriting surface, input, history, portable document
+  and image rendering. Writer mounts one controller per selected page in the notebook or split
+  pane. Only the host knows about Writer colour tokens, routes, files and persistence.
+  `inkStore.ts` checks ownership inside the transaction and stores each changed stroke as a
+  separate notebook asset. The page and stroke IDs determine the asset ID. Restoring a stroke
+  reuses that ID and creates a fresh mutation. A copied page gets new asset IDs.
+  `notebookAssets.ts` reads notebook, asset and mutation IDs from a compound index inside
+  the transaction. It retains sizes in memory and loads changed rows for the storage check.
+  The open view discards decoded assets when the device key changes.
+  `inkQueue.ts` orders completed gestures and retains failed writes.
+  The device keeps the viewport locally. Ink follows the existing notebook sync and backup path.
+  The optional [Paper drawing API](https://github.com/DopaMindLabs/writer-paper/blob/3e7b3661350d644a020ea109d46929ed5d032b92/README.md#drawing-api) exposes a separate
+  version 2 model for layered artwork and flipbooks. Notebook assets and the sync queue
+  continue to use version 1. The drawing renderer loads PDF and PSD encoders on demand.
 - Notebook vector assets cross the rendering boundary only as the validated safe-vector data
   model. Application code constructs its own SVG elements; stored/uploaded SVG markup is never a
   renderable persistence format.
@@ -211,7 +226,7 @@ Lossless CRDT-level merge across devices is a recorded open decision for a futur
 | `noteAttachments` | `id` | Note image blobs | Yes | Yes |
 | `writerNotebooks` | `id` | Space-scoped notebook metadata | Yes | Yes |
 | `writerNotebookPages` | `id` | Ordered notebook pages | Yes | Yes |
-| `writerNotebookAssets` | `id` | Prepared source, thumbnail and safe-vector blobs | Yes | Yes |
+| `writerNotebookAssets` | `id` | Prepared source, thumbnail, safe-vector and individual ink stroke blobs | Yes | Yes |
 | `annotations` | `id` | Inline annotations | Yes | Yes |
 | `citations` | `id` | BibTeX references | Yes | Yes |
 | `connections` | `id` | Note–note edges | Yes | Yes |

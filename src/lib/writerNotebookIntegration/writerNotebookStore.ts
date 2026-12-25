@@ -1,3 +1,4 @@
+import { checkFolder } from 'writer-notebook/core';
 import type { LoremDB } from '@/db/LoremDB';
 import { db } from '@/db/db';
 import type {
@@ -18,19 +19,26 @@ import type {
   PagePosition,
   PageRotationChange,
 } from 'writer-notebook/core';
+import { defaultNotebook } from './defaultNotebook';
 import { WRITER_NOTEBOOK_LIMITS } from './writerNotebookLimits';
 
 const toNotebook = (row: WriterNotebook): Notebook => ({
   id: row.id,
   title: row.title,
+  ...(row.folders ? { folders: row.folders } : {}),
   createdAt: row.createdAt,
   updatedAt: row.updatedAt,
 });
 
-const toPage = (row: WriterNotebookPage): NotebookPage => ({
+const toPage = (row: WriterNotebookPage): NotebookPage => row.kind === 'ink' ? {
+  id: row.id, notebookId: row.notebookId, order: row.order, kind: 'ink', guide: row.guide,
+  ...(row.folderId ? { folderId: row.folderId } : {}),
+  createdAt: row.createdAt, updatedAt: row.updatedAt,
+} : ({
   id: row.id,
   notebookId: row.notebookId,
   order: row.order,
+  ...(row.folderId ? { folderId: row.folderId } : {}),
   sourceAssetId: row.sourceAssetId,
   thumbnailAssetId: row.thumbnailAssetId,
   ...(row.vectorAssetId ? { vectorAssetId: row.vectorAssetId } : {}),
@@ -47,6 +55,7 @@ const toAsset = (row: WriterNotebookAsset): NotebookAsset => ({
   notebookId: row.notebookId,
   pageId: row.pageId,
   kind: row.kind,
+  ...(row.strokeId ? { strokeId: row.strokeId } : {}),
   mime: row.mime,
   size: row.size,
   blob: row.blob,
@@ -138,11 +147,12 @@ const updateNotebook = async (
   value: Notebook,
 ): Promise<void> => {
   const principal = await currentPrincipal();
-  const current = await requireNotebookRow(database, spaceId, value.id);
-  await database.writerNotebooks.put({
-    ...current,
-    ...value,
-    ...touchedEntityMetadata(current, principal),
+  await database.transaction('rw', database.writerNotebooks, async () => {
+    const current = await requireNotebookRow(database, spaceId, value.id);
+    await database.writerNotebooks.put({
+      ...current, title: value.title, updatedAt: Math.max(current.updatedAt, value.updatedAt),
+      ...touchedEntityMetadata(current, principal),
+    });
   });
 };
 
@@ -158,13 +168,13 @@ const insertPageBundle = async (
   const tables = [database.writerNotebooks, database.writerNotebookPages, database.writerNotebookAssets];
   await database.transaction('rw', tables, async () => {
     // Another tab can use the remaining capacity while this tab prepares its photos.
-    await requireNotebookRow(database, spaceId, page.notebookId);
+    checkFolder(await requireNotebookRow(database, spaceId, page.notebookId), page.folderId);
     const count = await database.writerNotebookPages.where('notebookId').equals(page.notebookId).count();
     if (count >= WRITER_NOTEBOOK_LIMITS.maxPagesPerNotebook) {
       throw new RangeError('Notebook page limit reached');
     }
     await assertAggregateBytes(database, page.notebookId, incomingBytes);
-    await database.writerNotebookPages.add({ ...page, spaceId, ...newEntityMetadata(spaceId, principal) });
+    await database.writerNotebookPages.add({ ...page, order: count, spaceId, ...newEntityMetadata(spaceId, principal) });
     await database.writerNotebookAssets.bulkAdd(
       assets.map((asset) => ({ ...asset, spaceId, ...newEntityMetadata(spaceId, principal) })),
     );
@@ -181,6 +191,7 @@ const attachVector = async (
   const principal = await currentPrincipal();
   await database.transaction('rw', [database.writerNotebookPages, database.writerNotebookAssets], async () => {
     const currentPage = await requirePageRow(database, spaceId, page);
+    if (currentPage.kind === 'ink') throw new TypeError('Cannot attach a vector to ink');
     const currentAsset = await database.writerNotebookAssets.get(asset.id);
     if (currentAsset && currentAsset.spaceId !== spaceId) throw new Error(`Unknown asset: ${asset.id}`);
     await assertAggregateBytes(database, page.notebookId, asset.size, currentAsset?.id);
@@ -210,6 +221,7 @@ const setPageRotation = async (
   const principal = await currentPrincipal();
   return database.transaction('rw', database.writerNotebookPages, async () => {
     const current = await requirePageRow(database, spaceId, change);
+    if (current.kind === 'ink') throw new TypeError('Cannot rotate ink');
     if (current.rotation === change.rotation) return toPage(current);
     const page = {
       ...current,
@@ -272,7 +284,9 @@ const deleteNotebookTree = async (
   database: LoremDB,
   notebookId: string,
 ): Promise<void> => {
-  await database.transaction('rw', [database.writerNotebooks, database.writerNotebookPages, database.writerNotebookAssets], async () => {
+  const principal = await currentPrincipal();
+  const tables = [database.spaces, database.writerNotebooks, database.writerNotebookPages, database.writerNotebookAssets];
+  await database.transaction('rw', tables, async () => {
     await requireNotebookRow(database, spaceId, notebookId);
     const pages = await database.writerNotebookPages.where('notebookId').equals(notebookId).toArray();
     const assets = await database.writerNotebookAssets.where('notebookId').equals(notebookId).toArray();
@@ -281,6 +295,10 @@ const deleteNotebookTree = async (
     if (assetIds.length > 0) await database.writerNotebookAssets.bulkDelete(assetIds);
     if (pageIds.length > 0) await database.writerNotebookPages.bulkDelete(pageIds);
     await database.writerNotebooks.delete(notebookId);
+    const remaining = await database.writerNotebooks.where('spaceId').equals(spaceId).count();
+    if (!remaining && await database.spaces.get(spaceId)) {
+      await database.writerNotebooks.add(defaultNotebook(spaceId, principal));
+    }
   });
 };
 

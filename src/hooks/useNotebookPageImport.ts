@@ -11,7 +11,7 @@ const PAGE_IMAGE_LIMITS = {
   maxImageDimension: WRITER_NOTEBOOK_LIMITS.maxImageDimension,
 };
 
-export const useNotebookPageImport = (spaceId: string, notebookId: string) => {
+export const useNotebookPageImport = (spaceId: string, notebookId: string, folderId?: string) => {
   const { t } = useTranslation('screens');
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +26,7 @@ export const useNotebookPageImport = (spaceId: string, notebookId: string) => {
     for (const file of files) {
       const processed = await processPageImage(file, { limits: PAGE_IMAGE_LIMITS });
       await sdk.addPage({
-        notebookId,
+        notebookId, folderId,
         source: { mime: processed.source.mime, blob: processed.source.blob },
         thumbnail: { mime: processed.thumbnail.mime, blob: processed.thumbnail.blob },
         width: processed.source.width,

@@ -92,3 +92,23 @@ it('leaves navigation and storage alone with no selected page', async () => {
   expect(selectPage).not.toHaveBeenCalled();
   expect(await db.writerNotebookPages.get('p1')).toEqual(pages[0]);
 });
+
+it('moves to a neighbour in the same folder across interleaved pages', async () => {
+  const a = { ...page('p1', 0), folderId: 'logic' };
+  const b = { ...page('p4', 3), folderId: 'logic' };
+  const allPages = [a, page('p2', 1), page('p3', 2), b];
+  await seed(allPages);
+  await db.writerNotebooks.update('nb1', { folders: [{ id: 'logic', title: 'Logic' }] });
+  const selectPage = vi.fn();
+  const { result } = renderHook(() => useNotebookPageActions({
+    spaceId: 's1', allPages, pages: [a, b], selected: a, selectPage,
+  }));
+  act(() => { result.current.next(); });
+  expect(selectPage).toHaveBeenCalledWith(b.id);
+  act(() => { result.current.moveLater(); });
+  await waitFor(async () => { expect((await db.writerNotebookPages.get('p1'))?.order).toBe(3); });
+  const rows = await db.writerNotebookPages.toArray();
+  const order = rows.sort((left, right) => left.order - right.order);
+  expect(order.filter((row) => row.folderId).map((row) => row.id)).toEqual(['p4', 'p1']);
+  expect(order.filter((row) => !row.folderId).map((row) => row.id)).toEqual(['p2', 'p3']);
+});

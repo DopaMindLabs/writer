@@ -1,3 +1,6 @@
+import { serializeDocument } from '@dopamindlabs/writer-paper/core';
+import { exportSVG } from '@dopamindlabs/writer-paper/export';
+import { readInk } from '@/lib/writerNotebookIntegration/inkDocument';
 import JSZip from 'jszip';
 import { db } from '@/db/db';
 import { invariant } from '@/lib/invariant';
@@ -318,7 +321,7 @@ const MIME_EXT: Record<string, string> = {
 };
 
 const notebookAssetExtension = (asset: WriterNotebookAsset): string =>
-  asset.kind === 'vector' ? 'json' : (MIME_EXT[asset.mime] ?? 'img');
+  asset.kind === 'vector' || asset.kind === 'ink' ? 'json' : (MIME_EXT[asset.mime] ?? 'img');
 
 export const notebookAssetArchivePath = (asset: WriterNotebookAsset): string =>
   `assets/notebooks/${asset.notebookId}/${asset.pageId}/${asset.id}.${notebookAssetExtension(asset)}`;
@@ -350,6 +353,15 @@ const writeNotebookProjection = (zip: JSZip, snapshot: SpaceSnapshot): void => {
       .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
     const lines = [`# ${notebook.title}`, ''];
     pages.forEach((page, index) => {
+      if (page.kind === 'ink') {
+        const name = `page-${String(index + 1).padStart(3, '0')}`;
+        const drawing = readInk(page, snapshot.writerNotebookAssets);
+        zip.file(`notebooks/${folder}/${name}.json`, drawing.then(serializeDocument));
+        zip.file(`notebooks/${folder}/${name}.svg`, drawing.then(async (doc) =>
+          (await exportSVG(doc, { background: 'white' })).text()));
+        lines.push(`${String(index + 1)}. [Page ${String(index + 1)}](${name}.svg) · [Ink](${name}.json)`);
+        return;
+      }
       const source = assets.get(page.sourceAssetId);
       invariant(source?.kind === 'source', `page ${page.id} has no source asset`);
       const filename = `page-${String(index + 1).padStart(3, '0')}.${notebookAssetExtension(source)}`;

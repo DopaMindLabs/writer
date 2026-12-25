@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { sampleWriterNotebook } from '@/test/fixtures';
 import { WorkshopLinks } from './WorkshopLinks';
 
 const meta = {
@@ -6,6 +7,7 @@ const meta = {
   title: 'Navigation/WorkshopLinks',
   component: WorkshopLinks,
   parameters: { layout: 'fullscreen' },
+  args: { notebooks: [{ notebook: { ...sampleWriterNotebook, title: 'Notebook' }, pageCount: 0 }] },
   decorators: [
     (Story) => (
       <div className="w-56 border-r border-rule bg-paper-2 py-2">
@@ -42,5 +44,16 @@ export const LibraryActive: Story = {
     onBrainSpace: false,
     onMediaLibrary: true,
     notesCount: 0,
+  },
+};
+
+export const EmptySpace: Story = {
+  args: { ...Default.args, notebooks: [] },
+};
+
+export const OpenNotebook: Story = {
+  args: {
+    ...Default.args, activeNotebookId: sampleWriterNotebook.id,
+    notebooks: [{ notebook: sampleWriterNotebook, pageCount: 3 }],
   },
 };

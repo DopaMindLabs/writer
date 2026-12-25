@@ -19,17 +19,10 @@
   --hl-green: #d6ebcf;
   --hl-ash: #e0cff0;
 
-  --presence-1: #a85c44;
-  --presence-2: #566a8c;
-  --presence-3: #5f7347;
-  --presence-4: #855074;
-  --presence-5: #8a6a34;
-
-  --presence-1: #a85c44;
-  --presence-2: #566a8c;
-  --presence-3: #5f7347;
-  --presence-4: #855074;
-  --presence-5: #8a6a34;
+  --pen-1: #a85c44;
+  --pen-2: #566a8c;
+  --pen-3: #5f7347;
+  --pen-4: #855074;
 
   --presence-1: #a85c44;
   --presence-2: #566a8c;
@@ -71,6 +64,11 @@
 }
 
 [data-theme='dark'] {
+  --hl-yellow: #4a4318;
+  --hl-pink: #4d2a34;
+  --hl-blue: #1d3449;
+  --hl-green: #23381e;
+  --hl-ash: #3b2d4b;
   --paper: #111111;
   --paper-2: #1a1a1a;
   --ink: #f5f5f5;
@@ -92,6 +90,11 @@
 
   --info: #8ab6e6;
   --info-bg: #16222f;
+
+  --pen-1: #d59680;
+  --pen-2: #93a6c6;
+  --pen-3: #9fb283;
+  --pen-4: #c294b0;
 
   --presence-1: #d59680;
   --presence-2: #93a6c6;
@@ -125,17 +128,10 @@
   --hl-green: #009e73;
   --hl-ash: #b39ddb;
 
-  --presence-1: #8f3f28;
-  --presence-2: #33507f;
-  --presence-3: #3a5a24;
-  --presence-4: #743c60;
-  --presence-5: #6e5320;
-
-  --presence-1: #8f3f28;
-  --presence-2: #33507f;
-  --presence-3: #3a5a24;
-  --presence-4: #743c60;
-  --presence-5: #6e5320;
+  --pen-1: #8f3f28;
+  --pen-2: #33507f;
+  --pen-3: #3a5a24;
+  --pen-4: #743c60;
 
   --presence-1: #8f3f28;
   --presence-2: #33507f;
@@ -173,17 +169,10 @@
   --hl-green: #009e73;
   --hl-ash: #9575cd;
 
-  --presence-1: #ff9c7a;
-  --presence-2: #7ab0ff;
-  --presence-3: #86d46a;
-  --presence-4: #e59ccb;
-  --presence-5: #e0b95a;
-
-  --presence-1: #ff9c7a;
-  --presence-2: #7ab0ff;
-  --presence-3: #86d46a;
-  --presence-4: #e59ccb;
-  --presence-5: #e0b95a;
+  --pen-1: #ff9c7a;
+  --pen-2: #7ab0ff;
+  --pen-3: #86d46a;
+  --pen-4: #e59ccb;
 
   --presence-1: #ff9c7a;
   --presence-2: #7ab0ff;
@@ -355,4 +344,103 @@ body {
 .driver-active-element [class*='opacity-0'],
 .driver-active-element[class*='opacity-0'] {
   opacity: 1 !important;
+}
+
+/* In high contrast, rule-s is a strong line colour. Keep the text on paper. */
+[data-theme^='hc-'] .disclosure-row:is(:hover, :focus-within, :has([data-state='open'])) {
+  background-color: var(--paper);
+  box-shadow: inset 2px 0 var(--ink);
+}
+
+/* Nested rows keep all actions in the tab order. On touch they stay visible. */
+.disclosure-count {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .disclosure-row:not(:hover, :focus-within, :has([data-state='open'])) {
+    .disclosure-actions { opacity: 0; }
+    .disclosure-count { display: inline; }
+  }
+}
+
+.notebook-actions {
+  padding: 6px 0;
+  max-height: min(85dvh, var(--radix-dropdown-menu-content-available-height));
+  overflow-y: auto;
+
+  [role='menuitem'] {
+    padding: 7px 14px 7px 38px;
+    font-size: 13px;
+    line-height: 17px;
+    color: var(--ink-2);
+
+    &:focus { color: var(--ink); }
+    &:has(> svg:first-child) { padding-left: 14px; gap: 12px; }
+  }
+
+  [role='separator'] { margin: 6px 0; }
+}
+
+/* The new light status palette applies to paper feedback. Keep the existing
+   dark and high-contrast roles until their three-step palettes are defined. */
+:root:not([data-theme='dark'], [data-theme^='hc-']) {
+  --paper-success-base: #1b9a52;
+  --paper-success-deep: #17695a;
+  --paper-warning-tint: #ffebd6;
+  --paper-warning-deep: #e65c00;
+  --paper-error-tint: #fbebe7;
+  --paper-error-base: #e8341a;
+  --paper-error-deep: #a11808;
+}
+
+:is([data-theme='dark'], [data-theme^='hc-']) {
+  --paper-success-base: var(--success);
+  --paper-success-deep: var(--success);
+  --paper-warning-tint: var(--warning-bg);
+  --paper-warning-deep: var(--warning);
+  --paper-error-tint: var(--danger-bg);
+  --paper-error-base: var(--danger);
+  --paper-error-deep: var(--ink);
+}
+
+.paper-saved {
+  color: var(--paper-success-deep);
+
+  svg { color: var(--paper-success-base); }
+}
+
+.paper-warning {
+  background: var(--paper-warning-tint);
+  border-left-color: var(--paper-warning-deep);
+  color: var(--paper-warning-deep);
+
+  :is(p, div, button) { color: var(--ink); }
+}
+
+.paper-save-error {
+  border: 1px solid var(--paper-error-tint);
+  border-left: 3px solid var(--paper-error-base);
+  background: var(--paper-error-tint);
+  color: var(--paper-error-base);
+
+  :is(p, div, button) { color: var(--paper-error-deep); }
+}
+
+/* A narrow Split pane can be much smaller than the window. Keep zoom and
+   writing controls apart as the divider moves, including on touch screens. */
+.paper-canvas { container: paper / inline-size; }
+
+@container paper (max-width: 640px) {
+  .paper-tools:has(~ .paper-zoom) { left: 16px; transform: none; }
+}
+
+@container paper (max-width: 478px) {
+  .paper-tools:has(~ .paper-zoom) { left: 50%; transform: translateX(-50%); }
+  .paper-tools ~ .paper-zoom { bottom: 66px; }
+}
+
+@container paper (max-width: 418px) {
+  .paper-tools [role='toolbar'] button { max-width: 10.5cqw; }
+  .paper-tools [role='toolbar'] > [aria-hidden] { margin-inline: 3px; }
 }

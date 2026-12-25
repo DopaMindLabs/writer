@@ -35,7 +35,7 @@ describe('WriterNotebookLink', () => {
       'href',
       '/s/s1/notebooks/n1',
     );
-    expect(screen.getByLabelText('3 pages')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Research notebook 3 pages' })).toBeVisible();
   });
 
   it('renames from the row menu', async () => {

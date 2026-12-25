@@ -1,3 +1,5 @@
+import { useSplitInk } from '@/hooks/useSplitInk';
+import { NotebookInkPage } from '@/components/writer-notebook/ink/NotebookInkPage';
 import {
   Navigate,
   useParams,
@@ -62,7 +64,7 @@ const SPECIAL_PANES = new Set<string>([
 ]);
 
 const isSpecialPane = (withParam: string): boolean =>
-  SPECIAL_PANES.has(withParam) || withParam.startsWith(MEDIA_PANE_PREFIX);
+  SPECIAL_PANES.has(withParam) || withParam.startsWith('notebook:') || withParam.startsWith(MEDIA_PANE_PREFIX);
 
 const MIN_PCT = 25;
 const MAX_PCT = 75;
@@ -143,6 +145,7 @@ const useSetPane = () => {
   return (value: string) => {
     const next = new URLSearchParams(searchParams);
     next.set('with', value);
+    next.delete('page');
     setSearchParams(next, { replace: true });
   };
 };
@@ -161,19 +164,19 @@ const SplitMain = ({
   const { t } = useTranslation('screens');
   const space = useSpace(spaceId);
   const leftDoc = useDocument(docId);
-  const pane = resolveRightPane(withParam);
-  const rightDoc = useDocument(pane.rightIsSpecial ? null : withParam);
+  const { rightIsSpecial, ...pane } = resolveRightPane(withParam);
+  const rightDoc = useDocument(rightIsSpecial ? null : withParam);
   const setPane = useSetPane();
+  const ink = useSplitInk(spaceId);
 
   const onPickRight = (e: ChangeEvent<HTMLSelectElement>) => {
-    setPane(e.target.value);
+    if (!ink.choose(e.target.value)) setPane(e.target.value);
   };
 
   return (
     <div className="flex min-w-0 flex-1 flex-col">
       <Topbar
-        spaceId={spaceId}
-        docId={docId}
+        spaceId={spaceId} docId={docId}
         docName={leftDoc?.name}
         spaceName={space?.name}
         mode="split"
@@ -185,18 +188,18 @@ const SplitMain = ({
         rightHeader={
           <SplitRightHeader
             candidates={candidates}
-            withParam={withParam}
+            prefix={t('split.rightPrefix')}
+            withParam={ink.selected?.value ?? withParam}
+            ink={ink}
             onPickRight={onPickRight}
           />
         }
-        rightContent={
-          <SplitRightContent
+        rightContent={ink.selected && ink.assets ? (
+          <NotebookInkPage key={ink.selected.page.id} page={ink.selected.page} assets={ink.assets} compact toolSlot={ink.slot} />
+        ) : <SplitRightContent
             spaceId={spaceId}
             spaceName={space?.name}
-            rightIsBrainSpace={pane.rightIsBrainSpace}
-            rightIsCitations={pane.rightIsCitations}
-            rightIsLibrary={pane.rightIsLibrary}
-            rightMediaId={pane.rightMediaId}
+            {...pane}
             rightDoc={rightDoc}
             onSetPane={setPane}
           />
@@ -252,17 +255,19 @@ const SplitRails = ({
 );
 
 const SplitRightHeader = ({
-  candidates,
+  candidates, prefix,
   withParam,
-  onPickRight,
+  onPickRight, ink,
 }: {
+  ink: ReturnType<typeof useSplitInk>;
+  prefix: string;
   candidates: Doc[];
   withParam: string | null;
   onPickRight: (e: ChangeEvent<HTMLSelectElement>) => void;
 }) => (
   <>
-    <Eyebrow asChild>
-      <span>RIGHT —</span>
+    <Eyebrow size={12} asChild>
+      <span className="shrink-0">{prefix}</span>
     </Eyebrow>
     <Select
       data-testid="split-right-pane-select"
@@ -270,7 +275,7 @@ const SplitRightHeader = ({
       value={withParam ?? ''}
       onChange={onPickRight}
       aria-label="Right pane document"
-      className="flex-1 truncate font-mono text-[10px] tracking-wider focus-within:underline"
+      className="min-w-0 flex-1 truncate font-sans text-xs tracking-normal focus-within:underline"
       options={[
         ...(candidates.length === 0
           ? [{ value: '', label: '(no other docs)' }]
@@ -279,6 +284,7 @@ const SplitRightHeader = ({
           value: d.id,
           label: d.name,
         })),
+        ...ink.options,
         { value: BRAIN_SPACE_PANE, label: 'Brain space' },
         { value: CITATIONS_PANE, label: 'Citations' },
         { value: LIBRARY_PANE, label: 'Library' },
@@ -288,6 +294,7 @@ const SplitRightHeader = ({
           : []),
       ]}
     />
+    {ink.selected && <div ref={ink.setSlot} className="flex shrink-0 items-center" />}
   </>
 );
 
@@ -605,7 +612,7 @@ const SplitPanes = ({
       >
         <div
           className={cn(
-            eyebrowRecipe(),
+            eyebrowRecipe({ size: 12 }),
             'flex items-center justify-between border-b border-rule px-6 py-1.5',
           )}
         >

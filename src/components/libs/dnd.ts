@@ -5,6 +5,9 @@
  */
 export {
   DndContext,
+  DragOverlay,
+  useDraggable,
+  useDroppable,
   KeyboardSensor,
   MouseSensor,
   PointerSensor,

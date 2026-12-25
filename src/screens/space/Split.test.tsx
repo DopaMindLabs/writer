@@ -215,3 +215,16 @@ describe('SplitScreen', () => {
     });
   });
 });
+
+it('offers only ink pages in this space in the right pane picker', async () => {
+  await seed();
+  const { createWriterNotebookSdk } = await import('@/lib/writerNotebookIntegration');
+  for (const id of ['s1', 's2']) {
+    const sdk = createWriterNotebookSdk(id);
+    const book = await sdk.createNotebook('Notes ' + id);
+    await sdk.addPaperPage(book.id);
+  }
+  renderAt('/s/s1/d/d1/split?with=d2');
+  expect(await screen.findByRole('option', { name: 'Notes s1 · page 1' })).toBeInTheDocument();
+  expect(screen.queryByRole('option', { name: 'Notes s2 · page 1' })).not.toBeInTheDocument();
+});

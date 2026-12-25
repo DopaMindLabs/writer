@@ -7,7 +7,6 @@ import { WorkshopLinks } from '@/components/chrome/WorkshopLinks';
 import { SortableDocList } from './SortableDocList';
 import { MaybeAddInput } from './MaybeAddInput';
 import { SectionEmpty } from './SectionEmpty';
-import { WriterNotebookLink } from './WriterNotebookLink';
 
 interface SidebarSectionProps {
   sec: Section;
@@ -17,7 +16,7 @@ interface SidebarSectionProps {
   onBrainSpace: boolean;
   onMediaLibrary: boolean;
   notesCount: number;
-  notebooks: readonly WriterNotebookSummary[];
+  notebooks: readonly WriterNotebookSummary[] | undefined;
   activeNotebookId: string | null;
   canManage: boolean;
   docHref: (docId: string) => string;
@@ -45,7 +44,7 @@ export const SidebarSection = ({
   dragActivator,
 }: SidebarSectionProps) => {
   const isWorkshop = isWorkshopSection(sec);
-  const showEmpty = docs.length === 0 && add.adding?.sectionId !== sec.id;
+  const showEmpty = !isWorkshop && docs.length === 0 && add.adding?.sectionId !== sec.id;
   const containsActiveDoc = docs.some((d) => d.id === activeDocId);
   return (
     <div data-testid={`sidebar-section-${sec.id}`} className="mb-2">
@@ -64,16 +63,10 @@ export const SidebarSection = ({
           onBrainSpace={onBrainSpace}
           onMediaLibrary={onMediaLibrary}
           notesCount={notesCount}
+          notebooks={notebooks}
+          activeNotebookId={activeNotebookId}
         />
       )}
-      {isWorkshop && notebooks.map(({ notebook, pageCount }) => (
-        <WriterNotebookLink
-          key={notebook.id}
-          notebook={notebook}
-          pageCount={pageCount}
-          active={notebook.id === activeNotebookId}
-        />
-      ))}
       <SortableDocList
         docs={docs}
         activeDocId={activeDocId}

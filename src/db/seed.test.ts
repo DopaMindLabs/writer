@@ -95,6 +95,19 @@ describe('createSpaceFromTemplate', () => {
     expect(notes[0]?.title).toBe('Seed');
   });
 
+  it('gives each new space its own empty notebook, even without a Workshop section', async () => {
+    const first = await createSpaceFromTemplate(TEST_TEMPLATE);
+    const second = await createSpaceFromTemplate(TEST_TEMPLATE);
+    const rows = await db.writerNotebooks.toArray();
+    expect(rows).toHaveLength(2);
+    for (const id of [first, second]) {
+      expect(rows.find((book) => book.spaceId === id)).toMatchObject({
+        title: 'Notebook', accessScopeId: id,
+      });
+    }
+    expect(await db.writerNotebookPages.count()).toBe(0);
+  });
+
   it('respects name and tagOverride parameters', async () => {
     const id = await createSpaceFromTemplate(
       TEST_TEMPLATE,

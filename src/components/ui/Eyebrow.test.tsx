@@ -49,3 +49,10 @@ describe('Eyebrow', () => {
     expect(cell).toHaveClass('font-mono', 'text-[9px]', 'text-ink-3');
   });
 });
+
+it('uses the Geist caption style for 12 px labels and preserves sentence case', () => {
+  render(<Eyebrow size={12}>New folder</Eyebrow>);
+  const label = screen.getByText('New folder');
+  expect(label).toHaveClass('font-sans', 'text-xs', 'tracking-normal', 'text-ink-3');
+  expect(label).not.toHaveClass('font-mono');
+});

@@ -4,7 +4,7 @@ import { NotebookToolbar } from './NotebookToolbar';
 const meta = {
   title: 'Notebook/NotebookToolbar',
   component: NotebookToolbar,
-  args: { onFiles: () => {}, disabled: false },
+  args: { onBlank: () => {}, onFiles: () => {}, disabled: false },
 } satisfies Meta<typeof NotebookToolbar>;
 
 export default meta;
