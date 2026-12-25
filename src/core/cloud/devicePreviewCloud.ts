@@ -23,7 +23,7 @@ export const PREVIEW_ACCOUNT_ID = 'preview-account';
  * real account, and the sync loop it guards against would be reachable only by hand.
  *
  * It writes to the addon's own snapshot fields rather than replacing `db.cloud`, so
- * the addon itself is left intact. Dev/E2E only — {@link import('@/App')} gates the
+ * the addon itself is left intact. Dev/E2E only — {@link import('@/app/App')} gates the
  * caller.
  */
 /**

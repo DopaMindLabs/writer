@@ -40,6 +40,14 @@ Changes to components and theme tokens appear in the dev server without a packag
 Run `npm run check -w @dopamindlabs/writer-ui` to check the library independently
 or `npm run storybook -w @dopamindlabs/writer-ui` to browse its components.
 
+## Source layout
+
+The [architecture guide](docs/architecture.md#source-layout) maps the five folders
+under `src/`. Start with `app/` for routes and providers, `features/` for product
+work, `core/` for storage and sync, `editor/` for Lexical and `shared/` for
+Writer-specific helpers. Each feature exposes its public imports through its
+root or a [named entry point](scripts/featureImports.mjs).
+
 ## macOS prototype
 
 The [desktop application](desktop/README.md) shares the editor and stores its
@@ -53,7 +61,7 @@ with Node.js and npm.
 - `npm run build` — type-check and build for production
 - `npm run preview` — preview the production build locally
 - `npm run typecheck` — TypeScript check only
-- `npm run lint` — ESLint (coding-standards gate; see below)
+- `npm run lint` — ESLint and the feature import checks
 - `npm run lint:fix` — ESLint with autofix
 - `npm run test` — run unit tests (Vitest, watch mode, `TZ=UTC`)
 - `npm run test:run` — run unit tests once (CI mode)

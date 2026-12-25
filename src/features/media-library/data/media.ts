@@ -1,4 +1,4 @@
-// Media library limits and type guards, mirroring src/data/note-attachments.ts.
+// Media library limits and type guards, mirroring src/features/brain-space/data/note-attachments.ts.
 // Kept free of Dexie and pdfjs so both the facade and the UI can import the
 // caps without pulling in the engine.
 

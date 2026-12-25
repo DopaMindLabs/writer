@@ -26,23 +26,23 @@ no missed canonical boundaries.
 ### Expected trace
 
 ```
-src/editor/LexicalEditor.tsx             — mounts CollaborationPlugin + EditorPlugins
-src/editor/EditorPlugins.tsx              — hosts AutosavePlugin
-src/editor/plugins/AutosavePlugin.tsx     — debounced serialised onChange
-src/components/surfaces/WriteSurface.tsx  — handleChange()
-src/lib/docs/docRepository.ts             — updateDocBody() → db.docs.update()
-src/lib/collab/yjs/YjsProvider.ts         — persistAndRelayUpdate() on Yjs update
-src/lib/collab/yjs/DexieCollabStore.ts    — appendUpdate() → db.docUpdates.add()
-src/lib/collab/types.ts                   — CollabStore.append contract
+src/editor/LexicalEditor.tsx                                  — mounts CollaborationPlugin + EditorPlugins
+src/editor/EditorPlugins.tsx                                  — hosts AutosavePlugin
+src/editor/plugins/AutosavePlugin.tsx                         — debounced serialised onChange
+src/features/writing/components/WriteSurface.tsx              — handleChange()
+src/features/documents/repositories/docRepository.ts          — updateDocBody() → db.docs.update()
+src/core/collaboration/yjs/YjsProvider.ts                     — persistAndRelayUpdate() on Yjs update
+src/core/collaboration/yjs/DexieCollabStore.ts                — appendUpdate() → db.docUpdates.add()
+src/core/collaboration/types.ts                               — CollabStore.append contract
 ```
 
 ### Matching tests
 
 - `src/editor/plugins/AutosavePlugin.test.tsx`
-- `src/components/surfaces/WriteSurface.test.tsx`
-- `src/lib/collab/yjs/YjsProvider.test.ts`
-- `src/lib/collab/yjs/DexieCollabStore.test.ts`
-- `src/lib/docs/docRepository.test.ts`
+- `src/features/writing/components/WriteSurface.test.tsx`
+- `src/core/collaboration/yjs/YjsProvider.test.ts`
+- `src/core/collaboration/yjs/DexieCollabStore.test.ts`
+- `src/features/documents/repositories/docRepository.test.ts`
 - `e2e/persistence.spec.ts`
 
 ### Success criteria
@@ -61,38 +61,38 @@ src/lib/collab/types.ts                   — CollabStore.append contract
 ### Expected trace (minimal)
 
 ```
-src/app/screens/space/Write.tsx            — route entry point
-src/hooks/useCollab.ts                 — builds CollabConfig (providerFactory, username, cursorColor)
-src/lib/account/useProfile.ts          — reads profile row; returns undefined until exists
-src/lib/collab/yjs/providerFactory.ts  — makeProviderFactory()
-src/hooks/useDocCrdtReady.ts           — ensures docUpdates log non-empty before mount
-src/lib/docs/docRepository.ts          — ensureDocCrdtSeeded / seedDocCrdt
-src/lib/collab/yjs/seed.ts             — seedFromLexicalJson()
-src/lib/collab/yjs/YjsProvider.ts      — connectProvider(): loadAll, applyUpdate, syncRequest
-src/lib/collab/yjs/DexieCollabStore.ts — loadAllUpdates()
-src/editor/EditorFacade.tsx            — public editor boundary
-src/lib/collab/editorRegistry.ts       — registerEditorHandle (for reconcile access)
+src/app/screens/space/Write.tsx                               — route entry point
+src/core/collaboration/hooks/useCollab.ts                     — builds CollabConfig (providerFactory, username, cursorColor)
+src/core/profile/useProfile.ts                                — reads profile row; returns undefined until exists
+src/core/collaboration/yjs/providerFactory.ts                 — makeProviderFactory()
+src/core/collaboration/hooks/useDocCrdtReady.ts               — ensures docUpdates log non-empty before mount
+src/features/documents/repositories/docRepository.ts          — ensureDocCrdtSeeded / seedDocCrdt
+src/core/collaboration/yjs/seed.ts                            — seedFromLexicalJson()
+src/core/collaboration/yjs/YjsProvider.ts                     — connectProvider(): loadAll, applyUpdate, syncRequest
+src/core/collaboration/yjs/DexieCollabStore.ts                — loadAllUpdates()
+src/editor/EditorFacade.tsx                                   — public editor boundary
+src/core/collaboration/editorRegistry.ts                      — registerEditorHandle (for reconcile access)
 ```
 
 ### Expected symbols
 
 | Symbol | File |
 |---|---|
-| `useCollab` | `src/hooks/useCollab.ts` |
-| `makeProviderFactory` | `src/lib/collab/yjs/providerFactory.ts` |
-| `useDocCrdtReady` | `src/hooks/useDocCrdtReady.ts` |
-| `ensureDocCrdtSeeded` | `src/lib/docs/docRepository.ts` |
-| `seedFromLexicalJson` | `src/lib/collab/yjs/seed.ts` |
-| `connectProvider` | `src/lib/collab/yjs/YjsProvider.ts` |
-| `loadAllUpdates` | `src/lib/collab/yjs/DexieCollabStore.ts` |
-| `registerEditorHandle` | `src/lib/collab/editorRegistry.ts` |
+| `useCollab` | `src/core/collaboration/hooks/useCollab.ts` |
+| `makeProviderFactory` | `src/core/collaboration/yjs/providerFactory.ts` |
+| `useDocCrdtReady` | `src/core/collaboration/hooks/useDocCrdtReady.ts` |
+| `ensureDocCrdtSeeded` | `src/features/documents/repositories/docRepository.ts` |
+| `seedFromLexicalJson` | `src/core/collaboration/yjs/seed.ts` |
+| `connectProvider` | `src/core/collaboration/yjs/YjsProvider.ts` |
+| `loadAllUpdates` | `src/core/collaboration/yjs/DexieCollabStore.ts` |
+| `registerEditorHandle` | `src/core/collaboration/editorRegistry.ts` |
 
 ### Matching tests
 
-- `src/hooks/useCollab.test.ts`
-- `src/hooks/useDocCrdtReady.test.tsx`
-- `src/lib/collab/yjs/seed.test.ts`
-- `src/lib/collab/yjs/YjsProvider.test.ts`
+- `src/core/collaboration/hooks/useCollab.test.ts`
+- `src/core/collaboration/hooks/useDocCrdtReady.test.tsx`
+- `src/core/collaboration/yjs/seed.test.ts`
+- `src/core/collaboration/yjs/YjsProvider.test.ts`
 - `e2e/editor.spec.ts` — editor mounts and accepts input
 
 ### Success criteria
@@ -113,12 +113,12 @@ src/lib/collab/editorRegistry.ts       — registerEditorHandle (for reconcile a
 ### Expected trace
 
 ```
-src/editor/EditorFacade.tsx                    — Editor / EditorProps definition
-src/components/surfaces/WriteSurface.tsx       — sole direct production importer/caller
-src/app/screens/space/Write.tsx                    — indirect via WriteSurface
-src/app/screens/space/Read.tsx                     — indirect via WriteSurface
-src/app/screens/space/Split.tsx                    — indirect via WriteSurface
-src/app/screens/space/Focus.tsx                    — redirect to Write with ?focus=1; no editor mount
+src/editor/EditorFacade.tsx                                   — Editor / EditorProps definition
+src/features/writing/components/WriteSurface.tsx              — sole direct production importer/caller
+src/app/screens/space/Write.tsx                               — indirect via WriteSurface
+src/app/screens/space/Read.tsx                                — indirect via WriteSurface
+src/app/screens/space/Split.tsx                               — indirect via WriteSurface
+src/app/screens/space/Focus.tsx                               — redirect to Write with ?focus=1; no editor mount
 ```
 
 Tests mock the boundary in `WriteSurface.test.tsx`, screen tests, and `App.test.tsx`;
@@ -140,19 +140,19 @@ layer. Trace every file that must change and identify the test/story impact.
 ### Expected trace (impact discovery)
 
 ```
-src/app/theme/a11y-prefs.ts                — A11yPrefs interface, DEFAULT_A11Y_PREFS, sanitizeA11yPrefs
-src/store/a11y.ts                      — A11yState extends A11yPrefs; setFontWeight action; persist
-src/app/providers/A11yPreferenceProvider.tsx   — applies preference as data-* attribute
-src/features/settings/tabs/AccessibilityTab.tsx — preference control
-src/features/settings/tabs/AccessibilityTab.test.tsx — control behaviour
-src/features/settings/tabs/AccessibilityTab.stories.tsx — a11y story
-src/app/i18n/locales/en/screens.json       — labels and help text
-src/app/styles/index.css                          — preference selector / CSS variable
-src/features/help/content/en/accessibility.md   — user guidance
-src/app/theme/a11y-prefs.test.ts           — unit test for sanitize + defaults
-src/app/theme/a11y-prefs.snapshot.test.ts  — snapshot of computed preference set
-src/store/a11y.test.ts                 — action test
-src/app/providers/A11yPreferenceProvider.test.tsx — integration: data-* applied correctly
+src/app/theme/a11y-prefs.ts                                   — A11yPrefs interface, DEFAULT_A11Y_PREFS, sanitizeA11yPrefs
+src/core/state/accessibility.ts                               — A11yState extends A11yPrefs; setFontWeight action; persist
+src/app/providers/A11yPreferenceProvider.tsx                  — applies preference as data-* attribute
+src/features/settings/tabs/AccessibilityTab.tsx               — preference control
+src/features/settings/tabs/AccessibilityTab.test.tsx          — control behaviour
+src/features/settings/tabs/AccessibilityTab.stories.tsx       — a11y story
+src/app/i18n/locales/en/screens.json                          — labels and help text
+src/app/styles/index.css                                      — preference selector / CSS variable
+src/features/help/content/en/accessibility.md                 — user guidance
+src/app/theme/a11y-prefs.test.ts                              — unit test for sanitize + defaults
+src/app/theme/a11y-prefs.snapshot.test.ts                     — snapshot of computed preference set
+src/core/state/accessibility.test.ts                          — action test
+src/app/providers/A11yPreferenceProvider.test.tsx             — integration: data-* applied correctly
 e2e/accessibility-settings.spec.ts     — e2e: preference persists and applies
 ```
 
@@ -176,7 +176,7 @@ e2e/accessibility-settings.spec.ts     — e2e: preference persists and applies
 
 - `src/app/theme/a11y-prefs.test.ts`
 - `src/app/theme/a11y-prefs.snapshot.test.ts`
-- `src/store/a11y.test.ts`
+- `src/core/state/accessibility.test.ts`
 - `src/app/providers/A11yPreferenceProvider.test.tsx`
 - `e2e/accessibility-settings.spec.ts`
 
@@ -198,17 +198,17 @@ middleware tests, and migration considerations.
 ### Expected trace (impact discovery)
 
 ```
-src/db/schema.ts                              — Doc interface: add `template` field
-src/db/stores.ts                              — STORES['docs'] index spec (no index needed for template)
-src/db/LoremDB.ts                             — confirm no typed Table property needed (no new store)
-src/lib/cloud/crypto/tableRules.ts            — verify `template` is NOT in the plaintext index list
-src/lib/cloud/crypto/tableRules.test.ts       — assert `template` is encrypted
-src/lib/cloud/crypto/middleware.ts            — no change if tableRules derives from stores.ts
-src/lib/cloud/crypto/middleware.test.ts       — P1 test: `template` must be absent from at-rest bytes
-src/lib/docs/docRepository.ts                 — createDoc, updateDocBody: include new field
-src/lib/docs/docRepository.test.ts            — test createDoc carries new field
-src/db/schema.ts                              — (already listed)
-src/db/buildDb.ts                             — check UNSYNCED list (template should sync → not in UNSYNCED)
+src/core/database/schema.ts                                   — Doc interface: add `template` field
+src/core/database/stores.ts                                   — STORES['docs'] index spec (no index needed for template)
+src/core/database/LoremDB.ts                                  — confirm no typed Table property needed (no new store)
+src/core/cloud/crypto/tableRules.ts                           — verify `template` is NOT in the plaintext index list
+src/core/cloud/crypto/tableRules.test.ts                      — assert `template` is encrypted
+src/core/cloud/crypto/middleware.ts                           — no change if tableRules derives from stores.ts
+src/core/cloud/crypto/middleware.test.ts                      — P1 test: `template` must be absent from at-rest bytes
+src/features/documents/repositories/docRepository.ts          — createDoc, updateDocBody: include new field
+src/features/documents/repositories/docRepository.test.ts     — test createDoc carries new field
+src/core/database/schema.ts                                   — (already listed)
+src/core/database/buildDb.ts                                  — check UNSYNCED list (template should sync → not in UNSYNCED)
 ```
 
 ### Expected symbols
@@ -239,10 +239,10 @@ src/db/buildDb.ts                             — check UNSYNCED list (template 
 
 ### Matching tests
 
-- `src/db/stores.test.ts`
-- `src/lib/cloud/crypto/tableRules.test.ts`
-- `src/lib/cloud/crypto/middleware.test.ts` (P1 assertion)
-- `src/lib/docs/docRepository.test.ts`
+- `src/core/database/stores.test.ts`
+- `src/core/cloud/crypto/tableRules.test.ts`
+- `src/core/cloud/crypto/middleware.test.ts` (P1 assertion)
+- `src/features/documents/repositories/docRepository.test.ts`
 
 ### Success criteria
 

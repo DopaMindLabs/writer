@@ -17,18 +17,18 @@ replicates is the **`syncOperations` journal** — immutable, already-encrypted 
 frames shared by every provider — plus the `cloudCrypto` escrow, the encrypted
 `accountDeviceIdentities` registry (§6.6) and its own control tables. The ten materialised content tables are device-local projections; inbound
 frames materialise through the shared inbox path
-(`src/lib/writerSync/materialisation/frameIngestion.ts`), so the same operation
+(`src/core/sync/materialisation/frameIngestion.ts`), so the same operation
 arriving through Dexie Cloud and any second provider applies exactly once. Dexie Cloud
-is one `SyncProvider` behind `src/lib/cloud/dexieCloudProvider.ts`; realm and member
+is one `SyncProvider` behind `src/core/cloud/dexieCloudProvider.ts`; realm and member
 concepts never leave that adapter.
 
 The feature is inert unless **both** activation gates are on:
 
 1. **Build gate** — `VITE_DEXIE_CLOUD_URL` must be a valid `https://` URL
-   (`src/lib/cloud/env.ts`). Ordinary production builds omit the var, so the cloud code
+   (`src/core/cloud/env.ts`). Ordinary production builds omit the var, so the cloud code
    path is never constructed.
 2. **Device gate** — a per-browser opt-in flag (`?cloud-sync=on`, persisted to
-   `localStorage` under `lipsum-cloud-sync`; `src/lib/cloud/flag.ts`).
+   `localStorage` under `lipsum-cloud-sync`; `src/core/cloud/flag.ts`).
 
 `isCloudSyncEnabled()` is `hasCloudEnv() && readCloudFlag()`. With either gate off there
 are **zero** cloud code paths, zero cloud UI, and the IndexedDB schema is identical to
@@ -42,7 +42,7 @@ is a **data-safety** decision, not a convenience: the Dexie Cloud addon raises t
 IndexedDB version, so a later *plain*-Dexie reopen of the same database cannot reconcile
 the schema and would drop the object stores. Opting out therefore **hides the feature**
 but never erases local content. (Verified empirically — see the toggle test in
-`src/db/buildDb.test.ts`.)
+`src/core/database/buildDb.test.ts`.)
 
 ## 2. Key model
 
@@ -70,7 +70,7 @@ but never erases local content. (Verified empirically — see the toggle test in
   fingerprint iff they hold the same master, and it never runs backwards to the secret —
   so it rides on the escrow and the device ring and is compared in the clear to tell
   whether a device's key is the account's (see §5.1).
-- **Escrow** (`EscrowRecord`, `src/lib/cloud/crypto/keys.ts`) — the root secret wrapped
+- **Escrow** (`EscrowRecord`, `src/core/cloud/crypto/keys.ts`) — the root secret wrapped
   under a passphrase-derived KEK (PBKDF2-SHA-512, iteration count calibrated to ~1 s on
   the setup device, floored at 800 000). At setup it is **held on the device** (the
   never-synced keystore), not written to `cloudCrypto`; reconciliation publishes it as the
@@ -84,7 +84,7 @@ but never erases local content. (Verified empirically — see the toggle test in
   shared across every account in the database: the first account would claim it and every
   other account's escrow would be silently rejected server-side, never reaching that
   account's other devices.
-- **Recovery code** (`src/lib/cloud/crypto/recoveryCode.ts`) — the raw root secret plus
+- **Recovery code** (`src/core/cloud/crypto/recoveryCode.ts`) — the raw root secret plus
   a checksum byte, rendered in Crockford base32, grouped into 8-character blocks. Shown
   **exactly once** at setup and never stored. It is the only way back if every device
   forgets the passphrase.
@@ -107,7 +107,7 @@ but never erases local content. (Verified empirically — see the toggle test in
 
 Each encrypted row keeps its primary key and indexed fields in the clear (they must be
 queryable) and moves **every other top-level field** into one `$lipsumCipher` envelope
-(`src/lib/cloud/crypto/envelope.ts`):
+(`src/core/cloud/crypto/envelope.ts`):
 
 ```
 CipherEnvelopeV2 {
@@ -135,13 +135,13 @@ CipherEnvelopeV2 {
   addon's blob save-back re-enters the middleware and corrupts the write — dropping large
   docs on the receiving device and looping downloads. Keeping the ciphertext an inline
   string sidesteps the binary-offload path; the paired `largeStringThreshold: Infinity`
-  cloud config (`src/db/buildDb.ts`) sidesteps the large-string offload path. A stray
+  cloud config (`src/core/database/buildDb.ts`) sidesteps the large-string offload path. A stray
   non-string `iv`/`data` reaching decrypt raises `MalformedEnvelopeError` (distinct from
   `EnvelopeIntegrityError`), so a malformed row is dropped from the read without wrongly
   engaging the key-mismatch lock.
 
 Which fields stay plaintext is derived from the single schema source of truth
-(`src/db/stores.ts`) by `src/lib/cloud/crypto/tableRules.ts`: a field is plaintext iff it
+(`src/core/database/stores.ts`) by `src/core/cloud/crypto/tableRules.ts`: a field is plaintext iff it
 is the primary key, an index (including compound-index members), a cloud-reserved field
 (`realmId`, `owner`), provider-neutral routing metadata (`accessScopeId`, `mutationId`,
 `logicalUpdatedAt` — a provider must route, deduplicate and order without a content key)
@@ -149,23 +149,23 @@ or the envelope itself. Everything else is sealed — including the `createdBy`/
 attribution, which names a person and never travels in the clear.
 
 **Encrypted tables** derive from the authoritative table policy
-(`src/lib/writerSync/writerTablePolicy.ts`, row-envelope classification): the ten
+(`src/core/sync/metadata/writerTablePolicy.ts`, row-envelope classification): the ten
 journalled content tables — `spaces`, `sections`, `docs`, `notes`, `noteAttachments`,
 `annotations`, `citations`, `connections`, `revisions`, `palettes` — plus the
 `accountDeviceIdentities` control table (§6.6). Encryption coverage and the content
 lifecycle are deliberately separate sets (`ROW_ENVELOPE_TABLES` vs `CONTENT_TABLES` in
-`src/lib/cloud/crypto/tableRules.ts`): the registry is sealed like content but is
+`src/core/cloud/crypto/tableRules.ts`): the registry is sealed like content but is
 **not** content — it is never adopted, erased or re-sealed by setup, and it replicates
 directly instead of through the operation journal.
 
 ## 4. The encryption middleware
 
-`src/lib/cloud/crypto/middleware.ts` installs a DBCore middleware **above** the cloud
+`src/core/cloud/crypto/middleware.ts` installs a DBCore middleware **above** the cloud
 addon (`level: 10`) so the addon — and therefore the sync push queue — only ever sees
 ciphertext. Writes are sealed before they reach the sync queue; reads are opened after.
 
 - **Key source** — a provider-neutral `ScopeKeyResolver`
-  (`src/lib/writerSync/crypto/keyResolver.ts`, implemented by `deviceKeyProvider`).
+  (`packages/writer-sync/src/crypto/keyResolver.ts`, implemented by `deviceKeyProvider`).
   Every row operation resolves key material with its full context — access scope,
   table, primary key, read/write — so per-scope keys are a resolver change, never
   another middleware change. Stage 1 resolves every scope to the one account content
@@ -212,7 +212,7 @@ ciphertext. Writes are sealed before they reach the sync queue; reads are opened
 
 ### Sealing existing data
 
-`sealExistingRows` (`src/lib/cloud/setup.ts`) is a one-shot, idempotent migration run at
+`sealExistingRows` (`src/core/cloud/setup.ts`) is a one-shot, idempotent migration run at
 setup/unlock: for each synced table it re-puts rows still lacking the envelope so the
 write middleware seals them and the addon queues them for the initial push. It reads
 plaintext rows through the unwrapped cursor and re-writes them with `bulkPut` (which the
@@ -227,7 +227,7 @@ replicable.
 ### 4.1 The operation journal middleware (outbound chokepoint)
 
 `createOperationJournalMiddleware`
-(`src/lib/writerSync/materialisation/operationJournalMiddleware.ts`) sits at DBCore level
+(`src/core/sync/materialisation/operationJournalMiddleware.ts`) sits at DBCore level
 20, above the row-encryption middleware. Every add, put and delete on a journalled content
 table emits its encrypted `EncryptedSyncFrame` into `syncOperations` inside the same
 transaction as the domain write, so a write can never be separated from its frame and no
@@ -258,14 +258,14 @@ transactions, and `deleteRange` — `Table.clear()` is a local reset, never a sy
 
 A realm is Dexie's access-control boundary and stays inside the adapter. Because the
 materialised tables are now device-local, a scope transition
-(`src/lib/cloud/spaceRealm.ts`) stamps the scope's **enqueued frames** and records the
+(`src/core/cloud/spaceRealm.ts`) stamps the scope's **enqueued frames** and records the
 binding in `syncProviderBindings`; that binding is what `resolveBinding` answers from, and
 no domain row carries `realmId` any more. Stamping a frame never touches its ciphertext —
 the realm is provider routing, not content.
 
 If an operation's **access scope** itself changes, relabelling is not enough: the
 scope is bound into the frame's AAD. `rescopeFrames`
-(`src/lib/writerSyncIntegration/materialisation/rescopeFrames.ts`) moves the source
+(`src/core/sync/materialisation/rescopeFrames.ts`) moves the source
 scope's current saved rows and retained deletions. It never rebuilds content from
 surviving journal history, because compaction may leave an old edit after dropping
 its successor. Current rows remain movable without their original frames; current
@@ -308,8 +308,8 @@ body pulled from another device would sit in `docs.body` while a mounted editor 
 rendering the stale local Y.Doc, and the next local autosave would overwrite the pulled
 body — the remote edit would silently vanish.
 
-Two modules close this. The **sync-driven sweep** (`src/lib/cloud/reconcile.ts`) reacts to
-sync phases; the **mount gate** (`src/lib/reconcile/`) runs on every editor open, provider
+Two modules close this. The **sync-driven sweep** (`src/core/cloud/reconcile.ts`) reacts to
+sync phases; the **mount gate** (`src/core/sync/reconciliation/`) runs on every editor open, provider
 or not — a page closed inside the autosave debounce diverges a doc on a purely local device
 too, so the gate is deliberately not part of the cloud subsystem. Both apply a winning body
 through the same shared `applyPulledBody` primitive. After each transition **out of the
@@ -368,7 +368,7 @@ deliberately resolves at whole-document granularity.
 A device sets its passphrase *before* it signs in, so at that moment it cannot know whether
 the account already has a key. Rather than publish its escrow eagerly (two devices could
 then race their escrows over the one `cloudCrypto` row and overwrite the account's key —
-losing all of it), setup holds the escrow on the device. `src/lib/cloud/escrowReconcile.ts`
+losing all of it), setup holds the escrow on the device. `src/core/cloud/escrowReconcile.ts`
 **re-runs on every transition into `in-sync` and on every change of sign-in identity** (not
 once per boot — a device that signs in after boot still reconciles), with runs serialised
 and idempotent. It compares fingerprints (§2):
@@ -415,8 +415,8 @@ wrong-key write path — and its **Unlock in settings** action is a full navigat
 Account tab, since a render-time error boundary is not reset by a same-location `navigate`.)
 
 The lock is also surfaced **where it bites**. The `useCloudLockReason` hook
-(`src/hooks/useCloudLockReason.ts`) exposes the write-lock reason reactively — sharing the
-middleware's `mismatch > keyless > none` precedence via `src/lib/cloud/crypto/lockReason.ts` —
+(`src/core/cloud/hooks/useCloudLockReason.ts`) exposes the write-lock reason reactively — sharing the
+middleware's `mismatch > keyless > none` precedence via `src/core/cloud/crypto/lockReason.ts` —
 so the New-space (Templates) screen can show an inline notice naming the reason, link to the
 Account tab, and disable space creation before a doomed write is attempted. The submit path also
 catches defensively: a refused `createSpaceFromTemplate` maps `isCloudKeyError` to the same
@@ -509,8 +509,8 @@ a shared machine must clear the device, and content heals from the row body anyw
 ### 6.1 Device key vault (pairing-capable root retention)
 
 Alongside the derived ring, the device retains the **root secret** in a vault
-(`src/lib/cloud/crypto/deviceKeyVault.ts`, contract in
-`src/lib/writerSync/crypto/keyVault.types.ts`): the root is AES-GCM-wrapped under a
+(`src/core/cloud/crypto/deviceKeyVault.ts`, contract in
+`packages/writer-sync/src/crypto/keyVault.types.ts`): the root is AES-GCM-wrapped under a
 non-extractable device wrapping key in a dedicated never-synced database
 (`lipsum-device-vault`), bound to both the local principal and a minted device id. The
 raw root exists only transiently inside vault operations and never crosses the public
@@ -527,7 +527,7 @@ epoch. This preserves existing ciphertext and lets the recovery code reopen it.
 An empty account cannot trigger deletion of a root held through pairing.
 
 The device's derived key ring is persisted in a **dedicated, never-synced Dexie
-database** (`lipsum-cloud-keystore`, `src/lib/cloud/crypto/keyStore.ts`) rather than a
+database** (`lipsum-cloud-keystore`, `src/core/cloud/crypto/keyStore.ts`) rather than a
 `cloudKeystore` table inside the main application database. The `CryptoKey`s therefore
 ride IndexedDB's structured clone and never exist as raw/JWK bytes, and there is no risk
 of the ring being swept into the sync graph. `deviceKeyProvider` exposes a synchronous
@@ -542,7 +542,7 @@ device that has signed in but holds no key yet must still be able to count the s
 learn it is past the cap, and it cannot read a sealed row. A row carries only the addon's
 random per-device client identity — which the server already receives on every sync — and
 timestamps: `joinedAt`, `lastSeenAt`, and `revokedAt` once revoked. **Never** a device
-name, user agent, or content. `src/lib/cloud/devicePolicy.ts` holds the rules (pure, no
+name, user agent, or content. `src/core/cloud/devicePolicy.ts` holds the rules (pure, no
 Dexie, no clock), `deviceRegistry.ts` the IO, `deviceRegistrar.ts` the subscriptions.
 
 ### The refresh interval is load-bearing
@@ -708,7 +708,7 @@ the file holds no secrets.
 
 ## 9. Verification
 
-- **Automated (CI):** the P1–P6 spike (`src/lib/cloud/crypto/middleware.test.ts`) stands
+- **Automated (CI):** the P1–P6 spike (`src/core/cloud/crypto/middleware.test.ts`) stands
   up a real offline `dexie-cloud-addon` database and proves: ciphertext at rest (P1),
   **ciphertext in the `$<table>_mutations` sync queue — the go/no-go (P2)**, plaintext
   through the app (P3), IV uniqueness (P4), Blob round-trips (P5), and untouched

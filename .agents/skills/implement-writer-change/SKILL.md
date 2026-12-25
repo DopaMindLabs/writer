@@ -34,8 +34,8 @@ tooling is unavailable.
 Load every skill whose boundary the change touches:
 
 - `build-writer-ui` for components, interaction, design-system or Help Center work.
-- `change-writer-persistence` for `src/db/`, archives, persistence or document writes.
-- `work-on-editor-collaboration` for `src/lib/collab/` or editor CRDT behaviour.
+- `change-writer-persistence` for `src/core/database/`, archives, persistence or document writes.
+- `work-on-editor-collaboration` for `src/core/collaboration/` or editor CRDT behaviour.
 - `work-on-writer-sync` for sync engine, pairing, providers, encryption, replication,
   escrow or cross-device behaviour.
 - `test-writer-changes` whenever behaviour or tests change.

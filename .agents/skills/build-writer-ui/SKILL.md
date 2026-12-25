@@ -73,7 +73,7 @@ shared folder; never co-locate multiple components in one file.
 
 ## Required artefacts for every new component
 
-1. `ComponentName.tsx` — the component (in `src/components/` or the feature folder)
+1. `ComponentName.tsx` — the component (in its feature, app layout or `src/shared/components/`)
 2. `ComponentName.test.tsx` — Vitest unit tests; cover all interactive states
 3. `ComponentName.stories.tsx` — Storybook stories; enable the a11y addon check
 

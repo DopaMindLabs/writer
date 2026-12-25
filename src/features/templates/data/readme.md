@@ -85,7 +85,7 @@ without making the template feel pre-written.
 
 ## Adding A Template
 
-1. Create `src/data/templates/my-template.ts`.
+1. Create `src/features/templates/data/my-template.ts`.
 2. Export a default `Template` object.
 3. Set `enabled: true` when it should appear on `/new`.
 4. Pick a unique `pickerOrder`.

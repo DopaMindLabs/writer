@@ -23,8 +23,8 @@ Start from the route in `src/app/App.tsx` and walk down:
 ```
 Route (src/app/routes/routes.ts)
   → Screen (src/app/screens/)
-    → Hook / facade (src/hooks/, src/lib/)
-      → Store (src/store/) or DB (src/db/)
+    → Feature entry point (src/features/) or core service (src/core/)
+      → Store (src/core/state/) or DB (src/core/database/)
         → Tests (*.test.ts / *.test.tsx)
           → Help article (src/features/help/content/en/*.md)
             → Spec section (docs/technical-specification.md)

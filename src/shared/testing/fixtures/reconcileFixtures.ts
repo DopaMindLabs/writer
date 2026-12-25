@@ -7,7 +7,7 @@ import { sampleMetadata, serializedBody } from './fixtures';
 
 /**
  * Fixtures shared by the two reconciliation suites — the local mount gate
- * (`src/lib/reconcile`) and the cloud-driven sweep (`src/lib/cloud/reconcile.ts`).
+ * (`src/core/sync/reconciliation`) and the cloud-driven sweep (`src/core/cloud/reconcile.ts`).
  * Both drive the same `docs` + `docUpdates` shapes, so the helpers live here
  * rather than being duplicated either side of the module boundary.
  */

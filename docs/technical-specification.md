@@ -96,7 +96,7 @@ deterministic convergence, plus encrypted `createdBy`/`updatedBy` attribution
 (principal ids from the local profile — never emails, and never mapped to any
 provider's authorisation field). Replication, encryption, scope kind and journal
 membership per table are classified once in
-`src/lib/writerSyncIntegration/writerTablePolicy.ts`. When the encrypted cloud-sync beta
+`src/core/sync/metadata/writerTablePolicy.ts`. When the encrypted cloud-sync beta
 (§ 4.9.1) is active, one extra store — `cloudCrypto` (the passphrase-wrapped escrow) —
 is added, and synced content rows carry a `$lipsumCipher` envelope; the device key ring
 is held in a separate, never-synced keystore database rather than a table here.
@@ -226,7 +226,7 @@ Automatic VTracer generation remains subject to the browser/WASM feasibility gat
 not part of the currently verified page-import path.
 
 **Persistence and replication.** `writer-notebook/core` owns domain invariants and a storage port;
-`src/lib/writerNotebookIntegration` adapts it to the three Writer Dexie tables, space scoping and
+`src/features/notebook/adapters` adapts it to the three Writer Dexie tables, space scoping and
 replication metadata. Moving, rotating and attaching a vector each update only their own fields
 on the current stored page so that independent edits in different tabs survive.
 Before adding a page, the store checks the notebook, its current page count and total asset
@@ -627,7 +627,7 @@ mismatch-lock spike, plus the replicated-control-row gates),
 (pull-complete + sign-in guard), `buildDb.test.ts`, `reconcile.test.ts` (cross-device
 reconciliation and empty-log healing), `reconcileDocForMount.test.ts` (the pre-mount gate,
 incl. the missing-baseline fallback), `useDocCrdtReady.test.tsx`, `snapshot.test.ts` (the
-CRDT ⇄ body round-trip), the `src/app/errors/`, `src/components/templates/` (the
+CRDT ⇄ body round-trip), the `src/app/errors/`, `src/features/templates/components/` (the
 write-lock notice) and `src/features/settings/tabs/cloud/` component tests, and
 `cloud-sync.spec.ts` / `cloud-crdt-recovery.spec.ts` / `templates-form.spec.ts`.
 
@@ -1158,11 +1158,11 @@ Settings → Export / import accepts structured archives. Markdown-only ZIPs rem
 
 **Key files.**
 
-- [src/lib/backup/lexicalToMarkdown.ts](src/lib/backup/lexicalToMarkdown.ts) — headless-editor hydration + markdown conversion.
-- [src/lib/backup/buildSpaceMarkdownZip.ts](src/lib/backup/buildSpaceMarkdownZip.ts) — snapshot reader, zip builder, slugify, YAML emitter.
-- [src/lib/backup/createSpaceBackup.ts](src/lib/backup/createSpaceBackup.ts) — orchestrator that persists the row.
-- [src/hooks/useBackups.ts](src/hooks/useBackups.ts) — live-query hook.
-- [src/shared/utils/files/file-download.ts](src/shared/utils/files/file-download.ts) — shared `downloadBlob` helper (also used by Citations export).
+- [src/features/backups/services/lexicalToMarkdown.ts](../src/features/backups/services/lexicalToMarkdown.ts) — headless-editor hydration + markdown conversion.
+- [src/features/backups/services/buildSpaceMarkdownZip.ts](../src/features/backups/services/buildSpaceMarkdownZip.ts) — snapshot reader, zip builder, slugify, YAML emitter.
+- [src/features/backups/services/createSpaceBackup.ts](../src/features/backups/services/createSpaceBackup.ts) — orchestrator that persists the row.
+- [src/features/backups/hooks/useBackups.ts](../src/features/backups/hooks/useBackups.ts) — live-query hook.
+- [src/shared/utils/files/file-download.ts](../src/shared/utils/files/file-download.ts) — shared `downloadBlob` helper (also used by Citations export).
 - [src/app/screens/space/SpaceSettings.tsx](../src/app/screens/space/SpaceSettings.tsx) — `BackupsTab` component and the new `'backups'` entry in `TAB_IDS`.
 
 *Covered by:* `lexicalToMarkdown.test.ts`, `buildSpaceMarkdownZip.test.ts`, `createSpaceBackup.test.ts`, `SpaceSettings.test.tsx` (Backups tab tests).
@@ -1254,7 +1254,7 @@ a card grid:
   `InlineBanner`. Files can be added by the button or by
   **dropping them anywhere on the library page** (a dashed overlay appears while
   dragging); both paths share one `useMediaUpload` controller and one banner.
-- Filtering, sorting and grouping are pure (`src/lib/media/libraryView.ts`); the
+- Filtering, sorting and grouping are pure (`src/features/media-library/utils/libraryView.ts`); the
   surface owns only view state.
 - The library topbar carries the always-present **focus toggle**; focus mode
   (`?focus=1`) folds the space rail and doc sidebar so the list owns the full
@@ -1344,13 +1344,13 @@ optional `openedAt`), their bytes, and highlights, remapping ids on import.
 **The annotation module.** Selection and rectangle operations live in
 `@dopamindlabs/writer-pdf/annotations`. This entry point has no dependency
 on the PDF engine, Writer, i18n or Dexie.
-See [`src/pdf-annotator/README.md`](../src/pdf-annotator/README.md).
+See [`src/features/pdf-reader/annotations/README.md`](../src/features/pdf-reader/annotations/README.md).
 
 *Covered by:* `pdf-viewer.spec.ts`, `pdf-annotation-strip.spec.ts`,
 `pdf-reader-chrome.spec.ts`, `media-library.spec.ts`,
-`media-library-list.spec.ts`, `split-views.spec.ts`, and the `src/lib/media`,
-`src/lib/pdf`, `src/lib/brain`, `src/components/media`, `src/components/pdf`,
-`src/pdf-annotator`, `src/app/screens/space/Media*` and `src/screens/space/Media*` unit suites.
+`media-library-list.spec.ts`, `split-views.spec.ts`, and the unit suites in
+`src/features/media-library/`, `src/features/pdf-reader/`, `src/features/brain-space/`
+and `src/app/screens/space/Media*`.
 
 ---
 

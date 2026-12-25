@@ -173,7 +173,7 @@ return doc.title;
 ```
 
 Use `assertNever` for exhaustive `switch` and union handling, which also satisfies rule 8.
-The existing `sanitize*` and `clamp*` helpers in `src/store/ui.ts` show the pattern for
+The existing `sanitize*` and `clamp*` helpers in `src/core/state/ui.ts` show the pattern for
 sanitising persisted state.
 
 ### 6. Smallest data scope
@@ -195,7 +195,7 @@ void saveDocument(doc).catch(reportError);
 ```
 
 A `catch` that ignores an error on purpose must say why (see the `localStorage` quota
-handlers in `src/store/ui.ts`).
+handlers in `src/core/state/ui.ts`).
 
 ### 8. Proper types, no escape hatches
 Model known shapes explicitly with domain types, interfaces, discriminated unions and typed

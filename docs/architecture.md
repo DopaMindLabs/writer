@@ -12,28 +12,33 @@
 Both entry points import [App](../src/app/App.tsx). The `@/` alias resolves from
 `src/` in the web app, desktop UI, tests and Storybook.
 
-| Location | Responsibility |
+| Folder | Responsibility |
 | --- | --- |
-| `src/app/bootstrap/` | Startup, boot failures and development flags |
-| `src/app/routes/` and `src/app/screens/` | URL definitions and the screens for global and space routes |
-| `src/app/layouts/`, `navigation/` and `errors/` | App shell, sidebar, mobile controls and error screens |
-| `src/app/providers/`, `theme/`, `styles/`, `fonts/`, `i18n/` and `shortcuts/` | Preferences, app styling, translations and global shortcuts |
-| `src/shared/` | Writer-specific components, hooks, utilities, constants, declarations and test helpers |
-| `src/features/citations/` | Citation pane and drawer, queries, storage and BibTeX handling |
-| `src/features/device-pairing/` | Pairing dialog, code display, scanner and verification UI |
-| `src/features/help/` | Help articles, registry, search, palette, article rendering and palette state |
-| `src/features/onboarding/` | Guided tours, replay hooks, menu and progress storage |
-| `src/features/settings/` | Global and space settings tabs, preference controls, backup and sync presentation |
-| `src/editor/` | Lexical editor and plugins |
+| [app](../src/app/) | Startup, routes, screens, layout, navigation, providers, fonts, styling, localisation and shortcuts |
+| [features](../src/features/) | Product UI, hooks, data and operations grouped by feature |
+| [core](../src/core/) | Database, collaboration, sync, cloud, state, profile, storage, PWA, configuration and logging |
+| [editor](../src/editor/) | Lexical facade, plugins, commands, nodes, serialisation, theme and word counting |
+| [shared](../src/shared/) | Writer-specific components, hooks, utilities, constants, declarations and test helpers |
 
-The migration leaves feature components and services in their existing directories
-until each feature moves to `src/features/` and shared services move to `src/core/`.
-For example, the media viewer route lives in `src/app/screens/space/` and its reader
-components remain in `src/screens/space/`. The design system is an independent npm
-workspace in `packages/writer-ui/`. The [layout test](../src/shared/testing/sourceLayout.test.ts)
-checks for new top-level folders and retired paths.
+The [layout test](../src/shared/testing/sourceLayout.test.ts) allows these five folders and
+two files at the source root, `main.tsx` and `vite-env.d.ts`. The design system has its
+own [npm workspace](../packages/writer-ui/README.md) at `packages/writer-ui/`.
+Run `npm ci` at the repository root to install Writer and its local packages together.
 
 ### Feature entry points
+
+Import another feature through `@/features/<name>` or a named public entry point.
+The [import rule](../scripts/featureImports.mjs) checks imports, re-exports and lazy
+imports. A feature can use its own internal modules. Production helpers in `shared/`
+stay independent of features. Test fixtures can use public feature exports.
+
+| Area | Where changes belong |
+| --- | --- |
+| Media and notebooks | `media-library` owns selection and browsing. `pdf-reader` owns viewing, marks and the annotation contract tests. `notebook` owns page controls and the local [storage adapter](../src/features/notebook/adapters/index.ts). |
+| Brain Space and templates | `brain-space` owns the canvas, drawer, connections and note types. `templates` owns the picker. Both the picker and the database seed use the [template registry](../src/features/templates/data/index.ts). |
+| Library structure | `spaces` owns space operations. `documents/queries` exposes live document and section queries. `documents/services` exposes the [document write path](../src/features/documents/repositories/docRepository.ts). `sections/services` handles section changes. |
+| Inspector and history | `document-inspector` owns the panel and controls. `revisions` owns version history. `backups/archive` provides archive operations to folder sync without loading backup screens. |
+| Editing and reading | The [Write](../src/app/screens/space/Write.tsx), [Read](../src/app/screens/space/Read.tsx) and [Split](../src/app/screens/space/Split.tsx) routes use the same [writing surface](../src/features/writing/components/WriteSurface.tsx). `reading` owns the read-only inspector. `split-view` supplies the lazy media pane. Focus redirects to Write with `?focus=1`. |
 
 The [citations feature](../src/features/citations/index.ts) exports `CitationsPane` and
 `CitationsSidePanel`. Screens import them through `@/features/citations`. The app owns the
@@ -70,6 +75,11 @@ are available to navigation and the inspector. The [sync helpers](../src/feature
 have no UI imports, so folder sync can handle cancellation without importing the tab
 that calls it. The Device sync tab owns the trusted device list and opens the pairing dialog.
 
+Keep PDF processing behind the media routes. The sidebar imports note and notebook
+queries separately from the canvas and page viewer. Brain Space can read a media
+item through `@/features/media-library/items` without loading PDF.js. The library
+and reader load their own entry points on demand.
+
 ### Application entries and boot sequence
 
 The web entry (`src/main.tsx`) supplies service worker registration and uses
@@ -102,7 +112,7 @@ through to the network. Updates use `registerType: 'prompt'`: a waiting worker
 is **never** activated silently, because same-origin tabs collaborating over
 `BroadcastChannel` would end up on mixed chunk versions mid-session and lazy
 chunks of the old build would vanish from the precache. Instead
-`onNeedRefresh` raises the `pwaUpdateState` signal (`src/lib/pwa/updateState.ts`,
+`onNeedRefresh` raises the `pwaUpdateState` signal (`src/core/pwa/updateState.ts`,
 same observable shape as `keyMismatchState`), `<PwaUpdateBanner>` in
 `RootLayout` offers a reload, and only that action activates the worker — per
 tab; other tabs keep the old build until they too reload, which the stable CRDT
@@ -138,36 +148,37 @@ production preview deployments).
 
 ## 2. Module layers and dependency direction
 
-```
-Screens / Components (src/app/screens/, src/components/, src/shared/components/)
-   │   may import ↓
-Hooks (src/hooks/, src/shared/hooks/)
-   │   may import ↓
-Lib (src/lib/)        ← domain logic, pure functions, interfaces
-   │   may import ↓
-DB (src/db/)          ← Dexie schema, buildDb, LoremDB
-   │   may import ↓
-External packages     (dexie, yjs, lexical, zustand, …)
-```
+The app composes routes and providers. A feature owns its UI and the operations
+behind it. Core services can consume narrow feature entry points where they need
+domain behaviour. Database seeding uses the template registry and document services.
+Reconciliation uses document and revision services. Schema references to document
+status are type-only.
 
-**Invariants:**
-- `src/lib/collab/types.ts` imports **nothing** from `yjs` — it is the engine-agnostic seam.
+The [app provider](../src/app/providers/WriterSyncProvider.tsx) shares the coordinator
+created at startup. [Coordination](../src/core/sync/coordination/), [reconciliation](../src/core/sync/reconciliation/),
+[metadata](../src/core/sync/metadata/), [materialisation](../src/core/sync/materialisation/)
+and [adapters](../src/core/sync/adapters/) are Writer's responsibilities.
+The engine stays in [writer-sync](../packages/writer-sync/).
+
+**Invariants**
+
+- `src/core/collaboration/types.ts` imports **nothing** from `yjs` — it is the engine-agnostic seam.
 - `writer-sync/core` is the provider-neutral sync seam — it imports nothing
-  from `src/lib/cloud/**`, `dexie-cloud-addon`, or `yjs`.
+  from `src/core/cloud/**`, `dexie-cloud-addon`, or `yjs`.
 - Components and hooks reach sync behaviour through the `SyncProvider` capability adapter
-  (`useSyncCapability`), **not** through `src/lib/cloud/cloudClient.ts`. The facade hides the
+  (`useSyncCapability`). The facade hides the
   `db.cloud` subsystem's complexity but not its identity — it exposes Dexie-Cloud-shaped
   types — so UI written against it is UI coupled to one backend.
-- `src/lib/cloud/cloudClient.ts` remains the only module that touches `db.cloud`, and is now
-  an implementation detail of the Dexie Cloud adapter.
-- `src/lib/docs/docRepository.ts` is the single write path for the `docs` table.
+- The database builder configures the addon once. `src/core/cloud/cloudClient.ts` owns
+  access to the running `db.cloud` API for the Dexie Cloud adapter.
+- `src/features/documents/repositories/docRepository.ts` is the single write path for the `docs` table.
 - [`@dopamindlabs/writer-ui`](../packages/writer-ui/README.md) owns the shared React primitives, Radix
   wrappers, icons, drag-and-drop bindings and styling helpers. Screens and feature components
   import its public subpaths. Vite and TypeScript use the workspace’s `writer-source`
   exports directly. The library owns the default themes. Writer owns the selected theme, fonts,
   translated content, QR encoder and offline scanner. The package has no imports from the app.
 - `packages/writer-notebook` is the reusable Notebook domain/browser package. It does not import
-  Writer, React, Dexie, Lexical, Yjs or `writer-sync`; `src/lib/writerNotebookIntegration/` is the
+  Writer, React, Dexie, Lexical, Yjs or `writer-sync`; `src/features/notebook/adapters/` is the
   host composition boundary that adds space scope, Dexie transactions and replication metadata.
 - Notebook vector assets cross the rendering boundary only as the validated safe-vector data
   model. Application code constructs its own SVG elements; stored/uploaded SVG markup is never a
@@ -178,16 +189,16 @@ External packages     (dexie, yjs, lexical, zustand, …)
 - `src/editor/EditorFacade.tsx` is the public boundary for the editor subsystem;
   `WriteSurface.tsx` is its **sole production importer and direct caller**.
 - The above are enforced architectural boundaries. Many screens and components import
-  `db` and schema types from `src/db/` directly for reads — this is accepted practice.
-  The enforced write boundary is `src/lib/docs/docRepository.ts`; the enforced sync boundary
-  for UI is the `SyncProvider` capability layer, and `src/lib/cloud/cloudClient.ts` is the
+  `db` and schema types from `src/core/database/` directly for reads — this is accepted practice.
+  The enforced write boundary is `src/features/documents/repositories/docRepository.ts`; the enforced sync boundary
+  for UI is the `SyncProvider` capability layer, and `src/core/cloud/cloudClient.ts` is the
   enforced boundary onto `db.cloud`. Migrating the remaining direct facade importers
   (device registry, sign-in/out) is tracked work — do not add new ones.
-- `src/lib/reconcile/` holds **local** CRDT ↔ row-body reconciliation, including the
+- `src/core/sync/reconciliation/` holds **local** CRDT ↔ row-body reconciliation, including the
   mount gate every editor open passes through. It is deliberately *not* a `SyncProvider`
   capability: it must run with zero providers configured (a page closed inside the autosave
   debounce diverges on a purely local device too). The cloud sweep in
-  `src/lib/cloud/reconcile.ts` builds on it, never the reverse.
+  `src/core/cloud/reconcile.ts` builds on it, never the reverse.
 
 ---
 
@@ -269,7 +280,7 @@ Lossless CRDT-level merge across devices is a recorded open decision for a futur
 
 ## 5. Dexie schema and the encryption invariants
 
-### `LoremDB` tables (`src/db/LoremDB.ts`, `src/db/stores.ts`)
+### `LoremDB` tables (`src/core/database/LoremDB.ts`, `src/core/database/stores.ts`)
 
 | Table | Key | Role | Syncs? | Encrypted? |
 |---|---|---|---|---|
@@ -297,7 +308,7 @@ Lossless CRDT-level merge across devices is a recorded open decision for a futur
 | `syncScopeRebindings` | `requestId` | Durable receipts for completed scope moves | **No** | No |
 | `syncPendingHistory` | `operationId` | Unverified history a standing deletion settles, kept while it stands | **No** | No |
 
-**Schema invariant:** `STORES` in `src/db/stores.ts` is the single source of truth for
+**Schema invariant:** `STORES` in `src/core/database/stores.ts` is the single source of truth for
 index definitions. `tableRules.ts` derives which fields stay plaintext from it — a field
 is plaintext iff it is the primary key, an indexed field, a cloud-reserved field
 (`realmId`, `owner`), provider-neutral routing metadata (`accessScopeId`, `mutationId`,
@@ -312,7 +323,7 @@ reads are opened after. `KeyProvider.current() === null` means no key — the mi
 passes rows through unchanged (keyless pass-through). A `KeylessSignInBlockedError` blocks
 sign-in until existing plaintext rows are sealed first (§5.2 of `cloud-sync-beta.md`).
 
-**Table policy:** `src/lib/writerSyncIntegration/writerTablePolicy.ts` is the single authoritative
+**Table policy:** `src/core/sync/metadata/writerTablePolicy.ts` is the single authoritative
 classification of every table — replication (`synced-content` / `provider-control` /
 `local-only`), encryption (`row-envelope` / `already-wrapped` / `plaintext-control` /
 `none`), scope kind (`space` / `document` / `account` / `local`) and whether mutations
@@ -369,9 +380,10 @@ packages/writer-sync/src/core/        provider contracts, coordinator, selection
                                      logical clock, entity metadata, transport seam
 packages/writer-sync/src/crypto/      ScopeKeyResolver, DeviceKeyVault contract, payload crypto
 packages/writer-sync/src/operations/  operation header/frame, strict codec, convergence, ports
-src/lib/writerSyncIntegration/materialisation/  Writer factory/materialiser/journal + ingestion
-src/lib/writerSyncIntegration/        Writer table policy, configuration, boot, React context
-src/lib/cloud/                  the Dexie Cloud adapter (realms, members, escrow, facade)
+src/core/sync/materialisation/        Writer factory/materialiser/journal + ingestion
+src/core/sync/                       Writer table policy, configuration, boot and context
+src/app/providers/                   React provider for the shared coordinator
+src/core/cloud/                      the Dexie Cloud adapter (realms, members, escrow, facade)
 ```
 
 - **Zero/one/many providers.** The coordinator honours only configuration
@@ -424,7 +436,7 @@ src/lib/cloud/                  the Dexie Cloud adapter (realms, members, escrow
 - **Domain vs adapter metadata.** Domain rows carry only provider-neutral metadata
   (`accessScopeId`, `createdBy`, `updatedBy`, `mutationId`, `logicalUpdatedAt`);
   `realmId`/`owner` exist only on the adapter's persisted row type
-  (`src/lib/cloud/dexieRow.ts`) and inside `src/lib/cloud/`.
+  (`src/core/cloud/dexieRow.ts`) and inside `src/core/cloud/`.
 - **Package boundary.** The engine lives in `packages/writer-sync` and is consumed
   only through its three public subpaths — `writer-sync/core`, `writer-sync/crypto`,
   `writer-sync/operations`. It never imports from Writer: no `@/` alias, no React,
@@ -432,13 +444,13 @@ src/lib/cloud/                  the Dexie Cloud adapter (realms, members, escrow
   are tests (`packages/writer-sync/test/packageBoundary.test.ts`), and a fixture
   consumer (`test/consumer.test.ts`) proves the ports suffice without the app.
   Everything Writer-specific — table policy, materialisation, configuration, boot and
-  React context — stays in `src/lib/writerSyncIntegration/`.
+  React context — stays in `src/core/sync/`.
 
 ---
 
 ## 7. Local/folder sync distinction
 
-Folder sync (`src/lib/sync/`, `SyncScheduler`) is an entirely separate mechanism from
+Folder sync (`src/core/sync/folder-sync/`, [SyncScheduler](../src/core/sync/scheduling/SyncScheduler.tsx)) is an entirely separate mechanism from
 Dexie Cloud sync:
 
 | | Folder sync | Cloud (Dexie Cloud) |
@@ -501,13 +513,13 @@ Route mounts WriteScreen / ReadScreen / SplitScreen
 | Symbol / File | Role | Consumers |
 |---|---|---|
 | `writer-sync/core` (`packages/writer-sync/src/core/providers.types.ts`) | The capability vocabulary: `SyncProvider` with optional `frameSync` / `realtime` / `discovery` / `accessControl` / `keyDelivery`, plus `SyncProviderBinding`. Backend-neutral; imports nothing from the cloud subsystem | `createSyncCoordinator`, provider adapters |
-| `src/lib/writerSyncIntegration/syncCoordinatorContext.ts` | How UI reaches sync: `useSyncCapability(name)` resolves one capability from the coordinator, or reports its absence | Cloud settings components, boot |
-| `src/lib/writerSyncIntegration/createWriterSyncCoordinator.ts` | Composition root — the only module that knows both the coordinator and the concrete providers | `App.tsx` |
-| `src/lib/cloud/dexieCloudProvider.ts` | Dexie Cloud as a `SyncProvider`; maps the addon's seven sync phases and its escrow union onto the neutral vocabulary | The composition root |
-| `src/lib/cloud/cloudClient.ts` | Sole module touching `db.cloud`; an implementation detail of the adapter, **not** a UI import | `dexieCloudProvider.ts`, cloud subsystem internals |
-| `src/lib/reconcile/index.ts` | Local CRDT ↔ row-body reconciliation: `reconcileDocForMount` (the mount gate, runs with or without any provider) and the shared `applyPulledBody` primitive | `useDocCrdtReady`, `src/lib/cloud/reconcile.ts` |
-| `src/lib/docs/docRepository.ts` | Single write path for `docs` table (`createDoc`, `updateDocBody`, `renameDoc`, `seedDocCrdt`, …) | Hooks, import/restore flows |
-| `src/lib/collab/types.ts` | Engine-agnostic interfaces (`SyncTransport`, `CollabStore`, `PresenceState`) — imports nothing from `yjs` | `YjsProvider`, `DexieCollabStore`, `BroadcastChannelTransport` |
+| `src/core/sync/coordination/syncCoordinatorContext.ts` | How UI reaches sync: `useSyncCapability(name)` resolves one capability from the coordinator, or reports its absence | Cloud settings components, boot |
+| `src/core/sync/coordination/createWriterSyncCoordinator.ts` | Composition root — the only module that knows both the coordinator and the concrete providers | `App.tsx` |
+| `src/core/cloud/dexieCloudProvider.ts` | Dexie Cloud as a `SyncProvider`; maps the addon's seven sync phases and its escrow union onto the neutral vocabulary | The composition root |
+| `src/core/cloud/cloudClient.ts` | Runtime access to `db.cloud`; an implementation detail of the adapter, **not** a UI import | `dexieCloudProvider.ts`, cloud subsystem internals |
+| `src/core/sync/reconciliation/index.ts` | Local CRDT ↔ row-body reconciliation: `reconcileDocForMount` (the mount gate, runs with or without any provider) and the shared `applyPulledBody` primitive | `useDocCrdtReady`, `src/core/cloud/reconcile.ts` |
+| `src/features/documents/repositories/docRepository.ts` | Single write path for `docs` table (`createDoc`, `updateDocBody`, `renameDoc`, `seedDocCrdt`, …) | Hooks, import/restore flows |
+| `src/core/collaboration/types.ts` | Engine-agnostic interfaces (`SyncTransport`, `CollabStore`, `PresenceState`) — imports nothing from `yjs` | `YjsProvider`, `DexieCollabStore`, `BroadcastChannelTransport` |
 | `src/editor/EditorFacade.tsx` | Public boundary for the editor: accepts `EditorProps` (`docId`, `providerFactory`, `mode`, `onChange`, …) and renders `<LexicalEditor>` | `WriteSurface.tsx` is the **sole direct importer**; `Write`, `Read`, `Split` screens use it via `WriteSurface`; `FocusScreen` redirects to the Write route with `?focus=1` |
 
 ---
@@ -516,14 +528,14 @@ Route mounts WriteScreen / ReadScreen / SplitScreen
 
 | Layer | Test type | Files |
 |---|---|---|
-| CRDT / collab | Unit (Vitest) | `src/lib/collab/**/*.test.ts` |
-| DB / schema | Unit | `src/db/**/*.test.ts` |
-| Cloud crypto | Unit — P1–P6 middleware spike | `src/lib/cloud/crypto/middleware.test.ts` |
-| Local reconcile | Unit | `src/lib/reconcile/*.test.ts` |
-| Cloud reconcile | Unit | `src/lib/cloud/reconcile.test.ts`, `escrowReconcile.test.ts` |
+| CRDT / collab | Unit (Vitest) | `src/core/collaboration/**/*.test.ts` |
+| DB / schema | Unit | `src/core/database/**/*.test.ts` |
+| Cloud crypto | Unit — P1–P6 middleware spike | `src/core/cloud/crypto/middleware.test.ts` |
+| Local reconcile | Unit | `src/core/sync/reconciliation/*.test.ts` |
+| Cloud reconcile | Unit | `src/core/cloud/reconcile.test.ts`, `escrowReconcile.test.ts` |
 | Editor | Unit | `src/editor/**/*.test.{ts,tsx}` |
-| Hooks | Unit | `src/hooks/**/*.test.{ts,tsx}`, `src/shared/hooks/**/*.test.{ts,tsx}` |
-| Stores | Unit | `src/store/**/*.test.ts` |
+| Hooks | Unit | `src/{features,core}/**/hooks/*.test.{ts,tsx}`, `src/shared/hooks/*.test.{ts,tsx}` |
+| Stores | Unit | `src/core/state/**/*.test.ts` |
 | UI primitives | Unit, snapshot and consumer | `packages/writer-ui/{src,test}/**/*.test.{ts,tsx}` |
 | Theme / a11y | Unit + snapshot | `src/app/theme/**/*.test.ts`, `src/app/providers/*.test.tsx` |
 | E2E — collab | Playwright | `e2e/multi-tab-sync.spec.ts`, `e2e/cloud-crdt-recovery.spec.ts`, `e2e/cloud-sync.spec.ts` |

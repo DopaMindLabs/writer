@@ -155,7 +155,7 @@ sans UI, and mono meta.
 > **Writer UI** · Font families are wired in [`theme.css`](../packages/writer-ui/styles/theme.css)
 > (`font-sans` = Geist, `font-serif` = Source Serif 4, `font-mono` = Geist Mono). Heading and
 > body presets live in `packages/writer-ui/src/typography/`. The user-preference exception (editor
-> body typeface and size) is plumbed through `src/lib/editorTypography.ts` and applied via the
+> body typeface and size) is plumbed through `src/editor/theme/editorTypography.ts` and applied via the
 > `--editor-font-family` and `--editor-size-scale` CSS custom properties on the editor surface
 > in `src/editor/LexicalEditor.tsx`; defaults resolve via `useEffectiveEditorTypography`.
 
@@ -848,8 +848,8 @@ The right-hand drawer opened from `⋯`. Two forms.
 |---|---|---|
 | `section` | `"outline" \| "info" \| "history" \| "actions"` | `"outline"` |
 
-> **In this repo:** `src/components/chrome/DocInspector.tsx` +
-> `src/components/chrome/DocInspectorIcons.tsx`.
+> **In this repo:** `src/features/document-inspector/components/DocInspector.tsx` +
+> `src/features/document-inspector/components/DocInspectorIcons.tsx`.
 
 ---
 
@@ -896,7 +896,7 @@ The central writing canvas.
 | `focus` | boolean | `false` | Focus mode (620 px max, larger top padding, no breadcrumb). |
 | `breadcrumb` | string | — | Optional breadcrumb above the title. |
 
-> **In this repo:** `src/components/surfaces/WriteSurface.tsx`.
+> **In this repo:** `src/features/writing/components/WriteSurface.tsx`.
 
 ---
 
@@ -917,7 +917,7 @@ The dotted canvas for freeform thoughts/characters/places/lore.
 | `compact` | boolean | `false` |
 | `withSelection` | boolean | `false` |
 
-> **In this repo:** `src/components/surfaces/BrainSpaceCanvas.tsx` (+ `BrainSpaceNote.tsx`,
+> **In this repo:** `src/features/brain-space/components/BrainSpaceCanvas.tsx` (+ `BrainSpaceNote.tsx`,
 > `BrainSpaceConnection.tsx`, `BrainSpaceDetailDrawer.tsx`).
 
 ---
@@ -1070,7 +1070,7 @@ Accessibility preferences are orthogonal `data-*` modifiers that compose with th
 | `data-focus` | `standard` · `enhanced` | `enhanced` thickens the focus ring (`--focus-ring-width`) and paints an extra `--accent` outline. |
 
 > Writer imports the default tokens and applies preference overrides in [`src/app/styles/index.css`](../src/app/styles/index.css).
-> The preference state is in `src/store/a11y.ts` (key `lorem-a11y`, separate from `lorem-ui`),
+> The preference state is in `src/core/state/accessibility.ts` (key `lorem-a11y`, separate from `lorem-ui`),
 > applied by `src/app/providers/A11yPreferenceProvider.tsx` via `src/app/theme/a11y-prefs.ts`. The
 > user-facing controls live in the Settings **Accessibility** tab.
 

@@ -144,6 +144,16 @@ and docs.
   (e.g. **Help Center**). Don't rename a slug just to spell it the British way.
 - When adding or editing copy, match the British spellings already in surrounding text.
 
+## Source layout
+
+Keep the five folders in [the architecture guide](docs/architecture.md#source-layout).
+Routes and providers belong in `src/app/`. Keep product code in `src/features/`,
+platform services in `src/core/`, Lexical in `src/editor/` and Writer-specific helpers
+in `src/shared/`. Import another feature through its root or a
+[named public entry point](scripts/featureImports.mjs). Shared production code
+must stay independent of features. Reusable design system components belong in
+`packages/writer-ui/`, installed with the root `npm ci`.
+
 ## Sync engine boundary (read before touching sync)
 
 The reusable engine lives in **`packages/writer-sync/`** and is consumed only through its
@@ -152,9 +162,8 @@ public subpaths — `writer-sync/core`, `writer-sync/crypto`, `writer-sync/opera
 `packages/writer-sync/package.json` is the source of truth). Bounded QR carriage lives in
 the separate **`packages/writer-qr/`** package, consumed through `writer-qr/encode` and
 `writer-qr/scan`. Writer-specific wiring — table policy, materialisation, configuration,
-boot and React context — lives in **`src/lib/writerSyncIntegration/`**. The old
-`src/lib/syncProviders/` and `src/lib/writerSync/` directories no longer exist; do not
-recreate either name.
+boot and React context — lives in **`src/core/sync/`**. The app supplies
+`src/app/providers/WriterSyncProvider.tsx`. Keep one reusable engine in the package.
 
 - The package must never import from the app: no `@/` alias, no path into `src/`, no React,
   Dexie, Yjs or Lexical, no `node:` builtin, and no wildcard re-export. These are enforced by
@@ -169,11 +178,11 @@ recreate either name.
 
 ## Database schema versions (read before touching `STORES`)
 
-`LoremDB` (`src/db/LoremDB.ts`) declares **one** Dexie version. New tables and index
-changes go straight into `STORES` (`src/db/stores.ts`) under that single `version(1)` —
+`LoremDB` (`src/core/database/LoremDB.ts`) declares **one** Dexie version. New tables and index
+changes go straight into `STORES` (`src/core/database/stores.ts`) under that single `version(1)` —
 do **not** add a `version(2)`, an `upgrade()` callback, or any other migration path. The
 same applies to the other device-local databases (`lipsum-cloud-keystore`,
-`lipsum-device-vault`). This is enforced: `src/db/db.test.ts` and `src/db/buildDb.test.ts`
+`lipsum-device-vault`). This is enforced: `src/core/database/db.test.ts` and `src/core/database/buildDb.test.ts`
 assert `verno === 1`.
 
 Writer has no users. There is no installed data to preserve and no backward compatibility
@@ -181,7 +190,7 @@ to keep — if a local database goes stale, wipe and reseed it (`?reseed=1`) rat
 writing a migration.
 
 Every table in `STORES` must also be classified in
-`src/lib/writerSyncIntegration/writerTablePolicy.ts` — an unclassified table fails
+`src/core/sync/metadata/writerTablePolicy.ts` — an unclassified table fails
 `writerTablePolicy.test.ts`. That classification, not a version number, is what guards a
 new table.
 

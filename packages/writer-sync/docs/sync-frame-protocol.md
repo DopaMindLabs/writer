@@ -27,7 +27,7 @@ cannot apply twice.
 This is what lets Stage 2A add a peer-to-peer provider without touching the data
 path: frames are already immutable, already encrypted, already deduplicated, and
 `applyInboundFrame` is provider-agnostic. The multi-provider contract suite
-(`src/lib/writerSyncIntegration/materialisation/multiProviderContract.test.ts`)
+(`src/core/sync/materialisation/multiProviderContract.test.ts`)
 proves the same frame arriving by two routes materialises once, in either order.
 
 ```
@@ -66,7 +66,7 @@ entity's content fields and the acting principal are inside the payload.
 
 Notably **not** in the header: the acting principal. Attribution (`createdBy`,
 `updatedBy`) is sealed inside the payload and must never be mapped onto a
-provider's ownership concept — asserted in `src/lib/cloud/frameReplication.test.ts`.
+provider's ownership concept — asserted in `src/core/cloud/frameReplication.test.ts`.
 A peer-to-peer provider has no `owner` notion at all, which is exactly why the
 rule exists rather than being left to each adapter's judgement.
 
@@ -615,5 +615,5 @@ standing in for a future host application.
 
 Stage 2A code that is genuinely transport-neutral belongs in the package behind an
 explicit barrel export. Anything that knows a Writer table, a Dexie handle or a
-React hook belongs in `src/lib/writerSyncIntegration/`. The boundary is executable,
+React hook belongs in `src/core/sync/`. The boundary is executable,
 so this is a test failure rather than a review comment.

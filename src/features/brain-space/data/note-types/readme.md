@@ -41,15 +41,15 @@ Rendering dispatches on `NoteLayout` with an exhaustive `switch` closed by
 `assertNever`, so adding a new layout forces every renderer to handle it. To add
 a presentation mode:
 
-1. Add the value to the `NoteLayout` enum in `src/db/schema.ts`.
+1. Add the value to the `NoteLayout` enum in `src/core/database/schema.ts`.
 2. Add its capabilities to `NOTE_LAYOUT_CONFIG` in `types.ts`.
 3. Handle the new `case` wherever a layout is dispatched (the type checker will
    point these out).
 
 ## Adding a note type
 
-1. Add the value to the `NoteKind` enum in `src/db/schema.ts`.
-2. Create `src/data/note-types/my-kind.note-type.ts` exporting a default
+1. Add the value to the `NoteKind` enum in `src/core/database/schema.ts`.
+2. Create `src/features/brain-space/data/note-types/my-kind.note-type.ts` exporting a default
    `NoteTypeDescriptor`.
 3. Add the kind to the relevant template `noteKinds` lists so it appears on the
    toolbar.

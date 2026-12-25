@@ -4,7 +4,7 @@
  * Not part of the cloud subsystem: {@link reconcileDocForMount} gates every
  * editor mount regardless of whether any sync provider is configured, and
  * {@link applyPulledBody} is the shared "body wins" primitive the cloud sweep
- * (`src/lib/cloud/reconcile.ts`) also builds on.
+ * (`src/core/cloud/reconcile.ts`) also builds on.
  */
 export { applyPulledBody } from './applyPulledBody';
 export { reconcileDocForMount } from './reconcileDocForMount';

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as docs from './index';
 
-describe('src/lib/docs barrel', () => {
+describe('src/features/documents/services barrel', () => {
   it('re-exports the repository facade, the empty body and the cascade helper', () => {
     expect(typeof docs.createDoc).toBe('function');
     expect(typeof docs.createDocs).toBe('function');

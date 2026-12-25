@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as revisions from './index';
 
-describe('src/lib/revisions barrel', () => {
+describe('src/features/revisions/services barrel', () => {
   it('re-exports the create/capture/restore helpers, the diff helpers and the throttle constants', () => {
     expect(typeof revisions.createRevision).toBe('function');
     expect(typeof revisions.captureAutoRevision).toBe('function');
