@@ -1,5 +1,5 @@
 
-import { lexicalJsonToPlainText } from '@/lib/revisions/lexicalJsonToPlainText';
+import { lexicalJsonToPlainText } from '@/features/revisions/utils/lexicalJsonToPlainText';
 
 const countTokens = (text: string): number =>
   text.trim().split(/\s+/).filter(Boolean).length;

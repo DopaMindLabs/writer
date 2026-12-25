@@ -17,11 +17,11 @@ export {
   type SegmentOp,
   type SideBySideRow,
   type RowKind,
-} from './diff';
+} from '@/features/revisions/utils/diff';
 export {
   readLexicalBody,
   lexicalJsonToPlainText,
   isParseableBody,
   countWords,
   countCharacters,
-} from './lexicalJsonToPlainText';
+} from '@/features/revisions/utils/lexicalJsonToPlainText';

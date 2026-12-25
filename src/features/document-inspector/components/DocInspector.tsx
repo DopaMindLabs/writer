@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight, Pin, RotateCcw } from '@dopamindlabs/writer-ui/icons';
 import { useUI, type InspectorSection } from '@/store/ui';
-import { useRevisions } from '@/hooks/useRevisions';
+import { useRevisions } from '@/features/revisions/hooks/useRevisions';
 import { useDocument, useSections } from '@/features/documents/hooks/useDocuments';
 import {
   useEffectiveInspectorConfig,
@@ -17,7 +17,7 @@ import {
   countWords,
   lexicalJsonToPlainText,
   restoreRevision,
-} from '@/lib/revisions';
+} from '@/features/revisions/services';
 import { enabledStages } from '@/features/document-inspector/utils/config';
 import { lexicalJsonToOutline, type OutlineEntry } from '@/features/document-inspector/utils/outline';
 import { resolveStatus } from '@/features/document-inspector/utils/status';
@@ -37,7 +37,7 @@ import { cn } from '@dopamindlabs/writer-ui/cn';
 import {
   formatRevisionAge,
   formatRevisionSubtitle,
-} from '@/components/chrome/revisionDisplay';
+} from '@/features/revisions/utils/revisionDisplay';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 
 const TABS: InspectorSection[] = ['outline', 'info', 'history', 'actions'];

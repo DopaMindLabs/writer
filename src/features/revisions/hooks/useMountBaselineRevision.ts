@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { captureBaselineRevision, resetAutoThrottle } from '@/lib/revisions';
+import { captureBaselineRevision, resetAutoThrottle } from '@/features/revisions/services';
 
 /**
  * Capture the document's baseline revision once per mount (keyed by id), using

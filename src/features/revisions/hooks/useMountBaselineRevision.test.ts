@@ -1,12 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
 
-vi.mock('@/lib/revisions', () => ({
+vi.mock('@/features/revisions/services', () => ({
   captureBaselineRevision: vi.fn(async () => {}),
   resetAutoThrottle: vi.fn(),
 }));
 
-const { captureBaselineRevision, resetAutoThrottle } = await import('@/lib/revisions');
+const { captureBaselineRevision, resetAutoThrottle } = await import('@/features/revisions/services');
 const { useMountBaselineRevision } = await import('./useMountBaselineRevision');
 
 describe('useMountBaselineRevision', () => {

@@ -14,7 +14,7 @@ import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { Pin, RotateCcw } from '@dopamindlabs/writer-ui/icons';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { useUI, type DiffMode } from '@/store/ui';
-import { useRevisions } from '@/hooks/useRevisions';
+import { useRevisions } from '@/features/revisions/hooks/useRevisions';
 import { db } from '@/db/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import type { Doc, Revision } from '@/db/schema';
@@ -23,13 +23,13 @@ import {
   computeSideBySideDiff,
   lexicalJsonToPlainText,
   restoreRevision,
-} from '@/lib/revisions';
+} from '@/features/revisions/services';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { appLogger } from '@/lib/appLogger';
 import {
   formatRevisionAge,
   formatRevisionSubtitle,
-} from './revisionDisplay';
+} from '@/features/revisions/utils/revisionDisplay';
 
 interface VersionHistoryModalProps {
   doc: Doc;

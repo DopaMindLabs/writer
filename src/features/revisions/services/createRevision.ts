@@ -6,7 +6,7 @@ import {
   currentPrincipal,
   newEntityMetadata,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
-import { countWords, lexicalJsonToPlainText } from './lexicalJsonToPlainText';
+import { countWords, lexicalJsonToPlainText } from '@/features/revisions/utils/lexicalJsonToPlainText';
 
 export const MAX_AUTO_REVISIONS_PER_DOC = 30;
 

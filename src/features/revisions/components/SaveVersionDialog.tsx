@@ -12,7 +12,7 @@ import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { useUI } from '@/store/ui';
 import { db } from '@/db/db';
-import { createRevision } from '@/lib/revisions';
+import { createRevision } from '@/features/revisions/services';
 import { appLogger } from '@/lib/appLogger';
 
 interface SaveVersionDialogProps {

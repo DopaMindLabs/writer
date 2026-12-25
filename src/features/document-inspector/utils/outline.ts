@@ -1,6 +1,6 @@
 import { $getRoot } from 'lexical';
 import { $isHeadingNode } from '@lexical/rich-text';
-import { readLexicalBody } from '@/lib/revisions';
+import { readLexicalBody } from '@/features/revisions/services';
 
 export interface OutlineEntry {
   readonly level: number;

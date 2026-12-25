@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
 import type { Revision } from '@/db/schema';
-import { useEncryptedLiveQuery } from './useEncryptedLiveQuery';
+import { useEncryptedLiveQuery } from '@/hooks/useEncryptedLiveQuery';
 
 export const useRevisions = (
   docId: string | null | undefined,

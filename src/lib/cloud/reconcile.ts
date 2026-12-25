@@ -10,7 +10,7 @@ import {
   type Reconcilable,
   type ReconcileResult,
 } from '@/lib/reconcile';
-import { createRevision } from '@/lib/revisions';
+import { createRevision } from '@/features/revisions/services';
 import { NO_FLUSH, type FlushResult } from '@/lib/collab/flush.types';
 import { cloudSyncState, cloudSyncComplete, cloudCurrentUser } from './cloudClient';
 import { onDeviceKeyRingChange } from './crypto/keyStore';

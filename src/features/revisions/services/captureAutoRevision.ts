@@ -4,7 +4,7 @@ import {
   AUTO_REVISION_MIN_INTERVAL_MS,
   createRevision,
 } from './createRevision';
-import { lexicalJsonToPlainText } from './lexicalJsonToPlainText';
+import { lexicalJsonToPlainText } from '@/features/revisions/utils/lexicalJsonToPlainText';
 
 interface ThrottleEntry {
   lastAt: number;

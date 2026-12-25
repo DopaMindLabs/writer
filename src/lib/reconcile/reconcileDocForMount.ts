@@ -5,7 +5,7 @@ import {
   readDocBodyBaseline,
   updateDocBody,
 } from '@/features/documents/services';
-import { createRevision } from '@/lib/revisions';
+import { createRevision } from '@/features/revisions/services';
 import { applyPulledBody } from './applyPulledBody';
 import type {
   MountReconcileAction,

@@ -6,7 +6,7 @@ import {
   touchedMetadataFields,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { createRevision } from './createRevision';
-import { isParseableBody } from './lexicalJsonToPlainText';
+import { isParseableBody } from '@/features/revisions/utils/lexicalJsonToPlainText';
 
 export interface RestoreRevisionOpts {
   label?: string;
