@@ -5,7 +5,7 @@ import { STORES } from '@/core/database/stores';
 import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
 import type { ScopeKeyResolver } from 'writer-sync/crypto';
 import { generateDeviceIdentity } from 'writer-sync/crypto';
-import { createOperationJournalMiddleware } from '@/lib/writerSyncIntegration/materialisation/operationJournalMiddleware';
+import { createOperationJournalMiddleware } from '@/core/sync/materialisation/operationJournalMiddleware';
 import {
   localOnlyTables,
   rowEnvelopeTables,

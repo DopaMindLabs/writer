@@ -23,7 +23,7 @@ import {
   createAttachmentChunkStore,
   manifestForAttachment,
 } from './attachmentChunkStore';
-import { recordPeerAcknowledgement } from './materialisation/acknowledgeDeletions';
+import { recordPeerAcknowledgement } from '@/core/sync/materialisation/acknowledgeDeletions';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { chunkedBlobFieldFor } from '@/core/sync/metadata/writerTablePolicy';
 import { peerSessions } from './peerSessionRegistry';

@@ -9,7 +9,7 @@ import {
   keepPendingHistory,
   releaseDeletions,
   vouchForSettledHistory,
-} from './materialisation/releaseDeletions';
+} from '@/core/sync/materialisation/releaseDeletions';
 import type { PeerSessionRegistry } from './peerSessionRegistry';
 
 /**

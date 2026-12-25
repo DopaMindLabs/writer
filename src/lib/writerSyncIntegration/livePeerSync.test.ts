@@ -28,8 +28,8 @@ import { appLogger } from '@/core/logging/appLogger';
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
 import { sampleWriterNotebookAssets } from '@/shared/testing/fixtures/fixtures';
 import { startLivePeerSync } from './livePeerSync';
-import { prepareFramePayload } from './materialisation/attachmentFramePayload';
-import { makePutFrame, signAuthoredFrames } from './materialisation/writerOperationFactory';
+import { prepareFramePayload } from '@/core/sync/materialisation/attachmentFramePayload';
+import { makePutFrame, signAuthoredFrames } from '@/core/sync/materialisation/writerOperationFactory';
 import { createPeerSessionRegistry, peerSessions } from './peerSessionRegistry';
 import { removeTrustedDevice } from './removeTrustedDevice';
 

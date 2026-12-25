@@ -33,7 +33,7 @@ import type {
 } from 'writer-sync/operations';
 import type { SyncProviderBinding, TrustedDeviceRecord } from 'writer-sync/core';
 import type { AccountDeviceIdentity } from '@/lib/writerSyncIntegration/accountDeviceIdentity.types';
-import type { ScopeRebindingReceipt } from '@/lib/writerSyncIntegration/materialisation/scopeRebinding.types';
+import type { ScopeRebindingReceipt } from '@/core/sync/materialisation/scopeRebinding.types';
 import { CLOUD_STORES, STORES } from './stores';
 
 /**

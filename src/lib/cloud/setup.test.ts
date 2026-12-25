@@ -3,8 +3,8 @@ import Dexie from 'dexie';
 import dexieCloud from 'dexie-cloud-addon';
 import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
 import { journalledTables, localOnlyTables } from '@/core/sync/metadata/writerTablePolicy';
-import { prepareFramePayload } from '@/lib/writerSyncIntegration/materialisation/attachmentFramePayload';
-import { makePutFrame } from '@/lib/writerSyncIntegration/materialisation/writerOperationFactory';
+import { prepareFramePayload } from '@/core/sync/materialisation/attachmentFramePayload';
+import { makePutFrame } from '@/core/sync/materialisation/writerOperationFactory';
 import { LoremDB } from '@/core/database/LoremDB';
 import { createEncryptionMiddleware } from './crypto/middleware';
 import {

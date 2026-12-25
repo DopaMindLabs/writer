@@ -32,12 +32,12 @@ import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { peerSessions } from './peerSessionRegistry';
 import { getJournalRetentionDaysFor } from './journalRetentionPreference';
 import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
-import { recordPeerAcknowledgement } from './materialisation/acknowledgeDeletions';
-import { createWriterOperationStore } from './materialisation/writerOperationStore';
-import { seenOperations } from './materialisation/seenOperations';
-import { createWriterFullState } from './materialisation/writerFullState';
-import { writerJournalDeps } from './materialisation/writerJournalDeps';
-import { sweepUnappliedFrames } from './materialisation/frameIngestion';
+import { recordPeerAcknowledgement } from '@/core/sync/materialisation/acknowledgeDeletions';
+import { createWriterOperationStore } from '@/core/sync/materialisation/writerOperationStore';
+import { seenOperations } from '@/core/sync/materialisation/seenOperations';
+import { createWriterFullState } from '@/core/sync/materialisation/writerFullState';
+import { writerJournalDeps } from '@/core/sync/materialisation/writerJournalDeps';
+import { sweepUnappliedFrames } from '@/core/sync/materialisation/frameIngestion';
 import { createAttachmentChunkStore } from './attachmentChunkStore';
 
 /**

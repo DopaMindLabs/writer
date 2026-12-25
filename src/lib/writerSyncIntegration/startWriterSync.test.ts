@@ -4,10 +4,10 @@ import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 import { asDeviceId, asOperationId, compareTimestamps, createSyncCoordinator } from 'writer-sync/core';
 import type { SyncProvider } from 'writer-sync/core';
 import { appLogger } from '@/core/logging/appLogger';
-import { compactJournal } from './materialisation/compactJournal';
+import { compactJournal } from '@/core/sync/materialisation/compactJournal';
 import { startWriterSync } from './startWriterSync';
 
-vi.mock('./materialisation/compactJournal', () => ({
+vi.mock('@/core/sync/materialisation/compactJournal', () => ({
   compactJournal: vi.fn(() => Promise.resolve()),
 }));
 

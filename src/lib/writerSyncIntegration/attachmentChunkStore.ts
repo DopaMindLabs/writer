@@ -1,11 +1,11 @@
-import { contentOf } from './materialisation/attachmentCiphertext';
+import { contentOf } from '@/core/sync/materialisation/attachmentCiphertext';
 import type { LoremDB } from '@/core/database/LoremDB';
 import type { SyncAttachmentChunk } from '@/core/database/schema';
 import { appLogger } from '@/core/logging/appLogger';
 import { invariant } from '@/shared/utils/invariant';
 import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
-import { hasAccessScope, openJournalledPut } from './materialisation/journalledRow';
-import { manifestOf } from './materialisation/attachmentFrameMaterialiser';
+import { hasAccessScope, openJournalledPut } from '@/core/sync/materialisation/journalledRow';
+import { manifestOf } from '@/core/sync/materialisation/attachmentFrameMaterialiser';
 import { fromBase64, toBase64, type ScopeKeyResolver } from 'writer-sync/crypto';
 import {
   buildChunkManifest,
@@ -18,9 +18,9 @@ import {
   type EncryptedSyncFrame,
 } from 'writer-sync/operations';
 import { chunkedBlobFieldFor, journalledTables } from '@/core/sync/metadata/writerTablePolicy';
-import { admittedFrame, requireJournalledTable } from './materialisation/frameAdmission';
-import { sweepUnappliedFrames } from './materialisation/frameIngestion';
-import { createWriterFrameVerifier } from './materialisation/writerFrameVerifier';
+import { admittedFrame, requireJournalledTable } from '@/core/sync/materialisation/frameAdmission';
+import { sweepUnappliedFrames } from '@/core/sync/materialisation/frameIngestion';
+import { createWriterFrameVerifier } from '@/core/sync/materialisation/writerFrameVerifier';
 
 const chunkedTables = journalledTables().filter((table) => chunkedBlobFieldFor(table) !== undefined);
 

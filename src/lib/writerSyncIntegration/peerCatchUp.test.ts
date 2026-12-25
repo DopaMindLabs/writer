@@ -30,8 +30,8 @@ import {
 } from 'writer-sync/pairing';
 import { createPeerCatchUp } from './peerCatchUp';
 import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
-import { sweepUnappliedFrames } from './materialisation/frameIngestion';
-import { makeDeleteFrame, makePutFrame } from './materialisation/writerOperationFactory';
+import { sweepUnappliedFrames } from '@/core/sync/materialisation/frameIngestion';
+import { makeDeleteFrame, makePutFrame } from '@/core/sync/materialisation/writerOperationFactory';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { TRANSFER_DEADLINE_MILLIS } from './rootSecretHandover';
 import { peerLinkStatus } from './peerLinkStatus';
@@ -1261,7 +1261,7 @@ describe('createPeerCatchUp', () => {
       'writer-sync/crypto'
     );
     const { makePutFrame, signAuthoredFrames } = await import(
-      './materialisation/writerOperationFactory'
+      '@/core/sync/materialisation/writerOperationFactory'
     );
     const cloudDb = new LoremDB(`peer-catch-up-cloud-${crypto.randomUUID()}`, {
       cloud: true,

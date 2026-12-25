@@ -27,11 +27,11 @@ import {
   TRANSFER_CHUNK_BYTES,
   type CatchUpMessage,
 } from 'writer-sync/operations';
-import { prepareFramePayload } from './materialisation/attachmentFramePayload';
+import { prepareFramePayload } from '@/core/sync/materialisation/attachmentFramePayload';
 import {
   makePutFrame,
   signAuthoredFrames,
-} from './materialisation/writerOperationFactory';
+} from '@/core/sync/materialisation/writerOperationFactory';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { createAttachmentChunkStore, manifestForAttachment } from './attachmentChunkStore';
 
