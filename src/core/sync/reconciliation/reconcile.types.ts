@@ -21,6 +21,12 @@ export interface ReconcileResult {
  */
 export type MountReconcileAction = ReconcileResult['action'] | 'accepted';
 
+export interface MountReconcileResult {
+  readonly action: MountReconcileAction;
+  /** The body that won reconciliation, used to initialise the editor's save baseline. */
+  readonly body: string;
+}
+
 export interface ReconcileMountOptions {
   /**
    * Whether to mint the pre-sync safety revision when the losing CRDT holds

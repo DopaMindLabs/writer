@@ -43,14 +43,10 @@ interface InboundDocRefreshOptions {
  */
 const refreshOne = async (db: LoremDB, docId: string): Promise<boolean> => {
   try {
-    const doc = await db.docs.get(docId);
-    // Gone between the frame applying and this running — a later delete, or a
-    // row this device holds no key for.
-    if (typeof doc?.body !== 'string') return false;
-    const action = await reconcileDocForMount(docId, doc.body, {
+    const result = await reconcileDocForMount(docId, db, {
       cleanSnapshotRevision: 'skip',
     });
-    return action === 'reseeded';
+    return result?.action === 'reseeded';
   } catch (error: unknown) {
     appLogger.warn('refreshing a document a peer wrote failed', { docId, error });
     return false;

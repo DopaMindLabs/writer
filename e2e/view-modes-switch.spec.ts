@@ -10,17 +10,30 @@ test('mode tabs and focus toggle move between doc views', async ({ page }) => {
   await page.goto(`/#/s/${spaceId}`);
   await page.waitForURL(/#\/s\/[^/]+\/d\/[^/]+/);
 
+  const body = page.getByTestId('document-body').first();
+  await expect(body).toBeEditable();
+  await body.click();
+  await page.keyboard.press('Control+End');
+  await page.keyboard.insertText('Last edit before switching.');
   await page.getByRole('link', { name: 'read', exact: true }).click();
   await page.waitForURL(/\/read/);
+  await expect(body).toHaveAttribute('contenteditable', 'false');
+  await expect(body).toContainText('Last edit before switching.');
 
   await page.getByRole('link', { name: 'split', exact: true }).click();
   await page.waitForURL(/\/split/);
+  await expect(page.getByTestId('split-right-pane-select')).toBeVisible();
+  await expect(body).toContainText('Last edit before switching.');
 
   await page.getByRole('link', { name: 'write', exact: true }).click();
   await page.waitForURL(/\/d\/[^/?#]+$/);
+  await expect(body).toBeEditable();
+  await expect(body).toContainText('Last edit before switching.');
 
   await page.getByTestId('focus-toggle').click();
   await expect(page).toHaveURL(/focus=1/);
   await page.getByTestId('focus-toggle').click();
   await expect(page).not.toHaveURL(/focus=1/);
+  await page.reload();
+  await expect(body).toContainText('Last edit before switching.');
 });

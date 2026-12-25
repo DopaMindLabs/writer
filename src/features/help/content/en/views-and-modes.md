@@ -23,8 +23,8 @@ with `kbd:mod+\` — press again to bring the chrome back.
 
 ## Read
 
-A non-editable reading view of the finished prose. Use it to review a draft as
-your reader will see it.
+Read shows your draft in a read-only view. You can switch straight from Write
+after typing and see your latest edits without waiting for autosave.
 
 ## Split
 

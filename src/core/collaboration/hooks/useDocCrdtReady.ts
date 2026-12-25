@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { db } from '@/core/database/db';
 import { reconcileDocForMount } from '@/core/sync/reconciliation';
 import { crdtMountFailDocId } from '@/app/bootstrap/e2eFaults';
 
@@ -11,7 +12,7 @@ import { crdtMountFailDocId } from '@/app/bootstrap/e2eFaults';
  */
 export type DocCrdtReadiness =
   | { state: 'pending' }
-  | { state: 'ready' }
+  | { state: 'ready'; body: string }
   | { state: 'failed'; error: Error; retry: () => void };
 
 const toError = (value: unknown): Error =>
@@ -21,15 +22,13 @@ const toError = (value: unknown): Error =>
  * Gate the editor mount until the document's CRDT log has been reconciled against
  * its current row body. A failed reconciliation keeps the editor closed rather
  * than mounting over an empty or stale Y.Doc (which a later autosave could persist
- * over the real body); the surface can retry. Keyed on `docId`; the latest `body`
- * is read through a ref so ordinary autosaves neither re-run the gate nor remount.
+ * over the real body). Key the gate on the document alone. The queued read
+ * supplies the body, so a later autosave does not remount the editor.
  */
-export const useDocCrdtReady = (docId: string, body: string): DocCrdtReadiness => {
+export const useDocCrdtReady = (docId: string): DocCrdtReadiness => {
   const [readiness, setReadiness] = useState<DocCrdtReadiness>({ state: 'pending' });
   const [attempt, setAttempt] = useState(0);
   const [lastDocId, setLastDocId] = useState(docId);
-  const bodyRef = useRef(body);
-  bodyRef.current = body;
 
   // Adjust during render (React's sanctioned pattern for prop-driven state):
   // switching documents must not commit a frame that still carries the previous
@@ -51,10 +50,11 @@ export const useDocCrdtReady = (docId: string, body: string): DocCrdtReadiness =
     const run =
       docId === crdtMountFailDocId()
         ? Promise.reject(new Error('forced CRDT mount failure (E2E)'))
-        : reconcileDocForMount(docId, bodyRef.current);
+        : reconcileDocForMount(docId, db);
     run
-      .then(() => {
-        if (active) setReadiness({ state: 'ready' });
+      .then((result) => {
+        if (!result) throw new Error('Document unavailable during editor mount');
+        if (active) setReadiness({ state: 'ready', body: result.body });
       })
       .catch((error: unknown) => {
         if (active) setReadiness({ state: 'failed', error: toError(error), retry });

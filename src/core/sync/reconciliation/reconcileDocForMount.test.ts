@@ -14,6 +14,17 @@ import {
   updateRows,
 } from '@/shared/testing/fixtures/reconcileFixtures';
 import { reconcileDocForMount } from './reconcileDocForMount';
+import type { ReconcileMountOptions } from './reconcile.types';
+
+// A peer updates the document row independently of our local edit log.
+const reconcileSavedBody = async (
+  docId: string,
+  body: string,
+  options?: ReconcileMountOptions,
+) => {
+  await db.docs.update(docId, { body });
+  return (await reconcileDocForMount(docId, db, options))?.action;
+};
 
 describe('reconcileDocForMount', () => {
   beforeEach(async () => {
@@ -25,7 +36,7 @@ describe('reconcileDocForMount', () => {
     const body = canon('pulled while the doc was closed');
     await addDocWithoutCrdt('d1', body);
 
-    await reconcileDocForMount('d1', body);
+    await reconcileSavedBody('d1', body);
 
     expect(await crdtSnapshot('d1')).toBe(body);
     expect(await db.revisions.where('docId').equals('d1').count()).toBe(0);
@@ -38,7 +49,7 @@ describe('reconcileDocForMount', () => {
     await seedLocalDoc('d1', canon('stale local content'));
     await writeDocBodyBaseline('d1', canon('stale local content'));
 
-    await reconcileDocForMount('d1', canon('newer pulled content'));
+    await reconcileSavedBody('d1', canon('newer pulled content'));
 
     expect(await crdtSnapshot('d1')).toBe(canon('newer pulled content'));
     const revisions = await db.revisions.where('docId').equals('d1').toArray();
@@ -55,7 +66,7 @@ describe('reconcileDocForMount', () => {
     await seedLocalDoc('d1', canon('typed but not yet autosaved'));
     await writeDocBodyBaseline('d1', canon('stale body'));
 
-    await reconcileDocForMount('d1', canon('stale body'));
+    await reconcileSavedBody('d1', canon('stale body'));
 
     expect(await crdtSnapshot('d1')).toBe(canon('typed but not yet autosaved'));
     const doc = await db.docs.get('d1');
@@ -68,7 +79,7 @@ describe('reconcileDocForMount', () => {
     await seedLocalDoc('d1', canon('already in sync'));
     const before = await updateRows('d1');
 
-    await reconcileDocForMount('d1', canon('already in sync'));
+    await reconcileSavedBody('d1', canon('already in sync'));
 
     expect(await updateRows('d1')).toHaveLength(before.length);
     expect(await db.revisions.where('docId').equals('d1').count()).toBe(0);
@@ -88,7 +99,7 @@ describe('reconcileDocForMount', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
       await expect(
-        reconcileDocForMount('d1', canon('different pulled content')),
+        reconcileSavedBody('d1', canon('different pulled content')),
       ).resolves.toBe('reseeded');
 
       warn.mockRestore();
@@ -98,7 +109,7 @@ describe('reconcileDocForMount', () => {
       await seedUnprovableDoc();
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-      await reconcileDocForMount('d1', canon('different pulled content'));
+      await reconcileSavedBody('d1', canon('different pulled content'));
 
       // Preferring the CRDT here would push unprovable local text into a synced
       // row and on to every other device; preferring the row keeps the guess local.
@@ -111,7 +122,7 @@ describe('reconcileDocForMount', () => {
       await seedUnprovableDoc();
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-      await reconcileDocForMount('d1', canon('different pulled content'));
+      await reconcileSavedBody('d1', canon('different pulled content'));
 
       const revisions = await db.revisions.where('docId').equals('d1').toArray();
       expect(revisions).toHaveLength(1);
@@ -123,7 +134,7 @@ describe('reconcileDocForMount', () => {
       await seedUnprovableDoc();
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-      await reconcileDocForMount('d1', canon('different pulled content'));
+      await reconcileSavedBody('d1', canon('different pulled content'));
 
       expect(warn).toHaveBeenCalledTimes(1);
       // Diagnostics identify the doc without carrying its text.
@@ -141,7 +152,7 @@ describe('reconcileDocForMount', () => {
     it('reports that the log already matched the body', async () => {
       await seedLocalDoc('d1', canon('already in sync'));
 
-      await expect(reconcileDocForMount('d1', canon('already in sync'))).resolves.toBe(
+      await expect(reconcileSavedBody('d1', canon('already in sync'))).resolves.toBe(
         'accepted',
       );
     });
@@ -150,7 +161,7 @@ describe('reconcileDocForMount', () => {
       await seedLocalDoc('d1', canon('stale local content'));
       await writeDocBodyBaseline('d1', canon('stale local content'));
 
-      await expect(reconcileDocForMount('d1', canon('newer pulled content'))).resolves.toBe(
+      await expect(reconcileSavedBody('d1', canon('newer pulled content'))).resolves.toBe(
         'reseeded',
       );
     });
@@ -162,7 +173,7 @@ describe('reconcileDocForMount', () => {
         restoreBody: () => Promise.resolve(),
       });
 
-      await expect(reconcileDocForMount('d1', canon('newer pulled content'))).resolves.toBe(
+      await expect(reconcileSavedBody('d1', canon('newer pulled content'))).resolves.toBe(
         'restored',
       );
 
@@ -173,7 +184,7 @@ describe('reconcileDocForMount', () => {
       await seedLocalDoc('d1', canon('typed but not yet autosaved'));
       await writeDocBodyBaseline('d1', canon('stale body'));
 
-      await expect(reconcileDocForMount('d1', canon('stale body'))).resolves.toBe(
+      await expect(reconcileSavedBody('d1', canon('stale body'))).resolves.toBe(
         'kept-local',
       );
     });
@@ -190,7 +201,7 @@ describe('reconcileDocForMount', () => {
       await seedLocalDoc('d1', canon('saved local content'));
       await writeDocBodyBaseline('d1', canon('saved local content'));
 
-      await reconcileDocForMount('d1', canon('arrived from a peer'), {
+      await reconcileSavedBody('d1', canon('arrived from a peer'), {
         cleanSnapshotRevision: 'skip',
       });
 
@@ -202,7 +213,7 @@ describe('reconcileDocForMount', () => {
       await seedLocalDoc('d1', canon('typed but not yet autosaved'));
       await writeDocBodyBaseline('d1', canon('older saved body'));
 
-      await reconcileDocForMount('d1', canon('arrived from a peer'), {
+      await reconcileSavedBody('d1', canon('arrived from a peer'), {
         cleanSnapshotRevision: 'skip',
       });
 
@@ -216,7 +227,7 @@ describe('reconcileDocForMount', () => {
       await deleteDocBodyBaseline('d1');
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-      await reconcileDocForMount('d1', canon('arrived from a peer'), {
+      await reconcileSavedBody('d1', canon('arrived from a peer'), {
         cleanSnapshotRevision: 'skip',
       });
 
@@ -232,9 +243,10 @@ describe('reconcileDocForMount', () => {
     await seedLocalDoc('d1', canon('stale local content'));
     await writeDocBodyBaseline('d1', canon('stale local content'));
 
+    await db.docs.update('d1', { body: canon('newer pulled content') });
     await Promise.all([
-      reconcileDocForMount('d1', canon('newer pulled content')),
-      reconcileDocForMount('d1', canon('newer pulled content')),
+      reconcileDocForMount('d1', db),
+      reconcileDocForMount('d1', db),
     ]);
 
     expect(await db.revisions.where('docId').equals('d1').count()).toBe(1);
@@ -251,7 +263,7 @@ describe('reconcileDocForMount', () => {
       await seedLocalDoc('d1', canon('typed but not yet autosaved'));
       await writeDocBodyBaseline('d1', canon('stale body'));
       await db.docs.update('d1', { updatedAt: rowUpdatedAt });
-      await reconcileDocForMount('d1', canon('stale body'));
+      await reconcileSavedBody('d1', canon('stale body'));
       return crdtSnapshot('d1');
     };
 

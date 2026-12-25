@@ -11,6 +11,7 @@ export { reconcileDocForMount } from './reconcileDocForMount';
 export { runUnderSyncApplyLock } from './syncApplyLock';
 export type {
   MountReconcileAction,
+  MountReconcileResult,
   Reconcilable,
   ReconcileMountOptions,
   ReconcileResult,

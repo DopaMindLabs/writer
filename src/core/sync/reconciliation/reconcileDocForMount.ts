@@ -1,3 +1,4 @@
+import type { LoremDB } from '@/core/database/LoremDB';
 import { collabStore } from '@/core/collaboration/collabStore';
 import { serializeDocSnapshot } from '@/core/collaboration/yjs/snapshot';
 import {
@@ -8,7 +9,7 @@ import {
 import { createRevision } from '@/features/revisions/services';
 import { applyPulledBody } from './applyPulledBody';
 import type {
-  MountReconcileAction,
+  MountReconcileResult,
   ReconcileMountOptions,
 } from './reconcile.types';
 
@@ -45,26 +46,40 @@ import type {
  * Idempotent: a doc whose CRDT already equals its body is left untouched.
  */
 
-/** The decision itself, run once the queue below reaches this document. */
+// An unmount can save after the next view rendered. Read the row, the
+// provenance marker and the edit log together, once this document reaches
+// the front of the queue. Reconstruct the editor outside the transaction.
+const readMountState = (docId: string, db: LoremDB) =>
+  db.transaction('r', db.docs, db.meta, db.docUpdates, async () => {
+    const doc = await db.docs.get(docId);
+    if (typeof doc?.body !== 'string') return null;
+    const [baseline, updates] = await Promise.all([
+      readDocBodyBaseline(docId),
+      collabStore.loadAll(docId),
+    ]);
+    return { body: doc.body, baseline, updates };
+  });
+
 const reconcileNow = async (
   docId: string,
-  body: string,
+  db: LoremDB,
   options: ReconcileMountOptions,
-): Promise<MountReconcileAction> => {
-  const updates = await collabStore.loadAll(docId);
+): Promise<MountReconcileResult | null> => {
+  const state = await readMountState(docId, db);
+  if (!state) return null;
+  const { body, baseline, updates } = state;
   const localSnapshot = serializeDocSnapshot(docId, updates);
   if (localSnapshot === body) {
-    await acceptPulledDocBody(docId, body);
-    return 'accepted';
+    if (baseline !== body) await acceptPulledDocBody(docId, body);
+    return { action: 'accepted', body };
   }
 
   // No CRDT lineage (a cloud sign-out clears the local-only log) but the row still
   // has a body: there is nothing local to preserve, so heal straight from it.
   if (updates.length === 0) {
-    return (await applyPulledBody({ id: docId, body })).action;
+    return { action: (await applyPulledBody({ id: docId, body })).action, body };
   }
 
-  const baseline = await readDocBodyBaseline(docId);
   if (baseline === null) {
     // The marker is written transactionally with every row write, so its absence
     // means something upstream went wrong. Report it — but do not fail the gate:
@@ -77,13 +92,13 @@ const reconcileNow = async (
     // Unsaved keystrokes: the row still equals what we last wrote, so persist the
     // CRDT snapshot rather than discarding it.
     await updateDocBody(docId, localSnapshot);
-    return 'kept-local';
+    return { action: 'kept-local', body: localSnapshot };
   }
 
   if (options.cleanSnapshotRevision !== 'skip' || baseline !== localSnapshot) {
     await createRevision(docId, localSnapshot, { kind: 'manual', label: 'pre-sync' });
   }
-  return (await applyPulledBody({ id: docId, body })).action;
+  return { action: (await applyPulledBody({ id: docId, body })).action, body };
 };
 
 /**
@@ -96,20 +111,20 @@ const reconcileNow = async (
  * dropped, so the later one re-reads and settles on the newest body instead of
  * leaving the editor a version behind.
  */
-const running = new Map<string, Promise<MountReconcileAction>>();
+const running = new Map<string, Promise<MountReconcileResult | null>>();
 
 export const reconcileDocForMount = async (
   docId: string,
-  body: string,
+  db: LoremDB,
   options: ReconcileMountOptions = {},
-): Promise<MountReconcileAction> => {
+): Promise<MountReconcileResult | null> => {
   const queued = running.get(docId);
   const settled = queued?.then(
     () => undefined,
     () => undefined,
   );
   const run = (settled ?? Promise.resolve()).then(() =>
-    reconcileNow(docId, body, options),
+    reconcileNow(docId, db, options),
   );
   running.set(docId, run);
   try {

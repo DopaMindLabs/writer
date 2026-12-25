@@ -8,6 +8,7 @@ import type { Doc } from '@/core/database/schema';
 const editorMocks = vi.hoisted(() => ({
   capturedOnChange: undefined as ((s: string) => void) | undefined,
   mountCount: 0,
+  persistedBody: '',
   crdtState: 'ready' as 'pending' | 'ready' | 'failed',
   retry: (): void => undefined,
 }));
@@ -27,7 +28,7 @@ vi.mock('@/core/collaboration/hooks/useDocCrdtReady', () => ({
   useDocCrdtReady: () =>
     editorMocks.crdtState === 'failed'
       ? { state: 'failed', error: new Error('gate failed'), retry: editorMocks.retry }
-      : { state: editorMocks.crdtState },
+      : { state: editorMocks.crdtState, body: NEW_BODY },
 }));
 
 vi.mock('@/editor/EditorFacade', async () => {
@@ -37,10 +38,12 @@ vi.mock('@/editor/EditorFacade', async () => {
       docId: string;
       mode: string;
       placeholder?: string;
+      persistedBody: string;
       locked?: boolean;
       onChange?: (s: string) => void;
     }) => {
       editorMocks.capturedOnChange = props.onChange;
+      editorMocks.persistedBody = props.persistedBody;
       useEffect(() => {
         editorMocks.mountCount += 1;
       }, []);
@@ -126,6 +129,11 @@ describe('WriteSurface', () => {
       await new Promise((resolve) => setTimeout(resolve, 40));
     });
     expect(editorMocks.mountCount).toBe(1);
+  });
+
+  it('uses the reconciled body as the initial save baseline when the view rendered older text', () => {
+    render(<WriteSurface doc={doc} mode="read" />);
+    expect(editorMocks.persistedBody).toBe(NEW_BODY);
   });
 
   it('renders editor stub with doc body and mode', () => {

@@ -40,7 +40,7 @@ export const WriteSurface = ({ doc, mode, locked = false }: WriteSurfaceProps) =
   // Hold the editor back until the CRDT log is reconciled — a doc whose log was
   // wiped (cloud sign-out) must not mount blank and autosave empty over its real
   // body. A failed reconciliation keeps the editor closed and offers a retry.
-  const crdt = useDocCrdtReady(doc.id, doc.body);
+  const crdt = useDocCrdtReady(doc.id);
 
   const { effective } = useEffectiveInspectorConfig(doc.spaceId);
   const highlightOn = effective.highlightOverLimit;
@@ -92,11 +92,7 @@ export const WriteSurface = ({ doc, mode, locked = false }: WriteSurfaceProps) =
             onChange={handleChange}
             mode={mode}
             locked={locked}
-            // The body persisted at this mount seeds the autosave baseline, so a
-            // freshly-seeded clean editor is not mistaken for one with unsaved
-            // edits by cloud reconciliation. The editor is keyed above, so this is
-            // captured once per mount and a later pull does not move the baseline.
-            persistedBody={doc.body}
+            persistedBody={crdt.body}
             wordLimit={wordLimit}
             charLimit={charLimit}
             {...typography}

@@ -495,9 +495,10 @@ independently ~600 ms later (or on unmount/flush).
 Route mounts WriteScreen / ReadScreen / SplitScreen
   (FocusScreen redirects to Write with ?focus=1)
   → useCollab() → CollabConfig (providerFactory, username, cursorColor)
-  → useDocCrdtReady(docId)       — ensures docUpdates log is not empty
-      → collabStore.reseedIfEmpty(docId, seedFromLexicalJson(doc.body))
-  → <EditorFacade> mounts with providerFactory
+  → useDocCrdtReady(docId) waits for the document's reconciliation queue
+      → read the body, local baseline and update log in one read-only transaction
+      → compare the snapshot outside the transaction and reconcile any differences
+  → <EditorFacade> mounts with providerFactory and the reconciled body as its save baseline
       → CollaborationPlugin calls providerFactory(docId, yjsDocMap)
         → createYjsProvider(...)
           → collabStore.loadAll(docId)              [reads all docUpdates]

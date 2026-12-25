@@ -3,22 +3,24 @@ import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { db } from '@/core/database/db';
 import { sampleMetadata, serializedBody } from '@/shared/testing/fixtures/fixtures';
-import { seedDocCrdt, writeDocBodyBaseline } from '@/features/documents/services';
+import { seedDocCrdt, updateDocBody, writeDocBodyBaseline } from '@/features/documents/services';
+import { canon, makeDoc } from '@/shared/testing/fixtures/reconcileFixtures';
 import { collabStore } from '@/core/collaboration/collabStore';
 import { serializeDocSnapshot } from '@/core/collaboration/yjs/snapshot';
 import { seedFromLexicalJson } from '@/core/collaboration/yjs/seed';
 import { reconcileDocForMount as realReconcile } from '@/core/sync/reconciliation/reconcileDocForMount';
-import type { MountReconcileAction } from '@/core/sync/reconciliation';
+import type { MountReconcileResult } from '@/core/sync/reconciliation';
 
 const reconcileMock = vi.fn(realReconcile);
 vi.mock('@/core/sync/reconciliation', () => ({
-  reconcileDocForMount: (docId: string, body: string) => reconcileMock(docId, body),
+  reconcileDocForMount: (...args: Parameters<typeof realReconcile>) => reconcileMock(...args),
 }));
 
 const { useDocCrdtReady } = await import('./useDocCrdtReady');
 
 const DOC = 'd1';
 const BODY = serializedBody('recovered content');
+const ACCEPTED = { action: 'accepted', body: BODY } as const;
 
 const logSnapshot = async (docId: string): Promise<string> => {
   const rows = await db.docUpdates.where('docId').equals(docId).toArray();
@@ -29,21 +31,21 @@ const canonicalSeed = (docId: string, body: string): string =>
   serializeDocSnapshot(docId, [seedFromLexicalJson(docId, body)]);
 
 interface Deferred {
-  promise: Promise<MountReconcileAction>;
+  promise: Promise<MountReconcileResult>;
   resolve: () => void;
   reject: (error: Error) => void;
 }
 const deferred = (): Deferred => {
-  let settle: (action: MountReconcileAction) => void = () => undefined;
+  let settle: (action: MountReconcileResult) => void = () => undefined;
   let reject: (error: Error) => void = () => undefined;
-  const promise = new Promise<MountReconcileAction>((res, rej) => {
+  const promise = new Promise<MountReconcileResult>((res, rej) => {
     settle = res;
     reject = rej;
   });
   return {
     promise,
     resolve: () => {
-      settle('accepted');
+      settle(ACCEPTED);
     },
     reject,
   };
@@ -68,7 +70,7 @@ describe('useDocCrdtReady', () => {
       meta: { wordCount: 0 }, updatedAt: 0,
     });
 
-    const { result } = renderHook(() => useDocCrdtReady(DOC, BODY));
+    const { result } = renderHook(() => useDocCrdtReady(DOC));
 
     await waitFor(() => {
       expect(result.current.state).toBe('ready');
@@ -89,7 +91,7 @@ describe('useDocCrdtReady', () => {
     await seedDocCrdt(DOC, stale);
     await writeDocBodyBaseline(DOC, stale);
 
-    const { result } = renderHook(() => useDocCrdtReady(DOC, pulled));
+    const { result } = renderHook(() => useDocCrdtReady(DOC));
 
     await waitFor(() => {
       expect(result.current.state).toBe('ready');
@@ -97,44 +99,77 @@ describe('useDocCrdtReady', () => {
     expect(await logSnapshot(DOC)).toBe(canonicalSeed(DOC, pulled));
   });
 
+  it('opens the latest text when the previous view saves after the next view rendered', async () => {
+    const initial = canon('before typing');
+    const typed = canon('typed just before switching to Read');
+    await db.docs.add(makeDoc(DOC, initial));
+    await seedDocCrdt(DOC, typed);
+    await writeDocBodyBaseline(DOC, initial);
+    const rendered = await db.docs.get(DOC);
+    await updateDocBody(DOC, typed);
+
+    const { result } = renderHook(() => useDocCrdtReady(rendered!.id));
+    await waitFor(() => {
+      expect(result.current.state).toBe('ready');
+    });
+
+    expect(result.current).toEqual({ state: 'ready', body: typed });
+    expect(await logSnapshot(DOC)).toBe(typed);
+    expect((await db.docs.get(DOC))?.body).toBe(typed);
+    expect(await db.revisions.where('docId').equals(DOC).count()).toBe(0);
+  });
+
   it('keeps unsaved keystrokes when the row still equals the local baseline', async () => {
     const typed = serializedBody('typed but not yet autosaved');
     const staleRow = serializedBody('stale body');
+    await db.docs.add(makeDoc(DOC, staleRow));
     await seedDocCrdt(DOC, typed);
     await writeDocBodyBaseline(DOC, staleRow);
 
-    const { result } = renderHook(() => useDocCrdtReady(DOC, staleRow));
+    const { result } = renderHook(() => useDocCrdtReady(DOC));
 
     await waitFor(() => {
       expect(result.current.state).toBe('ready');
     });
     expect(await logSnapshot(DOC)).toBe(canonicalSeed(DOC, typed));
+    expect(result.current).toEqual({ state: 'ready', body: canonicalSeed(DOC, typed) });
   });
 
   it('does not re-run reconciliation (or remount) when only the body changes', async () => {
+    await db.docs.add(makeDoc(DOC, BODY));
     await seedDocCrdt(DOC, BODY);
     await writeDocBodyBaseline(DOC, BODY);
     const { result, rerender } = renderHook(
-      ({ body }: { body: string }) => useDocCrdtReady(DOC, body),
-      { initialProps: { body: BODY } },
+      (doc) => useDocCrdtReady(doc.id),
+      { initialProps: makeDoc(DOC, BODY) },
     );
     await waitFor(() => {
       expect(result.current.state).toBe('ready');
     });
     const deleteSpy = vi.spyOn(collabStore, 'deleteDoc');
 
-    rerender({ body: serializedBody('locally edited body') });
+    rerender(makeDoc(DOC, serializedBody('locally edited body')));
+    expect(reconcileMock).toHaveBeenCalledTimes(1);
 
     expect(result.current.state).toBe('ready');
     expect(deleteSpy).not.toHaveBeenCalled();
     deleteSpy.mockRestore();
   });
 
+  it('leaves the log intact if the document disappeared before the editor mounted', async () => {
+    await seedDocCrdt(DOC, BODY);
+    const { result } = renderHook(() => useDocCrdtReady(DOC));
+    await waitFor(() => {
+      expect(result.current.state).toBe('failed');
+    });
+    expect(await logSnapshot(DOC)).toBe(canonicalSeed(DOC, BODY));
+  });
+
   it('keeps the editor gate closed (failed, never ready) when reconciliation rejects', async () => {
     reconcileMock.mockReset();
     reconcileMock.mockRejectedValue(new Error('reconcile boom'));
 
-    const { result } = renderHook(() => useDocCrdtReady(DOC, BODY));
+    const { result } = renderHook(() => useDocCrdtReady(DOC));
 
     await waitFor(() => {
       expect(result.current.state).toBe('failed');
@@ -147,9 +182,9 @@ describe('useDocCrdtReady', () => {
     reconcileMock.mockReset();
     reconcileMock
       .mockRejectedValueOnce(new Error('transient'))
-      .mockResolvedValueOnce('accepted');
+      .mockResolvedValueOnce(ACCEPTED);
 
-    const { result } = renderHook(() => useDocCrdtReady(DOC, BODY));
+    const { result } = renderHook(() => useDocCrdtReady(DOC));
     await waitFor(() => {
       expect(result.current.state).toBe('failed');
     });
@@ -168,14 +203,14 @@ describe('useDocCrdtReady', () => {
 
   it('never commits a stale ready frame when switching documents (no flash)', async () => {
     reconcileMock.mockReset();
-    reconcileMock.mockResolvedValue('accepted');
+    reconcileMock.mockResolvedValue(ACCEPTED);
 
     // Record each *committed* readiness frame — the flash is a committed frame
     // where the new doc briefly renders with the previous doc's `ready`,
     // mounting the editor before the gate unmounts it again.
     const frames: string[] = [];
     const Probe = ({ id }: { id: string }) => {
-      const readiness = useDocCrdtReady(id, BODY);
+      const readiness = useDocCrdtReady(id);
       useEffect(() => {
         frames.push(`${id}:${readiness.state}`);
       });
@@ -199,10 +234,10 @@ describe('useDocCrdtReady', () => {
 
   it('invalidates the previous request when the document changes', async () => {
     reconcileMock.mockReset();
-    reconcileMock.mockResolvedValue('accepted');
+    reconcileMock.mockResolvedValue(ACCEPTED);
 
     const { result, rerender } = renderHook(
-      ({ id }: { id: string }) => useDocCrdtReady(id, BODY),
+      ({ id }: { id: string }) => useDocCrdtReady(id),
       { initialProps: { id: 'a' } },
     );
     await waitFor(() => {
@@ -213,7 +248,7 @@ describe('useDocCrdtReady', () => {
     await waitFor(() => {
       expect(result.current.state).toBe('ready');
     });
-    expect(reconcileMock).toHaveBeenLastCalledWith('b', BODY);
+    expect(reconcileMock).toHaveBeenLastCalledWith('b', db);
   });
 
   it('does not update state after unmount', async () => {
@@ -221,7 +256,7 @@ describe('useDocCrdtReady', () => {
     reconcileMock.mockReset();
     reconcileMock.mockReturnValue(gate.promise);
 
-    const { result, unmount } = renderHook(() => useDocCrdtReady(DOC, BODY));
+    const { result, unmount } = renderHook(() => useDocCrdtReady(DOC));
     expect(result.current.state).toBe('pending');
     unmount();
 
