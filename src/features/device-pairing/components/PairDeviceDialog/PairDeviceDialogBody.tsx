@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { QrScanner } from 'writer-qr/scan';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
-import { PairingVerification } from '@/components/pairing/PairingVerification/PairingVerification';
+import { PairingVerification } from '@/features/device-pairing/components/PairingVerification/PairingVerification';
 import { PairingOfferStep } from './PairingOfferStep';
 import { PairingReplyStep } from './PairingReplyStep';
 import type { PairingExchange } from './usePairingExchange';

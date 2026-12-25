@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { TabHeader } from '@/components/settings/TabHeader';
-import { PairDeviceDialog } from '@/components/pairing/PairDeviceDialog/PairDeviceDialog';
+import { PairDeviceDialog } from '@/features/device-pairing';
 import { db } from '@/db/db';
 import { usePeerLinkStates } from '@/hooks/usePeerLinkStates';
 import { removeTrustedDevice } from '@/lib/writerSyncIntegration/removeTrustedDevice';

@@ -20,6 +20,7 @@ Both entry points import [App](../src/app/App.tsx). The `@/` alias resolves from
 | `src/app/providers/`, `theme/`, `styles/`, `fonts/`, `i18n/` and `shortcuts/` | Preferences, app styling, translations and global shortcuts |
 | `src/shared/` | Writer-specific components, hooks, utilities, constants, declarations and test helpers |
 | `src/features/citations/` | Citation pane and drawer, queries, storage and BibTeX handling |
+| `src/features/device-pairing/` | Pairing dialog, code display, scanner and verification UI |
 | `src/features/help/` | Help articles, registry, search, palette, article rendering and palette state |
 | `src/features/onboarding/` | Guided tours, replay hooks, menu and progress storage |
 | `src/editor/` | Lexical editor and plugins |
@@ -44,6 +45,13 @@ space's rows before matching encrypted fields or sorting an export.
 [`citationRepository.ts`](../src/features/citations/repositories/citationRepository.ts)
 owns writes, duplicate checks and replication metadata. [BibTeX conversion](../src/features/citations/utils/bibtex.ts)
 works on citation fields without accessing the database or the current user.
+
+The [device pairing feature](../src/features/device-pairing/index.ts) exports only
+`PairDeviceDialog`. The Device sync tab opens it for both initial pairing and reconnection.
+The [scanner service](../src/features/device-pairing/services/appQrScanner.ts) supplies the
+bundled WASM reader to `writer-qr/scan` so scanning works offline. Writer Sync owns
+the session. The dialog uses `writer-sync/pairing` and the existing Writer integration
+for signalling and connection hand-off.
 
 The [help feature](../src/features/help/index.ts) serves the [Help screen](../src/app/screens/global/Help.tsx)
 and the global Quick Help palette. The [loader](../src/features/help/content.ts) reads

@@ -9,7 +9,7 @@ import {
 import type { QrScanner } from 'writer-qr/scan';
 import { QrScanInput } from '@dopamindlabs/writer-ui/QrScanInput';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
-import { createAppQrScanner } from '@/lib/qr/appQrScanner';
+import { createAppQrScanner } from '@/features/device-pairing/services/appQrScanner';
 
 /**
  * Reads the other device's pairing code, symbol by symbol.

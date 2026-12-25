@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { PairingCodeDisplay } from '@/components/pairing/PairingCodeDisplay/PairingCodeDisplay';
+import { PairingCodeDisplay } from '@/features/device-pairing/components/PairingCodeDisplay/PairingCodeDisplay';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import { TypographyMuted } from '@dopamindlabs/writer-ui/typography';

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { PairingVerification } from '@/components/pairing/PairingVerification/PairingVerification';
+import { PairingVerification } from '@/features/device-pairing/components/PairingVerification/PairingVerification';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 
 /**

@@ -26,6 +26,7 @@ describe('Writer source structure', () => {
     'components/surfaces/__snapshots__/Citations{Pane,SidePanel}.*',
     'hooks/useCitations.*', 'lib/citations/**', 'lib/bibtex.*',
     'components/help/**', 'lib/help/**', 'store/help.*',
+    'components/pairing/**', 'lib/qr/**',
   ])('keeps the retired path src/%s empty', (pattern) => {
     const files = globSync(pattern, { cwd: 'src', withFileTypes: true })
       .filter((entry) => entry.isFile())
