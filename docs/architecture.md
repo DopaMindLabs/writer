@@ -36,6 +36,13 @@ The [citations feature](../src/features/citations/index.ts) exports `CitationsPa
 [route](../src/app/screens/space/Citations.tsx) and navigation. The feature owns the full
 and compact views, the drawer, queries, persistence and BibTeX conversion.
 
+The hooks subscribe to encrypted live queries and coordinate user interactions.
+[`citationQueries.ts`](../src/features/citations/repositories/citationQueries.ts) reads the
+space's rows before matching encrypted fields or sorting an export.
+[`citationRepository.ts`](../src/features/citations/repositories/citationRepository.ts)
+owns writes, duplicate checks and replication metadata. [BibTeX conversion](../src/features/citations/utils/bibtex.ts)
+works on citation fields without accessing the database or the current user.
+
 ### Application entries and boot sequence
 
 The web entry (`src/main.tsx`) supplies service worker registration and uses

@@ -1,9 +1,12 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
-import { db } from '@/db/db';
 import type { Citation } from '@/db/schema';
 import type { OpenRowState } from '@/features/citations/citations.types';
-import { setCitationsType } from '@/features/citations/repositories/citationRepository';
+import {
+  deleteCitation as deleteCitationById,
+  deleteCitations,
+  setCitationsType,
+} from '@/features/citations/repositories/citationRepository';
 
 interface MutationActionsDeps {
   selected: Set<string>;
@@ -27,7 +30,7 @@ export const useMutationActions = ({
       t('citations.bulk.confirmDelete', { count: ids.length }),
     );
     if (!ok) return;
-    await db.citations.bulkDelete(ids);
+    await deleteCitations(ids);
     setSelected(new Set());
     setStatus(t('citations.bulk.deleted', { count: ids.length }));
   };
@@ -39,7 +42,7 @@ export const useMutationActions = ({
         : t('citations.edit.confirmDeleteSingle', { key: c.key });
     if (!window.confirm(confirmMsg)) return;
     try {
-      await db.citations.delete(c.id);
+      await deleteCitationById(c.id);
       setOpenRow((cur) => (cur?.id === c.id ? null : cur));
       setSelected((prev) => {
         if (!prev.has(c.id)) return prev;

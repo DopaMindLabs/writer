@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { db } from '@/db/db';
-import type { Citation } from '@/db/schema';
-import { currentPrincipal, newEntityMetadata } from '@/lib/writerSyncIntegration/writerEntityMetadata';
-import { newId } from '@/shared/utils/ids';
-import { parseBibtexText, importCitations } from '@/features/citations/utils/bibtex';
+import {
+  createManualCitation,
+  importCitations,
+} from '@/features/citations/repositories/citationRepository';
+import { parseBibtexText } from '@/features/citations/utils/bibtex';
 
 export interface ManualAddOptions {
   spaceId: string;
@@ -26,7 +26,7 @@ export const useManualAdd = ({
     setSubmitting(true);
     try {
       if (raw.trim().startsWith('@')) {
-        const parsed = await parseBibtexText(raw, spaceId, await currentPrincipal());
+        const parsed = parseBibtexText(raw, spaceId);
         const { added, skipped } = await importCitations(parsed);
         const addedPlural = added === 1 ? '' : 's';
         const skippedSuffix =
@@ -37,18 +37,7 @@ export const useManualAdd = ({
           t('citations.imported', { added, addedPlural, skippedSuffix }),
         );
       } else {
-        const newCitation: Citation = {
-          ...newEntityMetadata(spaceId, await currentPrincipal()),
-          id: newId(),
-          spaceId,
-          key: `manual-${String(Date.now())}`,
-          authors: '(unknown)',
-          title: raw.trim(),
-          year: 0,
-          type: 'misc',
-          useCount: 0,
-        };
-        await db.citations.add(newCitation);
+        await createManualCitation(spaceId, raw);
         onStatus(t('citations.addedOne'));
       }
       setRaw('');

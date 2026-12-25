@@ -323,6 +323,7 @@ A full citation manager scoped to each space. Available in three surfaces:
 - Click **+ add**, paste BibTeX into the textarea, submit → entries are parsed and inserted. Multiple entries in one paste are supported.
 - Plain (non-BibTeX) text is accepted as a title and stored as a `misc` citation.
 - File upload accepts `.bib` files.
+- An import skips keys already in the current space and keeps the first occurrence of a repeated key in the file. Other spaces can use the same key.
 - BibTeX parsing handles author particles (e.g., *van de*) and *et al.*; missing fields fall back to `(unknown)` / `(untitled)` / `year=0`.
 
 **Table columns.** AUTHOR · TITLE · YEAR · TAG · TYPE · USED. A compact density hides columns in narrow viewports.
@@ -338,7 +339,7 @@ A full citation manager scoped to each space. Available in three surfaces:
 
 **Export.** Download all citations as a `.bib` file.
 
-*Covered by:* `citations.spec.ts`, `citations-pane.spec.ts`, `citations-panel.spec.ts`, `Citations.test.tsx`, `CitationsPane.test.tsx`, `CitationsSidePanel.test.tsx`, `bibtex.test.ts`.
+*Covered by:* `citations.spec.ts`, `citations-pane.spec.ts`, `citations-panel.spec.ts`, `workflow-bibliography.spec.ts`, `Citations.test.tsx`, `CitationsPane.test.tsx`, `CitationsSidePanel.test.tsx`, `citationRepository.test.ts`, `bibtex.test.ts`.
 
 ---
 

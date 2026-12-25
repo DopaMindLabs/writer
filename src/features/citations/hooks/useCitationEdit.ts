@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { db } from '@/db/db';
 import type { Citation } from '@/db/schema';
-import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import type { EditDraft } from '@/features/citations/citations.types';
+import { updateCitation } from '@/features/citations/repositories/citationRepository';
 
 const parseYear = (raw: string): number => {
   const v = raw.trim();
@@ -35,25 +34,18 @@ export const useCitationEdit = (
       const trimmedAuthors = draft.authors.trim() || '(unknown)';
       const yearNum = parseYear(draft.year);
 
-      if (trimmedKey !== c.key) {
-        const existing = await db.citations
-          .where('[spaceId+key]')
-          .equals([c.spaceId, trimmedKey])
-          .first();
-        if (existing && existing.id !== c.id) {
-          onError(t('citations.edit.duplicateKey', { key: trimmedKey }));
-          setBusy(false);
-          return;
-        }
-      }
-
-      await updateReplicatedRow(db.citations, c.id, {
+      const result = await updateCitation(c, {
         key: trimmedKey,
         authors: trimmedAuthors,
         title: trimmedTitle,
         year: yearNum,
         type: draft.type,
       });
+      if (result === 'duplicate-key') {
+        onError(t('citations.edit.duplicateKey', { key: trimmedKey }));
+        setBusy(false);
+        return;
+      }
       onSaved();
     } catch (err) {
       onError(
