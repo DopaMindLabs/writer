@@ -1,8 +1,8 @@
 import { useMatch } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
-import { useDocuments } from '@/features/documents/hooks/useDocuments';
-import { useWriterNotebookSummaries } from '@/features/notebook/hooks/useWriterNotebooks';
+import { useDocuments } from '@/features/documents/queries';
+import { useWriterNotebookSummaries } from '@/features/notebook/queries';
 import { getTemplate } from '@/features/templates/data';
 import { ROUTE_PATHS, RouteName, routes } from '@/app/routes/routes';
 import type { Section, Space } from '@/core/database/schema';

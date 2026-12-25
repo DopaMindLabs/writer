@@ -5,13 +5,13 @@ import { SpaceRail } from '@/app/navigation/SpaceRail';
 import { Sidebar } from '@/app/navigation/Sidebar';
 import { FocusRail } from '@/app/navigation/FocusRail';
 import { Topbar } from '@/app/navigation/Topbar';
-import { BrainSpaceCanvas } from '@/features/brain-space/components/BrainSpaceCanvas';
+import { BrainSpaceCanvas } from '@/features/brain-space';
 import { CitationsSidePanel } from '@/features/citations';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
-import { useSpace } from '@/features/spaces/hooks/useSpaces';
-import { useDocuments } from '@/features/documents/hooks/useDocuments';
-import { useNotes } from '@/features/brain-space/hooks/useNotes';
+import { useSpace } from '@/features/spaces';
+import { useDocuments } from '@/features/documents/queries';
+import { useNotes } from '@/features/brain-space/notes';
 import { useUI } from '@/core/state/ui';
 import { useAutoTour } from '@/features/onboarding';
 // Temporarily unused with BrainSpaceMobileNotice (commented out below):

@@ -1,4 +1,4 @@
-import { formatDocName } from '@/features/documents/utils/doc-naming';
+import { formatDocName } from '@/features/documents';
 import type { TemplateSection as TemplateSectionDef } from '@/features/templates/data';
 import type { Doc, Section } from '@/core/database/schema';
 import type { TranslateFn } from './Sidebar.types';

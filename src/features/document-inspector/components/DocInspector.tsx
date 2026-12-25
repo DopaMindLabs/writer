@@ -2,8 +2,8 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight, Pin, RotateCcw } from '@dopamindlabs/writer-ui/icons';
 import { useUI, type InspectorSection } from '@/core/state/ui';
-import { useRevisions } from '@/features/revisions/hooks/useRevisions';
-import { useDocument, useSections } from '@/features/documents/hooks/useDocuments';
+import { useRevisions, formatRevisionAge, formatRevisionSubtitle } from '@/features/revisions';
+import { useDocument, useSections } from '@/features/documents/queries';
 import {
   useEffectiveInspectorConfig,
   useGlobalInspectorConfig,
@@ -34,10 +34,6 @@ import { Select } from '@dopamindlabs/writer-ui/Select';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { DateField } from '@dopamindlabs/writer-ui/DateField';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import {
-  formatRevisionAge,
-  formatRevisionSubtitle,
-} from '@/features/revisions/utils/revisionDisplay';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 
 const TABS: InspectorSection[] = ['outline', 'info', 'history', 'actions'];

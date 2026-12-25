@@ -5,7 +5,7 @@ import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import { useSyncFolder } from '@/core/sync/folder-sync/useSyncFolder';
 import { useDefaultInterval, useSyncHistory } from '@/core/sync/hooks/useSync';
-import { useSpaces } from '@/features/spaces/hooks/useSpaces';
+import { useSpaces } from '@/features/spaces';
 import { useFolderSyncActions } from '@/core/sync/folder-sync/useFolderSyncActions';
 import { setDefaultIntervalMin } from '@/core/sync/folder-sync/folderSync';
 import { IntervalSelector } from '@/features/settings/components/sync/IntervalSelector';

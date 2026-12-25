@@ -20,7 +20,7 @@ import { db } from '@/core/database/db';
 import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
 import { deleteNoteWithCascade } from '@/core/database/seed';
 import { useUI } from '@/core/state/ui';
-import { useDocuments } from '@/features/documents/hooks/useDocuments';
+import { useDocuments } from '@/features/documents/queries';
 import { useConnectionsForNote } from '@/features/brain-space/hooks/useConnections';
 import { useNoteAttachments } from '@/features/brain-space/hooks/useNoteAttachments';
 import { useEncryptedLiveQuery } from '@/shared/hooks/useEncryptedLiveQuery';

@@ -3,7 +3,7 @@ import { createEditor } from 'lexical';
 import { EMPTY_LEXICAL_JSON } from './emptyBody';
 import { EDITOR_NODES } from '@/editor/nodes/nodes';
 import { isSerialized, serializeState } from '@/editor/serialization/serialize';
-import { isParseableBody, lexicalJsonToPlainText } from '@/features/revisions/utils/lexicalJsonToPlainText';
+import { isParseableBody, lexicalJsonToPlainText } from '@/features/revisions/text';
 import { countWords } from '@/editor/utils/wordCount';
 
 describe('EMPTY_LEXICAL_JSON', () => {

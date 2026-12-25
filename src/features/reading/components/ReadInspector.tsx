@@ -1,7 +1,6 @@
 import type { Doc } from '@/core/database/schema';
 import type { InspectorMode } from '@/core/state/ui';
-import { DocInspector } from '@/features/document-inspector/components/DocInspector';
-import { DocInspectorIcons } from '@/features/document-inspector/components/DocInspectorIcons';
+import { DocInspector, DocInspectorIcons } from '@/features/document-inspector';
 
 export const ReadInspector = ({
   doc,

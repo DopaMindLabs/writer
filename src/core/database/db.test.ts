@@ -2,7 +2,7 @@ import Dexie from 'dexie';
 import { describe, it, expect } from 'vitest';
 import { db } from './db';
 import type { DocUpdate } from './schema';
-import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
+import { EMPTY_LEXICAL_JSON } from '@/features/documents/body';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 
 describe('LoremDB schema', () => {

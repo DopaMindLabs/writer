@@ -3,7 +3,7 @@ import { countWords } from './wordCount';
 import {
   lexicalJsonToPlainText,
   countWords as countPlainTextWords,
-} from '@/features/revisions/utils/lexicalJsonToPlainText';
+} from '@/features/revisions/text';
 import { serializedBody } from '@/shared/testing/fixtures/fixtures';
 
 const textNode = (text: string, format = 0) => ({

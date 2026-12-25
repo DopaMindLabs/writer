@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { ExternalLink } from '@dopamindlabs/writer-ui/icons';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { TypographyP } from '@dopamindlabs/writer-ui/typography';
-import { useMediaItem } from '@/features/media-library/hooks/useMediaItem';
+import { useMediaItem } from '@/features/media-library/items';
 import { routes } from '@/app/routes/routes';
 
 interface BrainSpacePdfSourceProps {

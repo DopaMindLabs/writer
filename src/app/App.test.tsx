@@ -14,6 +14,12 @@ vi.mock('@/editor/EditorFacade', () => ({
   Editor: () => <div data-testid="editor-stub" />,
 }));
 
+const modules = vi.hoisted(() => ({ pdfLoaded: false }));
+vi.mock('@dopamindlabs/writer-pdf/bytes', async (importOriginal) => {
+  modules.pdfLoaded = true;
+  return importOriginal<typeof import('@dopamindlabs/writer-pdf/bytes')>();
+});
+
 const { App } = await import('./App');
 const { resetAndReseed } = await import('@/core/database/seed');
 const { keyMismatchState } = await import('@/core/cloud/crypto/keyMismatch');
@@ -31,6 +37,10 @@ describe('App', () => {
     keyMismatchState.set(false);
     keylessLockState.set(false);
     deviceLimitState.set(false);
+  });
+
+  it('keeps the PDF engine out of application startup', () => {
+    expect(modules.pdfLoaded).toBe(false);
   });
 
   it('renders ready state with the router', async () => {

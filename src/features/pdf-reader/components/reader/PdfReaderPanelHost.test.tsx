@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import { PDF_MIME } from '@/features/media-library/data/media';
+import { PDF_MIME } from '@/features/media-library/files';
 import type { MediaItem } from '@/core/database/schema';
 import { PdfReaderPanelHost } from './PdfReaderPanelHost';
 

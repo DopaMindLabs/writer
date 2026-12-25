@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useBackups } from '@/features/backups/hooks/useBackups';
+import { useBackups } from '@/features/backups';
 import type { Space } from '@/core/database/schema';
-import { createSpaceBackup } from '@/features/backups/services/createSpaceBackup';
+import { createSpaceBackup } from '@/features/backups/storage';
 import { useFileDownload } from '@/shared/utils/files/fileDownloadContext';
 import { routes } from '@/app/routes/routes';
 import { ComingSoon } from '@/features/settings';

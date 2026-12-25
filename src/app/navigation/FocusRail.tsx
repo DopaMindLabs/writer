@@ -1,6 +1,6 @@
 import { MoreVertical } from '@dopamindlabs/writer-ui/icons';
 import { useTranslation } from 'react-i18next';
-import { useSpaces } from '@/features/spaces/hooks/useSpaces';
+import { useSpaces } from '@/features/spaces';
 import { routes } from '@/app/routes/routes';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import {

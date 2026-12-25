@@ -15,7 +15,7 @@
     "desktop:build": "cd desktop && tauri build",
     "desktop:build:ui": "tsc -p desktop && vite build --config desktop/vite.config.ts",
     "desktop:test": "npm run desktop:build:ui && playwright test --config desktop/playwright.config.ts",
-    "lint": "eslint .",
+    "lint": "eslint . && node --test scripts/featureImports.test.mjs",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc -b --noEmit",
     "test": "TZ=UTC vitest",

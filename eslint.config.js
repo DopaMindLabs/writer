@@ -3,6 +3,10 @@ import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
+import { featureImports } from './scripts/featureImports.mjs';
+
+// The legacy onboarding style exception does not exempt it from import checks.
+const legacyTours = ['src/features/onboarding/**'];
 
 export default tseslint.config(
   {
@@ -24,16 +28,21 @@ export default tseslint.config(
       'playwright.preview.setup.ts',
       'playwright.preview.teardown.ts',
       'eslint.config.js',
-      'src/features/onboarding/**',
     ],
   },
 
-  js.configs.recommended,
-  ...tseslint.configs.strictTypeChecked,
-  ...tseslint.configs.stylisticTypeChecked,
+  {
+    ignores: legacyTours,
+    extends: [
+      js.configs.recommended,
+      ...tseslint.configs.strictTypeChecked,
+      ...tseslint.configs.stylisticTypeChecked,
+    ],
+  },
 
   {
     files: ['**/*.{ts,tsx}'],
+    ignores: legacyTours,
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -169,7 +178,13 @@ export default tseslint.config(
 
   {
     files: ['src/**/*.{ts,tsx}', '.storybook/**/*.{ts,tsx}'],
+    languageOptions: {
+      parser: tseslint.parser,
+      parserOptions: { tsconfigRootDir: import.meta.dirname },
+    },
+    plugins: { writer: { rules: { 'feature-imports': featureImports } } },
     rules: {
+      'writer/feature-imports': 'error',
       'no-restricted-imports': [
         'error',
         {

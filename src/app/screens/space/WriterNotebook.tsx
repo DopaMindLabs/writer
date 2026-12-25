@@ -7,12 +7,14 @@ import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { TypographyMuted } from '@dopamindlabs/writer-ui/typography';
-import { NotebookPageControls } from '@/features/notebook/components/NotebookPageControls';
-import { NotebookPageMenu } from '@/features/notebook/components/NotebookPageMenu';
-import { NotebookPageSurface } from '@/features/notebook/components/NotebookPageSurface';
-import { NotebookProcessingStatus } from '@/features/notebook/components/NotebookProcessingStatus';
-import { NotebookToolbar } from '@/features/notebook/components/NotebookToolbar';
-import { useWriterNotebookScreenModel } from '@/features/notebook/hooks/useWriterNotebookScreenModel';
+import {
+  NotebookPageControls,
+  NotebookPageMenu,
+  NotebookPageSurface,
+  NotebookProcessingStatus,
+  NotebookToolbar,
+  useWriterNotebookScreenModel,
+} from '@/features/notebook';
 import { routes } from '@/app/routes/routes';
 
 export const WriterNotebookScreen = () => {

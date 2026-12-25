@@ -6,7 +6,7 @@ import { Sidebar } from '@/app/navigation/Sidebar';
 import { Topbar } from '@/app/navigation/Topbar';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
-import { useSpace } from '@/features/spaces/hooks/useSpaces';
+import { useSpace } from '@/features/spaces';
 import { useUI } from '@/core/state/ui';
 import { CitationsPane } from '@/features/citations';
 import { useAutoTour } from '@/features/onboarding';

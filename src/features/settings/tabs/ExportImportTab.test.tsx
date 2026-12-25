@@ -5,7 +5,7 @@ import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { Route, Routes } from 'react-router-dom';
 import { db } from '@/core/database/db';
 import { seedRichSpace } from '@/shared/testing/fixtures/fixtures';
-import { buildSpaceArchiveFor } from '@/features/backups/services/archive/buildSpaceArchive';
+import { buildSpaceArchiveFor } from '@/features/backups/archive';
 import { ExportImportTab } from './ExportImportTab';
 
 const renderTab = () =>

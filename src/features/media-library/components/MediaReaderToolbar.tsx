@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Files } from '@dopamindlabs/writer-ui/icons';
-import { PdfReaderToggle } from '@/features/pdf-reader/components/reader/PdfReaderToggle';
+import { PdfReaderToggle } from '@/features/pdf-reader/controls';
 import { ReaderBackLink } from './ReaderBackLink';
 
 interface MediaReaderToolbarProps {

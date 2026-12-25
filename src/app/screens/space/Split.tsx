@@ -22,16 +22,16 @@ import { FocusRail } from '@/app/navigation/FocusRail';
 import { Topbar } from '@/app/navigation/Topbar';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
-import { WriteSurface } from '@/features/writing/components/WriteSurface';
-import { BrainSpaceCanvas } from '@/features/brain-space/components/BrainSpaceCanvas';
+import { WriteSurface } from '@/features/writing';
+import { BrainSpaceCanvas } from '@/features/brain-space';
 import { CitationsPane, CitationsSidePanel } from '@/features/citations';
-import { useSpace } from '@/features/spaces/hooks/useSpaces';
-import { useDocuments, useDocument } from '@/features/documents/hooks/useDocuments';
+import { useSpace } from '@/features/spaces';
+import { useDocuments, useDocument } from '@/features/documents/queries';
 import type { Doc } from '@/core/database/schema';
 import { useUI } from '@/core/state/ui';
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { isLockedStatus } from '@/features/document-inspector/utils/status';
+import { isLockedStatus } from '@/features/document-inspector/rules';
 import { routes } from '@/app/routes/routes';
 import { Select, type SelectOption } from '@dopamindlabs/writer-ui/Select';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
@@ -40,13 +40,13 @@ import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 // Lazily loaded so the pdf.js engine chunk the media surface pulls in stays out
 // of the Split chunk — matching how App.tsx code-splits the library/viewer routes.
 const MediaLibrarySurface = lazy(() =>
-  import('@/features/media-library/components/MediaLibrarySurface').then((m) => ({
+  import('@/features/media-library').then((m) => ({
     default: m.MediaLibrarySurface,
   })),
 );
 
 const SplitMediaPane = lazy(() =>
-  import('@/features/split-view/components/SplitMediaPane').then((m) => ({ default: m.SplitMediaPane })),
+  import('@/features/split-view').then((m) => ({ default: m.SplitMediaPane })),
 );
 
 const BRAIN_SPACE_PANE = 'dump';

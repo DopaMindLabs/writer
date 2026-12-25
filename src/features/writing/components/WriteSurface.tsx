@@ -6,15 +6,15 @@ import { useUI, type ReadingWidth } from '@/core/state/ui';
 import { useCollab } from '@/core/collaboration/hooks/useCollab';
 import { useDocCrdtReady } from '@/core/collaboration/hooks/useDocCrdtReady';
 import { useDocReloadNonce } from '@/core/collaboration/hooks/useDocReloadNonce';
-import { useEffectiveInspectorConfig } from '@/features/document-inspector/hooks/useDocInspectorConfig';
+import { useEffectiveInspectorConfig } from '@/features/document-inspector/config';
 import { useEffectiveEditorTypography } from '@/features/writing/hooks/useEffectiveEditorTypography';
-import { useMountBaselineRevision } from '@/features/revisions/hooks/useMountBaselineRevision';
+import { useMountBaselineRevision } from '@/features/revisions';
 import { captureAutoRevision } from '@/features/revisions/services';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { appLogger } from '@/core/logging/appLogger';
 import { CloudKeyMismatchError } from '@/core/cloud/crypto/errors';
 import { keyErrorDocId } from '@/app/bootstrap/e2eFaults';
-import { LockBanner } from '@/features/documents/components/LockBanner';
+import { LockBanner } from '@/features/documents';
 import { CrdtMountErrorBanner } from './CrdtMountErrorBanner';
 
 interface WriteSurfaceProps {

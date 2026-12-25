@@ -1,5 +1,5 @@
 import { TabHeader } from '@/features/settings/components/TabHeader';
-import { useEffectiveEditorTypography } from '@/features/writing/hooks/useEffectiveEditorTypography';
+import { useEffectiveEditorTypography } from '@/features/writing/typography';
 import { FontRow } from './typography/FontRow';
 import { SizeRow } from './typography/SizeRow';
 import { FollowA11yRow } from './typography/FollowA11yRow';

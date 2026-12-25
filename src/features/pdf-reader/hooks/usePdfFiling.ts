@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { filePdfToBrainSpace } from '@/features/brain-space/services/filePdfToBrainSpace';
+import { filePdfToBrainSpace } from '@/features/brain-space/filing';
 import { useUI } from '@/core/state/ui';
 
 export const usePdfFiling = (spaceId: string) => {

@@ -25,7 +25,7 @@ vi.mock('react-pdf', async () => {
 
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { db } from '@/core/database/db';
-import { PDF_MIME } from '@/features/media-library/data/media';
+import { PDF_MIME } from '@/features/media-library/files';
 import type { PdfAnnotation } from '@/core/database/schema';
 import { MediaViewerPdf } from './MediaViewerPdf';
 

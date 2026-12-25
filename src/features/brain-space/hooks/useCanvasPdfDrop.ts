@@ -1,5 +1,5 @@
 import { useCallback, type DragEvent, type RefObject } from 'react';
-import { usePdfFiling } from '@/features/pdf-reader/hooks/usePdfFiling';
+import { usePdfFiling } from '@/features/pdf-reader/filing';
 import { MEDIA_DND_TYPE } from '@/shared/constants/dnd';
 
 export interface CanvasPdfDrop {

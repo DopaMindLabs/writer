@@ -8,7 +8,7 @@ import {
 } from '@dopamindlabs/writer-ui/dialog-parts';
 import { useUI } from '@/core/state/ui';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { MobileInspectorDrawer } from '@/features/document-inspector/components/MobileInspectorDrawer';
+import { MobileInspectorDrawer } from '@/features/document-inspector';
 import { MenuSection } from './MenuSection';
 
 interface MobileMoreSheetProps {

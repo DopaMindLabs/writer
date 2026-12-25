@@ -5,12 +5,9 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { assertNever } from '@/shared/utils/invariant';
 import { Trash2 } from '@dopamindlabs/writer-ui/icons';
-import { useSpace } from '@/features/spaces/hooks/useSpaces';
-import { useBackups } from '@/features/backups/hooks/useBackups';
-import { useDeleteSpace } from '@/features/spaces/hooks/useDeleteSpace';
-import { useRestoreBackup } from '@/features/backups/hooks/useRestoreBackup';
+import { useSpace, useDeleteSpace, renameSpace, retagSpace } from '@/features/spaces';
+import { useBackups, useRestoreBackup } from '@/features/backups';
 import { db } from '@/core/database/db';
-import { renameSpace, retagSpace } from '@/features/spaces/repositories/spaceRepository';
 import type { Backup, Space } from '@/core/database/schema';
 import { NavShell } from '@/app/layouts/NavShell';
 import type { NavTabGroup } from '@dopamindlabs/writer-ui/NavTabs';
@@ -40,8 +37,8 @@ import {
 } from '@dopamindlabs/writer-ui/dialog';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
-import { createSpaceBackup } from '@/features/backups/services/createSpaceBackup';
-import { backupFilename } from '@/features/backups/services/buildSpaceMarkdownZip';
+import { createSpaceBackup } from '@/features/backups/storage';
+import { backupFilename } from '@/features/backups/archive';
 import { useFileDownload } from '@/shared/utils/files/fileDownloadContext';
 import { errorMessage } from '@/shared/utils/errorMessage';
 

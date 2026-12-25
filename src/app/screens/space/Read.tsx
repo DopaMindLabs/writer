@@ -2,15 +2,15 @@ import { Navigate, useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { FocusRail } from '@/app/navigation/FocusRail';
 import { Topbar } from '@/app/navigation/Topbar';
-import { WriteSurface } from '@/features/writing/components/WriteSurface';
+import { WriteSurface } from '@/features/writing';
 import { ReadInspector } from '@/features/reading';
 import { CitationsSidePanel } from '@/features/citations';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
-import { useSpace } from '@/features/spaces/hooks/useSpaces';
-import { useDocument } from '@/features/documents/hooks/useDocuments';
+import { useSpace } from '@/features/spaces';
+import { useDocument } from '@/features/documents/queries';
 import { useUI } from '@/core/state/ui';
-import { isLockedStatus } from '@/features/document-inspector/utils/status';
+import { isLockedStatus } from '@/features/document-inspector/rules';
 import { routes } from '@/app/routes/routes';
 
 export const ReadScreen = () => {

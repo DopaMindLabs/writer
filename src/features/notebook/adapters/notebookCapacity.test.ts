@@ -2,8 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createNotebookSdk } from 'writer-notebook/core';
 import { db } from '@/core/database/db';
 import { LoremDB } from '@/core/database/LoremDB';
-import { buildSpaceArchiveFor } from '@/features/backups/services/archive/buildSpaceArchive';
-import { parseSpaceArchive } from '@/features/backups/services/archive/parseSpaceArchive';
+import { buildSpaceArchiveFor, parseSpaceArchive } from '@/features/backups/archive';
 import { sampleSpace, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { createWriterNotebookStore } from './writerNotebookStore';
 

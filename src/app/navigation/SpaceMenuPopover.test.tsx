@@ -11,7 +11,7 @@ import { SpaceMenuPopover } from './SpaceMenuPopover';
 const createBackupMock = vi.fn();
 const downloadBlobMock = vi.fn();
 
-vi.mock('@/features/backups/services/createSpaceBackup', () => ({
+vi.mock('@/features/backups/storage', () => ({
   createSpaceBackup: (...args: unknown[]) => createBackupMock(...args),
 }));
 vi.mock('@/shared/utils/files/file-download', () => ({

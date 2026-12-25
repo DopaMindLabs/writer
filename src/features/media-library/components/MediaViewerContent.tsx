@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
-import { PdfReaderSurface } from '@/features/pdf-reader/components/PdfReaderSurface';
+import { PdfReaderSurface } from '@/features/pdf-reader';
 import type { PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import type { MediaItem } from '@/core/database/schema';
 

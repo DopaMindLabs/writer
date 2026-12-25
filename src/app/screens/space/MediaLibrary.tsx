@@ -6,9 +6,9 @@ import { Sidebar } from '@/app/navigation/Sidebar';
 import { Topbar } from '@/app/navigation/Topbar';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
-import { PdfReaderFocusToggle } from '@/features/pdf-reader/components/reader/PdfReaderFocusToggle';
-import { MediaLibrarySurface } from '@/features/media-library/components/MediaLibrarySurface';
-import { useSpace } from '@/features/spaces/hooks/useSpaces';
+import { PdfReaderFocusToggle } from '@/features/pdf-reader/controls';
+import { MediaLibrarySurface } from '@/features/media-library';
+import { useSpace } from '@/features/spaces';
 import { useUI } from '@/core/state/ui';
 import { routes } from '@/app/routes/routes';
 

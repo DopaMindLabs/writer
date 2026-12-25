@@ -1,6 +1,6 @@
 import { Plus } from '@dopamindlabs/writer-ui/icons';
 import { useTranslation } from 'react-i18next';
-import { useSpaces } from '@/features/spaces/hooks/useSpaces';
+import { useSpaces } from '@/features/spaces';
 import { routes } from '@/app/routes/routes';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
 import { Link } from '@dopamindlabs/writer-ui/Link';

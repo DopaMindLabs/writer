@@ -13,7 +13,7 @@ import {
 } from '@/shared/testing/fixtures/fixtures';
 import type { Annotation, Backup, Citation, Connection } from '@/core/database/schema';
 import { SpaceSettingsScreen } from './SpaceSettings';
-import { deleteSpaceCascade } from '@/features/spaces/services/deleteSpaceCascade';
+import { deleteSpaceCascade } from '@/features/spaces';
 
 const renderAtSpaceSettings = (initialPath = '/s/s1/settings') => {
   return renderAtRoute(<SpaceSettingsScreen />, {

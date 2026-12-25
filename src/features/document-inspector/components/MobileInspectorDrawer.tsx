@@ -9,7 +9,7 @@ import {
   DialogPrimitiveTitle,
 } from '@dopamindlabs/writer-ui/dialog-parts';
 import { useUI } from '@/core/state/ui';
-import { useDocument } from '@/features/documents/hooks/useDocuments';
+import { useDocument } from '@/features/documents/queries';
 import { DocInspector } from './DocInspector';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 

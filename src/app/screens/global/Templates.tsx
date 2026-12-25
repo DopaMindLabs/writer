@@ -1,8 +1,10 @@
-import { useTemplatesForm } from '@/features/templates/hooks/useTemplatesForm';
-import { TemplatesHeader } from '@/features/templates/components/TemplatesHeader';
-import { TemplatesBody } from '@/features/templates/components/TemplatesBody';
-import { TemplatesFooter } from '@/features/templates/components/TemplatesFooter';
-import { TemplatesNotice } from '@/features/templates/components/TemplatesNotice';
+import {
+  useTemplatesForm,
+  TemplatesHeader,
+  TemplatesBody,
+  TemplatesFooter,
+  TemplatesNotice,
+} from '@/features/templates';
 
 export const TemplatesScreen = () => {
   const {

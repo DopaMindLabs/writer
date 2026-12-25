@@ -1,5 +1,5 @@
 import { invariant } from '@/shared/utils/invariant';
-import { isDocStatus } from '@/features/document-inspector/utils/status';
+import { isDocStatus } from '@/features/document-inspector/rules';
 import type { HighlightColor } from '@/app/theme/tokens';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
 import type { ReplicatedEntityMetadata } from 'writer-sync/core';
@@ -28,7 +28,7 @@ import {
   type WriterNotebookAsset,
   type WriterNotebookPage,
 } from '@/core/database/schema';
-import { PDF_MIME } from '@/features/media-library/data/media';
+import { PDF_MIME } from '@/features/media-library/files';
 
 /**
  * Record codecs for the space archive format (v3). Parsers treat their input

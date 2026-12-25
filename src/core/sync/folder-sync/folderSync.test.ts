@@ -9,7 +9,7 @@ import {
   sampleWriterNotebookAssets,
   sampleWriterNotebookPage,
 } from '@/shared/testing/fixtures/fixtures';
-import { parseSpaceArchive } from '@/features/backups/services/archive/parseSpaceArchive';
+import { parseSpaceArchive } from '@/features/backups/archive';
 import {
   DEFAULT_INTERVAL_MIN,
   INHERIT_INTERVAL,

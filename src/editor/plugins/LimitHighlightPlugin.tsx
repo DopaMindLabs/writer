@@ -13,7 +13,7 @@ import {
   computeLimitBoundary,
   type Limits,
   type TextSegment,
-} from '@/features/document-inspector/utils/boundary';
+} from '@/features/document-inspector/rules';
 
 interface LimitHighlightPluginProps {
   wordLimit?: number;

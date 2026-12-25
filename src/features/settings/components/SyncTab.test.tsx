@@ -23,7 +23,7 @@ vi.mock('@/core/sync/hooks/useSync', () => ({
   }),
 }));
 
-vi.mock('@/features/spaces/hooks/useSpaces', () => ({
+vi.mock('@/features/spaces', () => ({
   useSpaces: () => [{ id: 's1', name: 'Novel' }] as unknown as Space[],
 }));
 

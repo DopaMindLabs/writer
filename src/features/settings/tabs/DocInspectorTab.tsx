@@ -4,12 +4,12 @@ import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { INSPECTOR_TOGGLE_ROWS } from '@/features/settings/components/docInspectorRows';
 import { InspectorToggleSelector } from '@/features/settings/components/InspectorToggleSelector';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
-import { useGlobalInspectorConfig } from '@/features/document-inspector/hooks/useDocInspectorConfig';
 import {
+  useGlobalInspectorConfig,
   setGlobalToggle,
   setStatusStageEnabled,
-} from '@/features/document-inspector/utils/config';
-import { DOC_STATUS_STAGES } from '@/features/document-inspector/utils/status';
+} from '@/features/document-inspector/config';
+import { DOC_STATUS_STAGES } from '@/features/document-inspector/rules';
 import type { DocInspectorConfig } from '@/core/database/schema';
 
 const StatusStagesRow = ({ global }: { global: DocInspectorConfig }) => {
