@@ -3,7 +3,7 @@ import type { ReplicatedEntityMetadata } from 'writer-sync/core';
 import {
   currentPrincipal,
   touchedMetadataFields,
-} from '@/lib/writerSyncIntegration/writerEntityMetadata';
+} from './writerEntityMetadata';
 
 /**
  * Update one row of a replicated table and advance its convergence metadata in

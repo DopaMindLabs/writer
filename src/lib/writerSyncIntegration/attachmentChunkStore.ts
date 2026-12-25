@@ -17,7 +17,7 @@ import {
   type CatchUpAttachments,
   type EncryptedSyncFrame,
 } from 'writer-sync/operations';
-import { chunkedBlobFieldFor, journalledTables } from './writerTablePolicy';
+import { chunkedBlobFieldFor, journalledTables } from '@/core/sync/metadata/writerTablePolicy';
 import { admittedFrame, requireJournalledTable } from './materialisation/frameAdmission';
 import { sweepUnappliedFrames } from './materialisation/frameIngestion';
 import { createWriterFrameVerifier } from './materialisation/writerFrameVerifier';

@@ -9,7 +9,7 @@ import {
   useGlobalInspectorConfig,
 } from '@/features/document-inspector/hooks/useDocInspectorConfig';
 import { db } from '@/core/database/db';
-import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
+import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
 import type { Doc, Revision } from '@/core/database/schema';
 import { updateDocMeta } from '@/features/documents/services';
 import {

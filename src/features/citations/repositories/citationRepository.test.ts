@@ -2,7 +2,7 @@ import { assert, beforeEach, describe, expect, it } from 'vitest';
 import { compareTimestamps } from 'writer-sync/core';
 import { db } from '@/core/database/db';
 import { sampleCitation, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
-import { currentPrincipal } from '@/lib/writerSyncIntegration/writerEntityMetadata';
+import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 import { parseBibtexText } from '@/features/citations/utils/bibtex';
 import { SAMPLE } from '@/features/citations/utils/bibtex.fixture';
 import {

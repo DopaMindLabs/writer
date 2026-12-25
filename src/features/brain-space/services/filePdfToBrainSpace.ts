@@ -1,7 +1,7 @@
 import {
   currentPrincipal,
   newEntityMetadata,
-} from '@/lib/writerSyncIntegration/writerEntityMetadata';
+} from '@/core/sync/metadata/writerEntityMetadata';
 import { db } from '@/core/database/db';
 import { newId } from '@/shared/utils/ids';
 import { invariant } from '@/shared/utils/invariant';

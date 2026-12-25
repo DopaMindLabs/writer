@@ -14,7 +14,7 @@ import Dexie, {
 import type { SyncAttachmentChunk } from '@/core/database/schema';
 import { invariant } from '@/shared/utils/invariant';
 import { compareTimestamps, type DeviceId, type HybridLogicalTimestamp } from 'writer-sync/core';
-import { writerClock } from '@/lib/writerSyncIntegration/writerLogicalClock';
+import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 import type {
   ScopeKeyResolver,
   SyncKeyRing,
@@ -23,7 +23,7 @@ import type { EncryptedSyncFrame } from 'writer-sync/operations';
 import {
   chunkedBlobFieldFor,
   journalledTables,
-} from '@/lib/writerSyncIntegration/writerTablePolicy';
+} from '@/core/sync/metadata/writerTablePolicy';
 import {
   isInternalBlobTx,
   isSyncApplied,

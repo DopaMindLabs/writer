@@ -4,7 +4,7 @@ import { getEditorHandle } from '@/core/collaboration/editorRegistry';
 import {
   currentPrincipal,
   touchedMetadataFields,
-} from '@/lib/writerSyncIntegration/writerEntityMetadata';
+} from '@/core/sync/metadata/writerEntityMetadata';
 import { createRevision } from './createRevision';
 import { isParseableBody } from '@/features/revisions/utils/lexicalJsonToPlainText';
 

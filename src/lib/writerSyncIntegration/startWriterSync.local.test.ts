@@ -18,7 +18,7 @@ import { sampleDoc, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { createWriterSyncCoordinator } from './createWriterSyncCoordinator';
 import * as livePeerSync from './livePeerSync';
 import { startWriterSync } from './startWriterSync';
-import { writerClock } from './writerLogicalClock';
+import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 
 const startLocal = async () => {
   const cloud = vi.spyOn(cloudClient, 'startCloudSession');

@@ -7,7 +7,7 @@ import { startFrameIngestion } from './materialisation/frameIngestion';
 import { startLivePeerSync } from './livePeerSync';
 import { writerJournalIdentity } from './materialisation/writerJournalDeps';
 import { compactJournal } from './materialisation/compactJournal';
-import { restoreWriterClock } from './writerLogicalClock';
+import { restoreWriterClock } from '@/core/sync/metadata/writerLogicalClock';
 import { hydrateDeviceKeys } from './hydrateDeviceKeys';
 
 /**

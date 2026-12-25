@@ -7,7 +7,7 @@ import {
   currentPrincipal,
   newEntityMetadata,
   touchedMetadataFields,
-} from '@/lib/writerSyncIntegration/writerEntityMetadata';
+} from '@/core/sync/metadata/writerEntityMetadata';
 import {
   MAX_IMAGE_BYTES,
   MAX_NOTE_IMAGES,

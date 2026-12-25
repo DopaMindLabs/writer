@@ -5,7 +5,7 @@ import type { Revision, RevisionKind } from '@/core/database/schema';
 import {
   currentPrincipal,
   newEntityMetadata,
-} from '@/lib/writerSyncIntegration/writerEntityMetadata';
+} from '@/core/sync/metadata/writerEntityMetadata';
 import { countWords, lexicalJsonToPlainText } from '@/features/revisions/utils/lexicalJsonToPlainText';
 
 export const MAX_AUTO_REVISIONS_PER_DOC = 30;

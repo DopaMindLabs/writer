@@ -3,7 +3,7 @@ import { invariant } from '@/shared/utils/invariant';
 import {
   currentPrincipal,
   touchedMetadataFields,
-} from '@/lib/writerSyncIntegration/writerEntityMetadata';
+} from '@/core/sync/metadata/writerEntityMetadata';
 
 /**
  * Move a top-level section to a new position among its siblings and renumber the

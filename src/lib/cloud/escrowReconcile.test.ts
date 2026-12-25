@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import dexieCloud from 'dexie-cloud-addon';
 import type { SyncState, UserLogin } from 'dexie-cloud-addon';
 import { deviceKeyVault } from './crypto/deviceKeyVault';
-import { currentPrincipal } from '@/lib/writerSyncIntegration/writerEntityMetadata';
+import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 import { LoremDB } from '@/core/database/LoremDB';
 import type { CloudObservable } from './cloudObservable';
 import { createEncryptionMiddleware } from './crypto/middleware';

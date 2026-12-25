@@ -5,7 +5,7 @@ import { asOperationId, type DeviceId } from 'writer-sync/core';
 import type { SyncKeyRing } from 'writer-sync/crypto';
 import { sealOperationPayload, signFrame } from 'writer-sync/crypto';
 import { keyIdOf } from '@/lib/cloud/crypto/envelope';
-import { writerClock } from '@/lib/writerSyncIntegration/writerLogicalClock';
+import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 import {
   EMPTY_PAYLOAD_HASH,
   hashPayload,

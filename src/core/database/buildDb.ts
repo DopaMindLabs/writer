@@ -14,7 +14,7 @@ import { createOperationJournalMiddleware } from '@/lib/writerSyncIntegration/ma
 import {
   journalledTables,
   localOnlyTables,
-} from '@/lib/writerSyncIntegration/writerTablePolicy';
+} from '@/core/sync/metadata/writerTablePolicy';
 import { LoremDB } from './LoremDB';
 
 /**

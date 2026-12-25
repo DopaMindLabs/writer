@@ -4,7 +4,7 @@ import { invariant } from '@/shared/utils/invariant';
 import {
   currentPrincipal,
   newEntityMetadata,
-} from '@/lib/writerSyncIntegration/writerEntityMetadata';
+} from '@/core/sync/metadata/writerEntityMetadata';
 import { isWorkshopLabel } from './workshop';
 
 /**

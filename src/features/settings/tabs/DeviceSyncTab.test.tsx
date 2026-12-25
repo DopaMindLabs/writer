@@ -9,7 +9,7 @@ import {
 } from 'writer-sync/core';
 import { db } from '@/core/database/db';
 import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
-import { currentPrincipal } from '@/lib/writerSyncIntegration/writerEntityMetadata';
+import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 import { DeviceSyncTab } from './DeviceSyncTab';
 
 /**

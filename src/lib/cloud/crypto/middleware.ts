@@ -15,7 +15,7 @@ import type {
   ScopeKeyResolver,
   SyncKeyRing,
 } from 'writer-sync/crypto';
-import { policyFor } from '@/lib/writerSyncIntegration/writerTablePolicy';
+import { policyFor } from '@/core/sync/metadata/writerTablePolicy';
 import { isEncryptedTable, plaintextFieldsFor, CIPHER_FIELD } from './tableRules';
 import { sealRow, openRow, EnvelopeIntegrityError, MalformedEnvelopeError } from './envelope';
 import { CloudKeyMismatchError, CloudKeylessWriteError } from './errors';

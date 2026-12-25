@@ -26,7 +26,7 @@ import {
 } from './crypto/keyStore';
 import { keyMismatchState } from './crypto/keyMismatch';
 import { deviceKeyVault } from './crypto/deviceKeyVault';
-import { currentPrincipal } from '@/lib/writerSyncIntegration/writerEntityMetadata';
+import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 
 /** The initial key epoch (the escrow row id comes from `./crypto/keys`). */
 const EPOCH = 1;

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import Dexie from 'dexie';
 import dexieCloud from 'dexie-cloud-addon';
 import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
-import { journalledTables, localOnlyTables } from '@/lib/writerSyncIntegration/writerTablePolicy';
+import { journalledTables, localOnlyTables } from '@/core/sync/metadata/writerTablePolicy';
 import { prepareFramePayload } from '@/lib/writerSyncIntegration/materialisation/attachmentFramePayload';
 import { makePutFrame } from '@/lib/writerSyncIntegration/materialisation/writerOperationFactory';
 import { LoremDB } from '@/core/database/LoremDB';

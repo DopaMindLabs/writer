@@ -1,6 +1,6 @@
 import type { LoremDB } from '@/core/database/LoremDB';
 import { invariant } from '@/shared/utils/invariant';
-import { chunkedBlobFieldFor } from '@/lib/writerSyncIntegration/writerTablePolicy';
+import { chunkedBlobFieldFor } from '@/core/sync/metadata/writerTablePolicy';
 import {
   fromBase64,
   openAttachmentContent,

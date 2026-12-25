@@ -16,7 +16,7 @@ import { deviceKeyVault, unwrapPairingRoot } from '@/lib/cloud/crypto/deviceKeyV
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
 import { sealExistingRows } from '@/lib/cloud/setup';
 import { deviceKeyProvider, saveDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
-import { currentPrincipal } from './writerEntityMetadata';
+import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 
 /**
  * Connects the provider-neutral root-transfer protocol to Writer's vault,

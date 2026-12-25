@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { db } from '@/core/database/db';
-import { writerClock } from './writerLogicalClock';
+import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 import { asDeviceId, asOperationId, compareTimestamps, createSyncCoordinator } from 'writer-sync/core';
 import type { SyncProvider } from 'writer-sync/core';
 import { appLogger } from '@/core/logging/appLogger';

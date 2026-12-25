@@ -9,7 +9,7 @@ import { createOperationJournalMiddleware } from '@/lib/writerSyncIntegration/ma
 import {
   localOnlyTables,
   rowEnvelopeTables,
-} from '@/lib/writerSyncIntegration/writerTablePolicy';
+} from '@/core/sync/metadata/writerTablePolicy';
 import { generateRootSecret, deriveKeyRing, type CloudKeyRing } from './crypto/keys';
 import { createEncryptionMiddleware } from './crypto/middleware';
 import { CIPHER_FIELD } from './crypto/tableRules';

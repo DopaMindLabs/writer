@@ -1,7 +1,7 @@
 import { invariant } from '@/shared/utils/invariant';
 import { newId } from '@/shared/utils/ids';
-import { writerClock } from '@/lib/writerSyncIntegration/writerLogicalClock';
-import { chunkedBlobFieldFor, journalledTables } from '@/lib/writerSyncIntegration/writerTablePolicy';
+import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
+import { chunkedBlobFieldFor, journalledTables } from '@/core/sync/metadata/writerTablePolicy';
 import { asOperationId } from 'writer-sync/core';
 import { MAX_ATTACHMENT_BYTES } from 'writer-sync/operations';
 import { prepareFramePayload } from './attachmentFramePayload';

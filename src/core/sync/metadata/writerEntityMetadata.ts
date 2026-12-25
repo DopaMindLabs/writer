@@ -9,7 +9,7 @@ import {
   type PrincipalId,
   type ReplicatedEntityMetadata,
 } from 'writer-sync/core';
-import { writerClock } from '@/lib/writerSyncIntegration/writerLogicalClock';
+import { writerClock } from './writerLogicalClock';
 
 
 /**

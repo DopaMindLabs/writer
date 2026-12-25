@@ -18,7 +18,7 @@ import {
 } from 'writer-sync/operations';
 import { createAttachmentChunkStore } from '@/lib/writerSyncIntegration/attachmentChunkStore';
 import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
-import { writerClock } from '@/lib/writerSyncIntegration/writerLogicalClock';
+import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 import * as payloads from './attachmentFramePayload';
 import * as admission from './frameAdmission';
 import { createOperationJournalMiddleware } from './operationJournalMiddleware';

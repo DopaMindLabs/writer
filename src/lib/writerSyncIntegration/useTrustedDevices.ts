@@ -7,7 +7,7 @@ import {
 } from 'writer-sync/core';
 import { db } from '@/core/database/db';
 import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
-import { currentPrincipal } from './writerEntityMetadata';
+import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
 
 /**

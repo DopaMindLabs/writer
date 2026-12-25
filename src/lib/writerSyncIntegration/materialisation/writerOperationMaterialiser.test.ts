@@ -15,7 +15,7 @@ import {
   asPrincipalId,
   compareTimestamps,
 } from 'writer-sync/core';
-import { newEntityMetadata } from '@/lib/writerSyncIntegration/writerEntityMetadata';
+import { newEntityMetadata } from '@/core/sync/metadata/writerEntityMetadata';
 import {
   generateDeviceIdentity,
   sealOperationPayload,

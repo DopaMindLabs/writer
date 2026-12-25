@@ -10,7 +10,7 @@ import {
   currentPrincipal,
   newEntityMetadata,
   touchedMetadataFields,
-} from '@/lib/writerSyncIntegration/writerEntityMetadata';
+} from '@/core/sync/metadata/writerEntityMetadata';
 import { writeDocBodyBaseline } from '@/features/documents/services/docBodyBaseline';
 import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
 

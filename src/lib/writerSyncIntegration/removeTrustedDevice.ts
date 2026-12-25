@@ -1,7 +1,7 @@
 import { TrustedDeviceStatus, type DeviceId } from 'writer-sync/core';
 import { releasableTombstones } from 'writer-sync/operations';
 import type { LoremDB } from '@/core/database/LoremDB';
-import { currentPrincipal } from '@/lib/writerSyncIntegration/writerEntityMetadata';
+import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { hasAccountIdentityTable } from './accountDeviceIdentityStore';
 import { disconnectPeerSession } from './disconnectPeerSession';

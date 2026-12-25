@@ -4,7 +4,7 @@ import { restoreDocs, prepareArchiveSeeds, docBodyBaselineKey } from '@/features
 import { collabSeedKey } from '@/core/collaboration/seedKey';
 import { broadcastDocReload } from '@/core/collaboration/docReloadChannel';
 import { createSpaceBackup } from '@/features/backups/services/createSpaceBackup';
-import { remintedMetadata } from '@/lib/writerSyncIntegration/writerEntityMetadata';
+import { remintedMetadata } from '@/core/sync/metadata/writerEntityMetadata';
 import type { ParsedSpaceArchive } from './parseSpaceArchive';
 
 const RESTORE_TABLES = [

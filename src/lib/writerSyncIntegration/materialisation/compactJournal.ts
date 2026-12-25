@@ -9,7 +9,7 @@ import type { LoremDB } from '@/core/database/LoremDB';
 import { hasAccountIdentityTable } from '@/lib/writerSyncIntegration/accountDeviceIdentityStore';
 import { compactCloudHistory } from './compactCloudHistory';
 import { getJournalRetentionDaysFor } from '@/lib/writerSyncIntegration/journalRetentionPreference';
-import { currentPrincipal } from '@/lib/writerSyncIntegration/writerEntityMetadata';
+import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 import { readableFrames } from './frameAdmission';
 import { owedWithdrawals } from './owedWithdrawals';
 import {

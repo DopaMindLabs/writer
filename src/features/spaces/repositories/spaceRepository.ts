@@ -1,6 +1,6 @@
 import { db } from '@/core/database/db';
 import { invariant } from '@/shared/utils/invariant';
-import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
+import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
 
 /**
  * Writes to the `spaces` table. Keeping them here rather than in the surfaces

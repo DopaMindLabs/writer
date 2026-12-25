@@ -5,7 +5,7 @@ import { collabStore } from '@/core/collaboration/collabStore';
 import {
   currentPrincipal,
   touchedMetadataFields,
-} from '@/lib/writerSyncIntegration/writerEntityMetadata';
+} from '@/core/sync/metadata/writerEntityMetadata';
 import { docBodyBaselineKey } from './docBodyBaseline';
 
 /**

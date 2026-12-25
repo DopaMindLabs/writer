@@ -20,7 +20,7 @@ import {
   X,
 } from '@dopamindlabs/writer-ui/icons';
 import { db } from '@/core/database/db';
-import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
+import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
 import { deleteNoteWithCascade } from '@/core/database/seed';
 import { useUI } from '@/core/state/ui';
 import { BrainSpacePdfSource } from './BrainSpacePdfSource';

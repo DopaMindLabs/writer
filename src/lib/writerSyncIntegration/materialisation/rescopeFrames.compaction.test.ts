@@ -12,7 +12,7 @@ import {
 import { compactableOperationIds, type EncryptedSyncFrame } from 'writer-sync/operations';
 import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
 import { removeTrustedDevice } from '@/lib/writerSyncIntegration/removeTrustedDevice';
-import { writerClock } from '@/lib/writerSyncIntegration/writerLogicalClock';
+import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 import { compactJournal } from './compactJournal';
 import { makePutFrame, makeDeleteFrame } from './writerOperationFactory';
 import { applyInboundFrame } from './writerOperationMaterialiser';

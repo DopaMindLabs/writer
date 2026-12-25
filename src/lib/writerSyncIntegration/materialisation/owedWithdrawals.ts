@@ -1,5 +1,5 @@
 import type { LoremDB } from '@/core/database/LoremDB';
-import { journalledTables } from '@/lib/writerSyncIntegration/writerTablePolicy';
+import { journalledTables } from '@/core/sync/metadata/writerTablePolicy';
 import type { EncryptedSyncFrame, SyncTombstone } from 'writer-sync/operations';
 import { acceptedEarlier, admittedFrame, requireJournalledTable } from './frameAdmission';
 import { hasAccessScope } from './journalledRow';

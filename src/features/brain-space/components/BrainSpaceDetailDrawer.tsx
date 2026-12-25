@@ -17,7 +17,7 @@ import {
   DialogPrimitiveTitle,
 } from '@dopamindlabs/writer-ui/dialog-parts';
 import { db } from '@/core/database/db';
-import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
+import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
 import { deleteNoteWithCascade } from '@/core/database/seed';
 import { useUI } from '@/core/state/ui';
 import { useDocuments } from '@/features/documents/hooks/useDocuments';

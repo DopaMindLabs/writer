@@ -9,7 +9,7 @@ import {
   currentPrincipal,
   newEntityMetadata,
   touchedEntityMetadata,
-} from '@/lib/writerSyncIntegration/writerEntityMetadata';
+} from '@/core/sync/metadata/writerEntityMetadata';
 import type {
   Notebook,
   NotebookAsset,

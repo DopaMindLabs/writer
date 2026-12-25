@@ -3,7 +3,7 @@ import type { LoremDB } from '@/core/database/LoremDB';
 import { contentOf } from './attachmentCiphertext';
 import { invariant } from '@/shared/utils/invariant';
 import { keyIdOf } from '@/lib/cloud/crypto/envelope';
-import { chunkedBlobFieldFor } from '@/lib/writerSyncIntegration/writerTablePolicy';
+import { chunkedBlobFieldFor } from '@/core/sync/metadata/writerTablePolicy';
 import {
   openAttachmentContent,
   type AttachmentContentBinding,

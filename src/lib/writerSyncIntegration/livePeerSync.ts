@@ -25,7 +25,7 @@ import {
 } from './attachmentChunkStore';
 import { recordPeerAcknowledgement } from './materialisation/acknowledgeDeletions';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
-import { chunkedBlobFieldFor } from './writerTablePolicy';
+import { chunkedBlobFieldFor } from '@/core/sync/metadata/writerTablePolicy';
 import { peerSessions } from './peerSessionRegistry';
 import { disconnectPeerSession } from './disconnectPeerSession';
 

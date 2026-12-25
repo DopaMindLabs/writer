@@ -3,7 +3,7 @@ import type { ScopeKeyResolver, SyncKeyRing } from 'writer-sync/crypto';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';
 import type { LoremDB } from '@/core/database/LoremDB';
 import type { SyncAttachmentChunk } from '@/core/database/schema';
-import { journalledTables } from '@/lib/writerSyncIntegration/writerTablePolicy';
+import { journalledTables } from '@/core/sync/metadata/writerTablePolicy';
 import { keyIdOf } from '@/lib/cloud/crypto/envelope';
 import { readableFrames } from './frameAdmission';
 import { isJournalledRow, type JournalledRow } from './journalledRow';

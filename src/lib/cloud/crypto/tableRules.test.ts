@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   journalledTables,
   rowEnvelopeTables,
-} from '@/lib/writerSyncIntegration/writerTablePolicy';
+} from '@/core/sync/metadata/writerTablePolicy';
 import {
   CONTENT_TABLES,
   ROW_ENVELOPE_TABLES,

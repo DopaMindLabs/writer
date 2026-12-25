@@ -1,6 +1,6 @@
 import type { Table } from 'dexie';
 import type { LoremDB } from '@/core/database/LoremDB';
-import { policyFor } from '@/lib/writerSyncIntegration/writerTablePolicy';
+import { policyFor } from '@/core/sync/metadata/writerTablePolicy';
 import { assertAcceptableRemoteTime, compareTimestamps } from 'writer-sync/core';
 import {
   decodeFrame, verifyFrame, type EncryptedSyncFrame, type SyncInboxEntry,

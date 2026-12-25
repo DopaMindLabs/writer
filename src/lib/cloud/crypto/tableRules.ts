@@ -2,13 +2,13 @@ import { CLOUD_STORES, STORES } from '@/core/database/stores';
 import {
   journalledTables,
   rowEnvelopeTables,
-} from '@/lib/writerSyncIntegration/writerTablePolicy';
+} from '@/core/sync/metadata/writerTablePolicy';
 
 /**
  * Which tables the encryption middleware covers, which of their fields must
  * stay plaintext, and which tables are domain content. All three derive from
  * the authoritative
- * {@link import('@/lib/writerSyncIntegration/writerTablePolicy').WRITER_TABLE_POLICIES | table policy}
+ * {@link import('@/core/sync/metadata/writerTablePolicy').WRITER_TABLE_POLICIES | table policy}
  * or the {@link STORES} schema, so none can drift from its source of truth: a
  * field is plaintext iff it is the primary key, an index (indexes must be
  * queryable, so they cross the wire in the clear by design), a cloud-reserved

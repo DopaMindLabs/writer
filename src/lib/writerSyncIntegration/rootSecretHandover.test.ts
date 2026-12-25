@@ -22,7 +22,7 @@ import {
   saveDeviceKeyRing,
 } from '@/lib/cloud/crypto/keyStore';
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
-import { currentPrincipal } from './writerEntityMetadata';
+import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 import {
   TRANSFER_DEADLINE_MILLIS,
   rootSecretHandoverPorts,

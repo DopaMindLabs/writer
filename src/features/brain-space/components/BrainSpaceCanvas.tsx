@@ -13,7 +13,7 @@ import type { PrincipalId } from 'writer-sync/core';
 import {
   currentPrincipal,
   newEntityMetadata,
-} from '@/lib/writerSyncIntegration/writerEntityMetadata';
+} from '@/core/sync/metadata/writerEntityMetadata';
 import { useNotes } from '@/features/brain-space/hooks/useNotes';
 import {
   useNoteAttachmentsBySpace,

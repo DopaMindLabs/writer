@@ -1,5 +1,5 @@
 import type { ReplicatedEntityMetadata } from 'writer-sync/core';
-import { remintedMetadata } from '@/lib/writerSyncIntegration/writerEntityMetadata';
+import { remintedMetadata } from '@/core/sync/metadata/writerEntityMetadata';
 import { db } from '@/core/database/db';
 import { newId } from '@/shared/utils/ids';
 import { createDocs, prepareArchiveSeeds } from '@/features/documents/services';

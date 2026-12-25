@@ -1,7 +1,7 @@
 import type { LoremDB } from '@/core/database/LoremDB';
 import { invariant } from '@/shared/utils/invariant';
 import { hasAccountIdentityTable } from '@/lib/writerSyncIntegration/accountDeviceIdentityStore';
-import { journalledTables } from '@/lib/writerSyncIntegration/writerTablePolicy';
+import { journalledTables } from '@/core/sync/metadata/writerTablePolicy';
 import { decodeFrame } from 'writer-sync/operations';
 import { requireJournalledTable } from './frameAdmission';
 import { isJournalledRow } from './journalledRow';
