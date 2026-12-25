@@ -8,7 +8,7 @@ import {
   sanitizeEditorSize,
   type EditorFont,
   type EditorSize,
-} from '@/lib/editorTypography';
+} from '@/editor/theme/editorTypography';
 
 export interface EffectiveEditorTypography {
   font: EditorFont;

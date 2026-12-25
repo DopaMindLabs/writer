@@ -4,7 +4,7 @@ import {
   editorFontStack,
   type EditorFont,
   type EditorSize,
-} from '@/lib/editorTypography';
+} from '@/editor/theme/editorTypography';
 
 interface PreviewBlockProps {
   font: EditorFont;

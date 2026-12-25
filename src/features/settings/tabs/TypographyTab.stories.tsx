@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useEffect } from 'react';
 import { TypographyTab } from './TypographyTab';
 import { useUI } from '@/core/state/ui';
-import type { EditorFont, EditorSize } from '@/lib/editorTypography';
+import type { EditorFont, EditorSize } from '@/editor/theme/editorTypography';
 
 const meta = {
   title: 'Settings/TypographyTab',

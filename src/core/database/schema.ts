@@ -1,6 +1,6 @@
 import type { HighlightColor } from '@/app/theme/tokens';
 import type { DocStatus } from '@/features/document-inspector/utils/status';
-import type { EditorFont, EditorSize } from '@/lib/editorTypography';
+import type { EditorFont, EditorSize } from '@/editor/theme/editorTypography';
 import type { ReplicatedEntityMetadata } from 'writer-sync/core';
 import type { Notebook, NotebookAsset, NotebookPage } from 'writer-notebook/core';
 import type { PdfRect } from '@dopamindlabs/writer-pdf/annotations';

@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
 import { useUI } from '@/core/state/ui';
-import { EDITOR_FONTS, editorFontStack } from '@/lib/editorTypography';
+import { EDITOR_FONTS, editorFontStack } from '@/editor/theme/editorTypography';
 
 export const FontRow = () => {
   const { t } = useTranslation('screens');

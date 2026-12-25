@@ -1,7 +1,7 @@
 import { db } from '@/core/database/db';
 import type { Doc } from '@/core/database/schema';
 import { invariant } from '@/shared/utils/invariant';
-import { countWords } from '@/editor/wordCount';
+import { countWords } from '@/editor/utils/wordCount';
 import { newId } from '@/shared/utils/ids';
 import { collabStore } from '@/core/collaboration/collabStore';
 import { seedFromLexicalJson } from '@/core/collaboration/yjs/seed';

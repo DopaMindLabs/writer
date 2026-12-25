@@ -103,6 +103,7 @@ export default tseslint.config(
 
   {
     files: ['src/editor/**/*.{ts,tsx}'],
+    ignores: ['src/editor/theme/editorTypography.ts'],
     rules: {
       'max-lines-per-function': 'off',
       complexity: 'off',

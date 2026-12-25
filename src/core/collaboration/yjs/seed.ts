@@ -1,7 +1,7 @@
 import * as Y from 'yjs';
 import { createHeadlessEditor } from '@lexical/headless';
 import { createBinding, syncLexicalUpdateToYjs } from '@lexical/yjs';
-import { EDITOR_NODES } from '@/editor/nodes';
+import { EDITOR_NODES } from '@/editor/nodes/nodes';
 import { createStubProvider } from './stubProvider';
 
 /**

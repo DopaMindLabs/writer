@@ -4,7 +4,7 @@ import { ListItemNode, ListNode } from '@lexical/list';
 import { LinkNode } from '@lexical/link';
 import { CodeHighlightNode, CodeNode } from '@lexical/code';
 import { $getRoot } from 'lexical';
-import { isSerialized } from '@/editor/serialize';
+import { isSerialized } from '@/editor/serialization/serialize';
 
 const HEADLESS_NODES = [
   HeadingNode,

@@ -5,7 +5,7 @@ import {
   EDITOR_FONTS,
   editorFontStack,
   type EditorFont,
-} from '@/lib/editorTypography';
+} from '@/editor/theme/editorTypography';
 
 interface FontRowProps {
   doc: Doc;

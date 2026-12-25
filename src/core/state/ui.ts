@@ -6,7 +6,7 @@ import {
   sanitizeEditorSize,
   type EditorFont,
   type EditorSize,
-} from '@/lib/editorTypography';
+} from '@/editor/theme/editorTypography';
 import { HL_COLORS, type HighlightColor } from '@/app/theme/tokens';
 
 export type Theme = 'light' | 'dark' | 'hc-light' | 'hc-dark';

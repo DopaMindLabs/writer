@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { createEditor } from 'lexical';
 import { EMPTY_LEXICAL_JSON } from './emptyBody';
-import { EDITOR_NODES } from '@/editor/nodes';
-import { isSerialized, serializeState } from '@/editor/serialize';
+import { EDITOR_NODES } from '@/editor/nodes/nodes';
+import { isSerialized, serializeState } from '@/editor/serialization/serialize';
 import { isParseableBody, lexicalJsonToPlainText } from '@/features/revisions/utils/lexicalJsonToPlainText';
-import { countWords } from '@/editor/wordCount';
+import { countWords } from '@/editor/utils/wordCount';
 
 describe('EMPTY_LEXICAL_JSON', () => {
   it('is the exact serialization the editor emits (a byte-for-byte fixed point)', () => {

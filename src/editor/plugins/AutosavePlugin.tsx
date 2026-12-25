@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import type { EditorState } from 'lexical';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
-import { serializeState } from '@/editor/serialize';
+import { serializeState } from '@/editor/serialization/serialize';
 import { NO_FLUSH, type FlushResult } from '@/core/collaboration/flush.types';
 
 interface AutosavePluginProps {

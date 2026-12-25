@@ -1,7 +1,7 @@
 import type { RefObject } from 'react';
 import type { ProviderFactory } from '@/core/collaboration/yjs/providerFactory';
 import { LexicalEditor } from './LexicalEditor';
-import type { EditorFont, EditorSize } from '@/lib/editorTypography';
+import type { EditorFont, EditorSize } from '@/editor/theme/editorTypography';
 
 export type EditorMode = 'write' | 'focus' | 'read';
 

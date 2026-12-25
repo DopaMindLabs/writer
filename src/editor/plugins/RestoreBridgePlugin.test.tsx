@@ -8,7 +8,7 @@ import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext
 import { getEditorHandle } from '@/core/collaboration/editorRegistry';
 import { NO_FLUSH, type FlushResult } from '@/core/collaboration/flush.types';
 import { serializedBody } from '@/shared/testing/fixtures/fixtures';
-import { EDITOR_NODES } from '@/editor/nodes';
+import { EDITOR_NODES } from '@/editor/nodes/nodes';
 import { RestoreBridgePlugin } from './RestoreBridgePlugin';
 
 const CaptureEditor = ({ onReady }: { onReady: (e: LexicalEditor) => void }) => {

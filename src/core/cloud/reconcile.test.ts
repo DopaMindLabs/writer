@@ -25,8 +25,8 @@ import {
   updateRows,
 } from '@/shared/testing/fixtures/reconcileFixtures';
 import { AutosavePlugin } from '@/editor/plugins/AutosavePlugin';
-import { EDITOR_NODES } from '@/editor/nodes';
-import { serializeState } from '@/editor/serialize';
+import { EDITOR_NODES } from '@/editor/nodes/nodes';
+import { serializeState } from '@/editor/serialization/serialize';
 import { runUnderSyncApplyLock } from '@/core/sync/reconciliation';
 import {
   reconcilePulledDocs,

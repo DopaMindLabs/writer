@@ -15,7 +15,7 @@ import {
   toggleList,
   toggleQuote,
   type ActiveFormats,
-} from '@/editor/formatting';
+} from '@/editor/commands/formatting';
 import { FloatingToolbar } from './FloatingToolbar';
 
 const TOOLBAR_HEIGHT = 36;

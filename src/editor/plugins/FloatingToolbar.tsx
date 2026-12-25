@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import type { BlockType } from '@/editor/formatting';
+import type { BlockType } from '@/editor/commands/formatting';
 
 export interface FloatingToolbarProps {
   block: BlockType;
