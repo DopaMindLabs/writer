@@ -1,7 +1,7 @@
 import { db } from '@/db/db';
 import { newId } from '@/shared/utils/ids';
 import type { Backup } from '@/db/schema';
-import { buildSpaceArchiveFor } from '@/lib/format/buildSpaceArchive';
+import { buildSpaceArchiveFor } from '@/features/backups/services/archive/buildSpaceArchive';
 
 export const MAX_BACKUPS_PER_SPACE = 3;
 

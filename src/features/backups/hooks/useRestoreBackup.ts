@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { Backup, Space } from '@/db/schema';
 import { errorMessage } from '@/shared/utils/errorMessage';
-import { parseSpaceArchive } from '@/lib/format/parseSpaceArchive';
-import { restoreSpaceArchive } from '@/lib/format/restoreSpaceArchive';
+import { parseSpaceArchive } from '@/features/backups/services/archive/parseSpaceArchive';
+import { restoreSpaceArchive } from '@/features/backups/services/archive/restoreSpaceArchive';
 
 export interface RestoreBackupController {
   pending: Backup | null;

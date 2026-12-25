@@ -3,7 +3,7 @@ import { invariant } from '@/shared/utils/invariant';
 import { restoreDocs, prepareArchiveSeeds, docBodyBaselineKey } from '@/features/documents/services';
 import { collabSeedKey } from '@/lib/collab/seedKey';
 import { broadcastDocReload } from '@/lib/collab/docReloadChannel';
-import { createSpaceBackup } from '@/lib/backup/createSpaceBackup';
+import { createSpaceBackup } from '@/features/backups/services/createSpaceBackup';
 import { remintedMetadata } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import type { ParsedSpaceArchive } from './parseSpaceArchive';
 

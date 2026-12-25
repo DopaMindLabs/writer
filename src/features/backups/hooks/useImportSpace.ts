@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { routes } from '@/app/routes/routes';
 import { errorMessage } from '@/shared/utils/errorMessage';
-import { parseSpaceArchive } from '@/lib/format/parseSpaceArchive';
-import { importSpaceArchive } from '@/lib/format/importSpaceArchive';
+import { parseSpaceArchive } from '@/features/backups/services/archive/parseSpaceArchive';
+import { importSpaceArchive } from '@/features/backups/services/archive/importSpaceArchive';
 
 export interface ImportSpaceController {
   busy: boolean;

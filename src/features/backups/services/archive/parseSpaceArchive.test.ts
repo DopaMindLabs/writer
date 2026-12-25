@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import {
   buildSpaceMarkdownZip,
   readSpaceSnapshot,
-} from '@/lib/backup/buildSpaceMarkdownZip';
+} from '@/features/backups/services/buildSpaceMarkdownZip';
 import {
   ATTACHMENT_BYTES,
   sampleAnnotation,

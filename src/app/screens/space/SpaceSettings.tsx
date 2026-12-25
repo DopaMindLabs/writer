@@ -6,9 +6,9 @@ import type { TFunction } from 'i18next';
 import { assertNever } from '@/shared/utils/invariant';
 import { Trash2 } from '@dopamindlabs/writer-ui/icons';
 import { useSpace } from '@/features/spaces/hooks/useSpaces';
-import { useBackups } from '@/hooks/useBackups';
+import { useBackups } from '@/features/backups/hooks/useBackups';
 import { useDeleteSpace } from '@/features/spaces/hooks/useDeleteSpace';
-import { useRestoreBackup } from '@/hooks/useRestoreBackup';
+import { useRestoreBackup } from '@/features/backups/hooks/useRestoreBackup';
 import { db } from '@/db/db';
 import { renameSpace, retagSpace } from '@/features/spaces/repositories/spaceRepository';
 import type { Backup, Space } from '@/db/schema';
@@ -40,8 +40,8 @@ import {
 } from '@dopamindlabs/writer-ui/dialog';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
-import { createSpaceBackup } from '@/lib/backup/createSpaceBackup';
-import { backupFilename } from '@/lib/backup/buildSpaceMarkdownZip';
+import { createSpaceBackup } from '@/features/backups/services/createSpaceBackup';
+import { backupFilename } from '@/features/backups/services/buildSpaceMarkdownZip';
 import { useFileDownload } from '@/shared/utils/files/fileDownloadContext';
 import { errorMessage } from '@/shared/utils/errorMessage';
 

@@ -9,7 +9,7 @@ import {
   writeMarkdownProjection,
   type NoteAssets,
   type SpaceSnapshot,
-} from '@/lib/backup/buildSpaceMarkdownZip';
+} from '@/features/backups/services/buildSpaceMarkdownZip';
 import { buildManifest, MANIFEST_FILENAME } from './manifest';
 import { serializeNoteAttachment, serializeMediaItem, serializeWriterNotebookAsset } from './codecs';
 

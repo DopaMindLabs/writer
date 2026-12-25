@@ -7,7 +7,7 @@ import { seedFromLexicalJson } from '@/lib/collab/yjs/seed';
 import {
   readSpaceSnapshot,
   type SpaceSnapshot,
-} from '@/lib/backup/buildSpaceMarkdownZip';
+} from '@/features/backups/services/buildSpaceMarkdownZip';
 import {
   ATTACHMENT_BYTES,
   sampleMetadata,

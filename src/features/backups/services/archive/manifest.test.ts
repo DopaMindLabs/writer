@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { readSpaceSnapshot } from '@/lib/backup/buildSpaceMarkdownZip';
+import { readSpaceSnapshot } from '@/features/backups/services/buildSpaceMarkdownZip';
 import { seedRichSpace } from '@/shared/testing/fixtures/fixtures';
 import {
   ARCHIVE_FORMAT_VERSION,

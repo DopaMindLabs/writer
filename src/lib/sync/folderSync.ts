@@ -2,8 +2,8 @@ import { db } from '@/db/db';
 import { newId } from '@/shared/utils/ids';
 import { errorMessage } from '@/shared/utils/errorMessage';
 import type { Space, SyncEntry } from '@/db/schema';
-import { slugify } from '@/lib/backup/buildSpaceMarkdownZip';
-import { buildSpaceArchiveFor } from '@/lib/format/buildSpaceArchive';
+import { slugify } from '@/features/backups/services/buildSpaceMarkdownZip';
+import { buildSpaceArchiveFor } from '@/features/backups/services/archive/buildSpaceArchive';
 
 const HANDLE_KEY = 'syncFolderHandle';
 const GLOBAL_CONFIG_ID = 'global';

@@ -3,7 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '@/db/db';
-import { buildSpaceArchiveFor } from '@/lib/format/buildSpaceArchive';
+import { buildSpaceArchiveFor } from '@/features/backups/services/archive/buildSpaceArchive';
 import { seedRichSpace } from '@/shared/testing/fixtures/fixtures';
 import { useImportSpace } from './useImportSpace';
 

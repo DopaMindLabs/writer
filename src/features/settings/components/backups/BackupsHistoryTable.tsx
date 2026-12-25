@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { Backup } from '@/db/schema';
-import { isRestorableBackup } from '@/hooks/useRestoreBackup';
+import { isRestorableBackup } from '@/features/backups/hooks/useRestoreBackup';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';

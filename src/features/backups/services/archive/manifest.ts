@@ -1,5 +1,5 @@
 import { invariant } from '@/shared/utils/invariant';
-import type { SpaceSnapshot } from '@/lib/backup/buildSpaceMarkdownZip';
+import type { SpaceSnapshot } from '@/features/backups/services/buildSpaceMarkdownZip';
 
 export const ARCHIVE_FORMAT_VERSION = 3;
 export const MANIFEST_FILENAME = 'manifest.json';

@@ -5,7 +5,7 @@ import type { DexieRow } from '@/lib/cloud/dexieRow';
 import {
   readSpaceSnapshot,
   type SpaceSnapshot,
-} from '@/lib/backup/buildSpaceMarkdownZip';
+} from '@/features/backups/services/buildSpaceMarkdownZip';
 import { ATTACHMENT_BYTES, seedRichSpace } from '@/shared/testing/fixtures/fixtures';
 import { buildSpaceArchive } from './buildSpaceArchive';
 import { parseSpaceArchive } from './parseSpaceArchive';

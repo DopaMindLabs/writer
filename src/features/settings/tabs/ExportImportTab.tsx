@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useImportSpace } from '@/hooks/useImportSpace';
+import { useImportSpace } from '@/features/backups/hooks/useImportSpace';
 import { TabHeader } from '@/features/settings/components/TabHeader';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { ComingSoonRow } from '@/features/settings/components/ComingSoonRow';
