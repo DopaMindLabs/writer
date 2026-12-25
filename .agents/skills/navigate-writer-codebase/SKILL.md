@@ -99,7 +99,7 @@ Return only evidence; never return guesses or "probably".
 | Collab config | `src/hooks/useCollab.ts` |
 | Cloud facade | `src/lib/cloud/cloudClient.ts` |
 | DB schema | `src/db/stores.ts`, `src/db/schema.ts` |
-| Help registry | `src/lib/help/registry.ts` |
+| Help registry | `src/features/help/registry.ts` |
 | Routes | `src/app/routes/routes.ts` |
 | UI store | `src/store/ui.ts` |
 | A11y store | `src/store/a11y.ts` |

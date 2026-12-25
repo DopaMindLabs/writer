@@ -10,8 +10,8 @@ import { BlockQuote } from '@dopamindlabs/writer-ui/block-quote';
 import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/app/routes/routes';
-import { chordOf } from '@/lib/help/chordMarkup';
-import { slugify } from '@/lib/help/content';
+import { chordOf } from '@/features/help/chordMarkup';
+import { slugify } from '@/features/help/content';
 
 const LINK_CLASS =
   'underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink';

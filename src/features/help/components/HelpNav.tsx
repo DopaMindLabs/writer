@@ -19,8 +19,8 @@ import {
   getArticlesByCategory,
   HELP_CATEGORIES,
   type HelpCategory,
-} from '@/lib/help/registry';
-import { getHelpDoc } from '@/lib/help/content';
+} from '@/features/help/registry';
+import { getHelpDoc } from '@/features/help/content';
 import { SectionLabel } from '@dopamindlabs/writer-ui/SectionLabel';
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {

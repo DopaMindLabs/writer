@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useHelp } from '@/store/help';
+import { useHelp } from '@/features/help';
 
 export const useGlobalShortcuts = (): void => {
   const toggleHelp = useHelp((s) => s.toggle);

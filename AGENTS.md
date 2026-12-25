@@ -136,7 +136,7 @@ own workflow; this section is canonical.
 
 All user-facing copy and documentation use **British English** — e.g. _colour_, _organise_,
 _customise_, _behaviour_, _centre_, _licence_ (`-ce` for nouns), _-ise_ not _-ize_. This applies to UI strings
-(`src/app/i18n/locales/en/*.json`), Help Center articles (`src/help/content/en/*.md`), comments,
+(`src/app/i18n/locales/en/*.json`), Help Center articles (`src/features/help/content/en/*.md`), comments,
 and docs.
 
 - **Exceptions:** code identifiers, URL slugs, and CSS/token names stay as written (they are
@@ -496,12 +496,12 @@ code. User-facing behaviour changes ship with a help update, the same way they s
 a test. When planning a feature, identify which help article(s) it adds or changes; when
 implementing, update them in the same PR.
 
-- **Author/edit** prose in `src/help/content/en/<slug>.md` (plain markdown; the first
+- **Author/edit** prose in `src/features/help/content/en/<slug>.md` (plain markdown; the first
   `#` line is the article title). Add translations later as
-  `src/help/content/<locale>/<slug>.md`; missing locales fall back to English.
-- **Register** metadata in `src/lib/help/registry.ts`: `category`, `keywords`,
+  `src/features/help/content/<locale>/<slug>.md`; missing locales fall back to English.
+- **Register** metadata in `src/features/help/registry.ts`: `category`, `keywords`,
   `featureArea`, and an optional `tourId`.
-- **Enforcement:** `src/lib/help/registry.test.ts` fails if any `featureArea` or guided
+- **Enforcement:** `src/features/help/registry.test.ts` fails if any `featureArea` or guided
   tour lacks an article, or a registered slug has no English body. Treat a red coverage
   test as a missing doc, not a test to weaken.
 - **Reviewers** should check that feature PRs include the corresponding help change.

@@ -15,7 +15,7 @@ export interface HelpDoc {
   readonly headings: readonly HelpHeading[];
 }
 
-const rawModules = import.meta.glob('../../help/content/*/*.md', {
+const rawModules = import.meta.glob('./content/*/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,

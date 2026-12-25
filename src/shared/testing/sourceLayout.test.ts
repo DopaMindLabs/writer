@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 const roots = new Set(['app', 'features', 'editor', 'core', 'shared']);
 // Remove each entry once its last feature or service has moved.
 const pending = new Set([
-  'components', 'data', 'db', 'help', 'hooks', 'lib', 'pdf-annotator', 'screens', 'store',
+  'components', 'data', 'db', 'hooks', 'lib', 'pdf-annotator', 'screens', 'store',
 ]);
 
 describe('Writer source structure', () => {
@@ -25,6 +25,7 @@ describe('Writer source structure', () => {
     'components/surfaces/Citations{Pane,SidePanel}.*',
     'components/surfaces/__snapshots__/Citations{Pane,SidePanel}.*',
     'hooks/useCitations.*', 'lib/citations/**', 'lib/bibtex.*',
+    'components/help/**', 'lib/help/**', 'store/help.*',
   ])('keeps the retired path src/%s empty', (pattern) => {
     const files = globSync(pattern, { cwd: 'src', withFileTypes: true })
       .filter((entry) => entry.isFile())

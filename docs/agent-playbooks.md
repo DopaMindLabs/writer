@@ -220,5 +220,5 @@ Use this to decide which files are in scope before running any workflow.
 | **Cloud / encryption** | `src/lib/cloud/cloudClient.ts`, `src/lib/cloud/reconcile.ts`, `src/lib/cloud/escrowReconcile.ts`, `src/lib/cloud/crypto/middleware.ts`, `src/lib/cloud/crypto/keyStore.ts` | `src/lib/cloud/**/*.test.ts` | `e2e/cloud-sync.spec.ts`, `e2e/cloud-crdt-recovery.spec.ts` |
 | **DB / schema** | `src/db/schema.ts`, `src/db/stores.ts`, `src/db/LoremDB.ts`, `src/db/buildDb.ts`, `src/lib/cloud/crypto/tableRules.ts` | `src/db/**/*.test.ts`, `src/lib/cloud/crypto/tableRules.test.ts` | — |
 | **UI / a11y** | `packages/writer-ui/src/`, `src/app/theme/a11y-prefs.ts`, `src/app/providers/A11yPreferenceProvider.tsx`, `src/store/a11y.ts` | `packages/writer-ui/src/**/*.test.tsx`, `src/app/theme/**/*.test.ts`, `src/store/a11y.test.ts` | `e2e/accessibility-*.spec.ts`, `e2e/a11y-axe.spec.ts` |
-| **Tests / docs** | `e2e/`, `docs/`, `src/help/content/en/`, `src/lib/help/registry.ts` | `src/lib/help/registry.test.ts` | — |
+| **Tests / docs** | `e2e/`, `docs/`, `src/features/help/content/en/`, `src/features/help/registry.ts` | `src/features/help/registry.test.ts` | — |
 | **Folder sync** | `src/lib/sync/`, `src/hooks/useSync.ts`, `src/hooks/useFolderSyncActions.ts` | `src/hooks/useSync.test.tsx` | `e2e/sync-settings.spec.ts` |

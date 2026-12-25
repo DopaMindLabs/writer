@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import { useGlobalShortcuts } from './useGlobalShortcuts';
-import { useHelp } from '@/store/help';
+import { useHelp } from '@/features/help';
 
 const press = (key: string, mods: KeyboardEventInit = {}): KeyboardEvent => {
   const event = new KeyboardEvent('keydown', { key, cancelable: true, ...mods });

@@ -26,7 +26,7 @@ Route (src/app/routes/routes.ts)
     → Hook / facade (src/hooks/, src/lib/)
       → Store (src/store/) or DB (src/db/)
         → Tests (*.test.ts / *.test.tsx)
-          → Help article (src/help/content/en/*.md)
+          → Help article (src/features/help/content/en/*.md)
             → Spec section (docs/technical-specification.md)
 ```
 
@@ -73,7 +73,7 @@ Output format:
 - <test file> — <what to assert>
 
 ## Help articles to add or update
-- src/help/content/en/<slug>.md — <user task answered and sections added or changed>
+- src/features/help/content/en/<slug>.md — <user task answered and sections added or changed>
 
 ## Spec sections to update
 - docs/technical-specification.md §<section> — <change>

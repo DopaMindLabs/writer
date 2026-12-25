@@ -1386,8 +1386,8 @@ words elsewhere (`Ctrl+\`). This holds in the chrome, in settings copy that name
 shortcut as an inline `kbd:` code span holding a platform-neutral chord (`kbd:mod+\`); the
 article renderer shows it as a `Kbd`, and search excerpts show the same formatted text.
 
-*Covered by:* `packages/writer-ui/src/Kbd.test.tsx`, `help/Markdown.test.tsx`, `lib/help/search.test.ts`,
-`lib/help/content.test.ts`, `settings/placeholders/GlobalSettingsPlaceholders.test.tsx`,
+*Covered by:* `packages/writer-ui/src/Kbd.test.tsx`, `features/help/components/Markdown.test.tsx`, `features/help/search.test.ts`,
+`features/help/content.test.ts`, `settings/placeholders/GlobalSettingsPlaceholders.test.tsx`,
 `e2e/help.spec.ts`.
 
 ---

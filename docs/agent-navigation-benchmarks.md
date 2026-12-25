@@ -148,7 +148,7 @@ src/components/settings/tabs/AccessibilityTab.test.tsx — control behaviour
 src/components/settings/tabs/AccessibilityTab.stories.tsx — a11y story
 src/app/i18n/locales/en/screens.json       — labels and help text
 src/app/styles/index.css                          — preference selector / CSS variable
-src/help/content/en/accessibility.md   — user guidance
+src/features/help/content/en/accessibility.md   — user guidance
 src/app/theme/a11y-prefs.test.ts           — unit test for sanitize + defaults
 src/app/theme/a11y-prefs.snapshot.test.ts  — snapshot of computed preference set
 src/store/a11y.test.ts                 — action test

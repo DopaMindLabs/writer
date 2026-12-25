@@ -1296,9 +1296,9 @@ Update:
 - `docs/technical-specification.md`;
 - `docs/architecture.md`;
 - a new P2P design note;
-- `src/help/content/en/cloud-sync.md` or a provider-neutral replacement;
-- `src/help/content/en/your-account.md`;
-- `src/help/content/en/your-data.md`.
+- `src/features/help/content/en/cloud-sync.md` or a provider-neutral replacement;
+- `src/features/help/content/en/your-profile.md`;
+- `src/features/help/content/en/your-data.md`.
 
 ## 26. Slice 2A.9 — Verification matrix
 

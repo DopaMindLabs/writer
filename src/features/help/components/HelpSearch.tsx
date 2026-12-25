@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/app/routes/routes';
-import { searchHelp, type HelpSearchResult } from '@/lib/help/search';
+import { searchHelp, type HelpSearchResult } from '@/features/help/search';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 interface HelpResultListProps {

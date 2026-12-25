@@ -64,7 +64,7 @@ All user-facing copy uses British English: `-ise`/`-isation`, `-our`, `-re`, `co
 and established product names stay as written.
 
 UI strings live in `src/app/i18n/locales/en/*.json`. Help Center articles are in
-`src/help/content/en/<slug>.md`.
+`src/features/help/content/en/<slug>.md`.
 
 ## One component per file
 
@@ -81,9 +81,9 @@ shared folder; never co-locate multiple components in one file.
 
 User-facing behaviour changes ship with a help update in the same PR:
 
-1. Write or edit `src/help/content/en/<slug>.md` (task-oriented, end-user prose)
-2. Register the article in `src/lib/help/registry.ts` (`category`, `keywords`, `featureArea`)
-3. `src/lib/help/registry.test.ts` fails if a `featureArea` has no article — treat a
+1. Write or edit `src/features/help/content/en/<slug>.md` (task-oriented, end-user prose)
+2. Register the article in `src/features/help/registry.ts` (`category`, `keywords`, `featureArea`)
+3. `src/features/help/registry.test.ts` fails if a `featureArea` has no article — treat a
    red test as a missing doc, not a test to weaken
 
 ### Help article structure

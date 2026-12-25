@@ -14,12 +14,12 @@ import { invariant } from '@/shared/utils/invariant';
 import { routes } from '@/app/routes/routes';
 import {
   getArticlesByCategory,
+  getHelpDoc,
   HELP_CATEGORIES,
+  HelpArticle,
   type HelpCategory,
-} from '@/lib/help/registry';
-import { getHelpDoc } from '@/lib/help/content';
-import { HelpArticle } from '@/components/help/HelpArticle';
-import { HelpSearch } from '@/components/help/HelpSearch';
+  HelpSearch,
+} from '@/features/help';
 import { SectionLabel } from '@dopamindlabs/writer-ui/SectionLabel';
 
 const OVERVIEW_ID = 'overview';

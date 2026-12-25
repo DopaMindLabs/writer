@@ -12,8 +12,8 @@ import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
 import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/app/routes/routes';
-import { useHelp } from '@/store/help';
-import { searchHelp, type HelpSearchResult } from '@/lib/help/search';
+import { useHelp } from '@/features/help/state/help';
+import { searchHelp, type HelpSearchResult } from '@/features/help/search';
 import { HelpResultList } from './HelpSearch';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 

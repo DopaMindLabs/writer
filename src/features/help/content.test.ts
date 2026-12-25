@@ -1,3 +1,5 @@
+import { globSync, readFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
   getHelpDoc,
@@ -7,6 +9,18 @@ import {
 } from './content';
 
 describe('help content loader', () => {
+  it('loads the article title from each localised Markdown file beside the loader', () => {
+    const root = join(import.meta.dirname, 'content');
+    const files = globSync('*/*.md', { cwd: root });
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      const source = readFileSync(join(root, file), 'utf8');
+      const doc = getHelpDoc(basename(file, '.md'), dirname(file));
+      expect(doc, file).toBeDefined();
+      expect(doc?.title, file).toBe(/^#\s+(.+?)\s*$/m.exec(source)?.[1]);
+    }
+  });
+
   it('writes every English shortcut as a chord span, never a fixed platform key', () => {
     const fixed = listHelpDocSlugs().filter((slug) =>
       /[⌘⇧⌥]|Ctrl\//.test(getHelpDoc(slug, 'en')?.body ?? ''),
@@ -32,9 +46,15 @@ describe('help content loader', () => {
 
   it('falls back to English for an unknown locale', () => {
     const en = getHelpDoc('mobile', 'en');
+    expect(en).toBeDefined();
+    expect(getHelpDoc('mobile', 'xx')).toEqual(en);
+  });
+
+  it('uses the translated body even when the title matches English', () => {
+    const en = getHelpDoc('mobile', 'en');
     const fr = getHelpDoc('mobile', 'fr');
-    expect(fr).toBeDefined();
     expect(fr?.title).toBe(en?.title);
+    expect(fr?.body).not.toBe(en?.body);
   });
 
   it('returns undefined for an unknown slug', () => {
