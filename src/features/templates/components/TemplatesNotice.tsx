@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { routes } from '@/app/routes/routes';
-import type { LockReason } from '@/lib/cloud/crypto/lockReason';
+import type { LockReason } from '@/core/cloud/crypto/lockReason';
 
 /** A caught space-creation failure, distinct from a live write lock. */
 export type TemplatesSubmitError = 'locked' | 'failed' | null;

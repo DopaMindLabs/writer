@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import {
   reconcileStatus,
   type ReconcileStatus,
-} from '@/lib/cloud/reconcileStatus';
+} from '@/core/cloud/reconcileStatus';
 
 /**
  * The outcome of the last cloud document-reconciliation run, re-rendering the

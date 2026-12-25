@@ -4,13 +4,13 @@ import { db } from '@/core/database/db';
 import { LoremDB } from '@/core/database/LoremDB';
 import { collabSeedKey } from '@/core/collaboration/seedKey';
 import { docBodyBaselineKey } from './docBodyBaseline';
-import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
 import {
   deviceKeyProvider,
   saveDeviceKeyRing,
   forgetDeviceKeyRing,
-} from '@/lib/cloud/crypto/keyStore';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+} from '@/core/cloud/crypto/keyStore';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
 import {
   FIXED_TIME,
   sampleAnnotation,

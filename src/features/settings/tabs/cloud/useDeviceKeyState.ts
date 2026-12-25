@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { deviceKeyProvider, forgetThisDevice } from '@/lib/cloud/cloudClient';
-import { useDeviceKeyRevision } from '@/hooks/useDeviceKeyRevision';
+import { deviceKeyProvider, forgetThisDevice } from '@/core/cloud/cloudClient';
+import { useDeviceKeyRevision } from '@/core/cloud/hooks/useDeviceKeyRevision';
 
 const cloudKeyReady = (): boolean =>
   deviceKeyProvider.current() !== null && !deviceKeyProvider.pairingOnly();

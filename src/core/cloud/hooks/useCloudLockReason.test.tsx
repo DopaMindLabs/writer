@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { keyMismatchState } from '@/lib/cloud/crypto/keyMismatch';
-import { keylessLockState } from '@/lib/cloud/crypto/keylessLock';
+import { keyMismatchState } from '@/core/cloud/crypto/keyMismatch';
+import { keylessLockState } from '@/core/cloud/crypto/keylessLock';
 import { useCloudLockReason } from './useCloudLockReason';
 
 afterEach(() => {

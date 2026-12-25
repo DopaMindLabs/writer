@@ -1,4 +1,4 @@
-import { keyIdOf } from '@/lib/cloud/crypto/envelope';
+import { keyIdOf } from '@/core/cloud/crypto/envelope';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { asDeviceId } from 'writer-sync/core';
 import type { PeerSession } from 'writer-sync/providers/webrtc';
@@ -20,8 +20,8 @@ import { LoremDB } from '@/core/database/LoremDB';
 import { appLogger } from '@/core/logging/appLogger';
 import { NoteKind, NoteState, type Note } from '@/core/database/schema';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
-import { deriveKeyRing, generateRootSecret, type CloudKeyRing } from '@/lib/cloud/crypto/keys';
-import { deviceKeyProvider, forgetDeviceKeyRing, saveDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
+import { deriveKeyRing, generateRootSecret, type CloudKeyRing } from '@/core/cloud/crypto/keys';
+import { deviceKeyProvider, forgetDeviceKeyRing, saveDeviceKeyRing } from '@/core/cloud/crypto/keyStore';
 import {
   PairingErrorCode,
   decodeRootTransferMessage,
@@ -29,7 +29,7 @@ import {
   type RootTransferMessage,
 } from 'writer-sync/pairing';
 import { createPeerCatchUp } from './peerCatchUp';
-import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
+import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
 import { sweepUnappliedFrames } from '@/core/sync/materialisation/frameIngestion';
 import { makeDeleteFrame, makePutFrame } from '@/core/sync/materialisation/writerOperationFactory';
 import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
@@ -1250,7 +1250,7 @@ describe('createPeerCatchUp', () => {
     // account provider authenticated the record. It is not a pairing — peer
     // ingress keeps the QR-established registry as its only verifier, so an
     // unpaired same-account device must still be refused at the live session.
-    const { createEncryptionMiddleware } = await import('@/lib/cloud/crypto/middleware');
+    const { createEncryptionMiddleware } = await import('@/core/cloud/crypto/middleware');
     const { createAccountDeviceIdentityStore } = await import(
       '@/core/sync/adapters/accountDeviceIdentityStore'
     );
@@ -1266,7 +1266,7 @@ describe('createPeerCatchUp', () => {
     const cloudDb = new LoremDB(`peer-catch-up-cloud-${crypto.randomUUID()}`, {
       cloud: true,
     });
-    const { deviceKeyProvider } = await import('@/lib/cloud/crypto/keyStore');
+    const { deviceKeyProvider } = await import('@/core/cloud/crypto/keyStore');
     cloudDb.use(createEncryptionMiddleware(deviceKeyProvider));
     await cloudDb.open();
     const ring = await installLocalKey();

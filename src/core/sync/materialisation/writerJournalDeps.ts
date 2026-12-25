@@ -1,5 +1,5 @@
-import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
-import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
+import { deviceKeyProvider } from '@/core/cloud/crypto/keyStore';
+import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
 import type { JournalIdentity } from './operationJournalMiddleware';
 
 /**

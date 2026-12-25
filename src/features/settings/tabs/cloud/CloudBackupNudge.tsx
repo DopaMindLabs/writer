@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useCloudObservable } from '@/lib/cloud/cloudObservable';
-import { cloudCurrentUser } from '@/lib/cloud/cloudClient';
+import { useCloudObservable } from '@/core/cloud/cloudObservable';
+import { cloudCurrentUser } from '@/core/cloud/cloudClient';
 import { useHasLocalSyncedData } from '@/core/sync/hooks/useHasLocalSyncedData';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 

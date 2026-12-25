@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LoremDB } from '@/core/database/LoremDB';
-import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
+import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
 import {
   generateRootSecret,
   deriveKeyRing,
   type CloudKeyRing,
-} from '@/lib/cloud/crypto/keys';
-import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
+} from '@/core/cloud/crypto/keys';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
 import type { ScopeKeyResolver } from 'writer-sync/crypto';
 import {
   TrustedDeviceStatus,

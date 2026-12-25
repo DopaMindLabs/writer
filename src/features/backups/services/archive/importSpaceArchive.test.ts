@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '@/core/database/db';
 import type { Doc, Note, Space } from '@/core/database/schema';
-import type { DexieRow } from '@/lib/cloud/dexieRow';
+import type { DexieRow } from '@/core/cloud/dexieRow';
 import {
   readSpaceSnapshot,
   type SpaceSnapshot,

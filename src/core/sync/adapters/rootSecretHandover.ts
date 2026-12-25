@@ -10,12 +10,12 @@ import {
 import type { DataChannelLike } from 'writer-sync/providers/webrtc';
 import { fromBase64, toBase64 } from 'writer-sync/crypto';
 import type { DeviceId } from 'writer-sync/core';
-import { keyIdOf } from '@/lib/cloud/crypto/envelope';
+import { keyIdOf } from '@/core/cloud/crypto/envelope';
 import { appLogger } from '@/core/logging/appLogger';
-import { deviceKeyVault, unwrapPairingRoot } from '@/lib/cloud/crypto/deviceKeyVault';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
-import { sealExistingRows } from '@/lib/cloud/setup';
-import { deviceKeyProvider, saveDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
+import { deviceKeyVault, unwrapPairingRoot } from '@/core/cloud/crypto/deviceKeyVault';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
+import { sealExistingRows } from '@/core/cloud/setup';
+import { deviceKeyProvider, saveDeviceKeyRing } from '@/core/cloud/crypto/keyStore';
 import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 
 /**

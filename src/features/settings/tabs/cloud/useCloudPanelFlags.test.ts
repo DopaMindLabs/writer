@@ -7,7 +7,7 @@ vi.mock('./useDeviceSlots', () => ({
   useDeviceLimitBlocked: () => blocked.value,
 }));
 
-import { deviceRevokedState } from '@/lib/cloud/deviceRevoked';
+import { deviceRevokedState } from '@/core/cloud/deviceRevoked';
 import { useCloudPanelFlags } from './useCloudPanelFlags';
 import { KeyEscrowPresence } from 'writer-sync/core';
 

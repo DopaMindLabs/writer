@@ -3,7 +3,7 @@ import type { LoremDB } from '@/core/database/LoremDB';
 import type { SyncAttachmentChunk } from '@/core/database/schema';
 import { appLogger } from '@/core/logging/appLogger';
 import { invariant } from '@/shared/utils/invariant';
-import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
+import { deviceKeyProvider } from '@/core/cloud/crypto/keyStore';
 import { hasAccessScope, openJournalledPut } from '@/core/sync/materialisation/journalledRow';
 import { manifestOf } from '@/core/sync/materialisation/attachmentFrameMaterialiser';
 import { fromBase64, toBase64, type ScopeKeyResolver } from 'writer-sync/crypto';

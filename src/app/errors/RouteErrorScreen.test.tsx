@@ -3,16 +3,16 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { ThemeProvider } from '@/app/providers/ThemeProvider';
-import { EnvelopeIntegrityError } from '@/lib/cloud/crypto/envelope';
-import { CloudKeyMismatchError } from '@/lib/cloud/crypto/errors';
+import { EnvelopeIntegrityError } from '@/core/cloud/crypto/envelope';
+import { CloudKeyMismatchError } from '@/core/cloud/crypto/errors';
 
-vi.mock('@/lib/cloud/cloudClient', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/lib/cloud/cloudClient')>();
+vi.mock('@/core/cloud/cloudClient', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/core/cloud/cloudClient')>();
   return { ...actual, resetCloudDevice: vi.fn(async () => {}) };
 });
 
 const { RouteErrorScreen } = await import('./RouteErrorScreen');
-const { resetCloudDevice } = await import('@/lib/cloud/cloudClient');
+const { resetCloudDevice } = await import('@/core/cloud/cloudClient');
 
 const Thrower = ({ error }: { error: unknown }): never => {
   throw error;

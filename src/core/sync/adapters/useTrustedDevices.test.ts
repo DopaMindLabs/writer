@@ -7,7 +7,7 @@ import {
   type TrustedDeviceRecord,
 } from 'writer-sync/core';
 import { db } from '@/core/database/db';
-import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
+import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
 import { useTrustedDevices } from './useTrustedDevices';
 
 /**

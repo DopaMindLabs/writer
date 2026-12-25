@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import dexieCloud from 'dexie-cloud-addon';
 import { buildDb } from '@/core/database/buildDb';
 import { LoremDB } from '@/core/database/LoremDB';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
 import { InvariantError } from '@/shared/utils/invariant';
 import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
 import type { SyncKeyRing } from 'writer-sync/crypto';

@@ -1,5 +1,5 @@
 import { Dialog } from '@dopamindlabs/writer-ui/dialog';
-import type { DXCUserInteraction } from '@/lib/cloud/cloudClient';
+import type { DXCUserInteraction } from '@/core/cloud/cloudClient';
 import { CloudLoginContent } from './CloudLoginContent';
 
 export interface CloudLoginDialogProps {

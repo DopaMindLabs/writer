@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { listTemplates, type Template } from '@/features/templates/data';
 import { createSpaceFromTemplate } from '@/core/database/seed';
 import { routes } from '@/app/routes/routes';
-import { isCloudKeyError } from '@/lib/cloud/crypto/errors';
-import { useCloudLockReason } from '@/hooks/useCloudLockReason';
+import { isCloudKeyError } from '@/core/cloud/crypto/errors';
+import { useCloudLockReason } from '@/core/cloud/hooks/useCloudLockReason';
 import type { TemplatesSubmitError } from '@/features/templates/components/TemplatesNotice';
 
 /** The i18n-aware label, tag and description resolvers for a template. */

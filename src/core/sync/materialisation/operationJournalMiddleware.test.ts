@@ -6,10 +6,10 @@ import {
   type Note,
   type NoteAttachment,
 } from '@/core/database/schema';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
-import { keyIdOf } from '@/lib/cloud/crypto/envelope';
-import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
-import { hasPlaintextSyncedRows, sealExistingRows } from '@/lib/cloud/setup';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
+import { keyIdOf } from '@/core/cloud/crypto/envelope';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
+import { hasPlaintextSyncedRows, sealExistingRows } from '@/core/cloud/setup';
 import { asDeviceId, asOperationId, asPrincipalId, compareTimestamps } from 'writer-sync/core';
 import type {
   ScopeKeyResolver,

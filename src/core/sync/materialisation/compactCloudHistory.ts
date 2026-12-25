@@ -1,6 +1,6 @@
 import type { LoremDB } from '@/core/database/LoremDB';
-import { keyIdOf } from '@/lib/cloud/crypto/envelope';
-import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
+import { keyIdOf } from '@/core/cloud/crypto/envelope';
+import { deviceKeyProvider } from '@/core/cloud/crypto/keyStore';
 import type { OperationId } from 'writer-sync/core';
 import { canonicalJson, verifyFrameSignature } from 'writer-sync/crypto';
 import { compareOperations, type EncryptedSyncFrame } from 'writer-sync/operations';

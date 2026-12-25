@@ -2,17 +2,17 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { compareTimestamps } from 'writer-sync/core';
 import { openOperationPayload, verifyFrameSignature } from 'writer-sync/crypto';
 import { db } from '@/core/database/db';
-import * as cloudClient from '@/lib/cloud/cloudClient';
-import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
-import { CloudKeyMismatchError } from '@/lib/cloud/crypto/errors';
-import { keyMismatchState } from '@/lib/cloud/crypto/keyMismatch';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+import * as cloudClient from '@/core/cloud/cloudClient';
+import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
+import { CloudKeyMismatchError } from '@/core/cloud/crypto/errors';
+import { keyMismatchState } from '@/core/cloud/crypto/keyMismatch';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
 import {
   deviceKeyProvider,
   forgetDeviceKeyRing,
   invalidateCachedRing,
   saveDeviceKeyRing,
-} from '@/lib/cloud/crypto/keyStore';
+} from '@/core/cloud/crypto/keyStore';
 import { updateDocBody } from '@/features/documents/repositories/docRepository';
 import { sampleDoc, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { createWriterSyncCoordinator } from './createWriterSyncCoordinator';

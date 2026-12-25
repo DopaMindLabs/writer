@@ -1,4 +1,4 @@
-import { keyIdOf } from '@/lib/cloud/crypto/envelope';
+import { keyIdOf } from '@/core/cloud/crypto/envelope';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { asDeviceId } from 'writer-sync/core';
 import {
@@ -15,13 +15,13 @@ import {
 } from 'writer-sync/pairing';
 import type { DataChannelLike } from 'writer-sync/providers/webrtc';
 import { appLogger } from '@/core/logging/appLogger';
-import { deviceKeyVault } from '@/lib/cloud/crypto/deviceKeyVault';
+import { deviceKeyVault } from '@/core/cloud/crypto/deviceKeyVault';
 import {
   deviceKeyProvider,
   forgetDeviceKeyRing,
   saveDeviceKeyRing,
-} from '@/lib/cloud/crypto/keyStore';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+} from '@/core/cloud/crypto/keyStore';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
 import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 import {
   TRANSFER_DEADLINE_MILLIS,

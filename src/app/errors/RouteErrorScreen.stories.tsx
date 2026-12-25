@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
-import { EnvelopeIntegrityError } from '@/lib/cloud/crypto/envelope';
+import { EnvelopeIntegrityError } from '@/core/cloud/crypto/envelope';
 import { RouteErrorScreen } from './RouteErrorScreen';
 
 const Thrower = ({ error }: { error: unknown }): never => {

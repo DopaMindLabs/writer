@@ -1,4 +1,4 @@
-import { isCloudSyncEnabled } from '@/lib/cloud/cloudClient';
+import { isCloudSyncEnabled } from '@/core/cloud/cloudClient';
 import { CloudSectionPanel } from './CloudSectionPanel';
 
 /**

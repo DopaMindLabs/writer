@@ -9,7 +9,7 @@ const { useDeviceList, removeCloudDevice } = vi.hoisted(() => ({
 }));
 
 vi.mock('./useDeviceList', () => ({ useDeviceList }));
-vi.mock('@/lib/cloud/cloudClient', () => ({ removeCloudDevice }));
+vi.mock('@/core/cloud/cloudClient', () => ({ removeCloudDevice }));
 
 const JOINED = new Date('2026-03-12T10:00:00Z').getTime();
 

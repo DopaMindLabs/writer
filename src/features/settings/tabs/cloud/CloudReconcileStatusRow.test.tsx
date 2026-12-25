@@ -2,8 +2,8 @@ import { vi } from 'vitest';
 import { act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import { reconcileStatus, type ReconcileStatus } from '@/lib/cloud/reconcileStatus';
-import * as reconcile from '@/lib/cloud/reconcile';
+import { reconcileStatus, type ReconcileStatus } from '@/core/cloud/reconcileStatus';
+import * as reconcile from '@/core/cloud/reconcile';
 import { CloudReconcileStatusRow } from './CloudReconcileStatusRow';
 
 const failedStatus: ReconcileStatus = {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { reconcileStatus, type ReconcileStatus } from '@/lib/cloud/reconcileStatus';
+import { reconcileStatus, type ReconcileStatus } from '@/core/cloud/reconcileStatus';
 import { CloudReconcileStatusRow } from './CloudReconcileStatusRow';
 
 const failed: ReconcileStatus = {

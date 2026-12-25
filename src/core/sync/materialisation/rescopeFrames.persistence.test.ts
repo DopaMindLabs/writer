@@ -3,8 +3,8 @@ import { LoremDB } from '@/core/database/LoremDB';
 import {
   NoteKind, NoteState, type Note, type NoteAttachment, type SyncAttachmentChunk,
 } from '@/core/database/schema';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
-import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
 import * as ids from '@/shared/utils/ids';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { asDeviceId, asOperationId, TrustedDeviceStatus } from 'writer-sync/core';

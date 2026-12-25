@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { keyMismatchState } from '@/lib/cloud/crypto/keyMismatch';
+import { keyMismatchState } from '@/core/cloud/crypto/keyMismatch';
 import { useKeyMismatch } from './useKeyMismatch';
 
 afterEach(() => {

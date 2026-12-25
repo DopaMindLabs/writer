@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 const loadDeviceKeyRing = vi.fn(() => Promise.resolve(null));
 
-vi.mock('@/lib/cloud/crypto/keyStore', () => ({
+vi.mock('@/core/cloud/crypto/keyStore', () => ({
   loadDeviceKeyRing: () => loadDeviceKeyRing(),
 }));
 

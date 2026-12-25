@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useCloudObservable } from '@/lib/cloud/cloudObservable';
+import { useCloudObservable } from '@/core/cloud/cloudObservable';
 import { KeyEscrowPresence } from 'writer-sync/core';
 import { useDefaultSyncCapability } from '@/core/sync/coordination/syncCoordinatorContext';
 

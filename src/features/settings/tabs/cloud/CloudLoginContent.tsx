@@ -8,7 +8,7 @@ import {
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
-import type { DXCUserInteraction } from '@/lib/cloud/cloudClient';
+import type { DXCUserInteraction } from '@/core/cloud/cloudClient';
 
 interface Field {
   name: string;

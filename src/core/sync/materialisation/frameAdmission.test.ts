@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { LoremDB } from '@/core/database/LoremDB';
 import { NoteKind, NoteState, type Note } from '@/core/database/schema';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
 import { journalledTables } from '@/core/sync/metadata/writerTablePolicy';
 import { asDeviceId, asOperationId, asPrincipalId, MAX_OBSERVED_DRIFT_MILLIS } from 'writer-sync/core';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';

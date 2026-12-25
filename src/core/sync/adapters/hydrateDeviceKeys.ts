@@ -1,4 +1,4 @@
-import { loadDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
+import { loadDeviceKeyRing } from '@/core/cloud/crypto/keyStore';
 import { appLogger } from '@/core/logging/appLogger';
 
 /**

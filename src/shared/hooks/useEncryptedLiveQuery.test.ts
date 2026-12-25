@@ -1,9 +1,9 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { generateRootSecret, deriveKeyRing } from '@/lib/cloud/crypto/keys';
+import { generateRootSecret, deriveKeyRing } from '@/core/cloud/crypto/keys';
 import {
   forgetDeviceKeyRing,
   saveDeviceKeyRing,
-} from '@/lib/cloud/crypto/keyStore';
+} from '@/core/cloud/crypto/keyStore';
 import {
   useEncryptedLiveQuery,
   useKeyedEncryptedLiveQuery,

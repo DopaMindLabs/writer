@@ -6,7 +6,7 @@ import {
   type Note,
   type NoteAttachment,
 } from '@/core/database/schema';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
 import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
 import type { ScopeKeyResolver, SyncKeyRing } from 'writer-sync/crypto';
 import {

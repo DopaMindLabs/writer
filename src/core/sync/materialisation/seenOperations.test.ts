@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { LoremDB } from '@/core/database/LoremDB';
-import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
-import { forgetDeviceKeyRing, saveDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
+import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
+import { forgetDeviceKeyRing, saveDeviceKeyRing } from '@/core/cloud/crypto/keyStore';
 import { signFrame } from 'writer-sync/crypto';
 import { makePutFrame } from './writerOperationFactory';
 import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';

@@ -1,10 +1,10 @@
-import { keyMismatchState } from '@/lib/cloud/crypto/keyMismatch';
-import { keylessLockState } from '@/lib/cloud/crypto/keylessLock';
-import { deviceLimitState } from '@/lib/cloud/deviceLimit';
-import { devicePreviewState, PREVIEW_OWN_ID } from '@/lib/cloud/devicePreview';
-import { seedDevicePreview } from '@/lib/cloud/devicePreviewSeed';
-import { installRegistrarPreview } from '@/lib/cloud/devicePreviewCloud';
-import { deviceRevokedState } from '@/lib/cloud/deviceRevoked';
+import { keyMismatchState } from '@/core/cloud/crypto/keyMismatch';
+import { keylessLockState } from '@/core/cloud/crypto/keylessLock';
+import { deviceLimitState } from '@/core/cloud/deviceLimit';
+import { devicePreviewState, PREVIEW_OWN_ID } from '@/core/cloud/devicePreview';
+import { seedDevicePreview } from '@/core/cloud/devicePreviewSeed';
+import { installRegistrarPreview } from '@/core/cloud/devicePreviewCloud';
+import { deviceRevokedState } from '@/core/cloud/deviceRevoked';
 import { pwaUpdateState } from '@/core/pwa/updateState';
 import { resetAndReseed } from '@/core/database/seed';
 

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, waitFor, act } from '@testing-library/react';
 
-vi.mock('@/lib/cloud/cloudClient', () => ({
+vi.mock('@/core/cloud/cloudClient', () => ({
   startCloudSession: vi.fn(),
   // Boot's frame ingestion subscribes to the default provider's settled-round
   // observable, so the facade mock must hand back a real subscription.
@@ -33,7 +33,7 @@ vi.mock('@/core/pwa/persistentStorage', () => ({
 }));
 
 const { useAppBoot } = await import('./useAppBoot');
-const { startCloudSession } = await import('@/lib/cloud/cloudClient');
+const { startCloudSession } = await import('@/core/cloud/cloudClient');
 const { applyDevBootParams } = await import('@/app/bootstrap/devBootParams');
 const { resetAndReseed } = await import('@/core/database/seed');
 const { registerPwa } = await import('@/core/pwa/registerPwa');

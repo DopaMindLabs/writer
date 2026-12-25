@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
-import { useReconcileStatus } from '@/hooks/useReconcileStatus';
-import { requestReconcile } from '@/lib/cloud/reconcile';
+import { useReconcileStatus } from '@/core/cloud/hooks/useReconcileStatus';
+import { requestReconcile } from '@/core/cloud/reconcile';
 
 /**
  * Surfaces a *failed* document reconcile so the user sees an actionable error

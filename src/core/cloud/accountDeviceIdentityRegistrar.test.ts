@@ -4,16 +4,16 @@ import {
   generateRootSecret,
   deriveKeyRing,
   wrapRootSecret,
-} from '@/lib/cloud/crypto/keys';
+} from '@/core/cloud/crypto/keys';
 import {
   saveDeviceKeyRing,
   forgetDeviceKeyRing,
   deviceKeyProvider,
-} from '@/lib/cloud/crypto/keyStore';
-import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
-import { keyMismatchState } from '@/lib/cloud/crypto/keyMismatch';
-import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
-import { CIPHER_FIELD } from '@/lib/cloud/crypto/tableRules';
+} from '@/core/cloud/crypto/keyStore';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
+import { keyMismatchState } from '@/core/cloud/crypto/keyMismatch';
+import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
+import { CIPHER_FIELD } from '@/core/cloud/crypto/tableRules';
 import { accountDeviceIdentityId } from '@/core/sync/adapters/accountDeviceIdentity.types';
 import * as accountDeviceIdentityStore from '@/core/sync/adapters/accountDeviceIdentityStore';
 import {

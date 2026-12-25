@@ -10,7 +10,7 @@ import {
   type PeerConnectionLike,
   type PeerSession,
 } from 'writer-sync/providers/webrtc';
-import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
+import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
 import { createBrowserPeerConnection } from './browserPeerConnection';
 
 /**

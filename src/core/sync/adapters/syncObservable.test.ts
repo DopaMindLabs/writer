@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { KeyEscrowPresence, type SyncObservable } from 'writer-sync/core';
-import type { CloudObservable } from '@/lib/cloud/cloudObservable';
+import type { CloudObservable } from '@/core/cloud/cloudObservable';
 
 /**
  * The integration-side half of the observable contract: Writer's cloud

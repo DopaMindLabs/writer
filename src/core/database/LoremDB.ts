@@ -24,8 +24,8 @@ import type {
   MediaItem,
   PdfAnnotation,
 } from './schema';
-import type { EscrowRecord } from '@/lib/cloud/crypto/keys';
-import type { DeviceRecord } from '@/lib/cloud/devicePolicy';
+import type { EscrowRecord } from '@/core/cloud/crypto/keys';
+import type { DeviceRecord } from '@/core/cloud/devicePolicy';
 import type {
   EncryptedSyncFrame,
   SyncInboxEntry,
@@ -41,7 +41,7 @@ import { CLOUD_STORES, STORES } from './stores';
  * encrypted cloud-sync schema — a single extra store, `cloudCrypto`, holding the
  * passphrase-wrapped root secret (escrow) that lets another device recover the
  * key. The device's own derived key ring lives in a separate, never-synced
- * database (see `@/lib/cloud/crypto/keyStore`), so it is deliberately absent here.
+ * database (see `@/core/cloud/crypto/keyStore`), so it is deliberately absent here.
  */
 export interface LoremDBOptions {
   addons?: DexieOptions['addons'];

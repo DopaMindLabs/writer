@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/core/database/db';
 import * as seed from '@/core/database/seed';
-import { keyMismatchState } from '@/lib/cloud/crypto/keyMismatch';
-import { keylessLockState } from '@/lib/cloud/crypto/keylessLock';
-import { CloudKeyMismatchError } from '@/lib/cloud/crypto/errors';
+import { keyMismatchState } from '@/core/cloud/crypto/keyMismatch';
+import { keylessLockState } from '@/core/cloud/crypto/keylessLock';
+import { CloudKeyMismatchError } from '@/core/cloud/crypto/errors';
 import { TemplatesScreen } from './Templates';
 
 // Spy on space creation so failures can be simulated, while every test defaults

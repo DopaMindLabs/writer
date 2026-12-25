@@ -1,14 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/core/database/db';
-import { cloudClientIdentity } from '@/lib/cloud/cloudClient';
-import { devicePreviewState } from '@/lib/cloud/devicePreview';
+import { cloudClientIdentity } from '@/core/cloud/cloudClient';
+import { devicePreviewState } from '@/core/cloud/devicePreview';
 import {
   DEVICE_LIMIT,
   isRevokedDevice,
   isStaleDevice,
   liveDevices,
   type DeviceRecord,
-} from '@/lib/cloud/devicePolicy';
+} from '@/core/cloud/devicePolicy';
 
 /** A registry row as the list renders it. */
 export interface DeviceListEntry {

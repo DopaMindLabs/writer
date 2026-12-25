@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LoremDB } from '@/core/database/LoremDB';
 import { NoteKind, NoteState, type Note } from '@/core/database/schema';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
-import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
 import {
   asDeviceId,
   asOperationId,

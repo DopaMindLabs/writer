@@ -15,7 +15,7 @@ vi.mock('@/core/sync/adapters/hydrateDeviceKeys', () => ({
   hydrateDeviceKeys: vi.fn(() => Promise.resolve()),
 }));
 
-vi.mock('@/lib/cloud/cloudClient', () => ({
+vi.mock('@/core/cloud/cloudClient', () => ({
   startCloudSession: vi.fn().mockResolvedValue(() => undefined),
   requestCloudSync: vi.fn(),
   cloudSyncState: vi.fn(),
@@ -26,7 +26,7 @@ vi.mock('@/lib/cloud/cloudClient', () => ({
   recoverCloudEncryption: vi.fn(),
 }));
 
-import { startCloudSession } from '@/lib/cloud/cloudClient';
+import { startCloudSession } from '@/core/cloud/cloudClient';
 import { hydrateDeviceKeys } from '@/core/sync/adapters/hydrateDeviceKeys';
 
 const durableSyncProvider = (id: string, start: () => Promise<() => void>): SyncProvider => ({

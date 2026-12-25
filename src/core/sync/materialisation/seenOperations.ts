@@ -1,5 +1,5 @@
 import type { LoremDB } from '@/core/database/LoremDB';
-import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
+import { deviceKeyProvider } from '@/core/cloud/crypto/keyStore';
 import { admittedFrame } from './frameAdmission';
 import { openJournalledPut } from './journalledRow';
 import { createWriterFrameVerifier } from './writerFrameVerifier';

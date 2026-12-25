@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import { CLOUD_FLAG_KEY } from '@/lib/cloud/flag';
+import { CLOUD_FLAG_KEY } from '@/core/cloud/flag';
 import { CloudSyncTab } from './CloudSyncTab';
 
 describe('CloudSyncTab', () => {

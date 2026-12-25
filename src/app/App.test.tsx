@@ -16,9 +16,9 @@ vi.mock('@/editor/EditorFacade', () => ({
 
 const { App } = await import('./App');
 const { resetAndReseed } = await import('@/core/database/seed');
-const { keyMismatchState } = await import('@/lib/cloud/crypto/keyMismatch');
-const { keylessLockState } = await import('@/lib/cloud/crypto/keylessLock');
-const { deviceLimitState } = await import('@/lib/cloud/deviceLimit');
+const { keyMismatchState } = await import('@/core/cloud/crypto/keyMismatch');
+const { keylessLockState } = await import('@/core/cloud/crypto/keylessLock');
+const { deviceLimitState } = await import('@/core/cloud/deviceLimit');
 
 describe('App', () => {
   beforeEach(() => {

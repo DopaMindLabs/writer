@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { DXCUserInteraction } from '@/lib/cloud/cloudClient';
+import type { DXCUserInteraction } from '@/core/cloud/cloudClient';
 import { CloudLoginDialog } from './CloudLoginDialog';
 
 const emailInteraction: DXCUserInteraction = {

@@ -6,7 +6,7 @@ import {
   TypographyMuted,
   TypographyP,
 } from '@dopamindlabs/writer-ui/typography';
-import { isCloudKeyError, resetCloudDevice } from '@/lib/cloud/cloudClient';
+import { isCloudKeyError, resetCloudDevice } from '@/core/cloud/cloudClient';
 import { routes } from '@/app/routes/routes';
 import { CloudKeyErrorScreen } from './CloudKeyErrorScreen';
 

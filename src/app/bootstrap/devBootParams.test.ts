@@ -4,8 +4,8 @@ vi.mock('@/core/database/seed', () => ({ resetAndReseed: vi.fn(async () => {}) }
 
 const { applyDevBootParams } = await import('./devBootParams');
 const { resetAndReseed } = await import('@/core/database/seed');
-const { keyMismatchState } = await import('@/lib/cloud/crypto/keyMismatch');
-const { keylessLockState } = await import('@/lib/cloud/crypto/keylessLock');
+const { keyMismatchState } = await import('@/core/cloud/crypto/keyMismatch');
+const { keylessLockState } = await import('@/core/cloud/crypto/keylessLock');
 const { pwaUpdateState } = await import('@/core/pwa/updateState');
 
 describe('applyDevBootParams', () => {

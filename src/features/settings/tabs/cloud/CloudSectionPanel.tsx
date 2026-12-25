@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
-import { useCloudObservable } from '@/lib/cloud/cloudObservable';
-import { cloudUserInteraction, cloudCurrentUser } from '@/lib/cloud/cloudClient';
+import { useCloudObservable } from '@/core/cloud/cloudObservable';
+import { cloudUserInteraction, cloudCurrentUser } from '@/core/cloud/cloudClient';
 import { useSyncStatus } from '@/core/sync/adapters/useSyncStatus';
 import { useEscrowPresence } from '@/core/sync/adapters/useEscrowPresence';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
-import { useKeyMismatch } from '@/hooks/useKeyMismatch';
+import { useKeyMismatch } from '@/core/cloud/hooks/useKeyMismatch';
 import { useCloudPanelState } from './useCloudPanelState';
 import { useCloudPanelFlags } from './useCloudPanelFlags';
 import { CloudSectionHeader } from './CloudSectionHeader';

@@ -1,4 +1,4 @@
-import type { DXCUserInteraction } from '@/lib/cloud/cloudClient';
+import type { DXCUserInteraction } from '@/core/cloud/cloudClient';
 import { CloudLoginDialog } from './CloudLoginDialog';
 import { CloudSignInAckDialog } from './CloudSignInAckDialog';
 import { PassphraseSetupDialog } from './PassphraseSetupDialog';

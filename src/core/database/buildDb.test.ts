@@ -2,13 +2,13 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import Dexie from 'dexie';
 import { buildDb } from './buildDb';
 import { STORES } from './stores';
-import { CLOUD_FLAG_KEY } from '@/lib/cloud/flag';
-import { generateRootSecret, deriveKeyRing } from '@/lib/cloud/crypto/keys';
+import { CLOUD_FLAG_KEY } from '@/core/cloud/flag';
+import { generateRootSecret, deriveKeyRing } from '@/core/cloud/crypto/keys';
 import {
   saveDeviceKeyRing,
   forgetDeviceKeyRing,
-} from '@/lib/cloud/crypto/keyStore';
-import { CIPHER_FIELD } from '@/lib/cloud/crypto/tableRules';
+} from '@/core/cloud/crypto/keyStore';
+import { CIPHER_FIELD } from '@/core/cloud/crypto/tableRules';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 
 const CLOUD_URL = 'https://spike.dexie.cloud';

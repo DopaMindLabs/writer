@@ -19,7 +19,7 @@ const {
   revision: { value: 0 },
 }));
 
-vi.mock('@/lib/cloud/cloudClient', () => {
+vi.mock('@/core/cloud/cloudClient', () => {
   class KeylessSignInBlockedError extends Error {}
   return {
     deviceKeyProvider: { current, pairingOnly },
@@ -31,11 +31,11 @@ vi.mock('@/lib/cloud/cloudClient', () => {
   };
 });
 
-vi.mock('@/hooks/useDeviceKeyRevision', () => ({
+vi.mock('@/core/cloud/hooks/useDeviceKeyRevision', () => ({
   useDeviceKeyRevision: () => revision.value,
 }));
 
-import { KeylessSignInBlockedError } from '@/lib/cloud/cloudClient';
+import { KeylessSignInBlockedError } from '@/core/cloud/cloudClient';
 import { useCloudPanelState } from './useCloudPanelState';
 
 describe('useCloudPanelState', () => {

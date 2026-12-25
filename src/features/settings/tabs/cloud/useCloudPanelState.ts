@@ -5,7 +5,7 @@ import {
   signOutOfCloud,
   requestCloudSync,
   KeylessSignInBlockedError,
-} from '@/lib/cloud/cloudClient';
+} from '@/core/cloud/cloudClient';
 import { useDeviceKeyState, type DeviceKeyState } from './useDeviceKeyState';
 import type { CloudDialogName } from './CloudSectionDialogs';
 

@@ -3,7 +3,7 @@ import { MILLIS_PER_DAY } from 'writer-sync/operations';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';
 import { generateDeviceIdentity, publicJwkOf, signFrame } from 'writer-sync/crypto';
 import { NoteKind, NoteState, type Note } from '@/core/database/schema';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
 import { makeDeleteFrame, makePutFrame } from './writerOperationFactory';
 import { tombstoneOf } from './tombstone';
 import {

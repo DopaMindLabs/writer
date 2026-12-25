@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useCloudObservable } from '@/lib/cloud/cloudObservable';
+import { useCloudObservable } from '@/core/cloud/cloudObservable';
 import type { SyncStatus } from 'writer-sync/core';
 import { SyncPhase } from 'writer-sync/core';
 import { useDefaultSyncCapability } from '@/core/sync/coordination/syncCoordinatorContext';

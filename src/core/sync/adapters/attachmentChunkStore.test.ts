@@ -6,8 +6,8 @@ import type { NoteAttachment } from '@/core/database/schema';
 import {
   forgetDeviceKeyRing,
   saveDeviceKeyRing,
-} from '@/lib/cloud/crypto/keyStore';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+} from '@/core/cloud/crypto/keyStore';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
 import {
   TrustedDeviceStatus,
   asDeviceId,

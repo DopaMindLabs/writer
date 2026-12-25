@@ -5,10 +5,10 @@ import {
   readCloudFlag,
   markCloudProvisioned,
   wasCloudProvisioned,
-} from '@/lib/cloud/flag';
-import { cloudDatabaseUrl, hasCloudEnv } from '@/lib/cloud/env';
-import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
-import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
+} from '@/core/cloud/flag';
+import { cloudDatabaseUrl, hasCloudEnv } from '@/core/cloud/env';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
+import { deviceKeyProvider } from '@/core/cloud/crypto/keyStore';
 import { writerJournalDeps } from '@/core/sync/materialisation/writerJournalDeps';
 import { createOperationJournalMiddleware } from '@/core/sync/materialisation/operationJournalMiddleware';
 import {

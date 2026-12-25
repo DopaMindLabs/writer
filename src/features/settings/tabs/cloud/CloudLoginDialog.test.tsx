@@ -2,7 +2,7 @@ import { vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { CloudLoginDialog } from './CloudLoginDialog';
-import type { DXCUserInteraction } from '@/lib/cloud/cloudClient';
+import type { DXCUserInteraction } from '@/core/cloud/cloudClient';
 
 type Submit = (params: Record<string, string>) => void;
 type Alerts = DXCUserInteraction['alerts'];

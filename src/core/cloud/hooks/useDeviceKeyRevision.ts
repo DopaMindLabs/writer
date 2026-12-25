@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import {
   getDeviceKeyRevision,
   onDeviceKeyRingChange,
-} from '@/lib/cloud/crypto/keyStore';
+} from '@/core/cloud/crypto/keyStore';
 
 /**
  * The current device-key-ring revision, re-rendering the caller whenever the

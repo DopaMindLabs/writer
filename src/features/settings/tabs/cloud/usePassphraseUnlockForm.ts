@@ -1,6 +1,6 @@
 import { useState, type SyntheticEvent } from 'react';
-import { EscrowMissingError } from '@/lib/cloud/crypto/errors';
-import { WrongPassphraseError } from '@/lib/cloud/crypto/keys';
+import { EscrowMissingError } from '@/core/cloud/crypto/errors';
+import { WrongPassphraseError } from '@/core/cloud/crypto/keys';
 import type { KeyDeliveryAdapter } from 'writer-sync/core';
 import { useDefaultSyncCapability } from '@/core/sync/coordination/syncCoordinatorContext';
 

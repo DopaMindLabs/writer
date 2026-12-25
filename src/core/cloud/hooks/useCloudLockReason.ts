@@ -3,7 +3,7 @@ import {
   currentLockReason,
   subscribeLockReason,
   type LockReason,
-} from '@/lib/cloud/crypto/lockReason';
+} from '@/core/cloud/crypto/lockReason';
 
 /**
  * Reactively track why content writes to encrypted tables are refused — a key

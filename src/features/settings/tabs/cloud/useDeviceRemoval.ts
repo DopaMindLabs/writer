@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { removeCloudDevice } from '@/lib/cloud/cloudClient';
+import { removeCloudDevice } from '@/core/cloud/cloudClient';
 
 export interface DeviceRemoval {
   /** The device awaiting confirmation, or `null` when the dialog is closed. */

@@ -2,7 +2,7 @@ import type { SyncAttachmentChunk } from '@/core/database/schema';
 import type { LoremDB } from '@/core/database/LoremDB';
 import { contentOf } from './attachmentCiphertext';
 import { invariant } from '@/shared/utils/invariant';
-import { keyIdOf } from '@/lib/cloud/crypto/envelope';
+import { keyIdOf } from '@/core/cloud/crypto/envelope';
 import { chunkedBlobFieldFor } from '@/core/sync/metadata/writerTablePolicy';
 import {
   openAttachmentContent,

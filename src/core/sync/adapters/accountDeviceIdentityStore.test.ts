@@ -4,10 +4,10 @@ import {
   generateRootSecret,
   deriveKeyRing,
   type CloudKeyRing,
-} from '@/lib/cloud/crypto/keys';
-import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
-import { CloudKeylessWriteError } from '@/lib/cloud/crypto/errors';
-import { keyMismatchState } from '@/lib/cloud/crypto/keyMismatch';
+} from '@/core/cloud/crypto/keys';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
+import { CloudKeylessWriteError } from '@/core/cloud/crypto/errors';
+import { keyMismatchState } from '@/core/cloud/crypto/keyMismatch';
 import type { ScopeKeyResolver } from 'writer-sync/crypto';
 import {
   deviceIdFor,

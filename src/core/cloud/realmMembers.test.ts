@@ -3,7 +3,7 @@ import { buildDb } from '@/core/database/buildDb';
 import type { LoremDB } from '@/core/database/LoremDB';
 import type { Space } from '@/core/database/schema';
 import { createSpaceRealm, dropSpaceRealm } from './spaceRealm';
-import { CLOUD_FLAG_KEY } from '@/lib/cloud/flag';
+import { CLOUD_FLAG_KEY } from './flag';
 import { invariant, InvariantError } from '@/shared/utils/invariant';
 import { ScopeRole } from 'writer-sync/core';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';

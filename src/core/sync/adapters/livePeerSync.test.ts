@@ -25,7 +25,7 @@ import {
 import { LoremDB } from '@/core/database/LoremDB';
 import type { NoteAttachment, WriterNotebookAsset } from '@/core/database/schema';
 import { appLogger } from '@/core/logging/appLogger';
-import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
+import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
 import { sampleWriterNotebookAssets } from '@/shared/testing/fixtures/fixtures';
 import { startLivePeerSync } from './livePeerSync';
 import { prepareFramePayload } from '@/core/sync/materialisation/attachmentFramePayload';

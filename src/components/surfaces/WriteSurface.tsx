@@ -12,7 +12,7 @@ import { useMountBaselineRevision } from '@/features/revisions/hooks/useMountBas
 import { captureAutoRevision } from '@/features/revisions/services';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { appLogger } from '@/core/logging/appLogger';
-import { CloudKeyMismatchError } from '@/lib/cloud/crypto/errors';
+import { CloudKeyMismatchError } from '@/core/cloud/crypto/errors';
 import { keyErrorDocId } from '@/app/bootstrap/e2eFaults';
 import { LockBanner } from '@/features/documents/components/LockBanner';
 import { CrdtMountErrorBanner } from './CrdtMountErrorBanner';

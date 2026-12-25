@@ -1,6 +1,6 @@
 import type { DependencyList } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useDeviceKeyRevision } from '@/hooks/useDeviceKeyRevision';
+import { useDeviceKeyRevision } from '@/core/cloud/hooks/useDeviceKeyRevision';
 
 /**
  * `useLiveQuery` for reads of encrypted, row-sealed cloud tables (spaces,

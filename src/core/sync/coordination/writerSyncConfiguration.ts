@@ -1,6 +1,6 @@
 import type { SyncConfiguration } from 'writer-sync/core';
 import { createWebRtcSyncProvider } from 'writer-sync/providers/webrtc';
-import { createDexieCloudProvider } from '@/lib/cloud/dexieCloudProvider';
+import { createDexieCloudProvider } from '@/core/cloud/dexieCloudProvider';
 import { createPeerChannelFactory } from '@/core/sync/adapters/peerChannelFactory';
 
 /**

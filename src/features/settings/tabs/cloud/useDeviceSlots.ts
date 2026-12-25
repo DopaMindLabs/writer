@@ -4,14 +4,14 @@ import { db } from '@/core/database/db';
 import {
   isAccountPullComplete,
   cloudClientIdentity,
-} from '@/lib/cloud/cloudClient';
+} from '@/core/cloud/cloudClient';
 import {
   DEVICE_LIMIT,
   liveDevices,
   type DeviceRecord,
-} from '@/lib/cloud/devicePolicy';
+} from '@/core/cloud/devicePolicy';
 import type { KeyEscrowPresence } from 'writer-sync/core';
-import { deviceLimitState } from '@/lib/cloud/deviceLimit';
+import { deviceLimitState } from '@/core/cloud/deviceLimit';
 
 /** What the registry read needs to decide the blocked state. */
 interface DeviceSlots {

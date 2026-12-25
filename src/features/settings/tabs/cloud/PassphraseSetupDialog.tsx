@@ -9,7 +9,7 @@ import {
 } from '@dopamindlabs/writer-ui/dialog';
 // A pure NFKC normaliser, not backend behaviour — imported from its own module
 // rather than routed through a capability.
-import { canonicalisePassphrase } from '@/lib/cloud/crypto/keys';
+import { canonicalisePassphrase } from '@/core/cloud/crypto/keys';
 import { useDefaultSyncCapability } from '@/core/sync/coordination/syncCoordinatorContext';
 import { PassphraseSetupFields } from './PassphraseSetupFields';
 

@@ -27,7 +27,7 @@ import {
 import {
   isInternalBlobTx,
   isSyncApplied,
-} from '@/lib/cloud/crypto/transactionFlags';
+} from '@/core/cloud/crypto/transactionFlags';
 import {
   makeDeleteFrame,
   makePutFrame,
