@@ -10,7 +10,7 @@ import { MediaLibraryFooter } from '@/components/media/MediaLibraryFooter';
 import { useMediaItems } from '@/hooks/useMediaItems';
 import { usePdfAnnotationCounts } from '@/hooks/usePdfAnnotationCounts';
 import { useMediaUpload } from '@/hooks/useMediaUpload';
-import { useFileDrop } from '@/hooks/useFileDrop';
+import { useFileDrop } from '@/shared/hooks/useFileDrop';
 import {
   filterMedia,
   sortMedia,
@@ -18,7 +18,7 @@ import {
   type MediaFilter,
   type MediaSort,
 } from '@/lib/media/libraryView';
-import { routes } from '@/lib/routes';
+import { routes } from '@/app/routes/routes';
 import type { MediaItem } from '@/db/schema';
 
 interface MediaLibrarySurfaceProps {

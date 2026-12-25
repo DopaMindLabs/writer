@@ -1,6 +1,6 @@
 import { act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { useUI, type InspectorSection } from '@/store/ui';
 import { DocInspectorIcons } from './DocInspectorIcons';
 

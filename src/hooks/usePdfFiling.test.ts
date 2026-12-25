@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { db } from '@/db/db';
 import { useUI } from '@/store/ui';
-import { samplePdf } from '@/test/mediaFixture';
+import { samplePdf } from '@/shared/testing/fixtures/mediaFixture';
 import { usePdfFiling } from './usePdfFiling';
 
 describe('usePdfFiling', () => {

@@ -14,7 +14,7 @@ import {
   saveDeviceKeyRing,
 } from '@/lib/cloud/crypto/keyStore';
 import { updateDocBody } from '@/lib/docs/docRepository';
-import { sampleDoc, serializedBody } from '@/test/fixtures';
+import { sampleDoc, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { createWriterSyncCoordinator } from './createWriterSyncCoordinator';
 import * as livePeerSync from './livePeerSync';
 import { startWriterSync } from './startWriterSync';

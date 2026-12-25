@@ -11,7 +11,7 @@ import {
   MOTION_PREFS,
   TEXT_SCALES,
   LINE_SPACINGS,
-} from '@/theme/a11y-prefs';
+} from '@/app/theme/a11y-prefs';
 
 const THEME_VALUES: readonly Theme[] = ['light', 'dark', 'hc-light', 'hc-dark'];
 

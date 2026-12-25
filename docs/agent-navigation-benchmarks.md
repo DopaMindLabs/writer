@@ -61,7 +61,7 @@ src/lib/collab/types.ts                   — CollabStore.append contract
 ### Expected trace (minimal)
 
 ```
-src/screens/space/Write.tsx            — route entry point
+src/app/screens/space/Write.tsx            — route entry point
 src/hooks/useCollab.ts                 — builds CollabConfig (providerFactory, username, cursorColor)
 src/lib/account/useProfile.ts          — reads profile row; returns undefined until exists
 src/lib/collab/yjs/providerFactory.ts  — makeProviderFactory()
@@ -115,10 +115,10 @@ src/lib/collab/editorRegistry.ts       — registerEditorHandle (for reconcile a
 ```
 src/editor/EditorFacade.tsx                    — Editor / EditorProps definition
 src/components/surfaces/WriteSurface.tsx       — sole direct production importer/caller
-src/screens/space/Write.tsx                    — indirect via WriteSurface
-src/screens/space/Read.tsx                     — indirect via WriteSurface
-src/screens/space/Split.tsx                    — indirect via WriteSurface
-src/screens/space/Focus.tsx                    — redirect to Write with ?focus=1; no editor mount
+src/app/screens/space/Write.tsx                    — indirect via WriteSurface
+src/app/screens/space/Read.tsx                     — indirect via WriteSurface
+src/app/screens/space/Split.tsx                    — indirect via WriteSurface
+src/app/screens/space/Focus.tsx                    — redirect to Write with ?focus=1; no editor mount
 ```
 
 Tests mock the boundary in `WriteSurface.test.tsx`, screen tests, and `App.test.tsx`;
@@ -140,19 +140,19 @@ layer. Trace every file that must change and identify the test/story impact.
 ### Expected trace (impact discovery)
 
 ```
-src/theme/a11y-prefs.ts                — A11yPrefs interface, DEFAULT_A11Y_PREFS, sanitizeA11yPrefs
+src/app/theme/a11y-prefs.ts                — A11yPrefs interface, DEFAULT_A11Y_PREFS, sanitizeA11yPrefs
 src/store/a11y.ts                      — A11yState extends A11yPrefs; setFontWeight action; persist
-src/theme/A11yPreferenceProvider.tsx   — applies preference as data-* attribute
+src/app/providers/A11yPreferenceProvider.tsx   — applies preference as data-* attribute
 src/components/settings/tabs/AccessibilityTab.tsx — preference control
 src/components/settings/tabs/AccessibilityTab.test.tsx — control behaviour
 src/components/settings/tabs/AccessibilityTab.stories.tsx — a11y story
-src/i18n/locales/en/screens.json       — labels and help text
-src/index.css                          — preference selector / CSS variable
+src/app/i18n/locales/en/screens.json       — labels and help text
+src/app/styles/index.css                          — preference selector / CSS variable
 src/help/content/en/accessibility.md   — user guidance
-src/theme/a11y-prefs.test.ts           — unit test for sanitize + defaults
-src/theme/a11y-prefs.snapshot.test.ts  — snapshot of computed preference set
+src/app/theme/a11y-prefs.test.ts           — unit test for sanitize + defaults
+src/app/theme/a11y-prefs.snapshot.test.ts  — snapshot of computed preference set
 src/store/a11y.test.ts                 — action test
-src/theme/A11yPreferenceProvider.test.tsx — integration: data-* applied correctly
+src/app/providers/A11yPreferenceProvider.test.tsx — integration: data-* applied correctly
 e2e/accessibility-settings.spec.ts     — e2e: preference persists and applies
 ```
 
@@ -164,7 +164,7 @@ e2e/accessibility-settings.spec.ts     — e2e: preference persists and applies
 | `DEFAULT_A11Y_PREFS` | `a11y-prefs.ts` | Add default value |
 | `sanitizeA11yPrefs` | `a11y-prefs.ts` | Handle unknown values gracefully |
 | `A11yState` | `store/a11y.ts` | Add `setFontWeight` action |
-| `A11yPreferenceProvider` | `theme/A11yPreferenceProvider.tsx` | Apply `data-font-weight` |
+| `A11yPreferenceProvider` | `app/providers/A11yPreferenceProvider.tsx` | Apply `data-font-weight` |
 
 ### Policy constraints (from `AGENTS.md`)
 
@@ -174,10 +174,10 @@ e2e/accessibility-settings.spec.ts     — e2e: preference persists and applies
 
 ### Matching tests (all must be updated or added)
 
-- `src/theme/a11y-prefs.test.ts`
-- `src/theme/a11y-prefs.snapshot.test.ts`
+- `src/app/theme/a11y-prefs.test.ts`
+- `src/app/theme/a11y-prefs.snapshot.test.ts`
 - `src/store/a11y.test.ts`
-- `src/theme/A11yPreferenceProvider.test.tsx`
+- `src/app/providers/A11yPreferenceProvider.test.tsx`
 - `e2e/accessibility-settings.spec.ts`
 
 ### Success criteria

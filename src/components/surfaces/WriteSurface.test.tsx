@@ -1,8 +1,8 @@
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
-import { act, render, waitFor } from '@/test/test-utils';
+import { act, render, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
-import { FIXED_TIME, sampleMetadata, serializedBody } from '@/test/fixtures';
+import { FIXED_TIME, sampleMetadata, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import type { Doc } from '@/db/schema';
 
 const editorMocks = vi.hoisted(() => ({

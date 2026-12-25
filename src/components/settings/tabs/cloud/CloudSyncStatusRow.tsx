@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import type { StatusKind } from '@dopamindlabs/writer-ui/statusRole';
-import { assertNever } from '@/lib/invariant';
+import { assertNever } from '@/shared/utils/invariant';
 import { SyncPhase } from 'writer-sync/core';
 
 export interface CloudSyncStatusRowProps {

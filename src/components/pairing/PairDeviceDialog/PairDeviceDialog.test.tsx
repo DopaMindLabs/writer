@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders } from '@/test/test-utils';
+import { renderWithProviders } from '@/shared/testing/test-utils';
 import { asDeviceId } from 'writer-sync/core';
 import {
   PairingError,

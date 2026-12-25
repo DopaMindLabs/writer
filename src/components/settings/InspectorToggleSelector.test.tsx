@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders as render, screen } from '@/test/test-utils';
+import { renderWithProviders as render, screen } from '@/shared/testing/test-utils';
 import { InspectorToggleSelector } from './InspectorToggleSelector';
 
 describe('InspectorToggleSelector', () => {

@@ -29,7 +29,7 @@ import { keyMismatchState } from './crypto/keyMismatch';
 import { keylessLockState } from './crypto/keylessLock';
 import { deriveKeyRing, generateRootSecret, ESCROW_ID, type EscrowRecord } from './crypto/keys';
 import { resetAndReseed } from '@/db/seed';
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 
 vi.mock('@/db/seed', () => ({ resetAndReseed: vi.fn(async () => {}) }));
 

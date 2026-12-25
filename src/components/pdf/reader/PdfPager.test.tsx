@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { renderWithProviders, screen, fireEvent } from '@/test/test-utils';
+import { renderWithProviders, screen, fireEvent } from '@/shared/testing/test-utils';
 import { PdfPager } from './PdfPager';
 
 describe('PdfPager', () => {

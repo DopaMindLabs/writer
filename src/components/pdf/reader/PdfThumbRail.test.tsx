@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act } from '@testing-library/react';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import userEvent from '@testing-library/user-event';
 import type { PdfAnnotation } from '@/db/schema';
 

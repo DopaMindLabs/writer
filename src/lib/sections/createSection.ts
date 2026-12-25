@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
-import { newId } from '@/lib/ids';
-import { invariant } from '@/lib/invariant';
+import { newId } from '@/shared/utils/ids';
+import { invariant } from '@/shared/utils/invariant';
 import {
   currentPrincipal,
   newEntityMetadata,

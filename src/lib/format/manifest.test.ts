@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { readSpaceSnapshot } from '@/lib/backup/buildSpaceMarkdownZip';
-import { seedRichSpace } from '@/test/fixtures';
+import { seedRichSpace } from '@/shared/testing/fixtures/fixtures';
 import {
   ARCHIVE_FORMAT_VERSION,
   buildManifest,

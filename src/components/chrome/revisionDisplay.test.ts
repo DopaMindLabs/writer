@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { sampleMetadata, serializedBody } from '@/test/fixtures';
-import i18n from '@/i18n';
+import { sampleMetadata, serializedBody } from '@/shared/testing/fixtures/fixtures';
+import i18n from '@/app/i18n';
 import type { Revision } from '@/db/schema';
 import {
   formatRevisionAge,

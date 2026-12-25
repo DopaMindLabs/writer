@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Backup, Space } from '@/db/schema';
-import { errorMessage } from '@/lib/errorMessage';
+import { errorMessage } from '@/shared/utils/errorMessage';
 import { parseSpaceArchive } from '@/lib/format/parseSpaceArchive';
 import { restoreSpaceArchive } from '@/lib/format/restoreSpaceArchive';
 

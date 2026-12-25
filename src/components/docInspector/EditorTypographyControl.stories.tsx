@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { EditorTypographyControl } from './EditorTypographyControl';
 import type { Doc } from '@/db/schema';
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 
 const baseDoc: Doc = {
   ...sampleMetadata('s1'),

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { sampleSpace } from '@/test/fixtures';
+import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
 import { SpaceSyncTab } from './SpaceSyncTab';
 
 const meta = {

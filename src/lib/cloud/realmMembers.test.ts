@@ -4,9 +4,9 @@ import type { LoremDB } from '@/db/LoremDB';
 import type { Space } from '@/db/schema';
 import { createSpaceRealm, dropSpaceRealm } from './spaceRealm';
 import { CLOUD_FLAG_KEY } from '@/lib/cloud/flag';
-import { invariant, InvariantError } from '@/lib/invariant';
+import { invariant, InvariantError } from '@/shared/utils/invariant';
 import { ScopeRole } from 'writer-sync/core';
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import {
   addSpaceMember,
   listSpaceMembers,

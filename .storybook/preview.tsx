@@ -7,9 +7,9 @@ import {
   seedMultipleSpaces,
   seedBrainSpaceCanvas,
   seedDocWithRevisions,
-} from '@/test/fixtures';
-import '@/fonts';
-import '@/index.css';
+} from '@/shared/testing/fixtures/fixtures';
+import '@/app/fonts';
+import '@/app/styles/index.css';
 
 const themes = ['light', 'dark', 'hc-light', 'hc-dark'] as const;
 type ThemeId = (typeof themes)[number];

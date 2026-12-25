@@ -1,6 +1,6 @@
 import JSZip from 'jszip';
 import { db } from '@/db/db';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import type {
   Annotation,
   Citation,

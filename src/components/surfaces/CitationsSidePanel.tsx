@@ -5,7 +5,7 @@ import { useUI } from '@/store/ui';
 import { useSpace } from '@/hooks/useSpaces';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { CitationsPane } from './CitationsPane';
-import { routes } from '@/lib/routes';
+import { routes } from '@/app/routes/routes';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 interface CitationsSidePanelProps {

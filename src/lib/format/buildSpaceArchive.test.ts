@@ -1,7 +1,7 @@
 import JSZip from 'jszip';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { readSpaceSnapshot } from '@/lib/backup/buildSpaceMarkdownZip';
-import { ATTACHMENT_BYTES, seedRichSpace } from '@/test/fixtures';
+import { ATTACHMENT_BYTES, seedRichSpace } from '@/shared/testing/fixtures/fixtures';
 import { buildSpaceArchive, buildSpaceArchiveFor } from './buildSpaceArchive';
 import { parseNoteAttachmentRecord } from './codecs';
 

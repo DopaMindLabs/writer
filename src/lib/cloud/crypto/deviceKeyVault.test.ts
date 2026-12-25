@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { InvariantError } from '@/lib/invariant';
+import { InvariantError } from '@/shared/utils/invariant';
 import { asPrincipalId } from 'writer-sync/core';
 import { ephemeralPublicJwkOf, generatePairingEphemeral } from 'writer-sync/crypto';
 import { deviceKeyVault, unwrapPairingRoot } from './deviceKeyVault';

@@ -12,7 +12,7 @@ import {
   crdtSnapshot,
   seedLocalDoc,
   updateRows,
-} from '@/test/reconcileFixtures';
+} from '@/shared/testing/fixtures/reconcileFixtures';
 import { reconcileDocForMount } from './reconcileDocForMount';
 
 describe('reconcileDocForMount', () => {

@@ -2,7 +2,7 @@ import { contentOf } from './materialisation/attachmentCiphertext';
 import type { LoremDB } from '@/db/LoremDB';
 import type { SyncAttachmentChunk } from '@/db/schema';
 import { appLogger } from '@/lib/appLogger';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
 import { hasAccessScope, openJournalledPut } from './materialisation/journalledRow';
 import { manifestOf } from './materialisation/attachmentFrameMaterialiser';

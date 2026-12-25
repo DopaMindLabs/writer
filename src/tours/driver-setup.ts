@@ -2,7 +2,7 @@ import { driver, type DriveStep, type Driver } from 'driver.js';
 import type { TFunction } from 'i18next';
 import { TOURS, type TourDefinition, type TourId } from './tours';
 import { markCompleted, setAutoOptOut } from './storage';
-import { prefersReducedMotion } from '@/theme/a11y-prefs';
+import { prefersReducedMotion } from '@/app/theme/a11y-prefs';
 
 function tourMotionReduced(): boolean {
   if (typeof document === 'undefined') return false;

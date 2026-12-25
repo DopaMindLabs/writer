@@ -4,7 +4,7 @@ import { AnnotationList, borderRecipe, type AnnotatorAnnotation } from '@dopamin
 import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
 import { usePdfAnnotations } from '@/hooks/usePdfAnnotations';
 import { formatAnnotationTimestamp } from '@/lib/pdf/annotationTimestamp';
-import type { HighlightColor } from '@/theme/tokens';
+import type { HighlightColor } from '@/app/theme/tokens';
 
 interface PdfHighlightsPanelContentProps {
   mediaId: string;

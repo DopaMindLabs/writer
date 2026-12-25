@@ -1,7 +1,7 @@
 import { db } from '@/db/db';
 import { compareTimestamps } from 'writer-sync/core';
-import { sampleSection, seedBasicSpace } from '@/test/fixtures';
-import { InvariantError } from '@/lib/invariant';
+import { sampleSection, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
+import { InvariantError } from '@/shared/utils/invariant';
 import { renameSection } from './renameSection';
 
 describe('renameSection', () => {

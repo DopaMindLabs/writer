@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { db } from './db';
 import type { DocUpdate } from './schema';
 import { EMPTY_LEXICAL_JSON } from '@/lib/docs/emptyBody';
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 
 describe('LoremDB schema', () => {
   it('keys scope-move receipts by the explicit request id', async () => {

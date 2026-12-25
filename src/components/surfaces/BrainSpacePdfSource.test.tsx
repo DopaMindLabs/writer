@@ -1,6 +1,6 @@
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
-import { samplePdf } from '@/test/mediaFixture';
+import { samplePdf } from '@/shared/testing/fixtures/mediaFixture';
 import { BrainSpacePdfSource } from './BrainSpacePdfSource';
 
 describe('BrainSpacePdfSource', () => {

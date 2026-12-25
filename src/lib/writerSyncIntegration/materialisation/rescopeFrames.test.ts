@@ -3,7 +3,7 @@ import Dexie from 'dexie';
 import { LoremDB } from '@/db/LoremDB';
 import { NoteKind, NoteState, type Note } from '@/db/schema';
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
-import * as ids from '@/lib/ids';
+import * as ids from '@/shared/utils/ids';
 import {
   asDeviceId, asOperationId, asPrincipalId, compareTimestamps, MAX_OBSERVED_DRIFT_MILLIS,
   TrustedDeviceStatus, type DeviceId,

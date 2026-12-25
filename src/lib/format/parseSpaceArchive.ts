@@ -1,5 +1,5 @@
 import JSZip from 'jszip';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import {
   DEFAULT_NOTEBOOK_LIMITS,
   parseSafeVectorBlob,

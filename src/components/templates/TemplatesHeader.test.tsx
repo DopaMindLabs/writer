@@ -1,5 +1,5 @@
-import { renderWithProviders, screen } from '@/test/test-utils';
-import { routes } from '@/lib/routes';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
+import { routes } from '@/app/routes/routes';
 import { TemplatesHeader } from './TemplatesHeader';
 
 describe('TemplatesHeader', () => {

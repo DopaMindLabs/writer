@@ -4,7 +4,7 @@ import { db } from '@/db/db';
 import { LoremDB } from '@/db/LoremDB';
 import { buildSpaceArchiveFor } from '@/lib/format/buildSpaceArchive';
 import { parseSpaceArchive } from '@/lib/format/parseSpaceArchive';
-import { sampleSpace, seedBasicSpace } from '@/test/fixtures';
+import { sampleSpace, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { createWriterNotebookStore } from './writerNotebookStore';
 
 // Exercise the real page limit without allocating a quarter of a GiB for the byte race.

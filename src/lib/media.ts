@@ -3,8 +3,8 @@ import {
   touchedEntityMetadata,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { db } from '@/db/db';
-import { newId } from '@/lib/ids';
-import { invariant } from '@/lib/invariant';
+import { newId } from '@/shared/utils/ids';
+import { invariant } from '@/shared/utils/invariant';
 import type { MediaItem } from '@/db/schema';
 import { PDF_MIME, MAX_PDF_BYTES, isPdfMime } from '@/data/media';
 import { sniffPdfMagic, countPdfPages } from '@dopamindlabs/writer-pdf/bytes';

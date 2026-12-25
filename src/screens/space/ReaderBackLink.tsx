@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { Icon } from '@dopamindlabs/writer-ui/icon';
 import { ArrowLeft } from '@dopamindlabs/writer-ui/icons';
-import { routes } from '@/lib/routes';
+import { routes } from '@/app/routes/routes';
 
 interface ReaderBackLinkProps {
   spaceId: string;

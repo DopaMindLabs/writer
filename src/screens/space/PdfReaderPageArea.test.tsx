@@ -23,7 +23,7 @@ vi.mock('react-pdf', async () => {
   };
 });
 
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
 import { PDF_MIME } from '@/data/media';
 import type { MediaItem } from '@/db/schema';

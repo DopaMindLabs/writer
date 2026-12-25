@@ -63,7 +63,7 @@ All user-facing copy uses British English: `-ise`/`-isation`, `-our`, `-re`, `co
 `organise`, `behaviour`, `centre`. Exceptions: code identifiers, URL slugs, CSS tokens,
 and established product names stay as written.
 
-UI strings live in `src/i18n/locales/en/*.json`. Help Center articles are in
+UI strings live in `src/app/i18n/locales/en/*.json`. Help Center articles are in
 `src/help/content/en/<slug>.md`.
 
 ## One component per file

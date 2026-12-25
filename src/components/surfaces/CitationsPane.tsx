@@ -18,7 +18,7 @@ import {
   X,
 } from '@dopamindlabs/writer-ui/icons';
 import { usePagedCitations } from '@/hooks/useCitations';
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 import {
   parseBibtexFile,
   parseBibtexText,
@@ -27,14 +27,14 @@ import {
 } from '@/lib/bibtex';
 import { db } from '@/db/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
-import { newId } from '@/lib/ids';
+import { newId } from '@/shared/utils/ids';
 import {
   currentPrincipal,
   newEntityMetadata,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { setCitationsType } from '@/lib/citations/citationRepository';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { useFileDownload } from '@/lib/fileDownloadContext';
+import { useFileDownload } from '@/shared/utils/files/fileDownloadContext';
 import { appLogger } from '@/lib/appLogger';
 import type { Citation } from '@/db/schema';
 import { TypographyMuted, TypographyP } from '@dopamindlabs/writer-ui/typography';

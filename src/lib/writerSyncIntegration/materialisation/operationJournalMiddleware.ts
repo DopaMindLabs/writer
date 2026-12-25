@@ -12,7 +12,7 @@ import Dexie, {
   type Middleware,
 } from 'dexie';
 import type { SyncAttachmentChunk } from '@/db/schema';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import { compareTimestamps, type DeviceId, type HybridLogicalTimestamp } from 'writer-sync/core';
 import { writerClock } from '@/lib/writerSyncIntegration/writerLogicalClock';
 import type {

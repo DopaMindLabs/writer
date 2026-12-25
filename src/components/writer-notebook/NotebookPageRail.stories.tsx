@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { NotebookPageRail } from './NotebookPageRail';
 
 const metadata = sampleMetadata('s1');

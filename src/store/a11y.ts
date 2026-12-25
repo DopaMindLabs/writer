@@ -8,7 +8,7 @@ import {
   type TextScale,
   DEFAULT_A11Y_PREFS,
   sanitizeA11yPrefs,
-} from '@/theme/a11y-prefs';
+} from '@/app/theme/a11y-prefs';
 
 interface A11yState extends A11yPrefs {
   setMotion: (value: MotionPref) => void;

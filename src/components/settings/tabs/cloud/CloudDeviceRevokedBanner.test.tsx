@@ -1,4 +1,4 @@
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { CloudDeviceRevokedBanner } from './CloudDeviceRevokedBanner';
 
 describe('CloudDeviceRevokedBanner', () => {

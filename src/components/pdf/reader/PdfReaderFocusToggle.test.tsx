@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { renderAtRoute, screen } from '@/test/test-utils';
+import { renderAtRoute, screen } from '@/shared/testing/test-utils';
 import { PdfReaderFocusToggle } from './PdfReaderFocusToggle';
 
 const renderAt = (initialPath: string) =>

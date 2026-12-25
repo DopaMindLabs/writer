@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { HelpCircle } from '@dopamindlabs/writer-ui/icons';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { routes } from '@/lib/routes';
+import { routes } from '@/app/routes/routes';
 
 export interface LearnMoreProps {
   readonly slug: string;

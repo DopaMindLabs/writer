@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@/test/test-utils';
+import { fireEvent, render, screen } from '@/shared/testing/test-utils';
 import { NotebookToolbar } from './NotebookToolbar';
 
 describe('NotebookToolbar', () => {

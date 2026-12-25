@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
-import { newId } from '@/lib/ids';
-import { invariant } from '@/lib/invariant';
+import { newId } from '@/shared/utils/ids';
+import { invariant } from '@/shared/utils/invariant';
 import { NoteState, type Note, type NoteAttachment } from '@/db/schema';
 import type { PrincipalId } from 'writer-sync/core';
 import {

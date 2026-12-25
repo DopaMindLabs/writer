@@ -5,7 +5,7 @@ import { PdfThumb } from './PdfThumb';
 import { PdfThumbPager } from './PdfThumbPager';
 import { useThumbVisibility } from './useThumbVisibility';
 import type { PdfAnnotation } from '@/db/schema';
-import type { HighlightColor } from '@/theme/tokens';
+import type { HighlightColor } from '@/app/theme/tokens';
 
 interface PdfThumbRailProps {
   blob: Blob;

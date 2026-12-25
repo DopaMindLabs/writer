@@ -13,8 +13,8 @@ import { captureAutoRevision } from '@/lib/revisions';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { appLogger } from '@/lib/appLogger';
 import { CloudKeyMismatchError } from '@/lib/cloud/crypto/errors';
-import { keyErrorDocId } from '@/lib/boot/e2eFaults';
-import { LockBanner } from './LockBanner';
+import { keyErrorDocId } from '@/app/bootstrap/e2eFaults';
+import { LockBanner } from '@/shared/components/LockBanner';
 import { CrdtMountErrorBanner } from './CrdtMountErrorBanner';
 
 interface WriteSurfaceProps {

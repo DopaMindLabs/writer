@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
-import { InvariantError } from '@/lib/invariant';
-import { sampleMetadata } from '@/test/fixtures';
+import { InvariantError } from '@/shared/utils/invariant';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { reorderSection } from './reorderSection';
 
 const putSection = (id: string, order: number, parentSectionId: string | null = null) =>

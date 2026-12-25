@@ -1,4 +1,4 @@
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import { db as appDb } from '@/db/db';
 import type { LoremDB } from '@/db/LoremDB';
 import { CONTENT_TABLES, CIPHER_FIELD } from './crypto/tableRules';

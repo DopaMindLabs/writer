@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { swatchRecipe } from '@dopamindlabs/writer-pdf/annotations';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import type { HighlightColor } from '@/theme/tokens';
+import type { HighlightColor } from '@/app/theme/tokens';
 
 interface PdfThumbProps {
   page: number;

@@ -1,6 +1,6 @@
 import { act } from '@testing-library/react';
 import { asDeviceId } from 'writer-sync/core';
-import { renderHook } from '@/test/test-utils';
+import { renderHook } from '@/shared/testing/test-utils';
 import { peerLinkStatus } from '@/lib/writerSyncIntegration/peerLinkStatus';
 import { usePeerLinkDropped } from './usePeerLinkDropped';
 

@@ -1,7 +1,7 @@
 import userEvent from '@testing-library/user-event';
-import { render, waitFor } from '@/test/test-utils';
+import { render, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
-import { FIXED_TIME, sampleMetadata, sampleNote } from '@/test/fixtures';
+import { FIXED_TIME, sampleMetadata, sampleNote } from '@/shared/testing/fixtures/fixtures';
 import type { Connection, Note } from '@/db/schema';
 import { BrainSpaceConnection } from './BrainSpaceConnection';
 

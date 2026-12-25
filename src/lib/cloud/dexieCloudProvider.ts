@@ -1,5 +1,5 @@
 import type { SyncState } from 'dexie-cloud-addon';
-import { assertNever } from '@/lib/invariant';
+import { assertNever } from '@/shared/utils/invariant';
 import { db as appDb } from '@/db/db';
 import type {
   AccessControlAdapter,

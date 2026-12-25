@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { InvariantError } from '@/lib/invariant';
+import { InvariantError } from '@/shared/utils/invariant';
 import { generateRootSecret } from './keys';
 import { encodeRecoveryCode, decodeRecoveryCode } from './recoveryCode';
 

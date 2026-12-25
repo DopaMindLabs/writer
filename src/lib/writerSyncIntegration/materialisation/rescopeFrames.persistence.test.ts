@@ -5,8 +5,8 @@ import {
 } from '@/db/schema';
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
 import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
-import * as ids from '@/lib/ids';
-import { sampleMetadata } from '@/test/fixtures';
+import * as ids from '@/shared/utils/ids';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { asDeviceId, asOperationId, TrustedDeviceStatus } from 'writer-sync/core';
 import {
   fromBase64, generateDeviceIdentity, publicJwkOf, toBase64Url, verifyFrameSignature,

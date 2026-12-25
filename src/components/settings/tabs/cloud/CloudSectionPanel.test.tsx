@@ -1,5 +1,5 @@
 import { vi, afterEach, beforeEach } from 'vitest';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import type { CloudObservable } from '@/lib/cloud/cloudObservable';
 import type { SyncState } from '@/lib/cloud/cloudClient';
 import { reconcileStatus, type ReconcileStatus } from '@/lib/cloud/reconcileStatus';

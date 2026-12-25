@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/db/db';
 import type { Revision } from '@/db/schema';
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { useRevisions } from './useRevisions';
 
 const makeRevision = (overrides: Partial<Revision>): Revision => ({

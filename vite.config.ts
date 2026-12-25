@@ -122,7 +122,7 @@ export default defineConfig(({ command, mode }) => ({
     // tests resolve it to a stub so the suite stays hermetic.
     alias: {
       'virtual:pwa-register': new URL(
-        './src/test/pwaRegisterStub.ts',
+        './src/shared/testing/mocks/pwaRegisterStub.ts',
         import.meta.url,
       ).pathname,
     },
@@ -145,7 +145,7 @@ export default defineConfig(({ command, mode }) => ({
         test: {
           name: 'writer',
           environment: 'jsdom',
-          setupFiles: ['./src/test/setup.ts'],
+          setupFiles: ['./src/shared/testing/setup.ts'],
           include: ['src/**/*.test.{ts,tsx}'],
         },
       },
@@ -182,10 +182,10 @@ export default defineConfig(({ command, mode }) => ({
         'src/main.tsx',
         'src/editor/**',
         'src/tours/driver-setup.ts',
-        'src/test/**',
+        'src/shared/testing/**',
         'src/**/*.test.{ts,tsx}',
         'src/**/*.stories.{ts,tsx}',
-        // Test-support data, no different from `src/test/**` — measuring it
+        // Test-support data, no different from `src/shared/testing/**` — measuring it
         // rewards writing fixtures over covering the code they exercise.
         'src/**/*.fixture.{ts,tsx}',
         'src/**/__snapshots__/**',

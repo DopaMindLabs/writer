@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent } from '@testing-library/react';
-import { render, screen } from '@/test/test-utils';
+import { render, screen } from '@/shared/testing/test-utils';
 import { DeleteConfirmField } from './DeleteConfirmField';
 
 describe('DeleteConfirmField', () => {

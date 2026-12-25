@@ -40,7 +40,7 @@ export default defineConfig({
             if (path.includes('src/data/templates/types')) return false;
             if (/(^|\/)src\/main\.tsx$/.test(path)) return false;
             if (path.includes('src/editor/')) return false;
-            if (path.includes('src/test/')) return false;
+            if (path.includes('src/shared/testing/')) return false;
             if (path.includes('src/tours/')) return false;
             if (path.includes('.test.')) return false;
             if (path.includes('__snapshots__')) return false;

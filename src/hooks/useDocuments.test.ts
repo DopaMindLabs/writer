@@ -4,7 +4,7 @@ import {
   sampleDoc,
   sampleSection,
   sampleSubsection,
-} from '@/test/fixtures';
+} from '@/shared/testing/fixtures/fixtures';
 import { useDocument, useDocuments, useSections } from './useDocuments';
 
 describe('useSections', () => {

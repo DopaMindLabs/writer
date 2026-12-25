@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event';
 import { serialiseSafeVectorDocument } from 'writer-notebook/core';
-import { render, screen } from '@/test/test-utils';
+import { render, screen } from '@/shared/testing/test-utils';
 import { NotebookPageViewer } from './NotebookPageViewer';
 
 const image = new Blob(['page'], { type: 'image/webp' });

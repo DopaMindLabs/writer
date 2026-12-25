@@ -40,8 +40,8 @@ import {
 import { IMAGE_ACCEPT_ATTR, MAX_NOTE_IMAGES } from '@/data/note-attachments';
 import { addNoteImages, deleteNoteAttachment } from '@/lib/note-attachments';
 import { useObjectUrl } from '@dopamindlabs/writer-ui/useObjectUrl';
-import { assertNever } from '@/lib/invariant';
-import { routes } from '@/lib/routes';
+import { assertNever } from '@/shared/utils/invariant';
+import { routes } from '@/app/routes/routes';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { FileInputTrigger } from '@dopamindlabs/writer-ui/FileInputTrigger';
 import { ImageThumb } from '@dopamindlabs/writer-ui/ImageThumb';

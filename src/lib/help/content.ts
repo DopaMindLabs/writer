@@ -1,4 +1,4 @@
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 
 export const FALLBACK_LOCALE = 'en';
 

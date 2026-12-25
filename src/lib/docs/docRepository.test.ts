@@ -1,8 +1,8 @@
 import { db } from '@/db/db';
 import type { Doc } from '@/db/schema';
-import { InvariantError } from '@/lib/invariant';
+import { InvariantError } from '@/shared/utils/invariant';
 import { collabSeedKey } from '@/lib/collab/seedKey';
-import { sampleDoc, seedBasicSpace, serializedBody } from '@/test/fixtures';
+import { sampleDoc, seedBasicSpace, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import {
   createDoc,
   createDocs,

@@ -12,7 +12,7 @@ vi.mock('react-pdf', async () => {
   };
 });
 
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { PdfPageColumn } from '@dopamindlabs/writer-pdf';
 
 describe('PdfPageColumn', () => {

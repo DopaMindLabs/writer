@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/db/db';
-import { sampleSpace } from '@/test/fixtures';
+import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
 import { DEFAULT_INTERVAL_MIN, INHERIT_INTERVAL } from '@/lib/sync/folderSync';
 import {
   useDefaultInterval,

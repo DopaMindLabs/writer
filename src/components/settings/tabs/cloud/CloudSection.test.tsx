@@ -1,5 +1,5 @@
 import { vi, afterEach } from 'vitest';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { CLOUD_FLAG_KEY } from '@/lib/cloud/flag';
 import { CloudSection } from './CloudSection';
 

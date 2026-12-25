@@ -1,5 +1,5 @@
 import { db } from '@/db/db';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import { restoreDocs, prepareArchiveSeeds, docBodyBaselineKey } from '@/lib/docs';
 import { collabSeedKey } from '@/lib/collab/seedKey';
 import { broadcastDocReload } from '@/lib/collab/docReloadChannel';

@@ -7,7 +7,7 @@ import {
   type SpaceSyncResult,
 } from '@/lib/sync/folderSync';
 import { isAbort } from '@/components/settings/sync/abort';
-import { errorMessage } from '@/lib/errorMessage';
+import { errorMessage } from '@/shared/utils/errorMessage';
 
 export interface FolderSyncActions {
   busy: boolean;

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { db } from '@/db/db';
-import { samplePdf } from '@/test/mediaFixture';
+import { samplePdf } from '@/shared/testing/fixtures/mediaFixture';
 import { BrainSpacePdfSource } from './BrainSpacePdfSource';
 
 const meta = {

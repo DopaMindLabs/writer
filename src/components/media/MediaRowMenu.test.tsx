@@ -6,7 +6,7 @@ vi.mock('react-pdf', () => ({
 }));
 
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { PDF_MIME } from '@/data/media';
 import type { MediaItem } from '@/db/schema';
 import { MediaRowMenu } from './MediaRowMenu';

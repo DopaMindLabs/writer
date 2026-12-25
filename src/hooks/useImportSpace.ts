@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { routes } from '@/lib/routes';
-import { errorMessage } from '@/lib/errorMessage';
+import { routes } from '@/app/routes/routes';
+import { errorMessage } from '@/shared/utils/errorMessage';
 import { parseSpaceArchive } from '@/lib/format/parseSpaceArchive';
 import { importSpaceArchive } from '@/lib/format/importSpaceArchive';
 

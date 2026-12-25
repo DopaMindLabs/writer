@@ -1,4 +1,4 @@
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import type { EncryptedSyncFrame, SyncInboxEntry } from 'writer-sync/operations';
 import { requireJournalledTable } from './frameAdmission';
 import {

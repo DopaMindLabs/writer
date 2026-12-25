@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { fireEvent, waitFor } from '@testing-library/react';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { Route, Routes } from 'react-router-dom';
 import { db } from '@/db/db';
-import { seedRichSpace } from '@/test/fixtures';
+import { seedRichSpace } from '@/shared/testing/fixtures/fixtures';
 import { buildSpaceArchiveFor } from '@/lib/format/buildSpaceArchive';
 import { ExportImportTab } from './ExportImportTab';
 

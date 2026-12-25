@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
-import { renderWithProviders } from '@/test/test-utils';
+import { renderWithProviders } from '@/shared/testing/test-utils';
 import { TypographyTab } from './TypographyTab';
 import { useUI } from '@/store/ui';
 import { useA11y } from '@/store/a11y';
-import { DEFAULT_A11Y_PREFS } from '@/theme/a11y-prefs';
+import { DEFAULT_A11Y_PREFS } from '@/app/theme/a11y-prefs';
 
 beforeEach(() => {
   localStorage.clear();

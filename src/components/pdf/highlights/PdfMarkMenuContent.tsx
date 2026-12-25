@@ -6,7 +6,7 @@ import {
   ContextMenuSeparator,
 } from '@dopamindlabs/writer-ui/context-menu';
 import type { PdfAnnotation } from '@/db/schema';
-import type { HighlightColor } from '@/theme/tokens';
+import type { HighlightColor } from '@/app/theme/tokens';
 import type { StripColor } from '@dopamindlabs/writer-pdf/annotations';
 import type { PdfAnnotator } from '@/hooks/usePdfAnnotator';
 

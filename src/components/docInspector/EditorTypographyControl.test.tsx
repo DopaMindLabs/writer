@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
-import { renderWithProviders } from '@/test/test-utils';
+import { renderWithProviders } from '@/shared/testing/test-utils';
 import { EditorTypographyControl } from './EditorTypographyControl';
 import { db } from '@/db/db';
 import type { Doc } from '@/db/schema';
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { useUI } from '@/store/ui';
 
 const baseDoc: Doc = {

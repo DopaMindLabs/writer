@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { SecretField } from './SecretField';
 
 describe('SecretField', () => {

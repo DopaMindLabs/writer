@@ -9,7 +9,7 @@ vi.mock('react-pdf', () => ({
 
 import { db } from '@/db/db';
 import { PDF_MIME } from '@/data/media';
-import { AllProviders } from '@/test/test-utils';
+import { AllProviders } from '@/shared/testing/test-utils';
 import { useMediaUpload } from './useMediaUpload';
 
 const PDF_HEAD = [0x25, 0x50, 0x44, 0x46, 1, 2, 3];

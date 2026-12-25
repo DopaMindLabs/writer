@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/db/db';
-import { FIXED_TIME, sampleMetadata } from '@/test/fixtures';
+import { FIXED_TIME, sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { useConnections, useConnectionsForNote } from './useConnections';
 
 describe('useConnections', () => {

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { act } from '@testing-library/react';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { PDF_MIME } from '@/data/media';
 import { useUI } from '@/store/ui';
 import type { MediaItem } from '@/db/schema';

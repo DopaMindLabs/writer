@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders } from '@/test/test-utils';
+import { renderWithProviders } from '@/shared/testing/test-utils';
 import { MAX_QR_CHUNK_BYTES, MAX_QR_PARTS } from 'writer-sync/pairing';
 import { PairingCodeDisplay } from './PairingCodeDisplay';
 

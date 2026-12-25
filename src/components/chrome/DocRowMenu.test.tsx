@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen, waitFor } from '@/test/test-utils';
-import { sampleDoc, seedBasicSpace } from '@/test/fixtures';
+import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
+import { sampleDoc, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { DocRowMenu } from './DocRowMenu';
 
 const setup = ({ canManage = true }: { canManage?: boolean } = {}) => {

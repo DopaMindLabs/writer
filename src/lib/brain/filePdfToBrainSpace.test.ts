@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { db } from '@/db/db';
-import { samplePdf } from '@/test/mediaFixture';
+import { samplePdf } from '@/shared/testing/fixtures/mediaFixture';
 import { NoteKind } from '@/db/schema';
 import { filePdfToBrainSpace } from './filePdfToBrainSpace';
 

@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/db/db';
 import type { WriterNotebookPage } from '@/db/schema';
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { useNotebookPageActions } from './useNotebookPageActions';
 
 const page = (id: string, order: number): WriterNotebookPage => ({

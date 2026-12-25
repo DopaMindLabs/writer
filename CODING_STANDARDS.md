@@ -159,7 +159,7 @@ test (`foo.ts` → `foo.test.ts`, `foo.tsx` → `foo.test.tsx`).
 
 ### 5. Assert at boundaries
 A value that crosses a trust boundary (an IndexedDB read, `localStorage`, a ZIP/BibTeX
-import, or a URL param) is `unknown` until checked. Use `invariant()` from `@/lib/invariant`.
+import, or a URL param) is `unknown` until checked. Use `invariant()` from `@/shared/utils/invariant`.
 
 ```ts
 // ✗ Bad: assumes the row exists

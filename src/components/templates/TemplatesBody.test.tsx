@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { listTemplates, type Template } from '@/data/templates';
 
 import { TemplatesBody } from './TemplatesBody';

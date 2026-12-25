@@ -1,4 +1,4 @@
-import type { HighlightColor } from '@/theme/tokens';
+import type { HighlightColor } from '@/app/theme/tokens';
 import type { DocStatus } from '@/lib/docInspector/status';
 import type { EditorFont, EditorSize } from '@/lib/editorTypography';
 import type { ReplicatedEntityMetadata } from 'writer-sync/core';

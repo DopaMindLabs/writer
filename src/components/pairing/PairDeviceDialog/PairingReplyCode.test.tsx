@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders } from '@/test/test-utils';
+import { renderWithProviders } from '@/shared/testing/test-utils';
 import { PairingReplyCode } from './PairingReplyCode';
 
 const SESSION = 'c2Vzc2lvbi1pZC0xMjM0';

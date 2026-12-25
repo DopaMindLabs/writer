@@ -1,4 +1,4 @@
-import { render, screen } from '@/test/test-utils';
+import { render, screen } from '@/shared/testing/test-utils';
 import { NotebookProcessingStatus } from './NotebookProcessingStatus';
 
 describe('NotebookProcessingStatus', () => {

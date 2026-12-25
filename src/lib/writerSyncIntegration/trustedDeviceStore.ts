@@ -1,5 +1,5 @@
 import type { LoremDB } from '@/db/LoremDB';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import {
   TrustedDeviceStatus,
   type DeviceId,

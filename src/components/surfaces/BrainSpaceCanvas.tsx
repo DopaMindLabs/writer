@@ -8,7 +8,7 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { db } from '@/db/db';
-import { newId } from '@/lib/ids';
+import { newId } from '@/shared/utils/ids';
 import type { PrincipalId } from 'writer-sync/core';
 import {
   currentPrincipal,

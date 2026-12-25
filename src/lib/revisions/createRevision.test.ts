@@ -4,7 +4,7 @@ import {
   createRevision,
   MAX_AUTO_REVISIONS_PER_DOC,
 } from './createRevision';
-import { sampleDoc, serializedBody } from '@/test/fixtures';
+import { sampleDoc, serializedBody } from '@/shared/testing/fixtures/fixtures';
 
 const DOC = 'd1';
 

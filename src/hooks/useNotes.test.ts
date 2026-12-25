@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/db/db';
-import { sampleNote } from '@/test/fixtures';
+import { sampleNote } from '@/shared/testing/fixtures/fixtures';
 import { useNotes } from './useNotes';
 
 describe('useNotes', () => {

@@ -1,4 +1,4 @@
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 
 /**
  * The recovery code is the 32-byte root secret plus one checksum byte,

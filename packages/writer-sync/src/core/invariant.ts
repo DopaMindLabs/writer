@@ -1,6 +1,6 @@
 /**
  * The engine's own assertion helper. Deliberately not shared with the host
- * application: a package that reached into Writer's `@/lib/invariant` would make
+ * application: a package that reached into Writer's `@/shared/utils/invariant` would make
  * the whole engine unusable outside Writer for the sake of ten lines.
  *
  * Internal to the package — not part of any public subpath.

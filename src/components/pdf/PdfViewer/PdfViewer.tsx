@@ -1,6 +1,6 @@
 import { PdfViewer as PackageViewer, type PdfViewerProps as PackageProps } from '@dopamindlabs/writer-pdf';
 import { useTranslation } from 'react-i18next';
-import { motionReduced } from '@/theme/a11y-prefs';
+import { motionReduced } from '@/app/theme/a11y-prefs';
 import { PdfViewerStatus } from './PdfViewerStatus';
 
 export type PdfViewerProps = Omit<PackageProps, 'Status' | 'pageLabel' | 'motionReduced' | 'singlePage'>;

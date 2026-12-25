@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { reconcileDocForMount } from '@/lib/reconcile';
-import { crdtMountFailDocId } from '@/lib/boot/e2eFaults';
+import { crdtMountFailDocId } from '@/app/bootstrap/e2eFaults';
 
 /**
  * The mount-gate state for a document's editor:

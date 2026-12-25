@@ -1,5 +1,5 @@
 import dexieCloud from 'dexie-cloud-addon';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import {
   applyCloudFlagFromUrl,
   readCloudFlag,

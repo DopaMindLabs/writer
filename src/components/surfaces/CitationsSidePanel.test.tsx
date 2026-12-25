@@ -1,8 +1,8 @@
 import userEvent from '@testing-library/user-event';
 import { useLocation } from 'react-router-dom';
-import { renderWithProviders, screen, act } from '@/test/test-utils';
+import { renderWithProviders, screen, act } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
-import { sampleSpace } from '@/test/fixtures';
+import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
 import { useUI } from '@/store/ui';
 import { CitationsSidePanel } from './CitationsSidePanel';
 

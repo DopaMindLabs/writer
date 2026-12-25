@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, fireEvent, waitFor } from '@testing-library/react';
-import { renderWithProviders } from '@/test/test-utils';
+import { renderWithProviders } from '@/shared/testing/test-utils';
 import type { Space } from '@/db/schema';
 import type { SyncFolderState } from '@/hooks/useSyncFolder';
 import type { SpaceSyncResult } from '@/lib/sync/folderSync';

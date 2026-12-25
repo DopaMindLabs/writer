@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { render, screen, waitFor, within } from '@/test/test-utils';
+import { render, screen, waitFor, within } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
 import { DocInspectorTab } from './DocInspectorTab';
 

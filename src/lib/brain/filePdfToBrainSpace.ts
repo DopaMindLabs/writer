@@ -3,8 +3,8 @@ import {
   newEntityMetadata,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { db } from '@/db/db';
-import { newId } from '@/lib/ids';
-import { invariant } from '@/lib/invariant';
+import { newId } from '@/shared/utils/ids';
+import { invariant } from '@/shared/utils/invariant';
 import { getNoteType } from '@/data/note-types';
 import { NoteKind, NoteState, type Note } from '@/db/schema';
 

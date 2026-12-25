@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import { isWorkshopLabel } from './workshop';
 
 export const renameSection = async (

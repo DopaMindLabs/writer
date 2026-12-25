@@ -4,9 +4,9 @@ import {
   screen,
   waitFor,
   fireEvent,
-} from '@/test/test-utils';
+} from '@/shared/testing/test-utils';
 import { useUI } from '@/store/ui';
-import { seedBasicSpace } from '@/test/fixtures';
+import { seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { MobileInspectorDrawer } from './MobileInspectorDrawer';
 
 const openAfterMount = async () => {

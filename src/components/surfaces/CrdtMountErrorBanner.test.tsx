@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { render } from '@/test/test-utils';
+import { render } from '@/shared/testing/test-utils';
 import { CrdtMountErrorBanner } from './CrdtMountErrorBanner';
 
 describe('CrdtMountErrorBanner', () => {

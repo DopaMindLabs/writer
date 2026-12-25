@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import * as Placeholders from './GlobalSettingsPlaceholders';
 import * as platform from '@dopamindlabs/writer-ui/platform';
 

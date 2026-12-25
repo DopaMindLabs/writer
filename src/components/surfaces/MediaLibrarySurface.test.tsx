@@ -13,7 +13,7 @@ vi.mock('react-router-dom', async (importOriginal) => {
 
 import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/react';
-import { renderWithProviders, screen, waitFor } from '@/test/test-utils';
+import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
 import { PDF_MIME } from '@/data/media';
 import type { MediaItem, PdfAnnotation } from '@/db/schema';

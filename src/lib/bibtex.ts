@@ -1,6 +1,6 @@
 import * as bibParser from '@retorquere/bibtex-parser';
 import { db } from '@/db/db';
-import { newId } from './ids';
+import { newId } from '@/shared/utils/ids';
 import type { Citation } from '@/db/schema';
 import type { PrincipalId } from 'writer-sync/core';
 import { newEntityMetadata } from '@/lib/writerSyncIntegration/writerEntityMetadata';

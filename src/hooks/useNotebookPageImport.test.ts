@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/db/db';
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 
 const { processPageImageMock } = vi.hoisted(() => ({ processPageImageMock: vi.fn() }));
 vi.mock('writer-notebook/browser', () => ({

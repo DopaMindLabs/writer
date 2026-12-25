@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode, RefObject } from 'react';
-import { motionReduced } from '@/theme/a11y-prefs';
+import { motionReduced } from '@/app/theme/a11y-prefs';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 
 export interface SettingsSection {

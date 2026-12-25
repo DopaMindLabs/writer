@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event';
-import { fireEvent, renderAtRoute, screen, waitFor } from '@/test/test-utils';
+import { fireEvent, renderAtRoute, screen, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
 import { useUI } from '@/store/ui';
 import {
@@ -7,8 +7,8 @@ import {
   sampleMetadata,
   sampleNote,
   sampleSpace,
-} from '@/test/fixtures';
-import { samplePdf } from '@/test/mediaFixture';
+} from '@/shared/testing/fixtures/fixtures';
+import { samplePdf } from '@/shared/testing/fixtures/mediaFixture';
 import { NoteKind, NoteState, type Note } from '@/db/schema';
 import {
   useNoteAttachmentsBySpace,

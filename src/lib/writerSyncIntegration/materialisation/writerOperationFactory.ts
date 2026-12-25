@@ -1,6 +1,6 @@
 import { operationReceipt } from './operationReceipt';
 import type { LoremDB } from '@/db/LoremDB';
-import { newId } from '@/lib/ids';
+import { newId } from '@/shared/utils/ids';
 import { asOperationId, type DeviceId } from 'writer-sync/core';
 import type { SyncKeyRing } from 'writer-sync/crypto';
 import { sealOperationPayload, signFrame } from 'writer-sync/crypto';

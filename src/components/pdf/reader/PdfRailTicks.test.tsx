@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import userEvent from '@testing-library/user-event';
 import type { PdfAnnotation } from '@/db/schema';
 import { PdfRailTicks } from './PdfRailTicks';

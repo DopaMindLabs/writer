@@ -1,8 +1,8 @@
 import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/react';
-import { renderWithProviders, screen, waitFor } from '@/test/test-utils';
+import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
-import { sampleMetadata, sampleSpace } from '@/test/fixtures';
+import { sampleMetadata, sampleSpace } from '@/shared/testing/fixtures/fixtures';
 import type { Citation } from '@/db/schema';
 import { CitationsPane } from './CitationsPane';
 

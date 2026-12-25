@@ -6,7 +6,7 @@ import {
   readSpaceSnapshot,
   type SpaceSnapshot,
 } from '@/lib/backup/buildSpaceMarkdownZip';
-import { ATTACHMENT_BYTES, seedRichSpace } from '@/test/fixtures';
+import { ATTACHMENT_BYTES, seedRichSpace } from '@/shared/testing/fixtures/fixtures';
 import { buildSpaceArchive } from './buildSpaceArchive';
 import { parseSpaceArchive } from './parseSpaceArchive';
 import { importSpaceArchive } from './importSpaceArchive';

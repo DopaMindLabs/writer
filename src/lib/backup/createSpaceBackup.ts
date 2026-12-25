@@ -1,5 +1,5 @@
 import { db } from '@/db/db';
-import { newId } from '@/lib/ids';
+import { newId } from '@/shared/utils/ids';
 import type { Backup } from '@/db/schema';
 import { buildSpaceArchiveFor } from '@/lib/format/buildSpaceArchive';
 

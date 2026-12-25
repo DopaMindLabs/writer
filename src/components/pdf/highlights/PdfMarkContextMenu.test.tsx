@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { renderWithProviders, screen, fireEvent, waitFor } from '@/test/test-utils';
+import { renderWithProviders, screen, fireEvent, waitFor } from '@/shared/testing/test-utils';
 import { AnnotationLayer } from '@dopamindlabs/writer-pdf/annotations';
 import type { PdfAnnotation } from '@/db/schema';
 import type { PdfAnnotator } from '@/hooks/usePdfAnnotator';

@@ -1,5 +1,5 @@
 import { db } from '@/db/db';
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { EMPTY_LEXICAL_JSON } from './emptyBody';
 import { moveDoc } from './docRepository';
 

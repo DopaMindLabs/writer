@@ -114,7 +114,7 @@ export default tseslint.config(
     files: [
       'src/**/*.test.{ts,tsx}',
       'src/**/*.stories.{ts,tsx}',
-      'src/test/**',
+      'src/shared/testing/**',
       'packages/*/src/**/*.test.{ts,tsx}',
       'packages/*/src/**/*.stories.{ts,tsx}',
       'packages/*/test/**/*.{ts,tsx}',
@@ -187,7 +187,7 @@ export default tseslint.config(
             {
               regex: '^\\.\\./',
               message:
-                'Use the "@/" path alias instead of a relative parent import (e.g. "@/test/test-utils").',
+                'Use the "@/" path alias instead of a relative parent import (e.g. "@/shared/testing/test-utils").',
             },
           ],
         },

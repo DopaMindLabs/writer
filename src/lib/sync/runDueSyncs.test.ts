@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { db } from '@/db/db';
-import { sampleSpace } from '@/test/fixtures';
+import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
 
 const isFolderSyncSupported = vi.fn<() => boolean>(() => true);
 const getSyncFolderHandle = vi.fn<() => Promise<unknown>>();

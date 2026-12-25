@@ -1,4 +1,4 @@
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import {
   LOCAL_ONLY_ICE_CONFIGURATION,
   type PeerConnectionLike,

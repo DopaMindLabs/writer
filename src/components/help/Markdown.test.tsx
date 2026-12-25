@@ -1,5 +1,5 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import { renderWithProviders as render, screen } from '@/test/test-utils';
+import { renderWithProviders as render, screen } from '@/shared/testing/test-utils';
 import * as platform from '@dopamindlabs/writer-ui/platform';
 import { Markdown } from './Markdown';
 

@@ -410,7 +410,7 @@ lock and the conflict banner — rather than throwing `EnvelopeIntegrityError` u
 route-level recovery screen. That keeps the app reachable so the user can get to settings and
 resolve the conflict; a read that crashed to the recovery screen would trap them there,
 because the settings surface itself reads content. (The recovery screen
-(`src/components/errors/`) still catches a genuine `EnvelopeIntegrityError` — e.g. a
+(`src/app/errors/`) still catches a genuine `EnvelopeIntegrityError` — e.g. a
 wrong-key write path — and its **Unlock in settings** action is a full navigation to the
 Account tab, since a render-time error boundary is not reset by a same-location `navigate`.)
 
@@ -720,7 +720,7 @@ the file holds no secrets.
   peer-ingress suites cover the rest.
   The write-lock **surfaces** (the settings conflict banner and the New-space notice) are driven
   headlessly by the dev/e2e boot params `?cloud-mismatch=1` and `?cloud-keyless=1`
-  (`applyDevBootParams` in `src/App.tsx`), which force the respective signal so the UI can be
+  (`applyDevBootParams` in `src/app/bootstrap/devBootParams.ts`), which force the respective signal so the UI can be
   asserted without a live two-device sign-in (`templates-form.spec.ts`, `cloud-sync.spec.ts`).
 
 - **Not verifiable in CI** (do not paper over these in any PR/summary):

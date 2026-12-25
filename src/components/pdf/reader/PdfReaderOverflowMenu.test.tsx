@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { act, renderWithProviders, screen } from '@/test/test-utils';
+import { act, renderWithProviders, screen } from '@/shared/testing/test-utils';
 import userEvent from '@testing-library/user-event';
 import { PdfReaderOverflowMenu } from './PdfReaderOverflowMenu';
 

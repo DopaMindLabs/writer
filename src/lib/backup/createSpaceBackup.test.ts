@@ -5,7 +5,7 @@ import {
   sampleSection,
   sampleDoc,
   sampleNote,
-} from '@/test/fixtures';
+} from '@/shared/testing/fixtures/fixtures';
 import { createSpaceBackup, MAX_BACKUPS_PER_SPACE } from './createSpaceBackup';
 describe('createSpaceBackup', () => {
   beforeEach(async () => {

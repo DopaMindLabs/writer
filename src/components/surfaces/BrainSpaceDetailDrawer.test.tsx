@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/react';
-import { act, renderAtRoute, screen, waitFor, within } from '@/test/test-utils';
+import { act, renderAtRoute, screen, waitFor, within } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
 import { useUI } from '@/store/ui';
 import {
@@ -8,7 +8,7 @@ import {
   sampleMetadata,
   sampleNote,
   sampleSpace,
-} from '@/test/fixtures';
+} from '@/shared/testing/fixtures/fixtures';
 import type { Connection, Note } from '@/db/schema';
 import { BrainSpaceCanvas } from './BrainSpaceCanvas';
 

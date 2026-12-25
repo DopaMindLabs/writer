@@ -7,6 +7,27 @@
 
 ## 1. Application boot and route structure
 
+### Source layout
+
+Both entry points import [App](../src/app/App.tsx). The `@/` alias resolves from
+`src/` in the web app, desktop UI, tests and Storybook.
+
+| Location | Responsibility |
+| --- | --- |
+| `src/app/bootstrap/` | Startup, boot failures and development flags |
+| `src/app/routes/` and `src/app/screens/` | URL definitions and the screens for global and space routes |
+| `src/app/layouts/`, `navigation/` and `errors/` | App shell, sidebar, mobile controls and error screens |
+| `src/app/providers/`, `theme/`, `styles/`, `fonts/`, `i18n/` and `shortcuts/` | Preferences, app styling, translations and global shortcuts |
+| `src/shared/` | Writer-specific components, hooks, utilities, constants, declarations and test helpers |
+| `src/editor/` | Lexical editor and plugins |
+
+The migration leaves feature components and services in their existing directories
+until each feature moves to `src/features/` and shared services move to `src/core/`.
+For example, the media viewer route lives in `src/app/screens/space/` and its reader
+components remain in `src/screens/space/`. The design system is an independent npm
+workspace in `packages/writer-ui/`. The [layout test](../src/shared/testing/sourceLayout.test.ts)
+checks for new top-level folders and retired paths.
+
 ### Application entries and boot sequence
 
 The web entry (`src/main.tsx`) supplies service worker registration and uses
@@ -46,7 +67,7 @@ tab; other tabs keep the old build until they too reload, which the stable CRDT
 update format (`formatVersion: 1`) tolerates. Relative `start_url`/`scope` let
 one config serve both deploy bases (`/writer/` on GitHub Pages, `/` on Vercel).
 
-### Routes (`src/lib/routes.ts`)
+### Routes (`src/app/routes/routes.ts`)
 
 | Path | Screen | Component |
 |---|---|---|
@@ -61,6 +82,8 @@ one config serve both deploy bases (`/writer/` on GitHub Pages, `/` on Vercel).
 | `/s/:spaceId/d/:docId/read` | Read mode | `ReadScreen` |
 | `/s/:spaceId/d/:docId/split` | Split view | `SplitScreen` |
 | `/s/:spaceId/brain-space` | Brain Space | `BrainSpaceScreen` |
+| `/s/:spaceId/library` | Media library | `MediaLibraryScreen` |
+| `/s/:spaceId/library/:mediaId` | Media viewer | `MediaViewerScreen` |
 | `/s/:spaceId/citations` | Citations | `CitationsScreen` |
 | `/s/:spaceId/notebooks/:notebookId` | Notebook | `WriterNotebookScreen` |
 | `/help` | Help | `HelpScreen` |
@@ -74,9 +97,9 @@ production preview deployments).
 ## 2. Module layers and dependency direction
 
 ```
-Screens / Components (src/screens/, src/components/)
+Screens / Components (src/app/screens/, src/components/, src/shared/components/)
    │   may import ↓
-Hooks (src/hooks/)
+Hooks (src/hooks/, src/shared/hooks/)
    │   may import ↓
 Lib (src/lib/)        ← domain logic, pure functions, interfaces
    │   may import ↓
@@ -457,10 +480,10 @@ Route mounts WriteScreen / ReadScreen / SplitScreen
 | Local reconcile | Unit | `src/lib/reconcile/*.test.ts` |
 | Cloud reconcile | Unit | `src/lib/cloud/reconcile.test.ts`, `escrowReconcile.test.ts` |
 | Editor | Unit | `src/editor/**/*.test.{ts,tsx}` |
-| Hooks | Unit | `src/hooks/**/*.test.{ts,tsx}` |
+| Hooks | Unit | `src/hooks/**/*.test.{ts,tsx}`, `src/shared/hooks/**/*.test.{ts,tsx}` |
 | Stores | Unit | `src/store/**/*.test.ts` |
 | UI primitives | Unit, snapshot and consumer | `packages/writer-ui/{src,test}/**/*.test.{ts,tsx}` |
-| Theme / a11y | Unit + snapshot | `src/theme/**/*.test.ts` |
+| Theme / a11y | Unit + snapshot | `src/app/theme/**/*.test.ts`, `src/app/providers/*.test.tsx` |
 | E2E — collab | Playwright | `e2e/multi-tab-sync.spec.ts`, `e2e/cloud-crdt-recovery.spec.ts`, `e2e/cloud-sync.spec.ts` |
 | E2E — editor | Playwright | `e2e/editor.spec.ts`, `e2e/persistence.spec.ts` |
 | E2E — a11y | Playwright | `e2e/a11y-axe.spec.ts`, `e2e/accessibility-*.spec.ts` |

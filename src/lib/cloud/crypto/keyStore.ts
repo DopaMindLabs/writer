@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import type { ScopeKeyContext } from 'writer-sync/crypto';
 import type { CloudKeyRing, EscrowRecord } from './keys';
 import { broadcastKeyRingChange } from './keyRingChannel';

@@ -1,4 +1,4 @@
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { getTemplate } from '@/data/templates';
 import { TemplateStage } from '@/data/templates/types';
 import { TemplateCardTitle } from './TemplateCardTitle';

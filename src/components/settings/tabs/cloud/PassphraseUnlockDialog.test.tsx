@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 import { waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { WrongPassphraseError } from '@/lib/cloud/crypto/keys';
 import { EscrowMissingError } from '@/lib/cloud/crypto/errors';
 import { createSyncCoordinator } from 'writer-sync/core';

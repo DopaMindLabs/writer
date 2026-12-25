@@ -9,7 +9,7 @@ import {
 } from '@dopamindlabs/writer-ui/dropdown-menu';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { MoreHorizontal } from '@dopamindlabs/writer-ui/icons';
-import { routes } from '@/lib/routes';
+import { routes } from '@/app/routes/routes';
 
 interface PdfReaderOverflowMenuProps {
   spaceId: string;

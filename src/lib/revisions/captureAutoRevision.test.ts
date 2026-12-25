@@ -6,7 +6,7 @@ import {
   captureBaselineRevision,
   resetAutoThrottle,
 } from './captureAutoRevision';
-import { sampleDoc, serializedBody } from '@/test/fixtures';
+import { sampleDoc, serializedBody } from '@/shared/testing/fixtures/fixtures';
 
 const DOC = 'd1';
 

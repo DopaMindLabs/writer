@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@dopamindlabs/writer-ui/dropdown-menu';
 import type { Doc } from '@/db/schema';
-import { useDeferredMenuAction } from './useDeferredMenuAction';
+import { useDeferredMenuAction } from '@/app/navigation/useDeferredMenuAction';
 import { DeleteDocDialog } from './DeleteDocDialog';
 import { DocSectionSubmenu } from './DocSectionSubmenu';
 

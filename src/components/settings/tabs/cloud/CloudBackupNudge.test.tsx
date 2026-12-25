@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { useHasLocalSyncedData } from '@/hooks/useHasLocalSyncedData';
 import { CloudBackupNudge } from './CloudBackupNudge';
 

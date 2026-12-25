@@ -8,7 +8,7 @@ import {
   canon,
   crdtSnapshot,
   seedLocalDoc,
-} from '@/test/reconcileFixtures';
+} from '@/shared/testing/fixtures/reconcileFixtures';
 import { refreshInboundDocs } from './inboundDocRefresh';
 
 /**

@@ -1,7 +1,7 @@
 import type { ReplicatedEntityMetadata } from 'writer-sync/core';
 import { remintedMetadata } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 import { db } from '@/db/db';
-import { newId } from '@/lib/ids';
+import { newId } from '@/shared/utils/ids';
 import { createDocs, prepareArchiveSeeds } from '@/lib/docs';
 import type { ParsedSpaceArchive } from './parseSpaceArchive';
 

@@ -1,6 +1,6 @@
 import { db as appDb } from '@/db/db';
 import type { LoremDB } from '@/db/LoremDB';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import type { ScopeMember } from 'writer-sync/core';
 import { ScopeRole } from 'writer-sync/core';
 import { DEXIE_CLOUD_PROVIDER_ID } from './dexieCloudProviderId';

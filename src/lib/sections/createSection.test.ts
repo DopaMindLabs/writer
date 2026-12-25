@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
-import { seedBasicSpace } from '@/test/fixtures';
-import { InvariantError } from '@/lib/invariant';
+import { seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
+import { InvariantError } from '@/shared/utils/invariant';
 import { createSection } from './createSection';
 
 describe('createSection', () => {

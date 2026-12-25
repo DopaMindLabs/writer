@@ -7,7 +7,7 @@ vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
 }));
 
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { db } from '@/db/db';
 import { NoteKind, NoteState } from '@/db/schema';
 import { PDF_MIME, MAX_PDF_BYTES } from '@/data/media';

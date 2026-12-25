@@ -1,5 +1,5 @@
 import { db } from '@/db/db';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import { getEditorHandle } from '@/lib/collab/editorRegistry';
 import {
   currentPrincipal,

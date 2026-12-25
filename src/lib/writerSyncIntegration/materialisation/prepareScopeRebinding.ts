@@ -1,5 +1,5 @@
-import { invariant } from '@/lib/invariant';
-import { newId } from '@/lib/ids';
+import { invariant } from '@/shared/utils/invariant';
+import { newId } from '@/shared/utils/ids';
 import { writerClock } from '@/lib/writerSyncIntegration/writerLogicalClock';
 import { chunkedBlobFieldFor, journalledTables } from '@/lib/writerSyncIntegration/writerTablePolicy';
 import { asOperationId } from 'writer-sync/core';

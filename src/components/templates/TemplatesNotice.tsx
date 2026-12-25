@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
-import { routes } from '@/lib/routes';
+import { routes } from '@/app/routes/routes';
 import type { LockReason } from '@/lib/cloud/crypto/lockReason';
 
 /** A caught space-creation failure, distinct from a live write lock. */

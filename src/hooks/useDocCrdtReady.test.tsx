@@ -2,7 +2,7 @@ import { render, renderHook, waitFor, act } from '@testing-library/react';
 import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { db } from '@/db/db';
-import { sampleMetadata, serializedBody } from '@/test/fixtures';
+import { sampleMetadata, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { seedDocCrdt, writeDocBodyBaseline } from '@/lib/docs';
 import { collabStore } from '@/lib/collab/collabStore';
 import { serializeDocSnapshot } from '@/lib/collab/yjs/snapshot';

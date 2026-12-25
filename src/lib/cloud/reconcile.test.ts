@@ -23,7 +23,7 @@ import {
   crdtSnapshot,
   seedLocalDoc,
   updateRows,
-} from '@/test/reconcileFixtures';
+} from '@/shared/testing/fixtures/reconcileFixtures';
 import { AutosavePlugin } from '@/editor/plugins/AutosavePlugin';
 import { EDITOR_NODES } from '@/editor/nodes';
 import { serializeState } from '@/editor/serialize';

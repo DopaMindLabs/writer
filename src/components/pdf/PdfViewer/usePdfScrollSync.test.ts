@@ -1,4 +1,4 @@
-import { motionReduced } from '@/theme/a11y-prefs';
+import { motionReduced } from '@/app/theme/a11y-prefs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import { createRef } from 'react';

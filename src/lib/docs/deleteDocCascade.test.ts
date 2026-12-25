@@ -17,7 +17,7 @@ import {
   sampleDoc,
   sampleNote,
   sampleRevision,
-} from '@/test/fixtures';
+} from '@/shared/testing/fixtures/fixtures';
 import { deleteDocCascade } from './deleteDocCascade';
 
 type Row = Record<string, unknown>;

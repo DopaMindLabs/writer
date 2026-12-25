@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { listTemplates, type Template } from '@/data/templates';
 import { createSpaceFromTemplate } from '@/db/seed';
-import { routes } from '@/lib/routes';
+import { routes } from '@/app/routes/routes';
 import { isCloudKeyError } from '@/lib/cloud/crypto/errors';
 import { useCloudLockReason } from '@/hooks/useCloudLockReason';
 import type { TemplatesSubmitError } from '@/components/templates/TemplatesNotice';

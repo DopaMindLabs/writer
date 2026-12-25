@@ -1,4 +1,4 @@
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import userEvent from '@testing-library/user-event';
 import type { TrustedDeviceEntry } from '@/lib/writerSyncIntegration/useTrustedDevices';
 import { TrustedDeviceList } from './TrustedDeviceList';

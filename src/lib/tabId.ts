@@ -1,4 +1,4 @@
-import { newId } from '@/lib/ids';
+import { newId } from '@/shared/utils/ids';
 
 const TAB_ID_KEY = 'lipsum-tab-id';
 

@@ -14,7 +14,7 @@ import {
 } from '@dopamindlabs/writer-ui/icons';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { routes } from '@/lib/routes';
+import { routes } from '@/app/routes/routes';
 import {
   getArticlesByCategory,
   HELP_CATEGORIES,

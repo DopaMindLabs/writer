@@ -3,7 +3,7 @@ import { EMPTY_LEXICAL_JSON } from '@/lib/docs/emptyBody';
 import { docBodyBaselineKey } from '@/lib/docs';
 import { collabSeedKey } from '@/lib/collab/seedKey';
 import { deleteSpaceCascade } from './deleteSpaceCascade';
-import { FIXED_TIME, sampleMetadata } from '@/test/fixtures';
+import { FIXED_TIME, sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 
 const seedSpace = async (spaceId: string) => {
   await db.spaces.put({

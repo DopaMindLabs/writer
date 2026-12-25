@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen, waitFor } from '@/test/test-utils';
+import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
 import { HelpSearch } from './HelpSearch';
 
 describe('HelpSearch', () => {

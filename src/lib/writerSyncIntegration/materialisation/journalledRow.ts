@@ -1,4 +1,4 @@
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import { compareTimestamps } from 'writer-sync/core';
 import { openOperationPayload, type SyncKeyRing } from 'writer-sync/crypto';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';

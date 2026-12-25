@@ -733,7 +733,7 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 | **ConfirmDialog** | `packages/writer-ui/src/ConfirmDialog.tsx` | A yes/no confirm for an irreversible or destructive action. Two `Button`s: `secondary` cancel + a confirm whose `confirmKind` is `dangerous` for destructive verbs. Autofocuses confirm; wires `aria-describedby`. |
 | **Popover** | `packages/writer-ui/src/popover.tsx` | A small panel anchored to a trigger (Quick Settings, Space menu). Not modal. |
 | **ContextMenu** | `packages/writer-ui/src/context-menu.tsx` | Right-click / long-press actions on a specific object (e.g. remove / recolour / annotate a highlight). Opens at the pointer; a `ContextMenuRadioGroup` holds mutually-exclusive choices. **Never the only path to an action** — always provide a visible affordance too. |
-| **Bottom sheet** | `src/components/chrome/MobileMore/MobileMoreSheet.tsx` | The mobile-only slide-up menu. The one place radius is allowed (16 px scrim corners, per §1/§2.3). |
+| **Bottom sheet** | `src/app/navigation/MobileMore/MobileMoreSheet.tsx` | The mobile-only slide-up menu. The one place radius is allowed (16 px scrim corners, per §1/§2.3). |
 
 **Rules**
 - **Never** use `window.alert` / `window.confirm` / `window.prompt`. For a confirm, use
@@ -775,7 +775,7 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 |---|---|---|
 | `open` | boolean | `false` |
 
-> **In this repo:** `src/components/chrome/SpaceRail.tsx` (+ `FocusRail.tsx` for the compact
+> **In this repo:** `src/app/navigation/SpaceRail/SpaceRail.tsx` (+ `FocusRail.tsx` for the compact
 > Focus-mode form).
 
 ---
@@ -795,7 +795,7 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 | `state` | `"rest" \| "hover" \| "open"` | `"rest"` |
 | `menuOpen` | boolean | `false` |
 
-> **In this repo:** `src/components/chrome/Sidebar.tsx`.
+> **In this repo:** `src/app/navigation/Sidebar/Sidebar.tsx`.
 
 ---
 
@@ -816,7 +816,7 @@ search · `cite` · ⤢ focus · ⋯ inspector.
 | `focus` | boolean | `false` |
 | `inspectorOpen` | boolean | `false` |
 
-> **In this repo:** `src/components/chrome/Topbar.tsx`.
+> **In this repo:** `src/app/navigation/Topbar.tsx`.
 
 ---
 
@@ -829,7 +829,7 @@ The text-based mode switcher. Three modes; active is underlined.
 | `value` | `"write" \| "split" \| "dump"` | `"write"` |
 | `focus` | boolean | `false` |
 
-> **In this repo:** `src/components/chrome/ModeToggle.tsx`.
+> **In this repo:** `src/app/navigation/ModeToggle.tsx`.
 
 ---
 
@@ -866,7 +866,7 @@ Mobile chrome for the writer. Compact, 60-px tall.
 | `docName` | string | `"The bell-keeper"` |
 | `menuOpen` | boolean | `false` |
 
-> **In this repo:** `src/components/chrome/MobileNavDrawer.tsx` + `MobileMore/MobileMoreSheet.tsx`.
+> **In this repo:** `src/app/navigation/MobileNav/MobileNavDrawer.tsx` + `src/app/navigation/MobileMore/MobileMoreSheet.tsx`.
 
 ---
 
@@ -880,7 +880,7 @@ Bottom tab strip on writer mobile.
 |---|---|---|
 | `active` | string | `"write"` |
 
-> **In this repo:** `src/components/chrome/MobileTabs.tsx`.
+> **In this repo:** `src/app/navigation/MobileTabs/MobileTabs.tsx`.
 
 ---
 
@@ -1002,7 +1002,7 @@ selections, and name flags. Not semantic, and never used for hierarchy, branding
 - **Contrast.** Presence marks are non-text graphical objects. Each hue follows the same
   per-theme floor as the status palette against `--paper` — **≥ 3:1** in light/dark (WCAG SC
   1.4.11) and **≥ 7:1** in the high-contrast themes — with values running deeper or lighter to
-  suit the ground. Enforced by `src/theme/contrast.test.ts`.
+  suit the ground. Enforced by `src/app/theme/contrast.test.ts`.
 - **Motion.** Caret and name-flag transitions are gated by `data-motion` /
   `prefers-reduced-motion`.
 
@@ -1069,9 +1069,9 @@ Accessibility preferences are orthogonal `data-*` modifiers that compose with th
 | `data-link-underline` | `auto` · `always` | `always` underlines links (don't rely on colour alone — WCAG 1.4.1). |
 | `data-focus` | `standard` · `enhanced` | `enhanced` thickens the focus ring (`--focus-ring-width`) and paints an extra `--accent` outline. |
 
-> Writer imports the default tokens and applies preference overrides in [`src/index.css`](../src/index.css).
+> Writer imports the default tokens and applies preference overrides in [`src/app/styles/index.css`](../src/app/styles/index.css).
 > The preference state is in `src/store/a11y.ts` (key `lorem-a11y`, separate from `lorem-ui`),
-> applied by `src/theme/A11yPreferenceProvider.tsx` via `src/theme/a11y-prefs.ts`. The
+> applied by `src/app/providers/A11yPreferenceProvider.tsx` via `src/app/theme/a11y-prefs.ts`. The
 > user-facing controls live in the Settings **Accessibility** tab.
 
 ### 11.2 Tokens
@@ -1096,14 +1096,14 @@ govern.
 - **`hc-light` / `hc-dark`: WCAG 2.2 AAA enhanced contrast.** For text covered by SC 1.4.6,
   require ≥7:1 for normal text and ≥4.5:1 for large text, subject to the criterion's exceptions.
   These themes retain the stronger status and highlight overrides.
-- `src/theme/contrast.test.ts` currently asserts ≥7:1 in `hc-*` and a ≥3:1 floor elsewhere.
+- `src/app/theme/contrast.test.ts` currently asserts ≥7:1 in `hc-*` and a ≥3:1 floor elsewhere.
   That default-theme threshold is a **regression floor, not the AA target**; strengthen it as
   the known token gaps are fixed.
 
 ### 11.4 Motion
 
 `prefers-reduced-motion` and the `data-motion` preference gate animation. CSS transitions and
-animations are near-instant under reduced motion (`src/index.css`), and the guided tours
+animations are near-instant under reduced motion (`src/app/styles/index.css`), and the guided tours
 (driver.js) disable smooth-scrolling via `tourMotionReduced()` in
 `src/tours/driver-setup.ts` — both honour `reduced`/`full`/OS in the same order.
 

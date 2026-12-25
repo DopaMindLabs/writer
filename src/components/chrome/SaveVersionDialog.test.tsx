@@ -1,10 +1,10 @@
 import { act, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { useUI } from '@/store/ui';
 import { db } from '@/db/db';
 import type { Doc } from '@/db/schema';
-import { sampleDoc, sampleSpace, sampleSection, serializedBody } from '@/test/fixtures';
+import { sampleDoc, sampleSpace, sampleSection, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { SaveVersionDialog } from './SaveVersionDialog';
 
 const doc: Doc = { ...sampleDoc, body: serializedBody('the quick brown fox') };

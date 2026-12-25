@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen, waitFor } from '@/test/test-utils';
+import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
 import { HelpPalette } from './HelpPalette';
 import { useHelp } from '@/store/help';
 import * as platform from '@dopamindlabs/writer-ui/platform';

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useA11y } from './a11y';
-import { DEFAULT_A11Y_PREFS } from '@/theme/a11y-prefs';
+import { DEFAULT_A11Y_PREFS } from '@/app/theme/a11y-prefs';
 
 beforeEach(() => {
   localStorage.clear();

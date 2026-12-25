@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '@/db/db';
-import { sampleCitation, seedBasicSpace } from '@/test/fixtures';
+import { sampleCitation, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { setCitationsType } from './citationRepository';
 
 describe('setCitationsType', () => {

@@ -1,6 +1,6 @@
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import { isDocStatus } from '@/lib/docInspector/status';
-import type { HighlightColor } from '@/theme/tokens';
+import type { HighlightColor } from '@/app/theme/tokens';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
 import type { ReplicatedEntityMetadata } from 'writer-sync/core';
 import {

@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
-import { newId } from '@/lib/ids';
-import { errorMessage } from '@/lib/errorMessage';
+import { newId } from '@/shared/utils/ids';
+import { errorMessage } from '@/shared/utils/errorMessage';
 import type { Space, SyncEntry } from '@/db/schema';
 import { slugify } from '@/lib/backup/buildSpaceMarkdownZip';
 import { buildSpaceArchiveFor } from '@/lib/format/buildSpaceArchive';

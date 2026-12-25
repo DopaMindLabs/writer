@@ -10,7 +10,7 @@ import {
   sampleDoc,
   sampleNote,
   serializedBody,
-} from '@/test/fixtures';
+} from '@/shared/testing/fixtures/fixtures';
 import { NoteKind, NoteState } from '@/db/schema';
 import {
   backupFilename,

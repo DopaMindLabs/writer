@@ -1,4 +1,4 @@
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import type { SpaceSnapshot } from '@/lib/backup/buildSpaceMarkdownZip';
 
 export const ARCHIVE_FORMAT_VERSION = 3;

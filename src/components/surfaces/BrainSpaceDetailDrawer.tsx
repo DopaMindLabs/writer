@@ -35,7 +35,7 @@ import {
   type Doc,
   type NoteAttachment,
 } from '@/db/schema';
-import { routes } from '@/lib/routes';
+import { routes } from '@/app/routes/routes';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { Select } from '@dopamindlabs/writer-ui/Select';

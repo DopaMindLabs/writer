@@ -1,5 +1,5 @@
-import { renderWithProviders, screen } from '@/test/test-utils';
-import { EXTERNAL_LINKS } from '@/lib/routes';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
+import { EXTERNAL_LINKS } from '@/app/routes/routes';
 import { AboutTab } from './AboutTab';
 
 describe('AboutTab', () => {

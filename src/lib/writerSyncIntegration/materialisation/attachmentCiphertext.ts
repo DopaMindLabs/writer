@@ -1,5 +1,5 @@
 import type { SyncAttachmentChunk } from '@/db/schema';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import { fromBase64 } from 'writer-sync/crypto';
 
 export const contentOf = (rows: readonly SyncAttachmentChunk[]): Uint8Array => {

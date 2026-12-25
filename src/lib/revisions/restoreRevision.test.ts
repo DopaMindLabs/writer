@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { db } from '@/db/db';
 import { registerEditorHandle } from '@/lib/collab/editorRegistry';
-import { sampleDoc, sampleMetadata, sampleSpace, sampleSection } from '@/test/fixtures';
+import { sampleDoc, sampleMetadata, sampleSpace, sampleSection } from '@/shared/testing/fixtures/fixtures';
 import { createRevision } from './createRevision';
 import { restoreRevision } from './restoreRevision';
-import { InvariantError } from '@/lib/invariant';
-import { serializedBody } from '@/test/fixtures';
+import { InvariantError } from '@/shared/utils/invariant';
+import { serializedBody } from '@/shared/testing/fixtures/fixtures';
 
 describe('restoreRevision', () => {
   let restoreBody: ReturnType<typeof vi.fn<(serialized: string) => Promise<void>>>;

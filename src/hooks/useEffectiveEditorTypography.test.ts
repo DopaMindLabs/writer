@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useUI } from '@/store/ui';
 import { useA11y } from '@/store/a11y';
-import { DEFAULT_A11Y_PREFS } from '@/theme/a11y-prefs';
+import { DEFAULT_A11Y_PREFS } from '@/app/theme/a11y-prefs';
 import { useEffectiveEditorTypography } from './useEffectiveEditorTypography';
 
 beforeEach(() => {

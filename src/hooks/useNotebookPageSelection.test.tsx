@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import type { NotebookPage } from 'writer-notebook/core';
-import { AllProviders } from '@/test/test-utils';
+import { AllProviders } from '@/shared/testing/test-utils';
 import { useNotebookPageSelection } from './useNotebookPageSelection';
 
 const page = (id: string, order: number): NotebookPage => ({

@@ -136,7 +136,7 @@ own workflow; this section is canonical.
 
 All user-facing copy and documentation use **British English** — e.g. _colour_, _organise_,
 _customise_, _behaviour_, _centre_, _licence_ (`-ce` for nouns), _-ise_ not _-ize_. This applies to UI strings
-(`src/i18n/locales/en/*.json`), Help Center articles (`src/help/content/en/*.md`), comments,
+(`src/app/i18n/locales/en/*.json`), Help Center articles (`src/help/content/en/*.md`), comments,
 and docs.
 
 - **Exceptions:** code identifiers, URL slugs, and CSS/token names stay as written (they are

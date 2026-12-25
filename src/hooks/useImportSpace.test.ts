@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '@/db/db';
 import { buildSpaceArchiveFor } from '@/lib/format/buildSpaceArchive';
-import { seedRichSpace } from '@/test/fixtures';
+import { seedRichSpace } from '@/shared/testing/fixtures/fixtures';
 import { useImportSpace } from './useImportSpace';
 
 const wrapper = ({ children }: { children: ReactNode }) =>

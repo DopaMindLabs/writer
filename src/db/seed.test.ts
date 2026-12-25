@@ -7,7 +7,7 @@ import {
 import { NoteKind, NoteState } from './schema';
 import { TemplateStage, type Template } from '@/data/templates';
 import { EMPTY_LEXICAL_JSON } from '@/lib/docs';
-import { FIXED_TIME, sampleMetadata, serializedBody } from '@/test/fixtures';
+import { FIXED_TIME, sampleMetadata, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { isParseableBody } from '@/lib/revisions';
 
 const DOC_B_BODY = serializedBody('b');

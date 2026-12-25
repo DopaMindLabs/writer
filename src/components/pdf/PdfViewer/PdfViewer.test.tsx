@@ -34,7 +34,7 @@ vi.mock('react-pdf', async () => {
   };
 });
 
-import { renderWithProviders, screen, fireEvent } from '@/test/test-utils';
+import { renderWithProviders, screen, fireEvent } from '@/shared/testing/test-utils';
 import { PdfViewer } from './PdfViewer';
 
 const blob = (): Blob => new Blob(['%PDF-1.4 bytes'], { type: 'application/pdf' });

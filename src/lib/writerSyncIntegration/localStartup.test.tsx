@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { createSyncCoordinator } from 'writer-sync/core';
-import { useAppBoot } from '@/hooks/useAppBoot';
+import { useAppBoot } from '@/app/bootstrap/useAppBoot';
 import { registerPwa } from '@/lib/pwa/registerPwa';
 import { startLivePeerSync } from './livePeerSync';
 import { usePeerCatchUp } from './peerCatchUpContext';

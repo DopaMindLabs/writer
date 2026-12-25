@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { vi } from 'vitest';
 import { waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
-import { sampleDoc, seedBasicSpace } from '@/test/fixtures';
+import { sampleDoc, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { DeleteDocDialog } from './DeleteDocDialog';
 
 const navigateSpy = vi.fn();

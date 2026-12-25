@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, renderAtRoute, screen } from '@/test/test-utils';
+import { renderWithProviders, renderAtRoute, screen } from '@/shared/testing/test-utils';
 import { TemplatesNotice } from './TemplatesNotice';
 
 describe('TemplatesNotice', () => {

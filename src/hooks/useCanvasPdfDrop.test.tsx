@@ -2,9 +2,9 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { useRef } from 'react';
 import { render, fireEvent, waitFor } from '@testing-library/react';
 import { db } from '@/db/db';
-import { samplePdf } from '@/test/mediaFixture';
+import { samplePdf } from '@/shared/testing/fixtures/mediaFixture';
 import { NoteKind } from '@/db/schema';
-import { MEDIA_DND_TYPE } from '@/data/dnd';
+import { MEDIA_DND_TYPE } from '@/shared/constants/dnd';
 import { useCanvasPdfDrop } from './useCanvasPdfDrop';
 
 const Harness = ({ spaceId }: { spaceId: string }) => {

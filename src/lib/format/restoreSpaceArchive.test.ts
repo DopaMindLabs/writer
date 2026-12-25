@@ -14,7 +14,7 @@ import {
   sampleSpace,
   seedRichSpace,
   serializedBody,
-} from '@/test/fixtures';
+} from '@/shared/testing/fixtures/fixtures';
 import { buildSpaceArchive } from './buildSpaceArchive';
 import { parseSpaceArchive } from './parseSpaceArchive';
 import { restoreSpaceArchive } from './restoreSpaceArchive';

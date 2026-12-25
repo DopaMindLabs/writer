@@ -7,7 +7,7 @@ vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },
 }));
 
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { PDF_MIME } from '@/data/media';
 import type { MediaItem } from '@/db/schema';
 import { MediaLibraryList, type MediaSection } from './MediaLibraryList';

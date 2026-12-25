@@ -8,7 +8,7 @@ import {
   sampleWriterNotebook,
   sampleWriterNotebookAssets,
   sampleWriterNotebookPage,
-} from '@/test/fixtures';
+} from '@/shared/testing/fixtures/fixtures';
 import { parseSpaceArchive } from '@/lib/format/parseSpaceArchive';
 import {
   DEFAULT_INTERVAL_MIN,

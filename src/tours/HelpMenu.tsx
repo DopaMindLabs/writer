@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@dopamindlabs/writer-ui/dropdown-menu';
-import { routes } from '@/lib/routes';
+import { routes } from '@/app/routes/routes';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { TOUR_IDS, TOURS, type TourId } from './tours';
 import { useTour } from './useTour';

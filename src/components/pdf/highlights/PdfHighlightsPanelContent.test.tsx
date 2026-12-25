@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderWithProviders, screen, fireEvent, waitFor } from '@/test/test-utils';
+import { renderWithProviders, screen, fireEvent, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
 import type { PdfAnnotation } from '@/db/schema';
 import { PdfHighlightsPanelContent } from './PdfHighlightsPanelContent';

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from '@dopamindlabs/writer-ui/icons';
 import { Link } from '@dopamindlabs/writer-ui/Link';
-import { routes } from '@/lib/routes';
+import { routes } from '@/app/routes/routes';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 import { cn } from '@dopamindlabs/writer-ui/cn';

@@ -1,7 +1,7 @@
 import { db } from '@/db/db';
 import type { Citation } from '@/db/schema';
 import { asPrincipalId } from 'writer-sync/core';
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import {
   importCitations,
   parseBibtexFile,

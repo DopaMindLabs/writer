@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { renderWithProviders } from '@/test/test-utils';
+import { renderWithProviders } from '@/shared/testing/test-utils';
 import * as Placeholders from './SpaceSettingsPlaceholders';
 
 const COMPONENTS: (keyof typeof Placeholders)[] = [

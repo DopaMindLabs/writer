@@ -12,7 +12,7 @@ import {
   sampleRevision,
   sampleSection,
   sampleSpace,
-} from '@/test/fixtures';
+} from '@/shared/testing/fixtures/fixtures';
 import {
   parseAnnotationRecord,
   parseCitationRecord,

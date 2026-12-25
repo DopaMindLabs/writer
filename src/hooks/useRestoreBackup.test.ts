@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '@/db/db';
 import type { Backup } from '@/db/schema';
 import { createSpaceBackup } from '@/lib/backup/createSpaceBackup';
-import { sampleSpace, seedRichSpace, serializedBody } from '@/test/fixtures';
+import { sampleSpace, seedRichSpace, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { isRestorableBackup, useRestoreBackup } from './useRestoreBackup';
 
 const mdZipBackup = {

@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/db/db';
-import { sampleSpace } from '@/test/fixtures';
+import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
 import { useSpace, useSpaces } from './useSpaces';
 
 describe('useSpaces', () => {

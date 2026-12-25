@@ -56,10 +56,10 @@ human-written in `docs/architecture.md`.
 
 ## Feature flow lookup
 
-Router entry is `src/App.tsx`. Trace: route → `src/screens/<screen>.tsx` →
+Router entry is `src/app/App.tsx`. Trace: route → `src/app/screens/{global,space}/<screen>.tsx` →
 hook/facade → store (`src/store/`) / DB (`src/db/`) → tests.
 
-Route constants live in `src/lib/routes.ts`.
+Route constants live in `src/app/routes/routes.ts`.
 
 ## Evidence output format
 
@@ -100,7 +100,7 @@ Return only evidence; never return guesses or "probably".
 | Cloud facade | `src/lib/cloud/cloudClient.ts` |
 | DB schema | `src/db/stores.ts`, `src/db/schema.ts` |
 | Help registry | `src/lib/help/registry.ts` |
-| Routes | `src/lib/routes.ts` |
+| Routes | `src/app/routes/routes.ts` |
 | UI store | `src/store/ui.ts` |
 | A11y store | `src/store/a11y.ts` |
 

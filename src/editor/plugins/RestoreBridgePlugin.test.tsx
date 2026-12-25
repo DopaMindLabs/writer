@@ -7,7 +7,7 @@ import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionCompose
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import { getEditorHandle } from '@/lib/collab/editorRegistry';
 import { NO_FLUSH, type FlushResult } from '@/lib/collab/flush.types';
-import { serializedBody } from '@/test/fixtures';
+import { serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { EDITOR_NODES } from '@/editor/nodes';
 import { RestoreBridgePlugin } from './RestoreBridgePlugin';
 

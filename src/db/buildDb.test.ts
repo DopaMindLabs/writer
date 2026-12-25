@@ -9,7 +9,7 @@ import {
   forgetDeviceKeyRing,
 } from '@/lib/cloud/crypto/keyStore';
 import { CIPHER_FIELD } from '@/lib/cloud/crypto/tableRules';
-import { sampleMetadata } from '@/test/fixtures';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 
 const CLOUD_URL = 'https://spike.dexie.cloud';
 /**

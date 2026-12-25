@@ -10,7 +10,7 @@ import {
   sampleInspectorConfig,
   sampleMetadata,
   seedRichSpace,
-} from '@/test/fixtures';
+} from '@/shared/testing/fixtures/fixtures';
 import { buildSpaceArchive } from './buildSpaceArchive';
 import { parseSpaceArchive } from './parseSpaceArchive';
 

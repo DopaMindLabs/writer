@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event';
-import { render, screen } from '@/test/test-utils';
+import { render, screen } from '@/shared/testing/test-utils';
 import { NotebookPageControls } from './NotebookPageControls';
 
 describe('NotebookPageControls', () => {

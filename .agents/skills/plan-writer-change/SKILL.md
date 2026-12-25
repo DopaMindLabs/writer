@@ -18,11 +18,11 @@ Read the relevant section of `docs/technical-specification.md` before doing
 anything else. The spec is the authoritative description of intended behaviour.
 
 ### 2. Trace the full feature stack
-Start from the route in `src/App.tsx` and walk down:
+Start from the route in `src/app/App.tsx` and walk down:
 
 ```
-Route (src/lib/routes.ts)
-  → Screen (src/screens/)
+Route (src/app/routes/routes.ts)
+  → Screen (src/app/screens/)
     → Hook / facade (src/hooks/, src/lib/)
       → Store (src/store/) or DB (src/db/)
         → Tests (*.test.ts / *.test.tsx)

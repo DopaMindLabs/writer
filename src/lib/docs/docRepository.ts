@@ -1,8 +1,8 @@
 import { db } from '@/db/db';
 import type { Doc } from '@/db/schema';
-import { invariant } from '@/lib/invariant';
+import { invariant } from '@/shared/utils/invariant';
 import { countWords } from '@/editor/wordCount';
-import { newId } from '@/lib/ids';
+import { newId } from '@/shared/utils/ids';
 import { collabStore } from '@/lib/collab/collabStore';
 import { seedFromLexicalJson } from '@/lib/collab/yjs/seed';
 import type { PrincipalId } from 'writer-sync/core';

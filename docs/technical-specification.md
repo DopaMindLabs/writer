@@ -626,7 +626,7 @@ mismatch-lock spike, plus the replicated-control-row gates),
 (pull-complete + sign-in guard), `buildDb.test.ts`, `reconcile.test.ts` (cross-device
 reconciliation and empty-log healing), `reconcileDocForMount.test.ts` (the pre-mount gate,
 incl. the missing-baseline fallback), `useDocCrdtReady.test.tsx`, `snapshot.test.ts` (the
-CRDT ⇄ body round-trip), the `src/components/errors/`, `src/components/templates/` (the
+CRDT ⇄ body round-trip), the `src/app/errors/`, `src/components/templates/` (the
 write-lock notice) and `src/components/settings/tabs/cloud/` component tests, and
 `cloud-sync.spec.ts` / `cloud-crdt-recovery.spec.ts` / `templates-form.spec.ts`.
 
@@ -1074,7 +1074,7 @@ Reached via the cog in the sidebar header. The **back** link returns to the acti
 
 Four themes: `light`, `dark`, `hc-light`, `hc-dark`. Applied via `data-theme` on `<html>` and Tailwind tokens (`ink`, `paper`, `rule`, `highlight`). Selection persists in `localStorage`. High-contrast themes use distinct icons and color tokens for accessibility.
 
-*Covered by:* `theme/ThemeProvider.test.tsx`, `theme/tokens.test.ts`, `settings.spec.ts`.
+*Covered by:* `app/providers/ThemeProvider.test.tsx`, `app/theme/tokens.test.ts`, `settings.spec.ts`.
 
 ---
 
@@ -1086,7 +1086,7 @@ Four themes: `light`, `dark`, `hc-light`, `hc-dark`. Applied via `data-theme` on
 - **Quick settings surface:** The popover's controls live in the rail's Quick Settings popover, reached from the rail's **⋮** button — on mobile the rail travels inside the nav drawer, so the popover opens from there. Order: **Writing** (the focus and floating-toolbar toggles, reading as one group with no hairline between them), a **Settings** group holding the **universal settings** and **account** links, **Appearance** (theme and reading width), the guided-tour list, and the **help** link — styled like the other links — directly above the **More** group. There is no footer. Keyboard-shortcut hints (focus `mod+\`, help `mod+?`, universal settings `mod+,`) are rendered via `Kbd` so the modifier matches the running platform (⌘ on Apple, Ctrl elsewhere), and are hidden on any coarse pointer. The popover caps its height to the available viewport space and scrolls internally, so the links at its bottom stay reachable in a short window.
 - **Persistence:** Completed tour IDs are stored in `localStorage` under `lipsum-tours`. A `resetAll` utility clears them.
 
-*Covered by:* `tours/HelpMenu.test.tsx`, `tours/storage.test.ts`, `tours/useTour.test.ts`, `tours/useAutoTour.test.ts`, `chrome/QuickSettingsPopover.test.tsx`.
+*Covered by:* `tours/HelpMenu.test.tsx`, `tours/storage.test.ts`, `tours/useTour.test.ts`, `tours/useAutoTour.test.ts`, `app/navigation/QuickSettings/QuickSettingsPopover.test.tsx`.
 
 ---
 
@@ -1159,8 +1159,8 @@ Settings → Export / import accepts structured archives. Markdown-only ZIPs rem
 - [src/lib/backup/buildSpaceMarkdownZip.ts](src/lib/backup/buildSpaceMarkdownZip.ts) — snapshot reader, zip builder, slugify, YAML emitter.
 - [src/lib/backup/createSpaceBackup.ts](src/lib/backup/createSpaceBackup.ts) — orchestrator that persists the row.
 - [src/hooks/useBackups.ts](src/hooks/useBackups.ts) — live-query hook.
-- [src/lib/file-download.ts](src/lib/file-download.ts) — shared `downloadBlob` helper (also used by Citations export).
-- [src/screens/SpaceSettings.tsx](src/screens/SpaceSettings.tsx) — `BackupsTab` component and the new `'backups'` entry in `TAB_IDS`.
+- [src/shared/utils/files/file-download.ts](src/shared/utils/files/file-download.ts) — shared `downloadBlob` helper (also used by Citations export).
+- [src/app/screens/space/SpaceSettings.tsx](../src/app/screens/space/SpaceSettings.tsx) — `BackupsTab` component and the new `'backups'` entry in `TAB_IDS`.
 
 *Covered by:* `lexicalToMarkdown.test.ts`, `buildSpaceMarkdownZip.test.ts`, `createSpaceBackup.test.ts`, `SpaceSettings.test.tsx` (Backups tab tests).
 
@@ -1347,7 +1347,7 @@ See [`src/pdf-annotator/README.md`](../src/pdf-annotator/README.md).
 `pdf-reader-chrome.spec.ts`, `media-library.spec.ts`,
 `media-library-list.spec.ts`, `split-views.spec.ts`, and the `src/lib/media`,
 `src/lib/pdf`, `src/lib/brain`, `src/components/media`, `src/components/pdf`,
-`src/pdf-annotator`, and `src/screens/space/Media*` unit suites.
+`src/pdf-annotator`, `src/app/screens/space/Media*` and `src/screens/space/Media*` unit suites.
 
 ---
 

@@ -18,7 +18,7 @@ import { startKeylessLockMonitor } from './keylessGuard';
 import { startDeviceRegistrar } from './deviceRegistrar';
 import { startAccountIdentityRegistrar } from './accountDeviceIdentityRegistrar';
 import { resetAndReseed } from '@/db/seed';
-import { resetShouldFail } from '@/lib/boot/e2eFaults';
+import { resetShouldFail } from '@/app/bootstrap/e2eFaults';
 
 /**
  * Facade over `db.cloud` (the Dexie Cloud addon API). It is the *only* module

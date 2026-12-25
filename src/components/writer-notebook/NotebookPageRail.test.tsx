@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event';
-import { sampleMetadata } from '@/test/fixtures';
-import { render, screen } from '@/test/test-utils';
+import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
+import { render, screen } from '@/shared/testing/test-utils';
 import { NotebookPageRail } from './NotebookPageRail';
 
 const metadata = sampleMetadata('s1');

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { processPageImage } from 'writer-notebook/browser';
-import { errorMessage } from '@/lib/errorMessage';
+import { errorMessage } from '@/shared/utils/errorMessage';
 import { createWriterNotebookSdk, WRITER_NOTEBOOK_LIMITS } from '@/lib/writerNotebookIntegration';
 
 const PAGE_IMAGE_LIMITS = {

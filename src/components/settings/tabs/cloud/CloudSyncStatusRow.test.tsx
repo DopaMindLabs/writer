@@ -1,4 +1,4 @@
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { CloudSyncStatusRow } from './CloudSyncStatusRow';
 import { SyncPhase } from 'writer-sync/core';
 

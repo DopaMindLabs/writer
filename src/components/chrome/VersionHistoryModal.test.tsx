@@ -1,6 +1,6 @@
 import { act, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen } from '@/test/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { useUI } from '@/store/ui';
 import { db } from '@/db/db';
 import type { Doc, Revision } from '@/db/schema';
@@ -10,7 +10,7 @@ import {
   sampleSpace,
   sampleSection,
   serializedBody,
-} from '@/test/fixtures';
+} from '@/shared/testing/fixtures/fixtures';
 import { registerEditorHandle } from '@/lib/collab/editorRegistry';
 import { VersionHistoryModal } from './VersionHistoryModal';
 
