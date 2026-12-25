@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { SyncCoordinator } from 'writer-sync/core';
 import { startWriterSync } from '@/lib/writerSyncIntegration/startWriterSync';
 import { applyDevBootParams } from '@/app/bootstrap/devBootParams';
-import { requestPersistentStorage } from '@/lib/pwa/persistentStorage';
+import { requestPersistentStorage } from '@/core/pwa/persistentStorage';
 import { resetAndReseed } from '@/db/seed';
 
 export interface AppBootState {

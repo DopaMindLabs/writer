@@ -2,7 +2,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { createSyncCoordinator } from 'writer-sync/core';
 import { useAppBoot } from '@/app/bootstrap/useAppBoot';
-import { registerPwa } from '@/lib/pwa/registerPwa';
+import { registerPwa } from '@/core/pwa/registerPwa';
 import { startLivePeerSync } from './livePeerSync';
 import { usePeerCatchUp } from './peerCatchUpContext';
 import { WriterSyncProvider } from './WriterSyncProvider';
@@ -10,7 +10,7 @@ import { startWriterSync } from './startWriterSync';
 import { createWriterSyncCoordinator } from './createWriterSyncCoordinator';
 
 vi.mock('./livePeerSync', () => ({ startLivePeerSync: vi.fn(() => vi.fn()) }));
-vi.mock('@/lib/pwa/registerPwa', () => ({ registerPwa: vi.fn() }));
+vi.mock('@/core/pwa/registerPwa', () => ({ registerPwa: vi.fn() }));
 
 describe('application startup', () => {
   it('starts local storage without registering a worker or watching for peer transfers', async () => {

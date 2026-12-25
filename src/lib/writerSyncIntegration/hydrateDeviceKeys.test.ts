@@ -6,11 +6,11 @@ vi.mock('@/lib/cloud/crypto/keyStore', () => ({
   loadDeviceKeyRing: () => loadDeviceKeyRing(),
 }));
 
-vi.mock('@/lib/appLogger', () => ({
+vi.mock('@/core/logging/appLogger', () => ({
   appLogger: { warn: vi.fn() },
 }));
 
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import { hydrateDeviceKeys } from './hydrateDeviceKeys';
 
 describe('hydrateDeviceKeys', () => {

@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight, Pin, RotateCcw } from '@dopamindlabs/writer-ui/icons';
-import { useUI, type InspectorSection } from '@/store/ui';
+import { useUI, type InspectorSection } from '@/core/state/ui';
 import { useRevisions } from '@/features/revisions/hooks/useRevisions';
 import { useDocument, useSections } from '@/features/documents/hooks/useDocuments';
 import {
@@ -22,7 +22,7 @@ import { enabledStages } from '@/features/document-inspector/utils/config';
 import { lexicalJsonToOutline, type OutlineEntry } from '@/features/document-inspector/utils/outline';
 import { resolveStatus } from '@/features/document-inspector/utils/status';
 import type { InspectorToggleKey } from '@/features/document-inspector/utils/features';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import { ComingSoon } from '@/features/settings';
 import { EditorTypographyControl } from './EditorTypographyControl';
 import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';

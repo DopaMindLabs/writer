@@ -10,14 +10,14 @@ import { EDITOR_NODES } from './nodes';
 import { editorTheme } from './editorTheme';
 import { EditorPlugins } from './EditorPlugins';
 import { RestoreBridgePlugin } from './plugins/RestoreBridgePlugin';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import {
   editorFontStack,
   type EditorFont,
   type EditorSize,
 } from '@/lib/editorTypography';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import type { ProviderFactory } from '@/lib/collab/yjs/providerFactory';
 import { NO_FLUSH, type FlushResult } from '@/lib/collab/flush.types';
 import type { EditorMode } from './EditorFacade';

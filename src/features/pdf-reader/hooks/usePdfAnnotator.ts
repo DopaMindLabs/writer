@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import {
   addPdfHighlight,
   deletePdfAnnotation,

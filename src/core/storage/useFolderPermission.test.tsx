@@ -9,7 +9,7 @@ vi.mock('@/lib/sync/folderSync', async (orig) => ({
   getWritePermissionState: () => getWritePermissionState(),
 }));
 
-import { useFolderPermission } from './useSync';
+import { useFolderPermission } from '@/hooks/useSync';
 
 beforeEach(() => {
   vi.clearAllMocks();

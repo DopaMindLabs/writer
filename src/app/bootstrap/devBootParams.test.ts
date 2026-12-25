@@ -6,7 +6,7 @@ const { applyDevBootParams } = await import('./devBootParams');
 const { resetAndReseed } = await import('@/db/seed');
 const { keyMismatchState } = await import('@/lib/cloud/crypto/keyMismatch');
 const { keylessLockState } = await import('@/lib/cloud/crypto/keylessLock');
-const { pwaUpdateState } = await import('@/lib/pwa/updateState');
+const { pwaUpdateState } = await import('@/core/pwa/updateState');
 
 describe('applyDevBootParams', () => {
   beforeEach(() => {

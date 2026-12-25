@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import type { Doc } from '@/db/schema';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
 import { VersionHistoryModal } from './VersionHistoryModal';

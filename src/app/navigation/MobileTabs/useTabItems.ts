@@ -1,5 +1,5 @@
 import { Pencil, BookOpen, Brain, Quote, MoreHorizontal } from '@dopamindlabs/writer-ui/icons';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { routes } from '@/app/routes/routes';
 
 export interface MobileTabsProps {

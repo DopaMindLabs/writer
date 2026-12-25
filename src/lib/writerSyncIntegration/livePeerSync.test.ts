@@ -24,7 +24,7 @@ import {
 } from 'writer-sync/providers/webrtc';
 import { LoremDB } from '@/db/LoremDB';
 import type { NoteAttachment, WriterNotebookAsset } from '@/db/schema';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
 import { sampleWriterNotebookAssets } from '@/shared/testing/fixtures/fixtures';
 import { startLivePeerSync } from './livePeerSync';

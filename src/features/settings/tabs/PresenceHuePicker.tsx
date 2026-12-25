@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { PRESENCE_HUES, type PresenceHue } from '@/lib/profile/profile';
+import { PRESENCE_HUES, type PresenceHue } from '@/core/profile/profile';
 import { nextHueIndexForKey } from './presenceHueKeyboard';
 
 interface PresenceHuePickerProps {

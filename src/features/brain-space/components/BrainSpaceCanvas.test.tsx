@@ -9,7 +9,7 @@ import {
   sampleNote,
   sampleSpace,
 } from '@/shared/testing/fixtures/fixtures';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { BrainSpaceCanvas } from './BrainSpaceCanvas';
 
 // addNote() is fire-and-forget: it writes to Dexie, calls focusNote(), and the

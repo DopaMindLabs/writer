@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react';
 import { Editor, type EditorMode } from '@/editor/EditorFacade';
 import { updateDocBody } from '@/features/documents/services';
 import type { Doc } from '@/db/schema';
-import { useUI, type ReadingWidth } from '@/store/ui';
+import { useUI, type ReadingWidth } from '@/core/state/ui';
 import { useCollab } from '@/hooks/useCollab';
 import { useDocCrdtReady } from '@/hooks/useDocCrdtReady';
 import { useDocReloadNonce } from '@/hooks/useDocReloadNonce';
@@ -11,7 +11,7 @@ import { useEffectiveEditorTypography } from '@/hooks/useEffectiveEditorTypograp
 import { useMountBaselineRevision } from '@/features/revisions/hooks/useMountBaselineRevision';
 import { captureAutoRevision } from '@/features/revisions/services';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import { CloudKeyMismatchError } from '@/lib/cloud/crypto/errors';
 import { keyErrorDocId } from '@/app/bootstrap/e2eFaults';
 import { LockBanner } from '@/features/documents/components/LockBanner';

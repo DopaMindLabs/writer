@@ -2,7 +2,7 @@ import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/react';
 import { act, renderAtRoute, screen, waitFor, within } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import {
   sampleDoc,
   sampleMetadata,

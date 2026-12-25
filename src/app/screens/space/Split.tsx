@@ -28,7 +28,7 @@ import { CitationsPane, CitationsSidePanel } from '@/features/citations';
 import { useSpace } from '@/features/spaces/hooks/useSpaces';
 import { useDocuments, useDocument } from '@/features/documents/hooks/useDocuments';
 import type { Doc } from '@/db/schema';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { isLockedStatus } from '@/features/document-inspector/utils/status';

@@ -2,7 +2,7 @@ import userEvent from '@testing-library/user-event';
 import { act, renderAtRoute, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
 import { sampleMetadata, sampleSpace, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import type { Citation } from '@/db/schema';
 import { CitationsScreen } from './Citations';
 

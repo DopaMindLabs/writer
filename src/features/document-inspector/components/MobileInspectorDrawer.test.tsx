@@ -5,7 +5,7 @@ import {
   waitFor,
   fireEvent,
 } from '@/shared/testing/test-utils';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { MobileInspectorDrawer } from './MobileInspectorDrawer';
 

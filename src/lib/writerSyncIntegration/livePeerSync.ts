@@ -18,7 +18,7 @@ import {
   type EncryptedSyncFrame,
 } from 'writer-sync/operations';
 import type { LoremDB } from '@/db/LoremDB';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import {
   createAttachmentChunkStore,
   manifestForAttachment,

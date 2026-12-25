@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { renderWithProviders, screen, act } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
 import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { CitationsSidePanel } from './CitationsSidePanel';
 
 const LocationProbe = () => {

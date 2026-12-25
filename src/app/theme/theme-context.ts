@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { Theme } from '@/store/ui';
+import type { Theme } from '@/core/state/ui';
 
 export interface ThemeContextValue {
   theme: Theme;

@@ -12,7 +12,7 @@ import { MobileMoreSheet } from '@/app/navigation/MobileMore';
 import { useSpace } from '@/features/spaces/hooks/useSpaces';
 import { useDocuments } from '@/features/documents/hooks/useDocuments';
 import { useNotes } from '@/features/brain-space/hooks/useNotes';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { useAutoTour } from '@/features/onboarding';
 // Temporarily unused with BrainSpaceMobileNotice (commented out below):
 // import { Link } from '@dopamindlabs/writer-ui/Link';

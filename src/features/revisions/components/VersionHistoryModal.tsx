@@ -13,7 +13,7 @@ import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { Pin, RotateCcw } from '@dopamindlabs/writer-ui/icons';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
-import { useUI, type DiffMode } from '@/store/ui';
+import { useUI, type DiffMode } from '@/core/state/ui';
 import { useRevisions } from '@/features/revisions/hooks/useRevisions';
 import { db } from '@/db/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
@@ -25,7 +25,7 @@ import {
   restoreRevision,
 } from '@/features/revisions/services';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import {
   formatRevisionAge,
   formatRevisionSubtitle,

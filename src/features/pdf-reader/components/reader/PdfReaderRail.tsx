@@ -4,7 +4,7 @@ import { Icon } from '@dopamindlabs/writer-ui/icon';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { Pilcrow, Info } from '@dopamindlabs/writer-ui/icons';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import type { PdfReaderPanel } from '@/store/ui';
+import type { PdfReaderPanel } from '@/core/state/ui';
 import type { PdfAnnotation } from '@/db/schema';
 import { PdfRailTicks } from './PdfRailTicks';
 

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { NEXT_RELEASE_AT } from '@/lib/releaseSchedule';
+import { NEXT_RELEASE_AT } from '@/core/config/releaseSchedule';
 import { ReleaseNoticeBanner } from './ReleaseNoticeBanner';
 
 const DAY_MS = 24 * 60 * 60 * 1000;

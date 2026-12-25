@@ -23,7 +23,7 @@ import { useConnections } from '@/features/brain-space/hooks/useConnections';
 import { useCanvasPdfDrop } from '@/features/brain-space/hooks/useCanvasPdfDrop';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { useSpace } from '@/features/spaces/hooks/useSpaces';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { getTemplate } from '@/features/templates/data';
 import { getNoteType } from '@/features/brain-space/data/note-types';
 import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';

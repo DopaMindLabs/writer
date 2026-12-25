@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { render } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { RootLayout } from './RootLayout';
-import { pwaUpdateState } from '@/lib/pwa/updateState';
+import { pwaUpdateState } from '@/core/pwa/updateState';
 
 afterEach(() => {
   pwaUpdateState.set(false);

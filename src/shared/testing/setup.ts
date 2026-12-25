@@ -4,7 +4,7 @@ import './setupDom';
 import 'fake-indexeddb/auto';
 import '@/app/i18n';
 import { beforeEach } from 'vitest';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 
 const initialUIState = useUI.getState();
 

@@ -10,7 +10,7 @@ import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
 import { useSpace } from '@/features/spaces/hooks/useSpaces';
 import { useDocument } from '@/features/documents/hooks/useDocuments';
-import { useUI, type InspectorMode } from '@/store/ui';
+import { useUI, type InspectorMode } from '@/core/state/ui';
 import { isLockedStatus } from '@/features/document-inspector/utils/status';
 import type { Doc } from '@/db/schema';
 import { routes } from '@/app/routes/routes';

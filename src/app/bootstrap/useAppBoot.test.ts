@@ -25,10 +25,10 @@ vi.mock('@/app/bootstrap/devBootParams', () => ({
 vi.mock('@/db/seed', () => ({
   resetAndReseed: vi.fn(),
 }));
-vi.mock('@/lib/pwa/registerPwa', () => ({
+vi.mock('@/core/pwa/registerPwa', () => ({
   registerPwa: vi.fn(),
 }));
-vi.mock('@/lib/pwa/persistentStorage', () => ({
+vi.mock('@/core/pwa/persistentStorage', () => ({
   requestPersistentStorage: vi.fn(),
 }));
 
@@ -36,8 +36,8 @@ const { useAppBoot } = await import('./useAppBoot');
 const { startCloudSession } = await import('@/lib/cloud/cloudClient');
 const { applyDevBootParams } = await import('@/app/bootstrap/devBootParams');
 const { resetAndReseed } = await import('@/db/seed');
-const { registerPwa } = await import('@/lib/pwa/registerPwa');
-const { requestPersistentStorage } = await import('@/lib/pwa/persistentStorage');
+const { registerPwa } = await import('@/core/pwa/registerPwa');
+const { requestPersistentStorage } = await import('@/core/pwa/persistentStorage');
 
 describe('useAppBoot', () => {
   beforeEach(() => {

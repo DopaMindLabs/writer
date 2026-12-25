@@ -7,7 +7,7 @@ import { Topbar } from '@/app/navigation/Topbar';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
 import { useSpace } from '@/features/spaces/hooks/useSpaces';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { CitationsPane } from '@/features/citations';
 import { useAutoTour } from '@/features/onboarding';
 import { routes } from '@/app/routes/routes';

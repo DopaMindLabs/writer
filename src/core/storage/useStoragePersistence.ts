@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   queryPersistence,
   type StoragePersistence,
-} from '@/lib/pwa/persistentStorage';
+} from '@/core/pwa/persistentStorage';
 
 /**
  * Report how durably the browser holds this origin's data, for the storage

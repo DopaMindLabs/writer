@@ -3,7 +3,7 @@ import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Quote, Menu, Search, PanelRight } from '@dopamindlabs/writer-ui/icons';
 import { renameDoc } from '@/features/documents/services';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { Link } from '@dopamindlabs/writer-ui/Link';

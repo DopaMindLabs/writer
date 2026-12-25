@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { pdfjs } from '@dopamindlabs/writer-pdf/adapter';
 import { ensurePdfWorker } from '@dopamindlabs/writer-pdf/worker';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import { clonePdfBytes } from '@dopamindlabs/writer-pdf/bytes';
 
 type LoadingTask = ReturnType<typeof pdfjs.getDocument>;

@@ -40,7 +40,7 @@ import {
  */
 
 /** `compactJournal` reads the principal its trusted devices are recorded under. */
-vi.mock('@/lib/profile/profile', () => ({
+vi.mock('@/core/profile/profile', () => ({
   getProfile: vi.fn().mockResolvedValue({
     authorId: 'author-1',
     displayName: 'A. Writer',

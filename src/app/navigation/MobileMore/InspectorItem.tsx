@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { DialogPrimitiveClose } from '@dopamindlabs/writer-ui/dialog-parts';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 
 export const InspectorItem = () => {
   const { t } = useTranslation('chrome');

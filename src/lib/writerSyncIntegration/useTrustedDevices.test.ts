@@ -24,7 +24,7 @@ const OTHER_PRINCIPAL = asPrincipalId('person-2');
 
 // The factory is hoisted above every binding in this file, so the principal is
 // written out rather than shared with `PRINCIPAL`.
-vi.mock('@/lib/profile/profile', () => ({
+vi.mock('@/core/profile/profile', () => ({
   getProfile: vi.fn().mockResolvedValue({
     authorId: 'person-1',
     displayName: 'A. Writer',

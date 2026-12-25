@@ -3,7 +3,7 @@ import { act } from '@testing-library/react';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import userEvent from '@testing-library/user-event';
 import { Files, PanelRight } from '@dopamindlabs/writer-ui/icons';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { PdfReaderToggle } from './PdfReaderToggle';
 
 beforeEach(() => {

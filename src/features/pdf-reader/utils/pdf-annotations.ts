@@ -5,7 +5,7 @@ import type { PdfAnnotation, PdfAnnotationKind, PdfRect } from '@/db/schema';
 import type { HighlightColor } from '@/app/theme/tokens';
 import type { PdfSelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 import { trimRects, rectsOverlap } from '@dopamindlabs/writer-pdf/annotations';
-import { getProfile } from '@/lib/profile/profile';
+import { getProfile } from '@/core/profile/profile';
 
 interface SplitPlan {
   /** Marks the new highlight fully covers — removed; their notes can be inherited. */

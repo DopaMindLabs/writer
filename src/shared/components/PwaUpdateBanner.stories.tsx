@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PwaUpdateBanner } from './PwaUpdateBanner';
-import { pwaUpdateState } from '@/lib/pwa/updateState';
+import { pwaUpdateState } from '@/core/pwa/updateState';
 
 const meta = {
   title: 'Chrome/PwaUpdateBanner',

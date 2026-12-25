@@ -5,7 +5,7 @@ import {
   daysUntilNextRelease,
   NEXT_RELEASE_AT,
   NEXT_RELEASE_LABEL,
-} from '@/lib/releaseSchedule';
+} from '@/core/config/releaseSchedule';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export interface ReleaseNoticeBannerProps {

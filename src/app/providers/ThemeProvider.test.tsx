@@ -2,7 +2,7 @@ import { TestMediaQueryList } from '@/shared/testing/mocks/TestMediaQueryList';
 import { act, render, renderHook } from '@testing-library/react';
 import { ThemeProvider } from './ThemeProvider';
 import { useTheme } from '@/app/theme/theme-context';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 
 beforeEach(() => {
   act(() => { useUI.setState({ theme: 'light' }); });

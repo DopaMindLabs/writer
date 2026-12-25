@@ -7,7 +7,7 @@ import {
   MoreHorizontal,
   X,
 } from '@dopamindlabs/writer-ui/icons';
-import { useUI, type InspectorSection } from '@/store/ui';
+import { useUI, type InspectorSection } from '@/core/state/ui';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 

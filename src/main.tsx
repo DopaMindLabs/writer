@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@/app/i18n';
-import { registerPwa } from '@/lib/pwa/registerPwa';
+import { registerPwa } from '@/core/pwa/registerPwa';
 import { App } from '@/app/App';
 import { installPeerLinkSeam } from '@/lib/writerSyncIntegration/peerLinkSeam';
 import '@/app/fonts';

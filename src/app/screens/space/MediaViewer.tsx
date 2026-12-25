@@ -8,7 +8,7 @@ import { MediaReaderTopbar } from '@/features/media-library/components/MediaRead
 import { usePdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import { useMediaItem } from '@/features/media-library/hooks/useMediaItem';
 import { useSpace } from '@/features/spaces/hooks/useSpaces';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { markMediaOpened } from '@/features/media-library/utils/media';
 import { routes } from '@/app/routes/routes';
 

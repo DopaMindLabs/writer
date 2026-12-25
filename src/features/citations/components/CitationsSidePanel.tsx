@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Maximize2, X } from '@dopamindlabs/writer-ui/icons';
 import { useNavigate } from 'react-router-dom';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { useSpace } from '@/features/spaces/hooks/useSpaces';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { CitationsPane } from './CitationsPane';

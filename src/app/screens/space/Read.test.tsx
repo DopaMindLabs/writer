@@ -3,7 +3,7 @@ import { act } from '@testing-library/react';
 import { renderAtRoute } from '@/shared/testing/test-utils';
 import { sampleDoc, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { db } from '@/db/db';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 
 vi.mock('@/editor/EditorFacade', () => ({
   Editor: (p: { docId: string; mode: string }) => (

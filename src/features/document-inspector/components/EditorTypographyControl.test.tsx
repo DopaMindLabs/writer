@@ -5,7 +5,7 @@ import { EditorTypographyControl } from './EditorTypographyControl';
 import { db } from '@/db/db';
 import type { Doc } from '@/db/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 
 const baseDoc: Doc = {
   ...sampleMetadata('s1'),

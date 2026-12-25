@@ -19,7 +19,7 @@ import { recordPeerAcknowledgement } from './acknowledgeDeletions';
  * by hand, which is what let this path look connected while nothing joined it.
  */
 
-vi.mock('@/lib/profile/profile', () => ({
+vi.mock('@/core/profile/profile', () => ({
   getProfile: vi.fn().mockResolvedValue({
     authorId: 'author-1',
     displayName: 'A. Writer',

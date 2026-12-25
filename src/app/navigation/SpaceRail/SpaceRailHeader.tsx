@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { routes } from '@/app/routes/routes';
-import { APP_VERSION_LABEL } from '@/lib/version';
+import { APP_VERSION_LABEL } from '@/core/config/version';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';

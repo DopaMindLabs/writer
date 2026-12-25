@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { useA11y } from '@/store/a11y';
+import { useA11y } from '@/core/state/accessibility';
 import { applyA11yPrefs } from '@/app/theme/a11y-prefs';
 
 export const A11yPreferenceProvider = ({

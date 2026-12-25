@@ -14,7 +14,7 @@ import {
   type RootTransferMessage,
 } from 'writer-sync/pairing';
 import type { DataChannelLike } from 'writer-sync/providers/webrtc';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import { deviceKeyVault } from '@/lib/cloud/crypto/deviceKeyVault';
 import {
   deviceKeyProvider,

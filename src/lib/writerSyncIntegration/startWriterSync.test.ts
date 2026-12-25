@@ -3,7 +3,7 @@ import { db } from '@/db/db';
 import { writerClock } from './writerLogicalClock';
 import { asDeviceId, asOperationId, compareTimestamps, createSyncCoordinator } from 'writer-sync/core';
 import type { SyncProvider } from 'writer-sync/core';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import { compactJournal } from './materialisation/compactJournal';
 import { startWriterSync } from './startWriterSync';
 

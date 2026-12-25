@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { filePdfToBrainSpace } from '@/features/brain-space/services/filePdfToBrainSpace';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 
 export const usePdfFiling = (spaceId: string) => {
   const focusNote = useUI((s) => s.focusNote);

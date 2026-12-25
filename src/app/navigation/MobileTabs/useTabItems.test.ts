@@ -1,5 +1,5 @@
 import { act, renderHook } from '@/shared/testing/test-utils';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { useTabItems } from './useTabItems';
 
 const byKey = (items: ReturnType<typeof useTabItems>) =>

@@ -1,5 +1,5 @@
 import type { LoremDB } from '@/db/LoremDB';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import { broadcastDocReload } from '@/lib/collab/docReloadChannel';
 import { reconcileDocForMount } from '@/lib/reconcile';
 

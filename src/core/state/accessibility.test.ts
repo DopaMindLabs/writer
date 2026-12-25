@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { useA11y } from './a11y';
+import { useA11y } from './accessibility';
 import { DEFAULT_A11Y_PREFS } from '@/app/theme/a11y-prefs';
 
 beforeEach(() => {

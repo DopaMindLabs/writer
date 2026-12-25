@@ -10,10 +10,10 @@ import {
 } from '@dopamindlabs/writer-ui/dialog';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { Button } from '@dopamindlabs/writer-ui/Button';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { db } from '@/db/db';
 import { createRevision } from '@/features/revisions/services';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 
 interface SaveVersionDialogProps {
   docId: string;

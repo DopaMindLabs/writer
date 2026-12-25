@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { pwaUpdateState } from '@/lib/pwa/updateState';
+import { pwaUpdateState } from './updateState';
 
 export interface PwaUpdate {
   /** True once a new build's service worker is waiting to activate. */

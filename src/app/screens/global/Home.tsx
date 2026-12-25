@@ -10,7 +10,7 @@ import { HomeDeviceSyncLink } from '@/app/navigation/HomeDeviceSyncLink';
 import { ReleaseNoticeBanner } from '@/shared/components/ReleaseNoticeBanner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
 import { routes } from '@/app/routes/routes';
-import { APP_VERSION_LABEL } from '@/lib/version';
+import { APP_VERSION_LABEL } from '@/core/config/version';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { useSyncFolder } from '@/hooks/useSyncFolder';
 import { useAutoTour } from '@/features/onboarding';

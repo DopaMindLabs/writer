@@ -10,7 +10,7 @@ import {
 } from '@dopamindlabs/writer-ui/typography';
 import { PageNav } from '@/app/navigation/PageNav';
 import { EXTERNAL_LINKS } from '@/app/routes/routes';
-import { APP_VERSION_LABEL } from '@/lib/version';
+import { APP_VERSION_LABEL } from '@/core/config/version';
 
 export const AboutScreen = () => {
   const { t } = useTranslation(['screens', 'common']);

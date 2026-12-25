@@ -18,7 +18,7 @@ import { setJournalRetentionDays } from '@/lib/writerSyncIntegration/journalRete
 import * as release from './releaseDeletions';
 import { compactJournal } from './compactJournal';
 
-vi.mock('@/lib/profile/profile', () => ({
+vi.mock('@/core/profile/profile', () => ({
   getProfile: vi.fn().mockResolvedValue({
     authorId: 'author-1',
     displayName: 'A. Writer',

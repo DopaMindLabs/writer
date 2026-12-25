@@ -23,7 +23,7 @@ import { removeTrustedDevice } from './removeTrustedDevice';
  * when the second half cannot be written.
  */
 
-vi.mock('@/lib/profile/profile', () => ({
+vi.mock('@/core/profile/profile', () => ({
   getProfile: vi.fn().mockResolvedValue({
     authorId: 'author-1',
     displayName: 'A. Writer',

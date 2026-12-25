@@ -22,7 +22,7 @@ import {
 import { db } from '@/db/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import { deleteNoteWithCascade } from '@/db/seed';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { BrainSpacePdfSource } from './BrainSpacePdfSource';
 import {
   NoteKind,

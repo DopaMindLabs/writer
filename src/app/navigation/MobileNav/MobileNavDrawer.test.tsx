@@ -8,7 +8,7 @@ import {
 } from '@/shared/testing/test-utils';
 import { FIXED_TIME, sampleSpace, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { db } from '@/db/db';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { MobileNavDrawer } from './MobileNavDrawer';
 
 const openAfterMount = async () => {

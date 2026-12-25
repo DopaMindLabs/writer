@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { SaveVersionDialog } from './SaveVersionDialog';
 
 const OpenDialog = () => {

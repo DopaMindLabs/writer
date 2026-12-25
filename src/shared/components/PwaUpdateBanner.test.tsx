@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { PwaUpdateBanner } from './PwaUpdateBanner';
-import { pwaUpdateState } from '@/lib/pwa/updateState';
+import { pwaUpdateState } from '@/core/pwa/updateState';
 
 afterEach(() => {
   pwaUpdateState.set(false);

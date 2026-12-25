@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LoremDB } from '@/db/LoremDB';
 import { sampleWriterNotebookAssets } from '@/shared/testing/fixtures/fixtures';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import type { NoteAttachment } from '@/db/schema';
 import {
   forgetDeviceKeyRing,

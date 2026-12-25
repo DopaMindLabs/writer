@@ -1,5 +1,5 @@
 import { newId } from '@/shared/utils/ids';
-import { getProfile } from '@/lib/profile/profile';
+import { getProfile } from '@/core/profile/profile';
 import {
   asOperationId,
   asPrincipalId,

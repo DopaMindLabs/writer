@@ -31,7 +31,7 @@ vi.mock('react-pdf', async () => {
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
 import { PDF_MIME } from '@/features/media-library/data/media';
-import { useUI, type PdfReaderPref } from '@/store/ui';
+import { useUI, type PdfReaderPref } from '@/core/state/ui';
 import type { MediaItem } from '@/db/schema';
 import type { PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
 import { PdfReaderSurface } from './PdfReaderSurface';

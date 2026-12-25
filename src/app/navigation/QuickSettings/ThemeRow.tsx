@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useUI, type Theme } from '@/store/ui';
+import { useUI, type Theme } from '@/core/state/ui';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
 import { QuickSettingRow } from './QuickSettingRow';

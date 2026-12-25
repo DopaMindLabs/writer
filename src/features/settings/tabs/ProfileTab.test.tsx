@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
-import { getProfile } from '@/lib/profile/profile';
+import { getProfile } from '@/core/profile/profile';
 import { ProfileTab } from './ProfileTab';
 
 describe('ProfileTab', () => {

@@ -1,7 +1,7 @@
 import { renderWithProviders, waitFor } from '@/shared/testing/test-utils';
 import { seedMultipleSpaces } from '@/shared/testing/fixtures/fixtures';
 import { db } from '@/db/db';
-import { APP_VERSION_LABEL } from '@/lib/version';
+import { APP_VERSION_LABEL } from '@/core/config/version';
 import { HomeScreen } from './Home';
 
 describe('HomeScreen', () => {

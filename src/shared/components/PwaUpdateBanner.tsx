@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
-import { usePwaUpdate } from '@/hooks/usePwaUpdate';
+import { usePwaUpdate } from '@/core/pwa/usePwaUpdate';
 
 /**
  * Global notice shown once a new app build is downloaded and waiting. Nothing

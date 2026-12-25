@@ -1,7 +1,7 @@
 import userEvent from '@testing-library/user-event';
 import { act, renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { seedMultipleSpaces } from '@/shared/testing/fixtures/fixtures';
-import { APP_VERSION_LABEL } from '@/lib/version';
+import { APP_VERSION_LABEL } from '@/core/config/version';
 import { SpaceRail } from './SpaceRail';
 
 describe('SpaceRail', () => {

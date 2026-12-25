@@ -5,7 +5,7 @@ import { devicePreviewState, PREVIEW_OWN_ID } from '@/lib/cloud/devicePreview';
 import { seedDevicePreview } from '@/lib/cloud/devicePreviewSeed';
 import { installRegistrarPreview } from '@/lib/cloud/devicePreviewCloud';
 import { deviceRevokedState } from '@/lib/cloud/deviceRevoked';
-import { pwaUpdateState } from '@/lib/pwa/updateState';
+import { pwaUpdateState } from '@/core/pwa/updateState';
 import { resetAndReseed } from '@/db/seed';
 
 /**

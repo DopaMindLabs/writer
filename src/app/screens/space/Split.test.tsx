@@ -5,7 +5,7 @@ import { renderAtRoute, screen, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
 import { FIXED_TIME, sampleMetadata, sampleSpace, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import type { Doc } from '@/db/schema';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 
 vi.mock('@/editor/EditorFacade', () => ({
   Editor: (p: { docId: string; mode: string }) => (

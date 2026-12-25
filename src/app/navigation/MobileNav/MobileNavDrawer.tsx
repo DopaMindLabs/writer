@@ -8,7 +8,7 @@ import {
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
 } from '@dopamindlabs/writer-ui/dialog-parts';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { SpaceRail } from '@/app/navigation/SpaceRail';
 import { Sidebar } from '@/app/navigation/Sidebar';
 import { cn } from '@dopamindlabs/writer-ui/cn';

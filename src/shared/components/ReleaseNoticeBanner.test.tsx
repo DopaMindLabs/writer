@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { act } from '@testing-library/react';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import { NEXT_RELEASE_AT } from '@/lib/releaseSchedule';
+import { NEXT_RELEASE_AT } from '@/core/config/releaseSchedule';
 import { ReleaseNoticeBanner } from './ReleaseNoticeBanner';
 
 const DAY_MS = 24 * 60 * 60 * 1000;

@@ -21,7 +21,7 @@ import { rescopeFrames } from './rescopeFrames';
 import { tombstoneOf } from './tombstone';
 import { createWriterFullState } from './writerFullState';
 
-vi.mock('@/lib/profile/profile', () => ({
+vi.mock('@/core/profile/profile', () => ({
   getProfile: vi.fn().mockResolvedValue({
     authorId: 'author-1', displayName: 'A. Writer', presenceHue: 'presence-1',
   }),

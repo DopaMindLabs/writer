@@ -1,7 +1,7 @@
 import { act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { MobileTabs } from './MobileTabs';
 
 describe('MobileTabs', () => {

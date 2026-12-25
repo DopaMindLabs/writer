@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useUI, type ReadingWidth } from '@/store/ui';
+import { useUI, type ReadingWidth } from '@/core/state/ui';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
 import { QuickSettingRow } from './QuickSettingRow';
 

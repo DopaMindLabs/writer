@@ -3,7 +3,7 @@ import { act, fireEvent } from '@testing-library/react';
 import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
 import { sampleDoc, sampleSpace } from '@/shared/testing/fixtures/fixtures';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { Topbar } from './Topbar';
 
 describe('Topbar', () => {

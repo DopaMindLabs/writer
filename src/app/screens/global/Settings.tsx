@@ -5,7 +5,7 @@ import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
 import { useDefaultSyncCapability } from '@/lib/writerSyncIntegration/syncCoordinatorContext';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { NavShell } from '@/app/layouts/NavShell';
 import type { NavTabGroup } from '@dopamindlabs/writer-ui/NavTabs';
 import { ComingSoon, SettingsSectionStack, TabHeader } from '@/features/settings';

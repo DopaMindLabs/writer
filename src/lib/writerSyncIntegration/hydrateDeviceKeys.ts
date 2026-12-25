@@ -1,5 +1,5 @@
 import { loadDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 
 /**
  * Restore this device's key ring into the synchronous key provider, before

@@ -8,7 +8,7 @@ import { act, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, within } from '@/shared/testing/test-utils';
 import * as platform from '@dopamindlabs/writer-ui/platform';
-import { useUI, type InspectorSection } from '@/store/ui';
+import { useUI, type InspectorSection } from '@/core/state/ui';
 import { db } from '@/db/db';
 import type { Doc, Revision } from '@/db/schema';
 import { registerEditorHandle } from '@/lib/collab/editorRegistry';

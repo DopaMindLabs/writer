@@ -1,4 +1,4 @@
-import { useUI, DEFAULT_PDF_READER_PREF, type PdfReaderPanel } from '@/store/ui';
+import { useUI, DEFAULT_PDF_READER_PREF, type PdfReaderPanel } from '@/core/state/ui';
 import { usePdfAnnotations } from '@/features/pdf-reader/hooks/usePdfAnnotations';
 import { useTranslation } from 'react-i18next';
 import { usePdfFiling } from '@/features/pdf-reader/hooks/usePdfFiling';

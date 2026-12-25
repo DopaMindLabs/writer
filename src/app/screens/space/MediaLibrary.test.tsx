@@ -9,7 +9,7 @@ import { act, renderAtRoute, waitFor } from '@/shared/testing/test-utils';
 import { db } from '@/db/db';
 import { PDF_MIME } from '@/features/media-library/data/media';
 import { sampleSpace, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import type { MediaItem } from '@/db/schema';
 import { MediaLibraryScreen } from './MediaLibrary';
 

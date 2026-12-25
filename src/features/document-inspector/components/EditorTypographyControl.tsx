@@ -3,7 +3,7 @@ import { updateDocTypography } from '@/features/documents/services';
 import type { Doc } from '@/db/schema';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import type { EditorFont, EditorSize } from '@/lib/editorTypography';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { FontRow } from './EditorTypographyControl/FontRow';
 import { SizeRow } from './EditorTypographyControl/SizeRow';
 

@@ -1,7 +1,7 @@
 import { act, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { db } from '@/db/db';
 import type { Doc } from '@/db/schema';
 import { sampleDoc, sampleSpace, sampleSection, serializedBody } from '@/shared/testing/fixtures/fixtures';

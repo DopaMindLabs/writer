@@ -1,6 +1,6 @@
 import { within } from '@testing-library/react';
 import { fireEvent, renderWithProviders } from '@/shared/testing/test-utils';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { SettingsScreen } from './Settings';
 
 describe('SettingsScreen', () => {

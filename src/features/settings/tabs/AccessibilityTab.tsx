@@ -5,8 +5,8 @@ import { RadioRow, type RadioOption } from '@dopamindlabs/writer-ui/RadioRow';
 import { ChipGroup } from '@dopamindlabs/writer-ui/ChipGroup';
 import { PillToggle } from '@dopamindlabs/writer-ui/PillToggle';
 import { Button } from '@dopamindlabs/writer-ui/Button';
-import { useUI, type Theme } from '@/store/ui';
-import { useA11y } from '@/store/a11y';
+import { useUI, type Theme } from '@/core/state/ui';
+import { useA11y } from '@/core/state/accessibility';
 import {
   MOTION_PREFS,
   TEXT_SCALES,

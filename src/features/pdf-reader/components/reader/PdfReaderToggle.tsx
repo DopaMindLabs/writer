@@ -1,4 +1,4 @@
-import { useUI, DEFAULT_PDF_READER_PREF } from '@/store/ui';
+import { useUI, DEFAULT_PDF_READER_PREF } from '@/core/state/ui';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import type { LucideIcon } from '@dopamindlabs/writer-ui/icons';
 

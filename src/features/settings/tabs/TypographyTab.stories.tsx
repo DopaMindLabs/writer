@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useEffect } from 'react';
 import { TypographyTab } from './TypographyTab';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import type { EditorFont, EditorSize } from '@/lib/editorTypography';
 
 const meta = {

@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, it, expect } from 'vitest';
 import { db } from '@/db/db';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { usePdfAnnotator } from './usePdfAnnotator';
 import type { PdfSelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 

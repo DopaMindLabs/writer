@@ -20,7 +20,7 @@ import {
   type TrustedDeviceRegistry,
 } from 'writer-sync/core';
 import type { LoremDB } from '@/db/LoremDB';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
 import {
   runRootSecretHandover,

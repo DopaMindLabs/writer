@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { PillToggle } from '@dopamindlabs/writer-ui/PillToggle';
 import { QuickSettingRow } from './QuickSettingRow';
 

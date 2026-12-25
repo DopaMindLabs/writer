@@ -11,7 +11,7 @@ import type { DataChannelLike } from 'writer-sync/providers/webrtc';
 import { fromBase64, toBase64 } from 'writer-sync/crypto';
 import type { DeviceId } from 'writer-sync/core';
 import { keyIdOf } from '@/lib/cloud/crypto/envelope';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import { deviceKeyVault, unwrapPairingRoot } from '@/lib/cloud/crypto/deviceKeyVault';
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
 import { sealExistingRows } from '@/lib/cloud/setup';

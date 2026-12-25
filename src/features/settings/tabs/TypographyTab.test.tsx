@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
 import { renderWithProviders } from '@/shared/testing/test-utils';
 import { TypographyTab } from './TypographyTab';
-import { useUI } from '@/store/ui';
-import { useA11y } from '@/store/a11y';
+import { useUI } from '@/core/state/ui';
+import { useA11y } from '@/core/state/accessibility';
 import { DEFAULT_A11Y_PREFS } from '@/app/theme/a11y-prefs';
 
 beforeEach(() => {

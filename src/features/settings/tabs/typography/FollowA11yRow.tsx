@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { PillToggle } from '@dopamindlabs/writer-ui/PillToggle';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 
 export const FollowA11yRow = () => {
   const { t } = useTranslation('screens');

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { EDITOR_SIZES } from '@/lib/editorTypography';
 
 export const SizeRow = () => {

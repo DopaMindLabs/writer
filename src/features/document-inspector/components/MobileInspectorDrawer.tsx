@@ -8,7 +8,7 @@ import {
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
 } from '@dopamindlabs/writer-ui/dialog-parts';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { useDocument } from '@/features/documents/hooks/useDocuments';
 import { DocInspector } from './DocInspector';
 import { cn } from '@dopamindlabs/writer-ui/cn';

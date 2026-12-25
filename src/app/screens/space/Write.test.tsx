@@ -2,7 +2,7 @@ import { vi } from 'vitest';
 import { act } from '@testing-library/react';
 import { renderAtRoute } from '@/shared/testing/test-utils';
 import { seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 
 vi.mock('@/editor/EditorFacade', () => ({
   Editor: (p: { docId: string; mode: string; placeholder?: string }) => (

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { listCitations } from '@/features/citations/repositories/citationQueries';
 import { importCitations } from '@/features/citations/repositories/citationRepository';
 import { parseBibtexFile, serializeCitationsToBibtex } from '@/features/citations/utils/bibtex';
-import { appLogger } from '@/lib/appLogger';
+import { appLogger } from '@/core/logging/appLogger';
 import { useFileDownload } from '@/shared/utils/files/fileDownloadContext';
 
 interface ImportActionsDeps {

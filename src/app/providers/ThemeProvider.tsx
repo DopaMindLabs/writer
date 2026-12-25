@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { useUI } from '@/store/ui';
+import { useUI } from '@/core/state/ui';
 import { ThemeContext, detectInitialTheme } from '@/app/theme/theme-context';
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
