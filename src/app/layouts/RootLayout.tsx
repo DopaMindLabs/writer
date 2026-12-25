@@ -2,7 +2,7 @@ import { Outlet } from 'react-router-dom';
 import { SkipLink } from '@dopamindlabs/writer-ui/SkipLink';
 import { HelpPalette } from '@/features/help';
 import { PwaUpdateBanner } from '@/shared/components/PwaUpdateBanner';
-import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
+import { usePeerCatchUp } from '@/core/sync/coordination/peerCatchUpContext';
 import { PeerLinkNotice } from '@/shared/components/PeerLinkNotice';
 import { useGlobalShortcuts } from '@/app/shortcuts/useGlobalShortcuts';
 

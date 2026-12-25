@@ -15,7 +15,7 @@ const useSpaceInterval = vi.fn<
   (id?: string | null) => { own: number; effective: number }
 >(() => ({ own: -1, effective: 10 }));
 const useSyncHistory = vi.fn<(id?: string | null) => unknown[]>(() => []);
-vi.mock('@/hooks/useSync', () => ({
+vi.mock('@/core/sync/hooks/useSync', () => ({
   useDefaultInterval: () => useDefaultInterval(),
   useSpaceInterval: (id: string) => useSpaceInterval(id),
   useSyncHistory: (id?: string | null) => useSyncHistory(id),

@@ -32,11 +32,11 @@ import { createPeerCatchUp } from './peerCatchUp';
 import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
 import { sweepUnappliedFrames } from '@/core/sync/materialisation/frameIngestion';
 import { makeDeleteFrame, makePutFrame } from '@/core/sync/materialisation/writerOperationFactory';
-import { createTrustedDeviceStore } from './trustedDeviceStore';
-import { TRANSFER_DEADLINE_MILLIS } from './rootSecretHandover';
-import { peerLinkStatus } from './peerLinkStatus';
-import { rootSecretHandoverPorts } from './rootSecretHandover';
-import { peerSessions } from './peerSessionRegistry';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
+import { TRANSFER_DEADLINE_MILLIS } from '@/core/sync/adapters/rootSecretHandover';
+import { peerLinkStatus } from '@/core/sync/adapters/peerLinkStatus';
+import { rootSecretHandoverPorts } from '@/core/sync/adapters/rootSecretHandover';
+import { peerSessions } from '@/core/sync/adapters/peerSessionRegistry';
 
 /**
  * The lifetime seam: a confirmed pairing hands its connection here, and catch-up
@@ -1252,10 +1252,10 @@ describe('createPeerCatchUp', () => {
     // unpaired same-account device must still be refused at the live session.
     const { createEncryptionMiddleware } = await import('@/lib/cloud/crypto/middleware');
     const { createAccountDeviceIdentityStore } = await import(
-      './accountDeviceIdentityStore'
+      '@/core/sync/adapters/accountDeviceIdentityStore'
     );
     const { ACCOUNT_IDENTITY_SCOPE, accountDeviceIdentityId } = await import(
-      './accountDeviceIdentity.types'
+      '@/core/sync/adapters/accountDeviceIdentity.types'
     );
     const { deviceIdFor, generateDeviceIdentity, publicJwkOf } = await import(
       'writer-sync/crypto'

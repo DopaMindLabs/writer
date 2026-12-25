@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
-import { useDefaultSyncCapability } from '@/lib/writerSyncIntegration/syncCoordinatorContext';
+import { usePeerCatchUp } from '@/core/sync/coordination/peerCatchUpContext';
+import { useDefaultSyncCapability } from '@/core/sync/coordination/syncCoordinatorContext';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useUI } from '@/core/state/ui';

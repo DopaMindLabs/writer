@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { StatusBadge } from '@dopamindlabs/writer-ui/StatusBadge';
-import type { DeviceLinkState } from '@/lib/writerSyncIntegration/peerLinkStatus';
+import type { DeviceLinkState } from '@/core/sync/adapters/peerLinkStatus';
 
 /**
  * Whether this device is connected to that one, right now.

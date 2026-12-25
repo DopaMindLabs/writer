@@ -23,12 +23,12 @@ import {
   type DeviceIdentityKeys,
 } from 'writer-sync/crypto';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';
-import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
 import {
   ACCOUNT_IDENTITY_SCOPE,
   accountDeviceIdentityId,
-} from '@/lib/writerSyncIntegration/accountDeviceIdentity.types';
-import { createAccountDeviceIdentityStore } from '@/lib/writerSyncIntegration/accountDeviceIdentityStore';
+} from '@/core/sync/adapters/accountDeviceIdentity.types';
+import { createAccountDeviceIdentityStore } from '@/core/sync/adapters/accountDeviceIdentityStore';
 import { createWriterFrameVerifier } from './writerFrameVerifier';
 
 const PEER = asDeviceId('device-peer');

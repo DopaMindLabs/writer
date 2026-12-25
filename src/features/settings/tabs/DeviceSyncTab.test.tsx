@@ -8,7 +8,7 @@ import {
   type TrustedDeviceRecord,
 } from 'writer-sync/core';
 import { db } from '@/core/database/db';
-import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
 import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 import { DeviceSyncTab } from './DeviceSyncTab';
 

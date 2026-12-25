@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { peerLinkStatus } from '@/lib/writerSyncIntegration/peerLinkStatus';
+import { peerLinkStatus } from '@/core/sync/adapters/peerLinkStatus';
 
 /**
  * Whether a lost link still has a notice for the writer to see.

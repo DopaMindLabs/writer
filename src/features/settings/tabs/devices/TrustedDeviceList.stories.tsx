@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { TrustedDeviceEntry } from '@/lib/writerSyncIntegration/useTrustedDevices';
+import type { TrustedDeviceEntry } from '@/core/sync/adapters/useTrustedDevices';
 import { TrustedDeviceList } from './TrustedDeviceList';
 
 const device = (overrides: Partial<TrustedDeviceEntry> = {}): TrustedDeviceEntry => ({

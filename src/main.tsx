@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '@/app/i18n';
 import { registerPwa } from '@/core/pwa/registerPwa';
 import { App } from '@/app/App';
-import { installPeerLinkSeam } from '@/lib/writerSyncIntegration/peerLinkSeam';
+import { installPeerLinkSeam } from '@/core/sync/adapters/peerLinkSeam';
 import '@/app/fonts';
 import '@/app/styles/index.css';
 import 'driver.js/dist/driver.css';

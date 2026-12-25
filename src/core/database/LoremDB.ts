@@ -32,7 +32,7 @@ import type {
   SyncTombstone,
 } from 'writer-sync/operations';
 import type { SyncProviderBinding, TrustedDeviceRecord } from 'writer-sync/core';
-import type { AccountDeviceIdentity } from '@/lib/writerSyncIntegration/accountDeviceIdentity.types';
+import type { AccountDeviceIdentity } from '@/core/sync/adapters/accountDeviceIdentity.types';
 import type { ScopeRebindingReceipt } from '@/core/sync/materialisation/scopeRebinding.types';
 import { CLOUD_STORES, STORES } from './stores';
 

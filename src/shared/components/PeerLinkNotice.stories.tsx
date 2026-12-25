@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { asDeviceId } from 'writer-sync/core';
-import { peerLinkStatus } from '@/lib/writerSyncIntegration/peerLinkStatus';
+import { peerLinkStatus } from '@/core/sync/adapters/peerLinkStatus';
 import { PeerLinkNotice } from './PeerLinkNotice';
 
 const PEER = asDeviceId('peer-1');

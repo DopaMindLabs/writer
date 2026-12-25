@@ -8,8 +8,8 @@ import {
   type DeviceId,
 } from 'writer-sync/core';
 import type { EncryptedSyncFrame, SyncTombstone } from 'writer-sync/operations';
-import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
-import { removeTrustedDevice } from '@/lib/writerSyncIntegration/removeTrustedDevice';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
+import { removeTrustedDevice } from '@/core/sync/adapters/removeTrustedDevice';
 import { compactJournal } from './compactJournal';
 import { recordPeerAcknowledgement } from './acknowledgeDeletions';
 

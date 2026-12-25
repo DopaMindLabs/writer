@@ -23,7 +23,7 @@ import {
   TRANSFER_CHUNK_BYTES,
   type EncryptedSyncFrame,
 } from 'writer-sync/operations';
-import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
 import { prepareFramePayload } from './attachmentFramePayload';
 import { sweepUnappliedFrames } from './frameIngestion';
 import {

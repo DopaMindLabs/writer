@@ -16,7 +16,7 @@ import {
 import { updateDocBody } from '@/features/documents/repositories/docRepository';
 import { sampleDoc, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { createWriterSyncCoordinator } from './createWriterSyncCoordinator';
-import * as livePeerSync from './livePeerSync';
+import * as livePeerSync from '@/core/sync/adapters/livePeerSync';
 import { startWriterSync } from './startWriterSync';
 import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 

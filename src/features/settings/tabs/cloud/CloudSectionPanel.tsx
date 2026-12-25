@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { useCloudObservable } from '@/lib/cloud/cloudObservable';
 import { cloudUserInteraction, cloudCurrentUser } from '@/lib/cloud/cloudClient';
-import { useSyncStatus } from '@/lib/writerSyncIntegration/useSyncStatus';
-import { useEscrowPresence } from '@/lib/writerSyncIntegration/useEscrowPresence';
+import { useSyncStatus } from '@/core/sync/adapters/useSyncStatus';
+import { useEscrowPresence } from '@/core/sync/adapters/useEscrowPresence';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { useKeyMismatch } from '@/hooks/useKeyMismatch';
 import { useCloudPanelState } from './useCloudPanelState';

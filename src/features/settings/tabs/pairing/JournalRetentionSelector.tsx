@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { ChipGroup, type ChipGroupOption } from '@dopamindlabs/writer-ui/ChipGroup';
-import { RETENTION_OPTIONS } from '@/lib/writerSyncIntegration/journalRetentionPreference';
+import { RETENTION_OPTIONS } from '@/core/sync/adapters/journalRetentionPreference';
 
 export interface JournalRetentionSelectorProps {
   /** The current window in days. */

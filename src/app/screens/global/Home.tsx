@@ -5,7 +5,7 @@ import { BlockQuote } from '@dopamindlabs/writer-ui/block-quote';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { TypographyH1, TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { PageNav } from '@/app/navigation/PageNav';
-import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
+import { usePeerCatchUp } from '@/core/sync/coordination/peerCatchUpContext';
 import { HomeDeviceSyncLink } from '@/app/navigation/HomeDeviceSyncLink';
 import { ReleaseNoticeBanner } from '@/shared/components/ReleaseNoticeBanner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';

@@ -4,13 +4,13 @@ import { publicJwkOf } from 'writer-sync/crypto';
 import {
   ACCOUNT_IDENTITY_SCOPE,
   accountDeviceIdentityId,
-} from '@/lib/writerSyncIntegration/accountDeviceIdentity.types';
+} from '@/core/sync/adapters/accountDeviceIdentity.types';
 import {
   AccountIdentityConflictError,
   createAccountDeviceIdentityStore,
   hasAccountIdentityTable,
   type AccountDeviceIdentityStore,
-} from '@/lib/writerSyncIntegration/accountDeviceIdentityStore';
+} from '@/core/sync/adapters/accountDeviceIdentityStore';
 import { deviceIdentityStore } from './crypto/deviceIdentityStore';
 import { deviceKeyProvider } from './crypto/keyStore';
 import { fingerprintsEqual, ESCROW_ID } from './crypto/keys';

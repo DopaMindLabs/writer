@@ -7,7 +7,7 @@ import { EscrowMissingError } from '@/lib/cloud/crypto/errors';
 import { createSyncCoordinator } from 'writer-sync/core';
 import type { SyncProvider } from 'writer-sync/core';
 import { KeyEscrowPresence } from 'writer-sync/core';
-import { WriterSyncProvider } from '@/lib/writerSyncIntegration/WriterSyncProvider';
+import { WriterSyncProvider } from '@/app/providers/WriterSyncProvider';
 import { PassphraseUnlockDialog } from './PassphraseUnlockDialog';
 
 const noop = () => {};

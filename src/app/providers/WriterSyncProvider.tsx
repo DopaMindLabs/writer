@@ -1,10 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import type { SyncCoordinator } from 'writer-sync/core';
 import { db } from '@/core/database/db';
-import { SyncCoordinatorContext } from './syncCoordinatorContext';
-import { createPeerCatchUp, type PeerCatchUp } from './peerCatchUp';
-import { P2P_PROVIDER_ID } from './writerSyncConfiguration';
-import { PeerCatchUpContext } from './peerCatchUpContext';
+import { SyncCoordinatorContext } from '@/core/sync/coordination/syncCoordinatorContext';
+import { createPeerCatchUp, type PeerCatchUp } from '@/core/sync/coordination/peerCatchUp';
+import { P2P_PROVIDER_ID } from '@/core/sync/coordination/writerSyncConfiguration';
+import { PeerCatchUpContext } from '@/core/sync/coordination/peerCatchUpContext';
 
 export interface WriterSyncProviderProps {
   /** The coordinator boot started, so UI and boot share one set of providers. */

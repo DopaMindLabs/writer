@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from '@/shared/testing/test-utils';
-import type { TrustedDeviceEntry } from '@/lib/writerSyncIntegration/useTrustedDevices';
+import type { TrustedDeviceEntry } from '@/core/sync/adapters/useTrustedDevices';
 import { TrustedDeviceRowActions } from './TrustedDeviceRowActions';
 
 const device = (overrides: Partial<TrustedDeviceEntry> = {}): TrustedDeviceEntry => ({

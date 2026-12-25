@@ -3,7 +3,7 @@ import {
   encodePairingPayload,
   type PairingSession,
 } from 'writer-sync/pairing';
-import type { PairingSignaller } from '@/lib/writerSyncIntegration/createPairingSignaller';
+import type { PairingSignaller } from '@/core/sync/adapters/createPairingSignaller';
 import { failureActionFor, type PairingExchangeAction } from './pairingExchangeReducer';
 
 /**

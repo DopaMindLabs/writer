@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from '@/shared/testing/test-utils';
-import type { DeviceLinkState } from '@/lib/writerSyncIntegration/peerLinkStatus';
-import type { TrustedDeviceEntry } from '@/lib/writerSyncIntegration/useTrustedDevices';
+import type { DeviceLinkState } from '@/core/sync/adapters/peerLinkStatus';
+import type { TrustedDeviceEntry } from '@/core/sync/adapters/useTrustedDevices';
 import { TrustedDeviceRow } from './TrustedDeviceRow';
 
 /**

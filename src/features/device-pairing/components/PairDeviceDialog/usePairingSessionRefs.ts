@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import type { PairingSession } from 'writer-sync/pairing';
-import type { PairingSignaller } from '@/lib/writerSyncIntegration/createPairingSignaller';
+import type { PairingSignaller } from '@/core/sync/adapters/createPairingSignaller';
 
 /**
  * What this dialog currently has open, and when it stops being its to close.

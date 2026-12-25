@@ -1,7 +1,7 @@
 import { act } from '@testing-library/react';
 import { asDeviceId } from 'writer-sync/core';
 import { renderHook } from '@/shared/testing/test-utils';
-import { peerLinkStatus } from '@/lib/writerSyncIntegration/peerLinkStatus';
+import { peerLinkStatus } from '@/core/sync/adapters/peerLinkStatus';
 import { usePeerLinkStates } from './usePeerLinkStates';
 
 const PEER = asDeviceId('peer-1');

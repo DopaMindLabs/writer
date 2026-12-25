@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { NoticeDock } from '@dopamindlabs/writer-ui/NoticeDock';
-import { dismissPeerLinkNotice, usePeerLinkDropped } from '@/hooks/usePeerLinkDropped';
+import { dismissPeerLinkNotice, usePeerLinkDropped } from '@/core/sync/hooks/usePeerLinkDropped';
 import { routes } from '@/app/routes/routes';
 
 /**

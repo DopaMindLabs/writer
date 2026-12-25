@@ -14,7 +14,7 @@ import {
   type TrustedDeviceRecord,
 } from 'writer-sync/core';
 import { db } from '@/core/database/db';
-import { setJournalRetentionDays } from '@/lib/writerSyncIntegration/journalRetentionPreference';
+import { setJournalRetentionDays } from '@/core/sync/adapters/journalRetentionPreference';
 import * as release from './releaseDeletions';
 import { compactJournal } from './compactJournal';
 

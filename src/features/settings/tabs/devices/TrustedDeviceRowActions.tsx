@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Button } from '@dopamindlabs/writer-ui/Button';
-import type { DeviceLinkState } from '@/lib/writerSyncIntegration/peerLinkStatus';
-import type { TrustedDeviceEntry } from '@/lib/writerSyncIntegration/useTrustedDevices';
+import type { DeviceLinkState } from '@/core/sync/adapters/peerLinkStatus';
+import type { TrustedDeviceEntry } from '@/core/sync/adapters/useTrustedDevices';
 
 /**
  * What a row lets you do about one device: bring a dropped link back, or stop

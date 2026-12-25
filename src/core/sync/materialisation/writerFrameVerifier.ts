@@ -7,11 +7,11 @@ import { isTrustedForSession, type DeviceId } from 'writer-sync/core';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';
 import type { LoremDB } from '@/core/database/LoremDB';
 import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
-import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
 import {
   createAccountDeviceIdentityStore,
   hasAccountIdentityTable,
-} from '@/lib/writerSyncIntegration/accountDeviceIdentityStore';
+} from '@/core/sync/adapters/accountDeviceIdentityStore';
 
 /**
  * Whether this device will accept an operation as authentically authored.

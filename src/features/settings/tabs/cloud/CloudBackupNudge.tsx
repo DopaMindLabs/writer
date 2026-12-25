@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCloudObservable } from '@/lib/cloud/cloudObservable';
 import { cloudCurrentUser } from '@/lib/cloud/cloudClient';
-import { useHasLocalSyncedData } from '@/hooks/useHasLocalSyncedData';
+import { useHasLocalSyncedData } from '@/core/sync/hooks/useHasLocalSyncedData';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 
 export interface CloudBackupNudgeProps {

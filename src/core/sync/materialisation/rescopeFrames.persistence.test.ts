@@ -16,8 +16,8 @@ import {
   buildChunkManifest, CATCH_UP_PROTOCOL_VERSION, compareOperations, MAX_ATTACHMENT_BYTES,
   TRANSFER_CHUNK_BYTES, verifyFrame, type CatchUpMessage, type EncryptedSyncFrame,
 } from 'writer-sync/operations';
-import { createAttachmentChunkStore } from '@/lib/writerSyncIntegration/attachmentChunkStore';
-import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
+import { createAttachmentChunkStore } from '@/core/sync/adapters/attachmentChunkStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
 import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 import * as payloads from './attachmentFramePayload';
 import * as admission from './frameAdmission';

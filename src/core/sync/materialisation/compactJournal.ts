@@ -6,9 +6,9 @@ import {
 } from 'writer-sync/operations';
 import { TrustedDeviceStatus, type OperationId } from 'writer-sync/core';
 import type { LoremDB } from '@/core/database/LoremDB';
-import { hasAccountIdentityTable } from '@/lib/writerSyncIntegration/accountDeviceIdentityStore';
+import { hasAccountIdentityTable } from '@/core/sync/adapters/accountDeviceIdentityStore';
 import { compactCloudHistory } from './compactCloudHistory';
-import { getJournalRetentionDaysFor } from '@/lib/writerSyncIntegration/journalRetentionPreference';
+import { getJournalRetentionDaysFor } from '@/core/sync/adapters/journalRetentionPreference';
 import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 import { readableFrames } from './frameAdmission';
 import { owedWithdrawals } from './owedWithdrawals';

@@ -22,7 +22,7 @@ import {
   verifyFrameSignature,
 } from 'writer-sync/crypto';
 import { compareOperations, verifyFrame } from 'writer-sync/operations';
-import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
 import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 import { createWriterFrameVerifier } from './writerFrameVerifier';
 import type { JournalIdentity } from './operationJournalMiddleware';

@@ -10,8 +10,8 @@ import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
 import {
   ACCOUNT_IDENTITY_SCOPE,
   accountDeviceIdentityId,
-} from '@/lib/writerSyncIntegration/accountDeviceIdentity.types';
-import { createAccountDeviceIdentityStore } from '@/lib/writerSyncIntegration/accountDeviceIdentityStore';
+} from '@/core/sync/adapters/accountDeviceIdentity.types';
+import { createAccountDeviceIdentityStore } from '@/core/sync/adapters/accountDeviceIdentityStore';
 import {
   NoteKind,
   NoteState,
@@ -34,8 +34,8 @@ import {
 } from 'writer-sync/crypto';
 import { TRANSFER_CHUNK_BYTES, type EncryptedSyncFrame } from 'writer-sync/operations';
 import type { Doc } from '@/core/database/schema';
-import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
-import { removeTrustedDevice } from '@/lib/writerSyncIntegration/removeTrustedDevice';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
+import { removeTrustedDevice } from '@/core/sync/adapters/removeTrustedDevice';
 import * as frameAdmission from './frameAdmission';
 import { prepareFramePayload } from './attachmentFramePayload';
 import {

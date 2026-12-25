@@ -11,7 +11,7 @@ vi.mock('@/core/sync/materialisation/compactJournal', () => ({
   compactJournal: vi.fn(() => Promise.resolve()),
 }));
 
-vi.mock('./hydrateDeviceKeys', () => ({
+vi.mock('@/core/sync/adapters/hydrateDeviceKeys', () => ({
   hydrateDeviceKeys: vi.fn(() => Promise.resolve()),
 }));
 
@@ -27,7 +27,7 @@ vi.mock('@/lib/cloud/cloudClient', () => ({
 }));
 
 import { startCloudSession } from '@/lib/cloud/cloudClient';
-import { hydrateDeviceKeys } from './hydrateDeviceKeys';
+import { hydrateDeviceKeys } from '@/core/sync/adapters/hydrateDeviceKeys';
 
 const durableSyncProvider = (id: string, start: () => Promise<() => void>): SyncProvider => ({
   id,

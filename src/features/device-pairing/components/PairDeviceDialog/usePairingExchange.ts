@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useReducer } from 'react';
 import { PairingError, PairingState, type PairingSession } from 'writer-sync/pairing';
-import { usePeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUpContext';
-import type { PeerCatchUp } from '@/lib/writerSyncIntegration/peerCatchUp';
+import { usePeerCatchUp } from '@/core/sync/coordination/peerCatchUpContext';
+import type { PeerCatchUp } from '@/core/sync/coordination/peerCatchUp';
 import {
   createPairingSignaller,
   type PairingSignaller,
   type PairingSignallerOptions,
-} from '@/lib/writerSyncIntegration/createPairingSignaller';
+} from '@/core/sync/adapters/createPairingSignaller';
 import { startPairingExchange } from './startPairingExchange';
 import { takeScannedPayload } from './takeScannedPayload';
 import { usePairingSessionRefs } from './usePairingSessionRefs';

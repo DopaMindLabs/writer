@@ -5,8 +5,8 @@ import {
   formatJoinedAt,
   formatLastSeen,
 } from '@/features/settings/tabs/cloud/deviceTimestamps';
-import type { DeviceLinkState } from '@/lib/writerSyncIntegration/peerLinkStatus';
-import type { TrustedDeviceEntry } from '@/lib/writerSyncIntegration/useTrustedDevices';
+import type { DeviceLinkState } from '@/core/sync/adapters/peerLinkStatus';
+import type { TrustedDeviceEntry } from '@/core/sync/adapters/useTrustedDevices';
 import { TrustedDeviceLinkBadge } from './TrustedDeviceLinkBadge';
 import { TrustedDeviceRowActions } from './TrustedDeviceRowActions';
 

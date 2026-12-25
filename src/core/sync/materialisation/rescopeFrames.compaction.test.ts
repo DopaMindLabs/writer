@@ -10,8 +10,8 @@ import {
   type DeviceIdentityKeys, type ScopeKeyResolver, type SyncKeyRing,
 } from 'writer-sync/crypto';
 import { compactableOperationIds, type EncryptedSyncFrame } from 'writer-sync/operations';
-import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
-import { removeTrustedDevice } from '@/lib/writerSyncIntegration/removeTrustedDevice';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
+import { removeTrustedDevice } from '@/core/sync/adapters/removeTrustedDevice';
 import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 import { compactJournal } from './compactJournal';
 import { makePutFrame, makeDeleteFrame } from './writerOperationFactory';

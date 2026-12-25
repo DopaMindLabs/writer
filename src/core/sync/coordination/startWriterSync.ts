@@ -4,11 +4,11 @@ import { appLogger } from '@/core/logging/appLogger';
 import { createWriterSyncCoordinator } from './createWriterSyncCoordinator';
 import { P2P_PROVIDER_ID } from './writerSyncConfiguration';
 import { startFrameIngestion } from '@/core/sync/materialisation/frameIngestion';
-import { startLivePeerSync } from './livePeerSync';
+import { startLivePeerSync } from '@/core/sync/adapters/livePeerSync';
 import { writerJournalIdentity } from '@/core/sync/materialisation/writerJournalDeps';
 import { compactJournal } from '@/core/sync/materialisation/compactJournal';
 import { restoreWriterClock } from '@/core/sync/metadata/writerLogicalClock';
-import { hydrateDeviceKeys } from './hydrateDeviceKeys';
+import { hydrateDeviceKeys } from '@/core/sync/adapters/hydrateDeviceKeys';
 
 /**
  * Start durable, session-level sync for every provider that offers it, and return

@@ -27,10 +27,10 @@ import {
   type RootHandoverOutcome,
   type SecretHandoverSession,
   type RunningRootSecretHandover,
-} from './rootSecretHandover';
-import { createTrustedDeviceStore } from './trustedDeviceStore';
-import { peerSessions } from './peerSessionRegistry';
-import { getJournalRetentionDaysFor } from './journalRetentionPreference';
+} from '@/core/sync/adapters/rootSecretHandover';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
+import { peerSessions } from '@/core/sync/adapters/peerSessionRegistry';
+import { getJournalRetentionDaysFor } from '@/core/sync/adapters/journalRetentionPreference';
 import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 import { recordPeerAcknowledgement } from '@/core/sync/materialisation/acknowledgeDeletions';
 import { createWriterOperationStore } from '@/core/sync/materialisation/writerOperationStore';
@@ -38,7 +38,7 @@ import { seenOperations } from '@/core/sync/materialisation/seenOperations';
 import { createWriterFullState } from '@/core/sync/materialisation/writerFullState';
 import { writerJournalDeps } from '@/core/sync/materialisation/writerJournalDeps';
 import { sweepUnappliedFrames } from '@/core/sync/materialisation/frameIngestion';
-import { createAttachmentChunkStore } from './attachmentChunkStore';
+import { createAttachmentChunkStore } from '@/core/sync/adapters/attachmentChunkStore';
 
 /**
  * Connects a paired peer session to Writer's app-lifetime sync process.

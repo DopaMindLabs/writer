@@ -5,7 +5,7 @@ import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { createSyncCoordinator } from 'writer-sync/core';
 import type { SyncProvider } from 'writer-sync/core';
 import { KeyEscrowPresence } from 'writer-sync/core';
-import { WriterSyncProvider } from '@/lib/writerSyncIntegration/WriterSyncProvider';
+import { WriterSyncProvider } from '@/app/providers/WriterSyncProvider';
 import { PassphraseSetupDialog } from './PassphraseSetupDialog';
 
 const noop = () => {};

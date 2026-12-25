@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { useLocation } from 'react-router-dom';
 import { asDeviceId } from 'writer-sync/core';
 import { renderWithProviders } from '@/shared/testing/test-utils';
-import { peerLinkStatus } from '@/lib/writerSyncIntegration/peerLinkStatus';
+import { peerLinkStatus } from '@/core/sync/adapters/peerLinkStatus';
 import { PeerLinkNotice } from './PeerLinkNotice';
 
 const PEER = asDeviceId('peer-1');

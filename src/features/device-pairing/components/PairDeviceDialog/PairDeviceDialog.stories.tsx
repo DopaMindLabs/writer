@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { asDeviceId } from 'writer-sync/core';
 import type { PairingOffer } from 'writer-sync/pairing';
-import type { PairingSignaller } from '@/lib/writerSyncIntegration/createPairingSignaller';
+import type { PairingSignaller } from '@/core/sync/adapters/createPairingSignaller';
 import { PairDeviceDialog } from './PairDeviceDialog';
 
 const SESSION = 'c2Vzc2lvbi1pZC0xMjM0';

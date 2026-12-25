@@ -8,7 +8,7 @@ import {
 import type {
   PairingSignaller,
   PairingSignallerOptions,
-} from '@/lib/writerSyncIntegration/createPairingSignaller';
+} from '@/core/sync/adapters/createPairingSignaller';
 import { failureActionFor, type PairingExchangeAction } from './pairingExchangeReducer';
 
 /**

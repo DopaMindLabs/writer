@@ -9,7 +9,7 @@ import {
   useDefaultInterval,
   useSpaceInterval,
   useSyncHistory,
-} from '@/hooks/useSync';
+} from '@/core/sync/hooks/useSync';
 import { useFolderSyncActions } from '@/core/sync/folder-sync/useFolderSyncActions';
 import { setSpaceIntervalMin } from '@/core/sync/folder-sync/folderSync';
 import { IntervalSelector } from '@/features/settings/components/sync/IntervalSelector';

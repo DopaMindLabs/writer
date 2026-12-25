@@ -2,7 +2,7 @@ import type { PairingSession } from 'writer-sync/pairing';
 import type {
   PairingSignaller,
   PairingSignallerOptions,
-} from '@/lib/writerSyncIntegration/createPairingSignaller';
+} from '@/core/sync/adapters/createPairingSignaller';
 import { acceptPairingAnswer } from './acceptPairingAnswer';
 import { answerPairingOffer } from './answerPairingOffer';
 import { decideScannedPayload } from './decideScannedPayload';

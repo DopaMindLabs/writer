@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import {
   peerLinkStatus,
   type DeviceLinkStates,
-} from '@/lib/writerSyncIntegration/peerLinkStatus';
+} from '@/core/sync/adapters/peerLinkStatus';
 
 /**
  * Which paired devices this page is connected to, re-rendering the caller on

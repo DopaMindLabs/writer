@@ -1,6 +1,6 @@
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import userEvent from '@testing-library/user-event';
-import type { TrustedDeviceEntry } from '@/lib/writerSyncIntegration/useTrustedDevices';
+import type { TrustedDeviceEntry } from '@/core/sync/adapters/useTrustedDevices';
 import { TrustedDeviceList } from './TrustedDeviceList';
 
 const device = (overrides: Partial<TrustedDeviceEntry> = {}): TrustedDeviceEntry => ({

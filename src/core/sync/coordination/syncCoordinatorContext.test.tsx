@@ -7,7 +7,7 @@ import type {
   SyncProvider,
 } from 'writer-sync/core';
 import { KeyEscrowPresence } from 'writer-sync/core';
-import { WriterSyncProvider } from './WriterSyncProvider';
+import { WriterSyncProvider } from '@/app/providers/WriterSyncProvider';
 import {
   useDefaultSyncCapability,
   useSyncCapabilities,

@@ -4,7 +4,7 @@ import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
 import type { OperationId } from 'writer-sync/core';
 import { canonicalJson, verifyFrameSignature } from 'writer-sync/crypto';
 import { compareOperations, type EncryptedSyncFrame } from 'writer-sync/operations';
-import { createAccountDeviceIdentityStore } from '@/lib/writerSyncIntegration/accountDeviceIdentityStore';
+import { createAccountDeviceIdentityStore } from '@/core/sync/adapters/accountDeviceIdentityStore';
 import { admittedFrame, readableFrames, recordsFrame } from './frameAdmission';
 import { openJournalledPut } from './journalledRow';
 import type { FrameVerifier } from './writerFrameVerifier';

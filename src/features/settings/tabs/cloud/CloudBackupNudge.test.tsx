@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import { useHasLocalSyncedData } from '@/hooks/useHasLocalSyncedData';
+import { useHasLocalSyncedData } from '@/core/sync/hooks/useHasLocalSyncedData';
 import { CloudBackupNudge } from './CloudBackupNudge';
 
-vi.mock('@/hooks/useHasLocalSyncedData', () => ({
+vi.mock('@/core/sync/hooks/useHasLocalSyncedData', () => ({
   useHasLocalSyncedData: vi.fn(() => true),
 }));
 

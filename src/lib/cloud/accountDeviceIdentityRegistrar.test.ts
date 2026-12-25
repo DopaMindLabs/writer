@@ -14,8 +14,8 @@ import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
 import { keyMismatchState } from '@/lib/cloud/crypto/keyMismatch';
 import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
 import { CIPHER_FIELD } from '@/lib/cloud/crypto/tableRules';
-import { accountDeviceIdentityId } from '@/lib/writerSyncIntegration/accountDeviceIdentity.types';
-import * as accountDeviceIdentityStore from '@/lib/writerSyncIntegration/accountDeviceIdentityStore';
+import { accountDeviceIdentityId } from '@/core/sync/adapters/accountDeviceIdentity.types';
+import * as accountDeviceIdentityStore from '@/core/sync/adapters/accountDeviceIdentityStore';
 import {
   registerAccountIdentity,
   startAccountIdentityRegistrar,

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Route, Routes } from 'react-router-dom';
 import { createSyncCoordinator } from 'writer-sync/core';
-import { WriterSyncProvider } from '@/lib/writerSyncIntegration/WriterSyncProvider';
+import { WriterSyncProvider } from '@/app/providers/WriterSyncProvider';
 import { SettingsScreen } from '@/app/screens/global/Settings';
 import { RootLayout } from './RootLayout';
 
