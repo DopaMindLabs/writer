@@ -19,7 +19,7 @@ exports[`TypographyH1 > snapshot > should match the snapshot across all variants
       Section
     </h1>
     <h1
-      class="font-serif tracking-tight text-ink text-[22px] font-medium"
+      class="font-serif tracking-tight text-ink text-[22px] font-normal"
     >
       Compact
     </h1>

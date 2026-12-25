@@ -19,7 +19,7 @@ export const CitationRowMainCells = ({
     <>
       {!isCompact && (
         <span
-          className="hidden truncate font-mono text-[11px] text-ink md:inline"
+          className="hidden truncate font-mono text-[12px] text-ink md:inline"
           data-testid={`${rowTestId}-tag`}
         >
           {c.key}
@@ -41,7 +41,7 @@ export const CitationRowMainCells = ({
         {displayTitle}
       </span>
       <span
-        className="hidden font-mono text-[11px] text-ink-3 md:inline"
+        className="hidden font-sans text-[12px] text-ink-3 md:inline"
         data-testid={`${rowTestId}-year`}
       >
         {c.year > 0 ? c.year : '—'}

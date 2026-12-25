@@ -19,7 +19,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function addBibtex(page: Page, bibtex: string): Promise<void> {
-  await page.getByRole('button', { name: '+ add' }).click();
+  await page.getByRole('button', { name: '+ Add' }).click();
   await page.getByPlaceholder(/@article\{/).fill(bibtex);
   await page.getByRole('button', { name: /add citation/i }).click();
   await expect(page.getByRole('status')).toContainText(/Imported \d+ citation/i);
@@ -51,7 +51,7 @@ test('expand a citation, edit it via Cmd+Enter, and reject duplicate tags', asyn
   await editor.getByLabel('Tag').fill('paneSmith2021v2');
   await editor.getByLabel('Year').fill('2025');
   await editor.getByLabel('Type').selectOption('book');
-  await editor.getByRole('button', { name: /^save$/ }).click();
+  await editor.getByRole('button', { name: /^Save$/ }).click();
 
   await expect(page.getByRole('status')).toContainText(/Updated 1 citation/i);
   await expect(page.getByText('paneSmith2021v2').first()).toBeVisible();
@@ -109,7 +109,7 @@ test('bulk-selects citations, sets type, and bulk-deletes via confirm dialog', a
   );
 
   page.once('dialog', (d) => void d.accept());
-  await bulkBar.getByRole('button', { name: /^delete$/ }).click();
+  await bulkBar.getByRole('button', { name: /^Delete$/ }).click();
   await expect(page.getByRole('status')).toContainText(/Deleted 2 citations/i);
   await expect(page.getByText(/no citations yet/i)).toBeVisible();
   await expect(bulkBar).toHaveCount(0);
@@ -124,7 +124,7 @@ test('bulk-bar clear button deselects without deleting', async ({ page }) => {
 
   const bulkBar = page.getByRole('region', { name: /Bulk actions/i });
   await expect(bulkBar).toBeVisible();
-  await bulkBar.getByRole('button', { name: /^clear$/ }).click();
+  await bulkBar.getByRole('button', { name: /^Clear$/ }).click();
 
   await expect(bulkBar).toHaveCount(0);
   await expect(page.getByText('paneSmith2021').first()).toBeVisible();
@@ -134,7 +134,7 @@ test('manual add accepts a plain title (non-BibTeX) and creates a misc citation'
   const spaceId = await getFirstSpaceIdFromHome(page);
   await page.goto(`/#/s/${spaceId}/citations`);
 
-  await page.getByRole('button', { name: '+ add' }).click();
+  await page.getByRole('button', { name: '+ Add' }).click();
   await page.getByPlaceholder(/@article\{/).fill('A free-form citation title');
   await page.getByRole('button', { name: /add citation/i }).click();
 

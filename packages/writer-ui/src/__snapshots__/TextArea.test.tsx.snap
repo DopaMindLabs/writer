@@ -4,13 +4,13 @@ exports[`TextArea > snapshot > should match the snapshot across all variants 1`]
 <div>
   <div>
     <textarea
-      class="block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed resize-y border px-3 py-2 border-rule focus:border-ink"
+      class="block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink-2 outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed resize-y border px-3 py-2 border-rule focus:border-ink"
       data-testid="ta-snap-rest"
       placeholder="rest"
       rows="4"
     />
     <textarea
-      class="block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed resize-y border px-3 py-2 border-rule focus:border-ink"
+      class="block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink-2 outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed resize-y border px-3 py-2 border-rule focus:border-ink"
       data-testid="ta-snap-filled"
       rows="4"
     >
@@ -24,14 +24,14 @@ exports[`TextArea > snapshot > should match the snapshot across all variants 1`]
     />
     <textarea
       aria-invalid="true"
-      class="block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed resize-y border px-3 py-2 border-ink"
+      class="block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink-2 outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed resize-y border px-3 py-2 border-danger-base"
       data-testid="ta-snap-error"
       rows="4"
     >
       bad
     </textarea>
     <textarea
-      class="block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed border-0 p-0"
+      class="block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink-2 outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed border-0 p-0"
       data-testid="ta-snap-bare"
       rows="4"
     >

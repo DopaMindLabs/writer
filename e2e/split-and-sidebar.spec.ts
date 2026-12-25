@@ -17,7 +17,7 @@ test('split view renders both panes, divider responds to keyboard, and right pan
   await page.getByRole('link', { name: /^Abstract/ }).click();
   await page.waitForURL(new RegExp(`/s/${spaceId}/d/`));
 
-  await page.getByRole('link', { name: 'split', exact: true }).click();
+  await page.getByRole('link', { name: 'Split', exact: true }).click();
   await page.waitForURL(/\/split/);
 
   await page.waitForURL(/with=dump/);
@@ -149,7 +149,7 @@ const openSplitUrl = async (page: import('@playwright/test').Page) => {
   const spaceId = await getFirstSpaceIdFromHome(page);
   await page.goto(`/#/s/${spaceId}`);
   await page.getByRole('link', { name: /^Abstract/ }).click();
-  await page.getByRole('link', { name: 'split', exact: true }).click();
+  await page.getByRole('link', { name: 'Split', exact: true }).click();
   await page.waitForURL(/with=dump/);
   return page.url();
 };

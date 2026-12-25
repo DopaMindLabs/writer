@@ -715,7 +715,7 @@
       "used": "已用"
     },
     "style": "样式 — Chicago（作者-日期）",
-    "exportBib": "导出为 .BIB",
+    "exportBib": "导出为 .bib",
     "summary": "已显示 {{filtered}} 条 · 本页 {{shown}} 条",
     "prevPage": "上一页",
     "nextPage": "下一页",

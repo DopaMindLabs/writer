@@ -44,7 +44,7 @@ export const PdfInfoPanelContent = ({
     <div data-testid="pdf-info-panel">
       {rows.map((row) => (
         <div key={row.label} className="flex h-8 items-center gap-3 px-5">
-          <Eyebrow size={9} className="w-[88px] shrink-0">
+          <Eyebrow className="w-[88px] shrink-0">
             {row.label}
           </Eyebrow>
           <TypographyP
@@ -58,7 +58,7 @@ export const PdfInfoPanelContent = ({
       ))}
       <div className="mx-5 my-2 h-px bg-rule" />
       <div className="flex h-8 items-center gap-3 px-5">
-        <Eyebrow size={9} className="w-[88px] shrink-0">
+        <Eyebrow className="w-[88px] shrink-0">
           {t('pdfReader.rows.highlights')}
         </Eyebrow>
         <TypographyP

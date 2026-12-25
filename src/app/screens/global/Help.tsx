@@ -3,6 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { NavShell } from '@/app/layouts/NavShell';
 import type { NavTabDef, NavTabGroup } from '@dopamindlabs/writer-ui/NavTabs';
 import { Card } from '@dopamindlabs/writer-ui/card';
+import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ArrowRight } from '@dopamindlabs/writer-ui/icons';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { LanguagePicker } from '@/app/i18n/LanguagePicker';
 import { Link } from '@dopamindlabs/writer-ui/Link';
@@ -71,12 +73,7 @@ const AllFeaturesLink = () => {
           {t('allFeatures.subtitle')}
         </span>
       </span>
-      <span
-        aria-hidden
-        className="shrink-0 font-mono text-[12px] text-ink-3 group-hover:text-ink"
-      >
-        →
-      </span>
+      <Icon icon={ArrowRight} className="shrink-0 text-ink-3 group-hover:text-ink" />
     </Link>
   );
 };

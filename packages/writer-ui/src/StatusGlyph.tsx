@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cva, type VariantProps } from './variants.js';
 import { cn } from './cn.js';
 import { Icon } from './icon.js';
-import { STATUS_ICON, type StatusKind } from './statusRole.js';
+import { STATUS_ICON, STATUS_ICON_TONE, type StatusKind } from './statusRole.js';
 
 const statusGlyphRecipe = cva('inline-flex items-center gap-1.5', {
   variants: {
@@ -12,12 +12,12 @@ const statusGlyphRecipe = cva('inline-flex items-center gap-1.5', {
       success: 'text-success',
       info: 'text-info',
     },
-    mono: {
-      true: 'font-mono text-[11px] tracking-[0.08em]',
-      false: 'font-sans text-[13px] font-medium',
+    size: {
+      caption: 'font-sans text-[12px]',
+      label: 'font-sans text-[13px] font-medium',
     },
   },
-  defaultVariants: { kind: 'info', mono: true },
+  defaultVariants: { kind: 'info', size: 'caption' },
 });
 
 export interface StatusGlyphProps
@@ -27,13 +27,13 @@ export interface StatusGlyphProps
 }
 
 export const StatusGlyph = forwardRef<HTMLSpanElement, StatusGlyphProps>(
-  ({ kind = 'info', mono, className, children, ...props }, ref) => (
+  ({ kind = 'info', size, className, children, ...props }, ref) => (
     <span
       ref={ref}
-      className={cn(statusGlyphRecipe({ kind, mono }), className)}
+      className={cn(statusGlyphRecipe({ kind, size }), className)}
       {...props}
     >
-      <Icon icon={STATUS_ICON[kind]} size="xs" />
+      <Icon icon={STATUS_ICON[kind]} size="xs" className={STATUS_ICON_TONE[kind]} />
       <span>{children}</span>
     </span>
   ),

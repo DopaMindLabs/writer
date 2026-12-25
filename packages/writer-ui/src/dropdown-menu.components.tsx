@@ -86,7 +86,7 @@ export const DropdownMenuLabel = forwardRef<
   <DropdownMenuPrimitiveLabel
     ref={ref}
     className={cn(
-      eyebrowRecipe({ size: 10, tone: 'ink3' }),
+      eyebrowRecipe(),
       'px-2 py-1',
       className,
     )}

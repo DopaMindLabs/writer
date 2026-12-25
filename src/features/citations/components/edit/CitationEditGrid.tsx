@@ -1,7 +1,7 @@
 import { Label } from '@dopamindlabs/writer-ui/Label';
 import { useTranslation } from 'react-i18next';
 import type { Citation } from '@/core/database/schema';
-import { TYPE_OPTIONS } from '@/features/citations/components/citationTypes';
+import { TYPE_LABELS, TYPE_OPTIONS } from '@/features/citations/components/citationTypes';
 import type { CitationEditFieldsProps } from './citationEdit.types';
 import { EDIT_LABEL_CLS, EDIT_INPUT_CLS } from './editStyles';
 import { EditTextField } from './EditTextField';
@@ -52,7 +52,7 @@ export const CitationEditGrid = ({
         >
           {TYPE_OPTIONS.map((tOpt) => (
             <option key={tOpt} value={tOpt}>
-              {tOpt}
+              {TYPE_LABELS[tOpt]}
             </option>
           ))}
         </select>

@@ -31,7 +31,7 @@ describe('TypographyH1', () => {
     );
     expect(screen.getByText('Compact')).toHaveClass(
       'text-[22px]',
-      'font-medium',
+      'font-normal',
     );
   });
 

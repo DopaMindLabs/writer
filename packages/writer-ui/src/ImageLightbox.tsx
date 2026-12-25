@@ -130,11 +130,11 @@ export const ImageLightbox = ({
   return (
     <DialogPrimitiveRoot open={open} onOpenChange={onOpenChange}>
       <DialogPrimitivePortal>
-        <DialogPrimitiveOverlay className="fixed inset-0 z-50 bg-black/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <DialogPrimitiveOverlay className="fixed inset-0 z-50 bg-scrim data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <DialogPrimitiveContent
           data-testid="image-lightbox"
           className={cn(
-            'fixed left-1/2 top-1/2 z-50 flex max-h-[90vh] max-w-[92vw] -translate-x-1/2 -translate-y-1/2 flex-col border border-rule bg-paper p-2 shadow-xl',
+            'fixed left-1/2 top-1/2 z-50 flex max-h-[90vh] max-w-[92vw] -translate-x-1/2 -translate-y-1/2 flex-col border border-rule bg-paper p-2 shadow-overlay-dialog',
             'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
           )}
         >
@@ -152,7 +152,7 @@ export const ImageLightbox = ({
             <div
               data-testid="image-lightbox-counter"
               aria-live="polite"
-              className="pt-1 text-center font-mono text-[10px] text-ink-4"
+              className="pt-1 text-center font-sans text-[12px] text-ink-3"
             >
               {index + 1} / {count}
             </div>

@@ -14,6 +14,8 @@ import { APP_VERSION_LABEL } from '@/core/config/version';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { useSyncFolder } from '@/core/sync/folder-sync/useSyncFolder';
 import { useAutoTour } from '@/features/onboarding';
+import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ArrowRight } from '@dopamindlabs/writer-ui/icons';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export const HomeScreen = () => {
@@ -58,7 +60,7 @@ export const HomeScreen = () => {
           {isEmpty ? t('home.emptyTagline') : t('home.tagline')}
         </TypographyP>
 
-        <BlockQuote cite={<>&mdash; ARSI &ldquo;HAKITA&rdquo; PATALA</>}>
+        <BlockQuote cite={<>&mdash; Arsi &ldquo;Hakita&rdquo; Patala</>}>
           <p>
             &lsquo;Culture shouldn&rsquo;t exist only for those who can afford
             it&rsquo;
@@ -94,9 +96,7 @@ const HomeActions = ({
           <span className="font-serif text-[18px] text-ink md:text-[22px]">
             {t('home.continueWriting')}
           </span>
-          <span className="font-mono text-[11px] tracking-wider text-ink-3">
-            →
-          </span>
+          <Icon icon={ArrowRight} className="shrink-0 self-center text-ink-3" />
         </Link>
       )}
       <Link
@@ -114,9 +114,7 @@ const HomeActions = ({
         >
           {t('home.startNewSpace')}
         </span>
-        <span className="font-mono text-[11px] tracking-wider text-ink-3">
-          →
-        </span>
+        <Icon icon={ArrowRight} className="shrink-0 self-center text-ink-3" />
       </Link>
     </div>
   );
@@ -131,14 +129,14 @@ const HomeStatus = () => {
           <span
             tabIndex={0}
             data-testid="home-version-chip"
-            className="cursor-help rounded-sm border border-info bg-info-bg px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-info"
+            className="cursor-help border border-info-base bg-info-bg px-1.5 py-0.5 font-sans text-[12px] text-info"
           >
             {APP_VERSION_LABEL}
           </span>
         </TooltipTrigger>
         <TooltipContent side="top" className="max-w-[220px]">
           <div className="font-medium">{t('home.warningTitle')}</div>
-          <div className="mt-0.5 text-[11px] opacity-80">
+          <div className="mt-0.5 text-[12px] opacity-80">
             {t('home.versionLine', { version: APP_VERSION_LABEL })}
           </div>
         </TooltipContent>
@@ -165,10 +163,10 @@ const SyncStatusChip = () => {
           tabIndex={0}
           data-testid="home-sync-chip"
           className={cn(
-            'cursor-help rounded-sm border px-1.5 py-0.5 font-mono text-[10px] tracking-wider',
+            'cursor-help border px-1.5 py-0.5 font-sans text-[12px]',
             enabled
-              ? 'border-success bg-success-bg text-success'
-              : 'border-warning bg-warning-bg text-warning',
+              ? 'border-success-base bg-success-bg text-success'
+              : 'border-warning-base bg-warning-bg text-warning',
           )}
         >
           {enabled ? t('home.syncOnChip') : t('home.syncOffChip')}
@@ -178,7 +176,7 @@ const SyncStatusChip = () => {
         <div className="font-medium">
           {enabled ? t('home.syncOnTitle') : t('home.warningTitle')}
         </div>
-        <div className="mt-0.5 text-[11px] opacity-80">
+        <div className="mt-0.5 text-[12px] opacity-80">
           {enabled
             ? t('home.syncOnBody', { folder: folderName })
             : t('home.warningBody')}

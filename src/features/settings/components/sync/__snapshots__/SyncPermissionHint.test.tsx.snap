@@ -3,12 +3,12 @@
 exports[`SyncPermissionHint > snapshot > should match the snapshot of the lapsed-permission banner 1`] = `
 <div>
   <div
-    class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-warning bg-warning-bg text-warning mt-4"
+    class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-warning-base bg-warning-bg text-warning mt-4"
     role="status"
   >
     <svg
       aria-hidden="true"
-      class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-3.5 w-3.5 mt-0.5 shrink-0"
+      class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-3.5 w-3.5 mt-0.5 shrink-0 text-warning-base"
       fill="none"
       height="24"
       stroke="currentColor"

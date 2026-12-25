@@ -5,7 +5,7 @@ import { cn } from '../cn.js';
 const typographyH2Variants = cva('font-serif tracking-tight text-ink', {
   variants: {
     variant: {
-      default: 'text-[18px] font-medium',
+      default: 'text-[18px] font-normal',
     },
   },
   defaultVariants: { variant: 'default' },

@@ -3,7 +3,7 @@ import { Label } from '@dopamindlabs/writer-ui/Label';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 import { useTranslation } from 'react-i18next';
 import type { Citation } from '@/core/database/schema';
-import { TYPE_OPTIONS } from '@/features/citations/components/citationTypes';
+import { TYPE_LABELS, TYPE_OPTIONS } from '@/features/citations/components/citationTypes';
 
 export const BulkSetTypeSelect = ({
   onSetType,
@@ -27,7 +27,7 @@ export const BulkSetTypeSelect = ({
           e.currentTarget.value = '';
         }}
         aria-label={t('citations.bulk.setTypeAria')}
-        className="rounded-sm border border-rule bg-paper px-2 py-0.5 text-[11px] text-ink outline-none focus:border-ink"
+        className="border border-rule bg-paper px-2 py-0.5 text-[12px] text-ink outline-none focus:border-ink"
         data-testid="citations-bulk-set-type"
       >
         <option value="" disabled>
@@ -35,7 +35,7 @@ export const BulkSetTypeSelect = ({
         </option>
         {TYPE_OPTIONS.map((tOpt) => (
           <option key={tOpt} value={tOpt}>
-            {tOpt}
+            {TYPE_LABELS[tOpt]}
           </option>
         ))}
       </select>

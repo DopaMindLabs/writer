@@ -36,7 +36,7 @@ const SectionIcon = ({ id, Icon, active, onSelect }: SectionIconProps) => {
       title={t(`inspector.tabs.${id}`)}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors',
+        'inline-flex h-7 w-7 items-center justify-center transition-colors',
         active ? 'text-ink' : 'text-ink-3 hover:bg-paper hover:text-ink',
       )}
     >

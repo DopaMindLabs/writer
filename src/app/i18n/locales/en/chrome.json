@@ -84,7 +84,7 @@
   "topbar": {
     "openNav": "Open navigation",
     "citations": "Citations",
-    "cite": "cite",
+    "cite": "Cite",
     "renameDoc": "Rename doc (double-click)",
     "theme": "Theme",
     "exitFocus": "Exit focus mode",
@@ -103,22 +103,22 @@
     }
   },
   "modeToggle": {
-    "write": "write",
-    "read": "read",
-    "split": "split",
-    "space": "space"
+    "write": "Write",
+    "read": "Read",
+    "split": "Split",
+    "space": "Space"
   },
   "mobileNav": {
     "title": "Navigation",
     "close": "Close navigation"
   },
   "mobileTabs": {
-    "write": "write",
-    "read": "read",
-    "split": "split",
-    "brain": "brain",
-    "cite": "cite",
-    "more": "more"
+    "write": "Write",
+    "read": "Read",
+    "split": "Split",
+    "brain": "Brain",
+    "cite": "Cite",
+    "more": "More"
   },
   "mobileMore": {
     "title": "More",
@@ -165,14 +165,14 @@
     "profile": "Profile",
     "accessibility": "Accessibility",
     "about": "About",
-    "helpLink": "help center →",
-    "fullSettings": "universal settings →",
+    "helpLink": "Help Center →",
+    "fullSettings": "Universal settings →",
     "off": "Off",
     "on": "On",
-    "tourCheckmark": "completed"
+    "tourCheckmark": "Completed"
   },
   "spaceMenu": {
-    "thisSpace": "This Space",
+    "thisSpace": "This space",
     "rename": "Rename",
     "settings": "Settings",
     "backups": "Backups & history",
@@ -224,7 +224,7 @@
     "history": {
       "title": "Versions",
       "now": "Now",
-      "full": "full version history →",
+      "full": "Full version history →",
       "empty": "No versions yet. Versions are saved automatically as you write.",
       "summary": "{{count}} version",
       "summary_other": "{{count}} versions",
@@ -233,17 +233,17 @@
       "unpin": "Unpin version",
       "restore": "Restore",
       "kind": {
-        "auto": "auto",
-        "manual": "manual",
-        "baseline": "baseline"
+        "auto": "Auto",
+        "manual": "Manual",
+        "baseline": "Baseline"
       },
-      "ageNow": "now",
+      "ageNow": "Just now",
       "ageMinutes": "{{count}}m ago",
       "ageHours": "{{count}}h ago",
       "ageDays": "{{count}}d ago"
     },
     "actions": {
-      "label": "Doc Actions",
+      "label": "Doc actions",
       "rename": "Rename",
       "move": "Move to section…",
       "export": "Export this doc…",

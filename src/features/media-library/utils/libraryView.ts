@@ -4,7 +4,7 @@ export type MediaFilter = 'all' | 'unread' | 'annotated' | 'cited';
 export type MediaSort = 'recent' | 'name' | 'pages';
 
 /** One dated group in the recent-sorted list. `monthLabel` is set only for
- * `kind: 'month'` (uppercased, with the year when it is not the current one). */
+ * `kind: 'month'` (with the year when it is not the current one). */
 export interface MediaGroup {
   id: string;
   kind: 'today' | 'week' | 'month';
@@ -52,7 +52,7 @@ const bucketFor = (createdAt: number, now: Date): MediaGroup => {
   if (createdAt >= todayStart) return { id: 'today', kind: 'today', items: [] };
   if (createdAt >= todayStart - WEEK_MS) return { id: 'week', kind: 'week', items: [] };
   const created = new Date(createdAt);
-  const name = created.toLocaleDateString('en-GB', { month: 'long' }).toUpperCase();
+  const name = created.toLocaleDateString('en-GB', { month: 'long' });
   const sameYear = created.getFullYear() === now.getFullYear();
   return {
     id: `month-${String(created.getFullYear())}-${String(created.getMonth())}`,

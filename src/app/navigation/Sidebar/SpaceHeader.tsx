@@ -46,7 +46,7 @@ export const SpaceHeader = ({ spaceId, space }: SpaceHeaderProps) => {
           }}
           aria-label={t('chrome:sidebar.renameSpace')}
           data-testid="sidebar-space-title-input"
-          className="font-serif text-lg font-medium leading-tight tracking-tight"
+          className="font-serif text-lg leading-tight tracking-tight"
         />
       ) : (
         <div className="flex items-center gap-2" data-tour="tour-sidebar-space-title">
@@ -57,7 +57,7 @@ export const SpaceHeader = ({ spaceId, space }: SpaceHeaderProps) => {
             disabled={!space}
             title={space ? t('chrome:sidebar.renameSpace') : undefined}
             data-testid="sidebar-space-title"
-            className="block min-w-0 flex-1 cursor-text truncate text-left font-serif text-lg font-medium leading-tight tracking-tight text-ink"
+            className="block min-w-0 flex-1 cursor-text truncate text-left font-serif text-lg font-normal leading-tight tracking-tight text-ink"
           >
             {space?.name ?? '…'}
           </Button>

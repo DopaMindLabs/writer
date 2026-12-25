@@ -4,7 +4,7 @@ import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 
 interface PdfReaderPanelProps {
   title: string;
-  /** Shown as a mono count in the head when defined (e.g. the highlight total). */
+  /** Shown as a caption count in the head when defined (e.g. the highlight total). */
   count?: number;
   footerSlot?: ReactNode;
   children: ReactNode;

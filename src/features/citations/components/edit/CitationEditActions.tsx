@@ -18,7 +18,7 @@ export const CitationEditActions = ({
 }: CitationEditActionsProps) => {
   const { t } = useTranslation('screens');
   return (
-    <div className="mt-3 flex items-center justify-between text-[11px]">
+    <div className="mt-3 flex items-center justify-between text-[12px]">
       <button
         type="button"
         onClick={onDelete}

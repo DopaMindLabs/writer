@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import type { Space } from '@/core/database/schema';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
+import { Popover } from '@dopamindlabs/writer-ui/popover';
 import { SpaceMenuPopover } from './SpaceMenuPopover';
 
 const entityMetadata = {
@@ -30,9 +31,11 @@ const meta = {
   args: { space, onRename: fn() },
   decorators: [
     (Story) => (
-      <div className="border border-rule">
-        <Story />
-      </div>
+      <Popover open>
+        <div className="border border-rule">
+          <Story />
+        </div>
+      </Popover>
     ),
   ],
 } satisfies Meta<typeof SpaceMenuPopover>;

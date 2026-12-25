@@ -6,7 +6,7 @@ exports[`SyncResultsTable > snapshot > should match the snapshot of the per-spac
     class="mt-6"
   >
     <h3
-      class="font-mono text-ink-3 text-[10px] tracking-[0.08em]"
+      class="font-sans text-[12px] text-ink-3"
     >
       Last run
     </h3>
@@ -28,11 +28,11 @@ exports[`SyncResultsTable > snapshot > should match the snapshot of the per-spac
             class="py-2.5 text-right"
           >
             <span
-              class="inline-flex items-center gap-1.5 border font-mono tracking-[0.08em] border-success/30 bg-success-bg text-success px-1.5 py-1 text-[10px]"
+              class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-success-base/26 bg-success-bg text-success px-1.5 py-1"
             >
               <svg
                 aria-hidden="true"
-                class="lucide lucide-check h-3 w-3"
+                class="lucide lucide-check h-3 w-3 text-success-base"
                 fill="none"
                 height="24"
                 stroke="currentColor"
@@ -48,7 +48,7 @@ exports[`SyncResultsTable > snapshot > should match the snapshot of the per-spac
                 />
               </svg>
               <span>
-                synced
+                Synced
               </span>
             </span>
           </td>
@@ -66,11 +66,11 @@ exports[`SyncResultsTable > snapshot > should match the snapshot of the per-spac
             class="py-2.5 text-right"
           >
             <span
-              class="inline-flex items-center gap-1.5 border font-mono tracking-[0.08em] border-danger/30 bg-danger-bg text-danger px-1.5 py-1 text-[10px]"
+              class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-danger-base/26 bg-danger-bg text-danger px-1.5 py-1"
             >
               <svg
                 aria-hidden="true"
-                class="lucide lucide-x h-3 w-3"
+                class="lucide lucide-x h-3 w-3 text-danger-base"
                 fill="none"
                 height="24"
                 stroke="currentColor"
@@ -89,11 +89,11 @@ exports[`SyncResultsTable > snapshot > should match the snapshot of the per-spac
                 />
               </svg>
               <span>
-                failed
+                Failed
               </span>
             </span>
             <span
-              class="ml-2 font-mono text-[10px] text-ink-3"
+              class="ml-2 font-sans text-[12px] text-ink-3"
             >
               disk full
             </span>

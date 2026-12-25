@@ -31,9 +31,10 @@ lines of prose for easier reading.
 
 ## Links and focus
 
-Turn on **Always underline links** so links don't rely on colour alone. Turn on
-the **Enhanced focus indicator** for a thicker, higher-contrast outline as you
-move through the app with a keyboard.
+Turn on **Always underline links** so links don't rely on colour alone.
+
+When you move through the app with a keyboard, a thin line shows where you are.
+Turn on the **Enhanced focus indicator** for a thicker one.
 
 ## Keyboard and screen readers
 

@@ -25,7 +25,7 @@ export const CloudKeyErrorScreen = ({
   return (
     <div className="flex h-full items-center justify-center p-8">
       <div className="w-full max-w-md">
-        <TypographyLabel variant="xs">{t('cloudKeyErrorLabel')}</TypographyLabel>
+        <TypographyLabel>{t('cloudKeyErrorLabel')}</TypographyLabel>
         <InlineBanner
           kind="warning"
           title={t('cloudKeyErrorTitle')}

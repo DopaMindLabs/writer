@@ -20,8 +20,6 @@ export const WorkshopFallback = ({
       className="mt-4 border-t border-rule pt-2"
     >
       <SectionLabel
-        size={9}
-        tone="ink4"
         data-testid="sidebar-workshop-fallback-label"
         className="px-5 pb-1 pt-2"
       >

@@ -84,7 +84,7 @@ describe('BrainSpaceNote', () => {
       );
       expect(
         screen.getByTestId(`brain-note-${sampleNote.id}-add-title`),
-      ).toHaveTextContent('+ title');
+      ).toHaveTextContent('+ Title');
       expect(
         screen.getByTestId(`brain-note-${sampleNote.id}-open-details`),
       ).toHaveAttribute('aria-label', 'Open details');
@@ -169,7 +169,7 @@ describe('BrainSpaceNote', () => {
       const input = screen.getByTestId(
         `brain-note-${noTitle.id}-title-input`,
       );
-      expect(input).toHaveAttribute('placeholder', 'title');
+      expect(input).toHaveAttribute('placeholder', 'Title');
       await user.type(input, 'New title');
       fireEvent.blur(input);
       await waitFor(async () => {
@@ -341,7 +341,7 @@ describe('BrainSpaceNote', () => {
   });
 
   describe('seed states', () => {
-    it('should not show the "(click to write)" placeholder for a Seed-prompt note', async () => {
+    it('should not show the "(Click to write)" placeholder for a Seed-prompt note', async () => {
       const seedPrompt: Note = {
         ...sampleNote,
         state: NoteState.SeedPrompt,
@@ -350,7 +350,7 @@ describe('BrainSpaceNote', () => {
       await db.notes.put(seedPrompt);
       renderNote(seedPrompt);
       const body = screen.getByTestId(`brain-note-${seedPrompt.id}-body`);
-      expect(body).not.toHaveTextContent('(click to write)');
+      expect(body).not.toHaveTextContent('(Click to write)');
       expect(body.className).toMatch(/italic/);
     });
 

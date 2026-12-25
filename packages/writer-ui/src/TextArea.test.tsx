@@ -67,7 +67,7 @@ describe('TextArea', () => {
         <TextArea data-testid="ta-error" defaultValue="bad" error />,
       );
       const el = getByTestId('ta-error');
-      expect(el.className).toContain('border-ink');
+      expect(el.className).toContain('border-danger-base');
       expect(el).toHaveAttribute('aria-invalid', 'true');
     });
   });

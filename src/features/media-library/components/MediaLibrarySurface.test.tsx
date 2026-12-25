@@ -136,7 +136,7 @@ describe('MediaLibrarySurface', () => {
     renderWithProviders(<MediaLibrarySurface spaceId="s1" />);
     expect(await screen.findByText('Added today')).toBeInTheDocument();
     expect(screen.getByText('Earlier this week')).toBeInTheDocument();
-    expect(screen.getByText('JANUARY 2020')).toBeInTheDocument();
+    expect(screen.getByText('January 2020')).toBeInTheDocument();
   });
 
   it('sort by name flattens the date groups', async () => {

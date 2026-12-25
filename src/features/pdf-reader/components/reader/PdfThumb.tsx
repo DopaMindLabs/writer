@@ -65,7 +65,7 @@ export const PdfThumb = ({
           </div>
         )}
       </div>
-      <Eyebrow size={9} className={cn(active ? 'text-ink' : 'text-ink-3')}>
+      <Eyebrow className={cn(active ? 'text-ink' : 'text-ink-3')}>
         {page}
       </Eyebrow>
     </button>

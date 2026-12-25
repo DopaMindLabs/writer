@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { X } from '@dopamindlabs/writer-ui/icons';
 import { ContextMenuRadioGroup } from '@dopamindlabs/writer-ui/context-menu';
 import {
   ContextMenuItem,
@@ -62,7 +64,8 @@ export const PdfMarkMenuContent = ({
           void annotator.remove(mark.id);
         }}
       >
-        ✕ {t('pdfMarkMenu.remove', { kind })}
+        <Icon icon={X} size="xs" />
+        {t('pdfMarkMenu.remove', { kind })}
       </ContextMenuItem>
     </>
   );

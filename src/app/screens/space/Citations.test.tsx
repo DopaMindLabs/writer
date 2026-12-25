@@ -56,17 +56,17 @@ describe('CitationsScreen', () => {
     });
   });
 
-  it('clicking + add toggles the manual add form', async () => {
+  it('clicking + Add toggles the manual add form', async () => {
     await seed();
     const user = userEvent.setup();
     const { findByText, queryByText } = renderAtRoute(<CitationsScreen />, {
       path: '/s/:spaceId/citations',
       initialEntries: ['/s/s1/citations'],
     });
-    await user.click(await findByText('+ add'));
-    expect(await findByText('× cancel')).toBeInTheDocument();
-    await user.click(await findByText('× cancel'));
-    expect(queryByText('× cancel')).not.toBeInTheDocument();
+    await user.click(await findByText('+ Add'));
+    expect(await findByText('× Cancel')).toBeInTheDocument();
+    await user.click(await findByText('× Cancel'));
+    expect(queryByText('× Cancel')).not.toBeInTheDocument();
   });
 
   it('redirects when spaceId is missing', () => {

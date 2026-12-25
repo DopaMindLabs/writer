@@ -32,7 +32,7 @@ const gotoCitations = async (page: Page) => {
 };
 
 const addBibtex = async (page: Page, bibtex: string) => {
-  await page.getByRole('button', { name: '+ add' }).click();
+  await page.getByRole('button', { name: '+ Add' }).click();
   const form = page.getByTestId('citations-manual-add');
   await expect(form).toBeVisible();
   await page.getByTestId('citations-manual-add-input').fill(bibtex);

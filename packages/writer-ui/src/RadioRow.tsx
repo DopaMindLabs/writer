@@ -60,7 +60,7 @@ const RadioRowOption = ({
         aria-hidden
         className={cn(
           'relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors',
-          active ? 'border-ink' : 'border-rule',
+          active ? 'border-ink' : 'border-ink-3',
           'peer-focus-visible:ring-1 peer-focus-visible:ring-ink',
         )}
       >

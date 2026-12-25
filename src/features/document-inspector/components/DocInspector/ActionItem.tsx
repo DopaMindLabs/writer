@@ -12,7 +12,7 @@ export const ActionItem = ({ text, keys, badge }: ActionItemProps) => (
   <div className="flex items-center gap-2 px-4 py-1.5 text-[13px] text-ink-2 hover:bg-paper hover:text-ink">
     <span className="flex-1">{text}</span>
     {badge && (
-      <Eyebrow asChild size={9} tone="ink3">
+      <Eyebrow asChild tone="ink3">
         <span>{badge}</span>
       </Eyebrow>
     )}

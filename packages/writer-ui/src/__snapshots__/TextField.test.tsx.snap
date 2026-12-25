@@ -24,7 +24,7 @@ exports[`TextField > snapshot > should match the snapshot across all variants 1`
     />
     <input
       aria-invalid="true"
-      class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-ink"
+      class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-danger-base"
       data-testid="tf-snap-error"
       type="text"
       value="bad"

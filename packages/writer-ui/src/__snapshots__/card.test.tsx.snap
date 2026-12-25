@@ -9,7 +9,7 @@ exports[`Card > renders full card composition 1`] = `
       class="flex flex-col gap-1.5 p-4"
     >
       <div
-        class="text-base font-semibold leading-tight"
+        class="font-serif text-base font-normal leading-tight"
       >
         Title here
       </div>

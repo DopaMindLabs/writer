@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Select, type SelectOption } from './Select';
+import { Eyebrow } from './Eyebrow';
 
 const THEMES: SelectOption[] = [
   { value: 'light', label: 'Light' },
@@ -34,9 +35,9 @@ export const Controlled: Story = {
             value={v}
             onChange={(e) => { setV(e.target.value); }}
           />
-          <div className="mt-2 font-mono text-[10px] uppercase tracking-wider text-ink-3">
-            selected: {v}
-          </div>
+          <Eyebrow className="mt-2">
+            Selected: {v}
+          </Eyebrow>
         </div>
       );
     };

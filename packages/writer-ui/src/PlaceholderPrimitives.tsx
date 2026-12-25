@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from './cn.js';
+import { Check } from './icons.js';
 import { Eyebrow } from './Eyebrow.js';
 
 export const PlaceholderToggle = ({ on = false }: { on?: boolean }) => {
@@ -75,7 +76,7 @@ export const PlaceholderSlider = ({
       </div>
       <span className="font-serif text-[16px] text-ink">{b}</span>
       {v && (
-        <span className="ml-1 font-mono text-[11px] text-ink-3">{v}</span>
+        <span className="ml-1 font-sans text-[12px] text-ink-3">{v}</span>
       )}
     </div>
   );
@@ -115,7 +116,7 @@ export const PlaceholderAccentDots = () => {
           style={{ background: c }}
           aria-hidden
         >
-          {i === 0 ? '✓' : ''}
+          {i === 0 && <Check className="h-3 w-3" />}
         </span>
       ))}
     </div>
@@ -144,23 +145,23 @@ export const PlaceholderThemeCards = () => {
               <div className="h-[2px] w-[60%] bg-current opacity-25" />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="font-serif text-[15px] font-medium tracking-tight">
+              <span className="font-serif text-[15px] tracking-tight">
                 {name}
               </span>
               <span className="flex-1" />
-              <Eyebrow asChild size={9} tone="inherit">
+              <Eyebrow asChild tone="inherit">
                 <span className="opacity-60">{sub}</span>
               </Eyebrow>
             </div>
             {on && (
               <span
-                className="absolute right-2.5 top-2.5 px-1.5 font-mono text-[9px] tracking-wider"
+                className="absolute right-2.5 top-2.5 px-1.5 font-sans text-[12px]"
                 style={{
                   background: isDark ? '#fff' : '#111',
                   color: isDark ? '#111' : '#fff',
                 }}
               >
-                ON
+                On
               </span>
             )}
           </div>
@@ -192,8 +193,8 @@ export const PlaceholderSwatchRow = ({
         <div className="font-serif text-[14px] font-medium text-ink">{name}</div>
         <Eyebrow>{color.toUpperCase()}</Eyebrow>
       </div>
-      <span className="font-sans text-[11px] text-ink-3">{rename}</span>
-      <span className="font-sans text-[11px] text-ink-3">{tune}</span>
+      <span className="font-sans text-[12px] text-ink-3">{rename}</span>
+      <span className="font-sans text-[12px] text-ink-3">{tune}</span>
     </div>
   );
 };

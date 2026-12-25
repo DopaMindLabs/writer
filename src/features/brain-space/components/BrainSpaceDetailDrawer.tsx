@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import {
+  ArrowLeft,
+  ArrowRight,
   ExternalLink,
   ImagePlus,
   Link2,
@@ -82,7 +84,6 @@ const ConnectionRow = ({
       : firstBodyLine !== ''
         ? firstBodyLine
         : t('brainSpace.drawer.untitledNote');
-  const arrow = direction === 'out' ? '→' : '←';
   return (
     <li
       data-testid={testIdBase}
@@ -95,10 +96,12 @@ const ConnectionRow = ({
         disabled={!note}
         className="flex min-w-0 flex-1 items-center gap-2 text-left font-serif text-[13px] text-ink hover:underline disabled:cursor-not-allowed disabled:text-ink-4"
       >
-        <span className="font-mono text-[11px] text-ink-3">{arrow}</span>
+        <Icon icon={direction === 'out' ? ArrowRight : ArrowLeft} className="shrink-0 text-ink-3" />
+        {/* The icon is hidden from screen readers; the direction must not be. */}
+        <span className="sr-only">{direction === 'out' ? '→' : '←'}</span>
         <span className="min-w-0 truncate">{label}</span>
         {note && (
-          <Eyebrow asChild size={9} tone="ink4">
+          <Eyebrow asChild>
             <span>{NOTE_KIND_LABEL[note.kind]}</span>
           </Eyebrow>
         )}
@@ -110,7 +113,7 @@ const ConnectionRow = ({
         buttonSize="sm"
         iconSize="xs"
         onClick={onDelete}
-        className="h-5 w-5 text-ink-4"
+        className="h-5 w-5 text-ink-3"
       />
     </li>
   );
@@ -166,7 +169,7 @@ const LinkedDocSection = ({
             data-testid="brain-detail-drawer-open"
             kind="secondary"
             onClick={onOpenDoc}
-            className="gap-1.5 border-ink px-3 py-2 font-mono text-[10px] tracking-wider"
+            className="gap-1.5 border-ink px-3 py-2 font-sans text-[12px]"
           >
             <ExternalLink className="h-3 w-3" />
             {t('brainSpace.drawer.openDoc')}
@@ -195,7 +198,7 @@ const ConnectionsSection = ({
   const { t } = useTranslation('screens');
   return (
   <section>
-    <TypographyLabel asChild variant="wide" className="mb-2">
+    <TypographyLabel asChild className="mb-2">
       <h3 data-testid="brain-detail-drawer-connections-heading">
         {t('brainSpace.drawer.connectionsHeading', { count: incoming.length + outgoing.length })}
       </h3>
@@ -203,7 +206,7 @@ const ConnectionsSection = ({
     {incoming.length + outgoing.length === 0 ? (
       <p
         data-testid="brain-detail-drawer-connections-empty"
-        className="font-mono text-[11px] text-ink-4"
+        className="font-sans text-[12px] text-ink-3"
       >
         {t('brainSpace.drawer.connectionsEmpty')}
       </p>
@@ -268,7 +271,7 @@ const DrawerHeader = ({
   return (
     <header className="flex items-start justify-between border-b border-rule p-4">
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <Eyebrow asChild tone="ink4">
+        <Eyebrow asChild>
           <span>{NOTE_KIND_LABEL[note.kind]}</span>
         </Eyebrow>
         <TextField
@@ -281,7 +284,7 @@ const DrawerHeader = ({
             if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
           }}
           placeholder={t('brainSpace.drawer.untitledPlaceholder')}
-          className="font-serif text-xl font-medium"
+          className="font-serif text-xl"
           aria-label={t('brainSpace.drawer.titleAriaLabel')}
         />
       </div>
@@ -292,7 +295,7 @@ const DrawerHeader = ({
         buttonSize="sm"
         iconSize="sm"
         onClick={onClose}
-        className="ml-2 text-ink-4"
+        className="ml-2 text-ink-3"
       />
     </header>
   );
@@ -355,7 +358,7 @@ const AttachmentsHeader = ({ count }: { count: number }) => {
       </Label>
       <span
         data-testid="brain-detail-drawer-attachments-count"
-        className="font-mono text-[10px] text-ink-4"
+        className="font-sans text-[12px] text-ink-3"
       >
         {count} / {MAX_NOTE_IMAGES}
       </span>
@@ -412,7 +415,7 @@ const AttachmentsUpload = ({ atLimit, onPick }: AttachmentsUploadProps) => {
             disabled={atLimit}
             onClick={open}
             data-testid="brain-detail-drawer-attachments-upload"
-            className="gap-1.5 px-3 py-1.5 font-mono text-[10px] tracking-wider"
+            className="gap-1.5 px-3 py-1.5 font-sans text-[12px]"
           >
             <Icon icon={ImagePlus} size="xs" />
             {t('brainSpace.drawer.addPicture')}
@@ -422,7 +425,7 @@ const AttachmentsUpload = ({ atLimit, onPick }: AttachmentsUploadProps) => {
       {atLimit && (
         <p
           data-testid="brain-detail-drawer-attachments-limit-hint"
-          className="mt-1.5 font-mono text-[10px] text-ink-4"
+          className="mt-1.5 font-sans text-[12px] text-ink-3"
         >
           {t('brainSpace.drawer.pictureLimitHint', { count: MAX_NOTE_IMAGES })}
         </p>
@@ -524,7 +527,7 @@ const DrawerDeleteFooter = ({ onDelete }: { onDelete: () => void }) => {
         kind="dangerous"
         size="sm"
         onClick={onDelete}
-        className="gap-1.5 border-0 px-3 py-1.5 font-mono text-[10px] tracking-wider"
+        className="gap-1.5 border-0 px-3 py-1.5 font-sans text-[12px]"
       >
         <Trash2 className="h-3 w-3" />
         {t('brainSpace.drawer.deleteNote')}
@@ -623,12 +626,12 @@ export const BrainSpaceDetailDrawer = ({ spaceId }: BrainSpaceDetailDrawerProps)
     >
       <DialogPrimitivePortal>
         <DialogPrimitiveOverlay
-          className="fixed inset-0 z-40 bg-black/20 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
+          className="fixed inset-0 z-40 bg-scrim-drawer data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
         />
         <DialogPrimitiveContent
           data-testid="brain-detail-drawer"
           className={cn(
-            'fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-rule bg-paper shadow-xl',
+            'fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-rule bg-paper shadow-overlay-drawer',
             'data-[state=open]:animate-in data-[state=closed]:animate-out',
             'data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right',
           )}

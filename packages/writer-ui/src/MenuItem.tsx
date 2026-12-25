@@ -58,7 +58,7 @@ const leadingGlyph = (icon: LucideIcon, danger: boolean): ReactNode => (
 const trailingShortcut = (shortcut: ReactNode): ReactNode => {
   if (shortcut === undefined || shortcut === null) return null;
   return (
-    <span className="shrink-0 font-mono text-[10px] tracking-wide text-ink-4">
+    <span className="shrink-0 font-sans text-[12px] text-ink-3">
       {shortcut}
     </span>
   );

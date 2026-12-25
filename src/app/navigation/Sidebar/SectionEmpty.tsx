@@ -13,8 +13,8 @@ export const SectionEmpty = ({
       data-testid={`sidebar-section-${sectionId}-empty`}
       className={
         indented
-          ? 'px-5 pl-7 py-1 text-[11px] italic text-ink-4'
-          : 'px-5 py-1.5 text-xs italic text-ink-4'
+          ? 'px-5 pl-7 py-1 text-[12px] italic text-ink-3'
+          : 'px-5 py-1.5 text-xs italic text-ink-3'
       }
     >
       {t('chrome:sidebar.empty')}

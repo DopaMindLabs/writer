@@ -61,7 +61,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > cit
       >
         <span
           aria-label="Find in doc"
-          class="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3"
+          class="inline-flex h-7 w-7 items-center justify-center text-ink-3"
         >
           <svg
             aria-hidden="true"
@@ -90,7 +90,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > cit
     </span>
     <a
       aria-label="Citations"
-      class="hidden items-center rounded-md px-2 py-1 font-sans text-[12px] lowercase transition-colors md:inline-flex text-ink hover:bg-paper-2"
+      class="hidden items-center px-2 py-1 font-sans text-[12px] transition-colors md:inline-flex text-ink hover:bg-paper-2"
       data-discover="true"
       data-testid="topbar-citations"
       data-tour="tour-topbar-citations"
@@ -160,12 +160,12 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
       data-tour="tour-topbar-modes"
     >
       <nav
-        class="inline-flex items-center font-mono text-[11px] gap-1"
+        class="inline-flex items-center font-sans text-[12px] gap-1"
       >
         <a
           aria-current="page"
-          aria-label="write"
-          class="inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors text-ink"
+          aria-label="Write"
+          class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink"
           data-discover="true"
           data-state="closed"
           href="/s/s1/d/d1?focus=1"
@@ -192,8 +192,8 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
           </svg>
         </a>
         <a
-          aria-label="read"
-          class="inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors text-ink-4 hover:bg-paper-2 hover:text-ink-2"
+          aria-label="Read"
+          class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink"
           data-discover="true"
           data-state="closed"
           href="/s/s1/d/d1/read?focus=1"
@@ -220,8 +220,8 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
           </svg>
         </a>
         <a
-          aria-label="split"
-          class="h-7 w-7 items-center justify-center rounded-md transition-colors text-ink-4 hover:bg-paper-2 hover:text-ink-2 hidden md:inline-flex"
+          aria-label="Split"
+          class="h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink hidden md:inline-flex"
           data-discover="true"
           data-state="closed"
           href="/s/s1/d/d1/split?focus=1"
@@ -252,8 +252,8 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
           </svg>
         </a>
         <a
-          aria-label="space"
-          class="inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors text-ink-4 hover:bg-paper-2 hover:text-ink-2"
+          aria-label="Space"
+          class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink"
           data-discover="true"
           data-state="closed"
           href="/s/s1/brain-space?focus=1"
@@ -301,7 +301,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
     </div>
     <button
       aria-label="Citations"
-      class="hidden h-7 w-7 items-center justify-center rounded-md transition-colors md:inline-flex text-ink-3 hover:bg-paper-2 hover:text-ink"
+      class="hidden h-7 w-7 items-center justify-center transition-colors md:inline-flex text-ink-3 hover:bg-paper-2 hover:text-ink"
       data-state="closed"
       data-testid="topbar-citations"
       data-tour="tour-topbar-citations"
@@ -330,7 +330,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
     </button>
     <a
       aria-label="Exit focus mode"
-      class="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 hover:bg-paper-2 hover:text-ink"
+      class="inline-flex h-7 w-7 items-center justify-center text-ink-3 hover:bg-paper-2 hover:text-ink"
       data-discover="true"
       data-state="closed"
       data-testid="focus-toggle"
@@ -412,7 +412,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
         Test
       </span>
       <span
-        class="hidden text-ink-4 md:inline"
+        class="hidden text-ink-3 md:inline"
       >
         /
       </span>
@@ -433,35 +433,35 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
       data-tour="tour-topbar-modes"
     >
       <nav
-        class="inline-flex items-center font-mono text-[11px] gap-4"
+        class="inline-flex items-center font-sans text-[12px] gap-4"
       >
         <a
           class="pb-0.5 transition-colors border-b border-ink font-medium text-ink"
           data-discover="true"
           href="/s/s1/d/d1"
         >
-          write
+          Write
         </a>
         <a
-          class="pb-0.5 transition-colors text-ink-4 hover:text-ink-2"
+          class="pb-0.5 transition-colors text-ink-3 hover:text-ink"
           data-discover="true"
           href="/s/s1/d/d1/read"
         >
-          read
+          Read
         </a>
         <a
-          class="pb-0.5 transition-colors text-ink-4 hover:text-ink-2 hidden md:inline"
+          class="pb-0.5 transition-colors text-ink-3 hover:text-ink hidden md:inline"
           data-discover="true"
           href="/s/s1/d/d1/split"
         >
-          split
+          Split
         </a>
         <a
-          class="pb-0.5 transition-colors text-ink-4 hover:text-ink-2"
+          class="pb-0.5 transition-colors text-ink-3 hover:text-ink"
           data-discover="true"
           href="/s/s1/brain-space"
         >
-          space
+          Space
         </a>
       </nav>
     </div>
@@ -482,7 +482,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
       >
         <span
           aria-label="Find in doc"
-          class="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3"
+          class="inline-flex h-7 w-7 items-center justify-center text-ink-3"
         >
           <svg
             aria-hidden="true"
@@ -511,7 +511,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
     </span>
     <button
       aria-label="Citations"
-      class="hidden items-center rounded-md px-2 py-1 font-sans text-[12px] lowercase transition-colors md:inline-flex text-ink-3 hover:bg-paper-2 hover:text-ink"
+      class="hidden items-center px-2 py-1 font-sans text-[12px] transition-colors md:inline-flex text-ink-3 hover:bg-paper-2 hover:text-ink"
       data-testid="topbar-citations"
       data-tour="tour-topbar-citations"
       type="button"
@@ -522,7 +522,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
     </button>
     <a
       aria-label="Enter focus mode"
-      class="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+      class="inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
       data-discover="true"
       data-state="closed"
       data-testid="focus-toggle"

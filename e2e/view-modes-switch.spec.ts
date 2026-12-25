@@ -15,17 +15,17 @@ test('mode tabs and focus toggle move between doc views', async ({ page }) => {
   await body.click();
   await page.keyboard.press('Control+End');
   await page.keyboard.insertText('Last edit before switching.');
-  await page.getByRole('link', { name: 'read', exact: true }).click();
+  await page.getByRole('link', { name: 'Read', exact: true }).click();
   await page.waitForURL(/\/read/);
   await expect(body).toHaveAttribute('contenteditable', 'false');
   await expect(body).toContainText('Last edit before switching.');
 
-  await page.getByRole('link', { name: 'split', exact: true }).click();
+  await page.getByRole('link', { name: 'Split', exact: true }).click();
   await page.waitForURL(/\/split/);
   await expect(page.getByTestId('split-right-pane-select')).toBeVisible();
   await expect(body).toContainText('Last edit before switching.');
 
-  await page.getByRole('link', { name: 'write', exact: true }).click();
+  await page.getByRole('link', { name: 'Write', exact: true }).click();
   await page.waitForURL(/\/d\/[^/?#]+$/);
   await expect(body).toBeEditable();
   await expect(body).toContainText('Last edit before switching.');

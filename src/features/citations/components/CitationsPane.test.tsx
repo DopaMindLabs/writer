@@ -52,7 +52,7 @@ describe('CitationsPane', () => {
       renderPane();
       await screen.findByTestId('citation-row-c-base');
       const search = screen.getByTestId('citations-search');
-      expect(search).toHaveAttribute('placeholder', 'authors, tags, year…');
+      expect(search).toHaveAttribute('placeholder', 'Authors, tags, year…');
       await userEvent.type(search, 'no-match-zzz');
       await waitFor(() =>
         expect(screen.getByTestId('citations-empty-hint')).toHaveTextContent(

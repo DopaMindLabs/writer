@@ -44,7 +44,7 @@ export const CitationsToolbar = ({
           data-testid="citations-search"
         />
       </div>
-      <div className="flex items-center gap-5 text-[11px]">
+      <div className="flex items-center gap-5 text-[12px]">
         <Button
           kind="ghost"
           size="sm"

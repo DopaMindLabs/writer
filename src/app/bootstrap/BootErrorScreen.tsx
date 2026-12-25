@@ -18,7 +18,7 @@ export const BootErrorScreen = ({ error, onReset }: BootErrorScreenProps) => {
   return (
     <div className="flex h-full items-center justify-center p-8 text-center">
       <div>
-        <TypographyLabel variant="xs">{t('bootErrorLabel')}</TypographyLabel>
+        <TypographyLabel>{t('bootErrorLabel')}</TypographyLabel>
         <TypographyP variant="empty" className="mt-2">
           {error.message}
         </TypographyP>

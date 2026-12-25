@@ -61,11 +61,11 @@ export const WriterNotebookLink = ({ notebook, pageCount, active }: WriterNotebo
         ) : (
           <Link to={routes.writerNotebook(notebook.spaceId, notebook.id)} data-testid={`sidebar-writer-notebook-${notebook.id}`} className="flex min-w-0 flex-1 items-center gap-2 py-1.5">
             <span className={cn('flex-1 truncate text-[13px]', active ? 'font-medium text-ink' : 'text-ink-2')}>{notebook.title}</span>
-            <span aria-label={t('sidebar.notebookPageCount', { count: pageCount })} className="inline-flex h-3 min-w-3 items-center justify-center font-mono text-[10px] text-ink-4">{pageCount > 0 ? pageCount : '◌'}</span>
+            <span aria-label={t('sidebar.notebookPageCount', { count: pageCount })} className="inline-flex h-3 min-w-3 items-center justify-center font-sans text-[12px] text-ink-3">{pageCount > 0 ? pageCount : '◌'}</span>
           </Link>
         )}
         <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
-          <DropdownMenuTrigger asChild><IconButton icon={MoreVertical} iconSize="xs" strokeWidth={1.25} label={t('sidebar.notebookMenuAria', { name: notebook.title })} className="text-ink-4 transition-opacity hover:bg-transparent data-[state=open]:bg-transparent md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100" /></DropdownMenuTrigger>
+          <DropdownMenuTrigger asChild><IconButton icon={MoreVertical} iconSize="xs" strokeWidth={1.25} label={t('sidebar.notebookMenuAria', { name: notebook.title })} className="text-ink-3 transition-opacity hover:bg-transparent data-[state=open]:bg-transparent md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100" /></DropdownMenuTrigger>
           <DropdownMenuContent align="end" onCloseAutoFocus={deferred.onCloseAutoFocus}>
             <DropdownMenuItem onSelect={beginRename}>{t('sidebar.sectionRename')}</DropdownMenuItem>
             <DropdownMenuItem onSelect={beginDelete}>{t('sidebar.notebookDelete')}</DropdownMenuItem>

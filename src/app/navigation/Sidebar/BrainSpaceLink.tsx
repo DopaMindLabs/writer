@@ -37,7 +37,7 @@ export const BrainSpaceLink = ({
         data-testid="sidebar-brain-space-link-count"
         // inline-flex h-3 min-w-3 centre-box mirrors DocLinkBody's count so the
         // glyph aligns with the document rows below rather than the text baseline.
-        className="inline-flex h-3 min-w-3 items-center justify-center font-mono text-[10px] text-ink-4"
+        className="inline-flex h-3 min-w-3 items-center justify-center font-sans text-[12px] text-ink-3"
       >
         {/* TODO: replace the ◦/◌ text glyphs with a proper SVG icon (see
             @dopamindlabs/writer-ui/icons) so the count marker isn't font-dependent. */}

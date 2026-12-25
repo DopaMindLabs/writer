@@ -5,7 +5,7 @@ import { SelectionStripNoteEditor, swatchRecipe } from '@dopamindlabs/writer-pdf
 import type { PdfAnnotation } from '@/core/database/schema';
 
 const CHASSIS =
-  'pointer-events-auto absolute z-50 w-max max-w-full overflow-auto rounded-sm border border-rule bg-paper shadow-md';
+  'pointer-events-auto absolute z-50 w-max max-w-full overflow-auto border border-rule bg-paper shadow-overlay-popover';
 
 const px = (value: number): string => `${String(value)}px`;
 

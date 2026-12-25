@@ -37,7 +37,7 @@ export const DocRenameField = ({ doc, rename }: DocRenameFieldProps) => {
           id={errorId}
           role="alert"
           data-testid={`sidebar-doc-${doc.id}-rename-error`}
-          className="pb-1 text-[11px] text-danger"
+          className="pb-1 text-[12px] text-danger"
         >
           {rename.error}
         </span>

@@ -18,7 +18,7 @@ export const BulkBar = ({ xPad, count, onClear, onDelete, onSetType }: BulkBarPr
   return (
     <div
       className={cn(
-        'flex flex-col gap-2 border-b border-rule bg-paper-2 py-2 text-[11px] md:flex-row md:items-center md:justify-between',
+        'flex flex-col gap-2 border-b border-rule bg-paper-2 py-2 text-[12px] md:flex-row md:items-center md:justify-between',
         xPad,
       )}
       role="region"

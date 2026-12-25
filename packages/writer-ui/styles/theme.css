@@ -19,12 +19,16 @@
   --color-presence-4: var(--presence-4);
   --color-presence-5: var(--presence-5);
   --color-warning: var(--warning);
+  --color-warning-base: var(--warning-base);
   --color-warning-bg: var(--warning-bg);
   --color-danger: var(--danger);
+  --color-danger-base: var(--danger-base);
   --color-danger-bg: var(--danger-bg);
   --color-success: var(--success);
+  --color-success-base: var(--success-base);
   --color-success-bg: var(--success-bg);
   --color-info: var(--info);
+  --color-info-base: var(--info-base);
   --color-info-bg: var(--info-bg);
   --color-scrim: var(--scrim);
   --color-scrim-drawer: var(--scrim-drawer);

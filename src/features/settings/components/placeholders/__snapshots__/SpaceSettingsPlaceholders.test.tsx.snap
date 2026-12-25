@@ -5,7 +5,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
   <div>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
         Space · Settings
       </p>
@@ -32,12 +32,12 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
         <div>
           <div>
             <div
-              class="font-serif text-[15px] font-medium text-ink"
+              class="font-serif text-[15px] text-ink"
             >
               Fiction
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3 mt-0.5"
+              class="font-sans text-[12px] leading-none text-ink-3 mt-0.5"
             >
               Manuscript · World · Workshop
             </div>
@@ -70,7 +70,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
         Space · Settings
       </p>
@@ -104,20 +104,20 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               Evidence
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
               #FFF3A8
             </div>
           </div>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            rename
+            Rename
           </span>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            tune
+            Tune
           </span>
         </div>
         <div
@@ -137,20 +137,20 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               To revise
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
               #FFD6E0
             </div>
           </div>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            rename
+            Rename
           </span>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            tune
+            Tune
           </span>
         </div>
         <div
@@ -170,20 +170,20 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               Reference
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
               #CFE3FA
             </div>
           </div>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            rename
+            Rename
           </span>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            tune
+            Tune
           </span>
         </div>
         <div
@@ -203,20 +203,20 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               Quote
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
               #D6EBCF
             </div>
           </div>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            rename
+            Rename
           </span>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            tune
+            Tune
           </span>
         </div>
         <div
@@ -236,27 +236,27 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               Loose end
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
               #E8E8E8
             </div>
           </div>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            rename
+            Rename
           </span>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            tune
+            Tune
           </span>
         </div>
       </div>
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
         Space · Settings
       </p>
@@ -329,9 +329,9 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               https://lipsum.app/s/hollowmere/share/…
             </span>
             <span
-              class="font-sans text-[11px] text-ink-3"
+              class="font-sans text-[12px] text-ink-3"
             >
-              copy
+              Copy
             </span>
           </div>
         </div>
@@ -339,7 +339,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
         Space · Settings
       </p>
@@ -382,7 +382,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
             <span
               class="inline-block border border-ink px-3 py-1.5 text-[12px] font-medium text-ink"
             >
-              send invite
+              Send invite
             </span>
           </div>
         </div>
@@ -402,7 +402,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
             class="flex items-center gap-3 border-b border-rule/40 py-2"
           >
             <div
-              class="flex h-7 w-7 items-center justify-center rounded-full bg-paper-2 font-mono text-[11px] text-ink-2"
+              class="flex h-7 w-7 items-center justify-center rounded-full bg-paper-2 font-sans text-[12px] text-ink-2"
             >
               Y
             </div>
@@ -415,22 +415,22 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
                 You
               </div>
               <div
-                class="font-mono text-[10px] text-ink-3"
+                class="font-sans text-[12px] text-ink-3"
               >
                 you@example.com
               </div>
             </div>
             <span
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
-              owner
+              Owner
             </span>
           </div>
           <div
             class="flex items-center gap-3 border-b border-rule/40 py-2"
           >
             <div
-              class="flex h-7 w-7 items-center justify-center rounded-full bg-paper-2 font-mono text-[11px] text-ink-2"
+              class="flex h-7 w-7 items-center justify-center rounded-full bg-paper-2 font-sans text-[12px] text-ink-2"
             >
               M
             </div>
@@ -443,22 +443,22 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
                 Mira K.
               </div>
               <div
-                class="font-mono text-[10px] text-ink-3"
+                class="font-sans text-[12px] text-ink-3"
               >
                 mira@example.com
               </div>
             </div>
             <span
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
-              editor
+              Editor
             </span>
           </div>
           <div
             class="flex items-center gap-3 border-b border-rule/40 py-2"
           >
             <div
-              class="flex h-7 w-7 items-center justify-center rounded-full bg-paper-2 font-mono text-[11px] text-ink-2"
+              class="flex h-7 w-7 items-center justify-center rounded-full bg-paper-2 font-sans text-[12px] text-ink-2"
             >
               S
             </div>
@@ -471,15 +471,15 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
                 Sam J.
               </div>
               <div
-                class="font-mono text-[10px] text-ink-3"
+                class="font-sans text-[12px] text-ink-3"
               >
                 sam@example.com
               </div>
             </div>
             <span
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
-              viewer
+              Viewer
             </span>
           </div>
         </div>
@@ -487,7 +487,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
         Space · Settings
       </p>
@@ -557,7 +557,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
           <span
             class="font-serif text-[14px] italic text-ink-3"
           >
-            never
+            Never
           </span>
         </div>
       </div>

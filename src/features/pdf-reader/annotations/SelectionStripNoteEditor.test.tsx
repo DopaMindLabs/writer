@@ -4,19 +4,19 @@ import { SelectionStripNoteEditor } from '@dopamindlabs/writer-pdf/annotations';
 
 const base = {
   colorSwatchClassName: 'bg-hl-yellow',
-  eyebrow: 'P.1 · HIGHLIGHT + NOTE',
+  eyebrow: 'P. 1 · Highlight + note',
   placeholder: 'Add a note…',
-  cancelHint: 'ESC CANCELS',
-  saveHint: '↵ SAVE',
+  cancelHint: 'Esc cancels',
+  saveHint: '↵ Save',
 };
 
 describe('SelectionStripNoteEditor', () => {
   it('focuses the input on open and shows the eyebrow and hints', () => {
     render(<SelectionStripNoteEditor {...base} onSave={vi.fn()} onCancel={vi.fn()} />);
     expect(screen.getByTestId('strip-note-input')).toHaveFocus();
-    expect(screen.getByText('P.1 · HIGHLIGHT + NOTE')).toBeInTheDocument();
-    expect(screen.getByText('ESC CANCELS')).toBeInTheDocument();
-    expect(screen.getByText('↵ SAVE')).toBeInTheDocument();
+    expect(screen.getByText('P. 1 · Highlight + note')).toBeInTheDocument();
+    expect(screen.getByText('Esc cancels')).toBeInTheDocument();
+    expect(screen.getByText('↵ Save')).toBeInTheDocument();
   });
 
   it('saves on Enter and cancels on Escape', () => {

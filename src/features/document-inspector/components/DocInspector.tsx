@@ -40,14 +40,14 @@ export const DocInspector = ({
     <aside
       data-testid="doc-inspector"
       className={cn(
-        'relative hidden w-72 shrink-0 flex-col border-l border-rule bg-paper-2 md:flex',
+        'relative hidden w-[280px] shrink-0 flex-col border-l border-rule bg-paper-2 md:flex',
         className,
       )}
     >
       <div className="flex items-center gap-2 border-b border-rule px-4 py-3">
         <span
           data-testid="doc-inspector-name"
-          className={cn(eyebrowRecipe({ size: 9 }), 'flex-1 truncate')}
+          className={cn(eyebrowRecipe(), 'flex-1 truncate')}
         >
           {docName || '—'}
         </span>

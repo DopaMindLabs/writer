@@ -16,7 +16,7 @@ export const BlockQuote = forwardRef<
   >
     {children}
     {cite && (
-      <div className="mt-2.5 font-mono text-[10px] not-italic tracking-[0.04em] text-ink-4">
+      <div className="mt-2.5 font-sans text-[12px] not-italic text-ink-3">
         {cite}
       </div>
     )}

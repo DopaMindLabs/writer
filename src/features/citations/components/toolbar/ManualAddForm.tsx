@@ -28,10 +28,10 @@ export const ManualAddForm = ({ spaceId, xPad, onClose, onStatus }: ManualAddFor
         onChange={(e) => { setRaw(e.target.value); }}
         rows={4}
         placeholder={t('citations.manualAdd.bibtexPlaceholder')}
-        className="rounded-sm font-mono text-[12px] placeholder:not-italic placeholder:font-mono"
+        className="font-mono text-[12px] placeholder:not-italic placeholder:font-mono"
         data-testid="citations-manual-add-input"
       />
-      <div className="mt-2 flex items-center justify-end gap-3 text-[11px]">
+      <div className="mt-2 flex items-center justify-end gap-3 text-[12px]">
         <button
           type="button"
           onClick={onClose}

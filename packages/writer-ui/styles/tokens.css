@@ -21,17 +21,23 @@
   --presence-4: #855074;
   --presence-5: #8a6a34;
 
-  --warning: #a8392c;
-  --warning-bg: #fbe2dc;
+  /* Each status role has three steps: text, base (icons and borders) and tint.
+     Warning text is ink because its orange is too light for small text. */
+  --warning: #111111;
+  --warning-base: #e65c00;
+  --warning-bg: #ffebd6;
 
-  --danger: #c96442;
-  --danger-bg: #f8e4dc;
+  --danger: #a11808;
+  --danger-base: #e8341a;
+  --danger-bg: #fbebe7;
 
-  --success: #4f7a3a;
-  --success-bg: #e6efdf;
+  --success: #17695a;
+  --success-base: #1b9a52;
+  --success-bg: #e8efe6;
 
-  --info: #3a6597;
-  --info-bg: #e2ecf6;
+  --info: #14568f;
+  --info-base: #1f86d6;
+  --info-bg: #e7ecf4;
 
   --reading-scale: 1;
   --reading-leading-scale: 1;
@@ -66,15 +72,19 @@
   --accent: #f5f5f5;
 
   --warning: #ff8a7a;
+  --warning-base: #ff8a7a;
   --warning-bg: #3a1e1a;
 
   --danger: #e8987a;
+  --danger-base: #e8987a;
   --danger-bg: #3d2218;
 
   --success: #9cc47e;
+  --success-base: #9cc47e;
   --success-bg: #1c2a16;
 
   --info: #8ab6e6;
+  --info-base: #8ab6e6;
   --info-bg: #16222f;
 
   --presence-1: #d59680;
@@ -116,15 +126,19 @@
   --presence-5: #6e5320;
 
   --warning: #a00000;
+  --warning-base: #a00000;
   --warning-bg: #ffe5e5;
 
   --danger: #8a2400;
+  --danger-base: #8a2400;
   --danger-bg: #ffe7dc;
 
   --success: #0a5a00;
+  --success-base: #0a5a00;
   --success-bg: #e5ffe5;
 
   --info: #0033cc;
+  --info-base: #0033cc;
   --info-bg: #e5ecff;
 }
 
@@ -152,14 +166,18 @@
   --presence-5: #e0b95a;
 
   --warning: #ff8a7a;
+  --warning-base: #ff8a7a;
   --warning-bg: #330000;
 
   --danger: #ffb38a;
+  --danger-base: #ffb38a;
   --danger-bg: #3d1808;
 
   --success: #7aff7a;
+  --success-base: #7aff7a;
   --success-bg: #003300;
 
   --info: #99ccff;
+  --info-base: #99ccff;
   --info-bg: #001a33;
 }

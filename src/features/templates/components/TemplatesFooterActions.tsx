@@ -26,10 +26,10 @@ export const TemplatesFooterActions = ({
         >
           <span className="h-4 w-4 rounded-full bg-ink-4" />
         </div>
-        <Eyebrow asChild size={11}>
+        <Eyebrow asChild>
           <span>
             {t('templates.syncLabel')}{' '}
-            <span className="italic text-ink-4">{t('templates.syncValue')}</span>
+            <span className="italic text-ink-3">{t('templates.syncValue')}</span>
           </span>
         </Eyebrow>
       </div>

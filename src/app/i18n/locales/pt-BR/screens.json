@@ -630,7 +630,7 @@
     "cancel": "× cancelar",
     "columns": { "tag": "Tag", "authors": "Autores", "title": "Título", "year": "Ano", "type": "Tipo", "used": "Usos" },
     "style": "Estilo — Chicago (Autor-data)",
-    "exportBib": "Exportar Como .BIB",
+    "exportBib": "Exportar Como .bib",
     "summary": "{{filtered}} exibidas · {{shown}} nesta página",
     "prevPage": "Página anterior",
     "nextPage": "Próxima página",

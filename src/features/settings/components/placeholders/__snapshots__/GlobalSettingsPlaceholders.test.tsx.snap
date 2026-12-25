@@ -5,9 +5,9 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
   <div>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
-        Universal Settings
+        Universal settings
       </p>
       <h1
         class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
@@ -137,9 +137,9 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
-        Universal Settings
+        Universal settings
       </p>
       <h1
         class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
@@ -188,7 +188,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               class="flex items-baseline gap-2"
             >
               <span
-                class="font-serif text-[15px] font-medium tracking-tight"
+                class="font-serif text-[15px] tracking-tight"
               >
                 Linen
               </span>
@@ -196,16 +196,16 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
                 class="flex-1"
               />
               <span
-                class="font-mono tracking-[0.11em] text-[9px] opacity-60"
+                class="font-sans text-[12px] leading-none opacity-60"
               >
                 default
               </span>
             </div>
             <span
-              class="absolute right-2.5 top-2.5 px-1.5 font-mono text-[9px] tracking-wider"
+              class="absolute right-2.5 top-2.5 px-1.5 font-sans text-[12px]"
               style="background: rgb(17, 17, 17); color: rgb(255, 255, 255);"
             >
-              ON
+              On
             </span>
           </div>
           <div
@@ -229,7 +229,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               class="flex items-baseline gap-2"
             >
               <span
-                class="font-serif text-[15px] font-medium tracking-tight"
+                class="font-serif text-[15px] tracking-tight"
               >
                 Studio
               </span>
@@ -237,7 +237,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
                 class="flex-1"
               />
               <span
-                class="font-mono tracking-[0.11em] text-[9px] opacity-60"
+                class="font-sans text-[12px] leading-none opacity-60"
               >
                 neutral
               </span>
@@ -264,7 +264,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               class="flex items-baseline gap-2"
             >
               <span
-                class="font-serif text-[15px] font-medium tracking-tight"
+                class="font-serif text-[15px] tracking-tight"
               >
                 Midnight
               </span>
@@ -272,7 +272,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
                 class="flex-1"
               />
               <span
-                class="font-mono tracking-[0.11em] text-[9px] opacity-60"
+                class="font-sans text-[12px] leading-none opacity-60"
               >
                 dark
               </span>
@@ -304,7 +304,23 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
               style="background: rgb(17, 17, 17);"
             >
-              ✓
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-check h-3 w-3"
+                fill="none"
+                height="24"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M20 6 9 17l-5-5"
+                />
+              </svg>
             </span>
             <span
               aria-hidden="true"
@@ -364,9 +380,9 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
-        Universal Settings
+        Universal settings
       </p>
       <h1
         class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
@@ -494,7 +510,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               L
             </span>
             <span
-              class="ml-1 font-mono text-[11px] text-ink-3"
+              class="ml-1 font-sans text-[12px] text-ink-3"
             >
               17 px
             </span>
@@ -564,9 +580,9 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
-        Universal Settings
+        Universal settings
       </p>
       <h1
         class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
@@ -582,7 +598,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         class="mb-8"
       >
         <h3
-          class="font-mono text-ink-3 text-[10px] tracking-[0.08em] mb-2"
+          class="font-sans text-[12px] text-ink-3 mb-2"
         >
           Navigation
         </h3>
@@ -595,7 +611,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Open settings
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             Ctrl+,
           </kbd>
@@ -609,7 +625,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Quick settings
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             Ctrl+K
           </kbd>
@@ -623,7 +639,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Find in doc
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             Ctrl+F
           </kbd>
@@ -637,7 +653,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Toggle focus
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             Ctrl+.
           </kbd>
@@ -651,7 +667,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Toggle inspector
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             Ctrl+I
           </kbd>
@@ -661,7 +677,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         class="mb-8"
       >
         <h3
-          class="font-mono text-ink-3 text-[10px] tracking-[0.08em] mb-2"
+          class="font-sans text-[12px] text-ink-3 mb-2"
         >
           Formatting
         </h3>
@@ -674,7 +690,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Bold
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             Ctrl+B
           </kbd>
@@ -688,7 +704,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Italic
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             Ctrl+I
           </kbd>
@@ -702,7 +718,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Underline
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             Ctrl+U
           </kbd>
@@ -716,7 +732,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Heading 1
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             # →
           </kbd>
@@ -730,7 +746,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Heading 2
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             ## →
           </kbd>
@@ -740,7 +756,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         class="mb-8"
       >
         <h3
-          class="font-mono text-ink-3 text-[10px] tracking-[0.08em] mb-2"
+          class="font-sans text-[12px] text-ink-3 mb-2"
         >
           Modes
         </h3>
@@ -753,7 +769,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Write mode
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             Ctrl+1
           </kbd>
@@ -767,7 +783,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Read mode
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             Ctrl+2
           </kbd>
@@ -781,7 +797,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Split mode
           </span>
           <kbd
-            class="font-mono tracking-wide text-[11px] text-ink"
+            class="font-sans text-[12px] text-ink"
           >
             Ctrl+3
           </kbd>
@@ -790,9 +806,9 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
-        Universal Settings
+        Universal settings
       </p>
       <h1
         class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
@@ -811,12 +827,12 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
           class="border border-rule p-4"
         >
           <div
-            class="font-serif text-[16px] font-medium tracking-tight text-ink"
+            class="font-serif text-[16px] tracking-tight text-ink"
           >
             Fiction
           </div>
           <div
-            class="font-mono tracking-[0.11em] text-[10px] text-ink-3 mt-1"
+            class="font-sans text-[12px] leading-none text-ink-3 mt-1"
           >
             Manuscript · World · Workshop
           </div>
@@ -825,12 +841,12 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
           class="border border-rule p-4"
         >
           <div
-            class="font-serif text-[16px] font-medium tracking-tight text-ink"
+            class="font-serif text-[16px] tracking-tight text-ink"
           >
             Research
           </div>
           <div
-            class="font-mono tracking-[0.11em] text-[10px] text-ink-3 mt-1"
+            class="font-sans text-[12px] leading-none text-ink-3 mt-1"
           >
             Sources · Notes · Drafts
           </div>
@@ -839,12 +855,12 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
           class="border border-rule p-4"
         >
           <div
-            class="font-serif text-[16px] font-medium tracking-tight text-ink"
+            class="font-serif text-[16px] tracking-tight text-ink"
           >
             Journal
           </div>
           <div
-            class="font-mono tracking-[0.11em] text-[10px] text-ink-3 mt-1"
+            class="font-sans text-[12px] leading-none text-ink-3 mt-1"
           >
             Daily · Weekly · Reflections
           </div>
@@ -853,12 +869,12 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
           class="border border-rule p-4"
         >
           <div
-            class="font-serif text-[16px] font-medium tracking-tight text-ink"
+            class="font-serif text-[16px] tracking-tight text-ink"
           >
             Essay
           </div>
           <div
-            class="font-mono tracking-[0.11em] text-[10px] text-ink-3 mt-1"
+            class="font-sans text-[12px] leading-none text-ink-3 mt-1"
           >
             Outline · Drafts · Final
           </div>
@@ -867,9 +883,9 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
-        Universal Settings
+        Universal settings
       </p>
       <h1
         class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
@@ -901,20 +917,20 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               Evidence
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
               #FFF3A8
             </div>
           </div>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            rename
+            Rename
           </span>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            tune
+            Tune
           </span>
         </div>
         <div
@@ -934,20 +950,20 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               To revise
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
               #FFD6E0
             </div>
           </div>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            rename
+            Rename
           </span>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            tune
+            Tune
           </span>
         </div>
         <div
@@ -967,20 +983,20 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               Reference
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
               #CFE3FA
             </div>
           </div>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            rename
+            Rename
           </span>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            tune
+            Tune
           </span>
         </div>
         <div
@@ -1000,20 +1016,20 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               Quote
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
               #D6EBCF
             </div>
           </div>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            rename
+            Rename
           </span>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            tune
+            Tune
           </span>
         </div>
         <div
@@ -1033,29 +1049,29 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               Loose end
             </div>
             <div
-              class="font-mono tracking-[0.11em] text-[10px] text-ink-3"
+              class="font-sans text-[12px] leading-none text-ink-3"
             >
               #E8E8E8
             </div>
           </div>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            rename
+            Rename
           </span>
           <span
-            class="font-sans text-[11px] text-ink-3"
+            class="font-sans text-[12px] text-ink-3"
           >
-            tune
+            Tune
           </span>
         </div>
       </div>
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
-        Universal Settings
+        Universal settings
       </p>
       <h1
         class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
@@ -1112,9 +1128,9 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
-        Universal Settings
+        Universal settings
       </p>
       <h1
         class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
@@ -1207,9 +1223,9 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
-        Universal Settings
+        Universal settings
       </p>
       <h1
         class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
@@ -1308,9 +1324,9 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
-        Universal Settings
+        Universal settings
       </p>
       <h1
         class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
@@ -1384,9 +1400,9 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-mono text-ink-3 text-[10px] mb-1 tracking-[0.1em]"
+        class="font-sans text-[12px] text-ink-3 mb-1"
       >
-        Universal Settings
+        Universal settings
       </p>
       <h1
         class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"

@@ -51,12 +51,12 @@ const ItemInner = ({
     {badge !== undefined && (
       <span
         data-testid={testId ? `${testId}-badge` : undefined}
-        className="font-mono text-[9px] tracking-wider text-ink-3"
+        className="font-sans text-[12px] text-ink-3"
       >
         {badge}
       </span>
     )}
-    {kbd && <span className="font-mono text-[10px] text-ink-4">{kbd}</span>}
+    {kbd && <span className="font-sans text-[12px] text-ink-3">{kbd}</span>}
   </span>
 );
 
@@ -138,10 +138,10 @@ export const SpaceMenuPopover = ({ space, onRename }: SpaceMenuPopoverProps) => 
       className="w-60 bg-paper font-sans pb-1.5"
     >
       <div className="border-b border-rule px-3.5 pb-2.5 pt-3">
-        <div className="font-serif text-[15px] font-medium tracking-tight text-ink">
+        <div className="font-serif text-[15px] tracking-tight text-ink">
           {space.name}
         </div>
-        <Eyebrow size={9} className="mt-0.5">
+        <Eyebrow className="mt-0.5">
           {t('spaceMenu.thisSpace')}
         </Eyebrow>
       </div>

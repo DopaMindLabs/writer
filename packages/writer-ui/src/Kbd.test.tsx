@@ -64,6 +64,12 @@ describe('Kbd', () => {
     expect(screen.getByText('Ctrl+Enter')).toBeInTheDocument();
   });
 
+  it('renders the hint as a caption', () => {
+    mockApple(false);
+    render(<Kbd keys="?" />);
+    expect(screen.getByText('?')).toHaveClass('font-sans', 'text-[12px]', 'text-ink-3');
+  });
+
   it('renders the inline variant as the same kbd text for use inside prose', () => {
     mockApple(false);
     render(<Kbd keys={'mod+\\'} variant="inline" />);

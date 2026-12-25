@@ -42,7 +42,7 @@ export const AboutScreen = () => {
               {t('about.licenseLinkText')}
             </Link>
           </TypographyP>
-          <BlockQuote cite={<>&mdash; ARSI &ldquo;HAKITA&rdquo; PATALA</>}>
+          <BlockQuote cite={<>&mdash; Arsi &ldquo;Hakita&rdquo; Patala</>}>
             <p>
               &lsquo;Culture shouldn&rsquo;t exist only for those who can afford
               it&rsquo;
@@ -53,7 +53,7 @@ export const AboutScreen = () => {
         <AboutStatusSection />
 
         <section className="mt-8 border-t border-rule pt-8">
-          <TypographyLabel className="tracking-[0.12em]">
+          <TypographyLabel>
             {t('about.sourceLabel')}
           </TypographyLabel>
           <TypographyLead className="mt-3">
@@ -75,12 +75,12 @@ const AboutStatusSection = () => {
   return (
     <section className="mt-12 border-t border-rule pt-8">
       <TypographyLabel
-        className="tracking-[0.12em] text-info"
+        className="text-info"
       >
         {t('about.statusLabel')}
       </TypographyLabel>
-      <div className="mt-3 flex gap-3 rounded-sm border-l-2 border-info bg-info-bg px-4 py-3">
-        <Info className="mt-1 h-4 w-4 shrink-0 text-info" />
+      <div className="mt-3 flex gap-3 border-l-2 border-info-base bg-info-bg px-4 py-3">
+        <Info className="mt-1 h-4 w-4 shrink-0 text-info-base" />
         <TypographyLead className="text-info">
           <strong className="font-semibold">
             {t('about.statusValueStrong', { version: APP_VERSION_LABEL })}

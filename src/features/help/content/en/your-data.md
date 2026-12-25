@@ -28,13 +28,13 @@ Export your writing to take it with you or keep a safe copy. A whole space
 exports as a timestamped **space archive** (.zip); citations export as
 [BibTeX](citations-and-bibliography).
 
-On a Mac, choose **Space Settings → Backups → Snapshot now**, then pick a
+On a Mac, choose **Space settings → Backups → Snapshot now**, then pick a
 folder in the Save dialogue. Keep the `.zip` extension. If you cancel or the
 file cannot be saved, your draft and the snapshot stay in Writer.
 
 If a save fails, the alert at the bottom left stays visible when you change
 screens. Choose **Dismiss** to close it. To try again, open
-**Space Settings → Backups** and choose **Download** beside the snapshot in **History**.
+**Space settings → Backups** and choose **Download** beside the snapshot in **History**.
 A snapshot inside the app is only a local copy. Save a ZIP somewhere safe as well.
 
 A space archive contains two layers: a readable tree of markdown files you can

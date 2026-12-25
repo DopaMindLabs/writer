@@ -13,10 +13,10 @@ export const MediaLibraryFooter = ({ shown, total }: MediaLibraryFooterProps) =>
 
   return (
     <footer className="mt-4 flex flex-wrap items-center justify-between gap-2">
-      <Eyebrow data-testid="media-library-footer-count" className="text-ink-4">
+      <Eyebrow data-testid="media-library-footer-count">
         {t('mediaLibrary.list.footerShowing', { shown, total })}
       </Eyebrow>
-      <Eyebrow className="text-ink-4">
+      <Eyebrow>
         <Trans
           i18nKey="mediaLibrary.list.footerBrainSpace"
           ns="screens"

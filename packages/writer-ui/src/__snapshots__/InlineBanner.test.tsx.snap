@@ -4,12 +4,12 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
 <div>
   <div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-danger bg-danger-bg text-danger"
+      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-danger-base bg-danger-bg text-danger"
       role="status"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-x h-3.5 w-3.5 mt-0.5 shrink-0"
+        class="lucide lucide-x h-3.5 w-3.5 mt-0.5 shrink-0 text-danger-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -43,12 +43,12 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
       </div>
     </div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-warning bg-warning-bg text-warning"
+      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-warning-base bg-warning-bg text-warning"
       role="status"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-3.5 w-3.5 mt-0.5 shrink-0"
+        class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-3.5 w-3.5 mt-0.5 shrink-0 text-warning-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -85,12 +85,12 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
       </div>
     </div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-success bg-success-bg text-success"
+      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-success-base bg-success-bg text-success"
       role="status"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-check h-3.5 w-3.5 mt-0.5 shrink-0"
+        class="lucide lucide-check h-3.5 w-3.5 mt-0.5 shrink-0 text-success-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -116,12 +116,12 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
       </div>
     </div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-info bg-info-bg text-info"
+      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-info-base bg-info-bg text-info"
       role="status"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-info h-3.5 w-3.5 mt-0.5 shrink-0"
+        class="lucide lucide-info h-3.5 w-3.5 mt-0.5 shrink-0 text-info-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -161,12 +161,12 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
       </div>
     </div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-info bg-info-bg text-info"
+      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-info-base bg-info-bg text-info"
       role="status"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-info h-3.5 w-3.5 mt-0.5 shrink-0"
+        class="lucide lucide-info h-3.5 w-3.5 mt-0.5 shrink-0 text-info-base"
         fill="none"
         height="24"
         stroke="currentColor"

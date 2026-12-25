@@ -1,20 +1,15 @@
 import { cva, type VariantProps } from './variants.js';
 
 /**
- * The mono micro-label voice — tracked, tight leading. Shared by
- * `Eyebrow` (above titled blocks) and `SectionLabel` (menu / settings group
- * headings), and by `DropdownMenuLabel`, so every mono micro-label is one
- * recipe rather than a hand-rolled variant per surface.
+ * The caption voice: Geist, 12 px, tight leading. Shared by `Eyebrow` (above
+ * titled blocks) and `SectionLabel` (menu / settings group headings), and by
+ * `DropdownMenuLabel`, so every caption is one recipe rather than a
+ * hand-rolled variant per surface.
  */
 export const eyebrowRecipe = cva(
-  'font-mono tracking-[0.11em] leading-none',
+  'font-sans text-[12px] leading-none',
   {
     variants: {
-      size: {
-        9: 'text-[9px]',
-        10: 'text-[10px]',
-        11: 'text-[11px]',
-      },
       tone: {
         ink: 'text-ink',
         ink2: 'text-ink-2',
@@ -30,7 +25,7 @@ export const eyebrowRecipe = cva(
         inherit: '',
       },
     },
-    defaultVariants: { size: 10, tone: 'ink3' },
+    defaultVariants: { tone: 'ink3' },
   },
 );
 

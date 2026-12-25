@@ -2,26 +2,14 @@ import { useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useUI } from '@/core/state/ui';
 import type { Doc } from '@/core/database/schema';
-import { asOperationId, asPrincipalId } from 'writer-sync/core';
+import { sampleDoc, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { VersionHistoryModal } from './VersionHistoryModal';
 
-const entityMetadata = {
-  accessScopeId: 's1',
-  createdBy: asPrincipalId('me'),
-  updatedBy: asPrincipalId('me'),
-  mutationId: asOperationId('op-1'),
-  logicalUpdatedAt: { millis: 0, counter: 0 },
-};
-
 const doc: Doc = {
-  ...entityMetadata,
-  id: 'd1',
-  spaceId: 's1',
-  sectionId: 'sec1',
+  ...sampleDoc,
   name: 'The bell-keeper',
-  body: 'The bell rang twice across the quiet valley.',
+  body: serializedBody('The bell rang twice across the quiet valley.'),
   meta: { wordCount: 8 },
-  updatedAt: 1704067200000,
 };
 
 const OpenModal = () => {

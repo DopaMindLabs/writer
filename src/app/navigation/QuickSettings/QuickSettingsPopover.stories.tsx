@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Popover } from '@dopamindlabs/writer-ui/popover';
 import { QuickSettingsPopover } from './QuickSettingsPopover';
 
 const meta = {
@@ -7,9 +8,11 @@ const meta = {
   parameters: { layout: 'centered' },
   decorators: [
     (Story) => (
-      <div className="border border-rule">
-        <Story />
-      </div>
+      <Popover open>
+        <div className="border border-rule">
+          <Story />
+        </div>
+      </Popover>
     ),
   ],
 } satisfies Meta<typeof QuickSettingsPopover>;

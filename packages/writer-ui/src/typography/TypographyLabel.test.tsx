@@ -2,29 +2,15 @@ import { render, screen } from '@testing-library/react';
 import { TypographyLabel } from './TypographyLabel';
 
 describe('TypographyLabel', () => {
-  it('renders a p element with the default variant', () => {
+  it('renders a p element in the caption voice', () => {
     render(<TypographyLabel>label</TypographyLabel>);
     const el = screen.getByText('label');
     expect(el.tagName).toBe('P');
     expect(el).toHaveClass(
-      'font-mono',
-      'text-[10px]',
-      'tracking-[0.08em]',
+      'font-sans',
+      'text-[12px]',
       'text-ink-3',
     );
-  });
-
-  it('applies the wide variant', () => {
-    render(<TypographyLabel variant="wide">wide</TypographyLabel>);
-    expect(screen.getByText('wide')).toHaveClass(
-      'text-[10px]',
-      'tracking-wider',
-    );
-  });
-
-  it('applies the xs variant', () => {
-    render(<TypographyLabel variant="xs">xs</TypographyLabel>);
-    expect(screen.getByText('xs')).toHaveClass('text-xs', 'tracking-wider');
   });
 
   it('renders through to the child tag when asChild is set', () => {
@@ -35,7 +21,7 @@ describe('TypographyLabel', () => {
     );
     const el = screen.getByText('section');
     expect(el.tagName).toBe('H3');
-    expect(el).toHaveClass('font-mono');
+    expect(el).toHaveClass('font-sans');
   });
 
   it('merges custom className', () => {
@@ -53,12 +39,10 @@ describe('TypographyLabel', () => {
   });
 
   describe('snapshot', () => {
-    it('should match the snapshot across all variants and asChild', () => {
+    it('should match the snapshot with and without asChild', () => {
       const { container } = render(
         <div>
-          <TypographyLabel variant="default">Default</TypographyLabel>
-          <TypographyLabel variant="wide">Wide</TypographyLabel>
-          <TypographyLabel variant="xs">Xs</TypographyLabel>
+          <TypographyLabel>Default</TypographyLabel>
           <TypographyLabel asChild>
             <h3>As child</h3>
           </TypographyLabel>

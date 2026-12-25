@@ -68,13 +68,13 @@ const BackupRow = ({ backup, onDownload, onDelete, onRestore }: BackupRowProps) 
   const { t } = useTranslation('screens');
   return (
     <tr data-testid={`backup-row-${backup.id}`} className="border-b border-rule">
-      <td className="py-2.5 font-mono text-[12px] text-ink">
+      <td className="py-2.5 font-sans text-[12px] text-ink">
         {formatRelativeTime(backup.when, t)}
       </td>
-      <Eyebrow asChild size={10} tone="ink2">
+      <Eyebrow asChild tone="ink2">
         <td className="py-2.5">{t(`settings.space.backups.kind.${backup.kind}`)}</td>
       </Eyebrow>
-      <td className="py-2.5 text-right font-mono text-[12px] text-ink-2">
+      <td className="py-2.5 text-right font-sans text-[12px] text-ink-2">
         {formatBytes(backup.size)}
       </td>
       <td className="py-2.5 text-right">
@@ -127,7 +127,7 @@ export const BackupsHistoryTable = ({
           className="mt-3 w-full border-collapse text-[13px]"
         >
           <thead>
-            <Eyebrow asChild size={9} tone="ink3">
+            <Eyebrow asChild tone="ink3">
               <tr className="border-b border-rule">
                 <th className="py-2 text-left font-normal">
                   {t('settings.space.backups.columns.when')}

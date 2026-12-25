@@ -27,12 +27,12 @@ const meta = {
     sections: [
       {
         key: 'today',
-        label: 'ADDED TODAY',
+        label: 'Added today',
         items: [item('a', 'On the Origin of Species.pdf', 502)],
       },
       {
         key: 'oct',
-        label: 'OCTOBER',
+        label: 'October',
         items: [item('b', 'The Voyage of the Beagle.pdf', 432)],
       },
     ],

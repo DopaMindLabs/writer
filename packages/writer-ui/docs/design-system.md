@@ -10,11 +10,12 @@ Use Storybook to review each control in context. Set the theme in the toolbar an
 | --- | --- |
 | Surfaces and text | Use `paper` and `paper-2` for surfaces, `ink` for primary copy and `ink-2` for secondary text. Reserve lighter tones for low-emphasis details. |
 | Structure | Use square corners and one-pixel `rule` or `rule-s` dividers. Reserve overlay shadows and scrims for floating surfaces. |
-| Feedback | Pair each of `success`, `info`, `warning` and `danger` with its background, a label and a meaningful symbol. The error status uses the danger palette. |
+| Feedback | Pair each of `success`, `info`, `warning` and `danger` with its background, a label and a meaningful symbol. Each role has three steps: text, `-base` for icons and borders, and `-bg` for the tint. The error status uses the danger palette. |
 | Content | Reserve `hl-*` for annotations and `presence-*` for collaborator indicators. |
-| Type | Geist for controls, Source Serif 4 for prose and editorial headings, Geist Mono for shortcuts and metadata. The host can load those fonts or use the system fallbacks. |
+| Type | Geist for controls and captions, Source Serif 4 for prose and editorial headings, Geist Mono for code and file names only. The host can load those fonts or use the system fallbacks. |
+| Captions | Labels, dates, counts and shortcuts are Geist 12 px in `ink-3`, in sentence case, with no added letter-spacing. |
 
-Set `data-theme` on the document element so menus, dialogs and tooltips mounted outside the app root inherit the selected palette. The default is `light`. The other values are `dark`, `hc-light` and `hc-dark`. Applications own theme selection and persistence. To customise a palette, override the semantic variables on the same element after loading the stylesheet. The component utilities use CSS layers and omit a page-wide reset.
+Set `data-theme` on the document element so menus, dialogs and tooltips mounted outside the app root inherit the selected palette. The default is `light`. The other values are `dark`, `hc-light` and `hc-dark`. Applications own theme selection and persistence. To customise a palette, override the semantic variables on the same element after loading the stylesheet. The component utilities use CSS layers and omit a page-wide reset. The controls assume the host has one: load Tailwind's `preflight.css`, as Writer and this Storybook do, or an equivalent that clears list, button and fieldset styles and sets a line height of 1.5.
 
 ## Controls and keyboard behaviour
 

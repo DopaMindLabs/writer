@@ -1,6 +1,7 @@
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { useTranslation } from 'react-i18next';
 import type { Citation } from '@/core/database/schema';
+import { TYPE_LABELS } from '@/features/citations/components/citationTypes';
 import { CopyTagButton } from '@/features/citations/components/list/CopyTagButton';
 
 interface CitationDetailFieldsProps {
@@ -43,7 +44,7 @@ export const CitationDetailFields = ({
       <div className="flex flex-col gap-1">
         <span className={labelCls}>{t('citations.edit.yearLabel')}</span>
         <span
-          className={cn(valueCls, 'font-mono')}
+          className={valueCls}
           data-testid={`${detailTestId}-year`}
         >
           {c.year > 0 ? c.year : '—'}
@@ -52,10 +53,10 @@ export const CitationDetailFields = ({
       <div className="flex flex-col gap-1">
         <span className={labelCls}>{t('citations.edit.typeLabel')}</span>
         <span
-          className={cn(valueCls, 'font-mono tracking-wider')}
+          className={valueCls}
           data-testid={`${detailTestId}-type`}
         >
-          {c.type}
+          {TYPE_LABELS[c.type]}
         </span>
       </div>
     </div>

@@ -118,7 +118,7 @@ const NoteContextMenu = ({ x, y, onDelete, onClose }: NoteContextMenuProps) => {
       data-testid="brain-note-context-menu"
       role="menu"
       style={{ left: x, top: y }}
-      className="fixed z-50 min-w-[10rem] border border-ink bg-paper py-1 shadow-md"
+      className="fixed z-50 min-w-[10rem] border border-ink bg-paper py-1 shadow-overlay-popover"
     >
       <button
         type="button"
@@ -326,7 +326,7 @@ const NoteAddImageButton = ({ note, onAddImages }: NoteAddImageButtonProps) => {
           data-no-drag
           iconSize="xs"
           data-testid={`brain-note-${note.id}-add-image`}
-          className="h-4 w-4 rounded-sm text-ink-4 opacity-0 hover:bg-paper-2 group-hover:opacity-100"
+          className="h-4 w-4 text-ink-3 opacity-0 hover:bg-paper-2 group-hover:opacity-100"
         />
       )}
     </FileInputTrigger>
@@ -356,7 +356,7 @@ const NoteHeader = ({
   return (
     <div
       className={cn(
-        eyebrowRecipe({ tone: 'ink4' }),
+        eyebrowRecipe(),
         'flex items-center gap-1.5',
       )}
     >
@@ -375,12 +375,12 @@ const NoteHeader = ({
           data-no-drag
           iconSize="xs"
           data-testid={`brain-note-${note.id}-doc-link`}
-          className="h-4 w-4 rounded-sm hover:bg-paper-2"
+          className="h-4 w-4 hover:bg-paper-2"
         />
       )}
       {isSeedFetched && (
         <Globe
-          className="h-3 w-3 text-ink-4"
+          className="h-3 w-3 text-ink-3"
           aria-label={t('brainSpace.note.fetchedContent')}
           data-testid={`brain-note-${note.id}-fetched-icon`}
         />
@@ -395,7 +395,7 @@ const NoteHeader = ({
         data-no-drag
         iconSize="xs"
         data-testid={`brain-note-${note.id}-open-details`}
-        className="ml-1 h-4 w-4 rounded-sm text-ink-4 opacity-0 hover:bg-paper-2 group-hover:opacity-100"
+        className="ml-1 h-4 w-4 text-ink-3 opacity-0 hover:bg-paper-2 group-hover:opacity-100"
       />
     </div>
   );
@@ -460,7 +460,7 @@ const NoteTitle = ({
       onClick={onStartEdit}
       data-no-drag
       data-testid={`brain-note-${note.id}-add-title`}
-      className="self-start font-mono text-[9px] tracking-wider text-ink-4 opacity-0 hover:text-ink-2 group-hover:opacity-100"
+      className="self-start font-sans text-[12px] text-ink-3 opacity-0 hover:text-ink-2 group-hover:opacity-100"
     >
       {t('brainSpace.note.addTitleCta')}
     </button>
@@ -589,10 +589,10 @@ const ImageCardEmpty = ({ note, onAddImages }: ImageCardEmptyProps) => {
           }}
           data-no-drag
           data-testid={`brain-note-${note.id}-image-dropzone`}
-          className="flex flex-1 flex-col items-center justify-center gap-1.5 border border-dashed border-rule bg-paper-2 py-6 text-ink-4 hover:border-ink hover:text-ink-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+          className="flex flex-1 flex-col items-center justify-center gap-1.5 border border-dashed border-rule bg-paper-2 py-6 text-ink-3 hover:border-ink hover:text-ink-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
         >
           <ImagePlus className="h-5 w-5" />
-          <span className="font-mono text-[10px] tracking-wider">
+          <span className="font-sans text-[12px]">
             {t('brainSpace.note.addPictureCta')}
           </span>
         </button>

@@ -117,7 +117,7 @@ const DocBreadcrumb = ({
       {docName && (
         <>
           {!focus && (
-            <span className="hidden text-ink-4 md:inline">/</span>
+            <span className="hidden text-ink-3 md:inline">/</span>
           )}
           <EditableDocName docId={docId} docName={docName} />
           {crumbSuffix && (
@@ -154,8 +154,8 @@ const CitationsTrigger = ({
     <span>{t('topbar.citations')}</span>
   );
   const citeBaseClass = focus
-    ? 'hidden h-7 w-7 items-center justify-center rounded-md transition-colors md:inline-flex'
-    : 'hidden items-center rounded-md px-2 py-1 font-sans text-[12px] lowercase transition-colors md:inline-flex';
+    ? 'hidden h-7 w-7 items-center justify-center transition-colors md:inline-flex'
+    : 'hidden items-center px-2 py-1 font-sans text-[12px] transition-colors md:inline-flex';
   const citeRestClass = onCitations
     ? 'text-ink hover:bg-paper-2'
     : 'text-ink-3 hover:bg-paper-2 hover:text-ink';
@@ -258,7 +258,7 @@ const TopbarLeftTools = ({
         <ComingSoon hint={t('topbar.findInDoc')} side="bottom" className="hidden md:inline-flex">
           <span
             aria-label={t('topbar.findInDoc')}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3"
+            className="inline-flex h-7 w-7 items-center justify-center text-ink-3"
           >
             <Search className="h-3.5 w-3.5" />
           </span>

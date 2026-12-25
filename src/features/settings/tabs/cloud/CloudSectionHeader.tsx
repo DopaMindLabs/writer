@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { TypographyH2 } from '@dopamindlabs/writer-ui/typography';
 
 /**
  * The cloud section's heading: title, subtitle, and the beta notice naming the
@@ -9,7 +10,7 @@ export const CloudSectionHeader = () => {
   const k = (name: string) => t(`settings.cloud.${name}`);
   return (
     <>
-      <h2 className="text-[15px] font-semibold text-ink">{k('title')}</h2>
+      <TypographyH2>{k('title')}</TypographyH2>
       <p className="mt-1 max-w-[540px] font-serif text-[13px] text-ink-2">
         {k('subtitle')}
       </p>

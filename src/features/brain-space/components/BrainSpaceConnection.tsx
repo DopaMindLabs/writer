@@ -1,3 +1,4 @@
+import { X } from '@dopamindlabs/writer-ui/icons';
 import { db } from '@/core/database/db';
 import type { Connection, Note } from '@/core/database/schema';
 
@@ -47,16 +48,7 @@ export const BrainSpaceConnection = ({
         pointerEvents="none"
       >
         <circle cx={mx} cy={my} r={8} fill="var(--paper)" stroke="var(--ink)" />
-        <text
-          x={mx}
-          y={my + 3}
-          fontSize={10}
-          textAnchor="middle"
-          fill="var(--ink)"
-          fontFamily="monospace"
-        >
-          ×
-        </text>
+        <X x={mx - 5} y={my - 5} width={10} height={10} color="var(--ink)" aria-hidden />
       </g>
     </g>
   );

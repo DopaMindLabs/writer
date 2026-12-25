@@ -95,7 +95,7 @@ const components: Components = {
     return (
       <h3
         id={id}
-        className="mt-6 scroll-mt-24 font-serif text-[15px] font-medium text-ink"
+        className="mt-6 scroll-mt-24 font-serif text-[15px] text-ink"
       >
         {content}
       </h3>
@@ -122,13 +122,13 @@ const components: Components = {
     const keys = chordOf(toText(children));
     if (keys !== null) return <Kbd keys={keys} variant="inline" />;
     return (
-      <code className="rounded-sm bg-paper-2 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">
+      <code className="bg-paper-2 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">
         {children}
       </code>
     );
   },
   pre: ({ children }) => (
-    <pre className="mt-4 overflow-x-auto rounded-md border border-rule bg-paper-2 p-4 font-mono text-[13px] text-ink">
+    <pre className="mt-4 overflow-x-auto border border-rule bg-paper-2 p-4 font-mono text-[13px] text-ink">
       {children}
     </pre>
   ),

@@ -74,10 +74,10 @@ const ModeTab = ({ tab, to, active, isFocus, label }: ModeTabProps) => {
             aria-label={label}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors',
+              'inline-flex h-7 w-7 items-center justify-center transition-colors',
               active
                 ? 'text-ink'
-                : 'text-ink-4 hover:bg-paper-2 hover:text-ink-2',
+                : 'text-ink-3 hover:bg-paper-2 hover:text-ink',
               tab.key === 'split' && 'hidden md:inline-flex',
             )}
           >
@@ -96,7 +96,7 @@ const ModeTab = ({ tab, to, active, isFocus, label }: ModeTabProps) => {
         'pb-0.5 transition-colors',
         active
           ? 'border-b border-ink font-medium text-ink'
-          : 'text-ink-4 hover:text-ink-2',
+          : 'text-ink-3 hover:text-ink',
         tab.key === 'split' && 'hidden md:inline',
       )}
     >
@@ -142,7 +142,7 @@ export const ModeTabs = ({ mode, spaceId, docId, fallbackDocId }: ModeTabsProps)
   return (
     <nav
       className={cn(
-        'inline-flex items-center font-mono text-[11px]',
+        'inline-flex items-center font-sans text-[12px]',
         isFocus ? 'gap-1' : 'gap-4',
       )}
     >
@@ -200,7 +200,7 @@ const FocusToggleLink = ({ to, focused }: FocusToggleLinkProps) => {
             data-testid="focus-toggle"
             to={to}
             aria-label={t('topbar.exitFocus')}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 hover:bg-paper-2 hover:text-ink"
+            className="inline-flex h-7 w-7 items-center justify-center text-ink-3 hover:bg-paper-2 hover:text-ink"
           >
             <Minimize2 className="h-3.5 w-3.5" />
           </Link>
@@ -218,7 +218,7 @@ const FocusToggleLink = ({ to, focused }: FocusToggleLinkProps) => {
           to={to}
           title={t('topbar.focusTitleFocus', { shortcut })}
           aria-label={t('topbar.enterFocus')}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+          className="inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
         >
           <Maximize2 className="h-3.5 w-3.5" aria-hidden />
         </Link>

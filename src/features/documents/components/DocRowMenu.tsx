@@ -49,7 +49,7 @@ export const DocRowMenu = ({ doc, active, onRename, canManage }: DocRowMenuProps
             iconSize="xs"
             strokeWidth={1.25}
             label={t('sidebar.docMenuAria', { name: doc.name })}
-            className="text-ink-4 transition-opacity hover:bg-transparent data-[state=open]:bg-transparent md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100"
+            className="text-ink-3 transition-opacity hover:bg-transparent data-[state=open]:bg-transparent md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100"
           />
         </DropdownMenuTrigger>
         <DropdownMenuContent

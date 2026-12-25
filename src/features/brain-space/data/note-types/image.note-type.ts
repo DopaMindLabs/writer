@@ -4,7 +4,7 @@ import type { NoteTypeDescriptor } from './types';
 
 const descriptor: NoteTypeDescriptor = {
   kind: NoteKind.Image,
-  label: 'image',
+  label: 'Image',
   layout: NoteLayout.Image,
   version: '1.0.0',
   stage: TemplateStage.Beta,

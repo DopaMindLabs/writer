@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cn } from './cn.js';
-import { Eyebrow } from './Eyebrow.js';
+import { StatusGlyph } from './StatusGlyph.js';
 
 export interface FormRowProps extends HTMLAttributes<HTMLDivElement> {
   label: ReactNode;
@@ -124,10 +124,9 @@ export const FormRow = forwardRef<HTMLDivElement, FormRowProps>(
         <div className="flex flex-col gap-1.5">
           <div>{describeChild(children, describedIds)}</div>
           {error ? (
-            <Eyebrow tone="ink" id={errorId} data-testid={errorTestId} role="alert">
-              <span aria-hidden>✕ </span>
+            <StatusGlyph kind="error" id={errorId} data-testid={errorTestId} role="alert">
               {error}
-            </Eyebrow>
+            </StatusGlyph>
           ) : null}
         </div>
       </div>

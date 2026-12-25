@@ -9,10 +9,10 @@ describe('InlineBanner', () => {
         Reconnect to resume syncing.
       </InlineBanner>,
     );
-    expect(screen.getByRole('status')).toHaveClass('bg-warning-bg', 'border-warning');
+    expect(screen.getByRole('status')).toHaveClass('bg-warning-bg', 'border-warning-base');
     expect(screen.getByText('Permission lapsed')).toBeInTheDocument();
     expect(screen.getByText('Reconnect to resume syncing.')).toBeInTheDocument();
-    expect(container.querySelector('svg')).toBeInTheDocument();
+    expect(container.querySelector('svg')).toHaveClass('text-warning-base');
   });
 
   it('fires onAction when the action link is clicked', async () => {

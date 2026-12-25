@@ -27,7 +27,7 @@ export const CitationsListHeader = ({
     <div
       className={cn(
         colTemplate,
-        eyebrowRecipe({ size: 9 }),
+        eyebrowRecipe(),
         'sticky top-0 z-10 hidden gap-4 border-b border-rule bg-paper py-2',
         xPad,
       )}

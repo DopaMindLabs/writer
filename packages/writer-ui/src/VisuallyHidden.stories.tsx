@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { VisuallyHidden } from './VisuallyHidden';
 
 const meta = {
-  title: 'UI/VisuallyHidden',
+  title: 'Atoms/VisuallyHidden',
   component: VisuallyHidden,
   parameters: { layout: 'centered' },
   args: { children: null },

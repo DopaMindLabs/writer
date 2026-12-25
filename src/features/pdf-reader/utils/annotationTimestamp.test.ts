@@ -10,18 +10,18 @@ describe('formatAnnotationTimestamp', () => {
     expect(formatAnnotationTimestamp(at, false, now)).toBe('14:04');
   });
 
-  it('formats the previous calendar day as YESTERDAY', () => {
+  it('formats the previous calendar day as Yesterday', () => {
     const at = new Date('2026-07-06T09:00:00Z').getTime();
-    expect(formatAnnotationTimestamp(at, false, now)).toBe('YESTERDAY');
+    expect(formatAnnotationTimestamp(at, false, now)).toBe('Yesterday');
   });
 
   it('formats an older annotation as a short date', () => {
     const at = new Date('2026-06-24T09:00:00Z').getTime();
-    expect(formatAnnotationTimestamp(at, false, now)).toBe('24 JUN');
+    expect(formatAnnotationTimestamp(at, false, now)).toBe('24 Jun');
   });
 
-  it('appends · NOTE when the annotation has a note', () => {
+  it('appends · note when the annotation has a note', () => {
     const at = new Date('2026-07-07T14:04:00Z').getTime();
-    expect(formatAnnotationTimestamp(at, true, now)).toBe('14:04 · NOTE');
+    expect(formatAnnotationTimestamp(at, true, now)).toBe('14:04 · note');
   });
 });

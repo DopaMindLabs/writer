@@ -83,7 +83,7 @@ describe('TextField', () => {
         <TextField data-testid="tf-error" defaultValue="bad" error />,
       );
       const el = getByTestId('tf-error');
-      expect(el.className).toContain('border-ink');
+      expect(el.className).toContain('border-danger-base');
       expect(el).toHaveAttribute('aria-invalid', 'true');
     });
 

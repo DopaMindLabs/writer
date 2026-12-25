@@ -1,8 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SkipLink } from './SkipLink';
+import { Eyebrow } from './Eyebrow';
 
 const meta = {
-  title: 'UI/SkipLink',
+  title: 'Atoms/SkipLink',
   component: SkipLink,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof SkipLink>;
@@ -14,9 +15,9 @@ export const Default: Story = {
   render: () => (
     <div className="p-6">
       <SkipLink />
-      <p className="font-mono text-[11px] uppercase tracking-wide text-ink-3">
+      <Eyebrow>
         Press Tab to reveal the skip link.
-      </p>
+      </Eyebrow>
       <main id="main-content" className="mt-4">
         Main content
       </main>

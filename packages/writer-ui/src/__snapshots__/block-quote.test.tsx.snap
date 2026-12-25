@@ -13,7 +13,7 @@ exports[`BlockQuote > snapshot > should match the snapshot with and without a ci
     >
       To be, or not to be.
       <div
-        class="mt-2.5 font-mono text-[10px] not-italic tracking-[0.04em] text-ink-4"
+        class="mt-2.5 font-sans text-[12px] not-italic text-ink-3"
       >
         — Hamlet
       </div>

@@ -45,7 +45,7 @@ export const InfoPane = ({ docId, readOnly }: { docId: string; readOnly: boolean
 
   return (
     <div data-testid="doc-inspector-info" className="px-4 py-3.5">
-      <Eyebrow size={9} tone="ink2" className="mb-2.5">
+      <Eyebrow className="mb-2.5">
         {t('inspector.info.title')}
       </Eyebrow>
       <MetaRow

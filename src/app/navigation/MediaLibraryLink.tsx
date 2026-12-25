@@ -31,7 +31,7 @@ export const MediaLibraryLink = ({ spaceId, active }: MediaLibraryLinkProps) => 
       >
         {t('sidebar.mediaLibrary')}
       </span>
-      <Icon icon={Library} size="xs" className="text-ink-4" />
+      <Icon icon={Library} size="xs" className="text-ink-3" />
     </Link>
   );
 };

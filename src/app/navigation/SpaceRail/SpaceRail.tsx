@@ -33,7 +33,7 @@ export const SpaceRail = ({ activeSpaceId }: SpaceRailProps) => {
         <TooltipTrigger asChild>
           <Link
             to={routes.templates()}
-            className="flex h-9 w-9 items-center justify-center rounded-md text-ink-4 hover:bg-paper hover:text-ink-2"
+            className="flex h-9 w-9 items-center justify-center rounded-md text-ink-3 hover:bg-paper hover:text-ink-2"
             aria-label="Create new space"
           >
             <Plus className="h-4 w-4" />

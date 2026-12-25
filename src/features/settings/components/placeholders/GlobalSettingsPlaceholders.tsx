@@ -186,7 +186,7 @@ export const ShortcutsPlaceholder = () => {
               className="flex items-center justify-between border-b border-rule/60 py-2.5"
             >
               <span className="text-[13px] text-ink-2">{label}</span>
-              <Kbd keys={kbd} className="text-[11px] text-ink" />
+              <Kbd keys={kbd} className="text-ink" />
             </div>
           ))}
         </div>
@@ -212,7 +212,7 @@ export const TemplatesPlaceholder = () => {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {items.map(([name, sub]) => (
           <div key={name} className="border border-rule p-4">
-            <div className="font-serif text-[16px] font-medium tracking-tight text-ink">
+            <div className="font-serif text-[16px] tracking-tight text-ink">
               {name}
             </div>
             <Eyebrow className="mt-1">{sub}</Eyebrow>

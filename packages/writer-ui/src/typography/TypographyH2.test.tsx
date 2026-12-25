@@ -9,7 +9,7 @@ describe('TypographyH2', () => {
     expect(heading).toHaveClass(
       'font-serif',
       'text-[18px]',
-      'font-medium',
+      'font-normal',
       'text-ink',
     );
   });

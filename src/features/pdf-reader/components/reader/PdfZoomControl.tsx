@@ -31,7 +31,7 @@ export const PdfZoomControl = ({
   return (
     <div
       data-testid="pdf-zoom"
-      className="absolute bottom-5 right-5 z-10 flex items-center gap-1 rounded-sm border border-rule bg-paper px-1 py-0.5 shadow-sm @max-lg/pdf-page:bottom-16"
+      className="absolute bottom-5 right-5 z-10 flex items-center gap-1 border border-rule bg-paper px-1 py-0.5 @max-lg/pdf-page:bottom-16"
     >
       <IconButton
         icon={ZoomOut}
@@ -45,7 +45,7 @@ export const PdfZoomControl = ({
         data-testid="pdf-zoom-reset"
         aria-label={t('pdfReader.zoom.reset', { pct })}
         onClick={onResetZoom}
-        className="rounded-sm px-1 hover:bg-paper-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+        className="px-1 hover:bg-paper-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
       >
         <Eyebrow asChild>
           <span>{pct}%</span>

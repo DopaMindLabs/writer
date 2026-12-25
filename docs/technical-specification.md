@@ -371,7 +371,7 @@ Adapts to screen size and mode.
 | Element | Behavior |
 |---------|----------|
 | Doc-name breadcrumb | Double-click → rename mode (Enter commits / Escape reverts). |
-| Mode tabs | Write, Focus, Read, Split. Hidden in Focus mode. |
+| Mode tabs | Write, Focus, Read, Split. Hidden in Focus mode. Tabs that are not chosen keep a contrast of at least 4.5:1 in light and dark themes and 7:1 in both high-contrast themes. Reached by keyboard, a tab shows one thin line; a click or a tap shows none. |
 | Theme toggle | Dropdown to switch themes; icon (sun / moon / contrast) updates. |
 | Floating-toolbar toggle | Visible only when enabled in global Settings. |
 | Citations button | Opens the citations drawer / panel. |

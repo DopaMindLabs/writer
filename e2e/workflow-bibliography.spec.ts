@@ -67,7 +67,7 @@ test.describe('Workflow: building a bibliography', () => {
     await test.step('Then a valid edit saves', async () => {
       const editor = page.locator('div[data-testid^="citation-edit-"]');
       await editor.getByLabel('Tag').fill('wfSmith2021v2');
-      await editor.getByRole('button', { name: /^save$/ }).click();
+      await editor.getByRole('button', { name: /^Save$/ }).click();
       await expect(page.getByRole('status')).toContainText(/Updated 1 citation/i);
       await expect(page.getByText('wfSmith2021v2').first()).toBeVisible();
     });
@@ -78,7 +78,7 @@ test.describe('Workflow: building a bibliography', () => {
         .check();
       const bulkBar = page.getByRole('region', { name: /Bulk actions/i });
       await expect(bulkBar).toBeVisible();
-      const deleteButton = bulkBar.getByRole('button', { name: /^delete$/ });
+      const deleteButton = bulkBar.getByRole('button', { name: /^Delete$/ });
       page.once('dialog', (d) => void d.dismiss());
       await deleteButton.press('Enter');
       await expect(deleteButton).toBeFocused();
@@ -95,7 +95,7 @@ test.describe('Workflow: building a bibliography', () => {
       await expect(row.getByTestId(/-title$/)).toHaveText('Workflow edit subject');
       await expect(row.getByTestId(/-authors$/)).toHaveText('Jane Smith');
       await expect(row.getByTestId(/-year$/)).toHaveText('2021');
-      await expect(row.getByTestId(/-type$/)).toHaveText('article');
+      await expect(row.getByTestId(/-type$/)).toHaveText('Article');
     };
     await test.step('And re-adding one citation lets them export a .bib file', async () => {
       await page.getByTestId('citations-add-toggle').click();
@@ -116,7 +116,7 @@ test.describe('Workflow: building a bibliography', () => {
       await page.getByRole('checkbox', { name: 'Select all citations on this page' }).check();
       const bulkBar = page.getByRole('region', { name: /Bulk actions/i });
       page.once('dialog', (d) => void d.accept());
-      await bulkBar.getByRole('button', { name: /^delete$/ }).click();
+      await bulkBar.getByRole('button', { name: /^Delete$/ }).click();
       await expect(page.getByText(/no citations yet/i)).toBeVisible();
 
       await page.getByTestId('citations-file-input').setInputFiles(exportedFile);

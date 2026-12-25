@@ -648,7 +648,7 @@
     "cancel": "× abbrechen",
     "columns": { "tag": "Tag", "authors": "Autoren", "title": "Titel", "year": "Jahr", "type": "Typ", "used": "Verwendet" },
     "style": "Stil — Chicago (Autor-datum)",
-    "exportBib": "Als .BIB Exportieren",
+    "exportBib": "Als .bib Exportieren",
     "summary": "{{filtered}} gezeigt · {{shown}} auf dieser Seite",
     "prevPage": "Vorherige Seite",
     "nextPage": "Nächste Seite",

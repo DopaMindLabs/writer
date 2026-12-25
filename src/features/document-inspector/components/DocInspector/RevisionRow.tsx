@@ -34,12 +34,12 @@ export const RevisionRow = ({
         >
           {formatRevisionAge(revision.createdAt, t)}
         </div>
-        <div className="truncate font-serif text-[11px] italic text-ink-3">
+        <div className="truncate font-serif text-[12px] italic text-ink-3">
           {formatRevisionSubtitle(revision, t)}
         </div>
       </div>
       {isNewest && (
-        <Eyebrow asChild size={9} tone="paper">
+        <Eyebrow asChild tone="paper">
           <span className="bg-ink px-1.5 py-px">
             {t('inspector.history.now')}
           </span>

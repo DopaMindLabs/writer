@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PdfHighlightsPanelContent } from './PdfHighlightsPanelContent';
+import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 /**
  * The panel binds a live query, so the story renders the empty state (no seeded
@@ -27,9 +28,9 @@ export const Empty: Story = {};
 export const WithFooter: Story = {
   args: {
     footerSlot: (
-      <div className="border-t border-rule p-4 font-mono text-[10px] uppercase tracking-wider text-ink-2">
+      <Eyebrow tone="ink2" className="border-t border-rule p-4">
         + Add to brain space
-      </div>
+      </Eyebrow>
     ),
   },
 };

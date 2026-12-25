@@ -50,7 +50,7 @@ export const SectionHeader = ({
       ref={dragActivator?.ref}
       data-testid={`sidebar-section-${section.id}-header`}
       className={cn(
-        eyebrowRecipe({ size: 9, tone: 'ink4' }),
+        eyebrowRecipe(),
         'group flex items-center gap-1 pb-1 pt-2',
         indented ? 'pl-7' : 'pl-5',
         dragActivator &&

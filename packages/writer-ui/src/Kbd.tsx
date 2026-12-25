@@ -2,13 +2,13 @@ import { cva, type VariantProps } from './variants.js';
 import { cn } from './cn.js';
 import { formatChord } from './formatChord.js';
 
-const kbdRecipe = cva('font-mono', {
+const kbdRecipe = cva('', {
   variants: {
     variant: {
-      /** Beside a control: the faint 10 px meta voice. */
-      hint: 'text-[10px] tracking-wide text-ink-4',
+      /** Beside a control: the caption voice. */
+      hint: 'font-sans text-[12px] text-ink-3',
       /** Inside running prose, such as a Help article: sized to the text around it. */
-      inline: 'text-[0.85em] text-ink',
+      inline: 'font-mono text-[0.85em] text-ink',
     },
   },
   defaultVariants: { variant: 'hint' },
@@ -25,7 +25,7 @@ export interface KbdProps extends VariantProps<typeof kbdRecipe> {
 }
 
 /**
- * A keyboard-shortcut hint in the mono meta voice (10 px, `ink-4`). The
+ * A keyboard-shortcut hint in the caption voice (Geist 12 px, `ink-3`). The
  * modifier is derived from the running platform at render, so each user sees
  * the key they press. On Apple the glyphs sit adjacent (`⌘⇧M`); elsewhere the
  * words join with `+` (`Ctrl+Shift+M`). Copy that needs the same text inside a

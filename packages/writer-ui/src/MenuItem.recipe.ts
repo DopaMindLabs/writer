@@ -2,7 +2,7 @@ import { cva, type VariantProps } from './variants.js';
 
 /**
  * A menu row is a list item, not a card: no background at rest, a faint
- * paper-2 wash on hover / keyboard highlight, square corners, mono shortcuts
+ * paper-2 wash on hover / keyboard highlight, square corners, caption shortcuts
  * on the right. The `group` marker lets the leading glyph darken with the row.
  */
 export const menuItemRecipe = cva(

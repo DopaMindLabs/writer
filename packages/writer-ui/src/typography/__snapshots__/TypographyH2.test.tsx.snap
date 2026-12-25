@@ -4,7 +4,7 @@ exports[`TypographyH2 > snapshot > should match the snapshot of the default vari
 <div>
   <div>
     <h2
-      class="font-serif tracking-tight text-ink text-[18px] font-medium"
+      class="font-serif tracking-tight text-ink text-[18px] font-normal"
     >
       Default
     </h2>

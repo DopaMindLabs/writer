@@ -3,7 +3,7 @@ import type { NoteTypeDescriptor } from './types';
 
 const descriptor: NoteTypeDescriptor = {
   kind: NoteKind.Claim,
-  label: 'claim',
+  label: 'Claim',
   layout: NoteLayout.Text,
   version: '1.0.0',
   toolbarOrder: 60,

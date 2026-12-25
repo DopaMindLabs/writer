@@ -3,7 +3,7 @@ import { cva, type VariantProps } from './variants.js';
 import { cn } from './cn.js';
 
 const textAreaRecipe = cva(
-  'block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed',
+  'block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink-2 outline-none transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed',
   {
     variants: {
       variant: {
@@ -18,7 +18,7 @@ const textAreaRecipe = cva(
     },
     compoundVariants: [
       { variant: 'framed', tone: 'rest', class: 'border-rule focus:border-ink' },
-      { variant: 'framed', tone: 'error', class: 'border-ink' },
+      { variant: 'framed', tone: 'error', class: 'border-danger-base' },
       { variant: 'framed', tone: 'disabled', class: 'border-rule' },
     ],
     defaultVariants: { variant: 'framed', tone: 'rest' },

@@ -1,10 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import {
+  Highlighter,
+  Maximize2,
+  MoreHorizontal,
+  MoreVertical,
+  Search,
+} from './icons.js';
 import { Glyph } from './Glyph';
+import { Icon } from './icon';
+
+const ICONS = [
+  { name: 'More', icon: MoreHorizontal },
+  { name: 'Search', icon: Search },
+  { name: 'Focus', icon: Maximize2 },
+  { name: 'Menu', icon: MoreVertical },
+  { name: 'Highlight', icon: Highlighter },
+] as const;
 
 const meta = {
   title: 'Atoms/Glyph',
   component: Glyph,
-  args: { label: 'More', children: '⋯' },
+  args: { label: 'More', children: <Icon icon={MoreHorizontal} size="sm" /> },
   argTypes: {
     size: { control: { type: 'number', min: 14, max: 32, step: 2 } },
     on: { control: 'boolean' },
@@ -24,19 +40,21 @@ export const HelpItalic: Story = {
 export const Matrix: Story = {
   render: () => (
     <div className="flex items-center gap-3">
-      {(['⋯', '⌕', '⤢', '⋮', '◐', '§', '?'] as const).map((g) => (
-        <div key={g} className="flex flex-col items-center gap-2">
-          <Glyph label={`${g} rest`}>{g}</Glyph>
-          <Glyph label={`${g} on`} on>
-            {g}
+      {ICONS.map(({ name, icon }) => (
+        <div key={name} className="flex flex-col items-center gap-2">
+          <Glyph label={`${name} at rest`}>
+            <Icon icon={icon} size="sm" />
+          </Glyph>
+          <Glyph label={`${name} on`} on>
+            <Icon icon={icon} size="sm" />
           </Glyph>
         </div>
       ))}
       <div className="flex flex-col items-center gap-2">
-        <Glyph label="help italic" italic>
+        <Glyph label="Help" italic>
           ?
         </Glyph>
-        <Glyph label="help italic on" italic on>
+        <Glyph label="Help on" italic on>
           ?
         </Glyph>
       </div>
@@ -48,16 +66,16 @@ export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-3">
       <Glyph label="14" size={14}>
-        ⋯
+        <Icon icon={MoreHorizontal} size="xs" />
       </Glyph>
       <Glyph label="18" size={18}>
-        ⋯
+        <Icon icon={MoreHorizontal} size="xs" />
       </Glyph>
       <Glyph label="22" size={22}>
-        ⋯
+        <Icon icon={MoreHorizontal} size="xs" />
       </Glyph>
       <Glyph label="28" size={28}>
-        ⋯
+        <Icon icon={MoreHorizontal} size="xs" />
       </Glyph>
     </div>
   ),

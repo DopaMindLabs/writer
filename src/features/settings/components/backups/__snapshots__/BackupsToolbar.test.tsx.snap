@@ -19,7 +19,7 @@ exports[`BackupsToolbar > snapshot > should match the snapshot for idle and busy
           data-testid="space-settings-backups-snapshot"
           type="button"
         >
-          + snapshot now
+          + Snapshot now
         </button>
       </div>
     </div>
@@ -40,7 +40,7 @@ exports[`BackupsToolbar > snapshot > should match the snapshot for idle and busy
           disabled=""
           type="button"
         >
-          snapshotting…
+          Snapshotting…
         </button>
       </div>
     </div>

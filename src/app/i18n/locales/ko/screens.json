@@ -715,7 +715,7 @@
       "used": "사용"
     },
     "style": "스타일 — Chicago (저자-날짜)",
-    "exportBib": ".BIB로 내보내기",
+    "exportBib": ".bib로 내보내기",
     "summary": "{{filtered}}개 표시 중 · 이 페이지에 {{shown}}개",
     "prevPage": "이전 페이지",
     "nextPage": "다음 페이지",

@@ -24,6 +24,12 @@
     font: inherit;
   }
 
+  /* One thin ink line for keyboard focus, in place of the browser's own ring.
+     Controls with their own focus style opt out; "Enhanced focus" thickens it. */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--ink);
+  }
+
   :where(p, h1, h2, label):where(.font-serif, .font-sans, .font-mono) {
     margin: 0;
   }

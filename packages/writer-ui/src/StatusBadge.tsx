@@ -2,21 +2,21 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cva, type VariantProps } from './variants.js';
 import { cn } from './cn.js';
 import { Icon } from './icon.js';
-import { STATUS_ICON, type StatusKind } from './statusRole.js';
+import { STATUS_ICON, STATUS_ICON_TONE, type StatusKind } from './statusRole.js';
 
 const statusBadgeRecipe = cva(
-  'inline-flex items-center gap-1.5 border font-mono leading-none tracking-[0.08em]',
+  'inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none',
   {
     variants: {
       kind: {
-        error: 'border-danger/30 bg-danger-bg text-danger',
-        warning: 'border-warning/30 bg-warning-bg text-warning',
-        success: 'border-success/30 bg-success-bg text-success',
-        info: 'border-info/30 bg-info-bg text-info',
+        error: 'border-danger-base/26 bg-danger-bg text-danger',
+        warning: 'border-warning-base/26 bg-warning-bg text-warning',
+        success: 'border-success-base/26 bg-success-bg text-success',
+        info: 'border-info-base/26 bg-info-bg text-info',
       },
       size: {
-        sm: 'px-1.5 py-1 text-[10px]',
-        md: 'px-2 py-1.5 text-[11px]',
+        sm: 'px-1.5 py-1',
+        md: 'px-2 py-1.5',
       },
     },
     defaultVariants: { kind: 'info', size: 'sm' },
@@ -37,7 +37,7 @@ export const StatusBadge = forwardRef<HTMLSpanElement, StatusBadgeProps>(
       className={cn(statusBadgeRecipe({ kind, size }), className)}
       {...props}
     >
-      {glyph ? <Icon icon={STATUS_ICON[kind]} size="xs" /> : null}
+      {glyph ? <Icon icon={STATUS_ICON[kind]} size="xs" className={STATUS_ICON_TONE[kind]} /> : null}
       <span>{children}</span>
     </span>
   ),

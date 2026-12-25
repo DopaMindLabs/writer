@@ -27,10 +27,10 @@ export const NavShellHeader = ({
     <div className="flex items-center gap-3 border-b border-rule px-6 pb-4 pt-5">
       <NavShellBrandLink isSpace={isSpace} space={space} />
       <div className="min-w-0 flex-1">
-        <div className="truncate font-serif text-[20px] font-medium leading-none -tracking-[0.01em] text-ink">
+        <div className="truncate font-serif text-[20px] leading-none -tracking-[0.01em] text-ink">
           {title}
         </div>
-        <Eyebrow size={9} className="mt-1">
+        <Eyebrow className="mt-1">
           {subtitle}
         </Eyebrow>
       </div>

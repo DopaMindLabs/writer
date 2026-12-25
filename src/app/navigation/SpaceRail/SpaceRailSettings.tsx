@@ -19,7 +19,7 @@ export const SpaceRailSettings = () => {
             data-tour="tour-topbar-theme"
             aria-label={t('quickSettings.trigger')}
             className={cn(
-              'group inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors',
+              'group inline-flex h-8 w-8 items-center justify-center transition-colors',
               'text-ink-3 hover:bg-paper hover:text-ink',
               'data-[state=open]:bg-paper data-[state=open]:text-ink',
               'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink',

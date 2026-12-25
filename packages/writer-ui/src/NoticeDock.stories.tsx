@@ -3,7 +3,7 @@ import { InlineBanner } from './InlineBanner';
 import { NoticeDock } from './NoticeDock';
 
 const meta = {
-  title: 'UI/NoticeDock',
+  title: 'Overlays/NoticeDock',
   component: NoticeDock,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof NoticeDock>;

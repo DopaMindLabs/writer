@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { RadioRow, type RadioOption } from './RadioRow';
+import { Eyebrow } from './Eyebrow';
 
 const THEMES: RadioOption[] = [
   { value: 'light', label: 'Light' },
@@ -28,9 +29,9 @@ export const Controlled: Story = {
       return (
         <div className="space-y-2">
           <RadioRow {...args} value={v} onChange={setV} />
-          <div className="font-mono text-[10px] uppercase tracking-wider text-ink-3">
-            selected: {v}
-          </div>
+          <Eyebrow>
+            Selected: {v}
+          </Eyebrow>
         </div>
       );
     };

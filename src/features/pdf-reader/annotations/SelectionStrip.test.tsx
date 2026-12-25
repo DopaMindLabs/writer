@@ -19,9 +19,9 @@ const LABELS: SelectionStripLabels = {
   strikethrough: 'Strikethrough',
   note: 'note',
   cite: 'cite',
-  noteEyebrow: 'P.1 · HIGHLIGHT + NOTE',
-  noteCancelHint: 'ESC CANCELS',
-  noteSaveHint: '↵ SAVE',
+  noteEyebrow: 'P. 1 · Highlight + note',
+  noteCancelHint: 'Esc cancels',
+  noteSaveHint: '↵ Save',
   notePlaceholder: 'Add a note…',
 };
 

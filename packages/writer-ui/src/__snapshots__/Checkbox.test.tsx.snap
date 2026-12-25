@@ -10,7 +10,7 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
         class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center"
       >
         <input
-          class="peer h-[14px] w-[14px] cursor-pointer appearance-none border border-rule bg-paper transition-colors checked:border-ink checked:bg-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed"
+          class="peer h-[14px] w-[14px] cursor-pointer appearance-none border border-ink-3 bg-paper transition-colors checked:border-ink checked:bg-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed"
           data-testid="cb-snap-rest"
           id="_r_*_"
           type="checkbox"
@@ -49,7 +49,7 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
       >
         <input
           checked=""
-          class="peer h-[14px] w-[14px] cursor-pointer appearance-none border border-rule bg-paper transition-colors checked:border-ink checked:bg-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed"
+          class="peer h-[14px] w-[14px] cursor-pointer appearance-none border border-ink-3 bg-paper transition-colors checked:border-ink checked:bg-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed"
           data-testid="cb-snap-checked"
           id="_r_*_"
           type="checkbox"
@@ -87,7 +87,7 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
         class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center"
       >
         <input
-          class="peer h-[14px] w-[14px] cursor-pointer appearance-none border border-rule bg-paper transition-colors checked:border-ink checked:bg-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed"
+          class="peer h-[14px] w-[14px] cursor-pointer appearance-none border border-ink-3 bg-paper transition-colors checked:border-ink checked:bg-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed"
           data-testid="cb-snap-disabled"
           disabled=""
           id="_r_*_"
@@ -127,7 +127,7 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
       >
         <input
           checked=""
-          class="peer h-[14px] w-[14px] cursor-pointer appearance-none border border-rule bg-paper transition-colors checked:border-ink checked:bg-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed"
+          class="peer h-[14px] w-[14px] cursor-pointer appearance-none border border-ink-3 bg-paper transition-colors checked:border-ink checked:bg-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed"
           data-testid="cb-snap-checked-disabled"
           disabled=""
           id="_r_*_"

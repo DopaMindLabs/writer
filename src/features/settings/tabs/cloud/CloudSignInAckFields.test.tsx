@@ -21,7 +21,7 @@ const renderFields = (
 describe('CloudSignInAckFields', () => {
   it('shows the terms in a red warning banner with both ticks and actions', () => {
     renderFields();
-    expect(screen.getByTestId('cloud-signin-ack-warning')).toHaveClass('border-danger');
+    expect(screen.getByTestId('cloud-signin-ack-warning')).toHaveClass('border-danger-base');
     expect(screen.getByRole('checkbox', { name: /temporary evaluation account/i })).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: /local device sync/i })).toBeInTheDocument();
     expect(screen.getByTestId('cloud-signin-ack-cancel')).toBeInTheDocument();

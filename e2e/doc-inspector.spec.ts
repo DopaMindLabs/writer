@@ -94,7 +94,7 @@ test('flags an overdue due date', async ({ page }) => {
 test('Read inspector labels meet the text contrast target in each theme', async ({ page }) => {
   await gotoFirstDoc(page);
   await openInspectorInfo(page);
-  await page.getByRole('link', { name: 'read', exact: true }).click();
+  await page.getByRole('link', { name: 'Read', exact: true }).click();
   await expect(page.getByTestId('document-body')).toHaveAttribute('contenteditable', 'false');
   const label = page.getByTestId('doc-inspector-info').getByText('Info', { exact: true });
   await expect(label).toBeVisible();

@@ -60,15 +60,15 @@ describe('PlaceholderPrimitives', () => {
 
   it('renders PlaceholderAccentDots with a checkmark on the first dot', () => {
     const { container } = render(<PlaceholderAccentDots />);
-    expect(container.textContent).toContain('✓');
+    expect(container.querySelectorAll('svg')).toHaveLength(1);
   });
 
-  it('renders PlaceholderThemeCards with three cards and an ON badge on the first', () => {
+  it('renders PlaceholderThemeCards with three cards and an On badge on the first', () => {
     const { container, getByText } = render(<PlaceholderThemeCards />);
     expect(getByText('Linen')).toBeInTheDocument();
     expect(getByText('Studio')).toBeInTheDocument();
     expect(getByText('Midnight')).toBeInTheDocument();
-    expect(container.textContent).toContain('ON');
+    expect(container.textContent).toContain('On');
   });
 
   it('renders PlaceholderSwatchRow with uppercase hex colour', () => {

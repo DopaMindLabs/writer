@@ -26,7 +26,7 @@ export const DocInspectorTabs = ({
             onClick={() => { setSection(id); }}
             aria-current={on ? 'page' : undefined}
             className={cn(
-              'flex-1 border-b-2 px-1.5 py-2 text-center font-mono text-[9px] tracking-wider transition-colors',
+              'flex-1 border-b-2 px-1.5 py-2 text-center font-sans text-[12px] transition-colors',
               on
                 ? 'border-ink text-ink'
                 : 'border-transparent text-ink-3 hover:text-ink-2',

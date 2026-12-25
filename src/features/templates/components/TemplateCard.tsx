@@ -32,7 +32,7 @@ export const TemplateCard = ({
       )}
       aria-pressed={active}
     >
-      <span className="font-mono text-[12px] text-ink-3">
+      <span className="font-sans text-[12px] text-ink-3">
         {String(index + 1).padStart(2, '0')}
       </span>
       <TemplateCardTitle tpl={tpl} label={label} description={description} />
@@ -43,7 +43,7 @@ export const TemplateCard = ({
         <span
           className={cn(
             'flex h-4 w-4 items-center justify-center rounded-full border',
-            active ? 'border-ink bg-ink' : 'border-rule bg-transparent',
+            active ? 'border-ink bg-ink' : 'border-ink-3 bg-transparent',
           )}
           aria-hidden="true"
         >

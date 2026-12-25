@@ -2,25 +2,25 @@ import { render, screen } from '@testing-library/react';
 import { SectionLabel } from './SectionLabel';
 
 describe('SectionLabel', () => {
-  it('renders the label in the mono voice', () => {
+  it('renders the label in the caption voice', () => {
     render(<SectionLabel>Appearance</SectionLabel>);
-    expect(screen.getByText('Appearance')).toHaveClass('font-mono');
+    expect(screen.getByText('Appearance')).toHaveClass('font-sans');
   });
 
-  it('defaults to size 10 / ink-3', () => {
+  it('defaults to 12 px in ink-3', () => {
     render(<SectionLabel>Writing</SectionLabel>);
     const label = screen.getByText('Writing');
-    expect(label).toHaveClass('text-[10px]', 'text-ink-3');
+    expect(label).toHaveClass('text-[12px]', 'text-ink-3');
   });
 
-  it('supports the tighter 9 / ink-4 group eyebrow', () => {
+  it('supports the ink-4 tone', () => {
     render(
-      <SectionLabel size={9} tone="ink4">
+      <SectionLabel tone="ink4">
         More
       </SectionLabel>,
     );
     const label = screen.getByText('More');
-    expect(label).toHaveClass('text-[9px]', 'text-ink-4');
+    expect(label).toHaveClass('text-ink-4');
   });
 
   it('renders as a div by default', () => {
@@ -36,6 +36,6 @@ describe('SectionLabel', () => {
     );
     const heading = screen.getByRole('heading', { name: 'Account' });
     expect(heading.tagName).toBe('H2');
-    expect(heading).toHaveClass('font-mono');
+    expect(heading).toHaveClass('font-sans');
   });
 });

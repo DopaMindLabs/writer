@@ -82,23 +82,40 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
           <input
             aria-describedby="_r_c_-error"
             aria-invalid="true"
-            class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-ink"
+            class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-danger-base"
             type="text"
           />
         </div>
-        <div
-          class="font-mono tracking-[0.11em] text-[10px] text-ink"
+        <span
+          class="inline-flex items-center gap-1.5 text-danger font-sans text-[12px]"
           data-testid="fr-snap-err-error"
           id="_r_c_-error"
           role="alert"
         >
-          <span
+          <svg
             aria-hidden="true"
+            class="lucide lucide-x h-3 w-3 text-danger-base"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            ✕ 
+            <path
+              d="M18 6 6 18"
+            />
+            <path
+              d="m6 6 12 12"
+            />
+          </svg>
+          <span>
+            Required
           </span>
-          Required
-        </div>
+        </span>
       </div>
     </div>
     <div
@@ -129,23 +146,40 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
           <input
             aria-describedby="_r_d_-hint _r_d_-error"
             aria-invalid="true"
-            class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-ink"
+            class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink outline-none transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-danger-base"
             type="text"
           />
         </div>
-        <div
-          class="font-mono tracking-[0.11em] text-[10px] text-ink"
+        <span
+          class="inline-flex items-center gap-1.5 text-danger font-sans text-[12px]"
           data-testid="fr-snap-full-error"
           id="_r_d_-error"
           role="alert"
         >
-          <span
+          <svg
             aria-hidden="true"
+            class="lucide lucide-x h-3 w-3 text-danger-base"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            ✕ 
+            <path
+              d="M18 6 6 18"
+            />
+            <path
+              d="m6 6 12 12"
+            />
+          </svg>
+          <span>
+            Required
           </span>
-          Required
-        </div>
+        </span>
       </div>
     </div>
   </div>

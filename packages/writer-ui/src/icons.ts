@@ -2,6 +2,7 @@ export {
   AlertTriangle,
   AlignLeft,
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   BookOpen,
   Brain,

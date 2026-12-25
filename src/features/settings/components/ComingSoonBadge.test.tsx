@@ -3,10 +3,10 @@ import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { ComingSoonBadge } from './ComingSoonBadge';
 
 describe('ComingSoonBadge', () => {
-  it('renders the "coming soon" pill', () => {
+  it('renders the "Coming soon" pill', () => {
     renderWithProviders(<ComingSoonBadge />);
     const badge = screen.getByTestId('coming-soon-badge');
-    expect(badge).toHaveTextContent(/^coming soon$/);
+    expect(badge).toHaveTextContent(/^Coming soon$/);
     expect(badge.className).toMatch(/bg-paper-2/);
   });
 
@@ -20,7 +20,7 @@ describe('ComingSoonBadge', () => {
       const { container } = renderWithProviders(
         <div>
           <ComingSoonBadge />
-          <ComingSoonBadge className="px-2 py-1 text-[10px]" />
+          <ComingSoonBadge className="px-2 py-1" />
         </div>,
       );
       expect(container).toMatchSnapshot();

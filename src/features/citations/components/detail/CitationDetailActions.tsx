@@ -18,7 +18,7 @@ export const CitationDetailActions = ({
 }: CitationDetailActionsProps) => {
   const { t } = useTranslation('screens');
   return (
-    <div className="mt-3 flex items-center justify-between text-[11px]">
+    <div className="mt-3 flex items-center justify-between text-[12px]">
       <span
         className={eyebrowRecipe()}
         data-testid={`${detailTestId}-used`}

@@ -1,14 +1,14 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`StatusGlyph > snapshot > should match the snapshot across kinds and mono states 1`] = `
+exports[`StatusGlyph > snapshot > should match the snapshot across kinds and sizes 1`] = `
 <div>
   <div>
     <span
-      class="inline-flex items-center gap-1.5 text-danger font-mono text-[11px] tracking-[0.08em]"
+      class="inline-flex items-center gap-1.5 text-danger font-sans text-[12px]"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-x h-3 w-3"
+        class="lucide lucide-x h-3 w-3 text-danger-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -31,11 +31,11 @@ exports[`StatusGlyph > snapshot > should match the snapshot across kinds and mon
       </span>
     </span>
     <span
-      class="inline-flex items-center gap-1.5 text-warning font-mono text-[11px] tracking-[0.08em]"
+      class="inline-flex items-center gap-1.5 text-warning font-sans text-[12px]"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-3 w-3"
+        class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-3 w-3 text-warning-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -61,11 +61,11 @@ exports[`StatusGlyph > snapshot > should match the snapshot across kinds and mon
       </span>
     </span>
     <span
-      class="inline-flex items-center gap-1.5 text-success font-mono text-[11px] tracking-[0.08em]"
+      class="inline-flex items-center gap-1.5 text-success font-sans text-[12px]"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-check h-3 w-3"
+        class="lucide lucide-check h-3 w-3 text-success-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -85,11 +85,11 @@ exports[`StatusGlyph > snapshot > should match the snapshot across kinds and mon
       </span>
     </span>
     <span
-      class="inline-flex items-center gap-1.5 text-info font-mono text-[11px] tracking-[0.08em]"
+      class="inline-flex items-center gap-1.5 text-info font-sans text-[12px]"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-info h-3 w-3"
+        class="lucide lucide-info h-3 w-3 text-info-base"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -121,7 +121,7 @@ exports[`StatusGlyph > snapshot > should match the snapshot across kinds and mon
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-info h-3 w-3"
+        class="lucide lucide-info h-3 w-3 text-info-base"
         fill="none"
         height="24"
         stroke="currentColor"

@@ -1,7 +1,10 @@
+/* Writer supplies this reset to the controls. Storybook is a host too, so it does the same. */
+@import 'tailwindcss/preflight.css' layer(writer-base);
+
 body,
 .sb-show-main,
 .docs-story {
   background-color: var(--paper);
   color: var(--ink);
-  font-family: Geist, system-ui, sans-serif;
+  font-family: Geist, system-ui, -apple-system, sans-serif;
 }

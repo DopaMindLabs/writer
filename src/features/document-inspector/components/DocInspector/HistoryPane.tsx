@@ -14,7 +14,7 @@ export const HistoryPane = ({ docId }: { docId: string }) => {
   return (
     <div className="px-4 py-3.5">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <Eyebrow size={9} tone="ink2">
+        <Eyebrow>
           {t('inspector.history.title')} · {revisions.length}
         </Eyebrow>
         <Button

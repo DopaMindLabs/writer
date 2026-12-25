@@ -52,7 +52,7 @@ export const RouteErrorScreen = () => {
   return (
     <div className="flex h-full items-center justify-center p-8 text-center">
       <div>
-        <TypographyLabel variant="xs">{t('routeErrorLabel')}</TypographyLabel>
+        <TypographyLabel>{t('routeErrorLabel')}</TypographyLabel>
         <TypographyP variant="empty" className="mt-2">
           {messageOf(error)}
         </TypographyP>

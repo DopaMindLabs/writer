@@ -43,7 +43,7 @@ export const DocLinkBody = ({
       </span>
       <span
         data-testid={`sidebar-doc-${doc.id}-count`}
-        className="inline-flex h-3 min-w-3 items-center justify-center font-mono text-[10px] text-ink-4"
+        className="inline-flex h-3 min-w-3 items-center justify-center font-sans text-[12px] text-ink-3"
       >
         {wordCount > 0 ? wordCount.toLocaleString() : '◌'}
       </span>

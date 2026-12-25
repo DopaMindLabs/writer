@@ -3,7 +3,7 @@
 exports[`MobileTabs > snapshot > should match the snapshot across all variants > no space 1`] = `
 <div>
   <nav
-    aria-label="write"
+    aria-label="Write"
     class="flex h-14 shrink-0 items-stretch border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
     data-testid="mobile-tabs"
   >
@@ -35,9 +35,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        write
+        Write
       </span>
     </a>
     <button
@@ -67,9 +67,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        read
+        Read
       </span>
     </button>
     <button
@@ -117,9 +117,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        brain
+        Brain
       </span>
     </button>
     <button
@@ -149,9 +149,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        cite
+        Cite
       </span>
     </button>
     <button
@@ -190,9 +190,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        more
+        More
       </span>
     </button>
   </nav>
@@ -202,7 +202,7 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
 exports[`MobileTabs > snapshot > should match the snapshot across all variants > space only 1`] = `
 <div>
   <nav
-    aria-label="write"
+    aria-label="Write"
     class="flex h-14 shrink-0 items-stretch border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
     data-testid="mobile-tabs"
   >
@@ -234,9 +234,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        write
+        Write
       </span>
     </a>
     <button
@@ -266,9 +266,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        read
+        Read
       </span>
     </button>
     <a
@@ -316,9 +316,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        brain
+        Brain
       </span>
     </a>
     <button
@@ -348,9 +348,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        cite
+        Cite
       </span>
     </button>
     <button
@@ -389,9 +389,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        more
+        More
       </span>
     </button>
   </nav>
@@ -401,7 +401,7 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
 exports[`MobileTabs > snapshot > should match the snapshot across all variants > with doc and space 1`] = `
 <div>
   <nav
-    aria-label="write"
+    aria-label="Write"
     class="flex h-14 shrink-0 items-stretch border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
     data-testid="mobile-tabs"
   >
@@ -433,9 +433,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        write
+        Write
       </span>
     </a>
     <a
@@ -465,9 +465,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        read
+        Read
       </span>
     </a>
     <a
@@ -515,9 +515,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        brain
+        Brain
       </span>
     </a>
     <button
@@ -547,9 +547,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        cite
+        Cite
       </span>
     </button>
     <button
@@ -588,9 +588,9 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         />
       </svg>
       <span
-        class="font-mono tracking-[0.11em] text-[9px]"
+        class="font-sans text-[12px] leading-none"
       >
-        more
+        More
       </span>
     </button>
   </nav>

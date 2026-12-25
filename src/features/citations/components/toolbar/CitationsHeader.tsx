@@ -20,7 +20,7 @@ export const CitationsHeader = ({
           <span className="text-ink-3">{t('citations.breadcrumb')}</span>
           <span className="text-ink">{t('citations.title')}</span>
         </div>
-        <Eyebrow tone="ink4">{t('citations.entries', { count })}</Eyebrow>
+        <Eyebrow>{t('citations.entries', { count })}</Eyebrow>
       </div>
     </div>
   );

@@ -24,7 +24,7 @@ export const ThemeRow = () => {
               <Chip
                 active={theme === opt.id}
                 onClick={() => { setTheme(opt.id); }}
-                className="px-2 py-0.5 text-[10px]"
+                className="px-2 py-0.5 text-[12px]"
                 aria-label={t(opt.titleKey)}
                 data-testid={`quick-settings-theme-${opt.id}`}
               >

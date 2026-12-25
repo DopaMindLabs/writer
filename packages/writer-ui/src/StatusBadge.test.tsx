@@ -7,7 +7,7 @@ describe('StatusBadge', () => {
     const label = screen.getByText('OK');
     const pill = label.parentElement;
     expect(pill).toHaveClass('bg-success-bg', 'text-success');
-    expect(container.querySelector('svg')).toBeInTheDocument();
+    expect(container.querySelector('svg')).toHaveClass('text-success-base');
   });
 
   it('uses the danger token for the error role', () => {

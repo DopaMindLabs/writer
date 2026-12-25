@@ -9,7 +9,7 @@ const openSplitUrl = async (page: import('@playwright/test').Page) => {
   const spaceId = await getFirstSpaceIdFromHome(page);
   await page.goto(`/#/s/${spaceId}`);
   await page.getByRole('link', { name: /^Abstract/ }).click();
-  await page.getByRole('link', { name: 'split', exact: true }).click();
+  await page.getByRole('link', { name: 'Split', exact: true }).click();
   await page.waitForURL(/with=dump/);
   return page.url();
 };
@@ -79,7 +79,7 @@ test('split right pane shows a doc when selecting another document', async ({
   const spaceId = await getFirstSpaceIdFromHome(page);
   await page.goto(`/#/s/${spaceId}`);
   await page.getByRole('link', { name: /^Abstract/ }).click();
-  await page.getByRole('link', { name: 'split', exact: true }).click();
+  await page.getByRole('link', { name: 'Split', exact: true }).click();
   await page.waitForURL(/with=dump/);
 
   // Change right pane to a different doc (use the select)

@@ -635,7 +635,7 @@
     "cancel": "× annuleren",
     "columns": { "tag": "Tag", "authors": "Auteurs", "title": "Titel", "year": "Jaar", "type": "Type", "used": "Gebruikt" },
     "style": "Stijl — Chicago (Auteur-datum)",
-    "exportBib": "Exporteren Als .BIB",
+    "exportBib": "Exporteren Als .bib",
     "summary": "{{filtered}} getoond · {{shown}} op deze pagina",
     "prevPage": "Vorige pagina",
     "nextPage": "Volgende pagina",

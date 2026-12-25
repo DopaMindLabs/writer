@@ -49,7 +49,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-rule peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         />
         <span>
           Dark
@@ -70,7 +70,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-rule peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         />
         <span>
           Match system
@@ -97,7 +97,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-rule peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         />
         <span>
           Light
@@ -144,7 +144,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-rule peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         />
         <span>
           Match system
@@ -200,7 +200,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-rule peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         />
         <span>
           Dark
@@ -222,7 +222,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-rule peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         />
         <span>
           Match system
