@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { TypographyP } from '@dopamindlabs/writer-ui/typography';
-import { formatBytes } from '@/components/settings/sync/syncFormat';
+import { formatBytes } from '@/features/settings/sync';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { MEDIA_DND_TYPE } from '@/shared/constants/dnd';
 import { MediaRowMenu } from './MediaRowMenu';

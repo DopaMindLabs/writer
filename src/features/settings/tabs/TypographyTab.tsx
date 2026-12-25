@@ -1,4 +1,4 @@
-import { TabHeader } from '@/components/settings/TabHeader';
+import { TabHeader } from '@/features/settings/components/TabHeader';
 import { useEffectiveEditorTypography } from '@/hooks/useEffectiveEditorTypography';
 import { FontRow } from './typography/FontRow';
 import { SizeRow } from './typography/SizeRow';

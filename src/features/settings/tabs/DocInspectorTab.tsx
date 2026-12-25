@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { TabHeader } from '@/components/settings/TabHeader';
+import { TabHeader } from '@/features/settings/components/TabHeader';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
-import { INSPECTOR_TOGGLE_ROWS } from '@/components/settings/docInspectorRows';
-import { InspectorToggleSelector } from '@/components/settings/InspectorToggleSelector';
+import { INSPECTOR_TOGGLE_ROWS } from '@/features/settings/components/docInspectorRows';
+import { InspectorToggleSelector } from '@/features/settings/components/InspectorToggleSelector';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
 import { useGlobalInspectorConfig } from '@/hooks/useDocInspectorConfig';
 import {

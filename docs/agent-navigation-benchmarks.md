@@ -143,9 +143,9 @@ layer. Trace every file that must change and identify the test/story impact.
 src/app/theme/a11y-prefs.ts                — A11yPrefs interface, DEFAULT_A11Y_PREFS, sanitizeA11yPrefs
 src/store/a11y.ts                      — A11yState extends A11yPrefs; setFontWeight action; persist
 src/app/providers/A11yPreferenceProvider.tsx   — applies preference as data-* attribute
-src/components/settings/tabs/AccessibilityTab.tsx — preference control
-src/components/settings/tabs/AccessibilityTab.test.tsx — control behaviour
-src/components/settings/tabs/AccessibilityTab.stories.tsx — a11y story
+src/features/settings/tabs/AccessibilityTab.tsx — preference control
+src/features/settings/tabs/AccessibilityTab.test.tsx — control behaviour
+src/features/settings/tabs/AccessibilityTab.stories.tsx — a11y story
 src/app/i18n/locales/en/screens.json       — labels and help text
 src/app/styles/index.css                          — preference selector / CSS variable
 src/features/help/content/en/accessibility.md   — user guidance

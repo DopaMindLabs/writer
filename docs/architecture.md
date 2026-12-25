@@ -23,6 +23,7 @@ Both entry points import [App](../src/app/App.tsx). The `@/` alias resolves from
 | `src/features/device-pairing/` | Pairing dialog, code display, scanner and verification UI |
 | `src/features/help/` | Help articles, registry, search, palette, article rendering and palette state |
 | `src/features/onboarding/` | Guided tours, replay hooks, menu and progress storage |
+| `src/features/settings/` | Global and space settings tabs, preference controls, backup and sync presentation |
 | `src/editor/` | Lexical editor and plugins |
 
 The migration leaves feature components and services in their existing directories
@@ -61,6 +62,13 @@ The app owns the routes, language preference and keyboard shortcuts.
 The [onboarding feature](../src/features/onboarding/index.ts) supplies guided tours to screens
 and Quick Settings. Tour IDs connect the steps to help articles and saved progress in
 `lipsum-tours`. The app owns the triggers and the translated tour text.
+
+The [global](../src/features/settings/global.ts) and [space](../src/features/settings/space.ts)
+settings entry points export the controls each screen needs. The screens in `app/`
+own the URLs and tab selection. [Shared settings controls](../src/features/settings/index.ts)
+are available to navigation and the inspector. The [sync helpers](../src/features/settings/sync.ts)
+have no UI imports, so folder sync can handle cancellation without importing the tab
+that calls it. The Device sync tab owns the trusted device list and opens the pairing dialog.
 
 ### Application entries and boot sequence
 

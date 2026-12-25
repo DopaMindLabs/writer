@@ -5,7 +5,7 @@ import type { Space } from '@/db/schema';
 import { createSpaceBackup } from '@/lib/backup/createSpaceBackup';
 import { useFileDownload } from '@/shared/utils/files/fileDownloadContext';
 import { routes } from '@/app/routes/routes';
-import { ComingSoon } from '@/components/settings/ComingSoon';
+import { ComingSoon } from '@/features/settings';
 import { PopoverClose } from '@dopamindlabs/writer-ui/popover';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { cn } from '@dopamindlabs/writer-ui/cn';

@@ -14,8 +14,22 @@ import { renameSpace, retagSpace } from '@/lib/space/spaceRepository';
 import type { Backup, Space } from '@/db/schema';
 import { NavShell } from '@/app/layouts/NavShell';
 import type { NavTabGroup } from '@dopamindlabs/writer-ui/NavTabs';
-import { SettingsSectionStack } from '@/components/settings/SettingsSectionStack';
-import { TabHeader } from '@/components/settings/TabHeader';
+import { ComingSoon, SettingsSectionStack, TabHeader } from '@/features/settings';
+import {
+  BackupsHistoryTable,
+  BackupsToolbar,
+  DeleteConfirmField,
+  FileRestoreHint,
+  RestoreBackupDialog,
+  SpaceDocInspectorTab,
+  SpaceExportPlaceholder,
+  SpaceMembersPlaceholder,
+  SpacePalettePlaceholder,
+  SpaceSharingPlaceholder,
+  SpaceSyncTab,
+  SpaceTemplatePlaceholder,
+  SpaceTextSetting,
+} from '@/features/settings/space';
 import { TypographyH2, TypographyP } from '@dopamindlabs/writer-ui/typography';
 import {
   Dialog,
@@ -30,22 +44,6 @@ import { createSpaceBackup } from '@/lib/backup/createSpaceBackup';
 import { backupFilename } from '@/lib/backup/buildSpaceMarkdownZip';
 import { useFileDownload } from '@/shared/utils/files/fileDownloadContext';
 import { errorMessage } from '@/shared/utils/errorMessage';
-import { SpaceSyncTab } from '@/components/settings/SpaceSyncTab';
-import { SpaceDocInspectorTab } from '@/components/settings/SpaceDocInspectorTab';
-import { SpaceTextSetting } from '@/components/settings/SpaceTextSetting';
-import { DeleteConfirmField } from '@/components/settings/DeleteConfirmField';
-import { BackupsToolbar } from '@/components/settings/backups/BackupsToolbar';
-import { BackupsHistoryTable } from '@/components/settings/backups/BackupsHistoryTable';
-import { FileRestoreHint } from '@/components/settings/backups/FileRestoreHint';
-import { RestoreBackupDialog } from '@/components/settings/backups/RestoreBackupDialog';
-import { ComingSoon } from '@/components/settings/ComingSoon';
-import {
-  SpaceTemplatePlaceholder,
-  SpacePalettePlaceholder,
-  SpaceSharingPlaceholder,
-  SpaceMembersPlaceholder,
-  SpaceExportPlaceholder,
-} from '@/components/settings/placeholders/SpaceSettingsPlaceholders';
 
 const TAB_IDS = [
   'general',

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TabHeader } from '@/components/settings/TabHeader';
+import { TabHeader } from '@/features/settings/components/TabHeader';
 import { PairDeviceDialog } from '@/features/device-pairing';
 import { db } from '@/db/db';
 import { usePeerLinkStates } from '@/hooks/usePeerLinkStates';

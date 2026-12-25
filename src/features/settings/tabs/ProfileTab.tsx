@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
-import { TabHeader } from '@/components/settings/TabHeader';
+import { TabHeader } from '@/features/settings/components/TabHeader';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { useProfile } from '@/lib/profile/useProfile';
 import { updateProfile } from '@/lib/profile/profile';

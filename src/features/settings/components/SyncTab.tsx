@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { TabHeader } from '@/components/settings/TabHeader';
+import { TabHeader } from '@/features/settings/components/TabHeader';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
@@ -8,12 +8,12 @@ import { useDefaultInterval, useSyncHistory } from '@/hooks/useSync';
 import { useSpaces } from '@/hooks/useSpaces';
 import { useFolderSyncActions } from '@/hooks/useFolderSyncActions';
 import { setDefaultIntervalMin } from '@/lib/sync/folderSync';
-import { IntervalSelector } from '@/components/settings/sync/IntervalSelector';
-import { SyncFolderRow } from '@/components/settings/sync/SyncFolderRow';
-import { SyncRunRow } from '@/components/settings/sync/SyncRunRow';
-import { SyncHistoryTable } from '@/components/settings/sync/SyncHistoryTable';
-import { SyncResultsTable } from '@/components/settings/sync/SyncResultsTable';
-import { SyncPermissionHint } from '@/components/settings/sync/SyncPermissionHint';
+import { IntervalSelector } from '@/features/settings/components/sync/IntervalSelector';
+import { SyncFolderRow } from '@/features/settings/components/sync/SyncFolderRow';
+import { SyncRunRow } from '@/features/settings/components/sync/SyncRunRow';
+import { SyncHistoryTable } from '@/features/settings/components/sync/SyncHistoryTable';
+import { SyncResultsTable } from '@/features/settings/components/sync/SyncResultsTable';
+import { SyncPermissionHint } from '@/features/settings/components/sync/SyncPermissionHint';
 
 const SyncTabConnected = () => {
   const { t } = useTranslation('screens');

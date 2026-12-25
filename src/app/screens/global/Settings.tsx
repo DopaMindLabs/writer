@@ -8,32 +8,30 @@ import type { TFunction } from 'i18next';
 import { useUI } from '@/store/ui';
 import { NavShell } from '@/app/layouts/NavShell';
 import type { NavTabGroup } from '@dopamindlabs/writer-ui/NavTabs';
-import { SettingsSectionStack } from '@/components/settings/SettingsSectionStack';
+import { ComingSoon, SettingsSectionStack, TabHeader } from '@/features/settings';
+import {
+  AboutTab,
+  AccessibilityTab,
+  AnnotationPlaceholder,
+  AppearancePlaceholder,
+  BackupsPlaceholder,
+  CitationsPlaceholder,
+  CloudSyncTab,
+  ComingSoonRow,
+  DataPlaceholder,
+  DeviceSyncTab,
+  DocInspectorTab,
+  ExportImportTab,
+  GeneralPlaceholder,
+  LanguageTab,
+  PalettesPlaceholder,
+  ProfileTab,
+  ShortcutsPlaceholder,
+  SyncTab,
+  TypographyTab,
+} from '@/features/settings/global';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
-import { ComingSoon } from '@/components/settings/ComingSoon';
-import { ComingSoonRow } from '@/components/settings/ComingSoonRow';
-import { TabHeader } from '@/components/settings/TabHeader';
-import { SyncTab } from '@/components/settings/SyncTab';
-import { DeviceSyncTab } from '@/components/settings/tabs/DeviceSyncTab';
-import { AccessibilityTab } from '@/components/settings/tabs/AccessibilityTab';
-import { DocInspectorTab } from '@/components/settings/tabs/DocInspectorTab';
-import { ExportImportTab } from '@/components/settings/tabs/ExportImportTab';
-import { LanguageTab } from '@/components/settings/tabs/LanguageTab';
-import { TypographyTab } from '@/components/settings/tabs/TypographyTab';
-import { ProfileTab } from '@/components/settings/tabs/ProfileTab';
-import { CloudSyncTab } from '@/components/settings/tabs/CloudSyncTab';
-import { AboutTab } from '@/components/settings/tabs/AboutTab';
-import {
-  GeneralPlaceholder,
-  AppearancePlaceholder,
-  ShortcutsPlaceholder,
-  PalettesPlaceholder,
-  CitationsPlaceholder,
-  AnnotationPlaceholder,
-  DataPlaceholder,
-  BackupsPlaceholder,
-} from '@/components/settings/placeholders/GlobalSettingsPlaceholders';
 
 const TAB_IDS = [
   'general',

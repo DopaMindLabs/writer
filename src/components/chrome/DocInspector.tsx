@@ -23,7 +23,7 @@ import { lexicalJsonToOutline, type OutlineEntry } from '@/lib/docInspector/outl
 import { resolveStatus } from '@/lib/docInspector/status';
 import type { InspectorToggleKey } from '@/lib/docInspector/features';
 import { appLogger } from '@/lib/appLogger';
-import { ComingSoon } from '@/components/settings/ComingSoon';
+import { ComingSoon } from '@/features/settings';
 import { EditorTypographyControl } from '@/components/docInspector/EditorTypographyControl';
 import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
 import { Button } from '@dopamindlabs/writer-ui/Button';

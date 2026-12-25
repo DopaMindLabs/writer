@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { TabHeader } from '@/components/settings/TabHeader';
+import { TabHeader } from '@/features/settings/components/TabHeader';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { RadioRow, type RadioOption } from '@dopamindlabs/writer-ui/RadioRow';
 import { ChipGroup } from '@dopamindlabs/writer-ui/ChipGroup';

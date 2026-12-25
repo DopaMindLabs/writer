@@ -6,7 +6,7 @@ import {
   syncOneSpace,
   type SpaceSyncResult,
 } from '@/lib/sync/folderSync';
-import { isAbort } from '@/components/settings/sync/abort';
+import { isAbort } from '@/features/settings/sync';
 import { errorMessage } from '@/shared/utils/errorMessage';
 
 export interface FolderSyncActions {

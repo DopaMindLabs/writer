@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
-import { TabHeader } from '@/components/settings/TabHeader';
+import { TabHeader } from '@/features/settings/components/TabHeader';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { EXTERNAL_LINKS } from '@/app/routes/routes';
 import { APP_BUILD_TIME, APP_COMMIT, APP_VERSION_LABEL } from '@/lib/version';

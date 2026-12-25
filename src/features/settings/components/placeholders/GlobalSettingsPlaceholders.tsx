@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
-import { TabHeader } from '@/components/settings/TabHeader';
+import { TabHeader } from '@/features/settings/components/TabHeader';
 import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
 import { formatChord } from '@dopamindlabs/writer-ui/formatChord';
 import { TypographyLabel } from '@dopamindlabs/writer-ui/typography';

@@ -1,12 +1,12 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useImportSpace } from '@/hooks/useImportSpace';
-import { TabHeader } from '@/components/settings/TabHeader';
+import { TabHeader } from '@/features/settings/components/TabHeader';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
-import { ComingSoonRow } from '@/components/settings/ComingSoonRow';
+import { ComingSoonRow } from '@/features/settings/components/ComingSoonRow';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
-import { StoragePersistenceRow } from '@/components/settings/tabs/StoragePersistenceRow';
+import { StoragePersistenceRow } from '@/features/settings/tabs/StoragePersistenceRow';
 
 export const ExportImportTab = () => {
   const { t } = useTranslation('screens');

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ComingSoon } from '@/components/settings/ComingSoon';
+import { ComingSoon } from '@/features/settings';
 import { MenuItem } from '@dopamindlabs/writer-ui/MenuItem';
 import { PopoverClose } from '@dopamindlabs/writer-ui/popover';
 import { Link } from '@dopamindlabs/writer-ui/Link';

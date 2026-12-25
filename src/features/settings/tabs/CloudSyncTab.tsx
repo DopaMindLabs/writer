@@ -1,4 +1,4 @@
-import { TabHeader } from '@/components/settings/TabHeader';
+import { TabHeader } from '@/features/settings/components/TabHeader';
 import { CloudSection } from './cloud/CloudSection';
 
 /**

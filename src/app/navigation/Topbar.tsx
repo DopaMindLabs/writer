@@ -8,7 +8,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
-import { ComingSoon } from '@/components/settings/ComingSoon';
+import { ComingSoon } from '@/features/settings';
 import { routes } from '@/app/routes/routes';
 import { ModeTabs, FocusToggle, type Mode } from './ModeToggle';
 import { MobileNavDrawer } from './MobileNav';

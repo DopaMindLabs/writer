@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
-import { TabHeader } from '@/components/settings/TabHeader';
+import { TabHeader } from '@/features/settings';
 import { NavShell } from './NavShell';
 import type { NavTabGroup } from '@dopamindlabs/writer-ui/NavTabs';
 

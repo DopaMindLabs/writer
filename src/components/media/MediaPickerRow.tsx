@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { TypographyP } from '@dopamindlabs/writer-ui/typography';
-import { formatBytes } from '@/components/settings/sync/syncFormat';
+import { formatBytes } from '@/features/settings/sync';
 import type { MediaItem } from '@/db/schema';
 
 interface MediaPickerRowProps {

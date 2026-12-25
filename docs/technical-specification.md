@@ -628,7 +628,7 @@ mismatch-lock spike, plus the replicated-control-row gates),
 reconciliation and empty-log healing), `reconcileDocForMount.test.ts` (the pre-mount gate,
 incl. the missing-baseline fallback), `useDocCrdtReady.test.tsx`, `snapshot.test.ts` (the
 CRDT ⇄ body round-trip), the `src/app/errors/`, `src/components/templates/` (the
-write-lock notice) and `src/components/settings/tabs/cloud/` component tests, and
+write-lock notice) and `src/features/settings/tabs/cloud/` component tests, and
 `cloud-sync.spec.ts` / `cloud-crdt-recovery.spec.ts` / `templates-form.spec.ts`.
 
 #### 4.9.2 Device pairing (Stage 2A, in progress)
@@ -1030,10 +1030,12 @@ wired into the app.
 `createPairingSignaller.test.ts`, `journalRetentionPreference.test.ts`,
 `pruneExpiredOperations.test.ts`, `journalRetention.test.ts`,
 `PairingCodeDisplay.test.tsx`, `PairingCodePager.test.tsx`,
-`PairDeviceDialog.test.tsx`, `PairDeviceSection.test.tsx`,
-`PairingRoleChoice.test.tsx`, `InitiatorPairingView.test.tsx`,
-`JoinerPairingView.test.tsx`, `pairingExchangeReducer.test.ts`,
-`JournalRetentionSelector.test.tsx`; and `pair-device.spec.ts`.
+`PairingCodeScanner.test.tsx`, `PairingVerification.test.tsx`,
+`PairDeviceDialog.test.tsx`, `PairingStartStep.test.tsx`,
+`PairingOfferScan.test.tsx`, `PairingReplyStep.test.tsx`,
+`pairingExchangeReducer.test.ts`, `DeviceSyncTab.test.tsx`,
+`PairDeviceSection.test.tsx`, `JournalRetentionSelector.test.tsx`,
+`pair-device.spec.ts` and `pair-expiry.spec.ts`.
 Attachment framing, assembly and transfer are covered by
 `operationJournalMiddleware.test.ts`, `writerFullState.test.ts`,
 `writerOperationMaterialiser.test.ts`, `attachmentChunkStore.test.ts`,
@@ -1387,7 +1389,7 @@ shortcut as an inline `kbd:` code span holding a platform-neutral chord (`kbd:mo
 article renderer shows it as a `Kbd`, and search excerpts show the same formatted text.
 
 *Covered by:* `packages/writer-ui/src/Kbd.test.tsx`, `features/help/components/Markdown.test.tsx`, `features/help/search.test.ts`,
-`features/help/content.test.ts`, `settings/placeholders/GlobalSettingsPlaceholders.test.tsx`,
+`features/help/content.test.ts`, `features/settings/components/placeholders/GlobalSettingsPlaceholders.test.tsx`,
 `e2e/help.spec.ts`.
 
 ---

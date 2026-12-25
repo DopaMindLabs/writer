@@ -4,7 +4,7 @@ import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import {
   formatJoinedAt,
   formatLastSeen,
-} from '@/components/settings/tabs/cloud/deviceTimestamps';
+} from '@/features/settings/tabs/cloud/deviceTimestamps';
 import type { DeviceLinkState } from '@/lib/writerSyncIntegration/peerLinkStatus';
 import type { TrustedDeviceEntry } from '@/lib/writerSyncIntegration/useTrustedDevices';
 import { TrustedDeviceLinkBadge } from './TrustedDeviceLinkBadge';
