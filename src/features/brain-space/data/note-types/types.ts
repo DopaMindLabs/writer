@@ -1,5 +1,5 @@
 import { NoteLayout, type NoteKind } from '@/db/schema';
-import type { TemplateStage } from '@/data/templates/types';
+import type { TemplateStage } from '@/features/templates/data/types';
 
 export interface NoteLayoutConfig {
   allowsText: boolean;

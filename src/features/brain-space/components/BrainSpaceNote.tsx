@@ -31,14 +31,14 @@ import {
   type Note,
   type NoteAttachment,
 } from '@/db/schema';
-import { NOTE_KIND_LABEL } from '@/data/note-kinds';
+import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
 import {
   getNoteLayoutConfig,
   resolveNoteLayout,
   type NoteLayoutConfig,
-} from '@/data/note-types';
-import { IMAGE_ACCEPT_ATTR, MAX_NOTE_IMAGES } from '@/data/note-attachments';
-import { addNoteImages, deleteNoteAttachment } from '@/lib/note-attachments';
+} from '@/features/brain-space/data/note-types';
+import { IMAGE_ACCEPT_ATTR, MAX_NOTE_IMAGES } from '@/features/brain-space/data/note-attachments';
+import { addNoteImages, deleteNoteAttachment } from '@/features/brain-space/services/note-attachments';
 import { useObjectUrl } from '@dopamindlabs/writer-ui/useObjectUrl';
 import { assertNever } from '@/shared/utils/invariant';
 import { routes } from '@/app/routes/routes';

@@ -13,7 +13,7 @@ import { NoteKind, NoteState, type Note } from '@/db/schema';
 import {
   useNoteAttachmentsBySpace,
   attachmentsForNote,
-} from '@/hooks/useNoteAttachments';
+} from '@/features/brain-space/hooks/useNoteAttachments';
 import { BrainSpaceNote } from './BrainSpaceNote';
 
 const navigateSpy = vi.fn();

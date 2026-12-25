@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import type { Template } from '@/data/templates';
-import { TemplateStage } from '@/data/templates/types';
+import type { Template } from '@/features/templates/data';
+import { TemplateStage } from '@/features/templates/data/types';
 
 export interface TemplateCardTitleProps {
   tpl: Template;

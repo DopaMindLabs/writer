@@ -178,7 +178,7 @@ export default defineConfig(({ command, mode }) => ({
         'packages/*/src/**/*.types.ts',
         'packages/*/src/**/*.stories.{ts,tsx}',
         'src/db/schema.ts',
-        'src/data/templates/types.ts',
+        'src/features/templates/data/types.ts',
         'src/main.tsx',
         'src/editor/**',
         'src/features/onboarding/tours/driver-setup.ts',

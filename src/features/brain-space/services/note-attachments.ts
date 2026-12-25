@@ -12,7 +12,7 @@ import {
   MAX_IMAGE_BYTES,
   MAX_NOTE_IMAGES,
   isAcceptedImageType,
-} from '@/data/note-attachments';
+} from '@/features/brain-space/data/note-attachments';
 
 export interface AddImagesResult {
   added: NoteAttachment[];

@@ -1,5 +1,5 @@
 import { NoteKind, NoteLayout } from '@/db/schema';
-import { TemplateStage } from '@/data/templates/types';
+import { TemplateStage } from '@/features/templates/data/types';
 import type { NoteTypeDescriptor } from './types';
 
 const descriptor: NoteTypeDescriptor = {

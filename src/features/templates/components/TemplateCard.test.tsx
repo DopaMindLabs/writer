@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import { getTemplate } from '@/data/templates';
+import { getTemplate } from '@/features/templates/data';
 import { TemplateCard } from './TemplateCard';
 
 const blank = getTemplate('blank')!;

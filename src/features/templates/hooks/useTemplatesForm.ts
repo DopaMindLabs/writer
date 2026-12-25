@@ -1,12 +1,12 @@
 import { useMemo, useState, type SubmitEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { listTemplates, type Template } from '@/data/templates';
+import { listTemplates, type Template } from '@/features/templates/data';
 import { createSpaceFromTemplate } from '@/db/seed';
 import { routes } from '@/app/routes/routes';
 import { isCloudKeyError } from '@/lib/cloud/crypto/errors';
 import { useCloudLockReason } from '@/hooks/useCloudLockReason';
-import type { TemplatesSubmitError } from '@/components/templates/TemplatesNotice';
+import type { TemplatesSubmitError } from '@/features/templates/components/TemplatesNotice';
 
 /** The i18n-aware label, tag and description resolvers for a template. */
 const useTemplateLabels = () => {

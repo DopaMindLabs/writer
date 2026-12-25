@@ -21,13 +21,13 @@ import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUp
 import { deleteNoteWithCascade } from '@/db/seed';
 import { useUI } from '@/store/ui';
 import { useDocuments } from '@/hooks/useDocuments';
-import { useConnectionsForNote } from '@/hooks/useConnections';
-import { useNoteAttachments } from '@/hooks/useNoteAttachments';
+import { useConnectionsForNote } from '@/features/brain-space/hooks/useConnections';
+import { useNoteAttachments } from '@/features/brain-space/hooks/useNoteAttachments';
 import { useEncryptedLiveQuery } from '@/hooks/useEncryptedLiveQuery';
-import { NOTE_KIND_LABEL } from '@/data/note-kinds';
-import { getNoteLayoutConfig } from '@/data/note-types';
-import { IMAGE_ACCEPT_ATTR, MAX_NOTE_IMAGES } from '@/data/note-attachments';
-import { addNoteImages, deleteNoteAttachment } from '@/lib/note-attachments';
+import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
+import { getNoteLayoutConfig } from '@/features/brain-space/data/note-types';
+import { IMAGE_ACCEPT_ATTR, MAX_NOTE_IMAGES } from '@/features/brain-space/data/note-attachments';
+import { addNoteImages, deleteNoteAttachment } from '@/features/brain-space/services/note-attachments';
 import {
   NoteState,
   type Note,

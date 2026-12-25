@@ -5,7 +5,7 @@ import {
 import { db } from '@/db/db';
 import { newId } from '@/shared/utils/ids';
 import { invariant } from '@/shared/utils/invariant';
-import { getNoteType } from '@/data/note-types';
+import { getNoteType } from '@/features/brain-space/data/note-types';
 import { NoteKind, NoteState, type Note } from '@/db/schema';
 
 const CARD_W = 184;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { TemplateSection as TemplateSectionDef } from '@/data/templates';
+import type { TemplateSection as TemplateSectionDef } from '@/features/templates/data';
 import type { Doc, Section } from '@/db/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import type { TranslateFn } from './Sidebar.types';

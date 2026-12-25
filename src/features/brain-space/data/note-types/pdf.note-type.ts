@@ -1,5 +1,5 @@
 import { NoteKind, NoteLayout } from '@/db/schema';
-import { TemplateStage } from '@/data/templates/types';
+import { TemplateStage } from '@/features/templates/data/types';
 import type { NoteTypeDescriptor } from './types';
 
 // A PDF source note: a text note (title + body) anchored to a library PDF via

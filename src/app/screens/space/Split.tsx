@@ -23,7 +23,7 @@ import { Topbar } from '@/app/navigation/Topbar';
 import { MobileTabs } from '@/app/navigation/MobileTabs';
 import { MobileMoreSheet } from '@/app/navigation/MobileMore';
 import { WriteSurface } from '@/components/surfaces/WriteSurface';
-import { BrainSpaceCanvas } from '@/components/surfaces/BrainSpaceCanvas';
+import { BrainSpaceCanvas } from '@/features/brain-space/components/BrainSpaceCanvas';
 import { CitationsPane, CitationsSidePanel } from '@/features/citations';
 import { useSpace } from '@/hooks/useSpaces';
 import { useDocuments, useDocument } from '@/hooks/useDocuments';

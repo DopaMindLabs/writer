@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
 import type { NoteAttachment } from '@/db/schema';
-import { useEncryptedLiveQuery } from './useEncryptedLiveQuery';
+import { useEncryptedLiveQuery } from '@/hooks/useEncryptedLiveQuery';
 
 export const useNoteAttachments = (
   noteId: string | null | undefined,

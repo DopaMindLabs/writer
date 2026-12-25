@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import {
   getTemplate,
   type TemplateSection as TemplateSectionDef,
-} from '@/data/templates';
+} from '@/features/templates/data';
 import type { Space } from '@/db/schema';
 
 export const useTopTemplateMap = (

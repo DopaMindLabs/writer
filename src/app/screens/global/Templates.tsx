@@ -1,8 +1,8 @@
-import { useTemplatesForm } from '@/hooks/useTemplatesForm';
-import { TemplatesHeader } from '@/components/templates/TemplatesHeader';
-import { TemplatesBody } from '@/components/templates/TemplatesBody';
-import { TemplatesFooter } from '@/components/templates/TemplatesFooter';
-import { TemplatesNotice } from '@/components/templates/TemplatesNotice';
+import { useTemplatesForm } from '@/features/templates/hooks/useTemplatesForm';
+import { TemplatesHeader } from '@/features/templates/components/TemplatesHeader';
+import { TemplatesBody } from '@/features/templates/components/TemplatesBody';
+import { TemplatesFooter } from '@/features/templates/components/TemplatesFooter';
+import { TemplatesNotice } from '@/features/templates/components/TemplatesNotice';
 
 export const TemplatesScreen = () => {
   const {

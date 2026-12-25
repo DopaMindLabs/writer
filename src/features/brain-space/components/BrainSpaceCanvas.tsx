@@ -14,19 +14,19 @@ import {
   currentPrincipal,
   newEntityMetadata,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
-import { useNotes } from '@/hooks/useNotes';
+import { useNotes } from '@/features/brain-space/hooks/useNotes';
 import {
   useNoteAttachmentsBySpace,
   attachmentsForNote,
-} from '@/hooks/useNoteAttachments';
-import { useConnections } from '@/hooks/useConnections';
-import { useCanvasPdfDrop } from '@/hooks/useCanvasPdfDrop';
+} from '@/features/brain-space/hooks/useNoteAttachments';
+import { useConnections } from '@/features/brain-space/hooks/useConnections';
+import { useCanvasPdfDrop } from '@/features/brain-space/hooks/useCanvasPdfDrop';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { useSpace } from '@/hooks/useSpaces';
 import { useUI } from '@/store/ui';
-import { getTemplate } from '@/data/templates';
-import { getNoteType } from '@/data/note-types';
-import { NOTE_KIND_LABEL } from '@/data/note-kinds';
+import { getTemplate } from '@/features/templates/data';
+import { getNoteType } from '@/features/brain-space/data/note-types';
+import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
 import { BrainSpaceNote } from './BrainSpaceNote';
 import { BrainSpaceConnection } from './BrainSpaceConnection';
 import { BrainSpaceDetailDrawer } from './BrainSpaceDetailDrawer';

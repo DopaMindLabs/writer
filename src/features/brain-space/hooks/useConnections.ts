@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
 import type { Connection } from '@/db/schema';
-import { useEncryptedLiveQuery } from './useEncryptedLiveQuery';
+import { useEncryptedLiveQuery } from '@/hooks/useEncryptedLiveQuery';
 
 export const useConnections = (
   spaceId: string | null | undefined,

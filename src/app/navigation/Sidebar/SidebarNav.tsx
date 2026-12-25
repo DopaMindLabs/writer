@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { useDocuments } from '@/hooks/useDocuments';
 import { useWriterNotebookSummaries } from '@/features/notebook/hooks/useWriterNotebooks';
-import { getTemplate } from '@/data/templates';
+import { getTemplate } from '@/features/templates/data';
 import { ROUTE_PATHS, RouteName, routes } from '@/app/routes/routes';
 import type { Section, Space } from '@/db/schema';
 import { SortableSectionList } from './SortableSectionList';

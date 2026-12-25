@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { getTemplate } from '@/data/templates';
+import { getTemplate } from '@/features/templates/data';
 import { TemplateCard } from './TemplateCard';
 
 const blank = getTemplate('blank')!;

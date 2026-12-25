@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { getTemplate } from '@/data/templates';
-import { TemplateStage } from '@/data/templates/types';
+import { getTemplate } from '@/features/templates/data';
+import { TemplateStage } from '@/features/templates/data/types';
 import { TemplateCardTitle } from './TemplateCardTitle';
 
 const blank = getTemplate('blank')!;

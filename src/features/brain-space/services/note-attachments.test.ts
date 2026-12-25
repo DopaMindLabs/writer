@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
 import { NoteKind, NoteState, type Note } from '@/db/schema';
-import { MAX_IMAGE_BYTES, MAX_NOTE_IMAGES } from '@/data/note-attachments';
+import { MAX_IMAGE_BYTES, MAX_NOTE_IMAGES } from '@/features/brain-space/data/note-attachments';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import {
   addNoteImages,

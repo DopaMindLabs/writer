@@ -1,4 +1,4 @@
-import type { Template } from '@/data/templates';
+import type { Template } from '@/features/templates/data';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { TemplateCardTitle } from './TemplateCardTitle';
 

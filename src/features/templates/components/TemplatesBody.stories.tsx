@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { listTemplates, type Template } from '@/data/templates';
+import { listTemplates, type Template } from '@/features/templates/data';
 import { TemplatesBody } from './TemplatesBody';
 
 const noop = () => {};
