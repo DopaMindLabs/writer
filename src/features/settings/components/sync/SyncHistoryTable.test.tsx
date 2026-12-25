@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { screen } from '@testing-library/react';
 import { renderWithProviders } from '@/shared/testing/test-utils';
-import type { SyncEntry } from '@/db/schema';
+import type { SyncEntry } from '@/core/database/schema';
 import { SyncHistoryTable } from './SyncHistoryTable';
 
 const entries: SyncEntry[] = [

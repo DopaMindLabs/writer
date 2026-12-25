@@ -1,5 +1,5 @@
 import type { Table } from 'dexie';
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { policyFor } from '@/lib/writerSyncIntegration/writerTablePolicy';
 import { assertAcceptableRemoteTime, compareTimestamps } from 'writer-sync/core';
 import {

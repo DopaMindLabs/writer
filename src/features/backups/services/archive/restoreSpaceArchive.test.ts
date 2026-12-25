@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as Y from 'yjs';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { onDocReload } from '@/lib/collab/docReloadChannel';
 import { collabSeedKey } from '@/lib/collab/seedKey';
 import { seedFromLexicalJson } from '@/lib/collab/yjs/seed';

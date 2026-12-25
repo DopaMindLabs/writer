@@ -1,5 +1,5 @@
 import JSZip from 'jszip';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { invariant } from '@/shared/utils/invariant';
 import type {
   Annotation,
@@ -18,7 +18,7 @@ import type {
   WriterNotebook,
   WriterNotebookAsset,
   WriterNotebookPage,
-} from '@/db/schema';
+} from '@/core/database/schema';
 import { lexicalJsonToMarkdown } from './lexicalToMarkdown';
 
 export interface SpaceSnapshot {

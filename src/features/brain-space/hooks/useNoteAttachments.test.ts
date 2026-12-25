@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react';
-import { db } from '@/db/db';
-import type { NoteAttachment } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { NoteAttachment } from '@/core/database/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import {
   useNoteAttachments,

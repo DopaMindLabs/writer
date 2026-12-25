@@ -1,4 +1,4 @@
-import type { SyncAttachmentChunk } from '@/db/schema';
+import type { SyncAttachmentChunk } from '@/core/database/schema';
 import { invariant } from '@/shared/utils/invariant';
 import { fromBase64 } from 'writer-sync/crypto';
 

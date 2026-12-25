@@ -1,8 +1,8 @@
 import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/react';
 import { act, renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
-import type { Note } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Note } from '@/core/database/schema';
 import {
   seedBrainSpaceCanvas,
   sampleMetadata,

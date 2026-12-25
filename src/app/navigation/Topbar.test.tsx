@@ -1,7 +1,7 @@
 import userEvent from '@testing-library/user-event';
 import { act, fireEvent } from '@testing-library/react';
 import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { sampleDoc, sampleSpace } from '@/shared/testing/fixtures/fixtures';
 import { useUI } from '@/core/state/ui';
 import { Topbar } from './Topbar';

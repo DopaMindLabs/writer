@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LoremDB } from '@/db/LoremDB';
+import { LoremDB } from '@/core/database/LoremDB';
 import { deriveKeyRing, generateRootSecret, type CloudKeyRing } from '@/lib/cloud/crypto/keys';
 import {
   saveDeviceKeyRing,
@@ -17,7 +17,7 @@ import {
   NoteState,
   type Note,
   type NoteAttachment,
-} from '@/db/schema';
+} from '@/core/database/schema';
 import {
   TrustedDeviceStatus,
   asDeviceId,
@@ -33,7 +33,7 @@ import {
   type SyncKeyRing,
 } from 'writer-sync/crypto';
 import { TRANSFER_CHUNK_BYTES, type EncryptedSyncFrame } from 'writer-sync/operations';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
 import { removeTrustedDevice } from '@/lib/writerSyncIntegration/removeTrustedDevice';
 import * as frameAdmission from './frameAdmission';

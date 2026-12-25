@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 import { TabHeader } from '@/features/settings/components/TabHeader';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { InspectorToggleSelector } from '@/features/settings/components/InspectorToggleSelector';

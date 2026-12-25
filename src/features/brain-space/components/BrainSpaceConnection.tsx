@@ -1,5 +1,5 @@
-import { db } from '@/db/db';
-import type { Connection, Note } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Connection, Note } from '@/core/database/schema';
 
 interface BrainSpaceConnectionProps {
   connection: Connection;

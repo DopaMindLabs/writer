@@ -6,7 +6,7 @@ import { seedDevicePreview } from '@/lib/cloud/devicePreviewSeed';
 import { installRegistrarPreview } from '@/lib/cloud/devicePreviewCloud';
 import { deviceRevokedState } from '@/lib/cloud/deviceRevoked';
 import { pwaUpdateState } from '@/core/pwa/updateState';
-import { resetAndReseed } from '@/db/seed';
+import { resetAndReseed } from '@/core/database/seed';
 
 /**
  * Development- and E2E-only URL affordances, kept out of `App` so the boot

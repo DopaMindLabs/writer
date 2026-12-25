@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { PDF_MIME } from '@/features/media-library/data/media';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 import { MediaLibrarySurface } from './MediaLibrarySurface';
 
 const makeMedia = (overrides: Partial<MediaItem>): MediaItem => ({

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { createDoc as createDocInRepo } from '@/features/documents/services';
 import { routes } from '@/app/routes/routes';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 import type { AddController, AddingState } from './Sidebar.types';
 import { resolveDefaultName } from './sidebarHelpers';
 import { useFocusOnMount } from './useFocusOnMount';

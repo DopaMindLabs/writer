@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { setDocStatus } from '@/features/documents/services';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 
 /**
  * The persistent notice shown above a locked (completed) document's editor,

@@ -5,7 +5,7 @@ import {
 } from 'writer-sync/crypto';
 import { isTrustedForSession, type DeviceId } from 'writer-sync/core';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
 import { createTrustedDeviceStore } from '@/lib/writerSyncIntegration/trustedDeviceStore';
 import {

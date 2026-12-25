@@ -229,7 +229,7 @@ describe('accessControl binding resolution', () => {
   });
 
   it('resolves nothing for an unshared (private-realm) space', async () => {
-    const { db } = await import('@/db/db');
+    const { db } = await import('@/core/database/db');
     const { sampleSpace } = await import('@/shared/testing/fixtures/fixtures');
     // No binding row: the scope was never moved out of the private realm.
     await db.spaces.put({ ...sampleSpace, id: 'private-space' });
@@ -241,7 +241,7 @@ describe('accessControl binding resolution', () => {
   });
 
   it('maps a scope onto its realm through the persisted binding, not a domain row', async () => {
-    const { db } = await import('@/db/db');
+    const { db } = await import('@/core/database/db');
     const { sampleSpace } = await import('@/shared/testing/fixtures/fixtures');
     // No domain row carries a realm since the frame cutover: the binding is
     // adapter state the scope transition wrote.

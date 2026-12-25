@@ -1,7 +1,7 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { newId } from '@/shared/utils/ids';
 import { invariant } from '@/shared/utils/invariant';
-import type { PdfAnnotation, PdfAnnotationKind, PdfRect } from '@/db/schema';
+import type { PdfAnnotation, PdfAnnotationKind, PdfRect } from '@/core/database/schema';
 import type { HighlightColor } from '@/app/theme/tokens';
 import type { PdfSelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 import { trimRects, rectsOverlap } from '@dopamindlabs/writer-pdf/annotations';

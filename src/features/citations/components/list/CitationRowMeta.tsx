@@ -1,7 +1,7 @@
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 import { useTranslation } from 'react-i18next';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 
 export const CitationRowMeta = ({
   citation: c,

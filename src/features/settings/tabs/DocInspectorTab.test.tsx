@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { render, screen, waitFor, within } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { DocInspectorTab } from './DocInspectorTab';
 
 afterEach(async () => {

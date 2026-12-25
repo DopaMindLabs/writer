@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { waitFor } from '@testing-library/react';
 import Dexie, { type Table } from 'dexie';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import {
   cloudSyncState,
   cloudUserInteraction,
@@ -28,10 +28,10 @@ import {
 import { keyMismatchState } from './crypto/keyMismatch';
 import { keylessLockState } from './crypto/keylessLock';
 import { deriveKeyRing, generateRootSecret, ESCROW_ID, type EscrowRecord } from './crypto/keys';
-import { resetAndReseed } from '@/db/seed';
+import { resetAndReseed } from '@/core/database/seed';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 
-vi.mock('@/db/seed', () => ({ resetAndReseed: vi.fn(async () => {}) }));
+vi.mock('@/core/database/seed', () => ({ resetAndReseed: vi.fn(async () => {}) }));
 
 // In the test environment the app database is plain (both gates off), so
 // `db.cloud` is absent and every getter must fall back safely.

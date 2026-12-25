@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { db } from '@/db/db';
-import type { Citation } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Citation } from '@/core/database/schema';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
 import { CitationsPane } from './CitationsPane';
 

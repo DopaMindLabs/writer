@@ -1,5 +1,5 @@
-import { db } from '@/db/db';
-import type { Citation } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Citation } from '@/core/database/schema';
 import type { CitationFields, CitationInput } from '@/features/citations/citations.types';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
 import {

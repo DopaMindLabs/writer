@@ -1,4 +1,4 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { collabSeedKey } from '@/lib/collab/seedKey';
 import { docBodyBaselineKey } from '@/features/documents/services';
 

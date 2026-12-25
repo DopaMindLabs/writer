@@ -11,7 +11,7 @@ import Dexie, {
   type DBCoreTransaction,
   type Middleware,
 } from 'dexie';
-import type { SyncAttachmentChunk } from '@/db/schema';
+import type { SyncAttachmentChunk } from '@/core/database/schema';
 import { invariant } from '@/shared/utils/invariant';
 import { compareTimestamps, type DeviceId, type HybridLogicalTimestamp } from 'writer-sync/core';
 import { writerClock } from '@/lib/writerSyncIntegration/writerLogicalClock';

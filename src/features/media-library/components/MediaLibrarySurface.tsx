@@ -19,7 +19,7 @@ import {
   type MediaSort,
 } from '@/features/media-library/utils/libraryView';
 import { routes } from '@/app/routes/routes';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 interface MediaLibrarySurfaceProps {
   spaceId: string;

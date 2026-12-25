@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { SyncEntry } from '@/db/schema';
+import type { SyncEntry } from '@/core/database/schema';
 import { SyncHistoryTable } from './SyncHistoryTable';
 
 const NOW = Date.UTC(2024, 0, 1, 12, 0, 0);

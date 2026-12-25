@@ -2,7 +2,7 @@ import { MIN_SCALE, MAX_SCALE, type PdfViewport } from '@dopamindlabs/writer-pdf
 import { PdfPager } from '@/features/pdf-reader/components/reader/PdfPager';
 import { PdfZoomControl } from '@/features/pdf-reader/components/reader/PdfZoomControl';
 import { MediaViewerPdf } from './MediaViewerPdf';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface PdfReaderPageAreaProps {

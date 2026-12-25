@@ -1,5 +1,5 @@
-import type { SyncAttachmentChunk } from '@/db/schema';
-import type { LoremDB } from '@/db/LoremDB';
+import type { SyncAttachmentChunk } from '@/core/database/schema';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { contentOf } from './attachmentCiphertext';
 import { invariant } from '@/shared/utils/invariant';
 import { keyIdOf } from '@/lib/cloud/crypto/envelope';

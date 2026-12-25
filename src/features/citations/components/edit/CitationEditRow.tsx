@@ -1,6 +1,6 @@
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { KeyboardEvent } from 'react';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 import { useCitationEdit } from '@/features/citations/hooks/useCitationEdit';
 import { CitationEditActions } from './CitationEditActions';
 import { CitationEditFields } from './CitationEditFields';

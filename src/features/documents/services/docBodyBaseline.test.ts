@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import {
   docBodyBaselineKey,
   readDocBodyBaseline,

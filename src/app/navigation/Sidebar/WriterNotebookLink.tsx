@@ -12,7 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@dopamindlabs/writer-ui/dropdown-menu';
-import type { WriterNotebook } from '@/db/schema';
+import type { WriterNotebook } from '@/core/database/schema';
 import { routes } from '@/app/routes/routes';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { createWriterNotebookSdk } from '@/features/notebook/adapters';

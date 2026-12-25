@@ -6,11 +6,11 @@ vi.mock('react-pdf', () => ({
 }));
 
 import { act, renderAtRoute, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { PDF_MIME } from '@/features/media-library/data/media';
 import { sampleSpace, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { useUI } from '@/core/state/ui';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 import { MediaLibraryScreen } from './MediaLibrary';
 
 const sampleMedia: MediaItem = {

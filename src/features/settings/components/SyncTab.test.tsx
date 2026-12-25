@@ -3,7 +3,7 @@ import { screen, fireEvent, waitFor } from '@testing-library/react';
 import { renderWithProviders } from '@/shared/testing/test-utils';
 import type { SyncFolderState } from '@/hooks/useSyncFolder';
 import type { SyncRunResult } from '@/lib/sync/folderSync';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 
 const useSyncFolder = vi.fn<() => SyncFolderState>();
 vi.mock('@/hooks/useSyncFolder', () => ({

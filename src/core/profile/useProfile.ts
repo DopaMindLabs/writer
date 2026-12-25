@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { getProfile, parseProfile, type Profile } from './profile';
 
 /**

@@ -1,6 +1,6 @@
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { useTranslation } from 'react-i18next';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 import { CopyTagButton } from '@/features/citations/components/list/CopyTagButton';
 
 interface CitationDetailFieldsProps {

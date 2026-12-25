@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { InvariantError } from '@/shared/utils/invariant';
 import { sampleSpace, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { renameSpace, retagSpace } from './spaceRepository';

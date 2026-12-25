@@ -8,7 +8,7 @@ import {
 import { SearchableMenuList } from '@dopamindlabs/writer-ui/SearchableMenuList';
 import { useSections } from '@/features/documents/hooks/useDocuments';
 import { moveDoc } from '@/features/documents/services';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 
 interface DocSectionSubmenuProps {
   doc: Doc;

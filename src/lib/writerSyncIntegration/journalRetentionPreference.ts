@@ -1,6 +1,6 @@
 import { JOURNAL_RETENTION_DEFAULT_DAYS } from 'writer-sync/operations';
-import type { LoremDB } from '@/db/LoremDB';
-import { db } from '@/db/db';
+import type { LoremDB } from '@/core/database/LoremDB';
+import { db } from '@/core/database/db';
 
 /**
  * How long this device keeps journalled operations, in days. User-configurable

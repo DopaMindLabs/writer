@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '@/db/db';
-import type { MediaItem } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { MediaItem } from '@/core/database/schema';
 
 /**
  * Live-queries a single media item by id. Mirrors `useMediaItems`: the Dexie

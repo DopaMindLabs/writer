@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { samplePdf } from '@/shared/testing/fixtures/mediaFixture';
-import { NoteKind } from '@/db/schema';
+import { NoteKind } from '@/core/database/schema';
 import { filePdfToBrainSpace } from './filePdfToBrainSpace';
 
 beforeEach(async () => {

@@ -1,9 +1,9 @@
 import userEvent from '@testing-library/user-event';
 import { act, renderAtRoute, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { sampleMetadata, sampleSpace, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { useUI } from '@/core/state/ui';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 import { CitationsScreen } from './Citations';
 
 const sampleCitation: Citation = {

@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 import type { OpenRowState } from '@/features/citations/citations.types';
 import {
   deleteCitation as deleteCitationById,

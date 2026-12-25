@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { PDF_MIME } from '@/features/media-library/data/media';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 import { useMediaItems } from './useMediaItems';
 
 const makeMedia = (overrides: Partial<MediaItem>): MediaItem => ({

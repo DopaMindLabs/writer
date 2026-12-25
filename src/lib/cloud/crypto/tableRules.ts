@@ -1,4 +1,4 @@
-import { CLOUD_STORES, STORES } from '@/db/stores';
+import { CLOUD_STORES, STORES } from '@/core/database/stores';
 import {
   journalledTables,
   rowEnvelopeTables,

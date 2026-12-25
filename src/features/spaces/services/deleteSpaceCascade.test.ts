@@ -1,4 +1,4 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
 import { docBodyBaselineKey } from '@/features/documents/services';
 import { collabSeedKey } from '@/lib/collab/seedKey';

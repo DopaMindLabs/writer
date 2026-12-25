@@ -16,14 +16,14 @@ import {
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
 } from '@dopamindlabs/writer-ui/dialog-parts';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
-import { deleteNoteWithCascade } from '@/db/seed';
+import { deleteNoteWithCascade } from '@/core/database/seed';
 import { useUI } from '@/core/state/ui';
 import { useDocuments } from '@/features/documents/hooks/useDocuments';
 import { useConnectionsForNote } from '@/features/brain-space/hooks/useConnections';
 import { useNoteAttachments } from '@/features/brain-space/hooks/useNoteAttachments';
-import { useEncryptedLiveQuery } from '@/hooks/useEncryptedLiveQuery';
+import { useEncryptedLiveQuery } from '@/shared/hooks/useEncryptedLiveQuery';
 import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
 import { getNoteLayoutConfig } from '@/features/brain-space/data/note-types';
 import { IMAGE_ACCEPT_ATTR, MAX_NOTE_IMAGES } from '@/features/brain-space/data/note-attachments';
@@ -34,7 +34,7 @@ import {
   type Connection,
   type Doc,
   type NoteAttachment,
-} from '@/db/schema';
+} from '@/core/database/schema';
 import { routes } from '@/app/routes/routes';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';

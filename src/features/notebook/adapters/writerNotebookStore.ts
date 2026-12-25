@@ -1,10 +1,10 @@
-import type { LoremDB } from '@/db/LoremDB';
-import { db } from '@/db/db';
+import type { LoremDB } from '@/core/database/LoremDB';
+import { db } from '@/core/database/db';
 import type {
   WriterNotebook,
   WriterNotebookAsset,
   WriterNotebookPage,
-} from '@/db/schema';
+} from '@/core/database/schema';
 import {
   currentPrincipal,
   newEntityMetadata,

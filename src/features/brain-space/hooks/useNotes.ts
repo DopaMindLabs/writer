@@ -1,6 +1,6 @@
-import { db } from '@/db/db';
-import type { Note } from '@/db/schema';
-import { useEncryptedLiveQuery } from '@/hooks/useEncryptedLiveQuery';
+import { db } from '@/core/database/db';
+import type { Note } from '@/core/database/schema';
+import { useEncryptedLiveQuery } from '@/shared/hooks/useEncryptedLiveQuery';
 
 export const useNotes = (spaceId: string | null | undefined): Note[] => {
   return useEncryptedLiveQuery(

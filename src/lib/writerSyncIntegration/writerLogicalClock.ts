@@ -1,4 +1,4 @@
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { createHybridLogicalClock, type HybridLogicalClock } from 'writer-sync/core';
 
 /**

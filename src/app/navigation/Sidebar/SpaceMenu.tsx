@@ -10,7 +10,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@dopamindlabs/writer-ui/popover';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 import { SpaceMenuPopover } from '@/app/navigation/SpaceMenuPopover';
 
 export const SpaceMenu = ({

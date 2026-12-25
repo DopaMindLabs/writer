@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { render } from '@/shared/testing/test-utils';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 
 vi.mock('@/features/documents/services', () => ({
   setDocStatus: vi.fn(async () => {}),

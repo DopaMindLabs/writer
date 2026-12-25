@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { Backup } from '@/db/schema';
+import type { Backup } from '@/core/database/schema';
 import { BackupsHistoryTable } from './BackupsHistoryTable';
 
 const NOW = Date.UTC(2024, 0, 1, 12, 0, 0);

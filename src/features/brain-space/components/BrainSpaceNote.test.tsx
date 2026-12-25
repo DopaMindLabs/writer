@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event';
 import { fireEvent, renderAtRoute, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { useUI } from '@/core/state/ui';
 import {
   sampleDoc,
@@ -9,7 +9,7 @@ import {
   sampleSpace,
 } from '@/shared/testing/fixtures/fixtures';
 import { samplePdf } from '@/shared/testing/fixtures/mediaFixture';
-import { NoteKind, NoteState, type Note } from '@/db/schema';
+import { NoteKind, NoteState, type Note } from '@/core/database/schema';
 import {
   useNoteAttachmentsBySpace,
   attachmentsForNote,

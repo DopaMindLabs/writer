@@ -11,7 +11,7 @@ import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { useMediaItems } from '@/features/media-library/hooks/useMediaItems';
 import { MediaUploadButton } from './MediaUploadButton';
 import { MediaPickerRow } from './MediaPickerRow';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 interface MediaPickerDialogProps {
   spaceId: string;

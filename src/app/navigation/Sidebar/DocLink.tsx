@@ -1,5 +1,5 @@
 import { renameDoc } from '@/features/documents/services';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { DocRowMenu } from '@/features/documents/components/DocRowMenu';
 import { DocLinkBody } from './DocLinkBody';

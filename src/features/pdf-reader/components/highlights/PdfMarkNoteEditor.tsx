@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { SelectionStripNoteEditor, swatchRecipe } from '@dopamindlabs/writer-pdf/annotations';
-import type { PdfAnnotation } from '@/db/schema';
+import type { PdfAnnotation } from '@/core/database/schema';
 
 const CHASSIS =
   'pointer-events-auto absolute z-50 w-max max-w-full overflow-auto rounded-sm border border-rule bg-paper shadow-md';

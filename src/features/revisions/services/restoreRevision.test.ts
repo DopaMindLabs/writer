@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { registerEditorHandle } from '@/lib/collab/editorRegistry';
 import { sampleDoc, sampleMetadata, sampleSpace, sampleSection } from '@/shared/testing/fixtures/fixtures';
 import { createRevision } from './createRevision';

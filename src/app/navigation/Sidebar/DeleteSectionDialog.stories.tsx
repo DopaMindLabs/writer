@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { Section } from '@/db/schema';
+import type { Section } from '@/core/database/schema';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
 import { DeleteSectionDialog } from './DeleteSectionDialog';
 

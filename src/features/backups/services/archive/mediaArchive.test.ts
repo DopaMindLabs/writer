@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { db } from '@/db/db';
-import { NoteKind, NoteState } from '@/db/schema';
+import { db } from '@/core/database/db';
+import { NoteKind, NoteState } from '@/core/database/schema';
 import { readSpaceSnapshot } from '@/features/backups/services/buildSpaceMarkdownZip';
 import { FIXED_TIME, sampleMetadata, seedRichSpace } from '@/shared/testing/fixtures/fixtures';
 import { buildSpaceArchive } from './buildSpaceArchive';

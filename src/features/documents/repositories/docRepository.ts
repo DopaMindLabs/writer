@@ -1,5 +1,5 @@
-import { db } from '@/db/db';
-import type { Doc } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Doc } from '@/core/database/schema';
 import { invariant } from '@/shared/utils/invariant';
 import { countWords } from '@/editor/wordCount';
 import { newId } from '@/shared/utils/ids';

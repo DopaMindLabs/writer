@@ -1,6 +1,6 @@
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 import { SpaceSubtitle } from './SpaceSubtitle';
 
 describe('SpaceSubtitle', () => {

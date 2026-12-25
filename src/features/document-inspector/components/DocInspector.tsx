@@ -8,9 +8,9 @@ import {
   useEffectiveInspectorConfig,
   useGlobalInspectorConfig,
 } from '@/features/document-inspector/hooks/useDocInspectorConfig';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
-import type { Doc, Revision } from '@/db/schema';
+import type { Doc, Revision } from '@/core/database/schema';
 import { updateDocMeta } from '@/features/documents/services';
 import {
   countCharacters,

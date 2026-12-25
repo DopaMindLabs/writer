@@ -6,7 +6,7 @@ import { PdfReaderToggle } from '@/features/pdf-reader/components/reader/PdfRead
 import { PdfReaderFocusToggle } from '@/features/pdf-reader/components/reader/PdfReaderFocusToggle';
 import { MediaReaderToolbar } from './MediaReaderToolbar';
 import type { PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 interface MediaReaderTopbarProps {
   spaceId: string;

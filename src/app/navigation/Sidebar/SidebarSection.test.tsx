@@ -3,7 +3,7 @@ import type { ComponentProps } from 'react';
 import { DndContext } from '@dopamindlabs/writer-ui/dnd';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { sampleDoc, sampleSection } from '@/shared/testing/fixtures/fixtures';
-import type { Section } from '@/db/schema';
+import type { Section } from '@/core/database/schema';
 import type { AddController } from './Sidebar.types';
 import { SidebarSection } from './SidebarSection';
 

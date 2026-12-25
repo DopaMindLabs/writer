@@ -1,4 +1,4 @@
-import type { Doc, Section } from '@/db/schema';
+import type { Doc, Section } from '@/core/database/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import {
   applyDrop,

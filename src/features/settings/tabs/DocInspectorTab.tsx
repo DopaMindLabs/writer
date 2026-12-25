@@ -10,7 +10,7 @@ import {
   setStatusStageEnabled,
 } from '@/features/document-inspector/utils/config';
 import { DOC_STATUS_STAGES } from '@/features/document-inspector/utils/status';
-import type { DocInspectorConfig } from '@/db/schema';
+import type { DocInspectorConfig } from '@/core/database/schema';
 
 const StatusStagesRow = ({ global }: { global: DocInspectorConfig }) => {
   const { t } = useTranslation(['screens', 'chrome']);

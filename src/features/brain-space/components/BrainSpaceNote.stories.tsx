@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import { NoteKind, NoteState, type Note } from '@/db/schema';
+import { NoteKind, NoteState, type Note } from '@/core/database/schema';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
 import { BrainSpaceNote } from './BrainSpaceNote';
 

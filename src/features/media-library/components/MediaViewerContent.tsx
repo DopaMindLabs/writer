@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
 import { PdfReaderSurface } from '@/features/pdf-reader/components/PdfReaderSurface';
 import type { PdfViewport } from '@dopamindlabs/writer-pdf/viewport';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 interface MediaViewerContentProps {
   spaceId: string;

@@ -1,4 +1,4 @@
-import type { PdfAnnotation } from '@/db/schema';
+import type { PdfAnnotation } from '@/core/database/schema';
 
 /**
  * The id of the topmost mark whose geometry contains a point, or null. Marks are

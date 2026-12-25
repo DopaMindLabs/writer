@@ -1,5 +1,5 @@
 import { isWorkshopSection } from '@/features/sections/services';
-import type { Doc, Section } from '@/db/schema';
+import type { Doc, Section } from '@/core/database/schema';
 import type { WriterNotebookSummary } from '@/features/notebook/hooks/useWriterNotebooks';
 import type { AddController, DragActivator } from './Sidebar.types';
 import { SectionHeader } from './SectionHeader';

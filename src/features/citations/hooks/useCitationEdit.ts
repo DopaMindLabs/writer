@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 import type { EditDraft } from '@/features/citations/citations.types';
 import { updateCitation } from '@/features/citations/repositories/citationRepository';
 

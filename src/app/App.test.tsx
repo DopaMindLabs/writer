@@ -2,8 +2,8 @@ import { vi } from 'vitest';
 import { render, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-vi.mock('@/db/seed', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/db/seed')>();
+vi.mock('@/core/database/seed', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/core/database/seed')>();
   return {
     ...actual,
     resetAndReseed: vi.fn(async () => {}),
@@ -15,7 +15,7 @@ vi.mock('@/editor/EditorFacade', () => ({
 }));
 
 const { App } = await import('./App');
-const { resetAndReseed } = await import('@/db/seed');
+const { resetAndReseed } = await import('@/core/database/seed');
 const { keyMismatchState } = await import('@/lib/cloud/crypto/keyMismatch');
 const { keylessLockState } = await import('@/lib/cloud/crypto/keylessLock');
 const { deviceLimitState } = await import('@/lib/cloud/deviceLimit');

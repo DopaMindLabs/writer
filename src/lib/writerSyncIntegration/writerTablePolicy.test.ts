@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { STORES } from '@/db/stores';
+import { STORES } from '@/core/database/stores';
 import {
   WRITER_TABLE_POLICIES,
   chunkedBlobFieldFor,

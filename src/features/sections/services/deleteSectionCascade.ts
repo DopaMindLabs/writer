@@ -1,5 +1,5 @@
-import { db } from '@/db/db';
-import type { LoremDB } from '@/db/LoremDB';
+import { db } from '@/core/database/db';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { invariant } from '@/shared/utils/invariant';
 import { deleteDocCascade } from '@/features/documents/services';
 import { isWorkshopSection } from './workshop';

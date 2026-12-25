@@ -7,7 +7,7 @@ import {
   type RefObject,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { newId } from '@/shared/utils/ids';
 import type { PrincipalId } from 'writer-sync/core';
 import {
@@ -37,7 +37,7 @@ import {
   type Note,
   type Connection,
   type NoteAttachment,
-} from '@/db/schema';
+} from '@/core/database/schema';
 import { TypographyLabel, TypographyP } from '@dopamindlabs/writer-ui/typography';
 
 interface BrainSpaceCanvasProps {

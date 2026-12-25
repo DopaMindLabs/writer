@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from 'vitest';
-import { LoremDB } from '@/db/LoremDB';
+import { LoremDB } from '@/core/database/LoremDB';
 import { saveDeviceKeyRing, forgetDeviceKeyRing } from './crypto/keyStore';
 import { deriveKeyRing, generateRootSecret } from './crypto/keys';
 import {

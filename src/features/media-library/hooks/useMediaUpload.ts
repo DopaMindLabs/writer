@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { addMediaItem, validatePdfFile } from '@/features/media-library/utils/media';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 export interface MediaUpload {
   busy: boolean;

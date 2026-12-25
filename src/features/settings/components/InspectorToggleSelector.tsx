@@ -5,7 +5,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@dopamindlabs/writer-ui/tooltip';
-import type { InspectorToggle } from '@/db/schema';
+import type { InspectorToggle } from '@/core/database/schema';
 
 interface InspectorToggleSelectorProps {
   value: InspectorToggle;

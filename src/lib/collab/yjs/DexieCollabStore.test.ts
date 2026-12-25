@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
 import * as Y from 'yjs';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { createDexieCollabStore } from './DexieCollabStore';
 
 const seedKey = (docId: string): string => `collab-seed:${docId}`;

@@ -1,4 +1,4 @@
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { keyIdOf } from '@/lib/cloud/crypto/envelope';
 import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
 import type { OperationId } from 'writer-sync/core';

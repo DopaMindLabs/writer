@@ -9,7 +9,7 @@ import Dexie, {
   type DBCoreMutateRequest,
 } from 'dexie';
 import dexieCloud from 'dexie-cloud-addon';
-import { CLOUD_STORES, STORES } from '@/db/stores';
+import { CLOUD_STORES, STORES } from '@/core/database/stores';
 import { generateRootSecret, deriveKeyRing, type CloudKeyRing } from './keys';
 import { CIPHER_FIELD, ROW_ENVELOPE_TABLES } from './tableRules';
 import { createEncryptionMiddleware } from './middleware';

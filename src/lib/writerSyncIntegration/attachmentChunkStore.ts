@@ -1,6 +1,6 @@
 import { contentOf } from './materialisation/attachmentCiphertext';
-import type { LoremDB } from '@/db/LoremDB';
-import type { SyncAttachmentChunk } from '@/db/schema';
+import type { LoremDB } from '@/core/database/LoremDB';
+import type { SyncAttachmentChunk } from '@/core/database/schema';
 import { appLogger } from '@/core/logging/appLogger';
 import { invariant } from '@/shared/utils/invariant';
 import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';

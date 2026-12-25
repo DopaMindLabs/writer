@@ -28,11 +28,11 @@ vi.mock('react-pdf', async () => {
 import { act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderAtRoute, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { PDF_MIME } from '@/features/media-library/data/media';
 import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
 import { useUI } from '@/core/state/ui';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 import { MediaViewerScreen } from './MediaViewer';
 
 const sampleMedia: MediaItem = {

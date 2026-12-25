@@ -5,7 +5,7 @@ import { useDocuments } from '@/features/documents/hooks/useDocuments';
 import { useWriterNotebookSummaries } from '@/features/notebook/hooks/useWriterNotebooks';
 import { getTemplate } from '@/features/templates/data';
 import { ROUTE_PATHS, RouteName, routes } from '@/app/routes/routes';
-import type { Section, Space } from '@/db/schema';
+import type { Section, Space } from '@/core/database/schema';
 import { SortableSectionList } from './SortableSectionList';
 import { AddSectionRow } from './AddSectionRow';
 import { WorkshopFallback } from './WorkshopFallback';

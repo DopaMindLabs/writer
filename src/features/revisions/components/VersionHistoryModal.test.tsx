@@ -2,8 +2,8 @@ import { act, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { useUI } from '@/core/state/ui';
-import { db } from '@/db/db';
-import type { Doc, Revision } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Doc, Revision } from '@/core/database/schema';
 import {
   sampleDoc,
   sampleMetadata,

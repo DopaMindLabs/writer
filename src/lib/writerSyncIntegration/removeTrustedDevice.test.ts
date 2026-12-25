@@ -8,11 +8,11 @@ import {
 } from 'writer-sync/core';
 import type { EncryptedSyncFrame, SyncTombstone } from 'writer-sync/operations';
 import { generateDeviceIdentity, signFrame } from 'writer-sync/crypto';
-import { NoteKind, NoteState, type Note } from '@/db/schema';
+import { NoteKind, NoteState, type Note } from '@/core/database/schema';
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
 import { makePutFrame } from './materialisation/writerOperationFactory';
 import type { PeerLinkState, PeerSession } from 'writer-sync/providers/webrtc';
-import { LoremDB } from '@/db/LoremDB';
+import { LoremDB } from '@/core/database/LoremDB';
 import { createTrustedDeviceStore } from './trustedDeviceStore';
 import { createPeerSessionRegistry } from './peerSessionRegistry';
 import { removeTrustedDevice } from './removeTrustedDevice';

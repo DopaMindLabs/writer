@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { samplePdf } from '@/shared/testing/fixtures/mediaFixture';
 import { BrainSpacePdfSource } from './BrainSpacePdfSource';
 

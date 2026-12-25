@@ -1,5 +1,5 @@
 import type { SyncCoordinator } from 'writer-sync/core';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { appLogger } from '@/core/logging/appLogger';
 import { createWriterSyncCoordinator } from './createWriterSyncCoordinator';
 import { P2P_PROVIDER_ID } from './writerSyncConfiguration';

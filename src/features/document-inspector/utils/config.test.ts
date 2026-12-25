@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { db } from '@/db/db';
-import type { DocInspectorConfig } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { DocInspectorConfig } from '@/core/database/schema';
 import {
   DEFAULT_GLOBAL_CONFIG,
   enabledStages,

@@ -5,7 +5,7 @@ import {
   type PrincipalId,
   type TrustedDeviceRecord,
 } from 'writer-sync/core';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
 import { currentPrincipal } from './writerEntityMetadata';
 import { createTrustedDeviceStore } from './trustedDeviceStore';

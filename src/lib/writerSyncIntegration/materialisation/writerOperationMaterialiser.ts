@@ -1,5 +1,5 @@
 import { operationReceipt } from './operationReceipt';
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import type { ScopeKeyResolver, SyncKeyRing } from 'writer-sync/crypto';
 import { assertAcceptableRemoteTime, compareTimestamps } from 'writer-sync/core';
 import { compareOperations, supersedes } from 'writer-sync/operations';

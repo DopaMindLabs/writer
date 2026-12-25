@@ -22,7 +22,7 @@ import type {
   WriterNotebook,
   WriterNotebookAsset,
   WriterNotebookPage,
-} from '@/db/schema';
+} from '@/core/database/schema';
 import { MANIFEST_FILENAME, parseManifest, type ArchiveManifest } from './manifest';
 import { RECORDS_DIR } from './buildSpaceArchive';
 import {

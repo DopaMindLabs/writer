@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 import {
   EDITOR_FONTS,
   editorFontStack,

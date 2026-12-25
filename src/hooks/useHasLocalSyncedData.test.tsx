@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { useHasLocalSyncedData } from './useHasLocalSyncedData';
 

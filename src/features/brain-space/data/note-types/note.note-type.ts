@@ -1,4 +1,4 @@
-import { NoteKind, NoteLayout } from '@/db/schema';
+import { NoteKind, NoteLayout } from '@/core/database/schema';
 import type { NoteTypeDescriptor } from './types';
 
 const descriptor: NoteTypeDescriptor = {

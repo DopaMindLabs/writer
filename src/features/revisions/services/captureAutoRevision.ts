@@ -1,5 +1,5 @@
 import Dexie from 'dexie';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import {
   AUTO_REVISION_MIN_INTERVAL_MS,
   createRevision,

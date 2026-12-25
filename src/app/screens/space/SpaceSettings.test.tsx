@@ -1,7 +1,7 @@
 import { act, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderAtRoute, screen } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import {
   FIXED_TIME,
   sampleDoc,
@@ -11,7 +11,7 @@ import {
   sampleSpace,
   seedBasicSpace,
 } from '@/shared/testing/fixtures/fixtures';
-import type { Annotation, Backup, Citation, Connection } from '@/db/schema';
+import type { Annotation, Backup, Citation, Connection } from '@/core/database/schema';
 import { SpaceSettingsScreen } from './SpaceSettings';
 import { deleteSpaceCascade } from '@/features/spaces/services/deleteSpaceCascade';
 

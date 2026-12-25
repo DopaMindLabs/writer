@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NoteKind, NoteState } from '@/db/schema';
+import { NoteKind, NoteState } from '@/core/database/schema';
 import {
   sampleAnnotation,
   sampleAttachment,

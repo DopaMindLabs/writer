@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import JSZip from 'jszip';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import {
   FIXED_TIME,
   sampleMetadata,
@@ -11,7 +11,7 @@ import {
   sampleNote,
   serializedBody,
 } from '@/shared/testing/fixtures/fixtures';
-import { NoteKind, NoteState } from '@/db/schema';
+import { NoteKind, NoteState } from '@/core/database/schema';
 import {
   backupFilename,
   buildSpaceMarkdownZip,

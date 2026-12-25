@@ -2,10 +2,10 @@ import {
   currentPrincipal,
   touchedEntityMetadata,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { newId } from '@/shared/utils/ids';
 import { invariant } from '@/shared/utils/invariant';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 import { PDF_MIME, MAX_PDF_BYTES, isPdfMime } from '@/features/media-library/data/media';
 import { sniffPdfMagic, countPdfPages } from '@dopamindlabs/writer-pdf/bytes';
 

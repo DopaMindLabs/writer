@@ -1,9 +1,9 @@
 import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/react';
 import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { sampleMetadata, sampleSpace } from '@/shared/testing/fixtures/fixtures';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 import { CitationsPane } from './CitationsPane';
 
 const citation = (overrides: Partial<Citation> = {}): Citation => {

@@ -1,6 +1,6 @@
 import Dexie from 'dexie';
 import * as Y from 'yjs';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import type { CollabStore } from '@/lib/collab/types';
 import { collabSeedKey } from '@/lib/collab/seedKey';
 

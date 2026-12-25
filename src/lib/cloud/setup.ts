@@ -1,6 +1,6 @@
 import { invariant } from '@/shared/utils/invariant';
-import { db as appDb } from '@/db/db';
-import type { LoremDB } from '@/db/LoremDB';
+import { db as appDb } from '@/core/database/db';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { CONTENT_TABLES, CIPHER_FIELD } from './crypto/tableRules';
 import {
   generateRootSecret,

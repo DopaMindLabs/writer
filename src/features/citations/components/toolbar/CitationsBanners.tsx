@@ -1,6 +1,6 @@
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 import { BulkBar } from './BulkBar';
 import { ManualAddForm } from './ManualAddForm';
 

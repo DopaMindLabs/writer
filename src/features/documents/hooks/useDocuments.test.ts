@@ -1,5 +1,5 @@
 import { renderHook, waitFor } from '@testing-library/react';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import {
   sampleDoc,
   sampleSection,

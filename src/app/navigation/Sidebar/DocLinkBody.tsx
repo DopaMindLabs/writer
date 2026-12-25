@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from '@dopamindlabs/writer-ui/Link';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { DocRenameField } from './DocRenameField';
 import type { InlineRename } from './Sidebar.types';

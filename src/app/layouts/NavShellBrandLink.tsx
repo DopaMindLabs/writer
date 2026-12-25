@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 import { routes } from '@/app/routes/routes';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 

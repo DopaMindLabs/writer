@@ -1,7 +1,7 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { newId } from '@/shared/utils/ids';
 import { invariant } from '@/shared/utils/invariant';
-import type { Revision, RevisionKind } from '@/db/schema';
+import type { Revision, RevisionKind } from '@/core/database/schema';
 import {
   currentPrincipal,
   newEntityMetadata,

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '@/db/db';
-import type { SyncEntry } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { SyncEntry } from '@/core/database/schema';
 import {
   DEFAULT_INTERVAL_MIN,
   INHERIT_INTERVAL,

@@ -1,6 +1,6 @@
 import Dexie from 'dexie';
-import { db } from '@/db/db';
-import type { Citation } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Citation } from '@/core/database/schema';
 import type { PagedCitations, PagedCitationsOpts } from '@/features/citations/citations.types';
 
 export const listCitations = async (spaceId: string): Promise<Citation[]> => {

@@ -1,4 +1,4 @@
-import { NoteKind, NoteLayout } from '@/db/schema';
+import { NoteKind, NoteLayout } from '@/core/database/schema';
 import {
   getNoteType,
   listNoteTypes,

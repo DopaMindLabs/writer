@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { buildDb } from '@/db/buildDb';
-import type { LoremDB } from '@/db/LoremDB';
-import type { Space } from '@/db/schema';
+import { buildDb } from '@/core/database/buildDb';
+import type { LoremDB } from '@/core/database/LoremDB';
+import type { Space } from '@/core/database/schema';
 import { createSpaceRealm, dropSpaceRealm } from './spaceRealm';
 import { CLOUD_FLAG_KEY } from '@/lib/cloud/flag';
 import { invariant, InvariantError } from '@/shared/utils/invariant';

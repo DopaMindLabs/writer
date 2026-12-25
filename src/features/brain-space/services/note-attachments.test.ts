@@ -1,5 +1,5 @@
-import { db } from '@/db/db';
-import { NoteKind, NoteState, type Note } from '@/db/schema';
+import { db } from '@/core/database/db';
+import { NoteKind, NoteState, type Note } from '@/core/database/schema';
 import { MAX_IMAGE_BYTES, MAX_NOTE_IMAGES } from '@/features/brain-space/data/note-attachments';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import {

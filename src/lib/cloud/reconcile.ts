@@ -1,5 +1,5 @@
-import { db } from '@/db/db';
-import type { Doc } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Doc } from '@/core/database/schema';
 import type { SyncState, UserLogin } from 'dexie-cloud-addon';
 import { collabStore } from '@/lib/collab/collabStore';
 import { serializeDocSnapshot } from '@/lib/collab/yjs/snapshot';

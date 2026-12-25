@@ -2,7 +2,7 @@ import { vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { sampleSection } from '@/shared/testing/fixtures/fixtures';
-import type { Section } from '@/db/schema';
+import type { Section } from '@/core/database/schema';
 import { SectionHeader } from './SectionHeader';
 
 const workshop: Section = { ...sampleSection, id: 'sec-ws', label: 'Workshop' };

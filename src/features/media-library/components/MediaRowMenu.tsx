@@ -10,7 +10,7 @@ import {
 } from '@dopamindlabs/writer-ui/dropdown-menu';
 import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
 import { deleteMediaCascade } from '@/features/media-library/utils/media';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 interface MediaRowMenuProps {
   item: MediaItem;

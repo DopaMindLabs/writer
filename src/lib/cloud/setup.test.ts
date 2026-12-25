@@ -5,7 +5,7 @@ import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
 import { journalledTables, localOnlyTables } from '@/lib/writerSyncIntegration/writerTablePolicy';
 import { prepareFramePayload } from '@/lib/writerSyncIntegration/materialisation/attachmentFramePayload';
 import { makePutFrame } from '@/lib/writerSyncIntegration/materialisation/writerOperationFactory';
-import { LoremDB } from '@/db/LoremDB';
+import { LoremDB } from '@/core/database/LoremDB';
 import { createEncryptionMiddleware } from './crypto/middleware';
 import {
   deviceKeyProvider,

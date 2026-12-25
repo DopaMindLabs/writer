@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { PDF_MIME } from '@/features/media-library/data/media';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 import { MediaPickerRow } from './MediaPickerRow';
 
 const item: MediaItem = {

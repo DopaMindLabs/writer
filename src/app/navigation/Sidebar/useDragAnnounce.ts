@@ -5,7 +5,7 @@ import type {
   DragEndEvent,
   DragStartEvent,
 } from '@dopamindlabs/writer-ui/dnd';
-import type { Doc, Section } from '@/db/schema';
+import type { Doc, Section } from '@/core/database/schema';
 import { resolveSidebarDrop } from './resolveSidebarDrop';
 import { dropMessage, type DragLabels } from './dragAnnounceText';
 

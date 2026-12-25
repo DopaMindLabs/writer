@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 
 const navigate = vi.fn();
 vi.mock('react-router-dom', () => ({ useNavigate: () => navigate }));

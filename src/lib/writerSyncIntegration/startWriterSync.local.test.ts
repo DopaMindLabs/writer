@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { compareTimestamps } from 'writer-sync/core';
 import { openOperationPayload, verifyFrameSignature } from 'writer-sync/crypto';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import * as cloudClient from '@/lib/cloud/cloudClient';
 import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
 import { CloudKeyMismatchError } from '@/lib/cloud/crypto/errors';

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
 import { deleteSectionCascade } from '@/features/sections/services';
 import { routes } from '@/app/routes/routes';
-import type { Section } from '@/db/schema';
+import type { Section } from '@/core/database/schema';
 
 interface DeleteSectionDialogProps {
   section: Section;

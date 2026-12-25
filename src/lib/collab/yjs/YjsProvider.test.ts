@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import * as Y from 'yjs';
 import type { Awareness } from 'y-protocols/awareness';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import type { CollabStore, PresenceState, SyncTransport } from '@/lib/collab/types';
 import { createDexieCollabStore } from './DexieCollabStore';
 import { createYjsProvider } from './YjsProvider';

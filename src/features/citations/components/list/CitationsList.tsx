@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 import type { OpenRowState } from '@/features/citations/citations.types';
 import { CitationRowItem } from './CitationRowItem';
 import { CitationsListHeader } from './CitationsListHeader';

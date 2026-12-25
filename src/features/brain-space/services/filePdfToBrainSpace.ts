@@ -2,11 +2,11 @@ import {
   currentPrincipal,
   newEntityMetadata,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { newId } from '@/shared/utils/ids';
 import { invariant } from '@/shared/utils/invariant';
 import { getNoteType } from '@/features/brain-space/data/note-types';
-import { NoteKind, NoteState, type Note } from '@/db/schema';
+import { NoteKind, NoteState, type Note } from '@/core/database/schema';
 
 const CARD_W = 184;
 const CARD_H = 80;

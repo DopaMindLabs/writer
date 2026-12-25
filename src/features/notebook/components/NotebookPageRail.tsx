@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type { WriterNotebookAsset, WriterNotebookPage } from '@/db/schema';
+import type { WriterNotebookAsset, WriterNotebookPage } from '@/core/database/schema';
 import { NotebookPageThumbnail } from './NotebookPageThumbnail';
 
 interface NotebookPageRailProps {

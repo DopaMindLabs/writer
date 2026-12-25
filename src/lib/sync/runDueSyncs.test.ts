@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
 
 const isFolderSyncSupported = vi.fn<() => boolean>(() => true);

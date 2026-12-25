@@ -8,9 +8,9 @@ vi.mock('react-pdf', () => ({
 import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/react';
 import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { PDF_MIME } from '@/features/media-library/data/media';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 import { MediaRow } from './MediaRow';
 
 const makeItem = (overrides: Partial<MediaItem> = {}): MediaItem => ({

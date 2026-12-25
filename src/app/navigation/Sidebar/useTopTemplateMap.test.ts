@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHook } from '@testing-library/react';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { useTopTemplateMap } from './useTopTemplateMap';
 

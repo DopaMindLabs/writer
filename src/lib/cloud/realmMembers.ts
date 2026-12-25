@@ -1,5 +1,5 @@
-import { db as appDb } from '@/db/db';
-import type { LoremDB } from '@/db/LoremDB';
+import { db as appDb } from '@/core/database/db';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { invariant } from '@/shared/utils/invariant';
 import type { ScopeMember } from 'writer-sync/core';
 import { ScopeRole } from 'writer-sync/core';

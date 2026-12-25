@@ -1,8 +1,8 @@
 import userEvent from '@testing-library/user-event';
 import { render, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { FIXED_TIME, sampleMetadata, sampleNote } from '@/shared/testing/fixtures/fixtures';
-import type { Connection, Note } from '@/db/schema';
+import type { Connection, Note } from '@/core/database/schema';
 import { BrainSpaceConnection } from './BrainSpaceConnection';
 
 const from: Note = { ...sampleNote, id: 'n1', l: 10, t: 10, w: 100, h: 60 };

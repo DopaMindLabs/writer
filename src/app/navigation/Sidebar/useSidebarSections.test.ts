@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderHook } from '@testing-library/react';
-import type { Doc, Section } from '@/db/schema';
+import type { Doc, Section } from '@/core/database/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { useSidebarSections } from './useSidebarSections';
 

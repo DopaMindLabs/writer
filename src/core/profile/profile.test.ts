@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import {
   PRESENCE_HUES,
   defaultProfile,

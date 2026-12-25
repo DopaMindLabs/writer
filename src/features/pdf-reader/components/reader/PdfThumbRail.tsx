@@ -4,7 +4,7 @@ import { usePdfThumbnails } from '@/features/pdf-reader/hooks/usePdfThumbnails';
 import { PdfThumb } from './PdfThumb';
 import { PdfThumbPager } from './PdfThumbPager';
 import { useThumbVisibility } from './useThumbVisibility';
-import type { PdfAnnotation } from '@/db/schema';
+import type { PdfAnnotation } from '@/core/database/schema';
 import type { HighlightColor } from '@/app/theme/tokens';
 
 interface PdfThumbRailProps {

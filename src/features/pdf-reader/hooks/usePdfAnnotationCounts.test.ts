@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
-import { db } from '@/db/db';
-import type { PdfAnnotation } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { PdfAnnotation } from '@/core/database/schema';
 import { usePdfAnnotationCounts } from './usePdfAnnotationCounts';
 
 const mark = (id: string, mediaId: string, spaceId: string): PdfAnnotation => ({

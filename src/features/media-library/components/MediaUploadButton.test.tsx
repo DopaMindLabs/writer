@@ -9,7 +9,7 @@ vi.mock('react-pdf', () => ({
 }));
 
 import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { PDF_MIME } from '@/features/media-library/data/media';
 import { MediaUploadButton } from './MediaUploadButton';
 

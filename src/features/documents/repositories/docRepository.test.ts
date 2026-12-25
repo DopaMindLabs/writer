@@ -1,5 +1,5 @@
-import { db } from '@/db/db';
-import type { Doc } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Doc } from '@/core/database/schema';
 import { InvariantError } from '@/shared/utils/invariant';
 import { collabSeedKey } from '@/lib/collab/seedKey';
 import { sampleDoc, seedBasicSpace, serializedBody } from '@/shared/testing/fixtures/fixtures';

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { screen, fireEvent } from '@testing-library/react';
 import { renderWithProviders } from '@/shared/testing/test-utils';
-import type { Backup } from '@/db/schema';
+import type { Backup } from '@/core/database/schema';
 import { BackupsHistoryTable } from './BackupsHistoryTable';
 
 const backups = [

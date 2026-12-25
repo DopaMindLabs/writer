@@ -1,6 +1,6 @@
 import { Label } from '@dopamindlabs/writer-ui/Label';
 import { useTranslation } from 'react-i18next';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 import { TYPE_OPTIONS } from '@/features/citations/components/citationTypes';
 import type { CitationEditFieldsProps } from './citationEdit.types';
 import { EDIT_LABEL_CLS, EDIT_INPUT_CLS } from './editStyles';

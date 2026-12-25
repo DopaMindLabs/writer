@@ -8,7 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@dopamindlabs/writer-ui/dropdown-menu';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 import { useDeferredMenuAction } from '@/app/navigation/useDeferredMenuAction';
 import { DeleteDocDialog } from './DeleteDocDialog';
 import { DocSectionSubmenu } from './DocSectionSubmenu';

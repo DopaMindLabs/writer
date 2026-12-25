@@ -1,8 +1,8 @@
 import { beforeEach, afterEach, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
-import * as seed from '@/db/seed';
+import { db } from '@/core/database/db';
+import * as seed from '@/core/database/seed';
 import { keyMismatchState } from '@/lib/cloud/crypto/keyMismatch';
 import { keylessLockState } from '@/lib/cloud/crypto/keylessLock';
 import { CloudKeyMismatchError } from '@/lib/cloud/crypto/errors';
@@ -10,9 +10,9 @@ import { TemplatesScreen } from './Templates';
 
 // Spy on space creation so failures can be simulated, while every test defaults
 // to the real implementation (so the success/DB assertions still run for real).
-const actualSeed = await vi.importActual<typeof import('@/db/seed')>('@/db/seed');
-vi.mock('@/db/seed', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/db/seed')>();
+const actualSeed = await vi.importActual<typeof import('@/core/database/seed')>('@/core/database/seed');
+vi.mock('@/core/database/seed', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/core/database/seed')>();
   return { ...actual, createSpaceFromTemplate: vi.fn() };
 });
 const createSpaceMock = vi.mocked(seed.createSpaceFromTemplate);

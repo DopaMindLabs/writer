@@ -177,7 +177,7 @@ export default defineConfig(({ command, mode }) => ({
         'packages/*/src/**/*.test.{ts,tsx}',
         'packages/*/src/**/*.types.ts',
         'packages/*/src/**/*.stories.{ts,tsx}',
-        'src/db/schema.ts',
+        'src/core/database/schema.ts',
         'src/features/templates/data/types.ts',
         'src/main.tsx',
         'src/editor/**',

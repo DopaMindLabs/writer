@@ -1,4 +1,4 @@
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import type { DeviceId, TrustedDeviceRegistry } from 'writer-sync/core';
 import { compareOperations, type OperationAcknowledgement } from 'writer-sync/operations';
 

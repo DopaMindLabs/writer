@@ -1,4 +1,4 @@
-import type { Section } from '@/db/schema';
+import type { Section } from '@/core/database/schema';
 
 /**
  * The reserved label identifying a space's Workshop section. The Workshop is

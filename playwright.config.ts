@@ -36,7 +36,7 @@ export default defineConfig({
             if (path.endsWith('.d.ts')) return false;
             if (path.endsWith('.json')) return false;
             if (path.endsWith('.css')) return false;
-            if (path.includes('src/db/schema')) return false;
+            if (path.includes('src/core/database/schema')) return false;
             if (path.includes('src/features/templates/data/types')) return false;
             if (/(^|\/)src\/main\.tsx$/.test(path)) return false;
             if (path.includes('src/editor/')) return false;

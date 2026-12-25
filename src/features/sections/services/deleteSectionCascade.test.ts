@@ -1,7 +1,7 @@
 import { vi, afterEach } from 'vitest';
 import dexieCloud from 'dexie-cloud-addon';
-import { db } from '@/db/db';
-import { LoremDB } from '@/db/LoremDB';
+import { db } from '@/core/database/db';
+import { LoremDB } from '@/core/database/LoremDB';
 import { collabSeedKey } from '@/lib/collab/seedKey';
 import { docBodyBaselineKey } from '@/features/documents/services';
 import { createEncryptionMiddleware } from '@/lib/cloud/crypto/middleware';
@@ -18,7 +18,7 @@ import {
   sampleMetadata,
   sampleRevision,
 } from '@/shared/testing/fixtures/fixtures';
-import type { Section } from '@/db/schema';
+import type { Section } from '@/core/database/schema';
 import { deleteSectionCascade } from './deleteSectionCascade';
 
 type Row = Record<string, unknown>;

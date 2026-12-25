@@ -2,9 +2,9 @@ import { vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { act, fireEvent } from '@testing-library/react';
 import { renderAtRoute, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { FIXED_TIME, sampleMetadata, sampleSpace, serializedBody } from '@/shared/testing/fixtures/fixtures';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 import { useUI } from '@/core/state/ui';
 
 vi.mock('@/editor/EditorFacade', () => ({

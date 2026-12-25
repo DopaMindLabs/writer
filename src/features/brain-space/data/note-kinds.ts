@@ -1,4 +1,4 @@
-import type { NoteKind } from '@/db/schema';
+import type { NoteKind } from '@/core/database/schema';
 import { listNoteTypes } from './note-types';
 
 export const NOTE_KIND_LABEL = Object.fromEntries(

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { LoremDB } from '@/db/LoremDB';
+import { LoremDB } from '@/core/database/LoremDB';
 import {
   generateRootSecret,
   deriveKeyRing,

@@ -9,7 +9,7 @@ import { PdfReaderPanelHost } from '@/features/pdf-reader/components/reader/PdfR
 import { PdfReaderOverflowMenu } from '@/features/pdf-reader/components/reader/PdfReaderOverflowMenu';
 import { PdfThumbRail } from '@/features/pdf-reader/components/reader/PdfThumbRail';
 import { PdfReaderPageArea } from './PdfReaderPageArea';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 interface PdfReaderSurfaceProps {
   spaceId: string;

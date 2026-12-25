@@ -1,4 +1,4 @@
-import { type Note, type NoteKind, type NoteLayout } from '@/db/schema';
+import { type Note, type NoteKind, type NoteLayout } from '@/core/database/schema';
 import {
   NOTE_LAYOUT_CONFIG,
   type NoteLayoutConfig,

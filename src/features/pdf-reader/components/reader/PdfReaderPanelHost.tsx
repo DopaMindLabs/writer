@@ -3,7 +3,7 @@ import { PdfReaderPanel } from './PdfReaderPanel';
 import { PdfInfoPanelContent } from './PdfInfoPanelContent';
 import { PdfHighlightsPanelContent } from '@/features/pdf-reader/components/highlights/PdfHighlightsPanelContent';
 import type { PdfReaderPanel as PdfReaderPanelKind } from '@/core/state/ui';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 interface PdfReaderPanelHostProps {
   panel: PdfReaderPanelKind;

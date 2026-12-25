@@ -1,5 +1,5 @@
-import { db as appDb } from '@/db/db';
-import type { LoremDB } from '@/db/LoremDB';
+import { db as appDb } from '@/core/database/db';
+import type { LoremDB } from '@/core/database/LoremDB';
 import type { SyncState, UserLogin } from 'dexie-cloud-addon';
 import { CONTENT_TABLES } from './crypto/tableRules';
 import { fingerprintsEqual, ESCROW_ID } from './crypto/keys';

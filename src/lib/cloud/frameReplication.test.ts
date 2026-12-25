@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import Dexie from 'dexie';
 import dexieCloud from 'dexie-cloud-addon';
-import { STORES } from '@/db/stores';
+import { STORES } from '@/core/database/stores';
 import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
 import type { ScopeKeyResolver } from 'writer-sync/crypto';
 import { generateDeviceIdentity } from 'writer-sync/crypto';

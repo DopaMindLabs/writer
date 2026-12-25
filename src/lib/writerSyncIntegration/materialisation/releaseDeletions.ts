@@ -1,5 +1,5 @@
 import type { Table } from 'dexie';
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { canonicalJson } from 'writer-sync/crypto';
 import {
   compareOperations,

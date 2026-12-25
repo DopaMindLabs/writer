@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 import type { ComponentProps } from 'react';
 import { renderWithProviders, screen, within } from '@/shared/testing/test-utils';
-import type { Doc, Section } from '@/db/schema';
+import type { Doc, Section } from '@/core/database/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import type { AddController } from './Sidebar.types';
 import { SortableSectionList } from './SortableSectionList';

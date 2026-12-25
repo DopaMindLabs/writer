@@ -1,5 +1,5 @@
 import { act, renderAtRoute, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { useUI } from '@/core/state/ui';
 import {
   sampleDoc,

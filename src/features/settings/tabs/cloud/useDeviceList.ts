@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { cloudClientIdentity } from '@/lib/cloud/cloudClient';
 import { devicePreviewState } from '@/lib/cloud/devicePreview';
 import {

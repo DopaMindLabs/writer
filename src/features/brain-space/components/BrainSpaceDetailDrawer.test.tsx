@@ -1,7 +1,7 @@
 import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/react';
 import { act, renderAtRoute, screen, waitFor, within } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { useUI } from '@/core/state/ui';
 import {
   sampleDoc,
@@ -9,7 +9,7 @@ import {
   sampleNote,
   sampleSpace,
 } from '@/shared/testing/fixtures/fixtures';
-import type { Connection, Note } from '@/db/schema';
+import type { Connection, Note } from '@/core/database/schema';
 import { BrainSpaceCanvas } from './BrainSpaceCanvas';
 
 const navigateSpy = vi.fn();

@@ -1,4 +1,4 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { InvariantError } from '@/shared/utils/invariant';
 import { createSection } from './createSection';

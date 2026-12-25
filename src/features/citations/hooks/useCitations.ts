@@ -1,7 +1,7 @@
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 import type { PagedCitations, PagedCitationsOpts } from '@/features/citations/citations.types';
 import { listCitations, queryCitationsPage } from '@/features/citations/repositories/citationQueries';
-import { useEncryptedLiveQuery } from '@/hooks/useEncryptedLiveQuery';
+import { useEncryptedLiveQuery } from '@/shared/hooks/useEncryptedLiveQuery';
 
 export const useCitations = (
   spaceId: string | null | undefined,

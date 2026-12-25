@@ -1,5 +1,5 @@
-import { db } from '@/db/db';
-import type { Doc } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Doc } from '@/core/database/schema';
 import { seedDocCrdt } from '@/features/documents/services';
 import { serializeDocSnapshot } from '@/lib/collab/yjs/snapshot';
 import { seedFromLexicalJson } from '@/lib/collab/yjs/seed';

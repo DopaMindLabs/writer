@@ -1,4 +1,4 @@
-import type { NoteKind } from '@/db/schema';
+import type { NoteKind } from '@/core/database/schema';
 
 export interface TemplateSection {
   label: string;

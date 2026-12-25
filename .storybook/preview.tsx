@@ -1,7 +1,7 @@
 import type { Preview, Decorator, Loader } from '@storybook/react-vite';
 import { MemoryRouter } from 'react-router-dom';
 import { TooltipProvider } from '@dopamindlabs/writer-ui/tooltip';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import {
   seedBasicSpace,
   seedMultipleSpaces,

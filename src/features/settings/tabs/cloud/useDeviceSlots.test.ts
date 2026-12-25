@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import Dexie, { type Table } from 'dexie';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { deviceLimitState } from '@/lib/cloud/deviceLimit';
 import {
   DEVICE_STALE_AFTER_MS,

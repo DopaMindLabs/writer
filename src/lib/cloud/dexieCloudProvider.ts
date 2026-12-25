@@ -1,6 +1,6 @@
 import type { SyncState } from 'dexie-cloud-addon';
 import { assertNever } from '@/shared/utils/invariant';
-import { db as appDb } from '@/db/db';
+import { db as appDb } from '@/core/database/db';
 import type {
   AccessControlAdapter,
   DurableSyncCapability,

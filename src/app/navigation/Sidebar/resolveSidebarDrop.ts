@@ -1,4 +1,4 @@
-import type { Doc, Section } from '@/db/schema';
+import type { Doc, Section } from '@/core/database/schema';
 
 /**
  * The persistence a sidebar drag resolves to: reorder a top-level section, or

@@ -6,7 +6,7 @@ import { formatBytes } from '@/features/settings/sync';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { MEDIA_DND_TYPE } from '@/shared/constants/dnd';
 import { MediaRowMenu } from './MediaRowMenu';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 interface MediaRowProps {
   item: MediaItem;

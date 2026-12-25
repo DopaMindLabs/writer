@@ -2,7 +2,7 @@ import { createElement, type ReactNode } from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { buildSpaceArchiveFor } from '@/features/backups/services/archive/buildSpaceArchive';
 import { seedRichSpace } from '@/shared/testing/fixtures/fixtures';
 import { useImportSpace } from './useImportSpace';

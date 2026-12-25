@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import type { KeyboardEvent } from 'react';
-import type { Doc, Space } from '@/db/schema';
+import type { Doc, Space } from '@/core/database/schema';
 
 const { navigateMock, createDocMock } = vi.hoisted(() => ({
   navigateMock: vi.fn(),

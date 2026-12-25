@@ -2,7 +2,7 @@ import { Checkbox } from '@dopamindlabs/writer-ui/Checkbox';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { MouseEvent, KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 import { CitationRowMainCells } from './CitationRowMainCells';
 import { CitationRowMeta } from './CitationRowMeta';
 

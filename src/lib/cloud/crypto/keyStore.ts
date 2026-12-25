@@ -52,7 +52,7 @@ class KeystoreDb extends Dexie {
   constructor() {
     super('lipsum-cloud-keystore');
     // One declared version while Writer is pre-release, matching the app schema
-    // (see the note on `STORES` in `@/db/stores`).
+    // (see the note on `STORES` in `@/core/database/stores`).
     this.version(1).stores({ rings: 'id', pendingEscrows: 'id' });
   }
 }

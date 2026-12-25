@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 import { NavShellBrandLink } from './NavShellBrandLink';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 

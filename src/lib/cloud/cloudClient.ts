@@ -1,5 +1,5 @@
 import { liveQuery } from 'dexie';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import type { DXCUserInteraction, SyncState, UserLogin } from 'dexie-cloud-addon';
 import type { CloudObservable } from './cloudObservable';
 import { hasCloudEnv } from './env';
@@ -17,7 +17,7 @@ import { startEscrowReconciler } from './escrowReconcile';
 import { startKeylessLockMonitor } from './keylessGuard';
 import { startDeviceRegistrar } from './deviceRegistrar';
 import { startAccountIdentityRegistrar } from './accountDeviceIdentityRegistrar';
-import { resetAndReseed } from '@/db/seed';
+import { resetAndReseed } from '@/core/database/seed';
 import { resetShouldFail } from '@/app/bootstrap/e2eFaults';
 
 /**

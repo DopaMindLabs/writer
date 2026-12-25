@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import type { KeyboardEvent } from 'react';
-import type { Section } from '@/db/schema';
+import type { Section } from '@/core/database/schema';
 
 const { createSectionMock } = vi.hoisted(() => ({
   createSectionMock: vi.fn<typeof import('@/features/sections/services').createSection>(),

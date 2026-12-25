@@ -2,7 +2,7 @@ import { useMemo, useState, type SubmitEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { listTemplates, type Template } from '@/features/templates/data';
-import { createSpaceFromTemplate } from '@/db/seed';
+import { createSpaceFromTemplate } from '@/core/database/seed';
 import { routes } from '@/app/routes/routes';
 import { isCloudKeyError } from '@/lib/cloud/crypto/errors';
 import { useCloudLockReason } from '@/hooks/useCloudLockReason';

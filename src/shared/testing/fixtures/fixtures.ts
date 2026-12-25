@@ -1,4 +1,4 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
 import {
   NoteKind,
@@ -17,7 +17,7 @@ import {
   type WriterNotebook,
   type WriterNotebookAsset,
   type WriterNotebookPage,
-} from '@/db/schema';
+} from '@/core/database/schema';
 import type { AccessScopeId } from 'writer-sync/core';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
 import type { ReplicatedEntityMetadata } from 'writer-sync/core';

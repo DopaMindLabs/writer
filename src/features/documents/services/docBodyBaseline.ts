@@ -1,4 +1,4 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 
 /**
  * The local-only record of the exact `docs.body` this device last wrote, kept in

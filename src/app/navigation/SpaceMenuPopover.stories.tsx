@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
 import { SpaceMenuPopover } from './SpaceMenuPopover';
 

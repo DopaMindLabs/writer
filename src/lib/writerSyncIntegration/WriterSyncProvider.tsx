@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import type { SyncCoordinator } from 'writer-sync/core';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { SyncCoordinatorContext } from './syncCoordinatorContext';
 import { createPeerCatchUp, type PeerCatchUp } from './peerCatchUp';
 import { P2P_PROVIDER_ID } from './writerSyncConfiguration';

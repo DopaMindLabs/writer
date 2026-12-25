@@ -1,4 +1,4 @@
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 export type MediaFilter = 'all' | 'unread' | 'annotated' | 'cited';
 export type MediaSort = 'recent' | 'name' | 'pages';

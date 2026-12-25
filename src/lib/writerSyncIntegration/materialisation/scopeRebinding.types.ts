@@ -1,5 +1,5 @@
-import type { LoremDB } from '@/db/LoremDB';
-import type { SyncAttachmentChunk } from '@/db/schema';
+import type { LoremDB } from '@/core/database/LoremDB';
+import type { SyncAttachmentChunk } from '@/core/database/schema';
 import type { AccessScopeId, OperationId } from 'writer-sync/core';
 import type { ScopeKeyResolver } from 'writer-sync/crypto';
 import type { EncryptedSyncFrame, SyncInboxEntry, SyncTombstone } from 'writer-sync/operations';

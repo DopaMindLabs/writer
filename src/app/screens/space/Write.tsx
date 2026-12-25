@@ -23,7 +23,7 @@ import { useSpace } from '@/features/spaces/hooks/useSpaces';
 import { useSections, useDocuments, useDocument } from '@/features/documents/hooks/useDocuments';
 import { useUI, type InspectorMode } from '@/core/state/ui';
 import { isLockedStatus } from '@/features/document-inspector/utils/status';
-import type { Doc, Section } from '@/db/schema';
+import type { Doc, Section } from '@/core/database/schema';
 import { TypographyMuted, TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { useAutoTour } from '@/features/onboarding';
 import { routes } from '@/app/routes/routes';

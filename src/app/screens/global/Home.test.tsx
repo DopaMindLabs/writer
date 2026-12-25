@@ -1,6 +1,6 @@
 import { renderWithProviders, waitFor } from '@/shared/testing/test-utils';
 import { seedMultipleSpaces } from '@/shared/testing/fixtures/fixtures';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { APP_VERSION_LABEL } from '@/core/config/version';
 import { HomeScreen } from './Home';
 

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 const roots = new Set(['app', 'features', 'editor', 'core', 'shared']);
 // Remove each entry once its last feature or service has moved.
 const pending = new Set([
-  'components', 'db', 'hooks', 'lib', 'screens',
+  'components', 'hooks', 'lib', 'screens',
 ]);
 
 describe('Writer source structure', () => {

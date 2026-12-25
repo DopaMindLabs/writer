@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import userEvent from '@testing-library/user-event';
-import type { PdfAnnotation } from '@/db/schema';
+import type { PdfAnnotation } from '@/core/database/schema';
 import { PdfReaderRail } from './PdfReaderRail';
 
 const annotation = (id: string, page: number): PdfAnnotation => ({

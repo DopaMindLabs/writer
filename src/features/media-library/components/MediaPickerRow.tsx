@@ -3,7 +3,7 @@ import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { formatBytes } from '@/features/settings/sync';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 interface MediaPickerRowProps {
   item: MediaItem;

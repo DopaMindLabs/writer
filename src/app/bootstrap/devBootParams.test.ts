@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('@/db/seed', () => ({ resetAndReseed: vi.fn(async () => {}) }));
+vi.mock('@/core/database/seed', () => ({ resetAndReseed: vi.fn(async () => {}) }));
 
 const { applyDevBootParams } = await import('./devBootParams');
-const { resetAndReseed } = await import('@/db/seed');
+const { resetAndReseed } = await import('@/core/database/seed');
 const { keyMismatchState } = await import('@/lib/cloud/crypto/keyMismatch');
 const { keylessLockState } = await import('@/lib/cloud/crypto/keylessLock');
 const { pwaUpdateState } = await import('@/core/pwa/updateState');

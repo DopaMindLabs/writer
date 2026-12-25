@@ -3,7 +3,7 @@ import dexieCloud from 'dexie-cloud-addon';
 import type { SyncState, UserLogin } from 'dexie-cloud-addon';
 import { deviceKeyVault } from './crypto/deviceKeyVault';
 import { currentPrincipal } from '@/lib/writerSyncIntegration/writerEntityMetadata';
-import { LoremDB } from '@/db/LoremDB';
+import { LoremDB } from '@/core/database/LoremDB';
 import type { CloudObservable } from './cloudObservable';
 import { createEncryptionMiddleware } from './crypto/middleware';
 import {

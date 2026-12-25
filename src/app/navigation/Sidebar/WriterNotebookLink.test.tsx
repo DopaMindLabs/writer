@@ -1,8 +1,8 @@
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
-import type { WriterNotebook } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { WriterNotebook } from '@/core/database/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { WriterNotebookLink } from './WriterNotebookLink';
 

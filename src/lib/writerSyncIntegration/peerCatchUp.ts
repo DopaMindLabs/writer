@@ -19,7 +19,7 @@ import {
   type DeviceId,
   type TrustedDeviceRegistry,
 } from 'writer-sync/core';
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { appLogger } from '@/core/logging/appLogger';
 import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
 import {

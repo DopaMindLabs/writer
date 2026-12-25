@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { LoremDB } from '@/db/LoremDB';
+import { LoremDB } from '@/core/database/LoremDB';
 import { createNotebookSdk, SAFE_VECTOR_DOCUMENT_MIME } from 'writer-notebook/core';
 import { createWriterNotebookStore } from './writerNotebookStore';
 

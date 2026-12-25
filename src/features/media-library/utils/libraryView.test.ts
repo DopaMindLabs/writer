@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { PDF_MIME } from '@/features/media-library/data/media';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 import { filterMedia, sortMedia, groupMediaByRecency } from './libraryView';
 
 const item = (over: Partial<MediaItem> & { id: string }): MediaItem => ({

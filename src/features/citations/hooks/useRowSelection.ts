@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 
 export const useRowSelection = (
   pageRows: Citation[],

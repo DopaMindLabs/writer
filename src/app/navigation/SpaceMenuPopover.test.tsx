@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { TooltipProvider } from '@dopamindlabs/writer-ui/tooltip';
 import { Popover, PopoverContent, PopoverTrigger } from '@dopamindlabs/writer-ui/popover';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
-import type { Backup } from '@/db/schema';
+import type { Backup } from '@/core/database/schema';
 import { SpaceMenuPopover } from './SpaceMenuPopover';
 
 const createBackupMock = vi.fn();

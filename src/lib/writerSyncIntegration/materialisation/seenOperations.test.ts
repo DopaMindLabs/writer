@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { LoremDB } from '@/db/LoremDB';
+import { LoremDB } from '@/core/database/LoremDB';
 import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
 import { forgetDeviceKeyRing, saveDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';

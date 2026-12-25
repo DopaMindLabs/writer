@@ -1,6 +1,6 @@
 import { useUI } from '@/core/state/ui';
 import { useA11y } from '@/core/state/accessibility';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 import {
   a11yTextScaleMultiplier,
   editorSizeScale,

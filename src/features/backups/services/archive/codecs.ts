@@ -27,7 +27,7 @@ import {
   type WriterNotebook,
   type WriterNotebookAsset,
   type WriterNotebookPage,
-} from '@/db/schema';
+} from '@/core/database/schema';
 import { PDF_MIME } from '@/features/media-library/data/media';
 
 /**

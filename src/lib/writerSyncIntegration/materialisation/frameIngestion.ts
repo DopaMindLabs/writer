@@ -1,4 +1,4 @@
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { onDeviceKeyRingChange, deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
 import { runUnderSyncApplyLock } from '@/lib/reconcile';
 import type { DeviceId, SyncObservable } from 'writer-sync/core';

@@ -3,7 +3,7 @@ import { vi } from 'vitest';
 import { waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { sampleSection, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { DeleteSectionDialog } from './DeleteSectionDialog';
 

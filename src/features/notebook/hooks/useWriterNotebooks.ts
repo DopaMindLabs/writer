@@ -1,6 +1,6 @@
-import { db } from '@/db/db';
-import type { WriterNotebook } from '@/db/schema';
-import { useKeyedEncryptedLiveQuery } from '@/hooks/useEncryptedLiveQuery';
+import { db } from '@/core/database/db';
+import type { WriterNotebook } from '@/core/database/schema';
+import { useKeyedEncryptedLiveQuery } from '@/shared/hooks/useEncryptedLiveQuery';
 
 export interface WriterNotebookSummary {
   readonly notebook: WriterNotebook;

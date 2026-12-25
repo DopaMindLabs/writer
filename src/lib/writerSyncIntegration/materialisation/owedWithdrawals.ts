@@ -1,4 +1,4 @@
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { journalledTables } from '@/lib/writerSyncIntegration/writerTablePolicy';
 import type { EncryptedSyncFrame, SyncTombstone } from 'writer-sync/operations';
 import { acceptedEarlier, admittedFrame, requireJournalledTable } from './frameAdmission';

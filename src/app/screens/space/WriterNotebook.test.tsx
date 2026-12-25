@@ -1,6 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { renderAtRoute, renderWithProviders, screen } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import {
   sampleSpace, sampleWriterNotebook, sampleWriterNotebookAssets, sampleWriterNotebookPage,
 } from '@/shared/testing/fixtures/fixtures';

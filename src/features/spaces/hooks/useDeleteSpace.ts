@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { routes } from '@/app/routes/routes';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 import { deleteSpaceCascade } from '@/features/spaces/services/deleteSpaceCascade';
 
 export interface DeleteSpaceController {

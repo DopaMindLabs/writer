@@ -5,7 +5,7 @@ import {
   type SyncTombstone,
 } from 'writer-sync/operations';
 import { TrustedDeviceStatus, type OperationId } from 'writer-sync/core';
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { hasAccountIdentityTable } from '@/lib/writerSyncIntegration/accountDeviceIdentityStore';
 import { compactCloudHistory } from './compactCloudHistory';
 import { getJournalRetentionDaysFor } from '@/lib/writerSyncIntegration/journalRetentionPreference';

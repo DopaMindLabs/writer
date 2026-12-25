@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react';
-import { db } from '@/db/db';
-import type { WriterNotebook, WriterNotebookAsset, WriterNotebookPage } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { WriterNotebook, WriterNotebookAsset, WriterNotebookPage } from '@/core/database/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { useWriterNotebookAssets, useWriterNotebookPages } from './useWriterNotebookPages';
 

@@ -1,4 +1,4 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { invariant } from '@/shared/utils/invariant';
 import { restoreDocs, prepareArchiveSeeds, docBodyBaselineKey } from '@/features/documents/services';
 import { collabSeedKey } from '@/lib/collab/seedKey';

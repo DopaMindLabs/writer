@@ -1,5 +1,5 @@
 import { operationReceipt } from './operationReceipt';
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { newId } from '@/shared/utils/ids';
 import { asOperationId, type DeviceId } from 'writer-sync/core';
 import type { SyncKeyRing } from 'writer-sync/crypto';

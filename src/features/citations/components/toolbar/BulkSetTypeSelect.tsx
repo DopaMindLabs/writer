@@ -2,7 +2,7 @@ import { cn } from '@dopamindlabs/writer-ui/cn';
 import { Label } from '@dopamindlabs/writer-ui/Label';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 import { useTranslation } from 'react-i18next';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 import { TYPE_OPTIONS } from '@/features/citations/components/citationTypes';
 
 export const BulkSetTypeSelect = ({

@@ -19,9 +19,9 @@ import {
   Trash2,
   X,
 } from '@dopamindlabs/writer-ui/icons';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
-import { deleteNoteWithCascade } from '@/db/seed';
+import { deleteNoteWithCascade } from '@/core/database/seed';
 import { useUI } from '@/core/state/ui';
 import { BrainSpacePdfSource } from './BrainSpacePdfSource';
 import {
@@ -30,7 +30,7 @@ import {
   NoteState,
   type Note,
   type NoteAttachment,
-} from '@/db/schema';
+} from '@/core/database/schema';
 import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
 import {
   getNoteLayoutConfig,

@@ -1,9 +1,9 @@
 import type { ComponentProps } from 'react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { sampleDoc, sampleMetadata, sampleSection, sampleSpace } from '@/shared/testing/fixtures/fixtures';
-import type { Section } from '@/db/schema';
+import type { Section } from '@/core/database/schema';
 import { SidebarNav } from './SidebarNav';
 
 const renderNav = (over: Partial<ComponentProps<typeof SidebarNav>> = {}) =>

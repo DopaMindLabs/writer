@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { useUI } from '@/core/state/ui';
 import { samplePdf } from '@/shared/testing/fixtures/mediaFixture';
 import { usePdfFiling } from './usePdfFiling';

@@ -8,8 +8,8 @@ vi.mock('react-pdf', () => ({
 }));
 
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
-import { db } from '@/db/db';
-import { NoteKind, NoteState } from '@/db/schema';
+import { db } from '@/core/database/db';
+import { NoteKind, NoteState } from '@/core/database/schema';
 import { PDF_MIME, MAX_PDF_BYTES } from '@/features/media-library/data/media';
 import {
   validatePdfFile,

@@ -6,7 +6,7 @@ import {
   waitFor,
   within,
 } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
 import {
   FIXED_TIME,

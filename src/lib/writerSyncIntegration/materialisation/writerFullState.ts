@@ -1,8 +1,8 @@
 import type { AccessScopeId } from 'writer-sync/core';
 import type { ScopeKeyResolver, SyncKeyRing } from 'writer-sync/crypto';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';
-import type { LoremDB } from '@/db/LoremDB';
-import type { SyncAttachmentChunk } from '@/db/schema';
+import type { LoremDB } from '@/core/database/LoremDB';
+import type { SyncAttachmentChunk } from '@/core/database/schema';
 import { journalledTables } from '@/lib/writerSyncIntegration/writerTablePolicy';
 import { keyIdOf } from '@/lib/cloud/crypto/envelope';
 import { readableFrames } from './frameAdmission';

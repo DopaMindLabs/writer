@@ -1,4 +1,4 @@
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { invariant } from '@/shared/utils/invariant';
 import {
   assertAcceptableRemoteTime, compareTimestamps, type HybridLogicalTimestamp,

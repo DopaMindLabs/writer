@@ -1,4 +1,4 @@
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 
 /** The slice of a document reconciliation needs: its id and current row body. */
 export type Reconcilable = Pick<Doc, 'id' | 'body'>;

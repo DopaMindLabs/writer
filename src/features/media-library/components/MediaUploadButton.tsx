@@ -7,7 +7,7 @@ import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
 import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { PDF_ACCEPT_ATTR } from '@/features/media-library/data/media';
 import { useMediaUpload, type MediaUpload } from '@/features/media-library/hooks/useMediaUpload';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 interface MediaUploadButtonProps {
   spaceId: string;

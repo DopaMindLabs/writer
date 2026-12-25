@@ -2,7 +2,7 @@ import { vi } from 'vitest';
 import { act } from '@testing-library/react';
 import { renderAtRoute } from '@/shared/testing/test-utils';
 import { sampleDoc, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { useUI } from '@/core/state/ui';
 
 vi.mock('@/editor/EditorFacade', () => ({

@@ -1,6 +1,6 @@
 
-import { db } from '@/db/db';
-import type { DocInspectorConfig, InspectorToggle } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { DocInspectorConfig, InspectorToggle } from '@/core/database/schema';
 import {
   INSPECTOR_TOGGLE_KEYS,
   INSPECTOR_TOGGLES,

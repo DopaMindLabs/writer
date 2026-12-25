@@ -3,7 +3,7 @@ import type { SyncCoordinator } from 'writer-sync/core';
 import { startWriterSync } from '@/lib/writerSyncIntegration/startWriterSync';
 import { applyDevBootParams } from '@/app/bootstrap/devBootParams';
 import { requestPersistentStorage } from '@/core/pwa/persistentStorage';
-import { resetAndReseed } from '@/db/seed';
+import { resetAndReseed } from '@/core/database/seed';
 
 export interface AppBootState {
   ready: boolean;

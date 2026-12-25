@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '@/db/db';
-import type { PdfAnnotation } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { PdfAnnotation } from '@/core/database/schema';
 
 const EMPTY: PdfAnnotation[] = [];
 

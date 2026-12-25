@@ -1,4 +1,4 @@
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 
 type RowMode = 'view' | 'edit';
 

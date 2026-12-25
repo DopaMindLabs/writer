@@ -8,7 +8,7 @@ import {
 } from '@/features/pdf-reader/utils/pdf-annotations';
 import { useAnnotator, type PdfSelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 import { usePdfAnnotations } from './usePdfAnnotations';
-import type { PdfAnnotation, PdfAnnotationKind } from '@/db/schema';
+import type { PdfAnnotation, PdfAnnotationKind } from '@/core/database/schema';
 import type { HighlightColor } from '@/app/theme/tokens';
 
 export interface PdfAnnotator {

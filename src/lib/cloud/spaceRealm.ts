@@ -1,7 +1,7 @@
 import type { Table } from 'dexie';
-import { db as appDb } from '@/db/db';
-import type { LoremDB } from '@/db/LoremDB';
-import type { Space } from '@/db/schema';
+import { db as appDb } from '@/core/database/db';
+import type { LoremDB } from '@/core/database/LoremDB';
+import type { Space } from '@/core/database/schema';
 import { invariant } from '@/shared/utils/invariant';
 import type { AccessScopeId } from 'writer-sync/core';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';

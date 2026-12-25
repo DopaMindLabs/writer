@@ -1,5 +1,5 @@
-import type { LoremDB } from '@/db/LoremDB';
-import { db } from '@/db/db';
+import type { LoremDB } from '@/core/database/LoremDB';
+import { db } from '@/core/database/db';
 import { newId } from '@/shared/utils/ids';
 import { createNotebookSdk, type NotebookSdk } from 'writer-notebook/core';
 import { createWriterNotebookStore } from './writerNotebookStore';

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 import { SpaceRail } from '@/app/navigation/SpaceRail';
 import { NavShellHeader, type NavShellVariant } from './NavShellHeader';
 import { NavTabs, type NavTabGroup } from '@dopamindlabs/writer-ui/NavTabs';

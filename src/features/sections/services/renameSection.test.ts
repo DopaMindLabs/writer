@@ -1,4 +1,4 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { compareTimestamps } from 'writer-sync/core';
 import { sampleSection, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { InvariantError } from '@/shared/utils/invariant';

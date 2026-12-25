@@ -1,4 +1,4 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { DEVICE_STALE_AFTER_MS } from './devicePolicy';
 import { PREVIEW_OWN_ID } from './devicePreview';
 

@@ -3,7 +3,7 @@ import {
   getTemplate,
   type TemplateSection as TemplateSectionDef,
 } from '@/features/templates/data';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 
 export const useTopTemplateMap = (
   space: Space | undefined,

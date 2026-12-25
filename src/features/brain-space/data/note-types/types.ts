@@ -1,4 +1,4 @@
-import { NoteLayout, type NoteKind } from '@/db/schema';
+import { NoteLayout, type NoteKind } from '@/core/database/schema';
 import type { TemplateStage } from '@/features/templates/data/types';
 
 export interface NoteLayoutConfig {

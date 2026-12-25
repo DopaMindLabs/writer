@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createSection, isWorkshopLabel } from '@/features/sections/services';
-import type { Section } from '@/db/schema';
+import type { Section } from '@/core/database/schema';
 import type { AddSectionController } from './Sidebar.types';
 
 export const useAddSection = (

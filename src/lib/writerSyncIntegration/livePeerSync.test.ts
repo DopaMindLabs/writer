@@ -22,8 +22,8 @@ import {
   type DataChannelLike,
   type PeerSession,
 } from 'writer-sync/providers/webrtc';
-import { LoremDB } from '@/db/LoremDB';
-import type { NoteAttachment, WriterNotebookAsset } from '@/db/schema';
+import { LoremDB } from '@/core/database/LoremDB';
+import type { NoteAttachment, WriterNotebookAsset } from '@/core/database/schema';
 import { appLogger } from '@/core/logging/appLogger';
 import { deriveKeyRing, generateRootSecret } from '@/lib/cloud/crypto/keys';
 import { sampleWriterNotebookAssets } from '@/shared/testing/fixtures/fixtures';

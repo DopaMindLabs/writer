@@ -17,7 +17,7 @@ import {
   type CatchUpMessage,
   type EncryptedSyncFrame,
 } from 'writer-sync/operations';
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { appLogger } from '@/core/logging/appLogger';
 import {
   createAttachmentChunkStore,

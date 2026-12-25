@@ -16,9 +16,9 @@ import {
 } from 'writer-sync/operations';
 import { generateDeviceIdentity, publicJwkOf, signFrame, toBase64Url } from 'writer-sync/crypto';
 import { TrustedDeviceStatus } from 'writer-sync/core';
-import { LoremDB } from '@/db/LoremDB';
+import { LoremDB } from '@/core/database/LoremDB';
 import { appLogger } from '@/core/logging/appLogger';
-import { NoteKind, NoteState, type Note } from '@/db/schema';
+import { NoteKind, NoteState, type Note } from '@/core/database/schema';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
 import { deriveKeyRing, generateRootSecret, type CloudKeyRing } from '@/lib/cloud/crypto/keys';
 import { deviceKeyProvider, forgetDeviceKeyRing, saveDeviceKeyRing } from '@/lib/cloud/crypto/keyStore';

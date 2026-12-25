@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 import type { InlineRename } from './Sidebar.types';
 
 interface DocRenameFieldProps {

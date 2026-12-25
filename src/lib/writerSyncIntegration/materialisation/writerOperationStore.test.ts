@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { asDeviceId, asOperationId } from 'writer-sync/core';
 import type { EncryptedSyncFrame, SyncTombstone } from 'writer-sync/operations';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import {
   createWriterOperationInbox,
   createWriterOperationStore,

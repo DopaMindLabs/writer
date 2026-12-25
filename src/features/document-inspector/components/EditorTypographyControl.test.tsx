@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { renderWithProviders } from '@/shared/testing/test-utils';
 import { EditorTypographyControl } from './EditorTypographyControl';
-import { db } from '@/db/db';
-import type { Doc } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Doc } from '@/core/database/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { useUI } from '@/core/state/ui';
 

@@ -1,9 +1,9 @@
-import { db } from '@/db/db';
-import type { Doc, Section } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Doc, Section } from '@/core/database/schema';
 import {
   useEncryptedLiveQuery,
   useKeyedEncryptedLiveQuery,
-} from '@/hooks/useEncryptedLiveQuery';
+} from '@/shared/hooks/useEncryptedLiveQuery';
 
 export const useSections = (
   spaceId: string | null | undefined,

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
 import { deleteDocCascade } from '@/features/documents/services';
 import { routes } from '@/app/routes/routes';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 
 interface DeleteDocDialogProps {
   doc: Doc;

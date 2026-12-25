@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '@/db/db';
-import type { Backup } from '@/db/schema';
+import { db } from '@/core/database/db';
+import type { Backup } from '@/core/database/schema';
 
 export const useBackups = (spaceId: string | null | undefined): Backup[] => {
   return useLiveQuery(

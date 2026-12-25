@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
 import { asOperationId, asPrincipalId } from 'writer-sync/core';
 import { WriteSurface } from './WriteSurface';

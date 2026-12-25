@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { markIdAtPoint } from './markHitTest';
-import type { PdfAnnotation } from '@/db/schema';
+import type { PdfAnnotation } from '@/core/database/schema';
 
 const mark = (id: string, page: number, rects: PdfAnnotation['rects']): PdfAnnotation => ({
   id,

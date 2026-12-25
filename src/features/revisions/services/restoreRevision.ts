@@ -1,4 +1,4 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { invariant } from '@/shared/utils/invariant';
 import { getEditorHandle } from '@/lib/collab/editorRegistry';
 import {

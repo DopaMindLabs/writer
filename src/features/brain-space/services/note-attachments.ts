@@ -1,7 +1,7 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { newId } from '@/shared/utils/ids';
 import { invariant } from '@/shared/utils/invariant';
-import { NoteState, type Note, type NoteAttachment } from '@/db/schema';
+import { NoteState, type Note, type NoteAttachment } from '@/core/database/schema';
 import type { PrincipalId } from 'writer-sync/core';
 import {
   currentPrincipal,

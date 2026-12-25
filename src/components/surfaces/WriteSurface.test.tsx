@@ -1,9 +1,9 @@
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 import { act, render, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { FIXED_TIME, sampleMetadata, serializedBody } from '@/shared/testing/fixtures/fixtures';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 
 const editorMocks = vi.hoisted(() => ({
   capturedOnChange: undefined as ((s: string) => void) | undefined,

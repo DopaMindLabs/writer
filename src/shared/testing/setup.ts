@@ -79,7 +79,7 @@ if (typeof window !== 'undefined') {
 const resetAppDatabase = async (): Promise<void> => {
   const databases = await indexedDB.databases();
   if (databases.length === 0) return;
-  const { db } = await import('@/db/db');
+  const { db } = await import('@/core/database/db');
   if (!databases.some(({ name }) => name === db.name)) return;
   await Promise.all(db.tables.map((table) => table.clear()));
 };

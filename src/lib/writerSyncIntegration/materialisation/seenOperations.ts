@@ -1,4 +1,4 @@
-import type { LoremDB } from '@/db/LoremDB';
+import type { LoremDB } from '@/core/database/LoremDB';
 import { deviceKeyProvider } from '@/lib/cloud/crypto/keyStore';
 import { admittedFrame } from './frameAdmission';
 import { openJournalledPut } from './journalledRow';

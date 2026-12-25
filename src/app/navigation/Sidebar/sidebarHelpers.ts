@@ -1,6 +1,6 @@
 import { formatDocName } from '@/features/documents/utils/doc-naming';
 import type { TemplateSection as TemplateSectionDef } from '@/features/templates/data';
-import type { Doc, Section } from '@/db/schema';
+import type { Doc, Section } from '@/core/database/schema';
 import type { TranslateFn } from './Sidebar.types';
 
 export const formatSpaceAge = (createdAt: number, t: TranslateFn): string => {

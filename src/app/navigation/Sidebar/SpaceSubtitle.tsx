@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 import { formatSpaceAge } from './sidebarHelpers';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 

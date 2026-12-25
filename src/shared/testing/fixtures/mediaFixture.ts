@@ -1,4 +1,4 @@
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 import { PDF_MIME } from '@/features/media-library/data/media';
 
 export const samplePdf: MediaItem = {

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type { SyncEntry } from '@/db/schema';
+import type { SyncEntry } from '@/core/database/schema';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
 import { StatusBadge } from '@dopamindlabs/writer-ui/StatusBadge';

@@ -15,9 +15,9 @@ import { Pin, RotateCcw } from '@dopamindlabs/writer-ui/icons';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { useUI, type DiffMode } from '@/core/state/ui';
 import { useRevisions } from '@/features/revisions/hooks/useRevisions';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { updateReplicatedRow } from '@/lib/writerSyncIntegration/replicatedRowUpdate';
-import type { Doc, Revision } from '@/db/schema';
+import type { Doc, Revision } from '@/core/database/schema';
 import {
   computeInlineDiff,
   computeSideBySideDiff,

@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 import { DndContext } from '@dopamindlabs/writer-ui/dnd';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import type { Doc } from '@/db/schema';
+import type { Doc } from '@/core/database/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { SortableDoc } from './SortableDoc';
 

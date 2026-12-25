@@ -14,9 +14,9 @@ vi.mock('react-router-dom', async (importOriginal) => {
 import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/react';
 import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { PDF_MIME } from '@/features/media-library/data/media';
-import type { MediaItem, PdfAnnotation } from '@/db/schema';
+import type { MediaItem, PdfAnnotation } from '@/core/database/schema';
 import { MediaLibrarySurface } from './MediaLibrarySurface';
 
 const DAY = 86_400_000;

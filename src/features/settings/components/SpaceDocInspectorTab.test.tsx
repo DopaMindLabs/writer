@@ -1,9 +1,9 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders as render, screen, waitFor } from '@/shared/testing/test-utils';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
-import type { Space } from '@/db/schema';
+import type { Space } from '@/core/database/schema';
 import { SpaceDocInspectorTab } from './SpaceDocInspectorTab';
 
 const space: Space = {

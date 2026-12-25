@@ -1,6 +1,6 @@
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { MediaRow } from './MediaRow';
-import type { MediaItem } from '@/db/schema';
+import type { MediaItem } from '@/core/database/schema';
 
 /** One rendered list section: a group under the recent sort (with a date label),
  * or the whole flat list under the name/pages sorts (`label: null`). */

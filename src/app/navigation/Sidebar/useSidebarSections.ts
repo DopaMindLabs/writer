@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { Doc, Section } from '@/db/schema';
+import type { Doc, Section } from '@/core/database/schema';
 import { buildDocsForSection } from './sidebarHelpers';
 
 export const useSidebarSections = (sections: Section[], docs: Doc[]) => {

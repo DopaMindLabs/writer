@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { BlockQuote } from '@dopamindlabs/writer-ui/block-quote';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { TypographyH1, TypographyP } from '@dopamindlabs/writer-ui/typography';

@@ -5,7 +5,7 @@ import { X } from '@dopamindlabs/writer-ui/icons';
 import { Label } from '@dopamindlabs/writer-ui/Label';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 import { useTranslation } from 'react-i18next';
-import type { Citation } from '@/db/schema';
+import type { Citation } from '@/core/database/schema';
 
 interface CitationDetailHeaderProps {
   citation: Citation;

@@ -11,7 +11,7 @@ import {
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { useUI } from '@/core/state/ui';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { createRevision } from '@/features/revisions/services';
 import { appLogger } from '@/core/logging/appLogger';
 

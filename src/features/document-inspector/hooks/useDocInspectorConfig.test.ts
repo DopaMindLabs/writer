@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { describe, it, expect, afterEach } from 'vitest';
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { setGlobalToggle, setSpaceToggle } from '@/features/document-inspector/utils/config';
 import {
   useEffectiveInspectorConfig,

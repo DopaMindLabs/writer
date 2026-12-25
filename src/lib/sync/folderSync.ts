@@ -1,7 +1,7 @@
-import { db } from '@/db/db';
+import { db } from '@/core/database/db';
 import { newId } from '@/shared/utils/ids';
 import { errorMessage } from '@/shared/utils/errorMessage';
-import type { Space, SyncEntry } from '@/db/schema';
+import type { Space, SyncEntry } from '@/core/database/schema';
 import { slugify } from '@/features/backups/services/buildSpaceMarkdownZip';
 import { buildSpaceArchiveFor } from '@/features/backups/services/archive/buildSpaceArchive';
 
