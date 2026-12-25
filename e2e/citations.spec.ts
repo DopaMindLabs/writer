@@ -17,7 +17,7 @@ test('manually adds a BibTeX citation, filters it, and exports as .bib', async (
 
   await expect(page.getByText(/no citations yet/i)).toBeVisible();
 
-  await page.getByRole('button', { name: '+ add' }).click();
+  await page.getByRole('button', { name: '+ Add' }).click();
   await page.getByPlaceholder(/@article\{/).fill(SAMPLE_BIBTEX);
   await page.getByRole('button', { name: /add citation/i }).click();
 

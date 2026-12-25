@@ -49,17 +49,17 @@ human-written in `docs/architecture.md`.
 5. **Adjacent tests.** The test file mirrors the source file: `foo.ts` →
    `foo.test.ts`, `foo.tsx` → `foo.test.tsx`. Read it for invariants and
    expected behaviour.
-6. **Persistence side effects.** Check whether the symbol touches `src/db/`,
-   `src/lib/docs/`, or `src/lib/collab/` — these have cascading effects.
+6. **Persistence side effects.** Check whether the symbol touches `src/core/database/`,
+   `src/features/documents/`, or `src/core/collaboration/` — these have cascading effects.
 7. **Semantic search last.** Use keyword or embedding search only when the exact
    name is unknown. State explicitly that you are falling back to semantic search.
 
 ## Feature flow lookup
 
-Router entry is `src/App.tsx`. Trace: route → `src/screens/<screen>.tsx` →
-hook/facade → store (`src/store/`) / DB (`src/db/`) → tests.
+Router entry is `src/app/App.tsx`. Trace: route → `src/app/screens/{global,space}/<screen>.tsx` →
+feature entry point → hook/facade → store (`src/core/state/`) / DB (`src/core/database/`) → tests.
 
-Route constants live in `src/lib/routes.ts`.
+Route constants live in `src/app/routes/routes.ts`.
 
 ## Evidence output format
 
@@ -79,30 +79,30 @@ Return only evidence; never return guesses or "probably".
 ## Boundaries
 
 - **`src/editor/EditorFacade.tsx`** — public facade over Lexical.
-  `WriteSurface.tsx` (`src/components/surfaces/WriteSurface.tsx`) is the **sole
+  `WriteSurface.tsx` (`src/features/writing/components/WriteSurface.tsx`) is the **sole
   production direct importer and caller** of `<Editor>` from `EditorFacade.tsx`.
   `Write`, `Read`, and `Split` screens use `<WriteSurface>` and are therefore
   indirect callers of `EditorFacade`. `FocusScreen` is a client-side redirect
   to the Write route with `?focus=1` — it mounts no editor of its own.
-- **`src/lib/collab/yjs/`** — Yjs engine internals; callers use the engine-agnostic
-  `CollabStore` / `SyncTransport` interfaces from `src/lib/collab/types.ts`.
-- **`src/lib/cloud/cloudClient.ts`** — the only cloud module UI components import.
+- **`src/core/collaboration/yjs/`** — Yjs engine internals; callers use the engine-agnostic
+  `CollabStore` / `SyncTransport` interfaces from `src/core/collaboration/types.ts`.
+- **`src/core/cloud/cloudClient.ts`** — runtime cloud API used by the provider. UI code requests capabilities through `useSyncCapability`.
 
 ## Key entry points for common lookups
 
 | Area | Entry point |
 |------|-------------|
-| Document write path | `src/lib/docs/docRepository.ts` |
-| Document read | `useDocument` in `src/hooks/useDocuments.ts` |
-| Editor surface | `src/components/surfaces/WriteSurface.tsx` |
+| Document write path | `src/features/documents/repositories/docRepository.ts` |
+| Document read | `useDocument` in `src/features/documents/hooks/useDocuments.ts` |
+| Editor surface | `src/features/writing/components/WriteSurface.tsx` |
 | Editor facade | `src/editor/EditorFacade.tsx` |
-| Collab config | `src/hooks/useCollab.ts` |
-| Cloud facade | `src/lib/cloud/cloudClient.ts` |
-| DB schema | `src/db/stores.ts`, `src/db/schema.ts` |
-| Help registry | `src/lib/help/registry.ts` |
-| Routes | `src/lib/routes.ts` |
-| UI store | `src/store/ui.ts` |
-| A11y store | `src/store/a11y.ts` |
+| Collab config | `src/core/collaboration/hooks/useCollab.ts` |
+| Cloud facade | `src/core/cloud/cloudClient.ts` |
+| DB schema | `src/core/database/stores.ts`, `src/core/database/schema.ts` |
+| Help registry | `src/features/help/registry.ts` |
+| Routes | `src/app/routes/routes.ts` |
+| UI store | `src/core/state/ui.ts` |
+| A11y store | `src/core/state/accessibility.ts` |
 
 ## Track this work as a todo list
 

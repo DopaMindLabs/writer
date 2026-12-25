@@ -5,6 +5,11 @@
 **Date:** 23 July 2026\
 **Delivery model:** Stage 1 completes the provider-neutral foundation. Stage 2A ships same-user, serverless QR-paired P2P over the same local network as Writer’s configured default. Stage 2B later adds internet rendezvous and relay support. Multi-user collaboration remains a later stage.
 
+> This runbook records the original implementation sequence and the paths at each stage.
+> For the current structure, see [Writer architecture](architecture.md#source-layout).
+> The reusable engine lives in `packages/writer-sync/`. Writer owns
+> `src/core/sync/`, `src/core/cloud/` and `src/app/providers/WriterSyncProvider.tsx`.
+
 ---
 
 ## 1. Outcome
@@ -401,7 +406,7 @@ Do not map `createdBy` to Dexie `owner`. Dexie `owner` is an authorisation overr
    - `src/hooks/useSpaces.ts`
    - `src/hooks/useNotes.ts`
    - `src/hooks/useNoteAttachments.ts`
-   - `src/hooks/useCitations.ts`
+   - `src/features/citations/repositories/citationRepository.ts`
    - `src/hooks/useConnections.ts`
    - `src/hooks/useRevisions.ts`
    - `src/lib/revisions/`
@@ -1296,9 +1301,9 @@ Update:
 - `docs/technical-specification.md`;
 - `docs/architecture.md`;
 - a new P2P design note;
-- `src/help/content/en/cloud-sync.md` or a provider-neutral replacement;
-- `src/help/content/en/your-account.md`;
-- `src/help/content/en/your-data.md`.
+- `src/features/help/content/en/cloud-sync.md` or a provider-neutral replacement;
+- `src/features/help/content/en/your-profile.md`;
+- `src/features/help/content/en/your-data.md`.
 
 ## 26. Slice 2A.9 — Verification matrix
 

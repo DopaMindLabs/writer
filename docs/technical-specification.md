@@ -22,7 +22,9 @@
 
 **Tech stack.** React 19, Vite, TypeScript, Lexical (editor), Dexie (IndexedDB), Zustand (state), Tailwind, Radix UI primitives, Driver.js (tours), i18next (i18n).
 
-**Design system.** UI tokens, principles, and primitives are documented in [design-system.md](./design-system.md) — the single source of truth for components under `src/components/ui/` and the chrome/settings/surfaces that compose them.
+**Design system.** [Writer UI](https://github.com/DopaMindLabs/writer-ui/blob/develop/docs/design-system.md) owns the shared controls, tokens, interface icons and launcher artwork. [Writer's design system](./design-system.md) describes how the app composes them into screens.
+
+Toolbars and menus use the same icon catalogue. The floating formatting toolbar uses icons for headings, lists, block quotes, bold and italic. Each button has a translated name and reflects the current formatting, including changes made with keyboard shortcuts. Pointer activation preserves the editor selection.
 
 **License.** PolyForm Noncommercial 1.0.0 — free for personal, research, non-profit use.
 
@@ -96,7 +98,7 @@ deterministic convergence, plus encrypted `createdBy`/`updatedBy` attribution
 (principal ids from the local profile — never emails, and never mapped to any
 provider's authorisation field). Replication, encryption, scope kind and journal
 membership per table are classified once in
-`src/lib/writerSyncIntegration/writerTablePolicy.ts`. When the encrypted cloud-sync beta
+`src/core/sync/metadata/writerTablePolicy.ts`. When the encrypted cloud-sync beta
 (§ 4.9.1) is active, one extra store — `cloudCrypto` (the passphrase-wrapped escrow) —
 is added, and synced content rows carry a `$lipsumCipher` envelope; the device key ring
 is held in a separate, never-synced keystore database rather than a table here.
@@ -182,7 +184,7 @@ A space is structured as **sections** containing **documents**. The default sect
 
 **Reorder and move by dragging.** Sections and documents are rearranged by **pressing and moving** the section header or the document row itself (no separate handle) — the whole nav is one drag space. A mouse drag activates on movement (8px distance), so a click or double-click is never misclassified as a drag; touch uses a long-press (200ms, with tolerance cancelling on scroll); and presses on a row's interactive children (kebab trigger, menu items, the inline-rename field) never start a drag. Sections reorder among the top-level list (`reorderSection`); a document reorders within its section or **moves to another section** by dropping it there (`moveDoc`). Both renumber the affected list densely and persist through an unindexed `Doc.order` / `Section.order`; a reorder does not bump `updatedAt`. The nav holds an **optimistic order** so a drop lands where it was dropped without a flash while the move persists; reconciliation with the live query is held until fresh data arrives (or rolls back immediately if persisting fails). **Cancelling a drag** (Escape during a keyboard drag) restores the live order and is announced ("Cancelled moving …"). Reordering is offered only where the template allows configuration; the reserved Workshop section cannot be moved — its header is never a drag surface — but it **remains a drop target**, so a document can always be moved (or moved back) into it. Custom keyboard-drag instructions reach assistive technology through each drag surface's accessible description (`aria-describedby` resolves regardless of the target's visibility); dnd-kit's default id-based announcements are silenced at the source and its `role="status"` region stays inside an `aria-hidden` host so it never collides with the app's own status regions. Its label is reserved too: creating or renaming a section to “Workshop” is refused at the service layer (`createSection` / `renameSection`), so a user section cannot impersonate the protected Workshop. A drop resolves via a pure `resolveSidebarDrop`, so the mapping from drag to persistence is unit-tested independently of the pointer. Dragging a document that renders flattened from a subsection **re-homes it to the top-level section it is dropped in** — its subsection membership is deliberately dropped, pending subsections becoming a first-class feature.
 
-**Autosave.** Edits flush to IndexedDB ~600 ms after the last keystroke. Content survives navigation and hard reload. Autosave is collaboration-aware: it persists local and undo/redo (`historic`) edits on that debounce, but skips remote (`collaboration`) reconciliations — with a bounded-staleness backstop (twice the debounce) so a local edit coalesced into a remote reconciliation is never lost.
+**Autosave.** Edits flush to IndexedDB ~600 ms after the last keystroke. Content survives navigation and hard reload. Switching from Write to Read or Split immediately after typing shows the latest text, even during the autosave delay. Autosave is collaboration-aware: it persists local and undo/redo (`historic`) edits on that debounce, but skips remote (`collaboration`) reconciliations — with a bounded-staleness backstop (twice the debounce) so a local edit coalesced into a remote reconciliation is never lost.
 
 **Collaborative editing.** The editor is collaborative by default. Content lives in a per-document CRDT (a Yjs update log in the `DocUpdate` table), seeded from the document body when the document is created and loaded into the editor through the Lexical `CollaborationPlugin` — the editor no longer loads a body string. Every tab on this device that opens the same document shares one live history over a same-origin BroadcastChannel: an edit in one tab appears in the others as you type, and concurrent edits in two tabs merge without overwriting. Undo/redo is **per writer** — undoing in one tab steps back only through that tab's own edits. See § 4.2.1 for restore semantics.
 
@@ -226,7 +228,7 @@ Automatic VTracer generation remains subject to the browser/WASM feasibility gat
 not part of the currently verified page-import path.
 
 **Persistence and replication.** `writer-notebook/core` owns domain invariants and a storage port;
-`src/lib/writerNotebookIntegration` adapts it to the three Writer Dexie tables, space scoping and
+`src/features/notebook/adapters` adapts it to the three Writer Dexie tables, space scoping and
 replication metadata. Moving, rotating and attaching a vector each update only their own fields
 on the current stored page so that independent edits in different tabs survive.
 Before adding a page, the store checks the notebook, its current page count and total asset
@@ -256,13 +258,18 @@ Four modes, selected from the topbar tabs:
 | **Read** | `/read` | Standard chrome | `contenteditable="false"` |
 | **Split** | `/split` | Two panes | Left editable; right configurable |
 
-*Covered by:* `view-modes.spec.ts`, `Write.test.tsx`, `Focus.test.tsx`, `Read.test.tsx`, `Split.test.tsx`, `ModeToggle.test.tsx`.
+Switching modes preserves the latest edit even before the autosave delay expires.
+In Read, the inspector shows document details as read-only text and hides History.
+Its Info heading must reach a contrast ratio of at least 4.5:1 in light and dark
+themes and 7:1 in both high-contrast themes.
+
+*Covered by:* `view-modes.spec.ts`, `view-modes-switch.spec.ts`, `doc-inspector.spec.ts`, `Write.test.tsx`, `Focus.test.tsx`, `Read.test.tsx`, `Split.test.tsx`, `ModeToggle.test.tsx`.
 
 ---
 
 ### 4.4 Split view
 
-Two panes separated by a draggable divider.
+The right pane picker, its options and the keyboard-accessible divider use the selected language. Document titles and pane IDs stay unchanged.
 
 **Right-pane picker.** A dropdown selects what fills the right pane: another document, the Brain Space (`dump`), **Citations**, or the **Library** (the PDF reading list, § 4.16). Opening a PDF from the library pane keeps the split: the reader renders **inside the pane** (`with=media:<id>`, deep-linkable), with a back affordance returning the pane to the list.
 
@@ -301,7 +308,7 @@ A freeform canvas where notes are placed, connected, and optionally linked to do
 
 **Note state.** Notes follow `seed-prompt → seed-fetched → user`. User edits promote a seed note to the `user` state, removing it from the unsorted count.
 
-**Connections.** Shift-click one note to mark it as the connection source; shift-click a second note to create a connection. Shift-clicking the source again cancels. Orphan connections (endpoint missing) are skipped at render time, not surfaced as errors.
+**Connections.** The detail drawer announces whether each connection is incoming or outgoing. Shift-click one note to mark it as the connection source; shift-click a second note to create a connection. Shift-clicking the source again cancels. Orphan connections (endpoint missing) are skipped at render time, not surfaced as errors.
 
 **Detail drawer.** Selecting a note opens a side drawer with: title, body, kind, **linked doc** picker, and a connections list. Linking a note to a doc persists the `linkedDocId`.
 
@@ -320,12 +327,16 @@ A full citation manager scoped to each space. Available in three surfaces:
 3. **Citations drawer** — opened from the Topbar **citations** button. Full-screen on mobile, side panel on desktop.
 
 **Import.**
-- Click **+ add**, paste BibTeX into the textarea, submit → entries are parsed and inserted. Multiple entries in one paste are supported.
+- Click **+ Add**, paste BibTeX into the textarea, submit → entries are parsed and inserted. Multiple entries in one paste are supported.
 - Plain (non-BibTeX) text is accepted as a title and stored as a `misc` citation.
 - File upload accepts `.bib` files.
+- An import skips keys already in the current space and keeps the first occurrence of a repeated key in the file. Other spaces can use the same key.
 - BibTeX parsing handles author particles (e.g., *van de*) and *et al.*; missing fields fall back to `(unknown)` / `(untitled)` / `year=0`.
 
-**Table columns.** AUTHOR · TITLE · YEAR · TAG · TYPE · USED. A compact density hides columns in narrow viewports.
+Citation types use the same localised labels in rows, details, editing and bulk actions.
+Their stored values stay `book`, `article`, `chapter` and `misc`.
+
+**Table columns.** Author · Title · Year · Tag · Type · Used. A compact density hides columns in narrow viewports.
 
 **Search / filter.** A search input filters by author, title, tag, or year. Empty-state and no-match states are distinct.
 
@@ -338,7 +349,7 @@ A full citation manager scoped to each space. Available in three surfaces:
 
 **Export.** Download all citations as a `.bib` file.
 
-*Covered by:* `citations.spec.ts`, `citations-pane.spec.ts`, `citations-panel.spec.ts`, `Citations.test.tsx`, `CitationsPane.test.tsx`, `CitationsSidePanel.test.tsx`, `bibtex.test.ts`.
+*Covered by:* `citations.spec.ts`, `citations-pane.spec.ts`, `citations-panel.spec.ts`, `workflow-bibliography.spec.ts`, `Citations.test.tsx`, `CitationsPane.test.tsx`, `CitationsSidePanel.test.tsx`, `citationRepository.test.ts`, `bibtex.test.ts`.
 
 ---
 
@@ -352,7 +363,7 @@ The per-space navigation column.
 - **Drag announcements:** dnd-kit's default id-based live region is hidden (portaled into an `aria-hidden` host so its `role="status"` never collides with the app's status announcers); a labelled `aria-live` announcer narrates each drag ("Picked up…", "Moved … to …") for assistive technology.
 - **Brain space link:** routes to `/s/:spaceId/brain-space`; shows the unsorted-note count and highlights when active.
 - **Footer:** Home, About, GitHub links.
-- **Mobile:** replaced by a hamburger button in the topbar that opens the same content (the SpaceRail plus the sidebar) in a dialog drawer. The drawer closes when the user taps a destination. During an inline document rename, **Escape** restores the original name and keeps the drawer open. A second **Escape** closes the drawer.
+- **Mobile:** replaced by a hamburger button in the topbar that opens the same content (the SpaceRail plus the sidebar) in a dialog drawer. Opening the first document automatically keeps the drawer open. The drawer closes when the user taps a destination. During an inline document rename, **Escape** restores the original name and keeps the drawer open. A second **Escape** closes the drawer.
 
 *Covered by:* `mobile-nav.spec.ts`, `doc-rename-mobile.spec.ts`, `split-and-sidebar.spec.ts`, `sidebar-sections.spec.ts`, `sidebar-section-delete.spec.ts`, `sidebar-reorder.spec.ts`, `doc-move-section.spec.ts`, `Sidebar.test.tsx`, `DocSectionSubmenu.test.tsx`, `MobileNavDrawer.test.tsx`.
 
@@ -365,7 +376,7 @@ Adapts to screen size and mode.
 | Element | Behavior |
 |---------|----------|
 | Doc-name breadcrumb | Double-click → rename mode (Enter commits / Escape reverts). |
-| Mode tabs | Write, Focus, Read, Split. Hidden in Focus mode. |
+| Mode tabs | Write, Focus, Read, Split. Hidden in Focus mode. Tabs that are not chosen keep a contrast of at least 4.5:1 in light and dark themes and 7:1 in both high-contrast themes. Reached by keyboard, a tab shows one thin line; a click or a tap shows none. |
 | Theme toggle | Dropdown to switch themes; icon (sun / moon / contrast) updates. |
 | Floating-toolbar toggle | Visible only when enabled in global Settings. |
 | Citations button | Opens the citations drawer / panel. |
@@ -626,8 +637,8 @@ mismatch-lock spike, plus the replicated-control-row gates),
 (pull-complete + sign-in guard), `buildDb.test.ts`, `reconcile.test.ts` (cross-device
 reconciliation and empty-log healing), `reconcileDocForMount.test.ts` (the pre-mount gate,
 incl. the missing-baseline fallback), `useDocCrdtReady.test.tsx`, `snapshot.test.ts` (the
-CRDT ⇄ body round-trip), the `src/components/errors/`, `src/components/templates/` (the
-write-lock notice) and `src/components/settings/tabs/cloud/` component tests, and
+CRDT ⇄ body round-trip), the `src/app/errors/`, `src/features/templates/components/` (the
+write-lock notice) and `src/features/settings/tabs/cloud/` component tests, and
 `cloud-sync.spec.ts` / `cloud-crdt-recovery.spec.ts` / `templates-form.spec.ts`.
 
 #### 4.9.2 Device pairing (Stage 2A, in progress)
@@ -1029,10 +1040,12 @@ wired into the app.
 `createPairingSignaller.test.ts`, `journalRetentionPreference.test.ts`,
 `pruneExpiredOperations.test.ts`, `journalRetention.test.ts`,
 `PairingCodeDisplay.test.tsx`, `PairingCodePager.test.tsx`,
-`PairDeviceDialog.test.tsx`, `PairDeviceSection.test.tsx`,
-`PairingRoleChoice.test.tsx`, `InitiatorPairingView.test.tsx`,
-`JoinerPairingView.test.tsx`, `pairingExchangeReducer.test.ts`,
-`JournalRetentionSelector.test.tsx`; and `pair-device.spec.ts`.
+`PairingCodeScanner.test.tsx`, `PairingVerification.test.tsx`,
+`PairDeviceDialog.test.tsx`, `PairingStartStep.test.tsx`,
+`PairingOfferScan.test.tsx`, `PairingReplyStep.test.tsx`,
+`pairingExchangeReducer.test.ts`, `DeviceSyncTab.test.tsx`,
+`PairDeviceSection.test.tsx`, `JournalRetentionSelector.test.tsx`,
+`pair-device.spec.ts` and `pair-expiry.spec.ts`.
 Attachment framing, assembly and transfer are covered by
 `operationJournalMiddleware.test.ts`, `writerFullState.test.ts`,
 `writerOperationMaterialiser.test.ts`, `attachmentChunkStore.test.ts`,
@@ -1074,7 +1087,7 @@ Reached via the cog in the sidebar header. The **back** link returns to the acti
 
 Four themes: `light`, `dark`, `hc-light`, `hc-dark`. Applied via `data-theme` on `<html>` and Tailwind tokens (`ink`, `paper`, `rule`, `highlight`). Selection persists in `localStorage`. High-contrast themes use distinct icons and color tokens for accessibility.
 
-*Covered by:* `theme/ThemeProvider.test.tsx`, `theme/tokens.test.ts`, `settings.spec.ts`.
+*Covered by:* `app/providers/ThemeProvider.test.tsx`, `app/theme/tokens.test.ts`, `settings.spec.ts`.
 
 ---
 
@@ -1086,15 +1099,21 @@ Four themes: `light`, `dark`, `hc-light`, `hc-dark`. Applied via `data-theme` on
 - **Quick settings surface:** The popover's controls live in the rail's Quick Settings popover, reached from the rail's **⋮** button — on mobile the rail travels inside the nav drawer, so the popover opens from there. Order: **Writing** (the focus and floating-toolbar toggles, reading as one group with no hairline between them), a **Settings** group holding the **universal settings** and **account** links, **Appearance** (theme and reading width), the guided-tour list, and the **help** link — styled like the other links — directly above the **More** group. There is no footer. Keyboard-shortcut hints (focus `mod+\`, help `mod+?`, universal settings `mod+,`) are rendered via `Kbd` so the modifier matches the running platform (⌘ on Apple, Ctrl elsewhere), and are hidden on any coarse pointer. The popover caps its height to the available viewport space and scrolls internally, so the links at its bottom stay reachable in a short window.
 - **Persistence:** Completed tour IDs are stored in `localStorage` under `lipsum-tours`. A `resetAll` utility clears them.
 
-*Covered by:* `tours/HelpMenu.test.tsx`, `tours/storage.test.ts`, `tours/useTour.test.ts`, `tours/useAutoTour.test.ts`, `chrome/QuickSettingsPopover.test.tsx`.
+*Covered by:* `features/onboarding/components/HelpMenu.test.tsx`, `features/onboarding/tours/storage.test.ts`, `features/onboarding/hooks/useTour.test.ts`, `features/onboarding/hooks/useAutoTour.test.ts`, `app/navigation/QuickSettings/QuickSettingsPopover.test.tsx`, `e2e/quick-settings.spec.ts`.
 
 ---
 
-### 4.14 Internationalization
+### 4.14 Localisation
 
-i18next is wired in with namespaces `common`, `chrome`, `screens`, `app`, `templates`. Currently the only supported language is **English (`en`)**. Missing translations fall back to the key. Adding a language requires only resource files.
+Writer loads the languages and namespaces listed in `src/app/i18n/resources.ts`.
+The language picker updates the document language and saves the selection locally.
+Missing translations fall back to English. A key appears only if both translations are missing.
 
-*Covered by:* `i18n.test.ts`.
+The split view, citation type labels and Brain Space connection directions follow the selected
+language. Tests check the labels in each catalogue directly so an English fallback cannot hide
+an omitted translation.
+
+*Covered by* `i18n.test.ts`, `Split.test.tsx`, `CitationsPane.test.tsx` and `BrainSpaceDetailDrawer.test.tsx`.
 
 ---
 
@@ -1155,12 +1174,12 @@ Settings → Export / import accepts structured archives. Markdown-only ZIPs rem
 
 **Key files.**
 
-- [src/lib/backup/lexicalToMarkdown.ts](src/lib/backup/lexicalToMarkdown.ts) — headless-editor hydration + markdown conversion.
-- [src/lib/backup/buildSpaceMarkdownZip.ts](src/lib/backup/buildSpaceMarkdownZip.ts) — snapshot reader, zip builder, slugify, YAML emitter.
-- [src/lib/backup/createSpaceBackup.ts](src/lib/backup/createSpaceBackup.ts) — orchestrator that persists the row.
-- [src/hooks/useBackups.ts](src/hooks/useBackups.ts) — live-query hook.
-- [src/lib/file-download.ts](src/lib/file-download.ts) — shared `downloadBlob` helper (also used by Citations export).
-- [src/screens/SpaceSettings.tsx](src/screens/SpaceSettings.tsx) — `BackupsTab` component and the new `'backups'` entry in `TAB_IDS`.
+- [src/features/backups/services/lexicalToMarkdown.ts](../src/features/backups/services/lexicalToMarkdown.ts) — headless-editor hydration + markdown conversion.
+- [src/features/backups/services/buildSpaceMarkdownZip.ts](../src/features/backups/services/buildSpaceMarkdownZip.ts) — snapshot reader, zip builder, slugify, YAML emitter.
+- [src/features/backups/services/createSpaceBackup.ts](../src/features/backups/services/createSpaceBackup.ts) — orchestrator that persists the row.
+- [src/features/backups/hooks/useBackups.ts](../src/features/backups/hooks/useBackups.ts) — live-query hook.
+- [src/shared/utils/files/file-download.ts](../src/shared/utils/files/file-download.ts) — shared `downloadBlob` helper (also used by Citations export).
+- [src/app/screens/space/SpaceSettings.tsx](../src/app/screens/space/SpaceSettings.tsx) — `BackupsTab` component and the new `'backups'` entry in `TAB_IDS`.
 
 *Covered by:* `lexicalToMarkdown.test.ts`, `buildSpaceMarkdownZip.test.ts`, `createSpaceBackup.test.ts`, `SpaceSettings.test.tsx` (Backups tab tests).
 
@@ -1251,7 +1270,7 @@ a card grid:
   `InlineBanner`. Files can be added by the button or by
   **dropping them anywhere on the library page** (a dashed overlay appears while
   dragging); both paths share one `useMediaUpload` controller and one banner.
-- Filtering, sorting and grouping are pure (`src/lib/media/libraryView.ts`); the
+- Filtering, sorting and grouping are pure (`src/features/media-library/utils/libraryView.ts`); the
   surface owns only view state.
 - The library topbar carries the always-present **focus toggle**; focus mode
   (`?focus=1`) folds the space rail and doc sidebar so the list owns the full
@@ -1341,13 +1360,13 @@ optional `openedAt`), their bytes, and highlights, remapping ids on import.
 **The annotation module.** Selection and rectangle operations live in
 `@dopamindlabs/writer-pdf/annotations`. This entry point has no dependency
 on the PDF engine, Writer, i18n or Dexie.
-See [`src/pdf-annotator/README.md`](../src/pdf-annotator/README.md).
+See [`src/features/pdf-reader/annotations/README.md`](../src/features/pdf-reader/annotations/README.md).
 
 *Covered by:* `pdf-viewer.spec.ts`, `pdf-annotation-strip.spec.ts`,
 `pdf-reader-chrome.spec.ts`, `media-library.spec.ts`,
-`media-library-list.spec.ts`, `split-views.spec.ts`, and the `src/lib/media`,
-`src/lib/pdf`, `src/lib/brain`, `src/components/media`, `src/components/pdf`,
-`src/pdf-annotator`, and `src/screens/space/Media*` unit suites.
+`media-library-list.spec.ts`, `split-views.spec.ts`, and the unit suites in
+`src/features/media-library/`, `src/features/pdf-reader/`, `src/features/brain-space/`
+and `src/app/screens/space/Media*`.
 
 ---
 
@@ -1360,6 +1379,10 @@ A single Zustand store (`useUI`) holds UI state. Persisted (via `localStorage`):
 ---
 
 ## 6. Keyboard & input reference (for user docs)
+
+Keyboard focus stays visible on fields with validation errors. The focus
+outline is independent of the error border. **Enhanced focus indicator**
+increases its width from 1 px to 2 px in Writer and the standalone UI package.
 
 | Where | Input | Action |
 |-------|-------|--------|
@@ -1385,8 +1408,8 @@ words elsewhere (`Ctrl+\`). This holds in the chrome, in settings copy that name
 shortcut as an inline `kbd:` code span holding a platform-neutral chord (`kbd:mod+\`); the
 article renderer shows it as a `Kbd`, and search excerpts show the same formatted text.
 
-*Covered by:* `ui/Kbd.test.tsx`, `help/Markdown.test.tsx`, `lib/help/search.test.ts`,
-`lib/help/content.test.ts`, `settings/placeholders/GlobalSettingsPlaceholders.test.tsx`,
+*Covered by:* [Writer UI keyboard tests](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Kbd.test.tsx), `features/help/components/Markdown.test.tsx`, `features/help/search.test.ts`,
+`features/help/content.test.ts`, `features/settings/components/placeholders/GlobalSettingsPlaceholders.test.tsx`,
 `e2e/help.spec.ts`.
 
 ---
@@ -1425,7 +1448,7 @@ article renderer shows it as a `Kbd`, and search excerpts show the same formatte
 - **Screens:** `App`, `Write`, `Focus`, `Read`, `Split`, `Home`, `About`, `Templates`, `Citations`, `BrainSpace`, `Settings`, `SpaceSettings`, `NotFound`.
 - **Chrome:** `Topbar`, `Sidebar`, `WriterNotebookLink`, `SpaceRail`, `FocusRail`, `MobileNavDrawer`, `ModeToggle`, `PageNav`.
 - **Surfaces:** `WriteSurface`, `BrainSpaceCanvas`, `BrainSpaceNote`, `BrainSpaceDetailDrawer`, `CitationsPane`, `CitationsSidePanel`, notebook rail/viewer/toolbar/page actions and safe-vector renderer.
-- **Settings primitives:** `SettingRow`, `SettingsTabs`, `Chip`, `ComingSoonRow`.
+- **Settings primitives:** `SettingRow`, `NavTabs`, `Chip`, `ComingSoonRow`.
 - **UI base (snapshots):** button, card, dialog, input, scroll-area, separator, tabs, tooltip, block-quote, dropdown-menu.
 - **Hooks:** `useCitations`, `useConnections`, `useDocuments`, `useNotes`, `useSpaces`, `useBackups`.
 - **Store:** `ui` (Zustand).
@@ -1454,7 +1477,6 @@ These exist as scaffolding only — they are visible in the UI but not yet funct
 - **Notebook automatic vectorisation** — the safe-vector model, validation, rendering and safe SVG interchange boundary exist, but the VTracer gate is not cleared. As checked on 2026-08-08, upstream's current `@visioncortex/vtracer` package is built with `wasm-pack --target nodejs`; the separate browser webapp exposes an older DOM-coupled converter that looks up canvas/SVG elements by document id rather than accepting the required dedicated-worker pixel input. This checkout also has no Rust/Cargo/wasm-pack toolchain from which to generate and provenance-pin a browser artefact. No Node shim, hand-edited WASM glue, CDN artefact, CSP weakening or substitute vectoriser is introduced by this branch.
 - **Notebook binary replication** — notebook assets are classified for chunked Writer Sync transport, but table-generic binary transfer is a shared prerequisite intentionally excluded from this branch.
 - **Other export formats** — LaTeX, HTML and PDF remain deferred; current restorable space snapshots use `archive-v3`.
-- **Languages other than English** — i18n framework is wired but only `en` resources are shipped.
 
 ---
 

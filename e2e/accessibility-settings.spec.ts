@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
-import { test, expect, reseedAndGoHome } from './_helpers';
+import { test, expect, reseedAndGoHome, gotoFirstDoc } from './_helpers';
+import { textContrastRatio } from './_contrast';
 
 const gotoAccessibilityTab = async (page: Page): Promise<void> => {
   await reseedAndGoHome(page);
@@ -11,6 +12,49 @@ const gotoAccessibilityTab = async (page: Page): Promise<void> => {
     page.getByRole('heading', { name: 'Accessibility', level: 1 }),
   ).toBeVisible();
 };
+
+test.describe('Mode tabs', () => {
+  test('keyboard focus is one thin ink line, and thicker once enhanced focus is on', async ({
+    page,
+  }) => {
+    await reseedAndGoHome(page);
+    await gotoFirstDoc(page);
+    const readTab = page.getByRole('link', { name: 'Read', exact: true });
+    await readTab.focus();
+    await expect(readTab).toHaveCSS('outline-style', 'solid');
+    await expect(readTab).toHaveCSS('outline-width', '1px');
+    await expect(readTab).toHaveCSS('outline-color', 'rgb(17, 17, 17)');
+
+    await page.locator('html').evaluate((html) => { html.dataset.focus = 'enhanced'; });
+    await expect(readTab).toHaveCSS('outline-width', '2px');
+  });
+
+  test('a click leaves no outline', async ({ page }) => {
+    await reseedAndGoHome(page);
+    await gotoFirstDoc(page);
+    const readTab = page.getByRole('link', { name: 'Read', exact: true });
+    await readTab.click();
+    await expect(readTab).toHaveCSS('outline-style', 'none');
+  });
+
+  for (const [theme, minimum] of [
+    ['light', 4.5],
+    ['dark', 4.5],
+    ['hc-light', 7],
+    ['hc-dark', 7],
+  ] as const) {
+    test(`tabs that are not chosen stay readable in ${theme}`, async ({ page }) => {
+      await page.addInitScript((id) => {
+        localStorage.setItem('lorem-ui', JSON.stringify({ theme: id }));
+      }, theme);
+      await reseedAndGoHome(page);
+      await gotoFirstDoc(page);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      const readTab = page.getByRole('link', { name: 'Read', exact: true });
+      await expect.poll(() => textContrastRatio(readTab, 'header')).toBeGreaterThanOrEqual(minimum);
+    });
+  }
+});
 
 test.describe('Accessibility settings panel', () => {
   test('exposes every preference control', async ({ page }) => {

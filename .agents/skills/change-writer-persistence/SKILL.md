@@ -3,7 +3,7 @@ name: change-writer-persistence
 description: >
   Guardrails and checklist for changes to the Writer database schema, Dexie stores,
   migrations, doc repository, archives, backups, or revisions. Use when modifying
-  src/db/ or src/lib/docs/. Trigger terms: "schema", "migration", "dexie", "table",
+  src/core/database/ or src/features/documents/. Trigger terms: "schema", "migration", "dexie", "table",
   "stores.ts", "LoremDB", "docRepository", "backup", "revision", "archive".
 metadata:
   version: "1.4.0"
@@ -15,7 +15,7 @@ metadata:
 ## Persistence architecture
 
 ```
-src/db/
+src/core/database/
 ├── stores.ts       STORES constant — single source of truth for the schema spec.
 │                   The cloud crypto layer derives per-table encryption rules from this.
 ├── schema.ts       TypeScript row types (Doc, Space, Section, …).
@@ -26,7 +26,7 @@ src/db/
 ├── seed.ts         resetAndReseed — wipes and re-populates for dev/test.
 └── buildDb.test.ts Verifies cloud toggle and sticky-schema behaviour.
 
-src/lib/docs/
+src/features/documents/
 ├── index.ts        Public re-export barrel — all callers import from here.
 ├── docRepository.ts  Single write path for docs: createDoc, updateDocBody,
 │                     updateDocMeta, setDocStatus, renameDoc, restoreDocs, seedDocCrdt*.
@@ -52,7 +52,7 @@ First classify the change.
 
 ### Non-indexed field on an existing row type
 
-1. Update the type in `src/db/schema.ts`.
+1. Update the type in `src/core/database/schema.ts`.
 2. Update constructors, repositories, codecs, archive/import paths, and tests that create the row.
 3. Do **not** change `STORES` when indexes are unchanged — Dexie's schema validation is
    index-based, not field-based, so a non-indexed field needs no schema edit at all.
@@ -61,14 +61,14 @@ First classify the change.
 
 ### Table, primary-key, or index change
 
-1. Update `STORES` in `src/db/stores.ts`.
-2. Add or update the typed `Table` property in `src/db/LoremDB.ts`.
+1. Update `STORES` in `src/core/database/stores.ts`.
+2. Add or update the typed `Table` property in `src/core/database/LoremDB.ts`.
 3. Do **not** add a Dexie `version()` or an `upgrade()` callback. `LoremDB` declares one
    version and the change lands in `STORES` under it. Writer has no users, so wipe and
    reseed a stale local database rather than migrating it. See
    [AGENTS.md § "Database schema versions"](../../../AGENTS.md).
 4. Add a focused DB schema test alongside the DB implementation, and classify any new
-   table in `src/lib/writerSyncIntegration/writerTablePolicy.ts` — an unclassified table
+   table in `src/core/sync/metadata/writerTablePolicy.ts` — an unclassified table
    fails `writerTablePolicy.test.ts`.
 5. Decide replication separately: `UNSYNCED` in `buildDb.ts` is *derived* from the table
    policy, so classify the table rather than editing a list.
@@ -81,10 +81,10 @@ First classify the change.
 
 | Feature | Storage | Key files |
 |---------|---------|-----------|
-| Space archive (zip export/import) | Local download | `src/lib/format/buildSpaceArchive.ts`, `src/lib/backup/` |
-| Auto-backup | `backups` table (local-only) | `src/lib/backup/` |
-| Revisions (doc history) | `revisions` table (synced) | `src/lib/revisions/` |
-| Folder sync | `syncs` / `syncConfigs` tables + File System Access API | `src/lib/sync/` |
+| Space archive (zip export/import) | Local download | `src/features/backups/services/archive/buildSpaceArchive.ts`, `src/features/backups/services/` |
+| Auto-backup | `backups` table (local-only) | `src/features/backups/services/` |
+| Revisions (doc history) | `revisions` table (synced) | `src/features/revisions/services/` |
+| Folder sync | `syncs` / `syncConfigs` tables + File System Access API | `src/core/sync/folder-sync/` |
 
 ## Hard rules
 
@@ -92,10 +92,10 @@ First classify the change.
   `STORES`. Do **not** add a `version(2)`, an `upgrade()` callback, or any other
   migration path — Writer has no users and keeps no backward compatibility.
 - Never add a field to a synced table without verifying the encryption middleware
-  covers it (`plaintextFieldsFor` in `src/lib/cloud/crypto/tableRules.ts`).
+  covers it (`plaintextFieldsFor` in `src/core/cloud/crypto/tableRules.ts`).
 - `docUpdates` must remain local-only — it is the CRDT update log and is rebuilt
   on each device from the shared `docs.body` seed.
-- `updateDocBody` in `src/lib/docs/docRepository.ts` is the **single write path** for
+- `updateDocBody` in `src/features/documents/repositories/docRepository.ts` is the **single write path** for
   document body changes. Do not write `db.docs` directly outside this module.
 
 ## Track this work as a todo list

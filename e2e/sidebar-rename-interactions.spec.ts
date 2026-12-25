@@ -123,7 +123,7 @@ test('sidebar shows citations count badge', async ({ page }) => {
   // Add a citation first
   await page.goto(`/#/s/${spaceId}/citations`);
   await expect(page.getByTestId('citations-pane')).toBeVisible();
-  await page.getByRole('button', { name: '+ add' }).click();
+  await page.getByRole('button', { name: '+ Add' }).click();
   const form = page.getByTestId('citations-manual-add');
   await expect(form).toBeVisible();
   await page.getByTestId('citations-manual-add-input').fill(`@article{sidebarCit2024, author={Sidebar}, title={Sidebar Citation}, year={2024}}`);

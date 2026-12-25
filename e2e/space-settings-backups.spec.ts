@@ -156,7 +156,7 @@ test('backups tab: annotations and the palette round-trip through a restore', as
   // the archive carried the table but no test had ever made it parse a row.
   await page.goto(`/#/s/${spaceId}/citations`);
   await expect(page.getByTestId('citations-pane')).toBeVisible();
-  await page.getByRole('button', { name: '+ add' }).click();
+  await page.getByRole('button', { name: '+ Add' }).click();
   const citationForm = page.getByTestId('citations-manual-add');
   await expect(citationForm).toBeVisible();
   await page

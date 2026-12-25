@@ -1,3 +1,4 @@
+import { textContrastRatio } from './_contrast';
 import type { Page } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
 import { test, expect } from './_helpers';
@@ -43,17 +44,15 @@ const openViewer = async (page: Page, file: string): Promise<void> => {
  * distant pages release their canvases and text layers.
  */
 const select = async (page: Page, pageNumber = 1): Promise<void> => {
-  await page.evaluate((n) => {
-    const wrapper = document.querySelectorAll('[data-testid="pdf-page"]')[n - 1];
-    const span = wrapper?.querySelector('.textLayer span');
-    if (!span?.firstChild) throw new Error('no text-layer span to select');
+  const word = pdfPage(page).nth(pageNumber - 1).locator('.textLayer span').filter({ hasText: /\S/ }).first();
+  await word.evaluate((span) => {
     const range = document.createRange();
     range.selectNodeContents(span);
     const selection = window.getSelection();
     selection?.removeAllRanges();
     selection?.addRange(range);
     span.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
-  }, pageNumber);
+  });
 };
 
 const makeHighlight = async (page: Page, color = 'yellow', pageNumber = 1): Promise<void> => {
@@ -89,20 +88,7 @@ test('the page readout meets the contrast target in each theme', async ({ page }
   for (const theme of ['light', 'dark', 'hc-light', 'hc-dark']) {
     await page.getByTestId(`quick-settings-theme-${theme}`).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-    const ratio = () => suffix.evaluate((el) => {
-      const bar = el.closest('header');
-      if (!bar) throw new Error('Missing reader header');
-      const luminance = (rgb: string) => {
-        const [r, g, b] = (rgb.match(/\d+/g) ?? []).map((channel) => {
-          const v = Number(channel) / 255;
-          return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-        });
-        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      };
-      const fg = luminance(getComputedStyle(el).color);
-      const bg = luminance(getComputedStyle(bar).backgroundColor);
-      return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
-    });
+    const ratio = () => textContrastRatio(suffix, 'header');
     await expect.poll(ratio, { message: theme }).toBeGreaterThanOrEqual(theme.startsWith('hc-') ? 7 : 4.5);
   }
 });
