@@ -4,7 +4,7 @@ import type { AccessScopeId, OperationId } from 'writer-sync/core';
 import type { ScopeKeyResolver } from 'writer-sync/crypto';
 import type { EncryptedSyncFrame, SyncInboxEntry, SyncTombstone } from 'writer-sync/operations';
 import type { JournalledRow } from './journalledRow';
-import type { JournalIdentity } from './operationJournalMiddleware';
+import type { JournalIdentity } from './createOperationJournalMiddleware';
 
 /** Local, durable identity of a user-requested move, independent of retained history. */
 export interface ScopeRebindingReceipt {

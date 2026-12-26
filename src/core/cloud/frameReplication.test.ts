@@ -5,13 +5,13 @@ import { STORES } from '@/core/database/stores';
 import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
 import type { ScopeKeyResolver } from 'writer-sync/crypto';
 import { generateDeviceIdentity } from 'writer-sync/crypto';
-import { createOperationJournalMiddleware } from '@/core/sync/materialisation/operationJournalMiddleware';
+import { createOperationJournalMiddleware } from '@/core/sync/materialisation/createOperationJournalMiddleware';
 import {
   localOnlyTables,
   rowEnvelopeTables,
 } from '@/core/sync/metadata/writerTablePolicy';
 import { generateRootSecret, deriveKeyRing, type CloudKeyRing } from './crypto/keys';
-import { createEncryptionMiddleware } from './crypto/middleware';
+import { createEncryptionMiddleware } from './crypto/createEncryptionMiddleware';
 import { CIPHER_FIELD } from './crypto/tableRules';
 
 /**

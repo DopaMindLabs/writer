@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useUI } from '@/core/state/ui';
-import { useA11y } from '@/core/state/accessibility';
+import { useA11y } from '@/core/state/useA11y';
 import { DEFAULT_A11Y_PREFS } from '@/app/theme/a11y-prefs';
 import { useEffectiveEditorTypography } from './useEffectiveEditorTypography';
 

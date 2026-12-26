@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type { HelpSearchResult } from '@/features/help/search';
+import type { HelpSearchResult } from '@/features/help/searchHelp';
 import { HelpResultList } from '@/features/help/components/HelpSearch';
 import { ShortcutsList } from './ShortcutsList';
 

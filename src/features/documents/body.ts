@@ -1,1 +1,1 @@
-export { EMPTY_LEXICAL_JSON } from './services/emptyBody';
+export { EMPTY_LEXICAL_JSON } from './services/emptyLexicalJson';

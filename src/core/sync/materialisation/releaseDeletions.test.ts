@@ -10,9 +10,9 @@ import {
   type DeviceIdentityKeys, type SyncKeyRing,
 } from 'writer-sync/crypto';
 import type { EncryptedSyncFrame, SyncTombstone } from 'writer-sync/operations';
-import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/createTrustedDeviceStore';
 import { makeDeleteFrame, makePutFrame } from './writerOperationFactory';
-import { tombstoneOf } from './tombstone';
+import { tombstoneOf } from './tombstoneOf';
 import { keepPendingHistory, releaseDeletions, vouchForSettledHistory } from './releaseDeletions';
 
 /**

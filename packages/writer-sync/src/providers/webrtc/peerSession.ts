@@ -1,5 +1,5 @@
 import { PairingError, PairingErrorCode } from '../../pairing/pairing.types';
-import { toPeerLinkState, type PeerLinkState } from './peerLinkState';
+import { toPeerLinkState, type PeerLinkState } from './toPeerLinkState';
 import type { DataChannelLike } from './webRtcTransport';
 
 /**

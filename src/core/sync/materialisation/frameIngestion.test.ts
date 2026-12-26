@@ -6,7 +6,7 @@ import {
   forgetDeviceKeyRing,
   deviceKeyProvider,
 } from '@/core/cloud/crypto/keyStore';
-import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/createEncryptionMiddleware';
 import {
   ACCOUNT_IDENTITY_SCOPE,
   accountDeviceIdentityId,
@@ -34,20 +34,20 @@ import {
 } from 'writer-sync/crypto';
 import { TRANSFER_CHUNK_BYTES, type EncryptedSyncFrame } from 'writer-sync/operations';
 import type { Doc } from '@/core/database/schema';
-import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/createTrustedDeviceStore';
 import { removeTrustedDevice } from '@/core/sync/adapters/removeTrustedDevice';
 import * as frameAdmission from './frameAdmission';
-import { prepareFramePayload } from './attachmentFramePayload';
+import { prepareFramePayload } from './prepareFramePayload';
 import {
   makeDeleteFrame,
   makePutFrame,
   signAuthoredFrames,
 } from './writerOperationFactory';
 import { createWriterFrameVerifier } from './writerFrameVerifier';
-import { applyInboundFrame } from './writerOperationMaterialiser';
+import { applyInboundFrame } from './applyInboundFrame';
 import { writerJournalIdentity } from './writerJournalDeps';
 import { runUnderSyncApplyLock } from '@/core/sync/reconciliation';
-import { refreshInboundDocs } from './inboundDocRefresh';
+import { refreshInboundDocs } from './refreshInboundDocs';
 import { compactJournal } from './compactJournal';
 import { sweepUnappliedFrames } from './frameIngestion';
 
@@ -56,7 +56,7 @@ import { sweepUnappliedFrames } from './frameIngestion';
  * through the mount gate; these sweeps run against a database of their own. The
  * seam between them is where the two suites part company.
  */
-vi.mock('./inboundDocRefresh', () => ({
+vi.mock('./refreshInboundDocs', () => ({
   refreshInboundDocs: vi.fn(() => Promise.resolve()),
 }));
 

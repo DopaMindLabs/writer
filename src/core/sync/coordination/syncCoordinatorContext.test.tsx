@@ -8,12 +8,10 @@ import type {
 } from 'writer-sync/core';
 import { KeyEscrowPresence } from 'writer-sync/core';
 import { WriterSyncProvider } from '@/app/providers/WriterSyncProvider';
-import {
-  useDefaultSyncCapability,
-  useSyncCapabilities,
-  useSyncCapability,
-  useSyncCoordinator,
-} from './syncCoordinatorContext';
+import { useDefaultSyncCapability } from './useDefaultSyncCapability';
+import { useSyncCapabilities } from './useSyncCapabilities';
+import { useSyncCapability } from './useSyncCapability';
+import { useSyncCoordinator } from './useSyncCoordinator';
 
 const keyDelivery = (): KeyDeliveryAdapter => ({
   setUp: () => Promise.resolve('recovery-code'),

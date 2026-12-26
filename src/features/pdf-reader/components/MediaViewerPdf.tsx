@@ -5,7 +5,7 @@ import { AnnotationLayer, useTextSelection, type AnnotatorAnnotation } from '@do
 import { PdfSelectionStrip } from '@/features/pdf-reader/components/highlights/PdfSelectionStrip';
 import { PdfMarkContextMenu } from '@/features/pdf-reader/components/highlights/PdfMarkContextMenu';
 import { usePdfAnnotator } from '@/features/pdf-reader/hooks/usePdfAnnotator';
-import { getPdfMarkLabel } from '@/features/pdf-reader/utils/pdfMarkLabel';
+import { getPdfMarkLabel } from '@/features/pdf-reader/utils/getPdfMarkLabel';
 
 interface MediaViewerPdfProps {
   mediaId: string;

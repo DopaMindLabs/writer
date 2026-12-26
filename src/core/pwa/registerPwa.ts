@@ -1,5 +1,5 @@
 import { registerSW } from 'virtual:pwa-register';
-import { pwaUpdateState } from './updateState';
+import { pwaUpdateState } from './pwaUpdateState';
 
 /**
  * Register the app's service worker (production builds only). The worker is

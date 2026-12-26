@@ -4,7 +4,7 @@ import { appLogger } from '@/core/logging/appLogger';
 import { createWriterSyncCoordinator } from './createWriterSyncCoordinator';
 import { P2P_PROVIDER_ID } from './writerSyncConfiguration';
 import { startFrameIngestion } from '@/core/sync/materialisation/frameIngestion';
-import { startLivePeerSync } from '@/core/sync/adapters/livePeerSync';
+import { startLivePeerSync } from '@/core/sync/adapters/startLivePeerSync';
 import { writerJournalIdentity } from '@/core/sync/materialisation/writerJournalDeps';
 import { compactJournal } from '@/core/sync/materialisation/compactJournal';
 import { restoreWriterClock } from '@/core/sync/metadata/writerLogicalClock';

@@ -10,7 +10,7 @@ import {
 // A pure NFKC normaliser, not backend behaviour — imported from its own module
 // rather than routed through a capability.
 import { canonicalisePassphrase } from '@/core/cloud/crypto/keys';
-import { useDefaultSyncCapability } from '@/core/sync/coordination/syncCoordinatorContext';
+import { useDefaultSyncCapability } from '@/core/sync/coordination/useDefaultSyncCapability';
 import { PassphraseSetupFields } from './PassphraseSetupFields';
 
 const MIN_LENGTH = 12;

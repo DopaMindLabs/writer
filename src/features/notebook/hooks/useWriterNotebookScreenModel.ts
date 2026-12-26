@@ -7,7 +7,8 @@ import { WRITER_NOTEBOOK_LIMITS } from '@/features/notebook/adapters';
 import { useNotebookPageImport } from './useNotebookPageImport';
 import { useNotebookPageActions } from './useNotebookPageActions';
 import { useNotebookPageSelection } from './useNotebookPageSelection';
-import { useWriterNotebookAssets, useWriterNotebookPages } from './useWriterNotebookPages';
+import { useWriterNotebookAssets } from './useWriterNotebookAssets';
+import { useWriterNotebookPages } from './useWriterNotebookPages';
 import { useWriterNotebooks } from './useWriterNotebooks';
 
 interface RouteStateInput {

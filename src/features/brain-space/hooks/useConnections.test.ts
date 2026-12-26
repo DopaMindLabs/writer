@@ -1,7 +1,8 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/core/database/db';
 import { FIXED_TIME, sampleMetadata } from '@/shared/testing/fixtures/fixtures';
-import { useConnections, useConnectionsForNote } from './useConnections';
+import { useConnections } from './useConnections';
+import { useConnectionsForNote } from './useConnectionsForNote';
 
 describe('useConnections', () => {
   it('returns connections for the given space', async () => {

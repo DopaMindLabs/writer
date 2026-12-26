@@ -3,7 +3,7 @@ import {
   touchedEntityMetadata,
 } from '@/core/sync/metadata/writerEntityMetadata';
 import { db } from '@/core/database/db';
-import { newId } from '@/shared/utils/ids';
+import { newId } from '@/shared/utils/newId';
 import { invariant } from '@/shared/utils/invariant';
 import type { MediaItem } from '@/core/database/schema';
 import { PDF_MIME, MAX_PDF_BYTES, isPdfMime } from '@/features/media-library/data/media';

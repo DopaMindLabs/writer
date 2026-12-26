@@ -12,9 +12,13 @@ vi.mock('@/core/sync/folder-sync/useSyncFolder', () => ({
 
 const useDefaultInterval = vi.fn(() => 10);
 const useSyncHistory = vi.fn<(id?: string | null) => unknown[]>(() => []);
-vi.mock('@/core/sync/hooks/useSync', () => ({
+vi.mock('@/core/sync/hooks/useDefaultInterval', () => ({
   useDefaultInterval: () => useDefaultInterval(),
+}));
+vi.mock('@/core/sync/hooks/useSyncHistory', () => ({
   useSyncHistory: (spaceId?: string | null) => useSyncHistory(spaceId),
+}));
+vi.mock('@/core/sync/hooks/useFolderPermission', () => ({
   useFolderPermission: () => ({
     granted: true,
     lapsed: false,

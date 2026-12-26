@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { db } from '@/core/database/db';
-import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
+import { updateReplicatedRow } from '@/core/sync/metadata/updateReplicatedRow';
 import { NoteState, type Note } from '@/core/database/schema';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { Label } from '@dopamindlabs/writer-ui/Label';

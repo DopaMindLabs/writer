@@ -38,11 +38,11 @@ stay independent of features. Test fixtures can use public feature exports.
 | Brain Space and templates | `brain-space` owns the canvas, drawer, connections and note types. `templates` owns the picker. Both the picker and the database seed use the [template registry](../src/features/templates/data/index.ts). |
 | Library structure | `spaces` owns space operations. `documents/queries` exposes live document and section queries. `documents/services` exposes the [document write path](../src/features/documents/repositories/docRepository.ts). `sections/services` handles section changes. |
 | Inspector and history | `document-inspector` owns the panel and controls. `revisions` owns version history. `backups/archive` provides archive operations to folder sync without loading backup screens. |
-| Editing and reading | The [Write](../src/app/screens/space/Write.tsx), [Read](../src/app/screens/space/Read.tsx) and [Split](../src/app/screens/space/Split.tsx) routes use the same [writing surface](../src/features/writing/components/WriteSurface.tsx). `reading` owns the read-only inspector. `split-view` supplies the lazy media pane. Focus redirects to Write with `?focus=1`. |
+| Editing and reading | The [Write](../src/app/screens/space/WriteScreen.tsx), [Read](../src/app/screens/space/ReadScreen.tsx) and [Split](../src/app/screens/space/SplitScreen.tsx) routes use the same [writing surface](../src/features/writing/components/WriteSurface.tsx). `reading` owns the read-only inspector. `split-view` supplies the lazy media pane. Focus redirects to Write with `?focus=1`. |
 
 The [citations feature](../src/features/citations/index.ts) exports `CitationsPane` and
 `CitationsSidePanel`. Screens import them through `@/features/citations`. The app owns the
-[route](../src/app/screens/space/Citations.tsx) and navigation. The feature owns the full
+[route](../src/app/screens/space/CitationsScreen.tsx) and navigation. The feature owns the full
 and compact views, the drawer, queries, persistence and BibTeX conversion.
 
 The hooks subscribe to encrypted live queries and coordinate user interactions.
@@ -54,12 +54,12 @@ works on citation fields without accessing the database or the current user.
 
 The [device pairing feature](../src/features/device-pairing/index.ts) exports only
 `PairDeviceDialog`. The Device sync tab opens it for both initial pairing and reconnection.
-The [scanner service](../src/features/device-pairing/services/appQrScanner.ts) supplies the
+The [scanner service](../src/features/device-pairing/services/createAppQrScanner.ts) supplies the
 bundled WASM reader to `writer-qr/scan` so scanning works offline. Writer Sync owns
 the session. The dialog uses `writer-sync/pairing` and the existing Writer integration
 for signalling and connection hand-off.
 
-The [help feature](../src/features/help/index.ts) serves the [Help screen](../src/app/screens/global/Help.tsx)
+The [help feature](../src/features/help/index.ts) serves the [Help screen](../src/app/screens/global/HelpScreen.tsx)
 and the global Quick Help palette. The [loader](../src/features/help/content.ts) reads
 `./content/<locale>/<slug>.md` and falls back to English for missing translations.
 The app owns the routes, language preference and keyboard shortcuts.
@@ -112,7 +112,7 @@ through to the network. Updates use `registerType: 'prompt'`: a waiting worker
 is **never** activated silently, because same-origin tabs collaborating over
 `BroadcastChannel` would end up on mixed chunk versions mid-session and lazy
 chunks of the old build would vanish from the precache. Instead
-`onNeedRefresh` raises the `pwaUpdateState` signal (`src/core/pwa/updateState.ts`,
+`onNeedRefresh` raises the `pwaUpdateState` signal (`src/core/pwa/pwaUpdateState.ts`,
 same observable shape as `keyMismatchState`), `<PwaUpdateBanner>` in
 `RootLayout` offers a reload, and only that action activates the worker — per
 tab; other tabs keep the old build until they too reload, which the stable CRDT
@@ -189,7 +189,7 @@ The engine stays in [writer-sync](../packages/writer-sync/).
 - PenEcho integration is an image interchange boundary, not a package dependency: validated
   safe-vector data may be serialised to application-generated `image/svg+xml` for the DopaMind
   PenEcho fork's normal image import path. A direct programmatic bridge belongs in that fork.
-- `src/editor/EditorFacade.tsx` is the public boundary for the editor subsystem;
+- `src/editor/Editor.tsx` is the public boundary for the editor subsystem;
   `WriteSurface.tsx` is its **sole production importer and direct caller**.
 - The above are enforced architectural boundaries. Many screens and components import
   `db` and schema types from `src/core/database/` directly for reads — this is accepted practice.
@@ -403,7 +403,7 @@ src/core/cloud/                      the Dexie Cloud adapter (realms, members, e
   providers applies once; conflicts converge by hybrid logical time then device id;
   deletes tombstone (`syncTombstones`) and stale puts cannot resurrect.
 - **One outbound chokepoint.** Framing is a DBCore middleware
-  (`operationJournalMiddleware.ts`, level 20 — above row encryption at level 10), so
+  (`createOperationJournalMiddleware.ts`, level 20 — above row encryption at level 10), so
   every synced-content write emits its frame in the same transaction as the domain
   mutation and no call site can forget to. Framing completes *before* the mutation is
   delegated downward: Dexie's transaction lives in its own promise zone and its
@@ -520,12 +520,12 @@ Route mounts WriteScreen / ReadScreen / SplitScreen
 | `writer-sync/core` (`packages/writer-sync/src/core/providers.types.ts`) | The capability vocabulary: `SyncProvider` with optional `frameSync` / `realtime` / `discovery` / `accessControl` / `keyDelivery`, plus `SyncProviderBinding`. Backend-neutral; imports nothing from the cloud subsystem | `createSyncCoordinator`, provider adapters |
 | `src/core/sync/coordination/syncCoordinatorContext.ts` | How UI reaches sync: `useSyncCapability(name)` resolves one capability from the coordinator, or reports its absence | Cloud settings components, boot |
 | `src/core/sync/coordination/createWriterSyncCoordinator.ts` | Composition root — the only module that knows both the coordinator and the concrete providers | `App.tsx` |
-| `src/core/cloud/dexieCloudProvider.ts` | Dexie Cloud as a `SyncProvider`; maps the addon's seven sync phases and its escrow union onto the neutral vocabulary | The composition root |
-| `src/core/cloud/cloudClient.ts` | Runtime access to `db.cloud`; an implementation detail of the adapter, **not** a UI import | `dexieCloudProvider.ts`, cloud subsystem internals |
+| `src/core/cloud/createDexieCloudProvider.ts` | Dexie Cloud as a `SyncProvider`; maps the addon's seven sync phases and its escrow union onto the neutral vocabulary | The composition root |
+| `src/core/cloud/cloudClient.ts` | Runtime access to `db.cloud`; an implementation detail of the adapter, **not** a UI import | `createDexieCloudProvider.ts`, cloud subsystem internals |
 | `src/core/sync/reconciliation/index.ts` | Local CRDT ↔ row-body reconciliation: `reconcileDocForMount` (the mount gate, runs with or without any provider) and the shared `applyPulledBody` primitive | `useDocCrdtReady`, `src/core/cloud/reconcile.ts` |
 | `src/features/documents/repositories/docRepository.ts` | Single write path for `docs` table (`createDoc`, `updateDocBody`, `renameDoc`, `seedDocCrdt`, …) | Hooks, import/restore flows |
 | `src/core/collaboration/types.ts` | Engine-agnostic interfaces (`SyncTransport`, `CollabStore`, `PresenceState`) — imports nothing from `yjs` | `YjsProvider`, `DexieCollabStore`, `BroadcastChannelTransport` |
-| `src/editor/EditorFacade.tsx` | Public boundary for the editor: accepts `EditorProps` (`docId`, `providerFactory`, `mode`, `onChange`, …) and renders `<LexicalEditor>` | `WriteSurface.tsx` is the **sole direct importer**; `Write`, `Read`, `Split` screens use it via `WriteSurface`; `FocusScreen` redirects to the Write route with `?focus=1` |
+| `src/editor/Editor.tsx` | Public boundary for the editor: accepts `EditorProps` (`docId`, `providerFactory`, `mode`, `onChange`, …) and renders `<LexicalEditor>` | `WriteSurface.tsx` is the **sole direct importer**; `Write`, `Read`, `Split` screens use it via `WriteSurface`; `FocusScreen` redirects to the Write route with `?focus=1` |
 
 ---
 
@@ -535,7 +535,7 @@ Route mounts WriteScreen / ReadScreen / SplitScreen
 |---|---|---|
 | CRDT / collab | Unit (Vitest) | `src/core/collaboration/**/*.test.ts` |
 | DB / schema | Unit | `src/core/database/**/*.test.ts` |
-| Cloud crypto | Unit — P1–P6 middleware spike | `src/core/cloud/crypto/middleware.test.ts` |
+| Cloud crypto | Unit — P1–P6 middleware spike | `src/core/cloud/crypto/createEncryptionMiddleware.test.ts` |
 | Local reconcile | Unit | `src/core/sync/reconciliation/*.test.ts` |
 | Cloud reconcile | Unit | `src/core/cloud/reconcile.test.ts`, `escrowReconcile.test.ts` |
 | Editor | Unit | `src/editor/**/*.test.{ts,tsx}` |

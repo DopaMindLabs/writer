@@ -1,10 +1,10 @@
 import { db } from '@/core/database/db';
 import type { Doc } from '@/core/database/schema';
 import { invariant } from '@/shared/utils/invariant';
-import { countWords } from '@/editor/utils/wordCount';
-import { newId } from '@/shared/utils/ids';
+import { countWords } from '@/editor/utils/countWords';
+import { newId } from '@/shared/utils/newId';
 import { collabStore } from '@/core/collaboration/collabStore';
-import { seedFromLexicalJson } from '@/core/collaboration/yjs/seed';
+import { seedFromLexicalJson } from '@/core/collaboration/yjs/seedFromLexicalJson';
 import type { PrincipalId } from 'writer-sync/core';
 import {
   currentPrincipal,
@@ -12,7 +12,7 @@ import {
   touchedMetadataFields,
 } from '@/core/sync/metadata/writerEntityMetadata';
 import { writeDocBodyBaseline } from '@/features/documents/services/docBodyBaseline';
-import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
+import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyLexicalJson';
 
 /**
  * The single write path for the `docs` table. Every mutation of a document —

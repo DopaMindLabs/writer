@@ -4,7 +4,7 @@ import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { formatBytes } from '@/features/settings/sync';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { MEDIA_DND_TYPE } from '@/shared/constants/dnd';
+import { MEDIA_DND_TYPE } from '@/shared/constants/mediaDndType';
 import { MediaRowMenu } from './MediaRowMenu';
 import type { MediaItem } from '@/core/database/schema';
 

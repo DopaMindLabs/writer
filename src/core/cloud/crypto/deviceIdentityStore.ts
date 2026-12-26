@@ -4,7 +4,7 @@ import {
   generateDeviceIdentity,
   type DeviceIdentityKeys,
 } from 'writer-sync/crypto';
-import { DEVICE_RECORD, DeviceVaultDb } from './deviceVaultDb';
+import { DEVICE_RECORD, DeviceVaultDb } from './DeviceVaultDb';
 
 /**
  * This device's persistent signing identity — the key that signs pairing

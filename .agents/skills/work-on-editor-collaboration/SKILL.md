@@ -26,21 +26,21 @@ Dexie table, never synced to the cloud).
 
 ```
 src/core/collaboration/
-├── types.ts                  Engine-agnostic interfaces (CollabStore, SyncTransport,
-│                             PresenceState). No yjs imports — callers stay decoupled.
-├── collabStore.ts            App-wide CollabStore singleton (wraps DexieCollabStore).
-├── docReloadChannel.ts       BroadcastChannel for forcing a cross-tab editor remount.
-├── editorRegistry.ts         Tracks which docIds have a live editor mounted.
-├── seedKey.ts                Per-doc seed sentinel (prevents double-seeding).
+├── types.ts                                Engine-agnostic interfaces (CollabStore, SyncTransport,
+│                                           PresenceState). No yjs imports — callers stay decoupled.
+├── collabStore.ts                          App-wide CollabStore singleton (wraps DexieCollabStore).
+├── docReloadChannel.ts                     BroadcastChannel for forcing a cross-tab editor remount.
+├── editorRegistry.ts                       Tracks which docIds have a live editor mounted.
+├── collabSeedKey.ts                        Per-doc seed sentinel (prevents double-seeding).
 └── yjs/
-    ├── DexieCollabStore.ts   CollabStore → docUpdates table. Compacts at COMPACT_THRESHOLD.
-    ├── YjsProvider.ts        Yjs sync protocol + awareness over transports.
-    ├── providerFactory.ts    Creates a YjsProvider per docId on editor mount.
-    ├── seed.ts               seedFromLexicalJson — headless editor → initial Y.Doc update.
-    ├── snapshot.ts           Snapshot a live Y.Doc back to Lexical JSON (used by revisions).
-    └── stubProvider.ts       Minimal Provider for headless / test contexts.
+    ├── createDexieCollabStore.ts           CollabStore → docUpdates table. Compacts at COMPACT_THRESHOLD.
+    ├── createYjsProvider.ts                Yjs sync protocol + awareness over transports.
+    ├── makeProviderFactory.ts              Creates a YjsProvider per docId on editor mount.
+    ├── seedFromLexicalJson.ts              seedFromLexicalJson — headless editor → initial Y.Doc update.
+    ├── serializeDocSnapshot.ts             Snapshot a live Y.Doc back to Lexical JSON (used by revisions).
+    └── createStubProvider.ts               Minimal Provider for headless / test contexts.
 ├── transport/
-│   └── BroadcastChannelTransport.ts  Same-origin tab-to-tab transport.
+│   └── createBroadcastChannelTransport.ts  Same-origin tab-to-tab transport.
 ```
 
 ## Public boundaries (callers use only these)
@@ -49,7 +49,7 @@ src/core/collaboration/
 |--------|------|---------|
 | `CollabStore`, `SyncTransport`, `PresenceState` | `src/core/collaboration/types.ts` | Engine-agnostic contracts |
 | `collabStore` | `src/core/collaboration/collabStore.ts` | Singleton store for the app |
-| `makeProviderFactory` | `src/core/collaboration/yjs/providerFactory.ts` | Per-doc provider factory |
+| `makeProviderFactory` | `src/core/collaboration/yjs/makeProviderFactory.ts` | Per-doc provider factory |
 | `useCollab` | `src/core/collaboration/hooks/useCollab.ts` | React hook giving `providerFactory` + cursor identity |
 | `useDocCrdtReady` | `src/core/collaboration/hooks/useDocCrdtReady.ts` | Gate editor mount until CRDT log seeded |
 | `useDocReloadNonce` | `src/core/collaboration/hooks/useDocReloadNonce.ts` | Force editor remount after cross-tab reset |
@@ -72,7 +72,7 @@ loads `docUpdates` via `DexieCollabStore.loadAll` → applies to fresh `Y.Doc`.
 
 - Every new doc row must call `seedDocCrdt(docId, body)` **after** the Dexie transaction
   commits. Running a headless editor inside a transaction is forbidden.
-- `seedFromLexicalJson` (`src/core/collaboration/yjs/seed.ts`) is the only function that creates
+- `seedFromLexicalJson` (`src/core/collaboration/yjs/seedFromLexicalJson.ts`) is the only function that creates
   a headless editor; all seeding flows through it.
 - `collabStore.reseedIfEmpty` re-seeds on cloud sign-out data loss. It is idempotent.
 
@@ -91,10 +91,10 @@ loads `docUpdates` via `DexieCollabStore.loadAll` → applies to fresh `Y.Doc`.
 
 | What | Where |
 |------|-------|
-| DexieCollabStore | `src/core/collaboration/yjs/DexieCollabStore.test.ts` |
-| YjsProvider | `src/core/collaboration/yjs/YjsProvider.test.ts` |
-| Seed | `src/core/collaboration/yjs/seed.test.ts` |
-| Snapshot | `src/core/collaboration/yjs/snapshot.test.ts` |
+| DexieCollabStore | `src/core/collaboration/yjs/createDexieCollabStore.test.ts` |
+| YjsProvider | `src/core/collaboration/yjs/createYjsProvider.test.ts` |
+| Seed | `src/core/collaboration/yjs/seedFromLexicalJson.test.ts` |
+| Snapshot | `src/core/collaboration/yjs/serializeDocSnapshot.test.ts` |
 | docReloadChannel | `src/core/collaboration/docReloadChannel.test.ts` |
 | useDocCrdtReady | `src/core/collaboration/hooks/useDocCrdtReady.test.tsx` |
 

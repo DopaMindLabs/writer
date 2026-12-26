@@ -5,8 +5,8 @@ import type { DeviceId, SyncObservable } from 'writer-sync/core';
 import {
   AttachmentChunksPendingError,
   applyInboundFrame,
-} from './writerOperationMaterialiser';
-import { refreshInboundDocs } from './inboundDocRefresh';
+} from './applyInboundFrame';
+import { refreshInboundDocs } from './refreshInboundDocs';
 import { createWriterFrameVerifier } from './writerFrameVerifier';
 import { writerJournalIdentity } from './writerJournalDeps';
 

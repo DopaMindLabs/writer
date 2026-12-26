@@ -1,7 +1,7 @@
 import { db } from '@/core/database/db';
 import { invariant } from '@/shared/utils/invariant';
 import { restoreDocs, prepareArchiveSeeds, docBodyBaselineKey } from '@/features/documents/services';
-import { collabSeedKey } from '@/core/collaboration/seedKey';
+import { collabSeedKey } from '@/core/collaboration/collabSeedKey';
 import { broadcastDocReload } from '@/core/collaboration/docReloadChannel';
 import { createSpaceBackup } from '@/features/backups/services/createSpaceBackup';
 import { remintedMetadata } from '@/core/sync/metadata/writerEntityMetadata';

@@ -5,7 +5,7 @@ import {
   type RefObject,
 } from 'react';
 import { db } from '@/core/database/db';
-import { newId } from '@/shared/utils/ids';
+import { newId } from '@/shared/utils/newId';
 import type { PrincipalId } from 'writer-sync/core';
 import { currentPrincipal, newEntityMetadata } from '@/core/sync/metadata/writerEntityMetadata';
 import { useUI } from '@/core/state/ui';

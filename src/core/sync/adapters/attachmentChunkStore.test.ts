@@ -27,12 +27,12 @@ import {
   TRANSFER_CHUNK_BYTES,
   type CatchUpMessage,
 } from 'writer-sync/operations';
-import { prepareFramePayload } from '@/core/sync/materialisation/attachmentFramePayload';
+import { prepareFramePayload } from '@/core/sync/materialisation/prepareFramePayload';
 import {
   makePutFrame,
   signAuthoredFrames,
 } from '@/core/sync/materialisation/writerOperationFactory';
-import { createTrustedDeviceStore } from './trustedDeviceStore';
+import { createTrustedDeviceStore } from './createTrustedDeviceStore';
 import { createAttachmentChunkStore, manifestForAttachment } from './attachmentChunkStore';
 
 // The real transfer, watched: a test can then reach the ports this store hands it.

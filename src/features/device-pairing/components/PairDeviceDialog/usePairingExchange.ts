@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useReducer } from 'react';
 import { PairingError, PairingState, type PairingSession } from 'writer-sync/pairing';
 import { usePeerCatchUp } from '@/core/sync/coordination/peerCatchUpContext';
-import type { PeerCatchUp } from '@/core/sync/coordination/peerCatchUp';
+import type { PeerCatchUp } from '@/core/sync/coordination/createPeerCatchUp';
 import {
   createPairingSignaller,
   type PairingSignaller,

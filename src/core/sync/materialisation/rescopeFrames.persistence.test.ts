@@ -4,8 +4,8 @@ import {
   NoteKind, NoteState, type Note, type NoteAttachment, type SyncAttachmentChunk,
 } from '@/core/database/schema';
 import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
-import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
-import * as ids from '@/shared/utils/ids';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/createEncryptionMiddleware';
+import * as ids from '@/shared/utils/newId';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 import { asDeviceId, asOperationId, TrustedDeviceStatus } from 'writer-sync/core';
 import {
@@ -17,14 +17,14 @@ import {
   TRANSFER_CHUNK_BYTES, verifyFrame, type CatchUpMessage, type EncryptedSyncFrame,
 } from 'writer-sync/operations';
 import { createAttachmentChunkStore } from '@/core/sync/adapters/attachmentChunkStore';
-import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/createTrustedDeviceStore';
 import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
-import * as payloads from './attachmentFramePayload';
+import * as payloads from './prepareFramePayload';
 import * as admission from './frameAdmission';
-import { createOperationJournalMiddleware } from './operationJournalMiddleware';
+import { createOperationJournalMiddleware } from './createOperationJournalMiddleware';
 import { ScopeRebindingTooLargeError } from './prepareScopeRebinding';
 import { rescopeFrames } from './rescopeFrames';
-import { applyInboundFrame } from './writerOperationMaterialiser';
+import { applyInboundFrame } from './applyInboundFrame';
 
 const DEVICE = asDeviceId('moving-device');
 let keys: DeviceIdentityKeys;

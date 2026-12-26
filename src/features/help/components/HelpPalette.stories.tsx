@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
-import { useHelp } from '@/features/help/state/help';
+import { useHelp } from '@/features/help/state/useHelp';
 import { HelpPalette } from './HelpPalette';
 
 const OpenHelp = ({ children }: { children: ReactNode }) => {

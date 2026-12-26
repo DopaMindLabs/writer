@@ -6,7 +6,7 @@ import { PDF_MIME } from '@/features/media-library/files';
 import type { MediaItem } from '@/core/database/schema';
 
 // The reader surface pulls the pdf.js engine transitively; mock the adapter
-// seam so jsdom never loads it (same seam Split.test.tsx mocks).
+// seam so jsdom never loads it (same seam SplitScreen.test.tsx mocks).
 const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
 vi.mock('react-pdf', () => ({
   pdfjs: { getDocument, GlobalWorkerOptions: { workerSrc: '' } },

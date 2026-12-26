@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { Note } from '@/core/database/schema';
-import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
+import { NOTE_KIND_LABEL } from '@/features/brain-space/data/noteKindLabel';
 import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';

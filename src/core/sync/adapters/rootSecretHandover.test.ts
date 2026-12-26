@@ -299,7 +299,7 @@ describe('rootSecretHandoverPorts', () => {
 /**
  * One end of a message channel, with the other end held by the test.
  *
- * Mirrors `peerCatchUp.test.ts`: listeners are recorded so the test can act as
+ * Mirrors `createPeerCatchUp.test.ts`: listeners are recorded so the test can act as
  * the peer, and everything sent is decoded so assertions read protocol
  * messages rather than bytes.
  */

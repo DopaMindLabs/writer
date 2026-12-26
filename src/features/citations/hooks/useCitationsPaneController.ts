@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 import type { OpenRowState } from '@/features/citations/citations.types';
-import { usePagedCitations } from './useCitations';
+import { usePagedCitations } from './usePagedCitations';
 import { useImportActions } from './useImportActions';
 import { useMutationActions } from './useMutationActions';
 import { useRowSelection } from './useRowSelection';

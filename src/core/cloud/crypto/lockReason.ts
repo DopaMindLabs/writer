@@ -1,5 +1,5 @@
-import { keyMismatchState } from './keyMismatch';
-import { keylessLockState } from './keylessLock';
+import { keyMismatchState } from './keyMismatchState';
+import { keylessLockState } from './keylessLockState';
 
 /** Why content writes to encrypted tables are refused, if they are. */
 export type LockReason = 'none' | 'mismatch' | 'keyless';

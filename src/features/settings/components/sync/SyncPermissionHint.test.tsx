@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, fireEvent, waitFor } from '@testing-library/react';
 import { renderWithProviders } from '@/shared/testing/test-utils';
-import type { FolderPermissionState } from '@/core/sync/hooks/useSync';
+import type { FolderPermissionState } from '@/core/sync/hooks/useFolderPermission';
 
 const useFolderPermission =
   vi.fn<(folderName: string | null) => FolderPermissionState>();
-vi.mock('@/core/sync/hooks/useSync', () => ({
+vi.mock('@/core/sync/hooks/useFolderPermission', () => ({
   useFolderPermission: (folderName: string | null) =>
     useFolderPermission(folderName),
 }));

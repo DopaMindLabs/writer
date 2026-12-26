@@ -1,5 +1,5 @@
 import { useCallback, useRef } from 'react';
-import { Editor, type EditorMode } from '@/editor/EditorFacade';
+import { Editor, type EditorMode } from '@/editor/Editor';
 import { updateDocBody } from '@/features/documents/services';
 import type { Doc } from '@/core/database/schema';
 import { useUI, type ReadingWidth } from '@/core/state/ui';

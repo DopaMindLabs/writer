@@ -6,7 +6,7 @@ import { ContentEditable } from '@lexical/react/LexicalContentEditable';
 import { CollaborationPlugin } from '@lexical/react/LexicalCollaborationPlugin';
 import { LexicalCollaboration } from '@lexical/react/LexicalCollaborationContext';
 import { LexicalErrorBoundary } from '@lexical/react/LexicalErrorBoundary';
-import { EDITOR_NODES } from './nodes/nodes';
+import { EDITOR_NODES } from './nodes/editorNodes';
 import { editorTheme } from './theme/editorTheme';
 import { EditorPlugins } from './EditorPlugins';
 import { RestoreBridgePlugin } from './plugins/RestoreBridgePlugin';
@@ -18,9 +18,9 @@ import {
   type EditorSize,
 } from '@/editor/theme/editorTypography';
 import { appLogger } from '@/core/logging/appLogger';
-import type { ProviderFactory } from '@/core/collaboration/yjs/providerFactory';
+import type { ProviderFactory } from '@/core/collaboration/yjs/makeProviderFactory';
 import { NO_FLUSH, type FlushResult } from '@/core/collaboration/flush.types';
-import type { EditorMode } from './EditorFacade';
+import type { EditorMode } from './Editor';
 
 interface LexicalEditorProps {
   docId: string;

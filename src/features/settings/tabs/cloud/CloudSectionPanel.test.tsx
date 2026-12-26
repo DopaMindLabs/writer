@@ -1,6 +1,6 @@
 import { vi, afterEach, beforeEach } from 'vitest';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import type { CloudObservable } from '@/core/cloud/cloudObservable';
+import type { CloudObservable } from '@/core/cloud/useCloudObservable';
 import type { SyncState } from '@/core/cloud/cloudClient';
 import { reconcileStatus, type ReconcileStatus } from '@/core/cloud/reconcileStatus';
 import type { CloudPanelState } from './useCloudPanelState';
@@ -38,7 +38,7 @@ vi.mock('@/core/cloud/cloudClient', async (importOriginal) => {
 
 vi.mock('@/core/cloud/hooks/useKeyMismatch', () => ({ useKeyMismatch: () => false }));
 
-vi.mock('./useDeviceSlots', () => ({
+vi.mock('./useDeviceLimitBlocked', () => ({
   useDeviceLimitBlocked: () => state.deviceLimitBlocked,
 }));
 

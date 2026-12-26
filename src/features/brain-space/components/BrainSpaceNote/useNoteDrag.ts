@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { db } from '@/core/database/db';
-import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
+import { updateReplicatedRow } from '@/core/sync/metadata/updateReplicatedRow';
 import type { Note } from '@/core/database/schema';
 
 const MIN_W = 120;

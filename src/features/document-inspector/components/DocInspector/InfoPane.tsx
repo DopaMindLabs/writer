@@ -2,7 +2,9 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatRevisionAge } from '@/features/revisions';
 import { useDocument, useSections } from '@/features/documents/queries';
-import { useEffectiveInspectorConfig } from '@/features/document-inspector/hooks/useDocInspectorConfig';
+import {
+  useEffectiveInspectorConfig,
+} from '@/features/document-inspector/hooks/useEffectiveInspectorConfig';
 import { countCharacters, countWords, lexicalJsonToPlainText } from '@/features/revisions/services';
 import { EditorTypographyControl } from '@/features/document-inspector/components/EditorTypographyControl';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';

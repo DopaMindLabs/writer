@@ -1,5 +1,5 @@
 import { db } from '@/core/database/db';
-import { newId } from '@/shared/utils/ids';
+import { newId } from '@/shared/utils/newId';
 import { invariant } from '@/shared/utils/invariant';
 import type { Revision, RevisionKind } from '@/core/database/schema';
 import {

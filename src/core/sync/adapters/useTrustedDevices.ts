@@ -8,7 +8,7 @@ import {
 import { db } from '@/core/database/db';
 import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
 import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
-import { createTrustedDeviceStore } from './trustedDeviceStore';
+import { createTrustedDeviceStore } from './createTrustedDeviceStore';
 
 /**
  * The devices this principal has paired with, as the settings list renders them.

@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { useCloudObservable } from '@/core/cloud/cloudObservable';
+import { useCloudObservable } from '@/core/cloud/useCloudObservable';
 import type { SyncStatus } from 'writer-sync/core';
 import { SyncPhase } from 'writer-sync/core';
-import { useDefaultSyncCapability } from '@/core/sync/coordination/syncCoordinatorContext';
+import { useDefaultSyncCapability } from '@/core/sync/coordination/useDefaultSyncCapability';
 
 const INITIAL: SyncStatus = { phase: SyncPhase.Initial };
 

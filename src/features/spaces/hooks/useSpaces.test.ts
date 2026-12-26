@@ -1,7 +1,8 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/core/database/db';
 import { sampleSpace } from '@/shared/testing/fixtures/fixtures';
-import { useSpace, useSpaces } from './useSpaces';
+import { useSpace } from './useSpace';
+import { useSpaces } from './useSpaces';
 
 describe('useSpaces', () => {
   it('returns spaces sorted descending by createdAt (newest first)', async () => {

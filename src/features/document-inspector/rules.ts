@@ -1,4 +1,4 @@
-export { computeLimitBoundary, type Limits, type TextSegment } from './utils/boundary';
+export { computeLimitBoundary, type Limits, type TextSegment } from './utils/computeLimitBoundary';
 export {
   DOC_STATUS_STAGES,
   isDocStatus,

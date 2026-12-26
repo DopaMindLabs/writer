@@ -2,9 +2,9 @@ import { vi, afterEach } from 'vitest';
 import dexieCloud from 'dexie-cloud-addon';
 import { db } from '@/core/database/db';
 import { LoremDB } from '@/core/database/LoremDB';
-import { collabSeedKey } from '@/core/collaboration/seedKey';
+import { collabSeedKey } from '@/core/collaboration/collabSeedKey';
 import { docBodyBaselineKey } from '@/features/documents/services';
-import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/createEncryptionMiddleware';
 import {
   deviceKeyProvider,
   saveDeviceKeyRing,

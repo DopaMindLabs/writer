@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDocument } from '@/features/documents/queries';
-import { lexicalJsonToOutline } from '@/features/document-inspector/utils/outline';
+import { lexicalJsonToOutline } from '@/features/document-inspector/utils/lexicalJsonToOutline';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { OutlineRow } from './OutlineRow';
 

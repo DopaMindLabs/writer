@@ -3,7 +3,7 @@ import {
   newEntityMetadata,
 } from '@/core/sync/metadata/writerEntityMetadata';
 import { db } from '@/core/database/db';
-import { newId } from '@/shared/utils/ids';
+import { newId } from '@/shared/utils/newId';
 import { invariant } from '@/shared/utils/invariant';
 import { getNoteType } from '@/features/brain-space/data/note-types';
 import { NoteKind, NoteState, type Note } from '@/core/database/schema';

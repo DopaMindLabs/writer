@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { db } from '@/core/database/db';
-import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
-import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
+import { updateReplicatedRow } from '@/core/sync/metadata/updateReplicatedRow';
+import { NOTE_KIND_LABEL } from '@/features/brain-space/data/noteKindLabel';
 import { NoteState, type Note } from '@/core/database/schema';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';

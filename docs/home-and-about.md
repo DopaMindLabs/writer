@@ -10,15 +10,15 @@ Previously `/` was a `BootScreen` that auto-navigated to the user's most recent 
 
 | Path     | Component                                       | Purpose                               |
 | -------- | ----------------------------------------------- | ------------------------------------- |
-| `/`      | [HomeScreen](../src/app/screens/global/Home.tsx)           | Landing page with primary actions.    |
-| `/about` | [AboutScreen](../src/app/screens/global/About.tsx)         | Creator note, status, license, source. |
+| `/`      | [HomeScreen](../src/app/screens/global/HomeScreen.tsx)           | Landing page with primary actions.    |
+| `/about` | [AboutScreen](../src/app/screens/global/AboutScreen.tsx)         | Creator note, status, license, source. |
 
 Wired up in [src/app/App.tsx](../src/app/App.tsx).
 
 ## Home page behavior
 
 - **Continue writing →** renders only when at least one world exists. The most recent world is fetched on mount via `db.worlds.orderBy('updatedAt').reverse().first()`.
-- **Start a new world →** always renders; links to `/new` ([TemplatesScreen](../src/app/screens/global/Templates.tsx)).
+- **Start a new world →** always renders; links to `/new` ([TemplatesScreen](../src/app/screens/global/TemplatesScreen.tsx)).
 - Bottom row: `About` link, `GitHub` link (placeholder), and an "alpha · local only" chip.
 
 ## About page content
@@ -33,8 +33,8 @@ Static page with sections for the maker's note (ADHD/Autism framing), status (al
 
 The GitHub URL appears three times as `href="#"` with a `TODO` comment:
 
-- [src/app/screens/global/Home.tsx](../src/app/screens/global/Home.tsx)
-- [src/app/screens/global/About.tsx](../src/app/screens/global/About.tsx) (Source section)
+- [src/app/screens/global/HomeScreen.tsx](../src/app/screens/global/HomeScreen.tsx)
+- [src/app/screens/global/AboutScreen.tsx](../src/app/screens/global/AboutScreen.tsx) (Source section)
 - [src/app/navigation/Sidebar/Sidebar.tsx](../src/app/navigation/Sidebar/Sidebar.tsx) (footer)
 
 Replace all three when the public repo URL is available.

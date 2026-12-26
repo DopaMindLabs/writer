@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { useCloudObservable } from '@/core/cloud/cloudObservable';
+import { useCloudObservable } from '@/core/cloud/useCloudObservable';
 import { KeyEscrowPresence } from 'writer-sync/core';
-import { useDefaultSyncCapability } from '@/core/sync/coordination/syncCoordinatorContext';
+import { useDefaultSyncCapability } from '@/core/sync/coordination/useDefaultSyncCapability';
 
 /** Never emits — for when no configured provider delivers keys. */
 const NONE = { subscribe: () => ({ unsubscribe: () => undefined }) };

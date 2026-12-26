@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import { usePwaUpdate } from './usePwaUpdate';
-import { pwaUpdateState } from './updateState';
+import { pwaUpdateState } from './pwaUpdateState';
 
 afterEach(() => {
   pwaUpdateState.set(false);

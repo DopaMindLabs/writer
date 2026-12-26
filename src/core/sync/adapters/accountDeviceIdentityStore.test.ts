@@ -5,9 +5,9 @@ import {
   deriveKeyRing,
   type CloudKeyRing,
 } from '@/core/cloud/crypto/keys';
-import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/createEncryptionMiddleware';
 import { CloudKeylessWriteError } from '@/core/cloud/crypto/errors';
-import { keyMismatchState } from '@/core/cloud/crypto/keyMismatch';
+import { keyMismatchState } from '@/core/cloud/crypto/keyMismatchState';
 import type { ScopeKeyResolver } from 'writer-sync/crypto';
 import {
   deviceIdFor,

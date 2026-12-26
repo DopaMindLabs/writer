@@ -1,7 +1,7 @@
 import { db } from '@/core/database/db';
 import type { Doc } from '@/core/database/schema';
 import { InvariantError } from '@/shared/utils/invariant';
-import { collabSeedKey } from '@/core/collaboration/seedKey';
+import { collabSeedKey } from '@/core/collaboration/collabSeedKey';
 import { sampleDoc, seedBasicSpace, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import {
   createDoc,
@@ -15,7 +15,7 @@ import {
   updateDocMeta,
 } from './docRepository';
 import { readDocBodyBaseline } from '@/features/documents/services/docBodyBaseline';
-import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyBody';
+import { EMPTY_LEXICAL_JSON } from '@/features/documents/services/emptyLexicalJson';
 
 describe('docRepository', () => {
   beforeEach(async () => {

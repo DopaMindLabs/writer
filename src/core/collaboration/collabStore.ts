@@ -1,4 +1,4 @@
-import { createDexieCollabStore } from './yjs/DexieCollabStore';
+import { createDexieCollabStore } from './yjs/createDexieCollabStore';
 
 /**
  * The app-wide {@link CollabStore} singleton. It is stateless (a thin wrapper

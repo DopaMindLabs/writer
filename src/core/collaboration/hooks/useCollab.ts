@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 import type { Profile } from '@/core/profile/profile';
 import { useProfile } from '@/core/profile/useProfile';
-import { getTabId } from '@/core/collaboration/tabId';
+import { getTabId } from '@/core/collaboration/getTabId';
 import { collabStore } from '@/core/collaboration/collabStore';
 import {
   makeProviderFactory,
   type ProviderFactory,
-} from '@/core/collaboration/yjs/providerFactory';
+} from '@/core/collaboration/yjs/makeProviderFactory';
 
 /**
  * Everything the collaborative editor needs to mount: the per-document provider

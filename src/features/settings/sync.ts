@@ -1,2 +1,2 @@
-export { isAbort } from './components/sync/abort';
+export { isAbort } from './components/sync/isAbort';
 export { formatBytes } from './components/sync/syncFormat';

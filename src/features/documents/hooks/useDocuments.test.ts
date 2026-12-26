@@ -5,7 +5,9 @@ import {
   sampleSection,
   sampleSubsection,
 } from '@/shared/testing/fixtures/fixtures';
-import { useDocument, useDocuments, useSections } from './useDocuments';
+import { useDocument } from './useDocument';
+import { useDocuments } from './useDocuments';
+import { useSections } from './useSections';
 
 describe('useSections', () => {
   it('returns sections sorted by order', async () => {

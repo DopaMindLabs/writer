@@ -158,7 +158,7 @@ A **space** is an independent writing project with its own sections, documents, 
 
 **Delete a space.** Space settings → **Danger zone** tab. The Delete button stays disabled until the user types the space name into the confirmation input. Deletion redirects to Home.
 
-*Covered by:* `space-creation.spec.ts`, `space-settings.spec.ts`, `split-and-sidebar.spec.ts`, `templates-form.spec.ts`, `Templates.test.tsx`, `TemplatesNotice.test.tsx`, `SpaceSettings.test.tsx`.
+*Covered by:* `space-creation.spec.ts`, `space-settings.spec.ts`, `split-and-sidebar.spec.ts`, `templates-form.spec.ts`, `TemplatesScreen.test.tsx`, `TemplatesNotice.test.tsx`, `SpaceSettingsScreen.test.tsx`.
 
 ---
 
@@ -238,10 +238,10 @@ The notebook tables hold encrypted, space-scoped synced content. Peer catch-up a
 use the table policy to transfer sources, thumbnails and vectors in chunks. Each offer must
 match the asset's signed frame and scope. Transient image-processing state stays local.
 
-*Covered by:* `WriterNotebook.test.tsx`, `WriterNotebookLink.test.tsx`,
+*Covered by:* `WriterNotebookScreen.test.tsx`, `WriterNotebookLink.test.tsx`,
 `NotebookPageRail.test.tsx`, `NotebookPageViewer.test.tsx`, `NotebookPageMenu.test.tsx`,
 `NotebookPageControls.test.tsx`, `useNotebookPageActions.test.ts`,
-`useNotebookPageSelection.test.tsx`, `useNotebookPageImport.test.ts`, `writerNotebookStore.test.ts`,
+`useNotebookPageSelection.test.tsx`, `useNotebookPageImport.test.ts`, `createWriterNotebookStore.test.ts`,
 `notebookCapacity.test.ts`, `attachmentChunkStore.test.ts`,
 the `writer-notebook` package tests and `e2e/notebook-pages.spec.ts`.
 
@@ -263,7 +263,7 @@ In Read, the inspector shows document details as read-only text and hides Histor
 Its Info heading must reach a contrast ratio of at least 4.5:1 in light and dark
 themes and 7:1 in both high-contrast themes.
 
-*Covered by:* `view-modes.spec.ts`, `view-modes-switch.spec.ts`, `doc-inspector.spec.ts`, `Write.test.tsx`, `Focus.test.tsx`, `Read.test.tsx`, `Split.test.tsx`, `ModeToggle.test.tsx`.
+*Covered by:* `view-modes.spec.ts`, `view-modes-switch.spec.ts`, `doc-inspector.spec.ts`, `WriteScreen.test.tsx`, `FocusScreen.test.tsx`, `ReadScreen.test.tsx`, `SplitScreen.test.tsx`, `ModeToggle.test.tsx`.
 
 ---
 
@@ -289,7 +289,7 @@ The divider percentage persists in the UI store.
 
 **Mobile.** On viewports below the breakpoint, Split shows a "Split view needs a larger screen" notice and an **Open in Write** link.
 
-*Covered by:* `split-and-sidebar.spec.ts`, `split-sidebar.spec.ts`, `Split.test.tsx`.
+*Covered by:* `split-and-sidebar.spec.ts`, `split-sidebar.spec.ts`, `SplitScreen.test.tsx`.
 
 ---
 
@@ -349,7 +349,7 @@ Their stored values stay `book`, `article`, `chapter` and `misc`.
 
 **Export.** Download all citations as a `.bib` file.
 
-*Covered by:* `citations.spec.ts`, `citations-pane.spec.ts`, `citations-panel.spec.ts`, `workflow-bibliography.spec.ts`, `Citations.test.tsx`, `CitationsPane.test.tsx`, `CitationsSidePanel.test.tsx`, `citationRepository.test.ts`, `bibtex.test.ts`.
+*Covered by:* `citations.spec.ts`, `citations-pane.spec.ts`, `citations-panel.spec.ts`, `workflow-bibliography.spec.ts`, `CitationsScreen.test.tsx`, `CitationsPane.test.tsx`, `CitationsSidePanel.test.tsx`, `citationRepository.test.ts`, `bibtex.test.ts`.
 
 ---
 
@@ -404,7 +404,7 @@ Tabbed user-wide preferences. The shell-header wordmark badge (`L`) links back t
 
 Mobile: all tabs reflow without horizontal overflow at 390×800.
 
-*Covered by:* `settings.spec.ts`, `settings-mobile.spec.ts`, `Settings.test.tsx`, `ProfileTab.test.tsx`, `CloudSyncTab.test.tsx`, `AboutTab.test.tsx`, `PresenceHuePicker.test.tsx`, `profile.test.ts`.
+*Covered by:* `settings.spec.ts`, `settings-mobile.spec.ts`, `SettingsScreen.test.tsx`, `ProfileTab.test.tsx`, `CloudSyncTab.test.tsx`, `AboutTab.test.tsx`, `PresenceHuePicker.test.tsx`, `profile.test.ts`.
 
 #### 4.9.1 Encrypted cloud sync (beta, hidden by default)
 
@@ -623,20 +623,20 @@ cloud code paths, no cloud UI, and the schema is identical to the base app.
   carries in its plaintext routing header. Account creation is not supported.
 
 See [`docs/cloud-sync-beta.md`](cloud-sync-beta.md) for the full design note and the
-manual verification protocol. *Covered by:* `middleware.test.ts` (the P1–P8 ciphertext and
+manual verification protocol. *Covered by:* `createEncryptionMiddleware.test.ts` (the P1–P8 ciphertext and
 mismatch-lock spike, plus the replicated-control-row gates),
 `accountDeviceIdentityStore.test.ts`, `accountDeviceIdentityRegistrar.test.ts`,
 `writerFrameVerifier.test.ts` (same-account trust and the two-source agreement rule),
 `frameIngestion.test.ts` (identity/operation orderings and the acknowledgement lock),
-`peerCatchUp.test.ts` (account-only identities refused at peer ingress),
+`createPeerCatchUp.test.ts` (account-only identities refused at peer ingress),
 `envelope.test.ts`, `keys.test.ts` (incl. fingerprints),
-`errors.test.ts`, `keyMismatch.test.ts`, `keylessLock.test.ts`, `lockReason.test.ts`,
-`keylessGuard.test.ts`, `useCloudLockReason.test.tsx`,
+`errors.test.ts`, `keyMismatchState.test.ts`, `keylessLockState.test.ts`, `lockReason.test.ts`,
+`startKeylessLockMonitor.test.ts`, `useCloudLockReason.test.tsx`,
 `recoveryCode.test.ts`, `setup.test.ts` (incl. adopt/erase, add-only publish, sign-in guard),
 `escrowReconcile.test.ts` (incl. re-arm and the deferred pull-gate), `cloudClient.test.ts`
 (pull-complete + sign-in guard), `buildDb.test.ts`, `reconcile.test.ts` (cross-device
 reconciliation and empty-log healing), `reconcileDocForMount.test.ts` (the pre-mount gate,
-incl. the missing-baseline fallback), `useDocCrdtReady.test.tsx`, `snapshot.test.ts` (the
+incl. the missing-baseline fallback), `useDocCrdtReady.test.tsx`, `serializeDocSnapshot.test.ts` (the
 CRDT ⇄ body round-trip), the `src/app/errors/`, `src/features/templates/components/` (the
 write-lock notice) and `src/features/settings/tabs/cloud/` component tests, and
 `cloud-sync.spec.ts` / `cloud-crdt-recovery.spec.ts` / `templates-form.spec.ts`.
@@ -1034,7 +1034,7 @@ wired into the app.
   `pair-device.spec.ts`; it has not yet been verified between two physical devices
   on a real network.
 
-*Covered by:* `qrSignallingAdapter.test.ts`, `pairingSession.test.ts`,
+*Covered by:* `createQrSignallingAdapter.test.ts`, `createPairingSession.test.ts`,
 `payloadValidation.test.ts`, `replayCache.test.ts`, `pairingCodec.test.ts`,
 `qrSequence.test.ts` (package); `deviceIdentityStore.test.ts`,
 `createPairingSignaller.test.ts`, `journalRetentionPreference.test.ts`,
@@ -1047,9 +1047,9 @@ wired into the app.
 `PairDeviceSection.test.tsx`, `JournalRetentionSelector.test.tsx`,
 `pair-device.spec.ts` and `pair-expiry.spec.ts`.
 Attachment framing, assembly and transfer are covered by
-`operationJournalMiddleware.test.ts`, `writerFullState.test.ts`,
-`writerOperationMaterialiser.test.ts`, `attachmentChunkStore.test.ts`,
-`attachmentTransfer.test.ts`, `peerCatchUp.test.ts`, and
+`createOperationJournalMiddleware.test.ts`, `writerFullState.test.ts`,
+`applyInboundFrame.test.ts`, `attachmentChunkStore.test.ts`,
+`attachmentTransfer.test.ts`, `createPeerCatchUp.test.ts`, and
 `attachments-pair-sync.spec.ts`.
 
 ---
@@ -1067,7 +1067,7 @@ Reached via the cog in the sidebar header. The **back** link returns to the acti
 | **Backups** | Active | Manual `archive-v3` snapshots scoped to this space. Persisted in IndexedDB, re-downloadable and restorable from the history table. See § 4.15. |
 | **Danger zone** | Active | Delete button stays disabled until the typed confirmation matches the space name. Deletion redirects to Home. |
 
-*Covered by:* `space-settings.spec.ts`, `SpaceSettings.test.tsx`.
+*Covered by:* `space-settings.spec.ts`, `SpaceSettingsScreen.test.tsx`.
 
 ---
 
@@ -1113,7 +1113,7 @@ The split view, citation type labels and Brain Space connection directions follo
 language. Tests check the labels in each catalogue directly so an English fallback cannot hide
 an omitted translation.
 
-*Covered by* `i18n.test.ts`, `Split.test.tsx`, `CitationsPane.test.tsx` and `BrainSpaceDetailDrawer.test.tsx`.
+*Covered by* `i18n.test.ts`, `SplitScreen.test.tsx`, `CitationsPane.test.tsx` and `BrainSpaceDetailDrawer.test.tsx`.
 
 ---
 
@@ -1174,14 +1174,14 @@ Settings → Export / import accepts structured archives. Markdown-only ZIPs rem
 
 **Key files.**
 
-- [src/features/backups/services/lexicalToMarkdown.ts](../src/features/backups/services/lexicalToMarkdown.ts) — headless-editor hydration + markdown conversion.
+- [src/features/backups/services/lexicalJsonToMarkdown.ts](../src/features/backups/services/lexicalJsonToMarkdown.ts) — headless-editor hydration + markdown conversion.
 - [src/features/backups/services/buildSpaceMarkdownZip.ts](../src/features/backups/services/buildSpaceMarkdownZip.ts) — snapshot reader, zip builder, slugify, YAML emitter.
 - [src/features/backups/services/createSpaceBackup.ts](../src/features/backups/services/createSpaceBackup.ts) — orchestrator that persists the row.
 - [src/features/backups/hooks/useBackups.ts](../src/features/backups/hooks/useBackups.ts) — live-query hook.
-- [src/shared/utils/files/file-download.ts](../src/shared/utils/files/file-download.ts) — shared `downloadBlob` helper (also used by Citations export).
-- [src/app/screens/space/SpaceSettings.tsx](../src/app/screens/space/SpaceSettings.tsx) — `BackupsTab` component and the new `'backups'` entry in `TAB_IDS`.
+- [src/shared/utils/files/downloadBlob.ts](../src/shared/utils/files/downloadBlob.ts) — shared `downloadBlob` helper (also used by Citations export).
+- [src/app/screens/space/SpaceSettingsScreen.tsx](../src/app/screens/space/SpaceSettingsScreen.tsx) — `BackupsTab` component and the new `'backups'` entry in `TAB_IDS`.
 
-*Covered by:* `lexicalToMarkdown.test.ts`, `buildSpaceMarkdownZip.test.ts`, `createSpaceBackup.test.ts`, `SpaceSettings.test.tsx` (Backups tab tests).
+*Covered by:* `lexicalJsonToMarkdown.test.ts`, `buildSpaceMarkdownZip.test.ts`, `createSpaceBackup.test.ts`, `SpaceSettingsScreen.test.tsx` (Backups tab tests).
 
 ### 4.16 Install & offline (PWA)
 
@@ -1193,7 +1193,7 @@ The web application is an installable progressive web app.
 - **Storage protection.** Boot silently calls `navigator.storage.persist()`. The outcome is reported read-only in **Settings → Export / import → Storage protection** as *Protected* / *Best effort* / *Not supported in this browser* (testid `settings-storage-protection`).
 - **Boot wiring.** The web entry passes `registerPwa` to `useAppBoot`. Registration runs only in production where supported. Both applications request persistent storage where available before starting their configured providers.
 
-*Covered by:* `updateState.test.ts`, `registerPwa.test.ts`, `persistentStorage.test.ts`, `usePwaUpdate.test.ts`, `useStoragePersistence.test.ts`, `useAppBoot.test.ts`, `PwaUpdateBanner.test.tsx`, `RootLayout.test.tsx`, `StoragePersistenceRow.test.tsx`, `ExportImportTab.test.tsx`, `devBootParams.test.ts`; e2e: `pwa.spec.ts`, `pwa-update-banner.spec.ts`.
+*Covered by:* `pwaUpdateState.test.ts`, `registerPwa.test.ts`, `persistentStorage.test.ts`, `usePwaUpdate.test.ts`, `useStoragePersistence.test.ts`, `useAppBoot.test.ts`, `PwaUpdateBanner.test.tsx`, `RootLayout.test.tsx`, `StoragePersistenceRow.test.tsx`, `ExportImportTab.test.tsx`, `applyDevBootParams.test.ts`; e2e: `pwa.spec.ts`, `pwa-update-banner.spec.ts`.
 
 ### 4.17 macOS desktop prototype
 
@@ -1408,7 +1408,7 @@ words elsewhere (`Ctrl+\`). This holds in the chrome, in settings copy that name
 shortcut as an inline `kbd:` code span holding a platform-neutral chord (`kbd:mod+\`); the
 article renderer shows it as a `Kbd`, and search excerpts show the same formatted text.
 
-*Covered by:* [Writer UI keyboard tests](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Kbd.test.tsx), `features/help/components/Markdown.test.tsx`, `features/help/search.test.ts`,
+*Covered by:* [Writer UI keyboard tests](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Kbd.test.tsx), `features/help/components/Markdown.test.tsx`, `features/help/searchHelp.test.ts`,
 `features/help/content.test.ts`, `features/settings/components/placeholders/GlobalSettingsPlaceholders.test.tsx`,
 `e2e/help.spec.ts`.
 

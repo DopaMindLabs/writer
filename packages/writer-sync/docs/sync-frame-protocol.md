@@ -156,7 +156,7 @@ which the addon's hooks middleware reads an undefined transaction. And
 `Dexie.waitFor` spins its keep-alive only while it is the *outermost* wait, which
 it is not once the row-encryption middleware has opened its own. Getting this
 wrong **hangs the write** rather than failing it. The block comment above `inTx` in
-`operationJournalMiddleware.ts` is the long form.
+`createOperationJournalMiddleware.ts` is the long form.
 
 ---
 
@@ -211,7 +211,7 @@ order. **Provider arrival order carries no meaning.** Two devices given the same
 set of operations reach the same state whatever order the transports delivered
 them in.
 
-Rules the materialiser enforces (`writerOperationMaterialiser.ts`):
+Rules the materialiser enforces (`applyInboundFrame.ts`):
 
 - Every material change mints a **fresh** operation id and logical time.
 - Deletions are ordered against the journal winner exactly as puts are: a delete
@@ -358,7 +358,7 @@ could author a frame naming another device.
 WebCrypto, reusing the device identity key from `deviceIdentity.ts`. No new
 dependency, no second key to manage, and the same primitive pairing already
 depends on. Implemented in `crypto/frameSignature.ts`, with the registry check in
-`crypto/trustedFrameVerifier.ts`.
+`crypto/createTrustedFrameVerifier.ts`.
 
 The requirements the implementation satisfies:
 

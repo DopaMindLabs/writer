@@ -17,32 +17,32 @@ import { WriterSyncProvider } from '@/app/providers/WriterSyncProvider';
 import { createWriterSyncCoordinator } from '@/core/sync/coordination/createWriterSyncCoordinator';
 import { useAppBoot } from '@/app/bootstrap/useAppBoot';
 import { ROUTE_PATHS, RouteName } from '@/app/routes/routes';
-import { HomeScreen } from '@/app/screens/global/Home';
-import { AboutScreen } from '@/app/screens/global/About';
-import { SettingsScreen } from '@/app/screens/global/Settings';
-import { SpaceSettingsScreen } from '@/app/screens/space/SpaceSettings';
-import { WriteScreen } from '@/app/screens/space/Write';
-import { FocusScreen } from '@/app/screens/space/Focus';
-import { ReadScreen } from '@/app/screens/space/Read';
-import { SplitScreen } from '@/app/screens/space/Split';
-import { BrainSpaceScreen } from '@/app/screens/space/BrainSpace';
-import { CitationsScreen } from '@/app/screens/space/Citations';
-import { WriterNotebookScreen } from '@/app/screens/space/WriterNotebook';
-import { TemplatesScreen } from '@/app/screens/global/Templates';
-import { HelpScreen } from '@/app/screens/global/Help';
-import { NotFoundScreen } from '@/app/screens/global/NotFound';
+import { HomeScreen } from '@/app/screens/global/HomeScreen';
+import { AboutScreen } from '@/app/screens/global/AboutScreen';
+import { SettingsScreen } from '@/app/screens/global/SettingsScreen';
+import { SpaceSettingsScreen } from '@/app/screens/space/SpaceSettingsScreen';
+import { WriteScreen } from '@/app/screens/space/WriteScreen';
+import { FocusScreen } from '@/app/screens/space/FocusScreen';
+import { ReadScreen } from '@/app/screens/space/ReadScreen';
+import { SplitScreen } from '@/app/screens/space/SplitScreen';
+import { BrainSpaceScreen } from '@/app/screens/space/BrainSpaceScreen';
+import { CitationsScreen } from '@/app/screens/space/CitationsScreen';
+import { WriterNotebookScreen } from '@/app/screens/space/WriterNotebookScreen';
+import { TemplatesScreen } from '@/app/screens/global/TemplatesScreen';
+import { HelpScreen } from '@/app/screens/global/HelpScreen';
+import { NotFoundScreen } from '@/app/screens/global/NotFoundScreen';
 import { RouteErrorScreen } from '@/app/errors/RouteErrorScreen';
 
 // Lazily loaded so the pdf.js engine chunk stays out of the entry bundle — the
 // library and viewer are its only entry points and share the pdf engine chunk.
 const MediaLibraryScreen = lazy(() =>
-  import('@/app/screens/space/MediaLibrary').then((m) => ({
+  import('@/app/screens/space/MediaLibraryScreen').then((m) => ({
     default: m.MediaLibraryScreen,
   })),
 );
 
 const MediaViewerScreen = lazy(() =>
-  import('@/app/screens/space/MediaViewer').then((m) => ({
+  import('@/app/screens/space/MediaViewerScreen').then((m) => ({
     default: m.MediaViewerScreen,
   })),
 );

@@ -2,10 +2,8 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/core/database/db';
 import type { NoteAttachment } from '@/core/database/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
-import {
-  useNoteAttachments,
-  useNoteAttachmentsBySpace,
-} from './useNoteAttachments';
+import { useNoteAttachments } from './useNoteAttachments';
+import { useNoteAttachmentsBySpace } from './useNoteAttachmentsBySpace';
 
 const makeAttachment = (overrides: Partial<NoteAttachment>): NoteAttachment => ({
   ...sampleMetadata(),

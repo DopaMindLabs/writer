@@ -3,7 +3,7 @@ import Dexie from 'dexie';
 import { LoremDB } from '@/core/database/LoremDB';
 import { NoteKind, NoteState, type Note } from '@/core/database/schema';
 import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
-import * as ids from '@/shared/utils/ids';
+import * as ids from '@/shared/utils/newId';
 import {
   asDeviceId, asOperationId, asPrincipalId, compareTimestamps, MAX_OBSERVED_DRIFT_MILLIS,
   TrustedDeviceStatus, type DeviceId,
@@ -22,13 +22,13 @@ import {
   verifyFrameSignature,
 } from 'writer-sync/crypto';
 import { compareOperations, verifyFrame } from 'writer-sync/operations';
-import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/createTrustedDeviceStore';
 import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 import { createWriterFrameVerifier } from './writerFrameVerifier';
-import type { JournalIdentity } from './operationJournalMiddleware';
+import type { JournalIdentity } from './createOperationJournalMiddleware';
 import { rescopeFrames } from './rescopeFrames';
 import { makeDeleteFrame, makePutFrame } from './writerOperationFactory';
-import { applyInboundFrame } from './writerOperationMaterialiser';
+import { applyInboundFrame } from './applyInboundFrame';
 
 /**
  * A scope transition must re-encrypt, not relabel: the scope id is bound into

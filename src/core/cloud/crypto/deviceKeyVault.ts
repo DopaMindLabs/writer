@@ -12,7 +12,7 @@ import {
   DEVICE_RECORD,
   DeviceVaultDb,
   type VaultRow,
-} from './deviceVaultDb';
+} from './DeviceVaultDb';
 import {
   derivePairingKey,
   ephemeralPublicJwkOf,

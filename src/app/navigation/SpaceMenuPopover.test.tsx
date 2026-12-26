@@ -14,7 +14,7 @@ const downloadBlobMock = vi.fn();
 vi.mock('@/features/backups/storage', () => ({
   createSpaceBackup: (...args: unknown[]) => createBackupMock(...args),
 }));
-vi.mock('@/shared/utils/files/file-download', () => ({
+vi.mock('@/shared/utils/files/downloadBlob', () => ({
   downloadBlob: (...args: unknown[]) => downloadBlobMock(...args),
 }));
 

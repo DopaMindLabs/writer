@@ -5,7 +5,7 @@ import { generateDeviceIdentity, publicJwkOf, signFrame } from 'writer-sync/cryp
 import { NoteKind, NoteState, type Note } from '@/core/database/schema';
 import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
 import { makeDeleteFrame, makePutFrame } from './writerOperationFactory';
-import { tombstoneOf } from './tombstone';
+import { tombstoneOf } from './tombstoneOf';
 import {
   TrustedDeviceStatus,
   asDeviceId,

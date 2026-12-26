@@ -41,11 +41,11 @@ export {
 } from './qrSequence';
 export type { QrPart } from './qrSequence';
 
-export { createQrPartCollector } from './qrPartCollector';
-export type { QrCollectionProgress, QrPartCollector } from './qrPartCollector';
+export { createQrPartCollector } from './createQrPartCollector';
+export type { QrCollectionProgress, QrPartCollector } from './createQrPartCollector';
 
-export { createPairingSession } from './pairingSession';
-export type { PairingEvent, PairingRole, PairingSession } from './pairingSession';
+export { createPairingSession } from './createPairingSession';
+export type { PairingEvent, PairingRole, PairingSession } from './createPairingSession';
 
 export {
   MAX_CLOCK_SKEW_MILLIS,
@@ -67,15 +67,15 @@ export type {
   SignallingAdapter,
 } from './signalling.types';
 
-export { createQrSignallingAdapter } from './qrSignallingAdapter';
+export { createQrSignallingAdapter } from './createQrSignallingAdapter';
 export type {
   QrSignallingAdapter,
   QrSignallingAdapterOptions,
   SignallingPeer,
-} from './qrSignallingAdapter';
+} from './createQrSignallingAdapter';
 
-export { resolvePairingRole } from './roleResolution';
-export type { PairingRoleDecision } from './roleResolution';
+export { resolvePairingRole } from './resolvePairingRole';
+export type { PairingRoleDecision } from './resolvePairingRole';
 
 export {
   ANNOUNCE_INTERVAL_MILLIS,

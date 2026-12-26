@@ -4,7 +4,7 @@ import {
   FrameTooLargeError,
   MAX_FRAME_BYTES,
 } from './frameCeiling';
-import { createRoomGate } from './channelRoom';
+import { createRoomGate } from './createRoomGate';
 import { TransportBackpressureError, createOutboxQueue } from './outboxQueue';
 import {
   INBOUND_WINDOW_MILLIS,

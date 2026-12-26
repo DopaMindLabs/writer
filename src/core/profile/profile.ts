@@ -1,5 +1,5 @@
 import { db } from '@/core/database/db';
-import { newId } from '@/shared/utils/ids';
+import { newId } from '@/shared/utils/newId';
 
 /**
  * The five presence hue keys a profile can hold. They match the `--presence-*`

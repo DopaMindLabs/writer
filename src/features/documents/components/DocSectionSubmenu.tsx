@@ -6,7 +6,7 @@ import {
   DropdownMenuSubTrigger,
 } from '@dopamindlabs/writer-ui/dropdown-menu';
 import { SearchableMenuList } from '@dopamindlabs/writer-ui/SearchableMenuList';
-import { useSections } from '@/features/documents/hooks/useDocuments';
+import { useSections } from '@/features/documents/hooks/useSections';
 import { moveDoc } from '@/features/documents/services';
 import type { Doc } from '@/core/database/schema';
 

@@ -4,7 +4,7 @@ vi.mock('virtual:pwa-register', () => ({ registerSW: vi.fn(() => vi.fn()) }));
 
 const { registerSW } = await import('virtual:pwa-register');
 const { registerPwa } = await import('./registerPwa');
-const { pwaUpdateState } = await import('./updateState');
+const { pwaUpdateState } = await import('./pwaUpdateState');
 
 const stubServiceWorker = (): void => {
   Object.defineProperty(navigator, 'serviceWorker', {

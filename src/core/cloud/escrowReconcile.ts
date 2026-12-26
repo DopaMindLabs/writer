@@ -10,15 +10,15 @@ import {
   bindDeviceKeyRing,
   invalidateCachedRing,
 } from './crypto/keyStore';
-import { keyMismatchState } from './crypto/keyMismatch';
-import { keylessLockState } from './crypto/keylessLock';
+import { keyMismatchState } from './crypto/keyMismatchState';
+import { keylessLockState } from './crypto/keylessLockState';
 import { publishPendingEscrow, forgetThisDevice } from './setup';
 import {
   cloudSyncState,
   cloudCurrentUser,
   isAccountPullComplete,
 } from './cloudClient';
-import type { CloudObservable } from './cloudObservable';
+import type { CloudObservable } from './useCloudObservable';
 
 export type EscrowReconcileResult =
   | 'idle'

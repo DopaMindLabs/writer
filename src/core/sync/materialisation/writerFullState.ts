@@ -9,8 +9,8 @@ import { readableFrames } from './frameAdmission';
 import { isJournalledRow, type JournalledRow } from './journalledRow';
 import { owedWithdrawals } from './owedWithdrawals';
 import { makePutFrame, signAuthoredFrames } from './writerOperationFactory';
-import type { JournalIdentity } from './operationJournalMiddleware';
-import { prepareFramePayload } from './attachmentFramePayload';
+import type { JournalIdentity } from './createOperationJournalMiddleware';
+import { prepareFramePayload } from './prepareFramePayload';
 
 /**
  * Writer's answer to "what does this scope look like now?", for a peer whose

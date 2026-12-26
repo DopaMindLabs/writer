@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useCloudObservable } from '@/core/cloud/cloudObservable';
+import { useCloudObservable } from '@/core/cloud/useCloudObservable';
 import { cloudUserInteraction, cloudCurrentUser } from '@/core/cloud/cloudClient';
 import { useSyncStatus } from '@/core/sync/adapters/useSyncStatus';
 import { useEscrowPresence } from '@/core/sync/adapters/useEscrowPresence';

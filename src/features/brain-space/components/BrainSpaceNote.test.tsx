@@ -10,10 +10,8 @@ import {
 } from '@/shared/testing/fixtures/fixtures';
 import { samplePdf } from '@/shared/testing/fixtures/mediaFixture';
 import { NoteKind, NoteState, type Note } from '@/core/database/schema';
-import {
-  useNoteAttachmentsBySpace,
-  attachmentsForNote,
-} from '@/features/brain-space/hooks/useNoteAttachments';
+import { useNoteAttachmentsBySpace } from '@/features/brain-space/hooks/useNoteAttachmentsBySpace';
+import { attachmentsForNote } from '@/features/brain-space/hooks/useNoteAttachments';
 import { BrainSpaceNote } from './BrainSpaceNote';
 
 const navigateSpy = vi.fn();

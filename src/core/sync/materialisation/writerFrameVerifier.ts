@@ -7,7 +7,7 @@ import { isTrustedForSession, type DeviceId } from 'writer-sync/core';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';
 import type { LoremDB } from '@/core/database/LoremDB';
 import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
-import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/createTrustedDeviceStore';
 import {
   createAccountDeviceIdentityStore,
   hasAccountIdentityTable,

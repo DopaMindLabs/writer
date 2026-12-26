@@ -30,7 +30,7 @@ src/features/documents/
 ├── index.ts        Public re-export barrel — all callers import from here.
 ├── docRepository.ts  Single write path for docs: createDoc, updateDocBody,
 │                     updateDocMeta, setDocStatus, renameDoc, restoreDocs, seedDocCrdt*.
-├── emptyBody.ts    EMPTY_LEXICAL_JSON constant.
+├── emptyLexicalJson.ts  EMPTY_LEXICAL_JSON constant.
 └── deleteDocCascade.ts Cascading delete (doc + docUpdates + annotations + revisions).
 ```
 

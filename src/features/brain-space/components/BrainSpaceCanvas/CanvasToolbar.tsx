@@ -1,6 +1,6 @@
 import { Icon } from '@dopamindlabs/writer-ui/icon';
 import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
+import { NOTE_KIND_LABEL } from '@/features/brain-space/data/noteKindLabel';
 import { NoteKind } from '@/core/database/schema';
 
 interface CanvasToolbarProps {

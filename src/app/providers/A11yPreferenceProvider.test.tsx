@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { act, cleanup, render } from '@testing-library/react';
 import { A11yPreferenceProvider } from './A11yPreferenceProvider';
-import { useA11y } from '@/core/state/accessibility';
+import { useA11y } from '@/core/state/useA11y';
 import { DEFAULT_A11Y_PREFS } from '@/app/theme/a11y-prefs';
 
 const A11Y_ATTRS = [

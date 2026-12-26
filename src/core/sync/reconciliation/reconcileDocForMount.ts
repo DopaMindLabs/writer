@@ -1,6 +1,6 @@
 import type { LoremDB } from '@/core/database/LoremDB';
 import { collabStore } from '@/core/collaboration/collabStore';
-import { serializeDocSnapshot } from '@/core/collaboration/yjs/snapshot';
+import { serializeDocSnapshot } from '@/core/collaboration/yjs/serializeDocSnapshot';
 import {
   acceptPulledDocBody,
   readDocBodyBaseline,

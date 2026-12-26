@@ -10,15 +10,15 @@ import {
   type DeviceIdentityKeys, type ScopeKeyResolver, type SyncKeyRing,
 } from 'writer-sync/crypto';
 import { compactableOperationIds, type EncryptedSyncFrame } from 'writer-sync/operations';
-import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/createTrustedDeviceStore';
 import { removeTrustedDevice } from '@/core/sync/adapters/removeTrustedDevice';
 import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 import { compactJournal } from './compactJournal';
 import { makePutFrame, makeDeleteFrame } from './writerOperationFactory';
-import { applyInboundFrame } from './writerOperationMaterialiser';
+import { applyInboundFrame } from './applyInboundFrame';
 import { createWriterFrameVerifier } from './writerFrameVerifier';
 import { rescopeFrames } from './rescopeFrames';
-import { tombstoneOf } from './tombstone';
+import { tombstoneOf } from './tombstoneOf';
 import { createWriterFullState } from './writerFullState';
 
 vi.mock('@/core/profile/profile', () => ({

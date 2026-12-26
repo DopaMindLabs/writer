@@ -1,1 +1,2 @@
-export { type WriterNotebookSummary, useWriterNotebookSummaries } from './hooks/useWriterNotebooks';
+export { type WriterNotebookSummary } from './hooks/useWriterNotebookSummaries';
+export { useWriterNotebookSummaries } from './hooks/useWriterNotebookSummaries';

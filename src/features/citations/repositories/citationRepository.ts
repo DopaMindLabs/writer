@@ -1,13 +1,13 @@
 import { db } from '@/core/database/db';
 import type { Citation } from '@/core/database/schema';
 import type { CitationFields, CitationInput } from '@/features/citations/citations.types';
-import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
+import { updateReplicatedRow } from '@/core/sync/metadata/updateReplicatedRow';
 import {
   currentPrincipal,
   newEntityMetadata,
   touchedMetadataFields,
 } from '@/core/sync/metadata/writerEntityMetadata';
-import { newId } from '@/shared/utils/ids';
+import { newId } from '@/shared/utils/newId';
 import type { PrincipalId } from 'writer-sync/core';
 
 const newCitation = (

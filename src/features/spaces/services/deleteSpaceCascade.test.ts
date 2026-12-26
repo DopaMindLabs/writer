@@ -1,7 +1,7 @@
 import { db } from '@/core/database/db';
 import { EMPTY_LEXICAL_JSON } from '@/features/documents/body';
 import { docBodyBaselineKey } from '@/features/documents/services';
-import { collabSeedKey } from '@/core/collaboration/seedKey';
+import { collabSeedKey } from '@/core/collaboration/collabSeedKey';
 import { deleteSpaceCascade } from './deleteSpaceCascade';
 import { FIXED_TIME, sampleMetadata } from '@/shared/testing/fixtures/fixtures';
 

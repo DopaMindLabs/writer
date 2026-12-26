@@ -7,10 +7,10 @@ import {
   wasCloudProvisioned,
 } from '@/core/cloud/flag';
 import { cloudDatabaseUrl, hasCloudEnv } from '@/core/cloud/env';
-import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/createEncryptionMiddleware';
 import { deviceKeyProvider } from '@/core/cloud/crypto/keyStore';
 import { writerJournalDeps } from '@/core/sync/materialisation/writerJournalDeps';
-import { createOperationJournalMiddleware } from '@/core/sync/materialisation/operationJournalMiddleware';
+import { createOperationJournalMiddleware } from '@/core/sync/materialisation/createOperationJournalMiddleware';
 import {
   journalledTables,
   localOnlyTables,

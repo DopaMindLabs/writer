@@ -19,7 +19,7 @@ frames shared by every provider — plus the `cloudCrypto` escrow, the encrypted
 frames materialise through the shared inbox path
 (`src/core/sync/materialisation/frameIngestion.ts`), so the same operation
 arriving through Dexie Cloud and any second provider applies exactly once. Dexie Cloud
-is one `SyncProvider` behind `src/core/cloud/dexieCloudProvider.ts`; realm and member
+is one `SyncProvider` behind `src/core/cloud/createDexieCloudProvider.ts`; realm and member
 concepts never leave that adapter.
 
 The feature is inert unless **both** activation gates are on:
@@ -160,7 +160,7 @@ directly instead of through the operation journal.
 
 ## 4. The encryption middleware
 
-`src/core/cloud/crypto/middleware.ts` installs a DBCore middleware **above** the cloud
+`src/core/cloud/crypto/createEncryptionMiddleware.ts` installs a DBCore middleware **above** the cloud
 addon (`level: 10`) so the addon — and therefore the sync push queue — only ever sees
 ciphertext. Writes are sealed before they reach the sync queue; reads are opened after.
 
@@ -227,7 +227,7 @@ replicable.
 ### 4.1 The operation journal middleware (outbound chokepoint)
 
 `createOperationJournalMiddleware`
-(`src/core/sync/materialisation/operationJournalMiddleware.ts`) sits at DBCore level
+(`src/core/sync/materialisation/createOperationJournalMiddleware.ts`) sits at DBCore level
 20, above the row-encryption middleware. Every add, put and delete on a journalled content
 table emits its encrypted `EncryptedSyncFrame` into `syncOperations` inside the same
 transaction as the domain write, so a write can never be separated from its frame and no
@@ -543,7 +543,7 @@ learn it is past the cap, and it cannot read a sealed row. A row carries only th
 random per-device client identity — which the server already receives on every sync — and
 timestamps: `joinedAt`, `lastSeenAt`, and `revokedAt` once revoked. **Never** a device
 name, user agent, or content. `src/core/cloud/devicePolicy.ts` holds the rules (pure, no
-Dexie, no clock), `deviceRegistry.ts` the IO, `deviceRegistrar.ts` the subscriptions.
+Dexie, no clock), `deviceRegistry.ts` the IO, `startDeviceRegistrar.ts` the subscriptions.
 
 ### The refresh interval is load-bearing
 
@@ -572,7 +572,7 @@ Authority is split, and both halves are needed:
 - **Write side** — the registrar, on a signed-in *keyed* device, deletes rows it observed
   dead **in that run**. Deleting only observed-dead rows keeps it convergent: once they are
   gone, the next run finds nothing to delete and emits no further mutations.
-- **Read side** — the blocked computation (`useDeviceSlots.ts`) counts only **live** rows.
+- **Read side** — the blocked computation (`useDeviceLimitBlocked.ts`) counts only **live** rows.
   This is the escape hatch. A keyless device may read the registry but never writes to it,
   so it cannot prune anything; if dead rows still counted it would be trapped for ever.
   Filtering on read lets it unlock, gain a key, and only then prune.
@@ -708,7 +708,7 @@ the file holds no secrets.
 
 ## 9. Verification
 
-- **Automated (CI):** the P1–P6 spike (`src/core/cloud/crypto/middleware.test.ts`) stands
+- **Automated (CI):** the P1–P6 spike (`src/core/cloud/crypto/createEncryptionMiddleware.test.ts`) stands
   up a real offline `dexie-cloud-addon` database and proves: ciphertext at rest (P1),
   **ciphertext in the `$<table>_mutations` sync queue — the go/no-go (P2)**, plaintext
   through the app (P3), IV uniqueness (P4), Blob round-trips (P5), and untouched
@@ -720,7 +720,7 @@ the file holds no secrets.
   peer-ingress suites cover the rest.
   The write-lock **surfaces** (the settings conflict banner and the New-space notice) are driven
   headlessly by the dev/e2e boot params `?cloud-mismatch=1` and `?cloud-keyless=1`
-  (`applyDevBootParams` in `src/app/bootstrap/devBootParams.ts`), which force the respective signal so the UI can be
+  (`applyDevBootParams` in `src/app/bootstrap/applyDevBootParams.ts`), which force the respective signal so the UI can be
   asserted without a live two-device sign-in (`templates-form.spec.ts`, `cloud-sync.spec.ts`).
 
 - **Not verifiable in CI** (do not paper over these in any PR/summary):

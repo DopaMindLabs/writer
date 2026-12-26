@@ -71,7 +71,7 @@ export {
   verifyFrameSignature,
 } from './frameSignature';
 
-export { createTrustedFrameVerifier } from './trustedFrameVerifier';
+export { createTrustedFrameVerifier } from './createTrustedFrameVerifier';
 
 export { pairingTranscript, verificationCode } from './pairingTranscript';
 

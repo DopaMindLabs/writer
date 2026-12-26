@@ -15,10 +15,16 @@ const useSpaceInterval = vi.fn<
   (id?: string | null) => { own: number; effective: number }
 >(() => ({ own: -1, effective: 10 }));
 const useSyncHistory = vi.fn<(id?: string | null) => unknown[]>(() => []);
-vi.mock('@/core/sync/hooks/useSync', () => ({
+vi.mock('@/core/sync/hooks/useDefaultInterval', () => ({
   useDefaultInterval: () => useDefaultInterval(),
+}));
+vi.mock('@/core/sync/hooks/useSpaceInterval', () => ({
   useSpaceInterval: (id: string) => useSpaceInterval(id),
+}));
+vi.mock('@/core/sync/hooks/useSyncHistory', () => ({
   useSyncHistory: (id?: string | null) => useSyncHistory(id),
+}));
+vi.mock('@/core/sync/hooks/useFolderPermission', () => ({
   useFolderPermission: () => ({
     granted: true,
     lapsed: false,

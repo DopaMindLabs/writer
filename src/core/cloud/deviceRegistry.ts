@@ -1,7 +1,7 @@
 import { db as appDb } from '@/core/database/db';
 import type { LoremDB } from '@/core/database/LoremDB';
 import { deviceKeyProvider } from './crypto/keyStore';
-import { deviceRevokedState } from './deviceRevoked';
+import { deviceRevokedState } from './deviceRevokedState';
 import { planDeviceRegistration, type DeviceRegistrationPlan } from './devicePolicy';
 
 /**

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { db } from '@/core/database/db';
-import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
+import { updateReplicatedRow } from '@/core/sync/metadata/updateReplicatedRow';
 import type { Revision } from '@/core/database/schema';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import {

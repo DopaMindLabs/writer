@@ -2,7 +2,8 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/core/database/db';
 import type { Citation } from '@/core/database/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
-import { useCitations, usePagedCitations } from './useCitations';
+import { useCitations } from './useCitations';
+import { usePagedCitations } from './usePagedCitations';
 
 const makeCitation = (overrides: Partial<Citation>): Citation => ({
   ...sampleMetadata(overrides.spaceId ?? 's1'),
