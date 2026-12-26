@@ -107,3 +107,25 @@ export const ImageCard: Story = {
     },
   },
 };
+
+const drawing =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200"><path d="M140 180V70l20-40 20 40v110M120 180h80M150 100h20" fill="none" stroke="black" stroke-width="3"/></svg>';
+
+export const WithPicture: Story = {
+  args: {
+    note: { ...baseNote, w: 220, h: 180, kind: NoteKind.Image, title: 'The bell tower' },
+    attachments: [
+      {
+        ...entityMetadata,
+        id: 'att1',
+        noteId: 'n1',
+        spaceId: 's1',
+        name: 'bell-tower.svg',
+        mime: 'image/svg+xml',
+        size: drawing.length,
+        blob: new Blob([drawing], { type: 'image/svg+xml' }),
+        createdAt: FIXED_TIME,
+      },
+    ],
+  },
+};

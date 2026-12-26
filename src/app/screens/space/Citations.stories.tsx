@@ -27,6 +27,26 @@ export const OneOpen: Story = {
   },
 };
 
+export const Editing: Story = {
+  play: async ({ canvas }) => {
+    await userEvent.click((await canvas.findAllByText('Development as a dynamic system'))[0]);
+    await userEvent.click(await canvas.findByRole('button', { name: 'Edit' }));
+    await canvas.findByRole('button', { name: 'Save' });
+  },
+};
+
+export const SeveralSelected: Story = {
+  play: async ({ canvas }) => {
+    await userEvent.click(
+      await canvas.findByRole('checkbox', { name: 'Select citation smith2003' }),
+    );
+    await userEvent.click(
+      await canvas.findByRole('checkbox', { name: 'Select citation clark2013' }),
+    );
+    await canvas.findByTestId('citations-bulk-bar');
+  },
+};
+
 export const Adding: Story = {
   play: async ({ canvas }) => {
     await userEvent.click(await canvas.findByTestId('citations-add-toggle'));

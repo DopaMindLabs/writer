@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { screen, userEvent } from 'storybook/test';
 import { RouteName, routes } from '@/app/routes/routes';
 import { HOLLOWMERE } from '@/shared/testing/fixtures/hollowmere';
 import { SpaceSettingsScreen } from './SpaceSettings';
@@ -31,5 +32,13 @@ export const SharingAndMembers: Story = { parameters: tab('sharing') };
 export const BackupsAndHistory: Story = { parameters: tab('backups') };
 
 export const DangerZone: Story = { parameters: tab('danger') };
+
+export const DeleteSpace: Story = {
+  parameters: tab('danger'),
+  play: async ({ canvas }) => {
+    await userEvent.click(await canvas.findByTestId('space-settings-danger-delete-trigger'));
+    await screen.findByRole('dialog');
+  },
+};
 
 export const Phone: Story = { globals: { viewport: { value: 'mobile2' } } };

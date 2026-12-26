@@ -76,6 +76,15 @@ export const DocumentMenu: Story = {
   },
 };
 
+export const SectionMenu: Story = {
+  play: async ({ canvas }) => {
+    await userEvent.click(
+      await canvas.findByRole('button', { name: 'Options for Manuscript section' }),
+    );
+    await screen.findByRole('menu');
+  },
+};
+
 export const DeleteDocument: Story = {
   play: async ({ canvas }) => {
     const documents = within(await canvas.findByRole('navigation', { name: 'Documents' }));
