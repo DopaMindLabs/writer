@@ -94,18 +94,18 @@ describe('BrainSpaceCanvas', () => {
       renderWithProviders(<BrainSpaceCanvas spaceId="s1" />);
       expect(
         await screen.findByTestId('brain-canvas-tool-note'),
-      ).toHaveTextContent(/\+ thought/i);
+      ).toHaveTextContent(/^thought$/i);
       expect(screen.getByTestId('brain-canvas-tool-char')).toHaveTextContent(
-        /\+ person/i,
+        /^person$/i,
       );
       expect(screen.getByTestId('brain-canvas-tool-place')).toHaveTextContent(
-        /\+ place/i,
+        /^place$/i,
       );
       expect(screen.getByTestId('brain-canvas-tool-lore')).toHaveTextContent(
-        /\+ lore/i,
+        /^lore$/i,
       );
       expect(screen.getByTestId('brain-canvas-tool-image')).toHaveTextContent(
-        /\+ image/i,
+        /^image$/i,
       );
     });
   });
@@ -116,7 +116,7 @@ describe('BrainSpaceCanvas', () => {
       const user = userEvent.setup();
       renderWithProviders(<BrainSpaceCanvas spaceId="s1" />);
       const button = await screen.findByTestId('brain-canvas-tool-blank');
-      expect(button).toHaveTextContent(/\+ blank/i);
+      expect(button).toHaveTextContent(/^blank$/i);
       // The Dexie read spans several ticks during which the mount-time notes
       // live query resolves and re-renders the canvas; wrap it in act().
       await act(async () => {

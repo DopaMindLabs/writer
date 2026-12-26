@@ -164,7 +164,7 @@
     "history": {
       "title": "版本",
       "now": "现在",
-      "full": "完整版本历史 →",
+      "full": "完整版本历史",
       "empty": "尚无版本。版本会在您写作时自动保存。",
       "summary": "{{count}} 个版本",
       "summary_other": "{{count}} 个版本",

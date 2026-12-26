@@ -1,3 +1,4 @@
+import { Icon } from '@dopamindlabs/writer-ui/icon';
 import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
 import { useTranslation } from 'react-i18next';
 import type { Note } from '@/core/database/schema';
@@ -61,8 +62,9 @@ export const NoteTitle = ({
       onClick={onStartEdit}
       data-no-drag
       data-testid={`brain-note-${note.id}-add-title`}
-      className="self-start font-sans text-[12px] text-ink-3 opacity-0 hover:text-ink-2 group-hover:opacity-100"
+      className="inline-flex items-center gap-1 self-start font-sans text-[12px] text-ink-3 opacity-0 hover:text-ink-2 group-hover:opacity-100"
     >
+      <Icon icon="add" size="xs" />
       {t('brainSpace.note.addTitleCta')}
     </ButtonBase>
   );

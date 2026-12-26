@@ -84,7 +84,7 @@ describe('BrainSpaceNote', () => {
       );
       expect(
         screen.getByTestId(`brain-note-${sampleNote.id}-add-title`),
-      ).toHaveTextContent('+ Title');
+      ).toHaveTextContent('Title');
       expect(
         screen.getByTestId(`brain-note-${sampleNote.id}-open-details`),
       ).toHaveAttribute('aria-label', 'Open details');

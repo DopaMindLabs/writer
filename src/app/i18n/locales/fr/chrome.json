@@ -164,7 +164,7 @@
     "history": {
       "title": "Versions",
       "now": "Maintenant",
-      "full": "historique complet des versions →",
+      "full": "historique complet des versions",
       "empty": "Pas encore de versions. Les versions sont enregistrées automatiquement pendant que tu écris.",
       "summary": "{{count}} version",
       "summary_other": "{{count}} versions",

@@ -1,3 +1,4 @@
+import { Icon } from '@dopamindlabs/writer-ui/icon';
 import { Button, ButtonBase } from '@dopamindlabs/writer-ui/Button';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
@@ -54,9 +55,10 @@ export const CitationsToolbar = ({
         </FileInputTrigger>
         <ButtonBase
           onClick={onToggleAdding}
-          className="text-ink-3 hover:text-ink"
+          className="inline-flex items-center gap-1 text-ink-3 hover:text-ink"
           data-testid="citations-add-toggle"
         >
+          <Icon icon={adding ? 'close' : 'add'} size="xs" />
           {adding ? t('citations.cancel') : t('citations.add')}
         </ButtonBase>
       </div>

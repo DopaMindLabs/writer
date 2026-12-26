@@ -83,11 +83,24 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         ↑ Upload .bib / .ris
       </button>
       <button
-        class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink text-ink-3 hover:text-ink"
+        class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink inline-flex items-center gap-1 text-ink-3 hover:text-ink"
         data-testid="citations-add-toggle"
         type="button"
       >
-        + Add
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-plus h-3 w-3"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        />
+        Add
       </button>
     </div>
   </div>

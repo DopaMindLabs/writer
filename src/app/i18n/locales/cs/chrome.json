@@ -164,7 +164,7 @@
     "history": {
       "title": "Verze",
       "now": "Teď",
-      "full": "kompletní historie verzí →",
+      "full": "kompletní historie verzí",
       "empty": "Zatím žádné verze. Verze se ukládají automaticky během psaní.",
       "summary": "{{count}} verze",
       "summary_other": "{{count}} verzí",

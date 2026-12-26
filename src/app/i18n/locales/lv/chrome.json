@@ -164,7 +164,7 @@
     "history": {
       "title": "Versijas",
       "now": "Tagad",
-      "full": "pilna versiju vēsture →",
+      "full": "pilna versiju vēsture",
       "empty": "Vēl nav versiju. Versijas saglabājas automātiski rakstīšanas laikā.",
       "summary": "{{count}} versija",
       "summary_other": "{{count}} versijas",

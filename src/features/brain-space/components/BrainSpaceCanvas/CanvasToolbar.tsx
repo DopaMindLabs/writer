@@ -1,3 +1,4 @@
+import { Icon } from '@dopamindlabs/writer-ui/icon';
 import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
 import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
 import { NoteKind } from '@/core/database/schema';
@@ -19,11 +20,12 @@ export const CanvasToolbar = ({ toolbarKinds, onAddNote }: CanvasToolbarProps) =
         data-testid={`brain-canvas-tool-${kind}`}
         onClick={() => { onAddNote(kind); }}
         className={
-          'inline-block px-3 py-1.5 font-sans text-[12px] text-ink-3 hover:text-ink' +
+          'inline-flex items-center gap-1 px-3 py-1.5 font-sans text-[12px] text-ink-3 hover:text-ink' +
           (i < toolbarKinds.length - 1 ? ' border-r border-rule' : '')
         }
       >
-        + {NOTE_KIND_LABEL[kind]}
+        <Icon icon="add" size="xs" />
+        {NOTE_KIND_LABEL[kind]}
       </ButtonBase>
     ))}
   </div>

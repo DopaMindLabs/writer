@@ -164,7 +164,7 @@
     "history": {
       "title": "Versioonid",
       "now": "Nüüd",
-      "full": "täielik versiooniajalugu →",
+      "full": "täielik versiooniajalugu",
       "empty": "Veel pole versioone. Versioonid salvestuvad kirjutamise ajal automaatselt.",
       "summary": "{{count}} versioon",
       "summary_other": "{{count}} versiooni",

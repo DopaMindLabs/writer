@@ -164,7 +164,7 @@
     "history": {
       "title": "Útgáfur",
       "now": "Núna",
-      "full": "fullkomin saga útgáfa →",
+      "full": "fullkomin saga útgáfa",
       "empty": "Engar útgáfur enn. Útgáfur vistast sjálfkrafa á meðan þú skrifar.",
       "summary": "{{count}} útgáfa",
       "summary_other": "{{count}} útgáfur",

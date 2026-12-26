@@ -149,12 +149,25 @@ exports[`BrainSpaceCanvas > snapshot > should match the snapshot across all vari
             </button>
           </div>
           <button
-            class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink self-start font-sans text-[12px] text-ink-3 opacity-0 hover:text-ink-2 group-hover:opacity-100"
+            class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink inline-flex items-center gap-1 self-start font-sans text-[12px] text-ink-3 opacity-0 hover:text-ink-2 group-hover:opacity-100"
             data-no-drag="true"
             data-testid="brain-note-n1-add-title"
             type="button"
           >
-            + Title
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-plus h-3 w-3"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            />
+            Title
           </button>
           <div
             class="flex-1 cursor-text whitespace-pre-wrap font-serif text-[12px] leading-snug text-ink-2"
@@ -245,12 +258,25 @@ exports[`BrainSpaceCanvas > snapshot > should match the snapshot across all vari
             </button>
           </div>
           <button
-            class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink self-start font-sans text-[12px] text-ink-3 opacity-0 hover:text-ink-2 group-hover:opacity-100"
+            class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink inline-flex items-center gap-1 self-start font-sans text-[12px] text-ink-3 opacity-0 hover:text-ink-2 group-hover:opacity-100"
             data-no-drag="true"
             data-testid="brain-note-n2-add-title"
             type="button"
           >
-            + Title
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-plus h-3 w-3"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            />
+            Title
           </button>
           <div
             class="flex-1 cursor-text whitespace-pre-wrap font-serif text-[12px] leading-snug text-ink-2"
@@ -274,19 +300,43 @@ exports[`BrainSpaceCanvas > snapshot > should match the snapshot across all vari
       data-tour="tour-brainspace-add-note"
     >
       <button
-        class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink inline-block px-3 py-1.5 font-sans text-[12px] text-ink-3 hover:text-ink border-r border-rule"
+        class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink inline-flex items-center gap-1 px-3 py-1.5 font-sans text-[12px] text-ink-3 hover:text-ink border-r border-rule"
         data-testid="brain-canvas-tool-blank"
         type="button"
       >
-        + 
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-plus h-3 w-3"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        />
         Blank
       </button>
       <button
-        class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink inline-block px-3 py-1.5 font-sans text-[12px] text-ink-3 hover:text-ink"
+        class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink inline-flex items-center gap-1 px-3 py-1.5 font-sans text-[12px] text-ink-3 hover:text-ink"
         data-testid="brain-canvas-tool-image"
         type="button"
       >
-        + 
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-plus h-3 w-3"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        />
         Image
       </button>
     </div>

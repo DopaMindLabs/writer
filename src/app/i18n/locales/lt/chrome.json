@@ -164,7 +164,7 @@
     "history": {
       "title": "Versijos",
       "now": "Dabar",
-      "full": "pilna versijų istorija →",
+      "full": "pilna versijų istorija",
       "empty": "Versijų dar nėra. Versijos išsaugomos automatiškai rašant.",
       "summary": "{{count}} versija",
       "summary_other": "{{count}} versijų",

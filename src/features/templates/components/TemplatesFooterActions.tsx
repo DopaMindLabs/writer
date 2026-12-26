@@ -1,3 +1,4 @@
+import { Icon } from '@dopamindlabs/writer-ui/icon';
 import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
 import { useTranslation } from 'react-i18next';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
@@ -38,9 +39,10 @@ export const TemplatesFooterActions = ({
         data-testid="templates-submit"
         type="submit"
         disabled={submitting || !canSubmit}
-        className="font-serif text-[18px] italic text-ink underline underline-offset-4 hover:text-ink-2 disabled:opacity-50"
+        className="inline-flex items-center gap-2 font-serif text-[18px] italic text-ink underline underline-offset-4 hover:text-ink-2 disabled:opacity-50"
       >
         {submitting ? t('templates.creating') : submitLabel}
+        {!submitting && <Icon icon="forward" />}
       </ButtonBase>
     </div>
   );

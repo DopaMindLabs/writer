@@ -415,11 +415,24 @@ exports[`TemplatesScreen > snapshot > should match the snapshot across all varia
               </span>
             </div>
             <button
-              class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink font-serif text-[18px] italic text-ink underline underline-offset-4 hover:text-ink-2 disabled:opacity-50"
+              class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink inline-flex items-center gap-2 font-serif text-[18px] italic text-ink underline underline-offset-4 hover:text-ink-2 disabled:opacity-50"
               data-testid="templates-submit"
               type="submit"
             >
-              Enter Technical · Scientific report →
+              Enter Technical · Scientific report
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-right h-3.5 w-3.5"
+                fill="none"
+                height="24"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              />
             </button>
           </div>
         </div>

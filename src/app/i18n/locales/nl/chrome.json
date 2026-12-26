@@ -164,7 +164,7 @@
     "history": {
       "title": "Versies",
       "now": "Nu",
-      "full": "volledige versiegeschiedenis →",
+      "full": "volledige versiegeschiedenis",
       "empty": "Nog geen versies. Versies worden automatisch opgeslagen terwijl je schrijft.",
       "summary": "{{count}} versie",
       "summary_other": "{{count}} versies",

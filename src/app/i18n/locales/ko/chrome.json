@@ -164,7 +164,7 @@
     "history": {
       "title": "버전",
       "now": "지금",
-      "full": "전체 버전 기록 →",
+      "full": "전체 버전 기록",
       "empty": "아직 버전이 없습니다. 작성하는 동안 자동으로 저장됩니다.",
       "summary": "{{count}}개 버전",
       "summary_other": "{{count}}개 버전",

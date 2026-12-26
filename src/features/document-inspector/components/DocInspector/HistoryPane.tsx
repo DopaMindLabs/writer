@@ -1,3 +1,4 @@
+import { Icon } from '@dopamindlabs/writer-ui/icon';
 import { useTranslation } from 'react-i18next';
 import { useUI } from '@/core/state/ui';
 import { useRevisions } from '@/features/revisions';
@@ -43,6 +44,7 @@ export const HistoryPane = ({ docId }: { docId: string }) => {
         className="mt-3"
       >
         {t('inspector.history.full')}
+        <Icon icon="forward" size="xs" />
       </Button>
     </div>
   );

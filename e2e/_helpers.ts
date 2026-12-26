@@ -98,7 +98,7 @@ export const openCitations = async (page: Page): Promise<void> => {
 };
 
 export const addBibtexCitation = async (page: Page, bibtex: string): Promise<void> => {
-  await page.getByRole('button', { name: '+ Add' }).click();
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
   const form = page.getByTestId('citations-manual-add');
   await expect(form).toBeVisible();
   await page.getByTestId('citations-manual-add-input').fill(bibtex);

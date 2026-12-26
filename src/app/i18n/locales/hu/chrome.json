@@ -164,7 +164,7 @@
     "history": {
       "title": "Verziók",
       "now": "Most",
-      "full": "teljes verziótörténet →",
+      "full": "teljes verziótörténet",
       "empty": "Még nincsenek verziók. A verziók automatikusan mentődnek írás közben.",
       "summary": "{{count}} verzió",
       "summary_other": "{{count}} verzió",

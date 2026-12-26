@@ -1,3 +1,4 @@
+import { Icon } from '@dopamindlabs/writer-ui/icon';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { TypographyP } from '@dopamindlabs/writer-ui/typography';
@@ -24,6 +25,7 @@ export const BackupsToolbar = ({ busy, onSnapshot }: BackupsToolbarProps) => {
           onClick={onSnapshot}
           disabled={busy}
         >
+          {!busy && <Icon icon="add" size="xs" />}
           {busy
             ? t('settings.space.backups.snapshotting')
             : t('settings.space.backups.snapshotNow')}

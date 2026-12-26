@@ -302,7 +302,7 @@ A freeform canvas where notes are placed, connected, and optionally linked to do
 **Note kinds.** Templates expose a different mix of kinds. The canonical kinds are:
 *Note, Char (person), Place, Lore, Question, Source, Claim, Figure, Todo, Loose End, Blank.* The toolbar exposes only the kinds applicable to the active template.
 
-**Create a note.** Click a kind button in the toolbar (e.g., **+ blank**, **+ thought**, **+ person**, **+ place**, **+ lore**). A new note is placed on the canvas.
+**Create a note.** Click a kind button in the toolbar (e.g., **Blank**, **Thought**, **Person**, **Place**, **Lore**). A new note is placed on the canvas.
 
 **Edit a note.** Double-click the note (or its title). An inline edit mode replaces the read view. **Escape** reverts unsaved edits. Body changes autosave on debounce.
 
@@ -327,7 +327,7 @@ A full citation manager scoped to each space. Available in three surfaces:
 3. **Citations drawer** — opened from the Topbar **citations** button. Full-screen on mobile, side panel on desktop.
 
 **Import.**
-- Click **+ Add**, paste BibTeX into the textarea, submit → entries are parsed and inserted. Multiple entries in one paste are supported.
+- Click **Add**, paste BibTeX into the textarea, submit → entries are parsed and inserted. Multiple entries in one paste are supported.
 - Plain (non-BibTeX) text is accepted as a title and stored as a `misc` citation.
 - File upload accepts `.bib` files.
 - An import skips keys already in the current space and keeps the first occurrence of a repeated key in the file. Other spaces can use the same key.
@@ -1123,7 +1123,7 @@ Manual export of an entire space as a canonical `.zip` archive with a human-read
 
 **Recovery.** Structured archives include a manifest and records alongside Markdown. Import creates a new space. Snapshot restore saves a safety copy first. Both prepare editor state before writing and commit document seeds with their rows, so failure leaves no partial import or replacement.
 
-**Snapshot creation.** Clicking **+ snapshot now**:
+**Snapshot creation.** Clicking **Snapshot now**:
 
 1. Reads a consistent snapshot of the space inside a single Dexie read transaction (spaces, sections, docs, Brain Space records, citations, palettes, notebooks, notebook pages and notebook assets).
 2. Builds a `.zip` in-memory with [`JSZip`](https://www.npmjs.com/package/jszip).

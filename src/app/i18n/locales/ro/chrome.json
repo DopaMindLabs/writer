@@ -164,7 +164,7 @@
     "history": {
       "title": "Versiuni",
       "now": "Acum",
-      "full": "istoricul complet al versiunilor →",
+      "full": "istoricul complet al versiunilor",
       "empty": "Încă nicio versiune. Versiunile se salvează automat în timp ce scrii.",
       "summary": "{{count}} versiune",
       "summary_other": "{{count}} versiuni",

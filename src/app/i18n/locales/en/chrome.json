@@ -233,7 +233,7 @@
     "history": {
       "title": "Versions",
       "now": "Now",
-      "full": "Full version history →",
+      "full": "Full version history",
       "empty": "No versions yet. Versions are saved automatically as you write.",
       "summary": "{{count}} version",
       "summary_other": "{{count}} versions",

@@ -56,17 +56,20 @@ describe('CitationsScreen', () => {
     });
   });
 
-  it('clicking + Add toggles the manual add form', async () => {
+  it('clicking Add toggles the manual add form', async () => {
     await seed();
     const user = userEvent.setup();
-    const { findByText, queryByText } = renderAtRoute(<CitationsScreen />, {
+    const { findByRole, getByTestId, queryByTestId } = renderAtRoute(<CitationsScreen />, {
       path: '/s/:spaceId/citations',
       initialEntries: ['/s/s1/citations'],
     });
-    await user.click(await findByText('+ Add'));
-    expect(await findByText('× Cancel')).toBeInTheDocument();
-    await user.click(await findByText('× Cancel'));
-    expect(queryByText('× Cancel')).not.toBeInTheDocument();
+    await user.click(await findByRole('button', { name: 'Add' }));
+    const toggle = getByTestId('citations-add-toggle');
+    expect(toggle).toHaveTextContent('Cancel');
+    expect(getByTestId('citations-manual-add')).toBeInTheDocument();
+    await user.click(toggle);
+    expect(toggle).toHaveTextContent('Add');
+    expect(queryByTestId('citations-manual-add')).not.toBeInTheDocument();
   });
 
   it('redirects when spaceId is missing', () => {

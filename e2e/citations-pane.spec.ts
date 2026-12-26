@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 const importCitation = async (page: Page, bibtex: string): Promise<void> => {
-  await page.getByRole('button', { name: '+ Add' }).click();
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
   await page.getByPlaceholder(/@article\{/).fill(bibtex);
   await page.getByRole('button', { name: /add citation/i }).click();
   await expect(page.getByRole('status')).toContainText(/Imported \d+ citation/i);
@@ -133,7 +133,7 @@ test('bulk-bar clear button deselects without deleting', async ({ page }) => {
 test('manual add accepts a plain title (non-BibTeX) and creates a misc citation', async ({ page }) => {
   await openCitations(page);
 
-  await page.getByRole('button', { name: '+ Add' }).click();
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
   await page.getByPlaceholder(/@article\{/).fill('A free-form citation title');
   await page.getByRole('button', { name: /add citation/i }).click();
 

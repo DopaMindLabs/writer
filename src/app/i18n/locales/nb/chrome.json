@@ -164,7 +164,7 @@
     "history": {
       "title": "Versjoner",
       "now": "Nå",
-      "full": "full versjonshistorikk →",
+      "full": "full versjonshistorikk",
       "empty": "Ingen versjoner ennå. Versjoner lagres automatisk mens du skriver.",
       "summary": "{{count}} versjon",
       "summary_other": "{{count}} versjoner",

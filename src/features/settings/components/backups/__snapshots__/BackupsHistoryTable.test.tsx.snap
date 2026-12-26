@@ -17,7 +17,7 @@ exports[`BackupsHistoryTable > snapshot > should match the snapshot for the empt
         <p
           class="font-serif italic text-[14px] text-ink-2"
         >
-          No snapshots yet — create one with + snapshot now.
+          No snapshots yet — create one with “Snapshot now”.
         </p>
       </div>
     </div>
