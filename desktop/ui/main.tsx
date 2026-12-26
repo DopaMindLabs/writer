@@ -1,13 +1,14 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { SyncConfiguration } from 'writer-sync/core';
-import '@/i18n';
-import { App } from '@/App';
+import '@/app/i18n';
+import { App } from '@/app/App';
 import { isTauri } from '@tauri-apps/api/core';
-import { FileDownloadProvider } from '@/components/chrome/FileDownloadProvider';
+import { FileDownloadProvider } from '@/app/providers/FileDownloadProvider';
 import { saveExport } from './saveExport';
-import '@/fonts';
-import '@/index.css';
+import '@/app/fonts';
+import '@/app/styles/index.css';
+import '@/app/styles/tour.scss';
 import 'driver.js/dist/driver.css';
 
 const localOnly: SyncConfiguration = { providers: [] };

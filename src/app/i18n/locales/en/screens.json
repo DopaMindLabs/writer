@@ -1,0 +1,1296 @@
+{
+  "editor": {
+    "crdtErrorTitle": "Couldn't open this document",
+    "crdtErrorBody": "Something went wrong preparing this document for editing. Your saved work is safe.",
+    "crdtErrorRetry": "Try again"
+  },
+  "home": {
+    "subtitle": "Free writing multiverse",
+    "titleMain": "LIpsum",
+    "titleAccent": "Writer",
+    "emptyTagline": "Your first space is a blank one. Pick a template to get started, or start from nothing.",
+    "tagline": "A clutter-free space for long-form writing — fiction, research, essays, journals.",
+    "continueWriting": "Continue writing",
+    "startNewSpace": "Start a new space",
+    "deviceSync": "Device sync",
+    "releaseTitle": "Next release: {{date}}",
+    "releaseBody": "Before the release, make sure a local sync folder or backup is set up — data stored only in this browser may be lost.",
+    "releaseCountdown_one": "{{count}} day remaining",
+    "releaseCountdown_other": "{{count}} days remaining",
+    "syncOffChip": "Sync/backups not enabled · data can be lost",
+    "syncOnChip": "Folder sync on",
+    "syncOnTitle": "Folder sync enabled",
+    "syncOnBody": "Your work syncs to the “{{folder}}” folder on this device.",
+    "warningTitle": "Pre-release build",
+    "warningBody": "No data sync. Everything lives in your browser and clearing its cache loses your work. You can enable sync to a local folder in Universal settings → Local Sync.",
+    "versionLine": "Version {{version}}"
+  },
+  "about": {
+    "back": "Back",
+    "title": "About",
+    "greeting": "Hi,",
+    "paragraph1": "This is for the writer who keeps starting over.  The one who opens a new document, types three sentences (or none), then spends 40mins  adjusting the font. The one whose best ideas arrive at 2am and get distracted. The one with fourteen tabs, six notebooks, and a draft that hasn't moved in a month.",
+    "paragraph2Before": "I know, because that's me ",
+    "paragraph2After": ". I have ADHD, Autism, probably other -isms hasn't been diagnosed yet. I need something that understands my chaotic but wonderful brain. Somewhere to dump everything before it disappears (or start writing). The fragments, the half-thoughts, the 3am connections. All of it, in one place.",
+    "paragraph3": "So I built this space for us. I hope it gives your dopamine rush just as much it give me to build this.",
+    "paragraph4Before": "One more thing... I believe in tech for good & I hate advertsing. So, this will always be advert free and FREE for non-commercial use. You can fork it modify it as you like under ",
+    "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
+    "statusLabel": "Status",
+    "statusValueStrong": "{{version}}",
+    "statusValueRest": " — your work is saved in IndexedDB in your local browser. Device pairing syncs it directly between your devices, and encrypted cloud sync is in beta. Clearing your browser data loses anything not synced elsewhere.",
+    "feedbackBefore": "I am still building this and I have alot ideas ",
+    "feedbackAfter": ". I'd love to hear what works, what doesn't, and what you wish existed. Feedback is welcome.",
+    "sourceLabel": "Source"
+  },
+  "settings": {
+    "back": "Back",
+    "windowTitle": "lotem · settings",
+    "breadcrumb": "Universal settings",
+    "shellSubtitle": "Universal settings",
+    "comingSoonBadge": "Coming soon",
+    "helpAria": "What is this?",
+    "groups": {
+      "preferences": "Preferences",
+      "writing": "Writing",
+      "data": "Data",
+      "profile": "Account"
+    },
+    "tabs": {
+      "general": "General",
+      "appearance": "Appearance",
+      "editor": "Editor",
+      "docInspector": "Doc inspector",
+      "accessibility": "Accessibility",
+      "typography": "Typography",
+      "shortcuts": "Keyboard",
+      "templates": "Templates",
+      "palettes": "Highlight palettes",
+      "citations": "Citation style",
+      "annotation": "Annotations",
+      "backups": "Backups",
+      "sync": "Folder sync",
+      "deviceSync": "Device sync",
+      "export": "Export / import",
+      "data": "Your data",
+      "profile": "Profile",
+      "about": "About",
+      "language": "Language",
+      "cloudSync": "Cloud sync"
+    },
+    "language": {
+      "title": "Language",
+      "subtitle": "Choose the language for the interface and Help Center articles. Missing translations fall back to English.",
+      "label": "Interface language",
+      "hint": "Changes apply instantly and are saved in this browser.",
+      "machineTranslationNotice": "Translations other than English are produced automatically. Apologies for any errors — please send feedback so we can correct them.",
+      "feedbackLinkLabel": "send feedback"
+    },
+    "editor": {
+      "title": "Editor",
+      "subtitle": "Toolbar and writing affordances. Markdown shortcuts (#, >, -, **) keep working regardless of these settings.",
+      "floatingToolbarLabel": "Floating toolbar",
+      "floatingToolbarHint": "Appears on highlight or right-click in write mode.",
+      "floatingToolbarOff": "Off",
+      "floatingToolbarOn": "On",
+      "rightClickLabel": "Right-click menu",
+      "rightClickHint": "Switch between the floating toolbar and the browser's native context menu.",
+      "rightClickTooltip": "Use the native context menu on right-click instead of the floating toolbar. The toolbar will still appear on highlight-select.",
+      "inlineTogglesLabel": "Inline toggles",
+      "inlineTogglesHint": "Bold and italic buttons inside the floating toolbar.",
+      "inlineTogglesTooltip": "Hide the B and I buttons from the floating toolbar. Markdown shortcuts (**, _) keep working.",
+      "listDepthLabel": "List nesting depth",
+      "listDepthHint": "How deep bullet and numbered lists can nest.",
+      "listDepthTooltip": "Raise or lower the cap on list nesting. Currently fixed at 2 levels.",
+      "templateDefaultsLabel": "Per-template defaults",
+      "templateDefaultsHint": "Different formatting subsets per template.",
+      "templateDefaultsTooltip": "Let each template (fiction, journal, technical…) choose its own formatting subset."
+    },
+    "docInspector": {
+      "title": "Doc inspector",
+      "subtitle": "Choose which fields appear in the document inspector. Each can be turned off universally and overridden per space.",
+      "statusLabel": "Status",
+      "statusHint": "Show the document status and lock completed documents from editing.",
+      "wordLimitLabel": "Word limit",
+      "wordLimitHint": "Show a word-count limit you can set per document.",
+      "charLimitLabel": "Character limit",
+      "charLimitHint": "Show a character-count limit you can set per document.",
+      "dueDateLabel": "Due date",
+      "dueDateHint": "Show a deadline you can set per document.",
+      "highlightLabel": "Highlight over-limit text",
+      "highlightHint": "Mark any text beyond the limit in the editor.",
+      "statusStagesLabel": "Status stages",
+      "statusStagesHint": "Choose which stages appear in the status picker.",
+      "on": "On",
+      "off": "Off",
+      "inherit": "Default ({{state}})",
+      "inheritTooltip": "Inherited from universal settings",
+      "stateOn": "On",
+      "stateOff": "Off"
+    },
+    "accessibility": {
+      "title": "Accessibility",
+      "subtitle": "Tune the interface for comfort and assistive technology. Every option starts at the current experience — nothing changes until you choose it.",
+      "theme": {
+        "label": "Theme & contrast",
+        "hint": "High-contrast themes meet the WCAG AAA contrast standard.",
+        "light": "Light",
+        "dark": "Dark",
+        "hcLight": "High contrast (light)",
+        "hcDark": "High contrast (dark)"
+      },
+      "motion": {
+        "label": "Motion",
+        "hint": "Reduce or disable interface animations.",
+        "auto": "Match system",
+        "reduced": "Reduced",
+        "full": "Full"
+      },
+      "textSize": {
+        "label": "Text size",
+        "hint": "Scale the reading and writing surface.",
+        "sm": "Small",
+        "base": "Default",
+        "lg": "Large",
+        "xl": "Extra large"
+      },
+      "lineSpacing": {
+        "label": "Line spacing",
+        "hint": "Add breathing room between lines of prose.",
+        "normal": "Normal",
+        "relaxed": "Relaxed",
+        "loose": "Loose"
+      },
+      "linkUnderline": {
+        "label": "Always underline links",
+        "hint": "Show underlines so links don't rely on colour alone."
+      },
+      "focus": {
+        "label": "Enhanced focus indicator",
+        "hint": "Use a thicker, higher-contrast outline on focus."
+      },
+      "reset": {
+        "label": "Reset to defaults",
+        "hint": "Restore motion, text size, line spacing, links, and focus to their defaults. Your theme is unchanged.",
+        "action": "Reset"
+      }
+    },
+    "general": {
+      "title": "General",
+      "subtitle": "How LIpsum Writer shows up by default. None of this is destructive.",
+      "comingSoonBody": "Compact density, reduce motion, keyboard hint visibility, and what view opens at startup.",
+      "compactDensityLabel": "Compact density",
+      "compactDensityHint": "Tighter rows in lists, tighter padding everywhere.",
+      "reduceMotionLabel": "Reduce motion",
+      "reduceMotionHint": "Skip animated transitions between views.",
+      "keyboardHintsLabel": "Show keyboard hints",
+      "keyboardHintsHint": "Display {{modifier}}-key shortcuts in tooltips and the corner of buttons.",
+      "startupLabel": "Open at startup",
+      "startupHint": "What you see when you launch the app.",
+      "startupOptions": {
+        "lastView": "Last view",
+        "home": "Home",
+        "brainSpace": "Brain space"
+      }
+    },
+    "appearance": {
+      "title": "Appearance",
+      "subtitle": "Colour, type, density. The mood you want this thing to set.",
+      "comingSoonBody": "Curated theme palettes, accent colour, and density. Today's theme switch lives in the world rail's quick settings.",
+      "themeLabel": "Theme",
+      "themeHint": "Three curated palettes. They tune everything — block colours, hairlines, even the grain.",
+      "themes": {
+        "linen": "Linen",
+        "linenSub": "Default",
+        "studio": "Studio",
+        "studioSub": "Neutral",
+        "midnight": "Midnight",
+        "midnightSub": "Dark"
+      },
+      "accentLabel": "Accent",
+      "accentHint": "Used for hover, focus, active editing ring.",
+      "densityLabel": "Density",
+      "densityOptions": {
+        "cozy": "Cozy",
+        "default": "Default",
+        "compact": "Compact"
+      }
+    },
+    "templates": {
+      "title": "Templates",
+      "subtitle": "Reusable scaffolds for new spaces and docs.",
+      "comingSoonBody": "Author your own templates with sections, default doc names, and prose stubs.",
+      "items": {
+        "fiction": "Fiction",
+        "fictionSub": "Manuscript · World · Workshop",
+        "research": "Research",
+        "researchSub": "Sources · Notes · Drafts",
+        "journal": "Journal",
+        "journalSub": "Daily · Weekly · Reflections",
+        "essay": "Essay",
+        "essaySub": "Outline · Drafts · Final"
+      }
+    },
+    "palettes": {
+      "title": "Highlight palettes",
+      "subtitle": "Five-slot palettes per space — name and tune each colour.",
+      "comingSoonBody": "Edit, save, and switch named highlight palettes (Evidence, To revise, Reference…) across spaces.",
+      "items": {
+        "evidence": "Evidence",
+        "revise": "To revise",
+        "reference": "Reference",
+        "quote": "Quote",
+        "loose": "Loose end"
+      },
+      "rename": "Rename",
+      "tune": "Tune"
+    },
+    "citations": {
+      "title": "Citation style",
+      "subtitle": "Default citation style across spaces.",
+      "comingSoonBody": "Pick a universal style (Chicago, APA, MLA…) with per-space overrides.",
+      "styleLabel": "Default style",
+      "styleHint": "Used when inserting a new citation. Per-space overrides land later.",
+      "options": {
+        "chicago": "Chicago",
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE"
+      }
+    },
+    "annotation": {
+      "title": "Annotations",
+      "subtitle": "Margin notes and inline annotations.",
+      "comingSoonBody": "Annotation kinds, visibility defaults, and export behaviour.",
+      "showMarginLabel": "Show margin notes",
+      "showMarginHint": "Annotations float in the right gutter when there's room.",
+      "showInlineLabel": "Show inline highlights",
+      "showInlineHint": "Annotation colour bleeds onto the underlying prose.",
+      "exportLabel": "Include in exports",
+      "exportHint": "Annotations are written out alongside the document body."
+    },
+    "export": {
+      "title": "Export / import",
+      "subtitle": "Move data in and out of LIpsum Writer.",
+      "comingSoonBody": "Bulk export to .zip, import from another LIpsum bundle or Markdown directory.",
+      "formatLabel": "Export format",
+      "formatHint": "Per-doc and per-space exports use the same default.",
+      "formats": {
+        "markdown": "Markdown",
+        "html": "HTML",
+        "pdf": "PDF",
+        "docx": ".docx",
+        "latex": "LaTeX"
+      },
+      "importLabel": "Import from",
+      "importHint": "Bring in another LIpsum bundle or a directory of Markdown files.",
+      "importOptions": {
+        "bundle": "LIpsum bundle (.zip)",
+        "markdown": "Markdown folder",
+        "obsidian": "Obsidian vault"
+      },
+      "importSpaceLabel": "Import a space",
+      "importSpaceHint": "Bring a space into this browser from a Writer archive (.zip) — a snapshot download or a folder-sync export from another device.",
+      "importChooseFile": "Choose archive…",
+      "importing": "Importing…",
+      "importFailed": "Import failed: {{message}}",
+      "comingSoonLabel": "More formats",
+      "comingSoonHint": "Bulk export and import from Markdown folders or Obsidian vaults.",
+      "comingSoonTooltip": "Planned — not available yet.",
+      "storageLabel": "Storage protection",
+      "storageHint": "Whether the browser has agreed to keep this app's data safe from automatic storage clean-up. Requested automatically; installing the app makes browsers far more likely to grant it.",
+      "storagePersistent": "Protected",
+      "storageBestEffort": "Best effort",
+      "storageUnsupported": "Not supported in this browser"
+    },
+    "data": {
+      "title": "Your data",
+      "subtitle": "Where your work lives and how much room it takes.",
+      "comingSoonBody": "IndexedDB usage, storage estimate, and a one-click full wipe.",
+      "storageLabel": "Storage used",
+      "storageValue": "≈ 12.4 MB · 4 spaces, 38 docs",
+      "engineLabel": "Storage engine",
+      "engineValue": "IndexedDB (local browser)",
+      "wipeLabel": "Wipe everything",
+      "wipeHint": "Removes every space, doc, and snapshot from this browser. There is no undo.",
+      "wipeButton": "Wipe local data…"
+    },
+    "about": {
+      "title": "About",
+      "subtitle": "Build information and links.",
+      "versionLabel": "Version",
+      "versionValue": "{{version}}",
+      "commitLabel": "Commit",
+      "builtLabel": "Built",
+      "licenseLabel": "License",
+      "licenseValue": "PolyForm Noncommercial 1.0.0",
+      "linksLabel": "Links",
+      "links": {
+        "source": "Source",
+        "changelog": "Changelog",
+        "feedback": "Send feedback"
+      }
+    },
+    "typography": {
+      "title": "Typography",
+      "subtitle": "Defaults for the editor body across all documents. Individual documents can override these from the document inspector.",
+      "comingSoonBody": "Pick the prose font, UI font, default reading size, line height, and measure for new worlds.",
+      "proseFontLabel": "Prose font",
+      "uiFontLabel": "UI font",
+      "proseSizeLabel": "Prose size",
+      "proseSizeHint": "Default for new worlds.",
+      "lineHeightLabel": "Line height",
+      "measureLabel": "Measure",
+      "measureHint": "Maximum line width.",
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Editor typeface",
+      "editorFontHint": "The font used for the editor body. Headings and the rest of the interface are unaffected.",
+      "editorFontOptions": {
+        "serif": "Serif",
+        "sans": "Sans",
+        "mono": "Monospace"
+      },
+      "editorSizeLabel": "Editor body size",
+      "editorSizeHint": "Size of the editor body text. Affects the editor only.",
+      "editorSizeOptions": {
+        "sm": "Small",
+        "base": "Default",
+        "lg": "Large",
+        "xl": "Extra large"
+      },
+      "previewLabel": "Preview",
+      "previewBody": "The quick brown fox jumps over the lazy dog. Cwm fjord-bank glyphs vext quiz. Pack my box with five dozen liquor jugs.",
+      "perDocLabel": "Editor typography",
+      "perDocHint": "Override the universal default for this document.",
+      "perDocFontLabel": "Typeface",
+      "perDocSizeLabel": "Body size",
+      "perDocUseDefault": "Use default",
+      "perDocInheritedSuffix": "(default)",
+      "followA11yLabel": "Follow Accessibility text size",
+      "followA11yHint": "When on, the editor body also scales with the Accessibility tab's Text size preference. Turn this off to make the editor body size independent of accessibility scaling."
+    },
+    "shortcuts": {
+      "title": "Shortcuts",
+      "subtitle": "Keyboard bindings for navigation, formatting, and modes.",
+      "comingSoonBody": "Rebindable shortcuts for write/read/split, focus mode, and the formatting toolbar.",
+      "navHeader": "Navigation",
+      "formatHeader": "Formatting",
+      "modeHeader": "Modes",
+      "items": {
+        "openSettings": "Open settings",
+        "quickSettings": "Quick settings",
+        "findInDoc": "Find in doc",
+        "toggleFocus": "Toggle focus",
+        "toggleInspector": "Toggle inspector",
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "heading1": "Heading 1",
+        "heading2": "Heading 2",
+        "write": "Write mode",
+        "read": "Read mode",
+        "split": "Split mode"
+      }
+    },
+    "backups": {
+      "title": "Backups",
+      "subtitle": "Export, restore, and snapshot your local data.",
+      "comingSoonBody": "Scheduled local snapshots, manual export to .zip, and restore from a previous backup.",
+      "intervalLabel": "Auto-snapshot interval",
+      "intervalOptions": {
+        "5min": "5 min",
+        "10min": "10 min",
+        "30min": "30 min",
+        "off": "Off"
+      },
+      "keepLabel": "Keep",
+      "keepHint": "Older snapshots roll off automatically.",
+      "keepOptions": {
+        "last50": "Last 50",
+        "days7": "7 days",
+        "days30": "30 days"
+      },
+      "latestLabel": "Latest",
+      "latestValue": "12 min ago · 1,190 words"
+    },
+    "sync": {
+      "title": "Local Sync",
+      "subtitle": "Push your spaces to a folder you choose. Point it at a Google Drive, Dropbox, or iCloud folder to sync across devices.",
+      "unsupportedTitle": "Not available in this browser",
+      "unsupportedBody": "Folder sync needs the File System Access API, available in Chrome, Edge, and other Chromium browsers on desktop. Switch to a supported browser to use it.",
+      "folderLabel": "Synced folder",
+      "folderHint": "Each sync writes a Markdown .zip per space here, keeping the last 5 plus a latest.zip. Sync is separate from Backups.",
+      "noFolder": "No folder connected",
+      "chooseFolder": "Choose folder…",
+      "changeFolder": "Change…",
+      "disconnect": "Disconnect",
+      "intervalLabel": "Auto-sync",
+      "intervalHint": "How often spaces sync automatically while the app is open and the folder is connected. Each space can override this default.",
+      "intervalOff": "Off",
+      "intervalMinutes": "{{count}} min",
+      "intervalDefault": "Default ({{label}})",
+      "syncLabel": "Manual sync",
+      "pushOnlyHint": "Push-only for now — this writes your local data to the folder. Pulling changes back lands later.",
+      "syncNow": "Sync now",
+      "syncNowAll": "Sync all spaces",
+      "reconnectHint": "Sync is paused — the browser needs folder permission again for this session. Reconnect to resume manual and auto-sync.",
+      "reconnectButton": "Reconnect",
+      "reconnecting": "Reconnecting…",
+      "syncing": "Syncing…",
+      "syncFailed": "Sync failed: {{message}}",
+      "lastSynced": "Last synced {{when}}",
+      "neverSynced": "Never synced",
+      "justNow": "just now",
+      "resultsTitle": "Last run",
+      "spaceOk": "Synced",
+      "spaceFailed": "Failed",
+      "historyTitle": "Recent syncs",
+      "historyEmpty": "No syncs yet.",
+      "columns": {
+        "when": "When",
+        "space": "Space",
+        "kind": "Kind",
+        "size": "Size",
+        "status": "Status"
+      },
+      "kind": {
+        "auto": "Auto",
+        "manual": "Manual"
+      },
+      "status": {
+        "ok": "OK",
+        "error": "Error"
+      }
+    },
+    "space": {
+      "breadcrumb": "Space · Settings",
+      "shellSubtitle": "Space settings",
+      "loading": "Loading space…",
+      "groups": {
+        "thisSpace": "This space",
+        "sharingMembers": "Sharing & members",
+        "data": "Data",
+        "dangerZone": "Danger"
+      },
+      "tabs": {
+        "general": "General",
+        "docInspector": "Doc inspector",
+        "template": "Template",
+        "palette": "Highlight palette",
+        "sharing": "Sharing",
+        "members": "Members",
+        "backups": "Backups",
+        "sync": "Sync",
+        "export": "Export",
+        "danger": "Danger zone"
+      },
+      "docInspector": {
+        "title": "Doc inspector",
+        "subtitle": "Override the universal inspector settings for this space."
+      },
+      "palette": {
+        "title": "Highlight palette",
+        "subtitle": "Five named, tunable highlight colours for this space.",
+        "comingSoonBody": "Rename, retint, and reorder this space's highlight slots.",
+        "items": {
+          "evidence": "Evidence",
+          "revise": "To revise",
+          "reference": "Reference",
+          "quote": "Quote",
+          "loose": "Loose end"
+        },
+        "rename": "Rename",
+        "tune": "Tune"
+      },
+      "export": {
+        "title": "Export",
+        "subtitle": "Move this space's content into another tool.",
+        "comingSoonBody": "Export to Markdown .zip (today via Backups), LaTeX, HTML, or PDF — all in one place.",
+        "formatLabel": "Format",
+        "formatHint": "Markdown ships first; the rest follow.",
+        "formats": {
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF",
+          "latex": "LaTeX"
+        },
+        "lastLabel": "Last export",
+        "lastValue": "Never"
+      },
+      "general": {
+        "title": "General",
+        "subtitle": "Identifying details for this space. Changes apply immediately and sync across views.",
+        "nameLabel": "Space name",
+        "nameHint": "Shown in the sidebar header and the space rail tooltip.",
+        "tagLabel": "Tag",
+        "tagHint": "A short code (2–4 characters) shown on the space rail tile."
+      },
+      "sharing": {
+        "title": "Sharing",
+        "subtitle": "Control how this space is shared.",
+        "comingSoonBody": "Per-space visibility and shared links. Lands when cloud sync ships.",
+        "visibilityLabel": "Visibility",
+        "visibilityOptions": {
+          "private": "Private",
+          "link": "Anyone with link",
+          "members": "Members only"
+        },
+        "linkLabel": "Shareable link",
+        "linkHint": "Read-only by default. Editing privileges follow Members.",
+        "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
+        "copy": "Copy"
+      },
+      "template": {
+        "title": "Template",
+        "subtitle": "The structural template this space was created with.",
+        "comingSoonBody": "Changing a space's template after creation isn't supported yet. Lands once we can migrate sections and docs safely.",
+        "currentLabel": "Current template",
+        "currentValue": "Fiction",
+        "currentSub": "Manuscript · World · Workshop",
+        "changeLabel": "Change template",
+        "changeHint": "Reflows existing sections and docs to the new template.",
+        "changeButton": "Change template…"
+      },
+      "members": {
+        "title": "Members",
+        "subtitle": "Co-writers and reviewers with access to this space.",
+        "comingSoonBody": "Invite collaborators, manage roles, and review changes. Lands with cloud sync.",
+        "inviteLabel": "Invite by email",
+        "inviteHint": "We'll send them a link to join this space.",
+        "invitePlaceholder": "name@example.com",
+        "inviteButton": "Send invite",
+        "membersLabel": "Members",
+        "roles": {
+          "owner": "Owner",
+          "editor": "Editor",
+          "viewer": "Viewer"
+        },
+        "you": "You"
+      },
+      "backups": {
+        "title": "Backups",
+        "subtitle": "Snapshot this space as a .zip you can download, keep, and restore from.",
+        "retentionHint": "Keeping the {{count}} most recent snapshots — older ones are removed automatically.",
+        "snapshotNow": "+ Snapshot now",
+        "snapshotting": "Snapshotting…",
+        "snapshotFailed": "Snapshot failed: {{message}}",
+        "historyTitle": "History",
+        "empty": "No snapshots yet — create one with + snapshot now.",
+        "columns": {
+          "when": "When",
+          "kind": "Kind",
+          "size": "Size",
+          "actions": ""
+        },
+        "kind": {
+          "manual": "Manual",
+          "auto": "Auto",
+          "snapshot": "Snapshot"
+        },
+        "download": "↓ Download",
+        "delete": "Delete",
+        "deleteConfirm": "Delete this snapshot? This cannot be undone.",
+        "deleted": "Snapshot deleted.",
+        "justNow": "Just now",
+        "restore": "↺ Restore",
+        "restoreUnavailable": "This snapshot predates restore support — it can only be downloaded.",
+        "restoreDialogTitle": "Restore this snapshot?",
+        "restoreDialogBody": "The current content of this space will be replaced with the snapshot. A snapshot of the current state is saved first, so you can undo this restore.",
+        "restoreConfirm": "Restore",
+        "restoreCancel": "Cancel",
+        "restoring": "Restoring…",
+        "restored": "Snapshot restored.",
+        "restoreFailed": "Restore failed: {{message}}",
+        "fileRestoreTitle": "Restoring from a downloaded .zip?",
+        "fileRestoreBody": "Import it via Universal settings → Export / import — it comes back as a new space, leaving this one untouched."
+      },
+      "sync": {
+        "title": "Sync",
+        "subtitle": "Push this space to the connected folder, manually or on a schedule. Sync is separate from Backups.",
+        "folderHint": "Connect a folder in Universal settings → Local Sync. The same folder is used for every space.",
+        "intervalHint": "How often this space syncs automatically. Choose Default to follow the universal auto-sync setting.",
+        "syncNow": "Sync this space"
+      },
+      "danger": {
+        "title": "Danger zone",
+        "subtitle": "Irreversible actions. Read carefully before continuing.",
+        "deleteCardTitle": "Delete this space",
+        "deleteCardBody": "Permanently removes this space along with every document, section, brain-space note, annotation, citation, and connection. This cannot be undone.",
+        "deleteButton": "Delete this space",
+        "dialogTitle": "Delete \"{{name}}\"?",
+        "dialogBody": "This permanently removes the space and all its contents. This cannot be undone.",
+        "typeToConfirm": "Type {{name}} to confirm",
+        "cancel": "Cancel",
+        "confirm": "Delete space"
+      }
+    },
+    "pairing": {
+      "title": "Pair another device",
+      "subtitle": "One device shows a code; the other scans it. Start on either.",
+      "qrLabel": {
+        "offer": "Pairing code from this device",
+        "answer": "Reply code from this device"
+      },
+      "payloadLabel": "Or copy this text to the other device",
+      "tooLarge": "This pairing code is too large to display. Cancel and try again.",
+      "symbolPosition": "Symbol {{index}} of {{total}}",
+      "previousSymbol": "Previous",
+      "nextSymbol": "Next",
+      "creating": "Preparing this device's code…",
+      "failed": "This device could not prepare a pairing code. Close this and try again.",
+      "expired": "That code has expired. Close this on both devices and start again — a fresh code only takes a moment.",
+      "keyConfirmationFailed": "Pairing stopped because the devices could not confirm the same encryption key. Each device has kept its writing. Check the connection and try again. Back up both devices before changing encryption settings.",
+      "keyMismatch": "This device could not verify the other one: it is a device you have paired with before, but it proved a different identity. Do not pair it again — remove it from the device list, and if you did not expect this, be careful about what network you are on.",
+      "openLabel": "Pair another device",
+      "openHint": "Show a code your other device can scan, so the two can sync directly.",
+      "retention": {
+        "label": "Keep sync history for",
+        "hint": "Devices away longer than this rebuild from current content instead of replaying history.",
+        "days": "{{count}} days",
+        "oneYear": "1 year"
+      },
+      "scan": {
+        "title": "Read the code from your other device",
+        "cameraLabel": "Point your camera at the code",
+        "cameraStartLabel": "Use the camera",
+        "cameraStopLabel": "Stop the camera",
+        "cameraScanningLabel": "Looking for a code…",
+        "cameraDeniedLabel": "Camera access was declined. You can still upload a photo or paste the code below.",
+        "cameraUnavailableLabel": "No camera is available on this device. You can still upload a photo or paste the code below.",
+        "fileLabel": "Upload a photo of the code",
+        "pasteLabel": "Or paste the code text",
+        "submitLabel": "Use this code",
+        "unreadableLabel": "No pairing code could be read from that image.",
+        "unrecognised": "That does not look like a pairing code from this device's partner.",
+        "wrongSession": "That code belongs to a different pairing attempt. Start again to use it.",
+        "progress_one": "Read {{received}} of {{total}} symbols. Still to scan: symbol {{missing}}.",
+        "progress_other": "Read {{received}} of {{total}} symbols. Still to scan: symbols {{missing}}.",
+        "complete": "All symbols read."
+      },
+      "authenticating": "Checking the code from your other device…",
+      "confirm": {
+        "title": "Check the codes match",
+        "body": "Both devices should show the same six digits. Only continue if they do.",
+        "codeLabel": "Verification code",
+        "action": "The codes match",
+        "mismatch": "If they differ, close this and start again."
+      },
+      "complete": {
+        "title": "Devices paired",
+        "body": "This device and your other device now trust each other."
+      },
+      "startStep": {
+        "body": "One device shows a code and the other scans it. Choose what this device does first.",
+        "showAction": "Show a code to start pairing",
+        "scanAction": "Scan the code on your other device"
+      },
+      "offerStep": {
+        "body": "On your other device, open Pair another device, then scan this code.",
+        "scanAction": "It's been scanned — scan the reply",
+        "showAction": "Show my code again",
+        "ownCode": "That is this device's own code. Scan the one showing on your other device."
+      },
+      "replyStep": {
+        "body": "Nearly there. Scan this reply with the device you started on.",
+        "revealAction": "Reveal the code for your other device",
+        "done": "They have scanned it",
+        "showAction": "Show the code again"
+      }
+    },
+    "devices": {
+      "title": "Device sync",
+      "subtitle": "Keep your writing the same across your devices. Devices connect directly to each other — nothing passes through a server.",
+      "list": {
+        "empty": "No other devices yet. Pair one to keep your writing the same on both.",
+        "thisDevice": "This device",
+        "removed": "Removed",
+        "added": "Paired {{date}}",
+        "lastConnected": "Last connected {{when}}",
+        "neverConnected": "Not connected since pairing",
+        "remove": "Remove",
+      "linkConnected": "Connected",
+      "linkConnecting": "Connecting",
+      "linkDropped": "Disconnected",
+      "linkIdle": "Not connected",
+      "reconnect": "Reconnect",
+      "reconnectLabel": "Reconnect {{name}}",
+      "reconnectUnnamed": "Reconnect this paired device",
+        "removalLimitation": "Removing a device disconnects it straight away and stops it connecting again, but it cannot reach back and erase the writing already on it. Treat a lost device as still holding whatever it had. Removal is not final: pairing the device afresh — with both of you confirming the digits again — restores sync."
+      }
+    },
+    "profile": {
+      "title": "Profile",
+      "subtitle": "How you appear when collaborating. Stored only on this device.",
+      "nameLabel": "Display name",
+      "nameHint": "Shown beside your cursor when you collaborate. Optional.",
+      "namePlaceholder": "Anonymous",
+      "hueLabel": "Presence colour",
+      "hueHint": "The colour that marks your cursor and selection to others.",
+      "hues": {
+        "presence-1": "Terracotta",
+        "presence-2": "Slate blue",
+        "presence-3": "Moss",
+        "presence-4": "Plum",
+        "presence-5": "Ochre"
+      },
+      "privacyNotice": "Your profile never leaves this device. It labels your writing and your cursor when you work in more than one tab."
+    },
+    "cloud": {
+      "title": "Cloud sync (beta)",
+      "subtitle": "Sync this space across your devices. Your writing is encrypted on this device before it's uploaded — we can never read it.",
+      "signIn": "Sign in",
+      "signOut": "Sign out",
+      "signInHint": "Set up your passphrase first — sync can't start until your writing can be encrypted.",
+      "signInBlocked": "There's unencrypted writing on this device. Set up your passphrase first so it's encrypted before it syncs.",
+      "signInFailed": "Couldn't sign in. Please try again.",
+      "ack": {
+        "title": "Before you sign in",
+        "description": "Cloud sync here demonstrates sync functionality only.",
+        "noServer": "This app has no server of its own — it is a local-first, client-side app and your writing lives on this device. Sync is provided for evaluation through Dexie Cloud.",
+        "evaluation": "Signing in automatically creates an evaluation account if you don't already have one. Evaluation accounts are valid for 3 days only — after that, the account and any synced data may be lost.",
+        "confirmLabel": "I understand this is a temporary evaluation account and synced data may be lost after 3 days",
+        "backupLabel": "I have enabled local device sync and/or backup (optional)",
+        "continue": "Continue",
+        "cancel": "Cancel"
+      },
+      "keyless": {
+        "checkingTitle": "Fetching your account…",
+        "checkingBody": "Checking whether your account already has an encryption key. This only takes a moment.",
+        "fetchFailedTitle": "We couldn't fetch your account",
+        "fetchFailedBody": "We couldn't reach the sync service to check your account. Your writing on this device is safe.",
+        "fetchRetry": "Try again",
+        "offlineTitle": "You're offline",
+        "offlineBody": "We'll finish fetching your account as soon as you're back online.",
+        "lockedTitle": "Your writing is locked on this device",
+        "lockedBody": "This account already has an encryption key. Enter the passphrase you created on another device to unlock it here.",
+        "lockedAction": "Unlock now",
+        "noKeyTitle": "This account has no encryption key yet",
+        "noKeyBody": "Set up a passphrase to encrypt your writing before it syncs. You'll use it to unlock your other devices.",
+        "noKeyAction": "Set up encryption"
+      },
+      "forgetDevice": "Forget encryption on this device",
+      "forgetDeviceHint": "Removes the key from this browser. Your synced data and other devices are unaffected.",
+      "setUp": "Set up encryption",
+      "unlock": "Unlock on this device",
+      "email": {
+        "label": "Email",
+        "placeholder": "you@example.com",
+        "submit": "Continue",
+        "cancel": "Cancel"
+      },
+      "otp": {
+        "label": "One-time code",
+        "submit": "Verify",
+        "cancel": "Cancel"
+      },
+      "passphrase": {
+        "title": "Create your passphrase",
+        "description": "Your passphrase encrypts your writing before it's uploaded. Choose something long you'll remember — at least 12 characters.",
+        "label": "Passphrase",
+        "confirmLabel": "Confirm passphrase",
+        "placeholder": "At least 12 characters",
+        "tooShort": "Use at least 12 characters.",
+        "mismatch": "The passphrases don't match.",
+        "strength": "Strength",
+        "hintWeak": "Weak",
+        "hintFair": "Fair",
+        "hintStrong": "Strong",
+        "submit": "Create",
+        "cancel": "Cancel"
+      },
+      "unlockDialog": {
+        "title": "Unlock this device",
+        "description": "Enter your passphrase to decrypt your writing on this device.",
+        "label": "Passphrase",
+        "submit": "Unlock",
+        "cancel": "Cancel",
+        "wrong": "That passphrase doesn't match. Try again, or use your recovery code.",
+        "useRecovery": "Use a recovery code instead",
+        "recoveryLabel": "Recovery code",
+        "recoverySubmit": "Recover",
+        "recoveryWrong": "That recovery code doesn't match this account.",
+        "noEscrow": "There's no key to unlock on this device yet. Sign in first — your encrypted key arrives with your account's data.",
+        "failed": "Something went wrong while unlocking. Please try again."
+      },
+      "recovery": {
+        "title": "Save your recovery code",
+        "description": "This is the only way back into your encrypted writing if every device forgets the passphrase. Store it somewhere safe — we can't show it again.",
+        "passphraseNote": "Remembering your passphrase on this device is convenient and protects the copy stored on our servers — but it won't help if this device is lost or stolen.",
+        "codeNote": "The recovery code is the only way back if every device forgets the passphrase. Lose both the passphrase and this code and your writing can't be recovered.",
+        "confirmStored": "I've stored my recovery code somewhere safe",
+        "done": "Done"
+      },
+      "status": {
+        "label": "Sync",
+        "initial": "Starting up",
+        "notInSync": "Waiting to sync",
+        "pushing": "Uploading changes",
+        "pulling": "Downloading changes",
+        "inSync": "Up to date",
+        "offline": "Offline",
+        "error": "Sync problem"
+      },
+      "reconcile": {
+        "failedTitle": "Sync couldn't finish",
+        "failedBody": "Some changes from your other devices haven't been applied yet. Your writing is safe — nothing has been lost.",
+        "retry": "Try again"
+      },
+      "disclosure": {
+        "title": "What the server can and cannot see",
+        "hiddenTitle": "What it never sees",
+        "visibleTitle": "What it does see",
+        "encrypted": "Your writing. Document and note bodies, titles, annotations and citation details are encrypted on this device before they are uploaded, so the server only ever stores ciphertext.",
+        "ids": "Record identifiers and how they relate to each other",
+        "timestamps": "When records were created and changed",
+        "kinds": "Note kinds, and citation keys and years",
+        "email": "The email address you sign in with",
+        "network": "Sync timing and your IP address"
+      },
+      "conflict": {
+        "bannerTitle": "These notes were locked on another device",
+        "bannerBody": "Enter the passphrase you created there to unlock them.",
+        "bannerAction": "Unlock now",
+        "unlockTitle": "Unlock your notes",
+        "unlockDescription": "Enter the passphrase you created on your other device. You'll use that one from now on.",
+        "unlockLabel": "Passphrase",
+        "unlockSubmit": "Unlock",
+        "unlockWrong": "That passphrase doesn't match. Try again.",
+        "noPassphrase": "I don't have that passphrase",
+        "eraseTitle": "Erase the account's copy?",
+        "eraseBody": "When this device syncs, Writer will erase the account's encrypted notes and attachments. It keeps the writing you can open on this device.",
+        "eraseWarningTitle": "This can't be undone",
+        "eraseWarningBody": "You can't recover the erased copy from your account. Other devices may still have local copies and backups.",
+        "eraseFailed": "Writer couldn’t erase the account's copy. Check that you’re signed in to the right account and try again, or go back to unlock your notes.",
+        "eraseWord": "ERASE",
+        "eraseConfirmLabel": "Type {{word}} to confirm",
+        "eraseConfirm": "Erase the account's copy",
+        "eraseBack": "Back"
+      },
+      "deviceLimit": {
+        "title": "This account already has four devices",
+        "body": "Cloud sync is in beta and supports four devices for now. Free the slot of a device you no longer use, or sign out on one of them, then try again here.",
+        "betaNotice": "Cloud sync is in beta: four devices per account for now, with more to come. Keep local backups of important writing on at least one device."
+      },
+      "devices": {
+        "title": "Your devices",
+        "count": "{{used}} of {{limit}} devices in use",
+        "thisDevice": "This device",
+        "deviceLabel": "Device {{number}}",
+        "thisDeviceBadge": "This device",
+        "inactiveBadge": "Inactive",
+        "joined": "Joined {{date}}",
+        "lastSeen": "Last seen {{when}}",
+        "empty": "No devices yet. This one joins the list once your writing is encrypted.",
+        "signOut": "Sign out",
+        "signOutAria": "Sign out of this device",
+        "revoke": "Free slot",
+        "revokeAria": "Free slot for {{name}}",
+        "revokeTitle": "Free this device’s slot?",
+        "revokeBody": "The slot is free straight away, so another device can take it. That device is asked to sign out, but it keeps syncing until it does.",
+        "revokeConfirm": "Free slot",
+        "revokeCancel": "Cancel"
+      },
+      "revoked": {
+        "title": "This device’s slot on your account was freed",
+        "body": "It no longer holds a slot. Sign out to finish — your writing stays on this device."
+      },
+      "backupNudge": {
+        "title": "These notes are only on this device",
+        "body": "Sign in to back them up. Until you do, clearing this browser loses them."
+      },
+      "tabTitle": "Cloud sync",
+      "tabSubtitle": "Sign in to sync your writing between devices through the cloud, encrypted so the server cannot read it."
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Lost in the margins",
+    "body": "That page doesn't exist (yet).",
+    "goHome": "Go home"
+  },
+  "templates": {
+    "crumb": "01 — A kind of room",
+    "headingMain": "What kind of space",
+    "headingAccent": "are you starting?",
+    "chooseLegend": "Choose a template",
+    "stage": {
+      "pre-alpha": "Experimental",
+      "alpha": "Early",
+      "beta": "Beta"
+    },
+    "nameLabel": "Name",
+    "tagLabel": "Tag",
+    "syncLabel": "Cloud sync —",
+    "syncValue": "Off, local",
+    "syncTooltip": "Cloud sync is unavailable — this app is local-only for now.",
+    "creating": "Creating…",
+    "submitLabel": "Enter {{name}} →",
+    "newSpace": "New space",
+    "back": "Back",
+    "lock": {
+      "mismatchTitle": "Your account's encryption key has changed",
+      "mismatchBody": "This device holds a different key, so creating a space is paused. Resolve the key conflict in your account settings.",
+      "keylessTitle": "Your writing is locked on this device",
+      "keylessBody": "You're signed in without an encryption key, so creating a space is paused. Unlock or set up encryption in your account settings.",
+      "lockedTitle": "Your writing is locked",
+      "lockedBody": "The space couldn't be created because encryption is locked on this device. Sort this out in your account settings, then try again.",
+      "failedTitle": "Something went wrong",
+      "failedBody": "The space couldn't be created. Please try again.",
+      "action": "Open cloud sync settings"
+    }
+  },
+  "dump": {
+    "headerCount": "Brain space · {{count}} unsorted",
+    "title": "Brain space",
+    "mobileWarning": "Brain space works best on a larger screen.",
+    "mobileNote": "The canvas needs a mouse or trackpad.",
+    "openInWrite": "Open in Write →"
+  },
+  "notebook": {
+    "choosePhotos": "Choose photos",
+    "takePhoto": "Take photo",
+    "emptyTitle": "No pages yet",
+    "emptyBody": "Add a photo or choose several images to start this notebook.",
+    "processing": "Preparing notebook pages…",
+    "importError": "Could not add the selected photo",
+    "remainingPhotos_zero": "This notebook is full. Delete a page or choose another notebook.",
+    "remainingPhotos_one": "You can add 1 more photo to this notebook. Choose a single photo to try again.",
+    "remainingPhotos_other": "You can add up to {{count}} more photos to this notebook. Choose fewer photos to try again.",
+    "pageUnavailable": "This notebook page image is unavailable.",
+    "loading": "Loading notebook…",
+    "pageRail": "Notebook pages",
+    "pageLabel": "Page {{page}}",
+    "pagePosition": "Page {{current}} of {{total}}",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "pageActions": "Page actions",
+    "rotateClockwise": "Rotate clockwise",
+    "moveEarlier": "Move earlier",
+    "moveLater": "Move later",
+    "deletePage": "Delete page",
+    "deletePageTitle": "Delete page?",
+    "deletePageDescription": "The page and its stored image assets will be permanently deleted.",
+    "cancel": "Cancel",
+    "originalView": "Original",
+    "vectorView": "Vector",
+    "vectorPage": "Page {{page}} vector",
+    "vectorInvalid": "The stored vector page could not be validated. The original image is still available.",
+    "pageActionError": "Could not update this notebook page"
+  },
+  "brainSpace": {
+    "canvas": {
+      "pdfFailed": "Could not add this PDF to BrainSpace. Check that the file is in this space’s library and try again.",
+      "emptyTitle": "Start dumping",
+      "emptyHint": "Pick a card type below",
+      "pendingHint": "Shift-click another note to connect · esc to cancel"
+    },
+    "note": {
+      "deleteNote": "Delete note",
+      "addPicture": "Add picture",
+      "addPictureCta": "Add a picture",
+      "openLinkedDoc": "Open linked document",
+      "openLinkedPdf": "Open linked PDF",
+      "pdfUnavailable": "PDF unavailable",
+      "fetchedContent": "Fetched content",
+      "openDetailsLabel": "Open details",
+      "openDetailsTitle": "Open details panel",
+      "titlePlaceholder": "Title",
+      "addTitleCta": "+ Title",
+      "bodyEmpty": "(Click to write)",
+      "viewImage": "View {{name}}",
+      "removeImage": "Remove {{name}}",
+      "resize": "Resize note",
+      "days": {
+        "sun": "Sun",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat"
+      }
+    },
+    "drawer": {
+      "title": "Note details",
+      "description": "Edit the selected note and manage its connections.",
+      "untitledPlaceholder": "Untitled",
+      "titleAriaLabel": "Note title",
+      "closeAriaLabel": "Close drawer",
+      "bodyLabel": "Body",
+      "bodyPlaceholder": "Write something…",
+      "picturesLabel": "Pictures",
+      "addPicture": "Add picture",
+      "pictureLimitHint": "Limit of {{count}} reached — remove one to add another.",
+      "linkedDocLabel": "Linked doc",
+      "noLinkedDoc": "— No linked doc —",
+      "untitledDoc": "Untitled",
+      "openDoc": "Open",
+      "incomingConnection": "Incoming connection",
+      "outgoingConnection": "Outgoing connection",
+      "connectionsHeading": "Connections ({{count}})",
+      "connectionsEmpty": "Shift-click another note on the canvas to connect.",
+      "untitledNote": "(untitled)",
+      "removeConnection": "Remove connection",
+      "deleteNote": "Delete note"
+    }
+  },
+  "split": {
+    "title": "Split view",
+    "mobileWarning": "Split view needs a larger screen.",
+    "mobileNote": "Open this document in Write mode instead.",
+    "openInWrite": "Open in Write →",
+    "leftPrefix": "Left —",
+    "rightPrefix": "Right —",
+    "rightPaneAria": "Right pane document",
+    "noOtherDocs": "(no other docs)",
+    "brainSpaceOption": "Brain space",
+    "libraryOption": "Library",
+    "citationsOption": "Citations",
+    "pickDoc": "Pick a document from the dropdown above.",
+    "dividerAria": "Resize split panes"
+  },
+  "citationsDrawer": {
+    "title": "Citations",
+    "description": "Search, import, and export citations for this space.",
+    "close": "Close citations",
+    "expand": "Open citations in full view"
+  },
+  "citations": {
+    "types": {
+      "book": "Book",
+      "article": "Article",
+      "chapter": "Chapter",
+      "misc": "Misc"
+    },
+    "title": "Citations",
+    "breadcrumb": "Sources / ",
+    "entries": "{{count}} entries",
+    "searchPlaceholder": "Authors, tags, year…",
+    "upload": "↑ Upload .bib / .ris",
+    "add": "+ Add",
+    "cancel": "× Cancel",
+    "columns": {
+      "tag": "Tag",
+      "authors": "Authors",
+      "title": "Title",
+      "year": "Year",
+      "type": "Type",
+      "used": "Used"
+    },
+    "style": "Style — Chicago (Author-date)",
+    "exportBib": "Export as .bib",
+    "summary": "{{filtered}} shown · {{shown}} on this page",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "empty": "No citations yet",
+    "noMatch": "No rows match your search.",
+    "importHint": "Import a .bib or add one manually.",
+    "pasteHeader": "Paste BibTeX or a title",
+    "addCitation": "Add citation",
+    "manualCancel": "Cancel",
+    "adding": "Adding…",
+    "parsing": "Parsing {{name}}…",
+    "imported": "Imported {{added}} citation{{addedPlural}}{{skippedSuffix}}.",
+    "skippedSuffix": ", skipped {{skipped}} duplicate{{skippedPlural}}",
+    "skippedSuffixShort": ", skipped {{skipped}}",
+    "failed": "Failed to parse: {{message}}",
+    "failedManual": "Failed: {{message}}",
+    "addedOne": "Added 1 citation.",
+    "unknownAuthor": "(unknown)",
+    "unknownError": "unknown error",
+    "edit": {
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "edit": "Edit",
+      "tagLabel": "Tag",
+      "authorsLabel": "Authors",
+      "titleLabel": "Title",
+      "yearLabel": "Year",
+      "typeLabel": "Type",
+      "duplicateKey": "Tag \"{{key}}\" is already used in this space.",
+      "updated": "Updated 1 citation.",
+      "deleteOne": "Deleted 1 citation.",
+      "confirmDeleteUsed": "This citation is used {{count}}× in your documents. Delete anyway?",
+      "confirmDeleteSingle": "Delete citation \"{{key}}\"? This cannot be undone.",
+      "untitled": "(untitled)"
+    },
+    "bulk": {
+      "selectedSummary": "{{count}} selected",
+      "deleteSelected": "Delete",
+      "setTypePrompt": "Set type",
+      "setTypeAria": "Set type for selected citations",
+      "chooseOption": "Choose…",
+      "ariaLabel": "Bulk actions",
+      "clearSelection": "Clear",
+      "deleted": "Deleted {{count}} citations.",
+      "typeApplied": "Set type to {{type}} on {{count}} citations.",
+      "confirmDelete": "Delete {{count}} citation(s)? This cannot be undone."
+    },
+    "row": {
+      "selectAllAria": "Select all citations on this page",
+      "viewCitationAria": "View citation {{key}}",
+      "selectCitationAria": "Select citation {{key}}",
+      "collapseCitationAria": "Collapse citation {{key}}",
+      "usedCount": "{{count}}× used",
+      "unused": "Unused",
+      "copyTag": "Copy tag",
+      "copyTagAria": "Copy tag {{value}}",
+      "copiedTitle": "Copied",
+      "copiedTagAria": "Copied tag {{value}}"
+    },
+    "manualAdd": {
+      "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Library",
+    "heading": "Library",
+    "emptyCaption": "Upload a PDF to read and highlight it alongside your writing.",
+    "upload": {
+      "action": "Add PDF",
+      "busy": "Adding PDF…",
+      "reason": {
+        "failed": "{{name}} could not be uploaded.",
+        "mime": "{{name}} is not a PDF.",
+        "size": "{{name}} is larger than the 50 MB limit.",
+        "not-pdf": "{{name}} is not a valid PDF.",
+        "corrupt": "{{name}} could not be read — it may be damaged."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} page",
+      "pages_other": "{{count}} pages",
+      "openAria": "Open {{name}}",
+      "deleteAria": "Delete {{name}}",
+      "deleteTitle": "Delete this PDF?",
+      "deleteDescription": "Its highlights will be deleted, and any notes will keep their text but lose the source.",
+      "deleteConfirm": "Delete",
+      "deleteCancel": "Cancel"
+    },
+    "row": {
+      "highlights_one": "{{count}} highlight",
+      "highlights_other": "{{count}} highlights",
+      "noHighlights": "—",
+      "menuAria": "Actions for {{name}}",
+      "menuOpen": "Open",
+      "menuDelete": "Delete…"
+    },
+    "list": {
+      "counts": "{{pdfs}} PDFs · {{annotations}} annotations",
+      "searchPlaceholder": "Search title, author, tag…",
+      "searchLabel": "Search the library",
+      "filtersLabel": "Filter the library",
+      "filterAll": "All",
+      "filterUnread": "Unread",
+      "filterAnnotated": "Annotated",
+      "filterCited": "Cited",
+      "citedUnavailable": "Needs citation links — not available yet.",
+      "sortValue": "Sort: {{value}}",
+      "sortRecent": "Recent",
+      "sortName": "Name",
+      "sortPages": "Pages",
+      "groupToday": "Added today",
+      "groupThisWeek": "Earlier this week",
+      "empty": "No PDFs match.",
+      "footerShowing": "Showing {{shown}} of {{total}} · Drop files anywhere on this page",
+      "footerBrainSpace": "Adding to <strong>brain space</strong> is optional — from the reader, or drag a row onto the canvas",
+      "dropHint": "Drop PDFs to add them"
+    },
+    "viewer": {
+      "prevPage": "Previous page",
+      "nextPage": "Next page",
+      "pageReadout": "Page {{page}} / {{total}}",
+      "pageLabel": "Page {{page}} of {{total}}",
+      "loading": "Rendering page…",
+      "errorTitle": "This PDF could not be displayed.",
+      "errorBody": "The file may be damaged, or the reader could not start.",
+      "retry": "Try again"
+    }
+  },
+  "mediaViewer": {
+    "back": "Back to library",
+    "missingTitle": "PDF not found",
+    "missingCaption": "This PDF is no longer in the library."
+  },
+  "mediaPicker": {
+    "title": "Choose a PDF",
+    "description": "Attach a PDF from your library, or upload a new one.",
+    "empty": "No PDFs yet — upload one to attach it.",
+    "choose": "Choose"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Yellow",
+      "pink": "Pink",
+      "blue": "Blue",
+      "green": "Green",
+      "ash": "Lavender"
+    },
+    "markAria": "Highlight, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Annotate selection",
+    "underline": "Underline",
+    "strikethrough": "Strikethrough",
+    "note": "Note",
+    "cite": "Cite",
+    "noteEyebrow": "P. {{page}} · Highlight + note",
+    "noteCancelHint": "Esc cancels",
+    "noteSaveHint": "↵ Save",
+    "noteSaving": "Saving…",
+    "noteSaveFailed": "Could not save your note. Press Enter to try again.",
+    "notePlaceholder": "Add a note…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Add note…",
+    "editNote": "Edit note…",
+    "remove": "Remove {{kind}}",
+    "kinds": {
+      "highlight": "highlight",
+      "underline": "underline",
+      "strikethrough": "strikethrough"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Highlights & notes",
+    "pageLabel": "P. {{page}}",
+    "emptyCaption": "Select text in the PDF to highlight it."
+  },
+  "pdfReader": {
+    "thumbsToggle": "Page thumbnails",
+    "railToggle": "Reader panels",
+    "info": "Document info",
+    "overflow": "More",
+    "focus": {
+      "enter": "Focus mode",
+      "exit": "Exit focus mode"
+    },
+    "tick": "Highlight on page {{page}}",
+    "crumbSuffix": " · page {{page}} of {{total}}",
+    "thumbs": {
+      "region": "Page thumbnails",
+      "page": "Page {{page}}"
+    },
+    "rows": {
+      "name": "Name",
+      "pages": "Pages",
+      "size": "Size",
+      "added": "Added",
+      "highlights": "Highlights"
+    },
+    "menu": {
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "resetZoom": "Reset zoom",
+      "addToBrainSpace": "Add to BrainSpace",
+      "openLibrary": "Open library"
+    },
+    "zoom": {
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Reset zoom, currently {{pct}}%"
+    }
+  }
+}

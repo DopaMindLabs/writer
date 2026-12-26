@@ -1,11 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@/i18n';
-import { registerPwa } from '@/lib/pwa/registerPwa';
-import { App } from '@/App';
-import { installPeerLinkSeam } from '@/lib/writerSyncIntegration/peerLinkSeam';
-import '@/fonts';
-import '@/index.css';
+import '@/app/i18n';
+import { registerPwa } from '@/core/pwa/registerPwa';
+import { App } from '@/app/App';
+import { installPeerLinkSeam } from '@/core/sync/adapters/peerLinkSeam';
+import '@/app/fonts';
+import '@/app/styles/index.css';
+import '@/app/styles/tour.scss';
 import 'driver.js/dist/driver.css';
 
 // Self-gating to dev and E2E builds; a production bundle installs nothing.

@@ -52,13 +52,13 @@ test.describe('Workflow: authoring a manuscript', () => {
     });
 
     await test.step('And they cycle the Read and Split view modes', async () => {
-      await page.getByRole('link', { name: 'read', exact: true }).click();
+      await page.getByRole('link', { name: 'Read', exact: true }).click();
       await page.waitForURL(/\/read/);
       await expect(page.locator('[aria-label="Document body"]')).toHaveAttribute(
         'contenteditable',
         'false',
       );
-      await page.getByRole('link', { name: 'split', exact: true }).click();
+      await page.getByRole('link', { name: 'Split', exact: true }).click();
       await page.waitForURL(/\/split/);
     });
 

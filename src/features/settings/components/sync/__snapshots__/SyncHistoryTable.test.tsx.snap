@@ -1,0 +1,176 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and populated (cross-space) tables 1`] = `
+<div>
+  <div>
+    <div
+      class="mt-6"
+    >
+      <h3
+        class="font-sans text-[12px] text-ink-3"
+      >
+        Recent syncs
+      </h3>
+      <div
+        class="mx-auto mt-6 max-w-md border border-dashed border-rule bg-paper-2/40 p-6 text-center"
+      >
+        <p
+          class="font-serif italic text-[14px] text-ink-2"
+        >
+          No syncs yet.
+        </p>
+      </div>
+    </div>
+    <div
+      class="mt-6"
+    >
+      <h3
+        class="font-sans text-[12px] text-ink-3"
+      >
+        Recent syncs
+      </h3>
+      <table
+        class="mt-3 w-full border-collapse text-[13px]"
+        data-testid="sync-history"
+      >
+        <thead>
+          <tr
+            class="font-sans text-[12px] leading-none text-ink-3 border-b border-rule"
+          >
+            <th
+              class="py-2 text-left font-normal"
+            >
+              When
+            </th>
+            <th
+              class="py-2 text-left font-normal"
+            >
+              Space
+            </th>
+            <th
+              class="py-2 text-left font-normal"
+            >
+              Kind
+            </th>
+            <th
+              class="py-2 text-right font-normal"
+            >
+              Size
+            </th>
+            <th
+              class="py-2 text-right font-normal"
+            >
+              Status
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            class="border-b border-rule"
+            data-testid="sync-row-ok1"
+          >
+            <td
+              class="py-2.5 font-sans text-[12px] text-ink"
+            >
+              2024-01-01
+            </td>
+            <td
+              class="py-2.5 text-[13px] text-ink"
+            >
+              Novel
+            </td>
+            <td
+              class="font-sans text-[12px] leading-none text-ink-2 py-2.5"
+            >
+              Manual
+            </td>
+            <td
+              class="py-2.5 text-right font-sans text-[12px] text-ink-2"
+            >
+              2.0 kB
+            </td>
+            <td
+              class="py-2.5 text-right"
+            >
+              <span
+                class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-success-base/26 bg-success-bg text-success px-1.5 py-1"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-check h-3 w-3 text-success-base"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                />
+                <span>
+                  OK
+                </span>
+              </span>
+            </td>
+          </tr>
+          <tr
+            class="border-b border-rule"
+            data-testid="sync-row-err1"
+          >
+            <td
+              class="py-2.5 font-sans text-[12px] text-ink"
+            >
+              2024-01-01
+            </td>
+            <td
+              class="py-2.5 text-[13px] text-ink"
+            >
+              Essays
+            </td>
+            <td
+              class="font-sans text-[12px] leading-none text-ink-2 py-2.5"
+            >
+              Auto
+            </td>
+            <td
+              class="py-2.5 text-right font-sans text-[12px] text-ink-2"
+            >
+              —
+            </td>
+            <td
+              class="py-2.5 text-right"
+            >
+              <span
+                class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-danger-base/26 bg-danger-bg text-danger px-1.5 py-1"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-x h-3 w-3 text-danger-base"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                />
+                <span>
+                  Error
+                </span>
+              </span>
+              <span
+                class="ml-2 font-sans text-[12px] text-ink-3"
+              >
+                disk full
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+`;

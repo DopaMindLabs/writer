@@ -15,18 +15,44 @@ A local-first, browser-based writing app built with React, Vite, and TypeScript.
 ## Requirements
 
 - Node.js 22.13 or later in the 22.x series, or Node.js 24+ (used in CI)
-- npm (the project uses `package-lock.json`)
+- npm and Git for installing the dependencies in `package-lock.json`
 - A modern browser with IndexedDB support
 - For e2e tests: Playwright browsers, installed via `npx playwright install`
 
 ## Run locally
 
+Run these commands from the repository root with Node 24 and npm.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The dev server starts at http://localhost:5173.
+Writer starts at http://localhost:5173. Writer tracks the
+[`develop` branch of Writer UI](https://github.com/DopaMindLabs/writer-ui/tree/develop).
+The root `npm ci` installs and builds the commit recorded in `package-lock.json`.
+Keep npm lifecycle scripts enabled.
+Import components through public paths such as
+`import { Button } from '@dopamindlabs/writer-ui/Button'`.
+
+Keep Tailwind imports and directives in `src/app/styles/index.css`. Vite compiles SCSS
+such as `src/app/styles/tour.scss` for the web app, desktop and Storybook. Use Writer UI
+variables such as `var(--paper)` in SCSS so theme changes take effect at runtime.
+
+Run `npm run storybook` here for Writer screens. To work on shared controls,
+follow the [Writer UI development guide](https://github.com/DopaMindLabs/writer-ui#develop-the-library).
+To pick up new changes from `develop`, run
+`npm update @dopamindlabs/writer-ui --package-lock-only` followed by `npm ci`,
+then commit the updated lockfile.
+Vercel also runs `npm ci` so cached files from an older revision cannot shadow new components or icons.
+
+## Source layout
+
+The [architecture guide](docs/architecture.md#source-layout) maps the five folders
+under `src/`. Start with `app/` for routes and providers, `features/` for product
+work, `core/` for storage and sync, `editor/` for Lexical and `shared/` for
+Writer-specific helpers. Each feature exposes its public imports through its
+root or a [named entry point](scripts/featureImports.mjs).
 
 ## macOS prototype
 
@@ -41,7 +67,7 @@ with Node.js and npm.
 - `npm run build` — type-check and build for production
 - `npm run preview` — preview the production build locally
 - `npm run typecheck` — TypeScript check only
-- `npm run lint` — ESLint (coding-standards gate; see below)
+- `npm run lint` — ESLint and the feature import checks
 - `npm run lint:fix` — ESLint with autofix
 - `npm run test` — run unit tests (Vitest, watch mode, `TZ=UTC`)
 - `npm run test:run` — run unit tests once (CI mode)

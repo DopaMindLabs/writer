@@ -1,6 +1,11 @@
-import { test, expect } from './_helpers';
-import { reseedAndGoHome, getFirstSpaceIdFromHome } from './_helpers';
 import type { Page } from '@playwright/test';
+import {
+  test,
+  expect,
+  reseedAndGoHome,
+  openCitations,
+  addBibtexCitation,
+} from './_helpers';
 
 const CITATIONS = [
   `@article{testAlpha2021,
@@ -24,32 +29,15 @@ test.beforeEach(async ({ page }) => {
   await reseedAndGoHome(page);
 });
 
-const gotoCitations = async (page: Page) => {
-  const spaceId = await getFirstSpaceIdFromHome(page);
-  await page.goto(`/#/s/${spaceId}/citations`);
-  await expect(page.getByTestId('citations-pane')).toBeVisible();
-  return spaceId;
-};
-
-const addBibtex = async (page: Page, bibtex: string) => {
-  await page.getByRole('button', { name: '+ add' }).click();
-  const form = page.getByTestId('citations-manual-add');
-  await expect(form).toBeVisible();
-  await page.getByTestId('citations-manual-add-input').fill(bibtex);
-  await page.getByTestId('citations-manual-add-submit').click();
-  // Wait for form to close (confirming submission completed)
-  await expect(form).not.toBeVisible();
-};
-
 const seedCitations = async (page: Page) => {
   for (const bib of CITATIONS) {
-    await addBibtex(page, bib);
+    await addBibtexCitation(page, bib);
   }
   await expect(page.locator('[data-testid^="citation-row-"]').first()).toBeVisible();
 };
 
 test('expand a citation detail view from the row', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
   await seedCitations(page);
 
   // Click on the first citation row to expand detail
@@ -73,7 +61,7 @@ test('expand a citation detail view from the row', async ({ page }) => {
 });
 
 test('edit a citation from the detail view', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
   await seedCitations(page);
 
   // Open detail
@@ -104,7 +92,7 @@ test('edit a citation from the detail view', async ({ page }) => {
 test('delete a single citation from detail view with confirmation', async ({
   page,
 }) => {
-  await gotoCitations(page);
+  await openCitations(page);
   await seedCitations(page);
 
   // Open detail for testAlpha2021
@@ -125,7 +113,7 @@ test('delete a single citation from detail view with confirmation', async ({
 });
 
 test('select multiple citations and bulk delete', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
   await seedCitations(page);
 
   // Select testAlpha2021 and testBeta2022 via their checkboxes
@@ -150,7 +138,7 @@ test('select multiple citations and bulk delete', async ({ page }) => {
 });
 
 test('select all citations via header checkbox', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
   await seedCitations(page);
 
   // Ensure our seeded citations are visible
@@ -168,7 +156,7 @@ test('select all citations via header checkbox', async ({ page }) => {
 });
 
 test('manually add a citation via the add form', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
 
   // Toggle add form
   await page.getByTestId('citations-add-toggle').click();
@@ -188,7 +176,7 @@ test('manually add a citation via the add form', async ({ page }) => {
 });
 
 test('cancel manual add form hides it', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
 
   await page.getByTestId('citations-add-toggle').click();
   await expect(page.getByTestId('citations-manual-add')).toBeVisible();
@@ -198,7 +186,7 @@ test('cancel manual add form hides it', async ({ page }) => {
 });
 
 test('export citations as bibtex file', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
   await seedCitations(page);
 
   const downloadPromise = page.waitForEvent('download');
@@ -208,7 +196,7 @@ test('export citations as bibtex file', async ({ page }) => {
 });
 
 test('citation row keyboard Enter expands detail', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
   await seedCitations(page);
 
   const row = page.locator('[data-testid^="citation-row-"]').first();
@@ -220,7 +208,7 @@ test('citation row keyboard Enter expands detail', async ({ page }) => {
 });
 
 test('edit form cancel returns to detail view', async ({ page }) => {
-  await gotoCitations(page);
+  await openCitations(page);
   await seedCitations(page);
 
   // Open detail then edit

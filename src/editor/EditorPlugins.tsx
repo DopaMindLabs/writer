@@ -7,7 +7,7 @@ import { AutosavePlugin } from './plugins/AutosavePlugin';
 import { EditablePlugin } from './plugins/EditablePlugin';
 import { FloatingToolbarPlugin } from './plugins/FloatingToolbarPlugin';
 import { LimitHighlightPlugin } from './plugins/LimitHighlightPlugin';
-import type { FlushResult } from '@/lib/collab/flush.types';
+import type { FlushResult } from '@/core/collaboration/flush.types';
 
 interface EditorPluginsProps {
   onChange: (serialized: string) => Promise<void>;

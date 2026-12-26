@@ -1,0 +1,205 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FocusToggle > renders focus enter link in write mode 1`] = `
+<div>
+  <a
+    aria-label="Enter focus mode"
+    class="inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+    data-discover="true"
+    data-state="closed"
+    data-testid="focus-toggle"
+    href="/s/s1/d/d1?focus=1"
+    title="Focus (Ctrl+\\)"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-maximize-2 h-3.5 w-3.5"
+      fill="none"
+      height="24"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="24"
+      xmlns="http://www.w3.org/2000/svg"
+    />
+  </a>
+</div>
+`;
+
+exports[`FocusToggle > renders icon-only exit-focus link when focused 1`] = `
+<div>
+  <a
+    aria-label="Exit focus mode"
+    class="inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+    data-discover="true"
+    data-state="closed"
+    data-testid="focus-toggle"
+    href="/s/s1/d/d1"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-minimize-2 h-3.5 w-3.5"
+      fill="none"
+      height="24"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="24"
+      xmlns="http://www.w3.org/2000/svg"
+    />
+  </a>
+</div>
+`;
+
+exports[`FocusToggle > returns null in read mode 1`] = `<div />`;
+
+exports[`ModeTabs > hides per-doc tabs when docId is null 1`] = `
+<div>
+  <nav
+    class="inline-flex items-center font-sans text-[12px] gap-4"
+  >
+    <a
+      class="pb-0.5 transition-colors border-b border-ink font-medium text-ink"
+      data-discover="true"
+      href="/s/s1/brain-space"
+    >
+      Space
+    </a>
+  </nav>
+</div>
+`;
+
+exports[`ModeTabs > renders icon-only tabs with tooltips in focus mode 1`] = `
+<div>
+  <nav
+    class="inline-flex items-center font-sans text-[12px] gap-1"
+  >
+    <a
+      aria-current="page"
+      aria-label="Write"
+      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink"
+      data-discover="true"
+      data-state="closed"
+      href="/s/s1/d/d1?focus=1"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-pencil h-3.5 w-3.5"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      />
+    </a>
+    <a
+      aria-label="Read"
+      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink"
+      data-discover="true"
+      data-state="closed"
+      href="/s/s1/d/d1/read?focus=1"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-book-open h-3.5 w-3.5"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      />
+    </a>
+    <a
+      aria-label="Split"
+      class="h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink hidden md:inline-flex"
+      data-discover="true"
+      data-state="closed"
+      href="/s/s1/d/d1/split?focus=1"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-columns-2 lucide-columns h-3.5 w-3.5"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      />
+    </a>
+    <a
+      aria-label="Space"
+      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink"
+      data-discover="true"
+      data-state="closed"
+      href="/s/s1/brain-space?focus=1"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-brain h-3.5 w-3.5"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      />
+    </a>
+  </nav>
+</div>
+`;
+
+exports[`ModeTabs > renders write/read/split/space tabs with active state 1`] = `
+<div>
+  <nav
+    class="inline-flex items-center font-sans text-[12px] gap-4"
+  >
+    <a
+      class="pb-0.5 transition-colors border-b border-ink font-medium text-ink"
+      data-discover="true"
+      href="/s/s1/d/d1"
+    >
+      Write
+    </a>
+    <a
+      class="pb-0.5 transition-colors text-ink-3 hover:text-ink"
+      data-discover="true"
+      href="/s/s1/d/d1/read"
+    >
+      Read
+    </a>
+    <a
+      class="pb-0.5 transition-colors text-ink-3 hover:text-ink hidden md:inline"
+      data-discover="true"
+      href="/s/s1/d/d1/split"
+    >
+      Split
+    </a>
+    <a
+      class="pb-0.5 transition-colors text-ink-3 hover:text-ink"
+      data-discover="true"
+      href="/s/s1/brain-space"
+    >
+      Space
+    </a>
+  </nav>
+</div>
+`;

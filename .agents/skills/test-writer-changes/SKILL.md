@@ -77,7 +77,7 @@ boundary.
 - **85% is the hard floor** — if 95% is genuinely unreachable (browser APIs, unsimulatable
   failures), stop and report back to the user before proceeding. State which files fall
   short, the exact percentages, and why.
-- `src/editor/**` and `src/tours/**` are excluded from e2e coverage (covered by unit tests).
+- `src/editor/**` and `src/features/onboarding/**` are excluded from e2e coverage (covered by unit tests).
 
 ## Targeted test commands
 
@@ -85,7 +85,7 @@ Run the narrowest possible subset to get fast feedback:
 
 ```bash
 # Single unit test file
-npx vitest run src/lib/docs/docRepository.test.ts
+npx vitest run src/features/documents/repositories/docRepository.test.ts
 
 # Single e2e spec
 npx playwright test e2e/<spec>.spec.ts
@@ -97,7 +97,7 @@ npm run test:run
 npm run typecheck
 
 # Lint a specific file
-npx eslint src/lib/docs/docRepository.ts --max-warnings=0
+npx eslint src/features/documents/repositories/docRepository.ts --max-warnings=0
 ```
 
 ## Playwright browser install

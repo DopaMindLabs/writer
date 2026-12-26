@@ -37,7 +37,7 @@ body:
     id: implementation-brief
     attributes:
       label: Implementation Brief
-      description: One or more bullet points for how to technically implement the feature. Follow the TDD task order in AGENTS.md; compose UI from the design-system primitives in src/components/ui/ and include changes to Storybook stories, the technical specification, and Help Center article(s).
+      description: One or more bullet points for how to technically implement the feature. Follow the TDD task order in AGENTS.md. Compose UI from the public primitives in `@dopamindlabs/writer-ui` and include changes to Storybook stories, the technical specification, and Help Center article(s).
       value: |
         * [ ] TBD
   - type: textarea

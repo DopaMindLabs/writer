@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('Workflow: building a bibliography', () => {
-  test('add, import, search, edit, reject duplicate, bulk-delete, and export', async ({
+  test('add, import, search, edit, reject duplicate, bulk-delete, export and re-import', async ({
     page,
   }) => {
     const spaceId = await getFirstSpaceIdFromHome(page);
@@ -67,7 +67,7 @@ test.describe('Workflow: building a bibliography', () => {
     await test.step('Then a valid edit saves', async () => {
       const editor = page.locator('div[data-testid^="citation-edit-"]');
       await editor.getByLabel('Tag').fill('wfSmith2021v2');
-      await editor.getByRole('button', { name: /^save$/ }).click();
+      await editor.getByRole('button', { name: /^Save$/ }).click();
       await expect(page.getByRole('status')).toContainText(/Updated 1 citation/i);
       await expect(page.getByText('wfSmith2021v2').first()).toBeVisible();
     });
@@ -78,12 +78,25 @@ test.describe('Workflow: building a bibliography', () => {
         .check();
       const bulkBar = page.getByRole('region', { name: /Bulk actions/i });
       await expect(bulkBar).toBeVisible();
+      const deleteButton = bulkBar.getByRole('button', { name: /^Delete$/ });
+      page.once('dialog', (d) => void d.dismiss());
+      await deleteButton.press('Enter');
+      await expect(deleteButton).toBeFocused();
+      await expect(page.getByText('wfSmith2021v2').first()).toBeVisible();
       page.once('dialog', (d) => void d.accept());
-      await bulkBar.getByRole('button', { name: /^delete$/ }).click();
+      await deleteButton.press('Enter');
       await expect(page.getByRole('status')).toContainText(/Deleted 3 citations/i);
       await expect(page.getByText(/no citations yet/i)).toBeVisible();
     });
 
+    const exportedFile = test.info().outputPath('bibliography.bib');
+    const row = page.getByRole('button', { name: 'View citation wfSmith2021', exact: true });
+    const expectSmithCitation = async () => {
+      await expect(row.getByTestId(/-title$/)).toHaveText('Workflow edit subject');
+      await expect(row.getByTestId(/-authors$/)).toHaveText('Jane Smith');
+      await expect(row.getByTestId(/-year$/)).toHaveText('2021');
+      await expect(row.getByTestId(/-type$/)).toHaveText('Article');
+    };
     await test.step('And re-adding one citation lets them export a .bib file', async () => {
       await page.getByTestId('citations-add-toggle').click();
       await page.getByTestId('citations-manual-add-input').fill(CITATION_A);
@@ -91,9 +104,24 @@ test.describe('Workflow: building a bibliography', () => {
       await expect(page.getByTestId('citations-status')).toContainText(
         /imported 1 citation/i,
       );
+      await expectSmithCitation();
       const downloadPromise = page.waitForEvent('download');
       await page.getByTestId('citations-export').click();
-      expect((await downloadPromise).suggestedFilename()).toMatch(/\.bib$/);
+      const download = await downloadPromise;
+      expect(download.suggestedFilename()).toMatch(/\.bib$/);
+      await download.saveAs(exportedFile);
+    });
+
+    await test.step('Then the downloaded bibliography restores the deleted citation', async () => {
+      await page.getByRole('checkbox', { name: 'Select all citations on this page' }).check();
+      const bulkBar = page.getByRole('region', { name: /Bulk actions/i });
+      page.once('dialog', (d) => void d.accept());
+      await bulkBar.getByRole('button', { name: /^Delete$/ }).click();
+      await expect(page.getByText(/no citations yet/i)).toBeVisible();
+
+      await page.getByTestId('citations-file-input').setInputFiles(exportedFile);
+      await expect(page.getByTestId('citations-status')).toContainText(/imported 1 citation/i);
+      await expectSmithCitation();
     });
   });
 });

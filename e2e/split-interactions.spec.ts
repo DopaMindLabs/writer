@@ -1,21 +1,17 @@
-import { test, expect } from './_helpers';
-import { reseedAndGoHome, getFirstSpaceIdFromHome } from './_helpers';
+import {
+  test,
+  expect,
+  reseedAndGoHome,
+  getFirstSpaceIdFromHome,
+  openAbstractInSplitView,
+} from './_helpers';
 
 test.beforeEach(async ({ page }) => {
   await reseedAndGoHome(page);
 });
 
-const openSplitUrl = async (page: import('@playwright/test').Page) => {
-  const spaceId = await getFirstSpaceIdFromHome(page);
-  await page.goto(`/#/s/${spaceId}`);
-  await page.getByRole('link', { name: /^Abstract/ }).click();
-  await page.getByRole('link', { name: 'split', exact: true }).click();
-  await page.waitForURL(/with=dump/);
-  return page.url();
-};
-
 test('split divider drag via pointer moves the divider', async ({ page }) => {
-  await openSplitUrl(page);
+  await openAbstractInSplitView(page);
 
   const separator = page.getByRole('separator', { name: /Resize split panes/i });
   await expect(separator).toBeVisible();
@@ -38,7 +34,7 @@ test('split divider drag via pointer moves the divider', async ({ page }) => {
 });
 
 test('split divider Shift+Arrow moves in large steps', async ({ page }) => {
-  await openSplitUrl(page);
+  await openAbstractInSplitView(page);
 
   const separator = page.getByRole('separator', { name: /Resize split panes/i });
   await expect(separator).toBeVisible();
@@ -53,7 +49,7 @@ test('split divider Shift+Arrow moves in large steps', async ({ page }) => {
 });
 
 test('split divider double-click resets to 50%', async ({ page }) => {
-  await openSplitUrl(page);
+  await openAbstractInSplitView(page);
 
   const separator = page.getByRole('separator', { name: /Resize split panes/i });
   await separator.focus();
@@ -79,7 +75,7 @@ test('split right pane shows a doc when selecting another document', async ({
   const spaceId = await getFirstSpaceIdFromHome(page);
   await page.goto(`/#/s/${spaceId}`);
   await page.getByRole('link', { name: /^Abstract/ }).click();
-  await page.getByRole('link', { name: 'split', exact: true }).click();
+  await page.getByRole('link', { name: 'Split', exact: true }).click();
   await page.waitForURL(/with=dump/);
 
   // Change right pane to a different doc (use the select)

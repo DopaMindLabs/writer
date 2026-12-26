@@ -25,7 +25,7 @@ Dexie table, never synced to the cloud).
 ## Architecture map
 
 ```
-src/lib/collab/
+src/core/collaboration/
 ├── types.ts                  Engine-agnostic interfaces (CollabStore, SyncTransport,
 │                             PresenceState). No yjs imports — callers stay decoupled.
 ├── collabStore.ts            App-wide CollabStore singleton (wraps DexieCollabStore).
@@ -47,14 +47,14 @@ src/lib/collab/
 
 | Symbol | File | Purpose |
 |--------|------|---------|
-| `CollabStore`, `SyncTransport`, `PresenceState` | `src/lib/collab/types.ts` | Engine-agnostic contracts |
-| `collabStore` | `src/lib/collab/collabStore.ts` | Singleton store for the app |
-| `makeProviderFactory` | `src/lib/collab/yjs/providerFactory.ts` | Per-doc provider factory |
-| `useCollab` | `src/hooks/useCollab.ts` | React hook giving `providerFactory` + cursor identity |
-| `useDocCrdtReady` | `src/hooks/useDocCrdtReady.ts` | Gate editor mount until CRDT log seeded |
-| `useDocReloadNonce` | `src/hooks/useDocReloadNonce.ts` | Force editor remount after cross-tab reset |
+| `CollabStore`, `SyncTransport`, `PresenceState` | `src/core/collaboration/types.ts` | Engine-agnostic contracts |
+| `collabStore` | `src/core/collaboration/collabStore.ts` | Singleton store for the app |
+| `makeProviderFactory` | `src/core/collaboration/yjs/providerFactory.ts` | Per-doc provider factory |
+| `useCollab` | `src/core/collaboration/hooks/useCollab.ts` | React hook giving `providerFactory` + cursor identity |
+| `useDocCrdtReady` | `src/core/collaboration/hooks/useDocCrdtReady.ts` | Gate editor mount until CRDT log seeded |
+| `useDocReloadNonce` | `src/core/collaboration/hooks/useDocReloadNonce.ts` | Force editor remount after cross-tab reset |
 
-**Callers must not import from `src/lib/collab/yjs/` directly** (except `src/lib/docs/`
+**Callers must not import from `src/core/collaboration/yjs/` directly** (except `src/features/documents/`
 which seeds on creation).
 
 ## Save path (collab perspective)
@@ -72,16 +72,16 @@ loads `docUpdates` via `DexieCollabStore.loadAll` → applies to fresh `Y.Doc`.
 
 - Every new doc row must call `seedDocCrdt(docId, body)` **after** the Dexie transaction
   commits. Running a headless editor inside a transaction is forbidden.
-- `seedFromLexicalJson` (`src/lib/collab/yjs/seed.ts`) is the only function that creates
+- `seedFromLexicalJson` (`src/core/collaboration/yjs/seed.ts`) is the only function that creates
   a headless editor; all seeding flows through it.
 - `collabStore.reseedIfEmpty` re-seeds on cloud sign-out data loss. It is idempotent.
 
 ## Hard rules
 
-- Production Yjs engine code stays under `src/lib/collab/yjs/`. Callers use the
+- Production Yjs engine code stays under `src/core/collaboration/yjs/`. Callers use the
   `CollabStore` / `SyncTransport` interface; focused tests and archive restoration may
   import Yjs to exercise or restore the format.
-- `docUpdates` is a local-only table (in `UNSYNCED` in `src/db/buildDb.ts`). Never
+- `docUpdates` is a local-only table (in `UNSYNCED` in `src/core/database/buildDb.ts`). Never
   move it to the synced table list.
 - Never run a headless editor (`seedFromLexicalJson`) inside a Dexie transaction.
 - Tests for collab code must use real Dexie (in-memory via `buildDb`) and not mock the
@@ -91,12 +91,12 @@ loads `docUpdates` via `DexieCollabStore.loadAll` → applies to fresh `Y.Doc`.
 
 | What | Where |
 |------|-------|
-| DexieCollabStore | `src/lib/collab/yjs/DexieCollabStore.test.ts` |
-| YjsProvider | `src/lib/collab/yjs/YjsProvider.test.ts` |
-| Seed | `src/lib/collab/yjs/seed.test.ts` |
-| Snapshot | `src/lib/collab/yjs/snapshot.test.ts` |
-| docReloadChannel | `src/lib/collab/docReloadChannel.test.ts` |
-| useDocCrdtReady | `src/hooks/useDocCrdtReady.test.tsx` |
+| DexieCollabStore | `src/core/collaboration/yjs/DexieCollabStore.test.ts` |
+| YjsProvider | `src/core/collaboration/yjs/YjsProvider.test.ts` |
+| Seed | `src/core/collaboration/yjs/seed.test.ts` |
+| Snapshot | `src/core/collaboration/yjs/snapshot.test.ts` |
+| docReloadChannel | `src/core/collaboration/docReloadChannel.test.ts` |
+| useDocCrdtReady | `src/core/collaboration/hooks/useDocCrdtReady.test.tsx` |
 
 ## Track this work as a todo list
 

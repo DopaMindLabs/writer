@@ -47,17 +47,22 @@ test('changes the reading width via an S chip click', async ({ page }) => {
   await expect(page.locator('[data-reading-width="s"]').first()).toBeVisible();
 });
 
-test('clicking a help-tour menu item dismisses the popover', async ({ page }) => {
+test('replays a completed writer tour and returns to quick settings with it checked', async ({ page }) => {
   const { spaceId, docId } = await gotoFirstDoc(page);
   await page.goto(`/#/s/${spaceId}/d/${docId}`);
   await openQuickSettings(page);
-  const popover = page.getByTestId('quick-settings-popover');
-  const tourItem = popover
-    .locator('button')
-    .filter({ hasText: /welcome|writer|citations|brainspace/i })
-    .first();
+  const tourItem = page.getByTestId('quick-settings-tour-writer');
+  await expect(tourItem).toHaveAttribute('data-checked', 'true');
   await tourItem.click();
   await expect(page.getByTestId('quick-settings-popover')).toBeHidden();
+  const tour = page.locator('.lipsum-tour-popover');
+  await expect(tour).toContainText('The writing surface');
+  await tour.getByRole('button', { name: /next/i }).click();
+  await expect(tour).toContainText('Space title');
+  await page.keyboard.press('Escape');
+  await expect(tour).toBeHidden();
+  await openQuickSettings(page);
+  await expect(tourItem).toHaveAttribute('data-checked', 'true');
 });
 
 test('opens the Help Center from quick settings', async ({ page }) => {
