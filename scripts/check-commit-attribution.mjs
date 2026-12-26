@@ -2,9 +2,6 @@ import { readFileSync } from 'node:fs';
 
 // Commit messages may not carry AI assistant names or attribution
 // (Co-Authored-By trailers, "Claude Code", codex/*, session links, ...).
-// The ONLY permitted occurrence is the literal `.claude` config folder, so a
-// commit that edits e.g. `.claude/settings.json` can still name the file it
-// touched. Everything else matching `claude` / `codex` is rejected.
 const DENY = /\b(?:claude|codex)\b/i;
 
 // Author identity is separately banned from carrying assistant names or
@@ -34,8 +31,7 @@ const resolveMessage = () => {
     }
     kept.push(line);
   }
-  // Drop the one allowed token before scanning.
-  return kept.join('\n').replace(/\.claude\b/gi, '');
+  return kept.join('\n');
 };
 
 // During the commit-msg hook git exports GIT_AUTHOR_NAME / GIT_AUTHOR_EMAIL
@@ -53,7 +49,6 @@ const failMessage = () => {
     '',
     'Remove assistant names and attribution — Co-Authored-By bot trailers,',
     '"Claude Code", codex/*, session links, anthropic noreply addresses.',
-    'The only allowed occurrence is the literal `.claude` config folder path.',
     '',
   ];
   console.error(lines.join('\n'));

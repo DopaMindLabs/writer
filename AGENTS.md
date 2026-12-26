@@ -384,8 +384,6 @@ the moment a misnamed branch is checked out (`--warn` mode):
   The **author identity** on the commit itself is checked by the same script:
   `claude` / `codex` / `anthropic` / `openai` in the name or email are rejected,
   so a valid message under a vendor-noreply mailbox no longer slips through.
-  The sole allowed occurrence in a message is the literal `.claude` config
-  folder path, so a commit editing `.claude/settings.json` can still name the file.
 - **Review fixes.** When a review, CI or your own check finds a problem in a commit already
   in the PR, fold the correction into that commit: `git commit --fixup=<sha>`, then squash
   it in before pushing with `GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash <base>`
