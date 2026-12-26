@@ -8,6 +8,7 @@ import { FileDownloadProvider } from '@/app/providers/FileDownloadProvider';
 import { saveExport } from './saveExport';
 import '@/app/fonts';
 import '@/app/styles/index.css';
+import '@/app/styles/tour.scss';
 import 'driver.js/dist/driver.css';
 
 const localOnly: SyncConfiguration = { providers: [] };
