@@ -1,3 +1,4 @@
+import '@/i18n';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { sampleMetadata } from '@/test/fixtures';
 import { NotebookPageRail } from './NotebookPageRail';
@@ -25,3 +26,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const MixedPages: Story = {
+  args: {
+    pages: [
+      page,
+      { ...metadata, id: 'p2', notebookId: 'nb1', spaceId: 's1', order: 1,
+        kind: 'ink', guide: 'ruled', createdAt: 1, updatedAt: 1 },
+    ],
+    selectedPageId: 'p2',
+  },
+};

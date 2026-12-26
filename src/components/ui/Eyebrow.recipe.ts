@@ -1,19 +1,17 @@
 import { cva, type VariantProps } from '@/components/libs/variants';
 
-/**
- * The mono micro-label voice — tracked, tight leading. Shared by
- * `Eyebrow` (above titled blocks) and `SectionLabel` (menu / settings group
- * headings), and by `DropdownMenuLabel`, so every mono micro-label is one
- * recipe rather than a hand-rolled variant per surface.
- */
+// Keep the compact mono sizes for existing callers. The 12 px caption is
+// shared by paper tools, folder rows, the sidebar and Split.
+const compact = 'font-mono tracking-[0.11em] leading-none';
 export const eyebrowRecipe = cva(
-  'font-mono tracking-[0.11em] leading-none',
+  '',
   {
     variants: {
       size: {
-        9: 'text-[9px]',
-        10: 'text-[10px]',
-        11: 'text-[11px]',
+        9: compact + ' text-[9px]',
+        10: compact + ' text-[10px]',
+        11: compact + ' text-[11px]',
+        12: 'font-sans text-xs leading-4 tracking-normal',
       },
       tone: {
         ink: 'text-ink',

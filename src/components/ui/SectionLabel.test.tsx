@@ -39,3 +39,8 @@ describe('SectionLabel', () => {
     expect(heading).toHaveClass('font-mono');
   });
 });
+
+it('renders a 12 px caption for a notebook section', () => {
+  render(<SectionLabel size={12}>Workshop</SectionLabel>);
+  expect(screen.getByText('Workshop')).toHaveClass('font-sans', 'text-xs', 'text-ink-3');
+});

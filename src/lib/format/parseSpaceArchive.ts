@@ -1,6 +1,8 @@
+import { decodeStroke, INK_LIMIT, INK_MIME, MAX_STROKES } from '@/lib/writerNotebookIntegration/inkDocument';
 import JSZip from 'jszip';
 import { invariant } from '@/lib/invariant';
 import {
+  checkFolder,
   DEFAULT_NOTEBOOK_LIMITS,
   parseSafeVectorBlob,
   SAFE_VECTOR_DOCUMENT_MIME,
@@ -110,6 +112,7 @@ const parseAttachmentRecords = (zip: JSZip): Promise<NoteAttachmentRecord[]> =>
   parseTable(zip, 'noteAttachments', parseNoteAttachmentRecord);
 
 const notebookAssetMaximum = (kind: WriterNotebookAsset['kind']): number => {
+  if (kind === 'ink') return INK_LIMIT;
   if (kind === 'source') return DEFAULT_NOTEBOOK_LIMITS.maxSourceBytes;
   if (kind === 'thumbnail') return DEFAULT_NOTEBOOK_LIMITS.maxThumbnailBytes;
   return DEFAULT_NOTEBOOK_LIMITS.maxVectorBytes;
@@ -128,9 +131,11 @@ const bindNotebookAssetBlobs = async (
     invariant(data.byteLength === record.size, `Notebook asset ${record.id} size does not match its record`);
     invariant(data.byteLength > 0 && data.byteLength <= notebookAssetMaximum(record.kind), `Notebook asset ${record.id} exceeds its byte limit`);
     if (record.kind === 'vector') invariant(record.mime === SAFE_VECTOR_DOCUMENT_MIME, `Notebook vector asset ${record.id} has an unsupported MIME type`);
+    else if (record.kind === 'ink') invariant(record.mime === INK_MIME, 'Invalid ink MIME type');
     else invariant(record.mime.startsWith('image/'), `Notebook image asset ${record.id} has an unsupported MIME type`);
     const blob = new Blob([data], { type: record.mime });
     if (record.kind === 'vector') await parseSafeVectorBlob(blob, DEFAULT_NOTEBOOK_LIMITS.safeVector);
+    if (record.kind === 'ink') await decodeStroke({ ...record, blob });
     out.push({ ...record, blob });
   }
   return out;
@@ -193,6 +198,7 @@ const actualCounts = (
 });
 
 const pageWithinNotebookLimits = (page: WriterNotebookPage): boolean => {
+  if (page.kind === 'ink') return Number.isInteger(page.order) && page.order >= 0;
   const pixels = page.width * page.height;
   return Number.isInteger(page.order)
     && page.order >= 0
@@ -233,18 +239,29 @@ const requirePageAsset = (input: {
 };
 
 const checkNotebookReferences = (archive: ParsedSpaceArchive): void => {
-  const notebooks = new Set(archive.writerNotebooks.map(({ id }) => id));
-  const pages = new Set(archive.writerNotebookPages.map(({ id }) => id));
+  const notebooks = new Map(archive.writerNotebooks.map((book) => [book.id, book]));
+  const pages = new Map(archive.writerNotebookPages.map((page) => [page.id, page]));
+  const strokes = new Map<string, Set<string>>();
   const assets = new Map(archive.writerNotebookAssets.map((asset) => [asset.id, asset]));
   for (const page of archive.writerNotebookPages) {
-    invariant(notebooks.has(page.notebookId), `Notebook page ${page.id} references a missing notebook`);
+    const book = notebooks.get(page.notebookId);
+    invariant(book, `Notebook page ${page.id} references a missing notebook`);
+    checkFolder(book, page.folderId);
+    if (page.kind === 'ink') continue;
     requirePageAsset({ page, assets, assetId: page.sourceAssetId, kind: 'source' });
     requirePageAsset({ page, assets, assetId: page.thumbnailAssetId, kind: 'thumbnail' });
     if (page.vectorAssetId) requirePageAsset({ page, assets, assetId: page.vectorAssetId, kind: 'vector' });
     invariant(Boolean(page.vectorAssetId) === Boolean(page.vectorisation), `Notebook page ${page.id} vector provenance is inconsistent`);
   }
   for (const asset of archive.writerNotebookAssets) {
-    invariant(notebooks.has(asset.notebookId) && pages.has(asset.pageId), `Notebook asset ${asset.id} references a missing notebook or page`);
+    const owner = pages.get(asset.pageId);
+    invariant(owner?.notebookId === asset.notebookId, `Notebook asset ${asset.id} references a missing notebook or page`);
+    invariant((owner.kind === 'ink') === (asset.kind === 'ink'), 'Unexpected notebook asset type');
+    if (asset.kind !== 'ink') continue;
+    const ids = strokes.get(owner.id) ?? new Set<string>();
+    invariant(asset.strokeId && !ids.has(asset.strokeId) && ids.size < MAX_STROKES, 'Invalid ink stroke set');
+    ids.add(asset.strokeId);
+    strokes.set(owner.id, ids);
   }
 };
 

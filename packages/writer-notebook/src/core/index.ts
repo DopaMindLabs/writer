@@ -6,10 +6,13 @@ export type {
   AddPageInput,
   AttachVectorInput,
   Notebook,
+  NotebookFolder,
   NotebookAsset,
   NotebookAssetInput,
   NotebookAssetKind,
   NotebookPage,
+  InkPage,
+  PhotoPage,
   PageRotation,
   VectorisationProvenance,
 } from './notebook.types';
@@ -23,3 +26,5 @@ export {
   serialiseSafeVectorSvg,
 } from './safeVectorSerialisation';
 export { parseSafeVectorDocument } from './safeVectorValidation';
+export { groupPages, folderChanges, checkFolder, validateFolders } from './folders';
+export type { FolderEdit } from './folders';

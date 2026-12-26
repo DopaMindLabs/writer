@@ -27,7 +27,7 @@ export const STORES: Record<string, string> = {
   noteAttachments: 'id, noteId, spaceId, [noteId+createdAt]',
   writerNotebooks: 'id, spaceId',
   writerNotebookPages: 'id, notebookId, spaceId',
-  writerNotebookAssets: 'id, notebookId, spaceId',
+  writerNotebookAssets: 'id, notebookId, spaceId, [notebookId+id+mutationId]',
   annotations: 'id, docId, kind, createdAt',
   citations: 'id, spaceId, year, [spaceId+key], [spaceId+year]',
   connections:

@@ -44,6 +44,7 @@
     "sectionAddDoc": "Add document",
     "sectionAddWorkspace": "Add workspace",
     "sectionAddNotebook": "New notebook",
+    "defaultNotebook": "Notebook",
     "notebookUntitled": "Untitled notebook",
     "notebookMenuAria": "Options for {{name}}",
     "notebookRenameAria": "Rename {{name}}",

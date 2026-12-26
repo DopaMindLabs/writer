@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom';
 import { MoreVertical } from '@/components/libs/icons';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { IconButton } from '@/components/ui/icon';
-import { Link } from '@/components/ui/Link';
 import { TextField } from '@/components/ui/TextField';
 import {
   DropdownMenu,
@@ -12,18 +11,18 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import type { WriterNotebook } from '@/db/schema';
 import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 import { createWriterNotebookSdk } from '@/lib/writerNotebookIntegration';
 import { useDeferredMenuAction } from '@/components/chrome/useDeferredMenuAction';
 import { useInlineRename } from './useInlineRename';
+import { NotebookTitle } from './NotebookTitle';
+import type { WriterNotebookLinkProps } from './WriterNotebookLink.types';
 
-interface WriterNotebookLinkProps {
-  readonly notebook: WriterNotebook;
-  readonly pageCount: number;
-  readonly active: boolean;
-}
+const menuButtonClasses = cn(
+  'text-ink-3 transition-opacity hover:bg-transparent data-[state=open]:bg-transparent',
+  'lg:pointer-fine:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100',
+);
 
 export const WriterNotebookLink = ({ notebook, pageCount, active }: WriterNotebookLinkProps) => {
   const { t } = useTranslation('chrome');
@@ -59,13 +58,13 @@ export const WriterNotebookLink = ({ notebook, pageCount, active }: WriterNotebo
         {rename.editing ? (
           <TextField autoFocus variant="bare" value={rename.draft} aria-label={t('sidebar.notebookRenameAria', { name: notebook.title })} onChange={(event) => { rename.setDraft(event.target.value); }} onBlur={() => { void rename.commit(); }} onKeyDown={rename.onKeyDown} className="min-w-0 flex-1 py-1.5 text-[13px]" />
         ) : (
-          <Link to={routes.writerNotebook(notebook.spaceId, notebook.id)} data-testid={`sidebar-writer-notebook-${notebook.id}`} className="flex min-w-0 flex-1 items-center gap-2 py-1.5">
-            <span className={cn('flex-1 truncate text-[13px]', active ? 'font-medium text-ink' : 'text-ink-2')}>{notebook.title}</span>
-            <span aria-label={t('sidebar.notebookPageCount', { count: pageCount })} className="inline-flex h-3 min-w-3 items-center justify-center font-mono text-[10px] text-ink-4">{pageCount > 0 ? pageCount : '◌'}</span>
-          </Link>
+          <NotebookTitle notebook={notebook} pageCount={pageCount} active={active} />
         )}
         <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
-          <DropdownMenuTrigger asChild><IconButton icon={MoreVertical} iconSize="xs" strokeWidth={1.25} label={t('sidebar.notebookMenuAria', { name: notebook.title })} className="text-ink-4 transition-opacity hover:bg-transparent data-[state=open]:bg-transparent md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100" /></DropdownMenuTrigger>
+          <DropdownMenuTrigger asChild>
+            <IconButton icon={MoreVertical} iconSize="xs" strokeWidth={1.25} className={menuButtonClasses}
+              label={t('sidebar.notebookMenuAria', { name: notebook.title })} />
+          </DropdownMenuTrigger>
           <DropdownMenuContent align="end" onCloseAutoFocus={deferred.onCloseAutoFocus}>
             <DropdownMenuItem onSelect={beginRename}>{t('sidebar.sectionRename')}</DropdownMenuItem>
             <DropdownMenuItem onSelect={beginDelete}>{t('sidebar.notebookDelete')}</DropdownMenuItem>

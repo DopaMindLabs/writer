@@ -6,7 +6,7 @@ const meta = {
   component: Eyebrow,
   args: { children: 'filed · serial fiction' },
   argTypes: {
-    size: { control: 'inline-radio', options: [9, 10, 11] },
+    size: { control: 'inline-radio', options: [9, 10, 11, 12] },
     tone: {
       control: 'inline-radio',
       options: ['ink', 'ink2', 'ink3', 'ink4', 'inherit'],
@@ -18,6 +18,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+export const Caption: Story = {
+  args: { size: 12, children: 'New folder' },
+  parameters: { a11y: { test: 'error' } },
+};
 export const Small: Story = { args: { size: 9, children: 'ch. 7 of 14' } };
 export const Large: Story = { args: { size: 11, children: 'editor · notes' } };
 export const Ink2: Story = { args: { tone: 'ink2', children: 'strong tone' } };

@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
+import type { ReplicatedEntityMetadata } from 'writer-sync/core';
 import { pair } from './_pairing';
-import { test, expect, openCoveredContext, openCoveredPage, reseedAndGoHome, createSpaceFromTemplate } from './_helpers';
+import { test, expect, expectNoA11yViolations, openCoveredContext, openCoveredPage, reseedAndGoHome, createSpaceFromTemplate } from './_helpers';
 
 const smallPhoto = async (page: Page): Promise<Buffer> =>
   Buffer.from(await page.evaluate(() => {
@@ -188,7 +189,7 @@ test('keeps existing pages after a failed photo and allows another capture', asy
   await expect(error).toHaveCount(0);
 });
 
-interface StoredPage {
+interface StoredPage extends ReplicatedEntityMetadata {
   id: string;
   notebookId: string;
   order: number;
@@ -220,6 +221,8 @@ const addStoredVectors = async (page: Page, spaceId: string): Promise<void> => {
           const id = crypto.randomUUID();
           assets.add({
             id, notebookId: row.notebookId, spaceId: row.spaceId, pageId: row.id,
+            accessScopeId: row.accessScopeId, mutationId: crypto.randomUUID(),
+            createdBy: row.createdBy, updatedBy: row.updatedBy, logicalUpdatedAt: row.logicalUpdatedAt,
             kind: 'vector', mime, size: blob.size, blob, createdAt: Date.now(),
           });
           pages.put({ ...row, vectorAssetId: id });
@@ -240,7 +243,12 @@ test('shows a validated vector and falls back to the original for a damaged page
   await page.getByRole('tab', { name: 'Vector' }).click();
   await expect(vector).toBeVisible();
   await page.getByRole('button', { name: 'Next page' }).click();
-  await expect(page.getByText(/stored vector page could not be validated/)).toBeVisible();
+  const warning = page.getByRole('status').filter({ hasText: /stored vector page could not be validated/ });
+  await expect(warning).toBeVisible();
+  await expectNoA11yViolations(page, { context: 'Original image with a damaged vector' });
+  await expect(warning).toHaveCSS('border-left-color', 'rgb(230, 92, 0)');
+  await expect(warning).toHaveCSS('background-color', 'rgb(255, 235, 214)');
+  await expect(warning.getByText(/stored vector page could not be validated/)).toHaveCSS('color', 'rgb(17, 17, 17)');
   await expect(page.getByRole('tab', { name: 'Vector' })).toBeDisabled();
   await expect(page.getByRole('img', { name: 'Page 2', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Previous page' }).click();

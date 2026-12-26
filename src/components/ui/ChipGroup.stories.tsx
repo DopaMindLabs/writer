@@ -63,3 +63,11 @@ export const ValueMode: Story = {
     return <Stateful />;
   },
 };
+
+export const InkColours: Story = {
+  args: {
+    options: ['Ink', 'Terracotta', 'Slate blue', 'Moss', 'Plum'],
+    swatches: ['var(--ink)', 'var(--pen-1)', 'var(--pen-2)', 'var(--pen-3)', 'var(--pen-4)'],
+    active: 2, label: 'Colour',
+  },
+};

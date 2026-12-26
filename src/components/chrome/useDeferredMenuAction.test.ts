@@ -51,3 +51,15 @@ describe('useDeferredMenuAction', () => {
     expect(preventDefault).toHaveBeenCalledTimes(1);
   });
 });
+
+it('offers a close handler only while a new control is waiting for focus', () => {
+  const { result } = renderHook(() => useDeferredMenuAction());
+  expect(result.current.onCloseIfPending).toBeUndefined();
+  const focusField = vi.fn();
+  act(() => { result.current.defer(focusField); });
+  const { event, preventDefault } = closeEvent();
+  act(() => { result.current.onCloseIfPending?.(event); });
+  expect(preventDefault).toHaveBeenCalledOnce();
+  expect(focusField).toHaveBeenCalledOnce();
+  expect(result.current.onCloseIfPending).toBeUndefined();
+});

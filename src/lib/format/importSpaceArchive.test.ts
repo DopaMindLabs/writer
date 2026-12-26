@@ -10,6 +10,9 @@ import { ATTACHMENT_BYTES, seedRichSpace } from '@/test/fixtures';
 import { buildSpaceArchive } from './buildSpaceArchive';
 import { parseSpaceArchive } from './parseSpaceArchive';
 import { importSpaceArchive } from './importSpaceArchive';
+import { createWriterNotebookSdk } from '@/lib/writerNotebookIntegration/createWriterNotebookSdk';
+import { loadInk, saveInk } from '@/lib/writerNotebookIntegration/inkStore';
+import { restoreSpaceArchive } from './restoreSpaceArchive';
 
 const WHEN = 1704067200000;
 
@@ -29,6 +32,43 @@ describe('importSpaceArchive', () => {
 
   const buildArchiveBlob = async (): Promise<Blob> =>
     buildSpaceArchive(await readSpaceSnapshot('s1'), WHEN);
+
+  it('preserves editable handwriting and the adjacent photo through copy and restore', async () => {
+    const sdk = createWriterNotebookSdk('s1');
+    const folders = [{ id: 'logic', title: 'Logic' }, { id: 'revision', title: 'Revision' }];
+    await db.writerNotebooks.update('notebook1', { folders });
+    const page = await sdk.addPaperPage('notebook1', 'logic');
+    const stored = await db.writerNotebookPages.get(page.id);
+    if (stored?.kind !== 'ink') throw new Error('Missing ink page');
+    await saveInk(stored, {
+      guide: 'grid', remove: [], put: [{
+        id: 'dot', order: 0, brush: 'pen', style: { color: '#566a8c', width: 3, opacity: 1 },
+        points: [{ x: -7, y: 1, pressure: 0.3 }],
+      }],
+    });
+    const expected = await loadInk(stored);
+    const archive = await parseSpaceArchive(await buildArchiveBlob());
+    const { spaceId } = await importSpaceArchive(archive);
+    const copy = await readSpaceSnapshot(spaceId);
+    expect(copy.writerNotebookPages).toHaveLength(2);
+    const imported = copy.writerNotebookPages.find((p) => p.kind === 'ink');
+    if (imported?.kind !== 'ink') throw new Error('Missing copy');
+    expect(imported.notebookId).not.toBe(stored.notebookId);
+    expect(copy.writerNotebooks[0].folders?.map((folder) => folder.title)).toEqual(['Logic', 'Revision']);
+    expect(imported.folderId).toBe(copy.writerNotebooks[0].folders?.[0].id);
+    expect(imported.folderId).not.toBe('logic');
+    expect(await loadInk(imported)).toEqual(expected);
+    const copied = copy.writerNotebookAssets.find((asset) => asset.pageId === imported.id);
+    if (!copied) throw new Error('Missing copied stroke');
+    await saveInk(imported, { put: [], remove: ['dot'] });
+    await saveInk(imported, { put: [...expected.strokes], remove: [] });
+    expect(await db.writerNotebookAssets.get(copied.id)).toMatchObject({ pageId: imported.id });
+    await sdk.deletePage(page.id);
+    await restoreSpaceArchive('s1', archive);
+    expect(await loadInk(stored)).toEqual(expected);
+    expect((await db.writerNotebooks.get('notebook1'))?.folders).toEqual(folders);
+    expect((await db.writerNotebookPages.get(page.id))?.folderId).toBe('logic');
+  });
 
   it('leaves no partial copy when a document cannot be seeded', async () => {
     const archive = await parseSpaceArchive(await buildArchiveBlob());
@@ -110,6 +150,7 @@ describe('importSpaceArchive', () => {
       expect(notebookIds.has(asset.notebookId)).toBe(true);
       expect(notebookPageIds.has(asset.pageId)).toBe(true);
     }
+    if (s.writerNotebookPages[0].kind === 'ink') throw new Error('Expected photo');
     expect(notebookAssetIds.has(s.writerNotebookPages[0].sourceAssetId)).toBe(true);
     expect(notebookAssetIds.has(s.writerNotebookPages[0].thumbnailAssetId)).toBe(true);
     expect(notebookAssetIds.has(s.writerNotebookPages[0].vectorAssetId!)).toBe(true);

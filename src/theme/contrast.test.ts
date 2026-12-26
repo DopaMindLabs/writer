@@ -1,3 +1,4 @@
+import { exchangeColours } from './inkTokens';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -95,5 +96,37 @@ describe('presence palette contrast policy', () => {
         );
       });
     }
+  }
+});
+
+describe('handwriting colours', () => {
+  for (const theme of THEMES) {
+    it(`keeps the width control and its readout legible in ${theme.selector}`, () => {
+      const vars = readBlock(theme.selector);
+      const paper = paperFor(vars);
+      const textMin = Math.max(4.5, theme.min);
+      expect(contrast(vars['--ink'], paper)).toBeGreaterThanOrEqual(theme.min);
+      expect(contrast(vars['--ink-2'], paper)).toBeGreaterThanOrEqual(textMin);
+      expect(contrast(vars['--ink-3'], paper)).toBeGreaterThanOrEqual(textMin);
+    });
+    it(`keeps the pen palette legible in ${theme.selector}`, () => {
+      const vars = readBlock(theme.selector);
+      for (const name of ['--pen-1', '--pen-2', '--pen-3', '--pen-4']) {
+        expect(contrast(vars[name], paperFor(vars))).toBeGreaterThanOrEqual(theme.min);
+      }
+    });
+  }
+  it('keeps light writing legible over dark highlights', () => {
+    const vars = readBlock("[data-theme='dark']");
+    for (const name of ['yellow', 'pink', 'blue', 'green', 'ash']) {
+      expect(contrast(vars['--ink'], vars['--hl-' + name])).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
+
+it('uses the light ink palette for portable files', () => {
+  const values = readBlock(':root');
+  for (const [name, colour] of Object.entries(exchangeColours)) {
+    expect(values['--' + name]).toBe(colour);
   }
 });

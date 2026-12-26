@@ -93,6 +93,44 @@ describe('SidebarNav', () => {
     );
   });
 
+  it('opens a notebook with the keyboard in a space with no stored notebooks or Workshop section', async () => {
+    const user = userEvent.setup();
+    await db.spaces.put(sampleSpace);
+    renderNav();
+    const starter = await screen.findByRole('button', { name: 'Notebook' });
+    expect(await db.writerNotebooks.count()).toBe(0);
+    starter.focus();
+    await user.keyboard('{Enter}');
+    const link = await screen.findByRole('link', { name: 'Notebook 0 pages' });
+    const [book] = await db.writerNotebooks.toArray();
+    expect(link).toHaveAttribute('href', '/s/s1/notebooks/' + book.id);
+    await waitFor(() => { expect(link).toHaveAttribute('aria-current', 'page'); });
+    expect(screen.queryByRole('button', { name: 'Notebook' })).toBeNull();
+  });
+
+  it('keeps the existing notebook visible without a Workshop section', async () => {
+    await db.writerNotebooks.put({
+      ...sampleMetadata(), id: 'existing', spaceId: 's1', title: 'Seminar', createdAt: 1, updatedAt: 1,
+    });
+    renderNav();
+    expect(await screen.findByRole('link', { name: 'Seminar 0 pages' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Notebook' })).toBeNull();
+    expect(await db.writerNotebooks.count()).toBe(1);
+  });
+
+  it('offers another attempt when the first notebook cannot be saved', async () => {
+    const user = userEvent.setup();
+    await db.spaces.put(sampleSpace);
+    vi.spyOn(db.writerNotebooks, 'add').mockRejectedValueOnce(new Error('Quota'));
+    renderNav({ sections: [{ ...sampleSection, label: 'Workshop' }] });
+    const starter = await screen.findByRole('button', { name: 'Notebook' });
+    await user.click(starter);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not create notebook');
+    await user.click(starter);
+    expect(await screen.findByRole('link', { name: 'Notebook 0 pages' })).toBeVisible();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
   it('creates a notebook from the Workshop menu', async () => {
     const user = userEvent.setup();
     const workshop: Section = { ...sampleSection, id: 'sec-ws', label: 'Workshop' };

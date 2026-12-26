@@ -65,6 +65,31 @@ contrast presentation.
 - Markdown shortcuts (`#`, `>`, `-`, `**`) work in the editor regardless of the
   floating toolbar.
 
+### Notebook folders
+
+Tab to a folder and press Enter or Space to open or close it. The next two controls
+add a page and open the folder menu. Each includes the folder name. The menu offers
+rename, move up, move down and confirmed deletion. Enter saves a name and Escape cancels.
+Use **Page actions → Move to folder** to file pages with the keyboard. Shift and
+Enter on another thumbnail extends the selection. On small screens **Choose folder**
+opens the group list above the thumbnails. Every page remains reachable by keyboard.
+
+### Notebook handwriting
+
+Tab to the **Paper page** region. Arrow keys pan, **+** and **−** zoom and **0**
+fits the writing. With strokes selected, arrows nudge the selection, **Shift** increases
+the step, **Delete** removes it and **Escape** clears it. **Ctrl/⌘ Z** undoes a gesture
+and **Ctrl/⌘ Shift Z** redoes it. These shortcuts apply while the page has focus.
+
+The **Width** slider announces the value in pixels and exposes each tool's limits.
+Use arrow keys for one step, **Page Up** and **Page Down** for ten steps, or **Home**
+and **End** for the limits. A tap anywhere on the track sets the width without dragging.
+
+The active tool and colour expose pressed states. Every swatch has a name and a
+visible check mark indicates the selected one. Direction buttons provide an alternative
+to dragging a selection. Creating freehand marks and drawing a lasso require a pointer.
+The save indicator uses a live status and a failed save exposes a retry action.
+
 ## Screen readers
 
 - Landmarks: `<header>` (Topbar), `<nav>` (sidebar document tree), labelled

@@ -10,7 +10,7 @@ export const SpaceSubtitle = ({ space }: { space: Space | undefined }) => {
     : t('chrome:sidebar.private');
   const age = space ? formatSpaceAge(space.createdAt, t) : null;
   return (
-    <Eyebrow data-testid="sidebar-space-subtitle" className="mt-1">
+    <Eyebrow size={12} data-testid="sidebar-space-subtitle" className="mt-1">
       {age ? t('chrome:sidebar.subtitleWithAge', { base, age }) : base}
     </Eyebrow>
   );

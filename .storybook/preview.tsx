@@ -1,5 +1,5 @@
 import type { Preview, Decorator, Loader } from '@storybook/react-vite';
-import { MemoryRouter } from 'react-router-dom';
+import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router-dom';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { db } from '@/db/db';
 import {
@@ -14,7 +14,9 @@ import '@/index.css';
 const themes = ['light', 'dark', 'hc-light', 'hc-dark'] as const;
 type ThemeId = (typeof themes)[number];
 
-const withRouter: Decorator = (Story) => (
+const withRouter: Decorator = (Story, context) => context.parameters.dataRouter === true ? (
+  <RouterProvider router={createMemoryRouter([{ path: '*', element: <Story /> }])} />
+) : (
   <MemoryRouter initialEntries={['/']}>
     <Story />
   </MemoryRouter>

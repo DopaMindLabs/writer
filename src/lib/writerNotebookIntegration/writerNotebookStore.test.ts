@@ -233,3 +233,19 @@ it('keeps a committed reorder when rotating or attaching a vector from an older 
     { id: second.id, order: 0 }, { id: first.id, order: 1, rotation: 90, vectorAssetId: 'new-vector' },
   ]);
 });
+
+it('appends real ink pages alongside photos and rejects photo operations on ink', async () => {
+  const database = makeDb();
+  const sdk = makeSdk(database, 'speaker');
+  const book = await sdk.createNotebook('Notes');
+  const page = await sdk.addPaperPage(book.id);
+  expect(page).toMatchObject({ kind: 'ink', guide: 'off', order: 0 });
+  expect(page).not.toHaveProperty('sourceAssetId');
+  expect(await database.writerNotebookAssets.count()).toBe(0);
+  expect(await sdk.listPages(book.id)).toEqual([page]);
+  await expect(sdk.rotatePage(page.id, 90)).rejects.toThrow();
+  await expect(makeSdk(database, 'other').addPaperPage(book.id)).rejects.toThrow();
+  const next = await sdk.addPaperPage(book.id);
+  await sdk.movePage(next.id, 0);
+  expect((await sdk.listPages(book.id)).map(({ id }) => id)).toEqual([next.id, page.id]);
+});

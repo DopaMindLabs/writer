@@ -5,5 +5,6 @@ export * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 export * as ContextMenuPrimitive from '@radix-ui/react-context-menu';
 export * as ScrollAreaPrimitive from '@radix-ui/react-scroll-area';
 export * as SeparatorPrimitive from '@radix-ui/react-separator';
+export * as SliderPrimitive from '@radix-ui/react-slider';
 export * as PopoverPrimitive from '@radix-ui/react-popover';
 export { Slot } from '@radix-ui/react-slot';

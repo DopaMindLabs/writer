@@ -15,7 +15,7 @@ describe('BrainSpaceLink', () => {
     expect(link).toHaveClass('pr-9');
     const count = screen.getByTestId('sidebar-brain-space-link-count');
     expect(count).toHaveTextContent('◌');
-    expect(count).toHaveClass('inline-flex', 'h-3', 'min-w-3', 'items-center', 'justify-center');
+    expect(count).toHaveClass('inline-flex', 'h-4', 'min-w-3', 'items-center', 'justify-center', 'font-sans', 'text-xs', 'text-ink-3');
   });
 
   it('shows the note count when there are unsorted notes', () => {

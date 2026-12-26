@@ -35,10 +35,10 @@
 | 1 | **Spaces** | Create independent writing projects from templates (Fiction, Research, Essay, Journal). Rename, delete, configure per-space settings. |
 | 2 | **Documents** | Multi-document spaces organized into sections. Add / rename / delete / reorder documents and sections from the sidebar, autosaved Lexical editor. |
 | 3 | **View modes** | Write, Focus, Read, Split — switch from the topbar. Each mode swaps the chrome around the same document. |
-| 4 | **Split view** | Two-pane layout with a keyboard-and-mouse resizable divider. Right pane can show another doc, the Brain Space, or Citations. |
+| 4 | **Split view** | Two-pane layout with a keyboard-and-mouse resizable divider. The right pane offers another document, a notebook paper page, Brain Space, Citations and Library. |
 | 5 | **Brain Space** | A freeform visual canvas for unsorted notes. Multiple note kinds (Note, Char, Place, Lore, Question, Source, Claim, Figure, Todo, Loose End, Blank). Notes can be connected and linked to documents. |
 | 6 | **Citations** | Manual + BibTeX import (paste or `.bib` upload), tag-based search, bulk edit / bulk delete, `.bib` export. Available as a screen, a split-view pane, and a drawer. |
-| 7 | **Notebooks** | Space-scoped collections of photographed/imported pages under Workshop. Multiple pages can be added, browsed, reordered, rotated and deleted from a PDF-style page rail/viewer. |
+| 7 | **Notebooks** | Handwritten and photographed pages under Workshop. Add, browse, reorder and delete pages in one rail. Rotate photos and write on unbounded paper pages. |
 | 8 | **Sidebar** | Per-space navigation: section list, doc list, Workshop notebooks, a per-section ⋯ menu, add section, drag / keyboard reordering of sections and documents, Brain Space link with unsorted-note count, settings cog. The Workshop section is protected from rename and delete. |
 | 9 | **Mobile nav** | Hamburger drawer on small viewports; a bottom **more** sheet whose App group (settings, about, help, what's new, accessibility, account, contact) is shared with the desktop Quick Settings menu so the two cannot drift; settings tabs reflow without horizontal overflow. On the settings shells the wordmark / tag badge is the "back to root" affordance (the SpaceRail's own home link is hidden on mobile). |
 | 10 | **Global settings** | Editor preferences (floating toolbar toggle), Theme (Light / Dark / High Contrast), a local **Profile** (display name + presence colour), plus Typography, Shortcuts, and Backups tabs. |
@@ -82,7 +82,7 @@
 Notebook domain types live in the standalone `writer-notebook/core` package and do not contain
 Writer concepts such as spaces, Dexie or replication. The Writer persistence rows add `spaceId`
 and replication metadata at the adapter boundary. `WriterNotebookAsset` owns bounded source,
-thumbnail and safe-vector blobs; a page stores asset ids rather than embedding binary data.
+thumbnail, safe-vector and stroke blobs. Photo pages reference image assets. Paper pages own a guide setting and receive strokes by page ID.
 
 The schema is declared in a single Dexie version, which includes the Writer Sync
 operation-protocol stores — `syncOperations` (the append-only journal of immutable
@@ -199,26 +199,94 @@ There are two restore paths, and they reach open editors differently.
 
 #### 4.2.2 Notebooks
 
-Notebooks are space-scoped page collections owned by **Workshop**. The Workshop menu offers
-**New notebook** alongside its existing workspace action. Notebook rows sit above ordinary
-Workshop documents, show an accessible page count and support open, inline rename and destructive
-delete. Deleting an open notebook returns to `/s/:spaceId` after its pages and assets are removed.
+Every space offers at least one notebook under **Workshop**, including templates without
+a dedicated Workshop section. Creating a space also creates an empty **Notebook** in the
+same transaction. If an existing space has no stored notebooks, its **Notebook** action
+opens the first one available or creates one. The write transaction checks the space and
+its notebooks again so concurrent tabs cannot create duplicate starters. Merely viewing
+a space during device sync never creates a notebook.
+
+The Workshop menu offers **New notebook** alongside its existing workspace action.
+Notebook rows sit above ordinary Workshop documents, show an accessible page count and
+support open, inline rename and confirmed deletion. Deleting the last notebook in a space
+creates an empty notebook with a fresh ID in the same transaction that removes the old
+notebook, pages and assets. Deleting an open notebook returns to `/s/:spaceId`.
+The Workshop sidebar remains available from 768 px wide on both paper and photo pages.
+Narrower screens use the navigation drawer. Notebook menus stay visible on tablets
+and touch screens without requiring hover.
 
 The notebook route is `/s/:spaceId/notebooks/:notebookId?page=<pageId>`. Reads verify both
 `notebookId` and `spaceId` so a notebook cannot be rendered through another space's route.
-Writer waits for the page query to finish before checking the requested page.
+Writer waits for the notebook, its assets and its pages before updating the address.
+Opening an empty **Pages** group keeps `?folder=` even if filed pages load first.
 Missing or unknown `page` values are replaced
 with the first valid page. An empty notebook clears only the page parameter. Page selections
 update the query string so browser Back/Forward tracks them.
 
-**Page flow.** **Choose photos** accepts multiple image files; **Take photo** requests
+**Notebook folders.** A notebook can store an ordered `folders` list of IDs and titles.
+Each paper or photo page can hold one `folderId` from its notebook. Both fields are optional.
+An empty folder has a `?folder=<id>` address. The empty root uses `?folder=`. A page link
+opens its current folder even after a move. Empty folders persist independently of pages.
+Pages without a current folder appear under **Pages**, including while a peer catches up.
+
+The desktop strip uses two columns in 208 px, with **New folder** and **Pages** present
+even before the first folder is created. **Page thumbnails** toggles the strip for the current
+notebook view. The page row keeps the folder, position, previous and next chevrons, and
+labelled **Choose photos**, **Take photo** and **Blank page** icons with tooltips.
+Creating a folder from the page menu reveals the strip for inline naming.
+
+The desktop rail shows the open folder and unfiled pages. A closed folder shows a numeric
+count, including zero. The rail, page controls, save state, brush settings and Split headers
+use sentence-case 12 px Geist captions. High-contrast folder rows keep the paper background
+and mark hover and focus with an inset ink line. At widths below 768 px a picker
+above the page strip selects the visible group. New pages enter the open group. A folder's
+**+** and **New page** actions can also add a blank page directly to a closed folder.
+Previous, next, page numbers and page reordering use the visible group. The notebook's
+capacity still counts all groups.
+
+A folder can be renamed, moved up or down, or deleted with confirmation. Deletion clears
+membership in the same transaction and keeps every page and asset. Shift-click selects a
+range within a group. Dragging or **Page actions → Move to folder** moves the selection
+without changing page IDs. **New folder…** can file the selection atomically.
+
+**Paper pages.** **Blank page** appends an unbounded, initially unruled page and selects it.
+The page shares the notebook limit, page rail, ordering, URL and deletion behaviour with photos.
+The top row reserves the left side for navigation and the right side for adding pages and
+page actions. A floating toolbar offers pen, textured pencil, translucent highlighter, eraser,
+lasso, colour, undo and redo. Arrow keys move focus within the toolbar. The colour square
+or a second press on the active brush opens its colour, width and opacity controls. The tapered **Width** slider responds to pressing the track,
+dragging the thumb and keyboard input. The readout and sample update during adjustment.
+The pen spans 1.5–5 px (initially 3 px) and the pencil 1–4 px (initially 2 px), both in 0.1 px
+steps. The highlighter spans 8–36 px in 1 px steps and starts at 22 px. **Opacity** offers
+40%, 60%, 80% and 100%. Each brush retains its own settings when switching tools.
+
+**Page actions → Guides and input…** offers None, Ruled or Grid, touch input and zoom.
+**Eraser** removes
+whole strokes. A lasso selects strokes for moving or deleting. Undo and redo act per gesture.
+Equations stay as handwritten strokes. No recognition, inference or external service is involved.
+
+A pen or mouse writes. Scrolling or dragging with Space held pans a focused page. One finger
+pans by default, a pinch zooms, and two- and three-finger taps
+undo and redo respectively. Finger writing and touch rejection during pen contact are optional.
+Tablet controls are 44 px tall. **Fit writing** frames the drawing. Selecting the zoom
+percentage or **100%** in the guides panel resets magnification. **Read-only** keeps navigation and file export available. **Edit** restores the tools.
+
+Each completed change saves locally in order. **Saving…** and **Saved** indicate local persistence.
+If a write fails, Writer retains pending edits, offers **Try again** and warns before leaving.
+**Export handwriting (JSON)** saves the editable document including the guide, even after a save failure.
+**Import handwriting (JSON)…** validates a Paper v1 drawing up to 32 MiB before asking to
+replace the handwriting on the page and clear its undo history.
+A page accepts up to 25,000 strokes. Each stroke is limited to 100,000 samples and 8 MiB.
+PNG and SVG exports cover the writing on a white ground and omit guides.
+
+**Photo pages.** **Choose photos** accepts multiple image files; **Take photo** requests
 `capture="environment"` on browsers that honour the hint. If the selection would exceed the
 100-page limit, Writer reports how many photos fit before processing any of them. The standalone
 browser package validates and orientation-normalises each image, strips upload metadata by
 re-encoding the decoded pixels and preserves transparency in both the saved image and thumbnail.
 The desktop surface uses a vertical thumbnail rail and centred single-page viewer; on narrow screens the rail is horizontal.
 Page actions rotate, move earlier/later and delete. After deletion, focus moves to the nearest
-surviving page, or to the add-page action when the notebook becomes empty.
+surviving page in the group, or to the add-page action when the group becomes empty.
 
 The original prepared source remains viewable. Safe-vector assets use a validated data model which
 is rendered into application-owned SVG elements; arbitrary uploaded SVG markup is never rendered.
@@ -232,16 +300,24 @@ on the current stored page so that independent edits in different tabs survive.
 Before adding a page, the store checks the notebook, its current page count and total asset
 size in the same transaction that writes the page and its assets. Simultaneous imports from
 other tabs share the 100-page and 256 MiB limits.
+Saving ink checks that same byte limit inside the write transaction. Once the notebook is open,
+unchanged photos and thumbnails count towards the limit without being decrypted again.
+If two devices erase and restore the same stroke while offline, the restored stroke has one
+identity. Erasing it after sync removes it from the page.
+When a page reaches a device before its folder, a backup made on that device stores the page
+under **Pages**. The live page keeps its folder reference for the next sync.
 The notebook tables hold encrypted, space-scoped synced content. Peer catch-up and live updates
-use the table policy to transfer sources, thumbnails and vectors in chunks. Each offer must
+use the table policy to transfer sources, thumbnails, vectors and strokes in chunks. Each offer must
 match the asset's signed frame and scope. Transient image-processing state stays local.
 
-*Covered by:* `WriterNotebook.test.tsx`, `WriterNotebookLink.test.tsx`,
+*Covered by:* `seed.test.ts`, `defaultNotebook.test.ts`, `SidebarNav.test.tsx`, `notebookAssets.test.ts`,
+`e2e/notebook-default.spec.ts`, `e2e/notebook-folders.spec.ts`, `notebookFolders.test.ts`,
+`NotebookFolderRail.test.tsx`, `WriterNotebook.test.tsx`, `WriterNotebookLink.test.tsx`,
 `NotebookPageRail.test.tsx`, `NotebookPageViewer.test.tsx`, `NotebookPageMenu.test.tsx`,
 `NotebookPageControls.test.tsx`, `useNotebookPageActions.test.ts`,
 `useNotebookPageSelection.test.tsx`, `useNotebookPageImport.test.ts`, `writerNotebookStore.test.ts`,
 `notebookCapacity.test.ts`, `attachmentChunkStore.test.ts`,
-the `writer-notebook` package tests and `e2e/notebook-pages.spec.ts`.
+the `writer-notebook` package tests, `inkStore.test.ts`, `inkQueue.test.ts`, `e2e/notebook-pages.spec.ts` and `e2e/notebook-ink.spec.ts`.
 
 ---
 
@@ -265,6 +341,11 @@ Four modes, selected from the topbar tabs:
 Two panes separated by a draggable divider.
 
 **Right-pane picker.** A dropdown selects what fills the right pane: another document, the Brain Space (`dump`), **Citations**, or the **Library** (the PDF reading list, § 4.16). Opening a PDF from the library pane keeps the split: the reader renders **inside the pane** (`with=media:<id>`, deep-linkable), with a back affordance returning the pane to the list.
+
+**Notebook paper pages.** The right-hand picker also lists paper pages by notebook, folder and local page number in
+the current space. `with=notebook:<id>&page=<pageId>` opens the same editable page with the
+full floating toolbar. Zoom controls move above it in narrow panes. A stale page falls back to the first paper page in that notebook. An unavailable notebook
+returns to Brain Space. Switching pane type removes the page parameter.
 
 **Resizable divider.** Implements ARIA separator semantics (`role="separator"`, `aria-valuenow`, `aria-label="Resize split panes"`).
 
@@ -1126,7 +1207,7 @@ Manual export of an entire space as a canonical `.zip` archive with a human-read
 ├── connections.md      # note-to-note edge list
 ├── annotations.md      # highlights / comments per doc
 ├── palette.md          # highlight palette slots
-├── notebooks/          # readable notebook projection + prepared source pages
+├── notebooks/          # photo pages and editable handwriting JSON with SVG previews
 ├── records/            # canonical per-row JSON for lossless restore
 ├── assets/notebooks/   # canonical notebook binary assets
 └── manifest.json       # archive version, scope and record counts
@@ -1136,7 +1217,7 @@ Subsections nest under their parent section folder. Docs whose `sectionId` doesn
 
 Notebook records use `records/writerNotebooks/`, `records/writerNotebookPages/` and
 `records/writerNotebookAssets/`; binary data lives in `assets/notebooks/`, never as base64 JSON.
-Import remaps notebook/page/asset identities and their references. Restore replaces the existing
+Import remaps notebook, folder, page and asset identities and their references. Stroke IDs remain stable within the remapped page. Restore replaces the existing
 notebook subtree transactionally. The parser validates ownership, asset kinds and resource ceilings,
 including safe-vector documents, before any rows are written.
 
@@ -1435,8 +1516,7 @@ article renderer shows it as a `Kbd`, and search excerpts show the same formatte
 - **Notebook package/integration:** standalone package boundary/consumer tests, browser image processing, Writer store adapter, archive/import/restore and space-cascade coverage.
 - **Theme / tours:** `ThemeProvider`, `tokens`, `HelpMenu`, `storage`, `useTour`, `useAutoTour`.
 
-Notebook E2E coverage is intentionally deferred for this branch; the notebook work is not claimed
-E2E-green until those Playwright flows are added and run.
+Notebook browser tests cover photos, handwriting, export, the split pane and paired-device updates.
 
 ---
 
@@ -1465,7 +1545,7 @@ These exist as scaffolding only — they are visible in the UI but not yet funct
 - **Doc** — A single document edited in the Lexical editor.
 - **Brain Space** *(also: "dump")* — The freeform visual canvas of notes attached to a space.
 - **Note** — A unit on the Brain Space canvas. Has a *kind*, a *state*, optional connections, and an optional linked doc.
-- **Notebook** — A Workshop-owned, ordered collection of photographed or imported pages within a space. Distinct from a Brain Space Note.
+- **Notebook** — A Workshop collection of handwritten paper pages and photos with optional folders. Distinct from a Brain Space Note.
 - **Notebook page** — One ordered image page in a Notebook, with prepared source/thumbnail assets and optional validated vector output.
 - **Connection** — A visual link between two Brain Space notes.
 - **Citation** — A bibliographic entry, BibTeX-style, scoped to a space.
