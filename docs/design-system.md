@@ -697,7 +697,7 @@ colour for legibility on tint, and hover/active states).
 
 | Role | Tint | Base | Deep | Used for |
 |---|---|---|---|---|
-| **Error** | `#FBEBE7` | `#E8341A` (chili) | `#A60321` | Field errors, danger toasts, destructive confirms. |
+| **Error** | `#FBEBE7` | `#E11D2E` (chili) | `#A60321` | Field errors, danger toasts, destructive confirms. |
 | **Warning** | `#FFEBD6` (peach) | `#F4B41A` (saffron) | `#E65C00` (orange) | About-to-overwrite notices, quota nudges, "unsaved changes". |
 | **Success** | `#E8EFE6` | `#1B9A52` (emerald) | `#17695A` (viridis) | "Saved", "Sent", finished imports. |
 | **Info** | `#E7ECF4` | `#1F86D6` (electric blue) | `#14568F` | Tips, "what's new", neutral notices; alpha build status badge and banner. |
