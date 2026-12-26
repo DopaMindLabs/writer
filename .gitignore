@@ -42,7 +42,8 @@ plans
 
 coverage
 e2e-coverage
-.claude/
+.claude/*
+!.claude/settings.json
 CLAUDE.md
 
 # Storybook
