@@ -12773,6 +12773,48 @@ function dsIsDark() {
   return C.white === DS_THEMES.dark.white;
 }
 
+// In light, a 1 px ink outline is a fine dark line. Flipped, it is a bright
+// white one and shouts. So in dark, outlines step down to a quieter grey from
+// the same scale: menus and windows use rule, as the app's menus do; outlined
+// controls and section lines use ink4. Kept in ink: filled parts, focused
+// fields, ticked boxes, active markers and link underlines.
+(function () {
+  var create = React.createElement;
+  var INLINE = ['span', 'a', 'button', 'input', 'textarea'];
+  React.createElement = function (type, props) {
+    var st = props && props.style;
+    if (typeof type !== 'string' || !st || !dsIsDark()) return create.apply(React, arguments);
+    var line = "1px solid ".concat(C.ink);
+    var next = {};
+    var small = typeof st.width === 'number' && st.width <= 16 && st.display !== 'inline-grid';
+    if (st.border === line && st.background !== C.ink && !st.transition && !small) {
+      var floats = st.boxShadow || st.position === 'absolute' || type === 'div' && st.background === C.white;
+      next.border = "1px solid ".concat(floats ? C.rule : C.ink4);
+    }
+    if (!INLINE.includes(type) && !st.transition && !props['data-focused']) {
+      if (st.borderTop === line) next.borderTop = "1px solid ".concat(C.ink4);
+      if (st.borderBottom === line) next.borderBottom = "1px solid ".concat(C.ink4);
+    }
+    // Captions over a photo sit on a fixed dark strip, so their text stays light.
+    if (st.color === C.white && /^rgba\(17,17,17/.test(st.background)) next.color = C.ink;
+    if (!Object.keys(next).length) return create.apply(React, arguments);
+    var args = Array.prototype.slice.call(arguments);
+    args[1] = Object.assign({}, props, {
+      style: Object.assign({}, st, next)
+    });
+    return create.apply(React, args);
+  };
+})();
+
+// Photos can't load from other sites inside the design viewer, so every photo
+// on this page is a plain grey picture placeholder. (Icon: Lucide "image".)
+window.pic = function (seed, w, h) {
+  if (!seed) return null;
+  var size = Math.min(w, h) * 0.24;
+  var svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"".concat(w, "\" height=\"").concat(h, "\" viewBox=\"0 0 ").concat(w, " ").concat(h, "\">") + "<rect width=\"100%\" height=\"100%\" fill=\"".concat(C.rule, "\"/>") + "<svg x=\"".concat((w - size) / 2, "\" y=\"").concat((h - size) / 2, "\" width=\"").concat(size, "\" height=\"").concat(size, "\" viewBox=\"0 0 24 24\" ") + "fill=\"none\" stroke=\"".concat(dsIsDark() ? C.ink3 : C.ink4, "\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">") + "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/>" + "<path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/></svg></svg>";
+  return "data:image/svg+xml,".concat(encodeURIComponent(svg));
+};
+
 // Cards whose colours have no agreed dark values. Tagged in the dark theme.
 var DS_NO_DARK_CARDS = ['Semantic palette', 'Status palette', 'StatusGlyph', 'StatusBadge', 'FieldError', 'InlineBanner', 'Toast', 'Annotation system', 'Highlight colours', 'AnnotationPanel · FormatPopover', 'OpenCallCard'];
 function DSThemeSwitch(_ref) {
@@ -13059,7 +13101,7 @@ function DSSideTag(_ref8) {
       whiteSpace: 'nowrap',
       color: C.ink2,
       background: C.white,
-      border: "1px ".concat(social ? 'dashed' : 'solid', " ").concat(C.ink3),
+      border: "1px ".concat(social ? 'dashed' : 'solid', " ").concat(dsIsDark() ? C.ink4 : C.ink3),
       padding: '4px 7px'
     }
   }, side);
@@ -13073,8 +13115,8 @@ function DSGapTag() {
       lineHeight: 1,
       whiteSpace: 'nowrap',
       display: 'inline-block',
-      color: C.white,
-      background: C.ink,
+      color: C.ink,
+      background: C.rule,
       padding: '5px 8px'
     }
   }, "No dark colours yet");
@@ -15008,6 +15050,7 @@ function SearchField(_ref4) {
     _ref4$focused = _ref4.focused,
     focused = _ref4$focused === void 0 ? false : _ref4$focused;
   return /*#__PURE__*/React.createElement("div", {
+    "data-focused": focused || undefined,
     style: {
       display: 'flex',
       alignItems: 'center',
@@ -15055,6 +15098,7 @@ function Select(_ref5) {
     focused = _ref5$focused === void 0 ? false : _ref5$focused;
   var v = value !== null && value !== void 0 ? value : options[0];
   return /*#__PURE__*/React.createElement("div", {
+    "data-focused": focused || undefined,
     style: {
       display: 'inline-flex',
       alignItems: 'center',
