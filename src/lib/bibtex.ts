@@ -1,55 +1,23 @@
-import * as bibParser from '@retorquere/bibtex-parser';
+import { init, parse, type Fields, type Name } from '@retorquere/bibtex-parser';
+import wasmUrl from '@retorquere/bibtex-parser/bibtex_parser_bg.wasm?url';
 import { db } from '@/db/db';
 import { newId } from './ids';
 import type { Citation } from '@/db/schema';
 import type { PrincipalId } from 'writer-sync/core';
 import { newEntityMetadata } from '@/lib/writerSyncIntegration/writerEntityMetadata';
 
-interface Creator {
-  name?: string;
-  firstName?: string;
-  lastName?: string;
-  prefix?: string;
-  suffix?: string;
-}
-
-interface RawEntry {
-  key?: string;
-  type?: string;
-  fields?: Record<string, unknown>;
-}
-
-const stringField = (v: unknown): string | undefined => {
-  if (typeof v === 'string') return v.trim();
-  if (Array.isArray(v) && typeof v[0] === 'string') return (v[0]).trim();
-  return undefined;
+const extractYear = (value?: string): number => {
+  const match = /\d{4}/.exec(value ?? '');
+  return match ? Number(match[0]) : 0;
 };
 
-const numberField = (v: unknown): number | undefined => {
-  if (typeof v === 'number') return v;
-  if (typeof v === 'string') {
-    const m = /\d{4}/.exec(v);
-    if (m) return parseInt(m[0], 10);
-  }
-  return undefined;
-};
-
-const formatCreator = (c: Creator): string => {
+const formatCreator = (c: Name): string => {
   if (c.name) return c.name;
   if (c.lastName === 'others' && !c.firstName) return 'et al.';
   return [c.prefix, c.firstName, c.lastName, c.suffix].filter(Boolean).join(' ');
 };
 
-const extractAuthors = (fields: Record<string, unknown>): string => {
-  const author = fields.author;
-  if (Array.isArray(author) && author.length > 0 && typeof author[0] === 'object') {
-    const names = (author as Creator[]).map(formatCreator).filter(Boolean);
-    if (names.length > 0) return names.join(', ');
-  }
-  return stringField(author) ?? '(unknown)';
-};
-
-const mapType = (type: string | undefined): Citation['type'] => {
+const mapType = (type: string): Citation['type'] => {
   switch (type) {
     case 'book':
     case 'booklet':
@@ -61,37 +29,37 @@ const mapType = (type: string | undefined): Citation['type'] => {
     case 'inbook':
     case 'incollection':
       return 'chapter';
-    case undefined:
-      return 'misc';
     default:
       return 'misc';
   }
 };
 
-export const parseBibtexText = (
+export const parseBibtexText = async (
   text: string,
   spaceId: string,
   principal: PrincipalId,
 ): Promise<Citation[]> => {
-  const parsed = (bibParser as unknown as { parse: (s: string) => { entries?: RawEntry[] } }).parse(text);
+  await init({ module_or_path: wasmUrl });
+  const { entries } = parse(text);
   const out: Citation[] = [];
-  for (const entry of parsed.entries ?? []) {
+  for (const entry of entries) {
     if (!entry.key) continue;
-    const fields = entry.fields ?? {};
+    const fields: Partial<Fields> = entry.fields;
+    const authors = fields.author?.map(formatCreator).filter(Boolean) ?? [];
     out.push({
       // An imported citation joins the access scope of the target space.
       ...newEntityMetadata(spaceId, principal),
       id: newId(),
       spaceId,
       key: entry.key,
-      authors: extractAuthors(fields),
-      title: stringField(fields.title) ?? '(untitled)',
-      year: numberField(fields.year ?? fields.date) ?? 0,
+      authors: authors.length > 0 ? authors.join(', ') : '(unknown)',
+      title: fields.title?.trim() ?? '(untitled)',
+      year: extractYear(fields.year ?? fields.date),
       type: mapType(entry.type),
       useCount: 0,
     });
   }
-  return Promise.resolve(out);
+  return out;
 };
 
 export const parseBibtexFile = async (
