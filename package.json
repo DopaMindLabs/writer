@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@dopamindlabs/writer-pdf": "git+https://github.com/DopaMindLabs/writer-pdf.git#994bf48e57a93c074d073fbc7c7b2497f9381753",
-    "@dopamindlabs/writer-ui": "git+https://github.com/DopaMindLabs/writer-ui.git#bab6d00e5a5394882cb1775bf437cf08101a5be5",
+    "@dopamindlabs/writer-ui": "git+https://github.com/DopaMindLabs/writer-ui.git#develop",
     "@fontsource/geist": "^5.3.1",
     "@fontsource/geist-mono": "^5.3.1",
     "@fontsource/source-serif-4": "^5.3.2",
