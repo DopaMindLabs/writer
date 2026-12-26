@@ -2,11 +2,6 @@
 
 exports[`Popover primitives > snapshot > should match the snapshot of the open popover content 1`] = `
 <body>
-  <span
-    data-radix-focus-guard=""
-    style="outline: medium; opacity: 0; position: fixed; pointer-events: none;"
-    tabindex="0"
-  />
   <div>
     <button
       aria-controls="radix-_r_*_"
@@ -44,10 +39,5 @@ exports[`Popover primitives > snapshot > should match the snapshot of the open p
       </button>
     </div>
   </div>
-  <span
-    data-radix-focus-guard=""
-    style="outline: medium; opacity: 0; position: fixed; pointer-events: none;"
-    tabindex="0"
-  />
 </body>
 `;

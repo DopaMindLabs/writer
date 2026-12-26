@@ -71,4 +71,4 @@ export interface TrustedDeviceRecord {
 export const isTrustedForSession = (
   record: TrustedDeviceRecord | null,
 ): record is TrustedDeviceRecord =>
-  record !== null && record.status === TrustedDeviceStatus.Active;
+  record?.status === TrustedDeviceStatus.Active;
