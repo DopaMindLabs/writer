@@ -58,6 +58,19 @@ enforced by ESLint (`npm run lint`) and a pre-commit hook. See
 edited code must lint clean (warnings included), while a historical backlog is tracked as
 warnings.
 
+## Commit identity
+
+Copy your GitHub noreply address from [Settings → Emails](https://github.com/settings/emails).
+Set it for this checkout with `git config --local user.email "YOUR_NOREPLY_ADDRESS"`.
+GitHub supports `ID+USERNAME@users.noreply.github.com` and, for older accounts,
+`USERNAME@users.noreply.github.com`. Use the address GitHub lists for your account.
+
+**Validate GitHub commit identities** checks the author, committer and every
+`Co-authored-by` trailer on pull requests and pushes to `develop`. Each identity
+must link to the matching GitHub account. Dependabot and GitHub Actions are the
+approved bots. GitHub's web interface may act as committer. The check validates
+attribution and email privacy. It does not verify commit signatures.
+
 ## License
 
 LIpsum Writer is source-available under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/).
