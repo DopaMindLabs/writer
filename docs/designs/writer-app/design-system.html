@@ -18,6 +18,13 @@
   .ds-hrow::-webkit-scrollbar-track { background: transparent; }
   .ds-hrow::-webkit-scrollbar-thumb { background: #e5e5e5; border-radius: 8px; }
   .ds-hrow::-webkit-scrollbar-thumb:hover { background: #a3a3a3; }
+  /* dark theme, set by the Light / Dark switch in ds-page.jsx */
+  html[data-theme='dark'] { color-scheme: dark; }
+  html[data-theme='dark'], html[data-theme='dark'] body { background: #1a1a1a; color: #f5f5f5; }
+  html[data-theme='dark'] ::selection { background: #f5f5f5; color: #111; }
+  html[data-theme='dark'] .ds-hrow::-webkit-scrollbar-thumb { background: #2c2c2c; }
+  html[data-theme='dark'] .ds-hrow::-webkit-scrollbar-thumb:hover { background: #5a5a5a; }
+  .ds-theme button:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -12731,6 +12738,81 @@ var SF = window.SERIF;
 var SS = window.SANS;
 var MN = window.MONO;
 
+// ── theme ───────────────────────────────────────────────────────────
+// Every part reads its greys from window.BW when it draws, so changing the
+// values here and drawing again re-themes the whole page. The dark values are
+// the ones the Writer app ships (tokens under [data-theme='dark']).
+var DS_THEMES = {
+  light: {
+    white: '#ffffff',
+    off: '#fafafa',
+    rule: '#e5e5e5',
+    ruleS: '#f0f0f0',
+    ink4: '#a3a3a3',
+    ink3: '#737373',
+    ink2: '#404040',
+    ink: '#111111'
+  },
+  dark: {
+    white: '#111111',
+    off: '#1a1a1a',
+    rule: '#2c2c2c',
+    ruleS: '#1f1f1f',
+    ink4: '#5a5a5a',
+    ink3: '#8a8a8a',
+    ink2: '#c8c8c8',
+    ink: '#f5f5f5'
+  }
+};
+function dsApplyTheme(dark) {
+  var name = dark ? 'dark' : 'light';
+  Object.assign(C, DS_THEMES[name]);
+  document.documentElement.dataset.theme = name;
+}
+function dsIsDark() {
+  return C.white === DS_THEMES.dark.white;
+}
+
+// Cards whose colours have no agreed dark values. Tagged in the dark theme.
+var DS_NO_DARK_CARDS = ['Semantic palette', 'Status palette', 'StatusGlyph', 'StatusBadge', 'FieldError', 'InlineBanner', 'Toast', 'Annotation system', 'Highlight colours', 'AnnotationPanel · FormatPopover', 'OpenCallCard'];
+function DSThemeSwitch(_ref) {
+  var dark = _ref.dark,
+    onDark = _ref.onDark;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ds-theme",
+    role: "group",
+    "aria-label": "Theme",
+    style: {
+      display: 'flex',
+      gap: 6
+    }
+  }, [['Light', false], ['Dark', true]].map(function (_ref2) {
+    var _ref3 = _slicedToArray(_ref2, 2),
+      label = _ref3[0],
+      value = _ref3[1];
+    var on = dark === value;
+    return /*#__PURE__*/React.createElement("button", {
+      key: label,
+      type: "button",
+      "aria-pressed": on,
+      onClick: function onClick() {
+        return onDark(value);
+      },
+      style: {
+        fontFamily: SS,
+        fontSize: 13,
+        fontWeight: on ? 500 : 400,
+        padding: '6px 14px',
+        cursor: 'pointer',
+        borderRadius: 0,
+        border: "1px solid ".concat(on ? C.ink : C.rule),
+        background: on ? C.ink : C.white,
+        color: on ? C.white : C.ink2
+      }
+    }, label);
+  }));
+}
+
 // ── layout constants ────────────────────────────────────────────────
 var PAGE_W = 1240; // max-width column for the spec
 var TOC_W = 220;
@@ -12743,8 +12825,8 @@ var CONTENT_LEFT = TOC_LEFT + TOC_W + TOC_GAP; // 308 px
 var TOC_BREAKPOINT = 1080;
 
 // ─── page wrapper ───────────────────────────────────────────────────
-function DSPage(_ref) {
-  var children = _ref.children;
+function DSPage(_ref4) {
+  var children = _ref4.children;
   var _React$useState = React.useState(typeof window !== 'undefined' ? window.innerWidth >= TOC_BREAKPOINT : true),
     _React$useState2 = _slicedToArray(_React$useState, 2),
     wide = _React$useState2[0],
@@ -12864,9 +12946,11 @@ function DSHeader() {
 }
 
 // ─── floating TOC ───────────────────────────────────────────────────
-function DSToc(_ref2) {
-  var items = _ref2.items,
-    active = _ref2.active;
+function DSToc(_ref5) {
+  var items = _ref5.items,
+    active = _ref5.active,
+    dark = _ref5.dark,
+    onDark = _ref5.onDark;
   var _React$useState3 = React.useState(typeof window !== 'undefined' ? window.innerWidth >= TOC_BREAKPOINT : true),
     _React$useState4 = _slicedToArray(_React$useState3, 2),
     show = _React$useState4[0],
@@ -12880,7 +12964,18 @@ function DSToc(_ref2) {
       return window.removeEventListener('resize', onResize);
     };
   }, []);
-  if (!show) return null;
+  // No room for the rail: the switch stays, pinned to the corner.
+  if (!show) return /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'fixed',
+      top: 12,
+      right: 12,
+      zIndex: 5
+    }
+  }, /*#__PURE__*/React.createElement(DSThemeSwitch, {
+    dark: dark,
+    onDark: onDark
+  }));
   return /*#__PURE__*/React.createElement("nav", {
     style: {
       position: 'fixed',
@@ -12897,16 +12992,23 @@ function DSToc(_ref2) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
+      marginBottom: 24
+    }
+  }, /*#__PURE__*/React.createElement(DSThemeSwitch, {
+    dark: dark,
+    onDark: onDark
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
       fontFamily: MN,
       fontSize: 9,
       color: C.ink4,
       letterSpacing: 1,
       marginBottom: 10
     }
-  }, "CONTENTS"), items.map(function (_ref3, i) {
-    var _ref4 = _slicedToArray(_ref3, 2),
-      id = _ref4[0],
-      label = _ref4[1];
+  }, "CONTENTS"), items.map(function (_ref6, i) {
+    var _ref7 = _slicedToArray(_ref6, 2),
+      id = _ref7[0],
+      label = _ref7[1];
     var on = id === active;
     return /*#__PURE__*/React.createElement("a", {
       key: id,
@@ -12945,8 +13047,8 @@ function dsCardSide(name) {
   if (DS_SOCIAL_CARDS.includes(name)) return DS_SOCIAL;
   return DS_WRITER_CARDS.includes(name) ? 'Writer' : null;
 }
-function DSSideTag(_ref5) {
-  var side = _ref5.side;
+function DSSideTag(_ref8) {
+  var side = _ref8.side;
   var social = side === DS_SOCIAL;
   return /*#__PURE__*/React.createElement("span", {
     style: {
@@ -12962,15 +13064,30 @@ function DSSideTag(_ref5) {
     }
   }, side);
 }
+function DSGapTag() {
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: SS,
+      fontSize: 12,
+      fontWeight: 500,
+      lineHeight: 1,
+      whiteSpace: 'nowrap',
+      display: 'inline-block',
+      color: C.white,
+      background: C.ink,
+      padding: '5px 8px'
+    }
+  }, "No dark colours yet");
+}
 
 // ─── section heading ────────────────────────────────────────────────
-function DSSection(_ref6) {
-  var n = _ref6.n,
-    id = _ref6.id,
-    title = _ref6.title,
-    intro = _ref6.intro,
-    side = _ref6.side,
-    children = _ref6.children;
+function DSSection(_ref9) {
+  var n = _ref9.n,
+    id = _ref9.id,
+    title = _ref9.title,
+    intro = _ref9.intro,
+    side = _ref9.side,
+    children = _ref9.children;
   return /*#__PURE__*/React.createElement("section", {
     id: id,
     style: {
@@ -13023,9 +13140,9 @@ function DSSection(_ref6) {
 }
 
 // ─── sub-group inside a section ─────────────────────────────────────
-function DSGroup(_ref7) {
-  var label = _ref7.label,
-    children = _ref7.children;
+function DSGroup(_ref0) {
+  var label = _ref0.label,
+    children = _ref0.children;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       marginBottom: 36
@@ -13048,18 +13165,18 @@ function DSGroup(_ref7) {
 // Wraps a single component example. Headline = normalized name; small mono
 // caption underneath = the source-file name. Description is one italic line.
 // The example slot has a neutral off-white ground that can be overridden.
-function DSCard(_ref8) {
-  var name = _ref8.name,
-    source = _ref8.source,
-    desc = _ref8.desc,
-    _ref8$bg = _ref8.bg,
-    bg = _ref8$bg === void 0 ? C.white : _ref8$bg,
-    _ref8$pad = _ref8.pad,
-    pad = _ref8$pad === void 0 ? 24 : _ref8$pad,
-    _ref8$full = _ref8.full,
-    full = _ref8$full === void 0 ? false : _ref8$full,
-    minHeight = _ref8.minHeight,
-    children = _ref8.children;
+function DSCard(_ref1) {
+  var name = _ref1.name,
+    source = _ref1.source,
+    desc = _ref1.desc,
+    _ref1$bg = _ref1.bg,
+    bg = _ref1$bg === void 0 ? C.white : _ref1$bg,
+    _ref1$pad = _ref1.pad,
+    pad = _ref1$pad === void 0 ? 24 : _ref1$pad,
+    _ref1$full = _ref1.full,
+    full = _ref1$full === void 0 ? false : _ref1$full,
+    minHeight = _ref1.minHeight,
+    children = _ref1.children;
   var side = dsCardSide(name);
   return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -13092,7 +13209,11 @@ function DSCard(_ref8) {
     }
   }, /*#__PURE__*/React.createElement(DSSideTag, {
     side: side
-  })), source && /*#__PURE__*/React.createElement("div", {
+  })), dsIsDark() && DS_NO_DARK_CARDS.includes(name) && /*#__PURE__*/React.createElement("div", {
+    style: {
+      margin: '10px 0'
+    }
+  }, /*#__PURE__*/React.createElement(DSGapTag, null)), source && /*#__PURE__*/React.createElement("div", {
     className: "ds-mono",
     style: {
       fontFamily: MN,
@@ -13124,11 +13245,11 @@ function DSCard(_ref8) {
 }
 
 // ─── horizontal scroll row (for wide components) ────────────────────
-function DSRow(_ref9) {
-  var children = _ref9.children,
-    _ref9$bg = _ref9.bg,
-    bg = _ref9$bg === void 0 ? C.off : _ref9$bg,
-    height = _ref9.height;
+function DSRow(_ref10) {
+  var children = _ref10.children,
+    _ref10$bg = _ref10.bg,
+    bg = _ref10$bg === void 0 ? C.off : _ref10$bg,
+    height = _ref10.height;
   return /*#__PURE__*/React.createElement("div", {
     className: "ds-hrow",
     style: {
@@ -13151,12 +13272,12 @@ function DSRow(_ref9) {
 }
 
 // ─── responsive grid ────────────────────────────────────────────────
-function DSGrid(_ref0) {
-  var _ref0$cols = _ref0.cols,
-    cols = _ref0$cols === void 0 ? 3 : _ref0$cols,
-    _ref0$gap = _ref0.gap,
-    gap = _ref0$gap === void 0 ? 16 : _ref0$gap,
-    children = _ref0.children;
+function DSGrid(_ref11) {
+  var _ref11$cols = _ref11.cols,
+    cols = _ref11$cols === void 0 ? 3 : _ref11$cols,
+    _ref11$gap = _ref11.gap,
+    gap = _ref11$gap === void 0 ? 16 : _ref11$gap,
+    children = _ref11.children;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
@@ -13168,8 +13289,8 @@ function DSGrid(_ref0) {
 }
 
 // ─── state label (tiny mono caption above a state demo) ─────────────
-function DSStateLabel(_ref1) {
-  var children = _ref1.children;
+function DSStateLabel(_ref12) {
+  var children = _ref12.children;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: MN,
@@ -13183,15 +13304,15 @@ function DSStateLabel(_ref1) {
 }
 
 // ─── stand-alone label + caption (used inside Foundations) ──────────
-function DSSwatch(_ref10) {
-  var name = _ref10.name,
-    value = _ref10.value,
-    _ref10$contrast = _ref10.contrast,
-    contrast = _ref10$contrast === void 0 ? false : _ref10$contrast,
-    _ref10$w = _ref10.w,
-    w = _ref10$w === void 0 ? 140 : _ref10$w,
-    _ref10$h = _ref10.h,
-    h = _ref10$h === void 0 ? 96 : _ref10$h;
+function DSSwatch(_ref13) {
+  var name = _ref13.name,
+    value = _ref13.value,
+    _ref13$contrast = _ref13.contrast,
+    contrast = _ref13$contrast === void 0 ? false : _ref13$contrast,
+    _ref13$w = _ref13.w,
+    w = _ref13$w === void 0 ? 140 : _ref13$w,
+    _ref13$h = _ref13.h,
+    h = _ref13$h === void 0 ? 96 : _ref13$h;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       width: w
@@ -13231,7 +13352,9 @@ Object.assign(window, {
   DSGrid: DSGrid,
   DSStateLabel: DSStateLabel,
   DSSwatch: DSSwatch,
-  DSSideTag: DSSideTag
+  DSSideTag: DSSideTag,
+  dsApplyTheme: dsApplyTheme,
+  dsIsDark: dsIsDark
 });
 </script>
 <script>
@@ -13681,7 +13804,7 @@ var _window = window,
 
 // ═══════ Color scale ═══════════════════════════════════════════════
 function FoundationColor() {
-  var swatches = [['Color.white', '#ffffff', true, 'Page ground (Reading, Library, Daily).'], ['Color.off', '#fafafa', true, 'Sidebar tint, side rails, table-of-contents grounds.'], ['Color.rule', '#e5e5e5', true, 'Standard hairline rule.'], ['Color.ruleS', '#f0f0f0', true, 'Softer rule (within tinted areas).'], ['Color.ink4', '#a3a3a3', false, 'Micro-meta: word counts, plate numbers.'], ['Color.ink3', '#737373', false, 'Meta, captions, blurbs.'], ['Color.ink2', '#404040', false, 'Body prose.'], ['Color.ink', '#111111', false, 'Headlines, primary text, fills.']];
+  var swatches = [['Color.white', F_C.white, true, 'Page ground (Reading, Library, Daily).'], ['Color.off', F_C.off, true, 'Sidebar tint, side rails, table-of-contents grounds.'], ['Color.rule', F_C.rule, true, 'Standard hairline rule.'], ['Color.ruleS', F_C.ruleS, true, 'Softer rule (within tinted areas).'], ['Color.ink4', F_C.ink4, window.dsIsDark(), 'Micro-meta: word counts, plate numbers.'], ['Color.ink3', F_C.ink3, false, 'Meta, captions, blurbs.'], ['Color.ink2', F_C.ink2, false, 'Body prose.'], ['Color.ink', F_C.ink, false, 'Headlines, primary text, fills.']];
   return /*#__PURE__*/React.createElement(DSCard, {
     name: "Color scale",
     source: "window.BW \xB7 ink/off/rule",
@@ -13700,12 +13823,12 @@ function FoundationColor() {
       contrast = _ref2[2],
       note = _ref2[3];
     return /*#__PURE__*/React.createElement("div", {
-      key: v
+      key: n
     }, /*#__PURE__*/React.createElement("div", {
       style: {
         height: 84,
         background: v,
-        border: v === '#ffffff' ? "1px solid ".concat(F_C.rule) : 'transparent',
+        border: n === 'Color.white' ? "1px solid ".concat(F_C.rule) : 'transparent',
         color: contrast ? F_C.ink : F_C.white,
         fontFamily: F_MN,
         fontSize: 10,
@@ -13759,7 +13882,7 @@ function FoundationSemantic() {
         height: 56,
         background: v,
         border: v.toLowerCase() === '#ffffff' ? "1px solid ".concat(F_C.rule) : 'transparent',
-        color: dark ? F_C.ink : F_C.white,
+        color: dark ? '#111111' : '#ffffff',
         fontFamily: F_MN,
         fontSize: 9,
         letterSpacing: 0.4,
@@ -14240,7 +14363,7 @@ function FoundationHairlines() {
       color: F_C.ink4,
       letterSpacing: 0.4
     }
-  }, "#e5e5e5 \xB7 1px")), /*#__PURE__*/React.createElement("div", {
+  }, F_C.rule, " \xB7 1px")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       alignItems: 'center',
@@ -14268,7 +14391,7 @@ function FoundationHairlines() {
       color: F_C.ink4,
       letterSpacing: 0.4
     }
-  }, "#f0f0f0 \xB7 1px")), /*#__PURE__*/React.createElement("div", {
+  }, F_C.ruleS, " \xB7 1px")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 18
@@ -15822,7 +15945,7 @@ function StatusPalette() {
           height: 56,
           background: hex,
           border: step === 'tint' ? "1px solid ".concat(ST_C.rule) : 'transparent',
-          color: onDark ? ST_C.white : ST_C.ink,
+          color: onDark ? '#ffffff' : '#111111',
           fontFamily: ST_MN,
           fontSize: 10,
           letterSpacing: 0.6,
@@ -18807,7 +18930,8 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 var APP_DEFAULTS = /*EDITMODE-BEGIN*/{
   "images": true,
-  "color": true
+  "color": true,
+  "dark": false
 } /*EDITMODE-END*/;
 var TOC = [['principles', 'Principles'], ['foundations', 'Foundations'], ['atoms', 'Atoms'], ['forms', 'Forms'], ['status', 'Status & feedback'], ['cards', 'Cards'], ['navigation', 'Navigation'], ['writer', 'Writer chrome'], ['patterns', 'Patterns'], ['in-app', 'In the app only'], ['app-icons', 'App icons']];
 
@@ -18871,6 +18995,11 @@ function DSApp() {
     _React$useState2 = _slicedToArray(_React$useState, 2),
     active = _React$useState2[0],
     setActive = _React$useState2[1];
+  // Set the greys before anything below draws.
+  window.dsApplyTheme(t.dark);
+  var onDark = function onDark(v) {
+    return setTweak('dark', v);
+  };
 
   // Scroll-spy — set active to whichever section's heading sits closest to
   // the top of the viewport.
@@ -18908,8 +19037,12 @@ function DSApp() {
     value: t.color
   }, /*#__PURE__*/React.createElement(window.DSToc, {
     items: TOC,
-    active: active
-  }), /*#__PURE__*/React.createElement(window.DSPage, null, /*#__PURE__*/React.createElement(window.DSHeader, null), /*#__PURE__*/React.createElement(window.PrinciplesSection, null), /*#__PURE__*/React.createElement(window.FoundationsSection, null), /*#__PURE__*/React.createElement(window.AtomsSection, null), /*#__PURE__*/React.createElement(window.FormsSection, null), /*#__PURE__*/React.createElement(window.StatusSection, null), /*#__PURE__*/React.createElement(window.CardsSection, null), /*#__PURE__*/React.createElement(window.NavigationSection, null), /*#__PURE__*/React.createElement(window.WriterChromeSection, null), /*#__PURE__*/React.createElement(window.PatternsSection, null), /*#__PURE__*/React.createElement(InAppOnlySection, null), /*#__PURE__*/React.createElement(window.AppIconsSection, null), /*#__PURE__*/React.createElement("footer", {
+    active: active,
+    dark: t.dark,
+    onDark: onDark
+  }), /*#__PURE__*/React.createElement(window.DSPage, {
+    key: t.dark ? 'dark' : 'light'
+  }, /*#__PURE__*/React.createElement(window.DSHeader, null), /*#__PURE__*/React.createElement(window.PrinciplesSection, null), /*#__PURE__*/React.createElement(window.FoundationsSection, null), /*#__PURE__*/React.createElement(window.AtomsSection, null), /*#__PURE__*/React.createElement(window.FormsSection, null), /*#__PURE__*/React.createElement(window.StatusSection, null), /*#__PURE__*/React.createElement(window.CardsSection, null), /*#__PURE__*/React.createElement(window.NavigationSection, null), /*#__PURE__*/React.createElement(window.WriterChromeSection, null), /*#__PURE__*/React.createElement(window.PatternsSection, null), /*#__PURE__*/React.createElement(InAppOnlySection, null), /*#__PURE__*/React.createElement(window.AppIconsSection, null), /*#__PURE__*/React.createElement("footer", {
     style: {
       marginTop: 80,
       paddingTop: 28,
@@ -18929,6 +19062,12 @@ function DSApp() {
   }), /*#__PURE__*/React.createElement("span", null, "SEE ALSO \xB7 Lorem Ipsum - Design System.md"))), /*#__PURE__*/React.createElement(TweaksPanel, {
     title: "Tweaks"
   }, /*#__PURE__*/React.createElement(TweakSection, {
+    label: "Theme"
+  }, /*#__PURE__*/React.createElement(TweakToggle, {
+    label: "Dark",
+    value: t.dark,
+    onChange: onDark
+  })), /*#__PURE__*/React.createElement(TweakSection, {
     label: "Imagery"
   }, /*#__PURE__*/React.createElement(TweakToggle, {
     label: "Show images",
