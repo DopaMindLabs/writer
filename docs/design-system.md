@@ -734,8 +734,14 @@ colour for legibility on tint, and hover/active states).
 > **Warning orange is for icons and borders only.** On the warning tint it reaches 3.1:1, which
 > passes the 3:1 minimum for non-text parts but not the 4.5:1 minimum for small text (§11.3).
 >
-> **Open: dark and high-contrast values.** These steps are for the light theme. `dark` and
-> `hc-*` have no agreed tint, base and deep yet, so they keep the shipped tokens (§5.2).
+> **Dark and high contrast (proposed 26 December 2026, awaiting review).** In writer-ui PR 4, not yet
+> in this app, which keeps the shipped tokens (§5.2). Every value comes from the table above or the greys.
+>
+> | Theme | Box | Words and symbol in the box | Icons and edges on the page | Status words on the page |
+> |---|---|---|---|---|
+> | `dark` | Deep | `#F5F5F5`, or `#111111` on orange | Base | `#F5F5F5` |
+> | `hc-light` | Tint | `#000000` | Base, or `#E65C00` for warning | `#000000` |
+> | `hc-dark` | Tint | `#000000` | Base, or `#E65C00` for warning | `#FFFFFF` |
 
 ### 5.2 Implementation status in this repo
 
@@ -1072,6 +1078,11 @@ under light handwriting.
 > | `--hl-green` | `#d6ebcf` | 15.0:1 |
 > | `--hl-ash` | `#e0cff0` | 12.9:1 |
 >
+> **High contrast (proposed 26 December 2026, awaiting review; in writer-ui PR 4).** `hc-dark` uses the
+> same five pale values. `hc-light` uses stronger steps of the same hues, because the pale ones hardly
+> show on white: yellow `#f4b41a`, pink `#ff8fab`, blue `#7db8f5`, green `#8fd07a`, ash `#c29fe6`. Words
+> on every highlight are near-black, at least 7:1. All but the yellow are new shades.
+>
 > Open: handwriting on paper pages. Strokes under the highlighter are light in `dark`, so they need
 > the same switch to near-black where the highlighter covers them.
 
@@ -1105,18 +1116,20 @@ selections, and name flags. Not semantic, and never used for hierarchy, branding
 
 > **Proposed on 26 December 2026, not yet in the app.** Every value comes from the status (§5.1) or
 > highlight (§7.4) palette. The app still ships the older muted set: terracotta, slate blue, moss,
-> plum and ochre. High-contrast values for the new set are not agreed.
+> plum and ochre. The high-contrast columns are in writer-ui PR 4 and await review.
 
-| Token | Hue | Light | Dark |
-|---|---|---|---|
-| `--presence-1` | orange | `#e65c00` (warning deep) | `#e65c00` |
-| `--presence-2` | blue | `#1f86d6` (info base) | `#1f86d6` |
-| `--presence-3` | emerald | `#1b9a52` (success base) | `#1b9a52` |
-| `--presence-4` | red, pink in dark | `#a60321` (error deep) | `#ffd6e0` (highlight pink) |
-| `--presence-5` | deep blue, pale blue in dark | `#14568f` (info deep) | `#cfe3fa` (highlight blue) |
+| Token | Hue | Light | Dark | `hc-light` | `hc-dark` |
+|---|---|---|---|---|---|
+| `--presence-1` | orange | `#e65c00` (warning deep) | `#e65c00` | `#5b2e91` | `#f4b41a` |
+| `--presence-2` | blue | `#1f86d6` (info base) | `#1f86d6` | `#14568f` | `#cfe3fa` |
+| `--presence-3` | emerald | `#1b9a52` (success base) | `#1b9a52` | `#0f5f50` | `#d6ebcf` |
+| `--presence-4` | red, pink in dark | `#a60321` (error deep) | `#ffd6e0` (highlight pink) | `#a60321` | `#ffd6e0` |
+| `--presence-5` | deep blue, pale blue in dark | `#14568f` (info deep) | `#cfe3fa` (highlight blue) | `#9b0a8a` | `#e0cff0` |
 
 Contrast against `--paper`, in token order: light 3.6 / 3.9 / 3.6 / 7.9 / 7.6 : 1; dark 5.3 / 4.9 /
-5.2 / 14.3 / 14.4 : 1.
+5.2 / 14.3 / 14.4 : 1; hc-light 9.4 / 7.6 / 7.6 / 7.9 / 7.5 : 1;
+hc-dark 11.4 / 16.0 / 16.6 / 15.9 / 14.4 : 1. In `hc-light`, violet, deep green and magenta are new shades: only the
+deep red and deep blue reach 7:1 on white.
 
 - **Assignment.** Each participant is given one hue (their `presenceHue` in their local identity
   profile); it labels their caret, selection tint, and name flag.
