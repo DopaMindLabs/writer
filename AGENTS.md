@@ -152,7 +152,8 @@ platform services in `src/core/`, Lexical in `src/editor/` and Writer-specific h
 in `src/shared/`. Import another feature through its root or a
 [named public entry point](scripts/featureImports.mjs). Shared production code
 must stay independent of features. Reusable design system components belong in
-[Writer UI](https://github.com/DopaMindLabs/writer-ui). The root `npm ci` installs the revision pinned in `package.json`.
+[Writer UI](https://github.com/DopaMindLabs/writer-ui). Writer tracks its `develop` branch in
+`package.json`. The root `npm ci` installs the revision recorded in `package-lock.json`.
 
 ## Sync engine boundary (read before touching sync)
 

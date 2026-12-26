@@ -28,16 +28,18 @@ npm ci
 npm run dev
 ```
 
-Writer starts at http://localhost:5173. The root `npm ci` installs
-[Writer UI](https://github.com/DopaMindLabs/writer-ui) from the GitHub commit
-pinned in `package.json` and builds it automatically. Keep npm lifecycle scripts enabled.
+Writer starts at http://localhost:5173. Writer tracks the
+[`develop` branch of Writer UI](https://github.com/DopaMindLabs/writer-ui/tree/develop).
+The root `npm ci` installs and builds the commit recorded in `package-lock.json`.
+Keep npm lifecycle scripts enabled.
 Import components through public paths such as
 `import { Button } from '@dopamindlabs/writer-ui/Button'`.
 
 Run `npm run storybook` here for Writer screens. To work on shared controls,
 follow the [Writer UI development guide](https://github.com/DopaMindLabs/writer-ui#develop-the-library).
-After the library change lands on `develop`, update the commit in `package.json`,
-run `npm install --package-lock-only` followed by `npm ci`, and commit both npm files.
+To pick up new changes from `develop`, run
+`npm update @dopamindlabs/writer-ui --package-lock-only` followed by `npm ci`,
+then commit the updated lockfile.
 Vercel also runs `npm ci` so cached files from an older revision cannot shadow new components or icons.
 
 ## Source layout

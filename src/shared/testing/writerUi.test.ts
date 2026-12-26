@@ -27,23 +27,15 @@ describe('Writer UI package', () => {
     }
   });
 
-  it('pins the manifest and lockfile to the same Writer UI commit', () => {
+  it('tracks Writer UI develop and locks installs to a resolved commit', () => {
     const manifest: unknown = JSON.parse(readFileSync('package.json', 'utf8'));
     const lock: unknown = JSON.parse(readFileSync('package-lock.json', 'utf8'));
     const name = '@dopamindlabs/writer-ui';
-    if (!manifest || typeof manifest !== 'object' || !('dependencies' in manifest)) {
-      throw new Error('Missing Writer dependencies');
-    }
-    const deps = manifest.dependencies;
-    if (!deps || typeof deps !== 'object' || !(name in deps) || typeof deps[name] !== 'string') {
-      throw new Error('Missing Writer UI dependency');
-    }
-    expect(deps).not.toHaveProperty('lucide-react');
-    const spec = deps[name];
-    expect(spec).toMatch(/^git\+https:\/\/github\.com\/DopaMindLabs\/writer-ui\.git#[a-f0-9]{40}$/);
-    const sha = spec.split('#')[1];
+    const spec = 'git+https://github.com/DopaMindLabs/writer-ui.git#develop';
+    expect(manifest).toMatchObject({ dependencies: { [name]: spec } });
+    expect(manifest).not.toHaveProperty('dependencies.lucide-react');
     const resolved: unknown = expect.stringMatching(
-      new RegExp(`^git\\+(?:https://|ssh://git@)github\\.com/DopaMindLabs/writer-ui\\.git#${sha}$`),
+      /^git\+(?:https:\/\/|ssh:\/\/git@)github\.com\/DopaMindLabs\/writer-ui\.git#[a-f0-9]{40}$/,
     );
     expect(lock).toMatchObject({
       packages: {
