@@ -1,24 +1,35 @@
+import { useLayoutEffect, type ReactNode } from 'react';
 import type { Preview, Decorator, Loader } from '@storybook/react-vite';
 import { MemoryRouter } from 'react-router-dom';
 import { sb } from 'storybook/test';
 import { TooltipProvider } from '@dopamindlabs/writer-ui/tooltip';
 import { db } from '@/core/database/db';
+import { useUI, type Theme } from '@/core/state/ui';
+import { TOURS_STORAGE_KEY } from '@/features/onboarding';
+import type { RouteName } from '@/app/routes/routes';
 import {
   seedBasicSpace,
   seedMultipleSpaces,
   seedBrainSpaceCanvas,
   seedDocWithRevisions,
 } from '@/shared/testing/fixtures/fixtures';
+import { seedHollowmere, seedHollowmereEmpty } from '@/shared/testing/fixtures/hollowmere';
 import '@/app/i18n';
 import '@/app/fonts';
 import '@/app/styles/index.css';
 import '@/app/styles/tour.scss';
+import { AppRoutes } from './AppRoutes';
 
 // The cloud device table exists only in a cloud build, so stories supply its rows.
 sb.mock('../src/features/settings/tabs/cloud/useDeviceList.ts', { spy: true });
 
-const themes = ['light', 'dark', 'hc-light', 'hc-dark'] as const;
-type ThemeId = (typeof themes)[number];
+// Guided tours start by themselves on a first visit and would cover the screen.
+localStorage.setItem(
+  TOURS_STORAGE_KEY,
+  JSON.stringify({ version: 1, completed: [], autoOptOut: true }),
+);
+
+const themes = ['light', 'dark', 'hc-light', 'hc-dark'] as const satisfies readonly Theme[];
 
 /** Stories that supply their own router must opt out to avoid nesting routers. */
 const withRouter: Decorator = (Story, context) => {
@@ -31,14 +42,52 @@ const withRouter: Decorator = (Story, context) => {
   );
 };
 
-const withTheme: Decorator = (Story, context) => {
-  const theme = (context.globals.theme as ThemeId) ?? 'light';
+const withAppRoutes: Decorator = (Story, context) => {
+  const screen = context.parameters.screen as RouteName | null | undefined;
+  return screen === undefined ? <Story /> : <AppRoutes name={screen} story={<Story />} />;
+};
+
+/**
+ * Menus, dialogs and tooltips render outside the story, so the theme goes on the page
+ * itself. A docs page holds many stories in Storybook's own frame, so only the story
+ * is themed there.
+ */
+const ThemeFrame = ({
+  theme: chosen,
+  inDocs,
+  fullscreen,
+  children,
+}: {
+  theme: Theme;
+  inDocs: boolean;
+  fullscreen: boolean;
+  children: ReactNode;
+}) => {
+  const theme = useUI((state) => state.theme);
+  const setTheme = useUI((state) => state.setTheme);
+  useLayoutEffect(() => {
+    setTheme(chosen);
+  }, [chosen, setTheme]);
+  useLayoutEffect(() => {
+    if (!inDocs) document.documentElement.setAttribute('data-theme', theme);
+  }, [inDocs, theme]);
+  const frame = fullscreen && !inDocs ? 'h-screen w-full' : 'p-6';
   return (
-    <div data-theme={theme} className="bg-paper p-6 text-ink">
-      <Story />
+    <div data-theme={theme} className={`bg-paper text-ink ${frame}`}>
+      {children}
     </div>
   );
 };
+
+const withTheme: Decorator = (Story, context) => (
+  <ThemeFrame
+    theme={(context.globals.theme as Theme | undefined) ?? 'light'}
+    inDocs={context.viewMode === 'docs'}
+    fullscreen={context.parameters.layout === 'fullscreen'}
+  >
+    <Story />
+  </ThemeFrame>
+);
 
 const withTooltip: Decorator = (Story) => (
   <TooltipProvider delayDuration={0}>
@@ -51,6 +100,9 @@ const seeders = {
   multipleSpaces: seedMultipleSpaces,
   brainSpace: seedBrainSpaceCanvas,
   docWithRevisions: seedDocWithRevisions,
+  blank: () => Promise.resolve(),
+  hollowmere: seedHollowmere,
+  hollowmereEmpty: seedHollowmereEmpty,
 } satisfies Record<string, () => Promise<void>>;
 
 export type SeedKey = keyof typeof seeders;
@@ -61,6 +113,27 @@ const seedLoader: Loader = async (context) => {
   await Promise.all(db.tables.map((table) => table.clear()));
   await seeders[seed]();
   return { seed };
+};
+
+type UIValues = Partial<ReturnType<typeof useUI.getState>>;
+
+/** Resets the store, which outlives a story and would carry its open panels to the next. */
+const freshUI: UIValues = {
+  ...useUI.getInitialState(),
+  currentSpaceId: null,
+  floatingToolbarEnabled: false,
+  splitDividerPct: 50,
+  inspectorMode: 'none',
+  inspectorSection: 'outline',
+  readingWidth: 'm',
+  diffMode: 'side-by-side',
+  pdfReaderPrefs: {},
+};
+
+const uiLoader: Loader = (context) => {
+  const theme = (context.globals.theme as Theme | undefined) ?? 'light';
+  useUI.setState({ ...freshUI, ...(context.parameters.ui as UIValues | undefined), theme });
+  return {};
 };
 
 const preview: Preview = {
@@ -81,10 +154,10 @@ const preview: Preview = {
       },
     },
   },
+  initialGlobals: { theme: 'light' },
   globalTypes: {
     theme: {
       description: 'Theme variant',
-      defaultValue: 'light',
       toolbar: {
         title: 'Theme',
         icon: 'paintbrush',
@@ -93,8 +166,8 @@ const preview: Preview = {
       },
     },
   },
-  decorators: [withTheme, withRouter, withTooltip],
-  loaders: [seedLoader],
+  decorators: [withAppRoutes, withTheme, withRouter, withTooltip],
+  loaders: [seedLoader, uiLoader],
 };
 
 export default preview;

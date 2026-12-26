@@ -39,7 +39,8 @@ Keep Tailwind imports and directives in `src/app/styles/index.css`. Vite compile
 such as `src/app/styles/tour.scss` for the web app, desktop and Storybook. Use Writer UI
 variables such as `var(--paper)` in SCSS so theme changes take effect at runtime.
 
-Run `npm run storybook` here for Writer screens. To work on shared controls,
+Run `npm run storybook` here for Writer screens. The Screens group shows each whole
+screen with the sample space used in the designs. To work on shared controls,
 follow the [Writer UI development guide](https://github.com/DopaMindLabs/writer-ui#develop-the-library).
 To pick up new changes from `develop`, run
 `npm update @dopamindlabs/writer-ui --package-lock-only` followed by `npm ci`,
