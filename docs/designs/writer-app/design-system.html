@@ -12785,6 +12785,9 @@ function dsIsDark() {
 // fields, ticked boxes, active markers and link underlines.
 (function () {
   var create = React.createElement;
+  var isHighlight = function isHighlight(bg) {
+    return bg === '#f0f0f0' || Object.values(window.HL_COLORS || {}).includes(bg);
+  };
   var INLINE = ['span', 'a', 'button', 'input', 'textarea'];
   React.createElement = function (type, props) {
     var st = props && props.style;
@@ -12802,6 +12805,8 @@ function dsIsDark() {
     }
     // Captions over a photo sit on a fixed dark strip, so their text stays light.
     if (st.color === C.white && /^rgba\(17,17,17/.test(st.background)) next.color = C.ink;
+    // Highlights stay pale in dark, so the words on them turn near-black.
+    if (type === 'span' && isHighlight(st.background)) next.color = '#111111';
     if (!Object.keys(next).length) return create.apply(React, arguments);
     var args = Array.prototype.slice.call(arguments);
     args[1] = Object.assign({}, props, {
@@ -12821,7 +12826,7 @@ window.pic = function (seed, w, h) {
 };
 
 // Cards whose colours have no agreed dark values. Tagged in the dark theme.
-var DS_NO_DARK_CARDS = ['Semantic palette', 'Status palette', 'StatusGlyph', 'StatusBadge', 'FieldError', 'InlineBanner', 'Toast', 'Annotation system', 'AnnotationPanel · FormatPopover', 'OpenCallCard'];
+var DS_NO_DARK_CARDS = ['Semantic palette', 'Status palette', 'StatusGlyph', 'StatusBadge', 'FieldError', 'InlineBanner', 'Toast', 'OpenCallCard'];
 function DSThemeSwitch(_ref) {
   var dark = _ref.dark,
     onDark = _ref.onDark;
@@ -14549,15 +14554,6 @@ function ColourRow(_ref6) {
     }
   }, hex));
 }
-
-// Dark values: proposed in docs/design-system.md 7.4, not agreed.
-var HL_DARK_PROPOSED = {
-  yellow: '#4a4318',
-  pink: '#4d2a34',
-  blue: '#1d3449',
-  green: '#23381e',
-  ash: '#3b2d4b'
-};
 function ColourHighlights() {
   var _window2 = window,
     HL_NAMES = _window2.HL_NAMES,
@@ -14565,13 +14561,13 @@ function ColourHighlights() {
   return /*#__PURE__*/React.createElement(DSCard, {
     name: "Highlight colours",
     source: "app: src/index.css \xB7 --hl-*",
-    desc: "A small named palette for highlighters. Names are tonal, not semantic: readers choose the meaning. The app has the light values only. The dark ones are the guide's proposal, shown here to judge.",
+    desc: "A small named palette for highlighters. Names are tonal, not semantic: readers choose the meaning. The same five in light and dark. In dark, the words on a highlight turn near-black, so they stay readable.",
     full: true
   }, /*#__PURE__*/React.createElement(ThemePair, {
-    notes: ['in the app', 'proposed, not agreed'],
-    render: function render(t, i) {
+    notes: ['in the app', 'proposed'],
+    render: function render(t) {
       return HL_NAMES.map(function (name) {
-        var hex = (i ? HL_DARK_PROPOSED : HL_COLORS)[name];
+        var hex = HL_COLORS[name];
         return /*#__PURE__*/React.createElement(ColourRow, {
           key: name,
           name: name[0].toUpperCase() + name.slice(1),
@@ -14582,7 +14578,7 @@ function ColourHighlights() {
             fontFamily: F_SF,
             fontSize: 15,
             lineHeight: 1.5,
-            color: t.ink,
+            color: '#111111',
             background: hex,
             padding: '1px 4px'
           }

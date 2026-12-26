@@ -1060,23 +1060,20 @@ or handwriting, a pastel tint makes the words hard to read, and it glares on the
 highlighter tool on paper pages (§7.7) shows the problem most clearly, because it draws the tint
 under light handwriting.
 
-> **Gap → DS update (proposed, not yet in `src/index.css`).** Add `hl-*` overrides to the
-> `dark` block: deep, low-lightness tints that keep `--ink` text readable on top. Proposed
-> values, with the contrast of dark-theme `--ink` (`#f5f5f5`) on each:
+> **Gap → DS update (proposed 26 December 2026, not yet in the app).** Keep the same five pale values
+> in `dark` and turn the text on a highlight near-black (`#111111`), instead of darkening the tints.
+> The earlier deep tints were dropped because they looked muddy. Contrast of `#111111` on each:
 >
-> | Token | Proposed dark value | `--ink` on it |
+> | Token | Light and dark | `#111111` on it |
 > |---|---|---|
-> | `--hl-yellow` | `#4a4318` | 9.1:1 |
-> | `--hl-pink` | `#4d2a34` | 11.4:1 |
-> | `--hl-blue` | `#1d3449` | 11.7:1 |
-> | `--hl-green` | `#23381e` | 11.6:1 |
-> | `--hl-ash` | `#3b2d4b` | 11.6:1 |
+> | `--hl-yellow` | `#fff3a8` | 16.8:1 |
+> | `--hl-pink` | `#ffd6e0` | 14.3:1 |
+> | `--hl-blue` | `#cfe3fa` | 14.4:1 |
+> | `--hl-green` | `#d6ebcf` | 15.0:1 |
+> | `--hl-ash` | `#e0cff0` | 12.9:1 |
 >
-> Every value clears the 4.5:1 AA floor for normal text with room to spare. Like the light
-> tints (about 1.1:1 against white), these are tints, not borders: each sits about 1.5–1.9:1
-> against the dark page, enough to read as a highlight without competing with the text. Ship
-> them with a `contrast.test.ts` case that asserts `--ink` on each `hl-*` token is at least
-> 4.5:1 in `dark`.
+> Open: handwriting on paper pages. Strokes under the highlighter are light in `dark`, so they need
+> the same switch to near-black where the highlighter covers them.
 
 ---
 
