@@ -118,6 +118,7 @@
     "monocart-reporter": "^2.15.1",
     "pdf-lib": "1.17.1",
     "postcss": "^8.5.35",
+    "sass": "1.109.0",
     "storybook": "^11.0.5",
     "tailwindcss": "^4.3.0",
     "tailwindcss-animate": "^1.0.7",

@@ -12,6 +12,7 @@ import {
 import '@/app/i18n';
 import '@/app/fonts';
 import '@/app/styles/index.css';
+import '@/app/styles/tour.scss';
 
 // The cloud device table exists only in a cloud build, so stories supply its rows.
 sb.mock('../src/features/settings/tabs/cloud/useDeviceList.ts', { spy: true });
