@@ -12816,7 +12816,7 @@ window.pic = function (seed, w, h) {
 };
 
 // Cards whose colours have no agreed dark values. Tagged in the dark theme.
-var DS_NO_DARK_CARDS = ['Semantic palette', 'Status palette', 'StatusGlyph', 'StatusBadge', 'FieldError', 'InlineBanner', 'Toast', 'Annotation system', 'Highlight colours', 'AnnotationPanel · FormatPopover', 'OpenCallCard'];
+var DS_NO_DARK_CARDS = ['Semantic palette', 'Status palette', 'StatusGlyph', 'StatusBadge', 'FieldError', 'InlineBanner', 'Toast', 'Annotation system', 'AnnotationPanel · FormatPopover', 'OpenCallCard'];
 function DSThemeSwitch(_ref) {
   var dark = _ref.dark,
     onDark = _ref.onDark;
@@ -13811,9 +13811,12 @@ function PrinciplesSection() {
     id: "principles",
     side: "Writer + Social",
     title: "Principles",
-    intro: "The design guide. Six rules, a do/avoid list, and the lanes for colour, type, and imagery. If something feels off, it usually breaks one of these."
-  }, /*#__PURE__*/React.createElement(PrinciplesSix, null), /*#__PURE__*/React.createElement(PrinciplesAvoid, null), /*#__PURE__*/React.createElement(PrinciplesColor, null), /*#__PURE__*/React.createElement(PrinciplesType, null), /*#__PURE__*/React.createElement(PrinciplesImagery, null));
+    intro: "The design guide. Six rules, a do/avoid list, and the lanes for type and imagery. Colour has its own section. If something feels off, it usually breaks one of these."
+  }, /*#__PURE__*/React.createElement(PrinciplesSix, null), /*#__PURE__*/React.createElement(PrinciplesAvoid, null), /*#__PURE__*/React.createElement(PrinciplesType, null), /*#__PURE__*/React.createElement(PrinciplesImagery, null));
 }
+
+// Shown in the Colours section.
+window.PrinciplesColor = PrinciplesColor;
 window.PrinciplesSection = PrinciplesSection;
 </script>
 <script>
@@ -13826,9 +13829,10 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 /* ds-foundations.jsx */
-// Lorem Ipsum · Design System — Foundations section
+// Lorem Ipsum · Design System — Colours and Foundations sections
 //
-// Color scale, typography specimen, and the imagery filter pair.
+// Colours: greys, status, highlights, presence. Foundations: typography
+// specimen, the imagery filter pair, and hairlines.
 // All "normalized" names are visible on the page; the small mono caption
 // underneath each card carries the source-file name for cross-reference.
 
@@ -13848,9 +13852,9 @@ var _window = window,
 function FoundationColor() {
   var swatches = [['Color.white', F_C.white, true, 'Page ground (Reading, Library, Daily).'], ['Color.off', F_C.off, true, 'Sidebar tint, side rails, table-of-contents grounds.'], ['Color.rule', F_C.rule, true, 'Standard hairline rule.'], ['Color.ruleS', F_C.ruleS, true, 'Softer rule (within tinted areas).'], ['Color.ink4', F_C.ink4, window.dsIsDark(), 'Micro-meta: word counts, plate numbers.'], ['Color.ink3', F_C.ink3, false, 'Meta, captions, blurbs.'], ['Color.ink2', F_C.ink2, false, 'Body prose.'], ['Color.ink', F_C.ink, false, 'Headlines, primary text, fills.']];
   return /*#__PURE__*/React.createElement(DSCard, {
-    name: "Color scale",
+    name: "Colour scale",
     source: "window.BW \xB7 ink/off/rule",
-    desc: "A pure grayscale spine. Chroma enters prose through photography; the only flat colour is the Riso Ink semantic palette below, reserved for status & feedback."
+    desc: "A pure grayscale spine. Colour comes in through photography and the small palettes below, each with one job."
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
@@ -14461,16 +14465,165 @@ function FoundationHairlines() {
   }))));
 }
 
-// ═══════ Section wrapper ════════════════════════════════════════════
-function FoundationsSection() {
+// ═══════ Highlight and presence colours ════════════════════════════
+// Each theme is drawn on its own page colour, so both can be judged at once.
+var THEME_PAPER = [{
+  label: 'Light',
+  paper: '#ffffff',
+  ink: '#111111',
+  soft: '#737373',
+  rule: '#e5e5e5'
+}, {
+  label: 'Dark',
+  paper: '#111111',
+  ink: '#f5f5f5',
+  soft: '#8a8a8a',
+  rule: '#2c2c2c'
+}];
+function ThemePair(_ref5) {
+  var _ref5$notes = _ref5.notes,
+    notes = _ref5$notes === void 0 ? [] : _ref5$notes,
+    render = _ref5.render;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(2, 1fr)',
+      gap: 28,
+      width: '100%'
+    }
+  }, THEME_PAPER.map(function (t, i) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: t.label
+    }, /*#__PURE__*/React.createElement(DSStateLabel, null, t.label, notes[i] ? " \xB7 ".concat(notes[i]) : ''), /*#__PURE__*/React.createElement("div", {
+      style: {
+        background: t.paper,
+        border: "1px solid ".concat(t.rule),
+        padding: '10px 20px'
+      }
+    }, render(t, i)));
+  }));
+}
+function ColourRow(_ref6) {
+  var name = _ref6.name,
+    hex = _ref6.hex,
+    theme = _ref6.theme,
+    children = _ref6.children;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 14,
+      padding: '9px 0'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F_SS,
+      fontSize: 12,
+      color: theme.soft,
+      width: 72
+    }
+  }, name), children, /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: F_SS,
+      fontSize: 12,
+      color: theme.soft
+    }
+  }, hex));
+}
+
+// Dark values: proposed in docs/design-system.md 7.4, not agreed.
+var HL_DARK_PROPOSED = {
+  yellow: '#4a4318',
+  pink: '#4d2a34',
+  blue: '#1d3449',
+  green: '#23381e',
+  ash: '#3b2d4b'
+};
+function ColourHighlights() {
+  var _window2 = window,
+    HL_NAMES = _window2.HL_NAMES,
+    HL_COLORS = _window2.HL_COLORS;
+  return /*#__PURE__*/React.createElement(DSCard, {
+    name: "Highlight colours",
+    source: "app: src/index.css \xB7 --hl-*",
+    desc: "A small named palette for highlighters. Names are tonal, not semantic: readers choose the meaning. The app has the light values only. The dark ones are the guide's proposal, shown here to judge.",
+    full: true
+  }, /*#__PURE__*/React.createElement(ThemePair, {
+    notes: ['in the app', 'proposed, not agreed'],
+    render: function render(t, i) {
+      return HL_NAMES.map(function (name) {
+        var hex = (i ? HL_DARK_PROPOSED : HL_COLORS)[name];
+        return /*#__PURE__*/React.createElement(ColourRow, {
+          key: name,
+          name: name[0].toUpperCase() + name.slice(1),
+          hex: hex,
+          theme: t
+        }, /*#__PURE__*/React.createElement("span", {
+          style: {
+            fontFamily: F_SF,
+            fontSize: 15,
+            lineHeight: 1.5,
+            color: t.ink,
+            background: hex,
+            padding: '1px 4px'
+          }
+        }, "The bell-keeper rang early."));
+      });
+    }
+  }));
+}
+var PRESENCE = [['Terracotta', '#a85c44', '#d59680'], ['Slate blue', '#566a8c', '#93a6c6'], ['Moss', '#5f7347', '#9fb283'], ['Plum', '#855074', '#c294b0'], ['Ochre', '#8a6a34', '#c6a874']];
+function ColourPresence() {
+  return /*#__PURE__*/React.createElement(DSCard, {
+    name: "Presence colours",
+    source: "app: src/index.css \xB7 --presence-1 to --presence-5",
+    desc: "One per person writing together: their cursor, selection and name flag. Never for status, order or decoration.",
+    full: true
+  }, /*#__PURE__*/React.createElement(ThemePair, {
+    notes: ['in the app', 'in the app'],
+    render: function render(t, i) {
+      return PRESENCE.map(function (p) {
+        return /*#__PURE__*/React.createElement(ColourRow, {
+          key: p[0],
+          name: p[0],
+          hex: p[i + 1],
+          theme: t
+        }, /*#__PURE__*/React.createElement("span", {
+          style: {
+            width: 96,
+            height: 20,
+            background: p[i + 1]
+          }
+        }));
+      });
+    }
+  }));
+}
+
+// ═══════ Section wrappers ══════════════════════════════════════════
+function ColoursSection() {
   return /*#__PURE__*/React.createElement(DSSection, {
     n: 2,
+    id: "colours",
+    side: "Writer + Social",
+    title: "Colours",
+    intro: "Every colour in one place: the greys, then the three palettes allowed beside them."
+  }, /*#__PURE__*/React.createElement(FoundationColor, null), /*#__PURE__*/React.createElement(window.PrinciplesColor, null), /*#__PURE__*/React.createElement(FoundationSemantic, null), /*#__PURE__*/React.createElement(ColourHighlights, null), /*#__PURE__*/React.createElement(ColourPresence, null));
+}
+function FoundationsSection() {
+  return /*#__PURE__*/React.createElement(DSSection, {
+    n: 3,
     id: "foundations",
     side: "Writer + Social",
     title: "Foundations",
-    intro: "Colour, type, imagery, hairlines. Everything downstream is built from these."
-  }, /*#__PURE__*/React.createElement(FoundationColor, null), /*#__PURE__*/React.createElement(FoundationSemantic, null), /*#__PURE__*/React.createElement(FoundationType, null), /*#__PURE__*/React.createElement(FoundationImagery, null), /*#__PURE__*/React.createElement(FoundationHairlines, null));
+    intro: "Type, imagery, hairlines. Everything downstream is built from these."
+  }, /*#__PURE__*/React.createElement(FoundationType, null), /*#__PURE__*/React.createElement(FoundationImagery, null), /*#__PURE__*/React.createElement(FoundationHairlines, null));
 }
+window.ColoursSection = ColoursSection;
 window.FoundationsSection = FoundationsSection;
 </script>
 <script>
@@ -14896,7 +15049,7 @@ function AtomRule() {
 // ═══════ Section wrapper ════════════════════════════════════════════
 function AtomsSection() {
   return /*#__PURE__*/React.createElement(DSSection, {
-    n: 3,
+    n: 4,
     id: "atoms",
     side: "Writer + Social",
     title: "Atoms",
@@ -15576,7 +15729,7 @@ function FormRowDemo() {
 // ═══════ Section wrapper ════════════════════════════════════════════
 function FormsSection() {
   return /*#__PURE__*/React.createElement(DSSection, {
-    n: 4,
+    n: 5,
     id: "forms",
     side: "Writer",
     title: "Forms",
@@ -16188,7 +16341,7 @@ function StatusToastCard() {
 // ═══════ Section wrapper ════════════════════════════════════════════
 function StatusSection() {
   return /*#__PURE__*/React.createElement(DSSection, {
-    n: 5,
+    n: 6,
     id: "status",
     side: "Writer + Social",
     title: "Status & feedback",
@@ -16567,7 +16720,7 @@ function CardAuthorRow() {
 // ═══════ Section wrapper ════════════════════════════════════════════
 function CardsSection() {
   return /*#__PURE__*/React.createElement(DSSection, {
-    n: 6,
+    n: 7,
     id: "cards",
     side: "Social \xB7 not built",
     title: "Cards",
@@ -18067,7 +18220,7 @@ function NavigationSection() {
     NavSidebarSubsections = _window3.NavSidebarSubsections,
     NavSidebarCollapse = _window3.NavSidebarCollapse;
   return /*#__PURE__*/React.createElement(DSSection, {
-    n: 7,
+    n: 8,
     id: "navigation",
     side: "Writer + Social",
     title: "Navigation",
@@ -18104,9 +18257,7 @@ var _window2 = window,
   SettingsTabs = _window2.SettingsTabs,
   SettingRow = _window2.SettingRow,
   Chip = _window2.Chip,
-  ColorHL = _window2.ColorHL,
-  HL_COLORS = _window2.HL_COLORS,
-  HL_NAMES = _window2.HL_NAMES;
+  HL_COLORS = _window2.HL_COLORS;
 
 // The app's ash highlight is a pale violet. The shared canvas file still
 // holds the older grey, so set it here, for this page only.
@@ -18183,54 +18334,6 @@ function WriterAnnotations() {
     }, "MODE \xB7 ", mode.toUpperCase()), /*#__PURE__*/React.createElement(AnnoSample, {
       anno: mode
     }));
-  })));
-}
-
-// ═══════ Highlight colours ════════════════════════════════════════
-function WriterHighlightColors() {
-  return /*#__PURE__*/React.createElement(DSCard, {
-    name: "Highlight colours",
-    source: "app: src/index.css \xB7 --hl-*",
-    desc: "A small named palette for highlighter colours. These are the light-theme values the app ships. Names are tonal, not semantic \u2014 readers choose meaning."
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 8,
-      width: '100%'
-    }
-  }, HL_NAMES.map(function (name) {
-    return /*#__PURE__*/React.createElement("div", {
-      key: name,
-      style: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: 12,
-        fontFamily: W_SS,
-        fontSize: 13
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      style: {
-        fontFamily: W_MN,
-        fontSize: 10,
-        color: W_C.ink3,
-        letterSpacing: 0.6,
-        width: 70
-      }
-    }, name.toUpperCase()), /*#__PURE__*/React.createElement(ColorHL, {
-      color: name
-    }, "the bell-keeper rang on the wrong morning."), /*#__PURE__*/React.createElement("span", {
-      style: {
-        flex: 1
-      }
-    }), /*#__PURE__*/React.createElement("span", {
-      style: {
-        fontFamily: W_MN,
-        fontSize: 9,
-        color: W_C.ink4,
-        letterSpacing: 0.4
-      }
-    }, HL_COLORS[name]));
   })));
 }
 
@@ -18330,12 +18433,12 @@ function WriterSettingsPrimitives() {
 // ═══════ Section wrapper ════════════════════════════════════════════
 function WriterChromeSection() {
   return /*#__PURE__*/React.createElement(DSSection, {
-    n: 8,
+    n: 9,
     id: "writer",
     side: "Writer",
     title: "Writer chrome",
     intro: "The surfaces and controls that only exist on the writing side: the editor, the brain canvas, the annotation system, and the settings."
-  }, /*#__PURE__*/React.createElement(WriterWriteSurface, null), /*#__PURE__*/React.createElement(WriterBrainSpace, null), /*#__PURE__*/React.createElement(WriterAnnotations, null), /*#__PURE__*/React.createElement(WriterHighlightColors, null), /*#__PURE__*/React.createElement(WriterAnnotationControls, null), /*#__PURE__*/React.createElement(WriterSettingsPrimitives, null));
+  }, /*#__PURE__*/React.createElement(WriterWriteSurface, null), /*#__PURE__*/React.createElement(WriterBrainSpace, null), /*#__PURE__*/React.createElement(WriterAnnotations, null), /*#__PURE__*/React.createElement(WriterAnnotationControls, null), /*#__PURE__*/React.createElement(WriterSettingsPrimitives, null));
 }
 window.WriterChromeSection = WriterChromeSection;
 </script>
@@ -18841,13 +18944,13 @@ function PatternWriteShell() {
       fontStyle: 'italic',
       color: P_C.ink3
     }
-  }, "FShell unavailable \u2014 see WriteSurface in section 05.")));
+  }, "FShell unavailable \u2014 see WriteSurface in section 09.")));
 }
 
 // ═══════ Section wrapper ═══════════════════════════════════════════
 function PatternsSection() {
   return /*#__PURE__*/React.createElement(DSSection, {
-    n: 9,
+    n: 10,
     id: "patterns",
     side: "Writer + Social",
     title: "Patterns",
@@ -18948,7 +19051,7 @@ function AppIconRules() {
         }))));
 }
 function AppIconsSection() {
-    return (React.createElement(window.DSSection, { n: 11, id: "app-icons", side: "Writer", title: "App icons", intro: "The launcher icon for each app in the LIpsum suite. Icons inside the apps are Lucide and aren't covered here." },
+    return (React.createElement(window.DSSection, { n: 12, id: "app-icons", side: "Writer", title: "App icons", intro: "The launcher icon for each app in the LIpsum suite. Icons inside the apps are Lucide and aren't covered here." },
         React.createElement(AppIconSet, null),
         React.createElement(AppIconSizes, null),
         React.createElement(AppIconVersions, null),
@@ -18977,18 +19080,18 @@ var APP_DEFAULTS = /*EDITMODE-BEGIN*/{
   "color": true,
   "dark": false
 } /*EDITMODE-END*/;
-var TOC = [['principles', 'Principles'], ['foundations', 'Foundations'], ['atoms', 'Atoms'], ['forms', 'Forms'], ['status', 'Status & feedback'], ['cards', 'Cards'], ['navigation', 'Navigation'], ['writer', 'Writer chrome'], ['patterns', 'Patterns'], ['in-app', 'In the app only'], ['app-icons', 'App icons']];
+var TOC = [['principles', 'Principles'], ['colours', 'Colours'], ['foundations', 'Foundations'], ['atoms', 'Atoms'], ['forms', 'Forms'], ['status', 'Status & feedback'], ['cards', 'Cards'], ['navigation', 'Navigation'], ['writer', 'Writer chrome'], ['patterns', 'Patterns'], ['in-app', 'In the app only'], ['app-icons', 'App icons']];
 
 // Parts the app has that have no example on this page. A list, not designs:
 // the app's own guide (docs/design-system.md) holds the rules for each.
-var IN_APP_ONLY = [['Menus', 'MenuItem, submenus, SearchableMenuList, Kbd shortcuts'], ['Empty states', 'EmptyState'], ['Date field', 'DateField'], ['Labels and links', 'SectionLabel, Link'], ['Pictures and files', 'ImageThumb, ImageLightbox, FileInputTrigger'], ['Overlays', 'Dialog, ConfirmDialog, Popover, Tooltip, ContextMenu'], ['App-wide notices', 'NoticeDock'], ['Presence colours', 'presence-1 to presence-5: terracotta, slate blue, moss, plum, ochre. For collaborators only.'], ['Themes', 'Light, dark, high-contrast light, high-contrast dark'], ['Accessibility', 'SkipLink, VisuallyHidden, and settings for motion, text size, line spacing, link underlines and focus ring. Contrast target: 4.5:1 for normal text, 7:1 in high contrast.']];
+var IN_APP_ONLY = [['Menus', 'MenuItem, submenus, SearchableMenuList, Kbd shortcuts'], ['Empty states', 'EmptyState'], ['Date field', 'DateField'], ['Labels and links', 'SectionLabel, Link'], ['Pictures and files', 'ImageThumb, ImageLightbox, FileInputTrigger'], ['Overlays', 'Dialog, ConfirmDialog, Popover, Tooltip, ContextMenu'], ['App-wide notices', 'NoticeDock'], ['Themes', 'Light, dark, high-contrast light, high-contrast dark'], ['Accessibility', 'SkipLink, VisuallyHidden, and settings for motion, text size, line spacing, link underlines and focus ring. Contrast target: 4.5:1 for normal text, 7:1 in high contrast.']];
 function InAppOnlySection() {
   var _window = window,
     BW = _window.BW,
     SERIF = _window.SERIF,
     SANS = _window.SANS;
   return /*#__PURE__*/React.createElement(window.DSSection, {
-    n: 10,
+    n: 11,
     id: "in-app",
     side: "Writer",
     title: "In the app only",
@@ -19086,7 +19189,7 @@ function DSApp() {
     onDark: onDark
   }), /*#__PURE__*/React.createElement(window.DSPage, {
     key: t.dark ? 'dark' : 'light'
-  }, /*#__PURE__*/React.createElement(window.DSHeader, null), /*#__PURE__*/React.createElement(window.PrinciplesSection, null), /*#__PURE__*/React.createElement(window.FoundationsSection, null), /*#__PURE__*/React.createElement(window.AtomsSection, null), /*#__PURE__*/React.createElement(window.FormsSection, null), /*#__PURE__*/React.createElement(window.StatusSection, null), /*#__PURE__*/React.createElement(window.CardsSection, null), /*#__PURE__*/React.createElement(window.NavigationSection, null), /*#__PURE__*/React.createElement(window.WriterChromeSection, null), /*#__PURE__*/React.createElement(window.PatternsSection, null), /*#__PURE__*/React.createElement(InAppOnlySection, null), /*#__PURE__*/React.createElement(window.AppIconsSection, null), /*#__PURE__*/React.createElement("footer", {
+  }, /*#__PURE__*/React.createElement(window.DSHeader, null), /*#__PURE__*/React.createElement(window.PrinciplesSection, null), /*#__PURE__*/React.createElement(window.ColoursSection, null), /*#__PURE__*/React.createElement(window.FoundationsSection, null), /*#__PURE__*/React.createElement(window.AtomsSection, null), /*#__PURE__*/React.createElement(window.FormsSection, null), /*#__PURE__*/React.createElement(window.StatusSection, null), /*#__PURE__*/React.createElement(window.CardsSection, null), /*#__PURE__*/React.createElement(window.NavigationSection, null), /*#__PURE__*/React.createElement(window.WriterChromeSection, null), /*#__PURE__*/React.createElement(window.PatternsSection, null), /*#__PURE__*/React.createElement(InAppOnlySection, null), /*#__PURE__*/React.createElement(window.AppIconsSection, null), /*#__PURE__*/React.createElement("footer", {
     style: {
       marginTop: 80,
       paddingTop: 28,
