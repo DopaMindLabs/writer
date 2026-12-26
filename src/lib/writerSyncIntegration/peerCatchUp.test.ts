@@ -1597,6 +1597,9 @@ describe('createPeerCatchUp', () => {
       session: resumedSession.session,
       deviceId: PEER,
     });
+    await vi.waitFor(() => {
+      expect(resumedWire.sent[0]?.kind).toBe('manifest');
+    });
     resumedWire.deliver({
       v: 1,
       kind: 'attachment-offer',
