@@ -697,7 +697,7 @@ colour for legibility on tint, and hover/active states).
 
 | Role | Tint | Base | Deep | Used for |
 |---|---|---|---|---|
-| **Error** | `#FBEBE7` | `#E8341A` (chili) | `#A11808` | Field errors, danger toasts, destructive confirms. |
+| **Error** | `#FBEBE7` | `#E8341A` (chili) | `#A60321` | Field errors, danger toasts, destructive confirms. |
 | **Warning** | `#FFEBD6` (peach) | `#F4B41A` (saffron) | `#E65C00` (orange) | About-to-overwrite notices, quota nudges, "unsaved changes". |
 | **Success** | `#E8EFE6` | `#1B9A52` (emerald) | `#17695A` (viridis) | "Saved", "Sent", finished imports. |
 | **Info** | `#E7ECF4` | `#1F86D6` (electric blue) | `#14568F` | Tips, "what's new", neutral notices; alpha build status badge and banner. |
@@ -1112,7 +1112,7 @@ selections, and name flags. Not semantic, and never used for hierarchy, branding
 | `--presence-1` | orange | `#e65c00` (warning deep) | `#e65c00` |
 | `--presence-2` | blue | `#1f86d6` (info base) | `#1f86d6` |
 | `--presence-3` | emerald | `#1b9a52` (success base) | `#1b9a52` |
-| `--presence-4` | red, pink in dark | `#a11808` (error deep) | `#ffd6e0` (highlight pink) |
+| `--presence-4` | red, pink in dark | `#a60321` (error deep) | `#ffd6e0` (highlight pink) |
 | `--presence-5` | deep blue, pale blue in dark | `#14568f` (info deep) | `#cfe3fa` (highlight blue) |
 
 Contrast against `--paper`, in token order: light 3.6 / 3.9 / 3.6 / 7.9 / 7.6 : 1; dark 5.3 / 4.9 /
