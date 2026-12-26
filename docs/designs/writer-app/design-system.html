@@ -12718,6 +12718,11 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 /* ds-page.jsx */
+function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
 // Lorem Ipsum · Design System — page primitives (no real components here).
 //
 // Provides the chrome of the flat-scroll spec document:
@@ -13123,6 +13128,8 @@ function DSGapTag() {
 }
 
 // ─── section heading ────────────────────────────────────────────────
+// The number comes from the section's place in the contents list (TOC in
+// ds-app.jsx), so adding a section never means renumbering the others.
 function DSSection(_ref9) {
   var n = _ref9.n,
     id = _ref9.id,
@@ -13130,6 +13137,9 @@ function DSSection(_ref9) {
     intro = _ref9.intro,
     side = _ref9.side,
     children = _ref9.children;
+  var place = (window.DS_TOC || []).findIndex(function (item) {
+    return item[0] === id;
+  }) + 1;
   return /*#__PURE__*/React.createElement("section", {
     id: id,
     style: {
@@ -13155,7 +13165,7 @@ function DSSection(_ref9) {
       lineHeight: 1,
       minWidth: 36
     }
-  }, String(n).padStart(2, '0')), /*#__PURE__*/React.createElement("h2", {
+  }, String(place || n).padStart(2, '0')), /*#__PURE__*/React.createElement("h2", {
     style: {
       fontFamily: SF,
       fontSize: 38,
@@ -13829,6 +13839,11 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 /* ds-foundations.jsx */
+function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
 // Lorem Ipsum · Design System — Colours and Foundations sections
 //
 // Colours: greys, status, highlights, presence. Foundations: typography
@@ -14576,20 +14591,23 @@ function ColourHighlights() {
     }
   }));
 }
-var PRESENCE = [['Terracotta', '#a85c44', '#d59680'], ['Slate blue', '#566a8c', '#93a6c6'], ['Moss', '#5f7347', '#9fb283'], ['Plum', '#855074', '#c294b0'], ['Ochre', '#8a6a34', '#c6a874']];
+
+// Every value is already in the palette: status base and deep, and in dark the
+// pale highlight of the same family where deep would sink into the page.
+var PRESENCE = [['Orange', '#e65c00', '#e65c00'], ['Blue', '#1f86d6', '#1f86d6'], ['Emerald', '#1b9a52', '#1b9a52'], ['Red', '#a11808', '#ffd6e0', 'Pink'], ['Deep blue', '#14568f', '#cfe3fa', 'Pale blue']];
 function ColourPresence() {
   return /*#__PURE__*/React.createElement(DSCard, {
     name: "Presence colours",
     source: "app: src/index.css \xB7 --presence-1 to --presence-5",
-    desc: "One per person writing together: their cursor, selection and name flag. Never for status, order or decoration.",
+    desc: "One per person writing together: their cursor, selection and name flag. Never for status, order or decoration. All five now come from the status and highlight colours. The app still has the older, duller set.",
     full: true
   }, /*#__PURE__*/React.createElement(ThemePair, {
-    notes: ['in the app', 'in the app'],
+    notes: ['proposed', 'proposed'],
     render: function render(t, i) {
       return PRESENCE.map(function (p) {
         return /*#__PURE__*/React.createElement(ColourRow, {
           key: p[0],
-          name: p[0],
+          name: i && p[3] || p[0],
           hex: p[i + 1],
           theme: t
         }, /*#__PURE__*/React.createElement("span", {
@@ -14604,14 +14622,140 @@ function ColourPresence() {
   }));
 }
 
+// ═══════ Colour palette: swatches only ═════════════════════════════
+// No rules or examples here; those are in Using colours. Greys and presence
+// follow the Light / Dark switch. Status and highlights have one agreed set.
+function PaletteSwatch(_ref7) {
+  var name = _ref7.name,
+    hex = _ref7.hex;
+  var edge = [F_C.white, F_C.off].includes(hex) ? F_C.rule : hex;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: 88,
+      background: hex,
+      border: "1px solid ".concat(edge)
+    }
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: F_SS,
+      fontSize: 12,
+      lineHeight: 1.45,
+      marginTop: 8
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: F_C.ink
+    }
+  }, name), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: F_C.ink3
+    }
+  }, hex.toLowerCase())));
+}
+function PaletteGroup(_ref8) {
+  var title = _ref8.title,
+    _ref8$min = _ref8.min,
+    min = _ref8$min === void 0 ? 104 : _ref8$min,
+    children = _ref8.children;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 40
+    }
+  }, /*#__PURE__*/React.createElement("h3", {
+    style: {
+      fontFamily: F_SF,
+      fontSize: 18,
+      fontWeight: 500,
+      color: F_C.ink,
+      letterSpacing: -0.2,
+      margin: '0 0 14px'
+    }
+  }, title), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gap: '24px 16px',
+      gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, ".concat(min, "px), 1fr))")
+    }
+  }, children));
+}
+function PaletteSection() {
+  var _window3 = window,
+    Status = _window3.Status,
+    HL_NAMES = _window3.HL_NAMES,
+    HL_COLORS = _window3.HL_COLORS;
+  var greys = [['Page', F_C.white], ['Panel', F_C.off], ['Soft rule', F_C.ruleS], ['Rule', F_C.rule], ['Ink 4', F_C.ink4], ['Ink 3', F_C.ink3], ['Ink 2', F_C.ink2], ['Ink', F_C.ink]];
+  return /*#__PURE__*/React.createElement(DSSection, {
+    id: "palette",
+    side: "Writer + Social",
+    title: "Colour palette"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 30
+    }
+  }, /*#__PURE__*/React.createElement(PaletteGroup, {
+    title: "Greys"
+  }, greys.map(function (_ref9) {
+    var _ref0 = _slicedToArray(_ref9, 2),
+      name = _ref0[0],
+      hex = _ref0[1];
+    return /*#__PURE__*/React.createElement(PaletteSwatch, {
+      key: name,
+      name: name,
+      hex: hex
+    });
+  })), /*#__PURE__*/React.createElement(PaletteGroup, {
+    title: "Status",
+    min: 400
+  }, ['error', 'warning', 'success', 'info'].map(function (role) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: role,
+      style: {
+        display: 'flex'
+      }
+    }, ['tint', 'base', 'deep'].map(function (step) {
+      return /*#__PURE__*/React.createElement(PaletteSwatch, {
+        key: step,
+        name: "".concat(Status[role].label, " ").concat(step),
+        hex: Status[role][step]
+      });
+    }));
+  })), /*#__PURE__*/React.createElement(PaletteGroup, {
+    title: "Highlights"
+  }, HL_NAMES.map(function (name) {
+    return /*#__PURE__*/React.createElement(PaletteSwatch, {
+      key: name,
+      name: name[0].toUpperCase() + name.slice(1),
+      hex: HL_COLORS[name]
+    });
+  })), /*#__PURE__*/React.createElement(PaletteGroup, {
+    title: "Presence"
+  }, PRESENCE.map(function (_ref1) {
+    var _ref10 = _slicedToArray(_ref1, 4),
+      name = _ref10[0],
+      light = _ref10[1],
+      dark = _ref10[2],
+      _ref10$ = _ref10[3],
+      darkName = _ref10$ === void 0 ? name : _ref10$;
+    return /*#__PURE__*/React.createElement(PaletteSwatch, {
+      key: name,
+      name: window.dsIsDark() ? darkName : name,
+      hex: window.dsIsDark() ? dark : light
+    });
+  }))));
+}
+
 // ═══════ Section wrappers ══════════════════════════════════════════
 function ColoursSection() {
   return /*#__PURE__*/React.createElement(DSSection, {
-    n: 2,
     id: "colours",
     side: "Writer + Social",
-    title: "Colours",
-    intro: "Every colour in one place: the greys, then the three palettes allowed beside them."
+    title: "Using colours",
+    intro: "What each colour is for, with examples: the greys, then the three palettes allowed beside them."
   }, /*#__PURE__*/React.createElement(FoundationColor, null), /*#__PURE__*/React.createElement(window.PrinciplesColor, null), /*#__PURE__*/React.createElement(FoundationSemantic, null), /*#__PURE__*/React.createElement(ColourHighlights, null), /*#__PURE__*/React.createElement(ColourPresence, null));
 }
 function FoundationsSection() {
@@ -14623,6 +14767,7 @@ function FoundationsSection() {
     intro: "Type, imagery, hairlines. Everything downstream is built from these."
   }, /*#__PURE__*/React.createElement(FoundationType, null), /*#__PURE__*/React.createElement(FoundationImagery, null), /*#__PURE__*/React.createElement(FoundationHairlines, null));
 }
+window.PaletteSection = PaletteSection;
 window.ColoursSection = ColoursSection;
 window.FoundationsSection = FoundationsSection;
 </script>
@@ -19071,6 +19216,12 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 /* ds-app.jsx */
+function _createForOfIteratorHelper(r, t) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!e) { if (Array.isArray(r) || (e = _unsupportedIterableToArray(r)) || t && r && "number" == typeof r.length) { e && (r = e); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, i = !1; return { s: function s() { e = e.call(r); }, n: function n() { var r = e.next(); return a = r.done, r; }, e: function e(r) { i = !0, o = r; }, f: function f() { try { if (!a) { var r = e["return"]; if (null != r && (r = r.call(e), Object(r) !== r)) throw TypeError("iterator result is not an object"); } } finally { if (i) throw o; } } }; }
+function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
 // Lorem Ipsum · Design System — top-level app.
 // Wires the sections under one flat-scroll page with a fixed TOC rail
 // and a single Tweaks panel (image-mode toggles).
@@ -19080,7 +19231,8 @@ var APP_DEFAULTS = /*EDITMODE-BEGIN*/{
   "color": true,
   "dark": false
 } /*EDITMODE-END*/;
-var TOC = [['principles', 'Principles'], ['colours', 'Colours'], ['foundations', 'Foundations'], ['atoms', 'Atoms'], ['forms', 'Forms'], ['status', 'Status & feedback'], ['cards', 'Cards'], ['navigation', 'Navigation'], ['writer', 'Writer chrome'], ['patterns', 'Patterns'], ['in-app', 'In the app only'], ['app-icons', 'App icons']];
+var TOC = [['principles', 'Principles'], ['palette', 'Colour palette'], ['colours', 'Using colours'], ['foundations', 'Foundations'], ['atoms', 'Atoms'], ['forms', 'Forms'], ['status', 'Status & feedback'], ['cards', 'Cards'], ['navigation', 'Navigation'], ['writer', 'Writer chrome'], ['patterns', 'Patterns'], ['in-app', 'In the app only'], ['app-icons', 'App icons']];
+window.DS_TOC = TOC;
 
 // Parts the app has that have no example on this page. A list, not designs:
 // the app's own guide (docs/design-system.md) holds the rules for each.
@@ -19189,7 +19341,7 @@ function DSApp() {
     onDark: onDark
   }), /*#__PURE__*/React.createElement(window.DSPage, {
     key: t.dark ? 'dark' : 'light'
-  }, /*#__PURE__*/React.createElement(window.DSHeader, null), /*#__PURE__*/React.createElement(window.PrinciplesSection, null), /*#__PURE__*/React.createElement(window.ColoursSection, null), /*#__PURE__*/React.createElement(window.FoundationsSection, null), /*#__PURE__*/React.createElement(window.AtomsSection, null), /*#__PURE__*/React.createElement(window.FormsSection, null), /*#__PURE__*/React.createElement(window.StatusSection, null), /*#__PURE__*/React.createElement(window.CardsSection, null), /*#__PURE__*/React.createElement(window.NavigationSection, null), /*#__PURE__*/React.createElement(window.WriterChromeSection, null), /*#__PURE__*/React.createElement(window.PatternsSection, null), /*#__PURE__*/React.createElement(InAppOnlySection, null), /*#__PURE__*/React.createElement(window.AppIconsSection, null), /*#__PURE__*/React.createElement("footer", {
+  }, /*#__PURE__*/React.createElement(window.DSHeader, null), /*#__PURE__*/React.createElement(window.PrinciplesSection, null), /*#__PURE__*/React.createElement(window.PaletteSection, null), /*#__PURE__*/React.createElement(window.ColoursSection, null), /*#__PURE__*/React.createElement(window.FoundationsSection, null), /*#__PURE__*/React.createElement(window.AtomsSection, null), /*#__PURE__*/React.createElement(window.FormsSection, null), /*#__PURE__*/React.createElement(window.StatusSection, null), /*#__PURE__*/React.createElement(window.CardsSection, null), /*#__PURE__*/React.createElement(window.NavigationSection, null), /*#__PURE__*/React.createElement(window.WriterChromeSection, null), /*#__PURE__*/React.createElement(window.PatternsSection, null), /*#__PURE__*/React.createElement(InAppOnlySection, null), /*#__PURE__*/React.createElement(window.AppIconsSection, null), /*#__PURE__*/React.createElement("footer", {
     style: {
       marginTop: 80,
       paddingTop: 28,

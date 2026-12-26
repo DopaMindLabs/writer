@@ -1103,16 +1103,23 @@ SettingRows for choice fields.
 
 ### 7.6 Presence hues (`--presence-1 … --presence-5`)
 
-A small muted palette reserved exclusively for **collaboration presence** — remote carets,
+A small palette reserved exclusively for **collaboration presence** — remote carets,
 selections, and name flags. Not semantic, and never used for hierarchy, branding, or status.
 
-| Token | Light hue |
-|---|---|
-| `--presence-1` | terracotta |
-| `--presence-2` | slate blue |
-| `--presence-3` | moss |
-| `--presence-4` | plum |
-| `--presence-5` | ochre |
+> **Proposed on 26 December 2026, not yet in the app.** Every value comes from the status (§5.1) or
+> highlight (§7.4) palette. The app still ships the older muted set: terracotta, slate blue, moss,
+> plum and ochre. High-contrast values for the new set are not agreed.
+
+| Token | Hue | Light | Dark |
+|---|---|---|---|
+| `--presence-1` | orange | `#e65c00` (warning deep) | `#e65c00` |
+| `--presence-2` | blue | `#1f86d6` (info base) | `#1f86d6` |
+| `--presence-3` | emerald | `#1b9a52` (success base) | `#1b9a52` |
+| `--presence-4` | red, pink in dark | `#a11808` (error deep) | `#ffd6e0` (highlight pink) |
+| `--presence-5` | deep blue, pale blue in dark | `#14568f` (info deep) | `#cfe3fa` (highlight blue) |
+
+Contrast against `--paper`, in token order: light 3.6 / 3.9 / 3.6 / 7.9 / 7.6 : 1; dark 5.3 / 4.9 /
+5.2 / 14.3 / 14.4 : 1.
 
 - **Assignment.** Each participant is given one hue (their `presenceHue` in their local identity
   profile); it labels their caret, selection tint, and name flag.
@@ -1145,8 +1152,8 @@ status, or selection.
 | Pencil | `--ink-3` (graphite) |
 | Highlighter | `hl-*` (§7.4), see-through |
 
-Four extra pen hues sit beside the default. The proposed values reuse the presence hues per
-theme, so they are already contrast-checked against each ground:
+Four extra pen hues sit beside the default. The proposed values reuse the older muted presence hues
+(§7.6) per theme, so they are already contrast-checked against each ground:
 
 | Token | Hue | Light | Dark | HC light | HC dark |
 |---|---|---|---|---|---|
