@@ -20,7 +20,7 @@ import type { PeerLinkState } from 'writer-sync/providers/webrtc';
  */
 
 /** What a device's link amounts to for a person reading a device list. */
-export type DeviceLinkState = 'connecting' | 'connected' | 'dropped';
+export type DeviceLinkState = 'connecting' | 'connected' | 'syncing' | 'dropped';
 
 export type DeviceLinkStates = Readonly<Record<string, DeviceLinkState>>;
 
@@ -41,6 +41,7 @@ const nextFor = (
 };
 
 /** The record of truth; the snapshot below is derived from it on every change. */
+const activity = new Map<string, Set<symbol>>();
 const held = new Map<string, DeviceLinkState>();
 // A dismissed disconnect still belongs in the device list. Track outstanding
 // notices separately so losing another peer can raise a fresh warning.
@@ -54,6 +55,9 @@ const notify = (): void => {
 
 const publish = (): void => {
   states = Object.fromEntries(held);
+  for (const id of activity.keys()) {
+    if (states[id] === 'connected') states = { ...states, [id]: 'syncing' };
+  }
   notify();
 };
 
@@ -71,12 +75,27 @@ export const peerLinkStatus = {
     pendingDrops.clear();
     notify();
   },
+  /** Track real work on a live session. Stale completions cannot revive a dropped link. */
+  beginSync: (id: DeviceId): (() => void) => {
+    if (held.get(id) !== 'connected') return () => undefined;
+    const pending = activity.get(id) ?? new Set<symbol>();
+    const token = Symbol();
+    pending.add(token);
+    activity.set(id, pending);
+    if (pending.size === 1) publish();
+    return () => {
+      if (activity.get(id) !== pending || !pending.delete(token) || pending.size > 0) return;
+      activity.delete(id);
+      publish();
+    };
+  },
   /** Record what a session reported about one device's link. */
   observe: (deviceId: DeviceId, observed: PeerLinkState): void => {
     const key = String(deviceId);
     const previous = held.get(key);
     const next = nextFor(observed, previous);
     if (next === previous) return;
+    activity.delete(key);
     if (next === 'dropped') pendingDrops.add(key);
     else pendingDrops.delete(key);
     if (next === undefined) held.delete(key);
@@ -93,6 +112,7 @@ export const peerLinkStatus = {
   /** Drop everything remembered. For tests, and for a signed-out account. */
   reset: (): void => {
     held.clear();
+    activity.clear();
     pendingDrops.clear();
     publish();
   },

@@ -21,6 +21,33 @@ describe('peerLinkStatus', () => {
     expect(peerLinkStatus.dropped()).toBe(false);
   });
 
+  it('counts overlapping sync work and ignores a late completion after a drop', () => {
+    peerLinkStatus.observe(PEER, 'connected');
+    const first = peerLinkStatus.beginSync(PEER);
+    const second = peerLinkStatus.beginSync(PEER);
+    first();
+    expect(peerLinkStatus.current()[PEER]).toBe('syncing');
+    peerLinkStatus.observe(PEER, 'interrupted');
+    expect(peerLinkStatus.current()[PEER]).toBe('dropped');
+    peerLinkStatus.observe(PEER, 'connected');
+    const fresh = peerLinkStatus.beginSync(PEER);
+    second();
+    expect(peerLinkStatus.current()[PEER]).toBe('syncing');
+    fresh();
+    expect(peerLinkStatus.current()[PEER]).toBe('connected');
+  });
+
+  it('ignores work on a disconnected link and keeps a dismissal separate from the badge', () => {
+    peerLinkStatus.observe(PEER, 'connected');
+    peerLinkStatus.observe(PEER, 'interrupted');
+    const end = peerLinkStatus.beginSync(PEER);
+    expect(peerLinkStatus.hasPendingDrop()).toBe(true);
+    peerLinkStatus.dismissNotice();
+    end();
+    expect(peerLinkStatus.hasPendingDrop()).toBe(false);
+    expect(peerLinkStatus.current()[PEER]).toBe('dropped');
+  });
+
   it('follows a link up', () => {
     peerLinkStatus.observe(PEER, 'connecting');
     expect(peerLinkStatus.current()).toEqual({ [PEER]: 'connecting' });

@@ -8,6 +8,13 @@ import {
 } from './profile';
 
 describe('local profile', () => {
+  it.each(['missing', 'damaged'])('shares one author when concurrent readers find a %s profile', async (kind) => {
+    if (kind === 'damaged') await db.meta.put({ key: 'profile', value: {} });
+    const [owner, editor] = await Promise.all([getProfile(), getProfile()]);
+    expect(owner.authorId).toBe(editor.authorId);
+    expect(await getProfile()).toEqual(owner);
+  });
+
   it('creates a default profile once and reuses it', async () => {
     const first = await getProfile();
     expect(first.authorId).toBeTruthy();

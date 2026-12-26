@@ -85,6 +85,15 @@ describe('startRootTransfer', () => {
     expect(device.accepted).toEqual([]);
   });
 
+  it('never sends a conflicting key announcement before local confirmation', async () => {
+    const device = harness({ holdsRoot: true });
+    const onError = vi.fn();
+    const transfer = startRootTransfer({ ...device.ports, onError });
+    await transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root', keyId: '2:other-key' });
+    expect(onError).toHaveBeenCalledOnce();
+    expect(device.sent).toEqual([]);
+  });
+
   it('rejects a different key announced by the peer', async () => {
     const device = harness({ holdsRoot: true });
     const onError = vi.fn();
@@ -93,6 +102,8 @@ describe('startRootTransfer', () => {
     await transfer.receive({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root', keyId: '2:other-key' });
     expect(onError).toHaveBeenCalledOnce();
     expect(device.sent.some((message) => message.kind === 'ready')).toBe(false);
+    // The peer may have missed the first announcement while comparing digits.
+    expect(device.sent).toEqual(Array(2).fill({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root', keyId: '2:shared' }));
   });
 
   it('creates one root for overlapping announcements', async () => {

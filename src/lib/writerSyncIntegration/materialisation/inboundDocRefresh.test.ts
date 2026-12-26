@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '@/db/db';
 import { appLogger } from '@/lib/appLogger';
 import { registerEditorHandle } from '@/lib/collab/editorRegistry';
-import { writeDocBodyBaseline } from '@/lib/docs';
+import { seedDocCrdt, updateDocBody, writeDocBodyBaseline } from '@/lib/docs';
+import { reconcileDocForMount } from '@/lib/reconcile';
 import {
   addDocWithoutCrdt,
   canon,
@@ -45,6 +46,28 @@ beforeEach(async () => {
 });
 
 describe('refreshInboundDocs', () => {
+  it('keeps an autosaved local edit when the other device wins, including after a remount', async () => {
+    const mine = canon('my offline changes');
+    const other = canon('different peer changes');
+    await addDocWithoutCrdt('d1', canon('shared draft'));
+    await seedDocCrdt('d1', mine);
+    await updateDocBody('d1', mine);
+    await reconcileDocForMount('d1', mine);
+    await db.docs.update('d1', { body: other });
+    await refreshInboundDocs({ db, docIds: ['d1'] });
+
+    expect(await crdtSnapshot('d1')).toBe(other);
+    const revisions = () => db.revisions.where('docId').equals('d1').toArray();
+    expect(await revisions()).toMatchObject([{ label: 'pre-sync', body: mine }]);
+    // An editor can echo a received body through its autosave callback.
+    // That is not another change to preserve on the next inbound frame.
+    await updateDocBody('d1', other);
+    await db.docs.update('d1', { body: canon('continued peer changes') });
+    await refreshInboundDocs({ db, docIds: ['d1'] });
+    expect(await revisions()).toHaveLength(1);
+    expect(await crdtSnapshot('d1')).toBe(canon('continued peer changes'));
+  });
+
   it('pushes the arrived body through an editor that has the document open', async () => {
     await seedLocalDoc('d1', canon('what this device had'));
     await writeDocBodyBaseline('d1', canon('what this device had'));

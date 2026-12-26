@@ -100,12 +100,14 @@ describe('createPairingSignaller', () => {
     const connection = fakeConnection();
     const signaller = await createPairingSignaller({ createConnection: () => connection });
 
+    const dispose = vi.spyOn(signaller.adapter, 'dispose');
     expect(signaller.closed()).toBe(false);
     signaller.close();
     expect(signaller.closed()).toBe(true);
     signaller.close();
 
     expect(connection.closed()).toBe(true);
+    expect(dispose).toHaveBeenCalledOnce();
   });
 
   it('uses the browser connection when none is injected', async () => {

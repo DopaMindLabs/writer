@@ -45,10 +45,13 @@ const fakeDataChannel = (label: string) => {
   return channel as unknown as DataChannelLike & { die: () => void };
 };
 
+const OFFER = 'v=0\r\nOFFER\r\na=candidate:1 1 udp 1 host.local 4000 typ host\r\n';
+const ANSWER = 'v=0\r\nANSWER\r\na=candidate:1 1 udp 1 host.local 4001 typ host\r\n';
+
 const fakeConnection = (
-  options: { gatheringCompletesImmediately?: boolean; offerSdp?: string } = {},
+  options: { gatheringCompletesImmediately?: boolean; offerSdp?: string; answerSdp?: string } = {},
 ) => {
-  const offerSdp = options.offerSdp ?? 'v=0\r\nOFFER\r\n';
+  const offerSdp = options.offerSdp ?? OFFER;
   const listeners = new Map<string, (() => void)[]>();
   const channels: string[] = [];
   /** The channels this connection created, so a test can play one dying. */
@@ -57,6 +60,7 @@ const fakeConnection = (
   const connection: PeerConnectionLike & {
     channels: string[];
     finishGathering: () => void;
+    gatheringChanged: () => void;
     entersConnectionState: (state: string) => void;
     remote: SessionDescriptionLike | null;
     closed: boolean;
@@ -92,7 +96,7 @@ const fakeConnection = (
       return channel;
     },
     createOffer: () => Promise.resolve({ type: 'offer', sdp: offerSdp }),
-    createAnswer: () => Promise.resolve({ type: 'answer', sdp: 'v=0\r\nANSWER\r\n' }),
+    createAnswer: () => Promise.resolve({ type: 'answer', sdp: options.answerSdp ?? ANSWER }),
     setLocalDescription: (description) => {
       connection.localDescription = description;
       return Promise.resolve();
@@ -112,6 +116,9 @@ const fakeConnection = (
     },
     finishGathering: () => {
       (connection as { iceGatheringState: string }).iceGatheringState = 'complete';
+      connection.gatheringChanged();
+    },
+    gatheringChanged: () => {
       for (const listener of listeners.get('icegatheringstatechange') ?? []) listener();
     },
     /** Stand in for the browser reporting the link's state changing. */
@@ -159,6 +166,19 @@ describe('local-only configuration', () => {
   });
 });
 
+describe('candidate-free descriptions', () => {
+  it.each(['offer', 'answer'])('rejects a completed %s without a local candidate', async (kind) => {
+    const empty = 'v=0\r\na=end-of-candidates\r\n';
+    const connection = fakeConnection({
+      gatheringCompletesImmediately: true, offerSdp: empty, answerSdp: empty,
+    });
+    const session = createPeerSession({ createConnection: () => connection });
+    const pending = kind === 'offer' ? session.createOffer() : session.acceptOffer(OFFER);
+    await expect(pending).rejects.toMatchObject({ code: PairingErrorCode.LocalConnectivity });
+    session.close();
+  });
+});
+
 describe('createOffer', () => {
   it('resolves the complete description only after gathering finishes', async () => {
     const connection = fakeConnection();
@@ -169,11 +189,27 @@ describe('createOffer', () => {
     let settled = false;
     void pending.then(() => (settled = true));
     await untilWaiting(() => connection.listenerCount('icegatheringstatechange') > 0);
-    // Still gathering: a partial description must not travel in a QR payload.
+    // WebKit may announce an intermediate state before gathering completes.
+    connection.gatheringChanged();
+    await Promise.resolve();
+    expect(connection.listenerCount('icegatheringstatechange')).toBe(1);
     expect(settled).toBe(false);
 
     connection.finishGathering();
-    expect(await pending).toBe('v=0\r\nOFFER\r\n');
+    expect(await pending).toBe(OFFER);
+  });
+
+  it('releases the gathering timer and listener when the user cancels', async () => {
+    const connection = fakeConnection();
+    const timers = manualTimers();
+    const clearTimer = vi.fn();
+    const session = createPeerSession({ createConnection: () => connection, ...timers, clearTimer });
+    const offer = session.createOffer();
+    await untilWaiting(() => timers.count() > 0);
+    session.close();
+    await expect(offer).rejects.toMatchObject({ code: PairingErrorCode.Cancelled });
+    expect(connection.listenerCount('icegatheringstatechange')).toBe(0);
+    expect(clearTimer).toHaveBeenCalledExactlyOnceWith(0);
   });
 
   it('cancels the default deadline when gathering completes just in time', async () => {
@@ -187,7 +223,7 @@ describe('createOffer', () => {
       expect(vi.getTimerCount()).toBe(1);
 
       connection.finishGathering();
-      await expect(offer).resolves.toBe('v=0\r\nOFFER\r\n');
+      await expect(offer).resolves.toBe(OFFER);
       expect(connection.listenerCount('icegatheringstatechange')).toBe(0);
       expect(vi.getTimerCount()).toBe(0);
     } finally {
@@ -199,7 +235,7 @@ describe('createOffer', () => {
   it('resolves immediately when gathering is already complete', async () => {
     const connection = fakeConnection({ gatheringCompletesImmediately: true });
     const session = createPeerSession({ createConnection: () => connection, ...manualTimers() });
-    expect(await session.createOffer()).toBe('v=0\r\nOFFER\r\n');
+    expect(await session.createOffer()).toBe(OFFER);
   });
 
   it('opens an ordered, reliable control channel', async () => {
@@ -252,7 +288,7 @@ describe('createOffer', () => {
   it('reports a stall with nothing gathered as a typed local-connectivity failure', async () => {
     // Not an infinite "connecting" state, and not a candidate-free description
     // that could only ever fail to connect.
-    const connection = fakeConnection();
+    const connection = fakeConnection({ offerSdp: 'v=0' });
     const timers = manualTimers();
     const session = createPeerSession({ createConnection: () => connection, ...timers });
     const pending = session.createOffer();
@@ -269,7 +305,7 @@ describe('acceptOffer', () => {
   it('applies the peer description and answers with a gathered description', async () => {
     const connection = fakeConnection({ gatheringCompletesImmediately: true });
     const session = createPeerSession({ createConnection: () => connection, ...manualTimers() });
-    expect(await session.acceptOffer('v=0\r\nTHEIRS\r\n')).toBe('v=0\r\nANSWER\r\n');
+    expect(await session.acceptOffer('v=0\r\nTHEIRS\r\n')).toBe(ANSWER);
     expect(connection.remote).toEqual({ type: 'offer', sdp: 'v=0\r\nTHEIRS\r\n' });
   });
 

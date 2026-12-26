@@ -21,6 +21,7 @@ export interface TrustedDeviceLinkBadgeProps {
 }
 
 const KIND = {
+  syncing: 'info',
   connected: 'success',
   connecting: 'info',
   dropped: 'warning',
@@ -28,6 +29,7 @@ const KIND = {
 } as const;
 
 const LABEL = {
+  syncing: 'linkSyncing',
   connected: 'linkConnected',
   connecting: 'linkConnecting',
   dropped: 'linkDropped',

@@ -1,7 +1,7 @@
 import { keyIdOf } from '@/lib/cloud/crypto/envelope';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { asDeviceId } from 'writer-sync/core';
-import type { PeerSession } from 'writer-sync/providers/webrtc';
+import { MAX_HELD_MESSAGES, type PeerSession } from 'writer-sync/providers/webrtc';
 import type { DataChannelLike } from 'writer-sync/providers/webrtc';
 import {
   buildChunkManifest,
@@ -28,11 +28,12 @@ import {
   encodeRootTransferMessage,
   type RootTransferMessage,
 } from 'writer-sync/pairing';
+import { currentPrincipal } from './writerEntityMetadata';
 import { createPeerCatchUp } from './peerCatchUp';
 import { deviceIdentityStore } from '@/lib/cloud/crypto/deviceIdentityStore';
 import { sweepUnappliedFrames } from './materialisation/frameIngestion';
 import { makeDeleteFrame, makePutFrame } from './materialisation/writerOperationFactory';
-import { createTrustedDeviceStore } from './trustedDeviceStore';
+import * as trustedDevices from './trustedDeviceStore';
 import { TRANSFER_DEADLINE_MILLIS } from './rootSecretHandover';
 import { peerLinkStatus } from './peerLinkStatus';
 import { rootSecretHandoverPorts } from './rootSecretHandover';
@@ -353,7 +354,7 @@ describe('createPeerCatchUp', () => {
   it('requests the real edit even when a rejected, newer edit claims the same author', async () => {
     const ring = await installLocalKey();
     const keys = await generateDeviceIdentity();
-    await createTrustedDeviceStore(db).trust({
+    await trustedDevices.createTrustedDeviceStore(db).trust({
       deviceId: PEER, publicIdentityJwk: await publicJwkOf(keys.publicKey),
       principalId: asPrincipalId('me'), status: TrustedDeviceStatus.Active,
       addedAt: 1000, lastSessionAt: 1000, displayName: 'Peer', acknowledgedOperations: {},
@@ -666,6 +667,40 @@ describe('createPeerCatchUp', () => {
     catchUp.stop();
   });
 
+  it.each(['succeeds', 'fails'])('reports a closed session once even if the trust write later %s', async (outcome) => {
+    await installLocalKey();
+    const wire = rawWire();
+    const peer = fakeSession(wire.channel);
+    const observe = vi.spyOn(peer.session, 'onLinkStateChange');
+    const onTrustSettled = vi.fn();
+    const registry = trustedDevices.createTrustedDeviceStore(db);
+    let finishWrite: () => void = () => undefined;
+    const pending = new Promise<void>((resolve, reject) => {
+      finishWrite = outcome === 'succeeds' ? resolve : () => { reject(new Error('Write failed')); };
+    });
+    const trust = vi.fn<typeof registry.trust>().mockReturnValue(pending);
+    vi.spyOn(trustedDevices, 'createTrustedDeviceStore').mockReturnValueOnce({ ...registry, trust });
+    const catchUp = createPeerCatchUp(db);
+    try {
+      await catchUp.adopt({
+        session: peer.session, deviceId: PEER, secretHandover: handoverFor(), onTrustSettled,
+      });
+      await confirmMatchingRoot(wire);
+      await vi.waitFor(() => expect(trust).toHaveBeenCalledOnce());
+      expect(onTrustSettled).not.toHaveBeenCalled();
+      observe.mock.calls[0][0]('closed');
+      expect(onTrustSettled.mock.calls).toMatchObject([[false, { code: PairingErrorCode.Interrupted }]]);
+      finishWrite();
+      if (outcome === 'succeeds') await expect(pending).resolves.toBeUndefined();
+      else await expect(pending).rejects.toThrow('Write failed');
+      expect(onTrustSettled).toHaveBeenCalledOnce();
+      expect(peerSessions.peers()).toEqual([]);
+      expect(peer.listeningForChannels()).toBe(false);
+    } finally {
+      catchUp.stop();
+    }
+  });
+
   it('records the peer as trusted once the root has crossed, and not before', async () => {
     // Both devices hold key material, so the key conversation settles without a
     // root moving — the conversation still has to happen.
@@ -734,7 +769,7 @@ describe('createPeerCatchUp', () => {
         deviceId: PEER,
         secretHandover: handoverFor(),
       });
-      // Ten seconds of silence. This device once carried on and synced anyway.
+      wire.deliverRoot({ v: 1, kind: 'holds-root', keyId: 'peer' });
       await vi.advanceTimersByTimeAsync(TRANSFER_DEADLINE_MILLIS);
       // Every queued continuation and the storage work behind it, before any
       // assertion: a commit that lands late would otherwise go unseen.
@@ -782,6 +817,7 @@ describe('createPeerCatchUp', () => {
         deviceId: PEER,
         secretHandover: handoverFor(),
       });
+      wire.deliverRoot({ v: 1, kind: 'holds-root', keyId: 'peer' });
       await vi.advanceTimersByTimeAsync(TRANSFER_DEADLINE_MILLIS);
       // Every queued continuation and the storage work behind it, before any
       // assertion: a commit that lands late would otherwise go unseen.
@@ -881,6 +917,240 @@ describe('createPeerCatchUp', () => {
     expect(await db.trustedDevices.count()).toBe(0);
   });
 
+  describe('reconnecting from a trusted device row', () => {
+    const reconnect = async () => {
+      const wire = rawWire();
+      const { session } = fakeSession(wire.channel);
+      const catchUp = createPeerCatchUp(db);
+      const onTrustSettled = vi.fn();
+      const peer = { session, deviceId: PEER, expectedDeviceId: PEER, onTrustSettled,
+        secretHandover: handoverFor() };
+      await installLocalKey();
+      await db.trustedDevices.put({
+        deviceId: PEER, publicIdentityJwk: peer.secretHandover.peer.publicIdentityJwk,
+        principalId: await currentPrincipal(), displayName: 'Phone', addedAt: 1,
+        lastSessionAt: 1, status: TrustedDeviceStatus.Active, acknowledgedOperations: {},
+      });
+      return { wire, catchUp, peer, onTrustSettled };
+    };
+
+    it.each(['other device', 'missing', 'removed', 'other profile', 'no local key', 'different identity'])(
+      'refuses a mismatch before sending anything (%s)', async (reason) => {
+        const { wire, catchUp, peer } = await reconnect();
+        if (reason === 'other device') peer.expectedDeviceId = asDeviceId('someone-else');
+        if (reason === 'different identity') peer.secretHandover.peer.publicIdentityJwk.x = 'changed';
+        if (reason === 'missing') await db.trustedDevices.delete(PEER);
+        if (reason === 'removed') await db.trustedDevices.update(PEER, { status: TrustedDeviceStatus.Revoked });
+        if (reason === 'other profile') await db.trustedDevices.update(PEER, { principalId: asPrincipalId('other') });
+        if (reason === 'no local key') await forgetDeviceKeyRing();
+        try {
+          await expect(catchUp.adopt(peer)).rejects.toMatchObject({ code: 'reconnect-mismatch' });
+          expect(wire.raw).toEqual([]);
+          expect(peerSessions.peers()).toEqual([]);
+        } finally {
+          catchUp.stop();
+        }
+      },
+    );
+
+    it('demands proof and updates only the last session', async () => {
+      const { wire, catchUp, peer, onTrustSettled } = await reconnect();
+      await catchUp.adopt(peer);
+      expect(peerSessions.peers()).toEqual([]);
+      await confirmMatchingRoot(wire);
+      await vi.waitFor(() => expect(onTrustSettled).toHaveBeenCalledWith(true));
+      const row = await db.trustedDevices.get(PEER);
+      expect(row).toMatchObject({ displayName: 'Phone', addedAt: 1 });
+      expect(row?.lastSessionAt).toBeGreaterThan(1);
+      catchUp.stop();
+    });
+
+    it('never sends a replacement key on reconnect', async () => {
+      const { wire, catchUp, peer, onTrustSettled } = await reconnect();
+      await catchUp.adopt(peer);
+      wire.deliverRoot({ v: 1, kind: 'needs-root' });
+      await vi.waitFor(() => expect(onTrustSettled.mock.calls).toMatchObject([[false, { code: 'reconnect-mismatch' }]]));
+      expect(wire.raw).toHaveLength(1);
+      catchUp.stop();
+    });
+
+    it('keeps a device removed during verification removed', async () => {
+      const { wire, catchUp, peer, onTrustSettled } = await reconnect();
+      await catchUp.adopt(peer);
+      await db.trustedDevices.update(PEER, { status: TrustedDeviceStatus.Revoked });
+      await confirmMatchingRoot(wire);
+      await vi.waitFor(() => expect(onTrustSettled.mock.calls).toMatchObject([[false, { code: 'reconnect-mismatch' }]]));
+      expect(await db.trustedDevices.get(PEER)).toMatchObject({ status: TrustedDeviceStatus.Revoked });
+      expect(peerSessions.peers()).toEqual([]);
+      catchUp.stop();
+    });
+  });
+
+  it('cancels the channel deadline and subscription when stopped before opening', async () => {
+    const peer = fakeSession();
+    const wire = rawWire();
+    const catchUp = createPeerCatchUp(db);
+    const onExpired = vi.fn();
+    const onTrustSettled = vi.fn();
+    const onChannelOpen = vi.fn();
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    try {
+      await catchUp.adopt({
+        session: peer.session, deviceId: PEER, onTrustSettled,
+        secretHandover: { ...handoverFor(), onExpired, onChannelOpen },
+      });
+      catchUp.stop();
+      peer.openChannel(wire.channel);
+      await vi.advanceTimersByTimeAsync(300_000);
+      expect(onTrustSettled.mock.calls).toMatchObject([[false, { code: 'cancelled' }]]);
+      expect(onExpired).not.toHaveBeenCalled();
+      expect(onChannelOpen).not.toHaveBeenCalled();
+      expect(peer.close).toHaveBeenCalledOnce();
+      expect(wire.raw).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('cannot start a handover when cancelled during the identity lookup', async () => {
+    const wire = rawWire();
+    const { session } = fakeSession(wire.channel);
+    const catchUp = createPeerCatchUp(db);
+    const pending = catchUp.adopt({ session, deviceId: PEER, secretHandover: handoverFor() });
+    catchUp.stop();
+    await expect(pending).rejects.toMatchObject({ code: PairingErrorCode.Interrupted });
+    expect(wire.raw).toEqual([]);
+    expect(peerSessions.peers()).toEqual([]);
+  });
+
+  it('cleans up an immediate channel failure before the first key message', async () => {
+    const wire = rawWire();
+    vi.spyOn(wire.channel, 'send').mockImplementation(() => { throw new Error('closed'); });
+    const peer = fakeSession(wire.channel);
+    const onTrustSettled = vi.fn();
+    const catchUp = createPeerCatchUp(db);
+    await catchUp.adopt({
+      session: peer.session, deviceId: PEER, onTrustSettled, secretHandover: handoverFor(),
+    });
+    catchUp.stop();
+    expect(onTrustSettled.mock.calls).toMatchObject([[false, { code: 'interrupted' }]]);
+    expect(peer.close).toHaveBeenCalledOnce();
+    expect(await db.trustedDevices.count()).toBe(0);
+  });
+
+  it('ignores a scope channel that opens after its session stops', async () => {
+    const peer = fakeSession(fakeChannel().channel);
+    const scope = fakeChannel('connecting');
+    const catchUp = createPeerCatchUp(db);
+    await catchUp.adopt({ session: peer.session, deviceId: PEER });
+    peer.arriveChannel({ ...scope.channel, label: 'writer-sync/s1/docs' });
+    catchUp.stop();
+    scope.open(scope.channel);
+    expect(scope.messageListeners()).toBe(0);
+    expect(scope.sent).toEqual([]);
+  });
+
+  it('releases pending verification on a local close and ignores a late channel', async () => {
+    const peer = fakeSession();
+    const wire = rawWire();
+    const catchUp = createPeerCatchUp(db);
+    const onTrustSettled = vi.fn();
+    const observe = vi.spyOn(peer.session, 'onLinkStateChange');
+    await catchUp.adopt({
+      session: peer.session, deviceId: PEER, onTrustSettled, secretHandover: handoverFor(),
+    });
+    observe.mock.calls[0][0]('closed');
+    peer.openChannel(wire.channel);
+    expect(onTrustSettled.mock.calls).toMatchObject([[false, { code: 'cancelled' }]]);
+    expect(wire.raw).toEqual([]);
+    expect(peerSessions.peers()).toEqual([]);
+    catchUp.stop();
+  });
+
+  it('refuses a channel that opens on resume after 30 seconds before a queued timer can run', async () => {
+    const peer = fakeSession();
+    const wire = rawWire();
+    const catchUp = createPeerCatchUp(db);
+    const onTrustSettled = vi.fn();
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      await catchUp.adopt({
+        session: peer.session, deviceId: PEER, onTrustSettled, secretHandover: handoverFor(),
+      });
+      vi.setSystemTime(Date.now() + 30_001);
+      peer.openChannel(wire.channel);
+      expect(onTrustSettled.mock.calls).toMatchObject([[false, { code: 'local-connectivity' }]]);
+      expect(wire.raw).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+      catchUp.stop();
+    }
+  });
+
+  it('bounds early manifests and grants no trust to a peer that never proves its key', async () => {
+    const warn = vi.spyOn(appLogger, 'warn').mockImplementation(() => undefined);
+    const wire = rawWire();
+    const peer = fakeSession(wire.channel);
+    const catchUp = createPeerCatchUp(db);
+    try {
+      await catchUp.adopt({ session: peer.session, deviceId: PEER, secretHandover: handoverFor() });
+      for (let index = 0; index < MAX_HELD_MESSAGES + 2; index++) {
+        wire.deliverCatchUp({ v: CATCH_UP_PROTOCOL_VERSION, kind: 'manifest', manifests: [] });
+      }
+      expect(warn).toHaveBeenCalledExactlyOnceWith(
+        'a peer sent more than the pairing channel holds', expect.anything(),
+      );
+      expect(await db.trustedDevices.count()).toBe(0);
+      expect(peerSessions.peers()).toEqual([]);
+    } finally {
+      catchUp.stop();
+      warn.mockRestore();
+    }
+  });
+
+  it('still opens a manifest when the retention preference cannot be loaded', async () => {
+    const warn = vi.spyOn(appLogger, 'warn').mockImplementation(() => undefined);
+    vi.spyOn(db.meta, 'get').mockRejectedValueOnce(new Error('preference unavailable'));
+    const wire = fakeChannel();
+    const { session } = fakeSession(wire.channel);
+    const catchUp = createPeerCatchUp(db);
+    try {
+      await catchUp.adopt({ session, deviceId: PEER });
+      await vi.waitFor(() => expect(wire.sent[0]?.kind).toBe('manifest'));
+      expect(warn).toHaveBeenCalledWith('reading the journal retention window failed', expect.anything());
+    } finally {
+      catchUp.stop();
+      warn.mockRestore();
+    }
+  });
+
+  it('fails an unreachable peer after 30 seconds, ignoring a late channel', async () => {
+    const peer = fakeSession();
+    const wire = rawWire();
+    const catchUp = createPeerCatchUp(db);
+    const onExpired = vi.fn();
+    const onTrustSettled = vi.fn();
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    try {
+      await catchUp.adopt({
+        session: peer.session, deviceId: PEER, onTrustSettled,
+        secretHandover: { ...handoverFor(), onExpired },
+      });
+      await vi.advanceTimersByTimeAsync(29_999);
+      expect(peer.close).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(onTrustSettled.mock.calls).toMatchObject([[false, { code: 'local-connectivity' }]]);
+      expect(onExpired).not.toHaveBeenCalled();
+      expect(peer.close).toHaveBeenCalledOnce();
+      peer.openChannel(wire.channel);
+      expect(wire.raw).toEqual([]);
+      expect(await db.trustedDevices.count()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+      catchUp.stop();
+    }
+  });
+
   it('discards a pairing if its control channel opens after expiry', async () => {
     const peer = fakeSession();
     const wire = rawWire();
@@ -890,6 +1160,7 @@ describe('createPeerCatchUp', () => {
     vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
     try {
       const handover = handoverFor();
+      handover.peer.expiresAt = Date.now() + 2_000;
       await catchUp.adopt({
         session: peer.session, deviceId: PEER, onTrustSettled,
         secretHandover: { ...handover, onExpired },
@@ -1540,7 +1811,7 @@ describe('createPeerCatchUp', () => {
     // Chunks are filed under the attachment's latest admitted operation, so the
     // frame they belong to is a real one from the paired peer.
     const peerKeys = await generateDeviceIdentity();
-    await createTrustedDeviceStore(db).trust({
+    await trustedDevices.createTrustedDeviceStore(db).trust({
       deviceId: PEER, publicIdentityJwk: await publicJwkOf(peerKeys.publicKey),
       principalId: asPrincipalId('me'), status: TrustedDeviceStatus.Active,
       addedAt: 1000, lastSessionAt: 1000, displayName: 'Peer', acknowledgedOperations: {},

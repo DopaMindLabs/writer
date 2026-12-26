@@ -13,6 +13,9 @@ this history is stored locally in your browser.
 - **Manual.** Save a version yourself at any moment from the document
   inspector's **History** or **Actions** tab. Give it a name (for example
   "before review") so it is easy to recognise later.
+- **Pre-sync.** When a paired device replaces your edits with a different
+  draft, Writer saves your version as **pre-sync**. Open the comparison
+  view to review it. Versions travel with the document to paired devices.
 
 Automatic versions are pruned over time to keep storage in check. Versions you
 **pin** and versions you save **manually** are never removed automatically.

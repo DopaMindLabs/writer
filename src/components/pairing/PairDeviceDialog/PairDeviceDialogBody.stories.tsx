@@ -57,7 +57,17 @@ export const AwaitingConfirmation: Story = {
   },
 };
 
+export const Waiting: Story = { args: { exchange: exchange({ phase: 'waiting', peer: PEER }) } };
+export const Verifying: Story = { args: { exchange: exchange({ phase: 'verifying', peer: PEER }) } };
+export const LocalNetworkFailure: Story = {
+  args: { exchange: exchange({ phase: 'failed', failureReason: 'local-connectivity' }) },
+};
+
 export const Complete: Story = { args: { exchange: exchange({ phase: 'complete' }) } };
+
+export const Expired: Story = {
+  args: { exchange: exchange({ phase: 'failed', failureReason: 'expired' }) },
+};
 
 /** The reason never reaches the copy — a pairing error must not echo peer text. */
 export const Failed: Story = { args: { exchange: exchange({ phase: 'failed' }) } };

@@ -1,23 +1,16 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from './_helpers';
 import { openCoveredContext } from './_helpers';
-import { pair, walkToVerification } from './_pairing';
+import { exchangeCodes, openPairing, pair, showCode, walkToVerification } from './_pairing';
 
 /**
- * A pairing whose window closes between the codes being shown and the digits
- * being confirmed.
+ * The offer deadline applies while displaying a code, scanning and comparing
+ * digits. A suspended tab can resume past that deadline before its timer runs.
+ * Check that the UI clears stale codes and a late click cannot create trust
+ * or restore a previously removed device.
  *
- * The step with no clock on it is the human one: two people compare six digits
- * on two screens, and nothing hurries them. The credential that carries the
- * account key is deliberately short-lived, so that step is exactly where a
- * pairing runs out of time — and the failure it produces is the one that must
- * never look like success. `pair-again.spec.ts` covers the pairing that
- * finishes; this covers the one that does not, both for a device this one has
- * never met and for a device it has removed.
- *
- * Only the device holding the account key can be too late, because it is the
- * one asked to seal it. So this device is given a key of its own first rather
- * than leaving which end seals it to a comparison of two device ids.
+ * Give the showing device an account key in the late confirmation cases so
+ * the test controls which device would send the key.
  */
 
 const PASSPHRASE = 'a-strong-passphrase';
@@ -140,6 +133,119 @@ const confirmPastTheWindow = async (showing: Page, reading: Page): Promise<void>
     timeout: EXPIRY_TIMEOUT,
   });
 };
+
+test('an idle code disappears at expiry and a keyboard retry starts a new exchange', async ({ page }) => {
+  await page.clock.install();
+  await openPairing(page);
+  await showCode(page);
+  const field = page.getByTestId('pairing-code-payload');
+  const first = await field.inputValue();
+  await page.clock.fastForward(PAST_THE_WINDOW_MILLIS);
+  await expect(page.getByTestId('pair-device-expired')).toBeVisible();
+  await expect(field).toHaveCount(0);
+  await expect(page.getByRole('timer')).toHaveCount(0);
+  expect(await trustRecords(page)).toEqual([]);
+
+  const retry = page.getByRole('button', { name: 'Try again' });
+  await expect(retry).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('pairing-start-show')).toBeFocused();
+  await showCode(page);
+  expect((await field.inputValue()) !== first).toBe(true);
+  await expect(page.getByRole('timer')).toContainText(/Expires in [45]:\d{2}/);
+});
+
+test('returning to a suspended phone clears the digits before the next timer tick', async ({
+  page, browser, browserName,
+}) => {
+  const phone = await openCoveredContext(browser, browserName);
+  await phone.setViewportSize({ width: 375, height: 667 });
+  await walkToVerification(page, phone);
+  for (const device of [page, phone]) {
+    await expect(device.getByRole('timer')).toHaveAttribute('aria-live', 'off');
+    await device.clock.setFixedTime(new Date(Date.now() + PAST_THE_WINDOW_MILLIS));
+    await device.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    await expect(device.getByTestId('pair-device-expired')).toBeVisible();
+    await expect(device.getByTestId('pairing-verification-confirm')).toHaveCount(0);
+    await expect(device.getByTestId('pairing-verification-code')).toHaveCount(0);
+    expect(await trustRecords(device)).toEqual([]);
+  }
+});
+
+test('matching digits without a local channel time out and a fresh exchange can pair', async ({
+  page, browser, browserName,
+}) => {
+  test.setTimeout(90_000);
+  const phone = await openCoveredContext(browser, browserName);
+  await Promise.all([openPairing(page), openPairing(phone)]);
+  // Simulate an unreachable peer after exchanging real codes. Only the first
+  // answer fails to reach the transport, leaving its channel unopened.
+  await page.evaluate(() => {
+    const rtc = RTCPeerConnection.prototype;
+    const accept = rtc.setRemoteDescription;
+    rtc.setRemoteDescription = () => {
+      rtc.setRemoteDescription = accept;
+      return Promise.resolve();
+    };
+  });
+  await exchangeCodes(page, phone);
+  for (const device of [page, phone]) {
+    await device.getByTestId('pairing-verification-confirm').click();
+    await expect(device.getByTestId('pair-device-connecting')).toBeVisible();
+  }
+  for (const device of [page, phone]) {
+    await expect(device.getByTestId('pair-device-connectivity')).toContainText('scan the first code', {
+      timeout: 40_000,
+    });
+    expect(await trustRecords(device)).toEqual([]);
+    await device.getByRole('button', { name: 'Try again' }).click();
+  }
+
+  await exchangeCodes(page, phone);
+  for (const device of [page, phone]) await device.getByTestId('pairing-verification-confirm').click();
+  for (const device of [page, phone]) {
+    await expect(device.getByTestId('pair-device-complete')).toBeVisible();
+    expect(await trustRecords(device)).toHaveLength(1);
+  }
+});
+
+test('reconnect refuses a different phone and waits for confirmation from the selected one', async ({
+  page, browser, browserName,
+}) => {
+  test.setTimeout(120_000);
+  const phone = await openCoveredContext(browser, browserName);
+  const other = await openCoveredContext(browser, browserName);
+  await pair(page, phone);
+  await Promise.all([page.reload(), phone.reload()]);
+  const before = await trustRecords(page);
+  expect(before).toHaveLength(1);
+  const reconnect = (device: Page) => device.locator('[data-testid^="trusted-device-reconnect-"]').click();
+
+  await reconnect(page);
+  await openPairing(other);
+  await exchangeCodes(page, other);
+  await page.getByTestId('pairing-verification-confirm').click();
+  await expect(page.getByTestId('pair-device-reconnect-mismatch')).toBeVisible();
+  expect(await trustRecords(page)).toEqual(before);
+  expect(await trustRecords(other)).toEqual([]);
+  expect(await heldKeyMaterial(other)).toBe(0);
+  await page.keyboard.press('Escape');
+  await other.keyboard.press('Escape');
+
+  await page.clock.install();
+  await Promise.all([reconnect(page), reconnect(phone)]);
+  await exchangeCodes(page, phone);
+  await page.getByTestId('pairing-verification-confirm').click();
+  await expect(page.getByTestId('pair-device-waiting')).toBeVisible();
+  await page.clock.fastForward(30_000);
+  await expect(page.getByTestId('pair-device-waiting')).toBeVisible();
+  await phone.getByTestId('pairing-verification-confirm').click();
+  for (const device of [page, phone]) {
+    await expect(device.getByTestId('pair-device-complete')).toBeVisible();
+    expect(await trustRecords(device)).toHaveLength(1);
+  }
+  expect((await trustRecords(page))[0].deviceId).toBe(before[0].deviceId);
+});
 
 test('independent encryption keys leave both devices unpaired and their writing readable', async ({
   page, browser, browserName,

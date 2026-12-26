@@ -15,7 +15,7 @@ describe('PairingStartStep', () => {
 
     expect(
       screen.getByRole('button', { name: 'Show a code to start pairing' }),
-    ).toBeInTheDocument();
+    ).toHaveFocus();
     expect(
       screen.getByRole('button', { name: 'Scan the code on your other device' }),
     ).toBeInTheDocument();

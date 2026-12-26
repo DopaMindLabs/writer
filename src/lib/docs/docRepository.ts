@@ -11,7 +11,7 @@ import {
   newEntityMetadata,
   touchedMetadataFields,
 } from '@/lib/writerSyncIntegration/writerEntityMetadata';
-import { writeDocBodyBaseline } from './docBodyBaseline';
+import { readDocBodyBaseline, writeDocBodyBaseline } from './docBodyBaseline';
 import { EMPTY_LEXICAL_JSON } from './emptyBody';
 
 /**
@@ -134,13 +134,18 @@ export const updateDocBody = async (
   invariant(docId, 'updateDocBody: docId is required');
   const touched = touchedMetadataFields(await currentPrincipal());
   await db.transaction('rw', db.docs, db.meta, async () => {
+    // Applying a peer's body to an open editor can schedule an autosave.
+    // An echo must neither become a local edit nor produce another sync frame.
+    const stored = await db.docs.get(docId);
+    if (!stored) return;
+    if (stored.body === serialized && await readDocBodyBaseline(docId) === serialized) return;
     await db.docs.update(docId, {
       body: serialized,
       updatedAt: Date.now(),
       'meta.wordCount': countWords(serialized),
       ...touched,
     });
-    await writeDocBodyBaseline(docId, serialized);
+    await writeDocBodyBaseline(docId, serialized, 'edit');
   });
 };
 

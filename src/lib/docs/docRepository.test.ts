@@ -14,7 +14,7 @@ import {
   updateDocBody,
   updateDocMeta,
 } from './docRepository';
-import { readDocBodyBaseline } from './docBodyBaseline';
+import { readDocBodyBaseline, readDocBodyProvenance } from './docBodyBaseline';
 import { EMPTY_LEXICAL_JSON } from './emptyBody';
 
 describe('docRepository', () => {
@@ -146,6 +146,24 @@ describe('docRepository', () => {
   });
 
   describe('updateDocBody', () => {
+    it('does not re-author an unchanged body or mark it as a new edit', async () => {
+      const doc = await createDoc({ spaceId: 's1', sectionId: 'sec1', name: 'Initial' });
+      await updateDocBody(doc.id, doc.body);
+      expect(await db.docs.get(doc.id)).toEqual(doc);
+      expect(await readDocBodyProvenance(doc.id)).toEqual({ body: doc.body, editedHere: false });
+      const next = serializedBody('local edit');
+      await updateDocBody(doc.id, next);
+      const saved = await db.docs.get(doc.id);
+      await updateDocBody(doc.id, next);
+      expect(await db.docs.get(doc.id)).toEqual(saved);
+      expect(await readDocBodyProvenance(doc.id)).toEqual({ body: next, editedHere: true });
+    });
+
+    it('does not recreate a local marker for a document deleted before autosave', async () => {
+      await updateDocBody('gone', serializedBody('no longer exists'));
+      expect(await readDocBodyBaseline('gone')).toBeNull();
+    });
+
     it('writes the body, recomputes the word count and advances the timestamp', async () => {
       await updateDocBody(sampleDoc.id, serializedBody('alpha beta gamma delta'));
       const doc = await db.docs.get(sampleDoc.id);

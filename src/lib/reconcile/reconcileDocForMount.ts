@@ -2,7 +2,7 @@ import { collabStore } from '@/lib/collab/collabStore';
 import { serializeDocSnapshot } from '@/lib/collab/yjs/snapshot';
 import {
   acceptPulledDocBody,
-  readDocBodyBaseline,
+  readDocBodyProvenance,
   updateDocBody,
 } from '@/lib/docs';
 import { createRevision } from '@/lib/revisions';
@@ -27,7 +27,7 @@ import type {
  * until something reconciles the two.
  *
  * The winner is decided by local body provenance, not wall clocks (which clock
- * skew between devices could invert). {@link readDocBodyBaseline} holds the exact
+ * skew between devices could invert). {@link readDocBodyProvenance} holds the exact
  * `docs.body` this device last wrote; Dexie Cloud changes `docs.body` directly and
  * never touches it:
  *
@@ -53,8 +53,10 @@ const reconcileNow = async (
 ): Promise<MountReconcileAction> => {
   const updates = await collabStore.loadAll(docId);
   const localSnapshot = serializeDocSnapshot(docId, updates);
+  const { body: baseline, editedHere } = await readDocBodyProvenance(docId);
   if (localSnapshot === body) {
-    await acceptPulledDocBody(docId, body);
+    // Merely reopening a saved local draft must preserve its provenance.
+    if (baseline !== body) await acceptPulledDocBody(docId, body);
     return 'accepted';
   }
 
@@ -64,7 +66,6 @@ const reconcileNow = async (
     return (await applyPulledBody({ id: docId, body })).action;
   }
 
-  const baseline = await readDocBodyBaseline(docId);
   if (baseline === null) {
     // The marker is written transactionally with every row write, so its absence
     // means something upstream went wrong. Report it — but do not fail the gate:
@@ -80,7 +81,7 @@ const reconcileNow = async (
     return 'kept-local';
   }
 
-  if (options.cleanSnapshotRevision !== 'skip' || baseline !== localSnapshot) {
+  if (options.cleanSnapshotRevision !== 'skip' || editedHere || baseline !== localSnapshot) {
     await createRevision(docId, localSnapshot, { kind: 'manual', label: 'pre-sync' });
   }
   return (await applyPulledBody({ id: docId, body })).action;

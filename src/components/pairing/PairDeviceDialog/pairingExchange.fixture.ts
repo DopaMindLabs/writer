@@ -24,6 +24,7 @@ export const fixtureExchange = (
   offerPayload: null,
   answerPayload: null,
   sessionId: null,
+  expiresAt: null,
   peer: null,
   ownCodeScanned: false,
   failureReason: null,

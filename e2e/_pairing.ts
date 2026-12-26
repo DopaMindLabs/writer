@@ -63,9 +63,11 @@ export const readSymbols = async (page: Page): Promise<string[]> => {
 export const pasteSymbols = async (
   page: Page,
   symbols: readonly string[],
-  from: 'start' | 'showing' = 'start',
+  from: 'start' | 'showing' | 'scanning' = 'start',
 ): Promise<void> => {
-  await page.getByTestId(from === 'start' ? 'pairing-start-scan' : 'pairing-scan-start').click();
+  if (from !== 'scanning') {
+    await page.getByTestId(from === 'start' ? 'pairing-start-scan' : 'pairing-scan-start').click();
+  }
   for (const symbol of symbols) {
     await page.getByLabel('Or paste the code text').fill(symbol);
     await page.getByRole('button', { name: 'Use this code' }).click();
@@ -86,9 +88,19 @@ export const walkToVerification = async (
   await openPairing(showingDevice);
   await openPairing(readingDevice);
 
+  await exchangeCodes(showingDevice, readingDevice);
+};
+
+/** Exchange the symbols from an open pairing or reconnect dialog. */
+export const exchangeCodes = async (
+  showingDevice: Page,
+  readingDevice: Page,
+  startScanner?: (page: Page) => Promise<void>,
+): Promise<void> => {
   // Sequenced rather than simultaneous: one device shows, the other scans.
   await showCode(showingDevice);
-  await pasteSymbols(readingDevice, await readSymbols(showingDevice));
+  if (startScanner) await startScanner(readingDevice);
+  await pasteSymbols(readingDevice, await readSymbols(showingDevice), startScanner ? 'scanning' : 'start');
   await expect(readingDevice.getByTestId('pairing-reply-step')).toBeVisible({
     timeout: GATHERING_TIMEOUT,
   });
@@ -100,6 +112,9 @@ export const walkToVerification = async (
   await expect(showingDevice.getByTestId('pairing-verification-code')).toBeVisible({
     timeout: GATHERING_TIMEOUT,
   });
+  const digits = await showingDevice.getByTestId('pairing-verification-code').innerText();
+  expect(digits).toMatch(/^\d{6}$/);
+  await expect(readingDevice.getByTestId('pairing-verification-code')).toHaveText(digits);
 };
 
 /** Take two devices all the way through to "Devices paired" on both. */
