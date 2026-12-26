@@ -42,10 +42,8 @@ plans
 
 coverage
 e2e-coverage
-.claude/*
-!.claude/settings.json
-!.claude/hooks/
-!.claude/hooks/session-start.sh
+.claude/
+CLAUDE.md
 
 # Storybook
 storybook-static
