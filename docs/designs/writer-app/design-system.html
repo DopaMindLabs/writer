@@ -3945,7 +3945,7 @@ function AnnoSample(_ref27) {
 
 // ═══════ HIGHLIGHT COLORS (configurable per world) ═══════════════════
 var HL_COLORS = {
-  ash: '#e8e8e8',
+  ash: '#e0cff0',
   yellow: '#fff3a8',
   pink: '#ffd6e0',
   blue: '#cfe3fa',
@@ -4661,7 +4661,7 @@ function S_WorldSettings() {
       flexDirection: 'column',
       gap: 10
     }
-  }, [['Evidence', '#fff3a8', 14], ['To revise', '#ffd6e0', 7], ['Reference', '#cfe3fa', 22], ['Quote', '#d6ebcf', 4], ['Loose end', '#e8e8e8', 3]].map(function (_ref34, i) {
+  }, [['Evidence', '#fff3a8', 14], ['To revise', '#ffd6e0', 7], ['Reference', '#cfe3fa', 22], ['Quote', '#d6ebcf', 4], ['Loose end', '#e0cff0', 3]].map(function (_ref34, i) {
     var _ref35 = _slicedToArray(_ref34, 3),
       name = _ref35[0],
       color = _ref35[1],
@@ -11878,7 +11878,7 @@ function SettingsBody(_ref30) {
       display: 'flex',
       gap: 8
     }
-  }, ['#111111', '#7a6a55', '#5a6f55', '#6a5a7a', '#7a5a5a'].map(function (c, i) {
+  }, ['#111111', '#e65c00', '#17695a', '#14568f', '#a60321'].map(function (c, i) {
     return /*#__PURE__*/React.createElement("span", {
       key: c,
       style: {
@@ -12015,7 +12015,7 @@ function SettingsBody(_ref30) {
       flexDirection: 'column',
       gap: 8
     }
-  }, [['Evidence', '#fff3a8'], ['To revise', '#ffd6e0'], ['Reference', '#cfe3fa'], ['Quote', '#d6ebcf'], ['Loose end', '#e8e8e8']].map(function (_ref33) {
+  }, [['Evidence', '#fff3a8'], ['To revise', '#ffd6e0'], ['Reference', '#cfe3fa'], ['Quote', '#d6ebcf'], ['Loose end', '#e0cff0']].map(function (_ref33) {
     var _ref34 = _slicedToArray(_ref33, 2),
       name = _ref34[0],
       c = _ref34[1];
@@ -12408,13 +12408,13 @@ function FinalApp() {
   React.useEffect(function () {
     if (t.invert) {
       Object.assign(window.BW, {
-        white: '#0a0a0a',
-        off: '#141414',
-        rule: '#2a2a2a',
-        ruleS: '#1a1a1a',
-        ink4: '#525252',
-        ink3: '#737373',
-        ink2: '#a3a3a3',
+        white: '#111111',
+        off: '#1a1a1a',
+        rule: '#2c2c2c',
+        ruleS: '#1f1f1f',
+        ink4: '#5a5a5a',
+        ink3: '#8a8a8a',
+        ink2: '#c8c8c8',
         ink: '#f5f5f5',
         black: '#ffffff'
       });
@@ -18399,10 +18399,6 @@ var _window2 = window,
   SettingRow = _window2.SettingRow,
   Chip = _window2.Chip,
   HL_COLORS = _window2.HL_COLORS;
-
-// The app's ash highlight is a pale violet. The shared canvas file still
-// holds the older grey, so set it here, for this page only.
-HL_COLORS.ash = '#e0cff0';
 
 // ═══════ WriteSurface ═════════════════════════════════════════════
 function WriterWriteSurface() {

@@ -170,7 +170,7 @@
     pdf: ['Reading a PDF', 'Fits the width, pinch to zoom. Pages and highlights sit by your thumb.', () => st() + pdfTop + body(pdfPage(), 'background:var(--off)') + pager()],
     pdfsel: ['Highlighting', 'Select text, then pick a colour from the bar. Your phone\u2019s own Copy menu stays clear of it.', () => st() + pdfTop + body(pdfPage(1) + `<div style="position:absolute;left:84px;top:196px;background:#2c2c2e;color:#fff;border-radius:10px;height:40px;display:flex;align-items:center;font-size:14px" aria-hidden="true"><span style="padding:0 16px">Copy</span><span style="padding:0 16px;border-left:1px solid #555">Look up</span></div>`, 'background:var(--off)') + `<div style="border-top:1px solid var(--rule);flex:none;height:90px;padding:0 8px 34px;display:flex;align-items:center">${[['Yellow', '#fff3a8'], ['Pink', '#ffd6e0'], ['Blue', '#cfe3fa'], ['Green', '#d6ebcf'], ['Violet', '#e0cff0']].map(([n, c]) => `<button class="wp-ib" aria-label="${n}"><span style="width:28px;height:28px;background:${c};border:1px solid #8c8c8c"></span></button>`).join('')}<u style="flex:1"></u><button style="height:44px;padding:0 12px;font-weight:500;display:flex;gap:8px;align-items:center">${ic('message-square')}Add note</button></div>`],
     pdfpages: ['Pages', 'Thumbnails in a sheet, large enough to tell apart.', () => st() + pdfTop + body(pdfPage(), 'background:var(--off)') + sheet(560, sh('Pages') + pad(`<div class="wp-fld" style="margin-bottom:18px"><span style="flex:1">Go to page</span><span>1 to 55</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px 14px">${[10, 11, 12, 13, 14, 15].map((n) => `<button style="display:block;text-align:center" aria-label="Page ${n}"><div class="wp-pg" style="height:142px;padding:14px 12px;${n === 12 ? 'border-color:#111;box-shadow:0 0 0 1px #111' : ''}">${n === 12 ? '<div class="wp-y" style="height:5px"></div><div class="wp-ln"></div><div class="wp-b" style="height:5px;margin-top:9px"></div><div class="wp-g" style="height:5px;margin-top:7px"></div>' : lines(3 + (n % 4))}</div><span class="wp-c" style="display:block;margin-top:6px;${n === 12 ? 'color:#111;font-weight:500' : ''}">${n}</span></button>`).join('')}</div>`))],
-    pdfmarks: ['Highlights and notes', 'Tap one to jump to its page.', () => st() + pdfTop + body(pdfPage(), 'background:var(--off)') + sheet(640, sh('Highlights and notes') + `<div style="flex:1;overflow:hidden">${grp('Page 12', 'padding:4px 20px 6px')}${[['#e8d35a', 'A dynamic system is one whose state changes over time according to a fixed rule.'], ['#7fa9d8', 'Initial conditions matter: nearby starting points may diverge without limit.', 'Use this for why my model needs a warm-up window.'], ['#86b07b', 'The rule itself may depend on history.']].map(([c, q, n]) => `<button style="display:block;width:100%;padding:12px 20px"><span style="display:block;border-left:3px solid ${c};padding-left:14px;font:400 16px/1.5 'Source Serif 4',Georgia,serif">${q}${n ? `<i style="display:block;color:var(--ink3);margin-top:6px">${n}</i>` : ''}</span></button>`).join('')}${grp('Page 3')}<button style="display:block;width:100%;padding:12px 20px"><span style="display:block;border-left:3px solid #d98aa2;padding-left:14px;font:400 16px/1.5 'Source Serif 4',Georgia,serif">Cognition is what the whole embodied system does over time.</span></button></div>` + foot(btn('Add to brain space')))],
+    pdfmarks: ['Highlights and notes', 'Tap one to jump to its page.', () => st() + pdfTop + body(pdfPage(), 'background:var(--off)') + sheet(640, sh('Highlights and notes') + `<div style="flex:1;overflow:hidden">${grp('Page 12', 'padding:4px 20px 6px')}${[['#fff3a8', 'A dynamic system is one whose state changes over time according to a fixed rule.'], ['#cfe3fa', 'Initial conditions matter: nearby starting points may diverge without limit.', 'Use this for why my model needs a warm-up window.'], ['#d6ebcf', 'The rule itself may depend on history.']].map(([c, q, n]) => `<button style="display:block;width:100%;padding:12px 20px"><span style="display:block;border-left:6px solid ${c};padding-left:11px;font:400 16px/1.5 'Source Serif 4',Georgia,serif">${q}${n ? `<i style="display:block;color:var(--ink3);margin-top:6px">${n}</i>` : ''}</span></button>`).join('')}${grp('Page 3')}<button style="display:block;width:100%;padding:12px 20px"><span style="display:block;border-left:6px solid #ffd6e0;padding-left:11px;font:400 16px/1.5 'Source Serif 4',Georgia,serif">Cognition is what the whole embodied system does over time.</span></button></div>` + foot(btn('Add to brain space')))],
 
     info: ['Info', 'The whole panel in one sheet, with no scrolling.', () => under() + tabs('Write') + sheet(0, sh('Info') + stats + `<div style="padding:16px 20px 0"><div style="font-size:15px;color:var(--ink3);margin-bottom:10px">Status</div>${chips(['Draft', 'Review', 'Final'], 0)}</div>${target}${kv('Due', 'Friday 10 July, in 4 days')}<div style="border-top:1px solid var(--rule);padding:16px 20px 0">${chips(['Serif', 'Sans', 'Mono'], 0)}<div style="height:10px"></div>${chips(['Small', 'Medium', 'Large'], 1)}<div style="font:400 18px/1.5 'Source Serif 4',Georgia,serif;padding:16px 0 12px">The bell-keeper rang on the wrong morning.</div></div>`)],
     infopeek: ['A quick look', 'The sheet opens this far first. Drag up for the rest, or down to close.', () => under() + sheet(0, sh('Info') + stats + target + '<div style="height:10px"></div>')],
@@ -5804,7 +5804,7 @@ function AnnoSample(_ref27) {
 
 // ═══════ HIGHLIGHT COLORS (configurable per world) ═══════════════════
 var HL_COLORS = {
-  ash: '#e8e8e8',
+  ash: '#e0cff0',
   yellow: '#fff3a8',
   pink: '#ffd6e0',
   blue: '#cfe3fa',
@@ -6520,7 +6520,7 @@ function S_WorldSettings() {
       flexDirection: 'column',
       gap: 10
     }
-  }, [['Evidence', '#fff3a8', 14], ['To revise', '#ffd6e0', 7], ['Reference', '#cfe3fa', 22], ['Quote', '#d6ebcf', 4], ['Loose end', '#e8e8e8', 3]].map(function (_ref34, i) {
+  }, [['Evidence', '#fff3a8', 14], ['To revise', '#ffd6e0', 7], ['Reference', '#cfe3fa', 22], ['Quote', '#d6ebcf', 4], ['Loose end', '#e0cff0', 3]].map(function (_ref34, i) {
     var _ref35 = _slicedToArray(_ref34, 3),
       name = _ref35[0],
       color = _ref35[1],
@@ -10680,13 +10680,13 @@ function App() {
   React.useEffect(function () {
     if (t.invert) {
       Object.assign(window.BW, {
-        white: '#0a0a0a',
-        off: '#141414',
-        rule: '#2a2a2a',
-        ruleS: '#1a1a1a',
-        ink4: '#525252',
-        ink3: '#737373',
-        ink2: '#a3a3a3',
+        white: '#111111',
+        off: '#1a1a1a',
+        rule: '#2c2c2c',
+        ruleS: '#1f1f1f',
+        ink4: '#5a5a5a',
+        ink3: '#8a8a8a',
+        ink2: '#c8c8c8',
         ink: '#f5f5f5',
         black: '#ffffff'
       });
