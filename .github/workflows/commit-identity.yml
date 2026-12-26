@@ -1,0 +1,32 @@
+name: Commit identity
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  identity:
+    name: Validate GitHub commit identities
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Test the identity rules
+        run: node --test scripts/check-commit-identity.test.mjs
+      - name: Check each commit against its linked GitHub accounts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.after }}
+        run: node scripts/check-commit-identity.mjs
