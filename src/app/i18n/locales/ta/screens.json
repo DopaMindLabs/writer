@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} வரிசைப்படுத்தப்படாதது",
-    "title": "Brain space",
-    "mobileWarning": "Brain space பெரிய திரையில் சிறப்பாக வேலை செய்கிறது.",
-    "mobileNote": "கேன்வாசுக்கு மவுஸ் அல்லது ட்ராக்பேட் தேவை.",
-    "openInWrite": "Write-ல் திறக்கவும் →"
+    "headerCount": "Brain space · {{count}} வரிசைப்படுத்தப்படாதது"
   },
   "notebook": {
     "choosePhotos": "படங்களைத் தேர்ந்தெடு",

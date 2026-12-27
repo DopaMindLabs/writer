@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} 条未整理",
-    "title": "Brain space",
-    "mobileWarning": "Brain space 在较大屏幕上效果最佳。",
-    "mobileNote": "画布需要鼠标或触控板。",
-    "openInWrite": "在写作模式中打开 →"
+    "headerCount": "Brain space · {{count}} 条未整理"
   },
   "notebook": {
     "choosePhotos": "选择照片",

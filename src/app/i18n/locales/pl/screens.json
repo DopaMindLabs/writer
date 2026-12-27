@@ -947,11 +947,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} nieposortowanych",
-    "title": "Brain space",
-    "mobileWarning": "Brain space najlepiej działa na większym ekranie.",
-    "mobileNote": "Płótno wymaga myszy lub gładzika.",
-    "openInWrite": "Otwórz w trybie pisania →"
+    "headerCount": "Brain space · {{count}} nieposortowanych"
   },
   "notebook": {
     "choosePhotos": "Wybierz zdjęcia",

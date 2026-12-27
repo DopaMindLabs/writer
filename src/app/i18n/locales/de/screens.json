@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain Space · {{count}} unsortiert",
-    "title": "Brain Space",
-    "mobileWarning": "Brain Space funktioniert am besten auf einem größeren Bildschirm.",
-    "mobileNote": "Die Leinwand braucht Maus oder Trackpad.",
-    "openInWrite": "In Schreiben öffnen →"
+    "headerCount": "Brain Space · {{count}} unsortiert"
   },
   "notebook": {
     "choosePhotos": "Fotos auswählen",

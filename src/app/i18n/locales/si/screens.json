@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} ශ්‍රේණිගත නොකළ",
-    "title": "Brain space",
-    "mobileWarning": "Brain space විශාල තිරයක් ලෙස හොඳින් ක්‍රියාත්මක වේ.",
-    "mobileNote": "කෑන්වාසයට මූසිකයක් හෝ ට්‍රැක්පෑඩ් අවශ්‍ය වේ.",
-    "openInWrite": "Write හි විවෘත කරන්න →"
+    "headerCount": "Brain space · {{count}} ශ්‍රේණිගත නොකළ"
   },
   "notebook": {
     "choosePhotos": "ඡායාරූප තෝරන්න",

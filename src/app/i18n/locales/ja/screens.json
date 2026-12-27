@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · 未整理 {{count}} 件",
-    "title": "Brain space",
-    "mobileWarning": "Brain space は大きな画面で最適に機能します。",
-    "mobileNote": "キャンバスにはマウスまたはトラックパッドが必要です。",
-    "openInWrite": "書き込みモードで開く →"
+    "headerCount": "Brain space · 未整理 {{count}} 件"
   },
   "notebook": {
     "choosePhotos": "写真を選ぶ",

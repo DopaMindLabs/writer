@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} non ordinati",
-    "title": "Brain space",
-    "mobileWarning": "Brain space funziona meglio su uno schermo più grande.",
-    "mobileNote": "La tela richiede un mouse o un trackpad.",
-    "openInWrite": "Apri in Scrittura →"
+    "headerCount": "Brain space · {{count}} non ordinati"
   },
   "notebook": {
     "choosePhotos": "Scegli foto",

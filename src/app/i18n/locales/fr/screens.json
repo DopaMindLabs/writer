@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} non classé(s)",
-    "title": "Brain space",
-    "mobileWarning": "Brain space fonctionne mieux sur un écran plus grand.",
-    "mobileNote": "La toile a besoin d'une souris ou d'un trackpad.",
-    "openInWrite": "Ouvrir en Écrire →"
+    "headerCount": "Brain space · {{count}} non classé(s)"
   },
   "notebook": {
     "choosePhotos": "Choisir des photos",

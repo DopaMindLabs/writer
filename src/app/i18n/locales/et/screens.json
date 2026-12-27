@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} sorteerimata",
-    "title": "Brain space",
-    "mobileWarning": "Brain space töötab kõige paremini suurel ekraanil.",
-    "mobileNote": "Lõuend vajab hiirt või puuteplaati.",
-    "openInWrite": "Ava Write'is →"
+    "headerCount": "Brain space · {{count}} sorteerimata"
   },
   "notebook": {
     "choosePhotos": "Vali fotod",

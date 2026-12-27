@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} sin clasificar",
-    "title": "Brain space",
-    "mobileWarning": "Brain space funciona mejor en una pantalla más grande.",
-    "mobileNote": "El lienzo necesita ratón o trackpad.",
-    "openInWrite": "Abrir en Escribir →"
+    "headerCount": "Brain space · {{count}} sin clasificar"
   },
   "notebook": {
     "choosePhotos": "Elegir fotos",

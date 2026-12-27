@@ -128,8 +128,8 @@ export const createWriterFrameVerifier = (db: LoremDB): WriterFrameVerifier => {
   };
 
   const verdict = async (frame: EncryptedSyncFrame): Promise<SignatureVerdict> => {
-    // An unsigned frame is refused here rather than allowed to throw: Stage 1
-    // wrote empty signatures, so this is reachable with ordinary old data.
+    // A frame is untrusted input, so one that arrives unsigned is refused here
+    // rather than allowed to throw.
     if (frame.signature.length === 0) return 'refused';
     // Asked for, never created: a device that has authored nothing has no
     // identity to compare against, and reading one must not mint it.

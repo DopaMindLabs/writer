@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} da ba a tsara ba",
-    "title": "Brain space",
-    "mobileWarning": "Brain space yana aiki mafi kyau a allon mafi girma.",
-    "mobileNote": "Canvas na buƙatar linzamin kwamfuta ko trackpad.",
-    "openInWrite": "Buɗe a Write →"
+    "headerCount": "Brain space · {{count}} da ba a tsara ba"
   },
   "notebook": {
     "choosePhotos": "Zaɓi hotuna",

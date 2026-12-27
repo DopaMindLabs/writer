@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} αταξινόμητα",
-    "title": "Brain space",
-    "mobileWarning": "Το Brain space λειτουργεί καλύτερα σε μεγαλύτερη οθόνη.",
-    "mobileNote": "Ο καμβάς χρειάζεται ποντίκι ή touchpad.",
-    "openInWrite": "Άνοιγμα σε Γράψιμο →"
+    "headerCount": "Brain space · {{count}} αταξινόμητα"
   },
   "notebook": {
     "choosePhotos": "Επιλογή φωτογραφιών",

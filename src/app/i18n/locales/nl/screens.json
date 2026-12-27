@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain Space · {{count}} ongesorteerd",
-    "title": "Brain Space",
-    "mobileWarning": "Brain Space werkt het beste op een groter scherm.",
-    "mobileNote": "Het canvas heeft een muis of trackpad nodig.",
-    "openInWrite": "Openen in Schrijven →"
+    "headerCount": "Brain Space · {{count}} ongesorteerd"
   },
   "notebook": {
     "choosePhotos": "Foto's kiezen",

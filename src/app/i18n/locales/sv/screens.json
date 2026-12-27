@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} osorterade",
-    "title": "Brain space",
-    "mobileWarning": "Brain space fungerar bäst på en större skärm.",
-    "mobileNote": "Arbetsytan kräver en mus eller styrplatta.",
-    "openInWrite": "Öppna i Skrivläge →"
+    "headerCount": "Brain space · {{count}} osorterade"
   },
   "notebook": {
     "choosePhotos": "Välj foton",

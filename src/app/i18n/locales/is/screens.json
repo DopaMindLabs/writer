@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} óflokkaðar",
-    "title": "Brain space",
-    "mobileWarning": "Brain space virkar best á stærri skjá.",
-    "mobileNote": "Striginn þarf mús eða snertiplötu.",
-    "openInWrite": "Opna í Write →"
+    "headerCount": "Brain space · {{count}} óflokkaðar"
   },
   "notebook": {
     "choosePhotos": "Velja myndir",

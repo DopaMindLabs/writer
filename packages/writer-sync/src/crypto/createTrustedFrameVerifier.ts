@@ -38,9 +38,8 @@ export const createTrustedFrameVerifier = (
   const identities = new Map<string, CachedIdentity>();
 
   return async (frame) => {
-    // An unsigned frame is refused here rather than allowed to throw: Stage 1
-    // wrote empty signatures, so this is reachable with ordinary old data and is
-    // a rejection, not a programming error.
+    // A frame is untrusted input, so one that arrives unsigned is refused here
+    // rather than allowed to throw.
     if (frame.signature.length === 0) return false;
 
     // Trust is read for every frame. A device removed while a session is open

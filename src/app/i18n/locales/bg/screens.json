@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} несортирани",
-    "title": "Brain space",
-    "mobileWarning": "Brain space работи най-добре на по-голям екран.",
-    "mobileNote": "Платното изисква мишка или тракпад.",
-    "openInWrite": "Отвори в режим на писане →"
+    "headerCount": "Brain space · {{count}} несортирани"
   },
   "notebook": {
     "choosePhotos": "Избери снимки",

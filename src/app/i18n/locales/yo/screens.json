@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} tí a kò ṣètò",
-    "title": "Brain space",
-    "mobileWarning": "Brain space ń ṣiṣẹ́ dára jù lórí ibójú tó tóbi jù.",
-    "mobileNote": "Ìgbàrọ nílò eku tàbí trackpad.",
-    "openInWrite": "Ṣí nínú Write →"
+    "headerCount": "Brain space · {{count}} tí a kò ṣètò"
   },
   "notebook": {
     "choosePhotos": "Yan àwọn fọ́tò",

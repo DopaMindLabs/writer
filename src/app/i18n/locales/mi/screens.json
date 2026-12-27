@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} kāore i raupapahia",
-    "title": "Brain space",
-    "mobileWarning": "Ka pai ake te Brain space i runga i tētahi mata nui ake.",
-    "mobileNote": "Me matua whai te kānava i tētahi kiore rānei pae.",
-    "openInWrite": "Tuwhera ki te Tuhituhi →"
+    "headerCount": "Brain space · {{count}} kāore i raupapahia"
   },
   "notebook": {
     "choosePhotos": "Kōwhiria he whakaahua",

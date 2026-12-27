@@ -378,10 +378,9 @@ The requirements the implementation satisfies:
   signature can never verify as a frame signature — asserted in
   `frameSignature.test.ts`.
 
-**When acceptance of `''` ends.** It has ended: `createTrustedFrameVerifier`
-refuses an empty signature. It refuses rather than throws, because Stage 1 frames
-with `''` are ordinary old data on disk, not a caller's mistake — such a frame is
-simply no longer attributable and is not journalled from a peer.
+**An empty signature is refused.** `createTrustedFrameVerifier` refuses it rather
+than throwing, because a frame is untrusted input — it cannot be attributed to a
+device and is not journalled from a peer.
 
 **Every route, not just the peer link.** Materialisation verifies the signature
 itself, so a frame a durable provider replicates straight into the journal is

@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} ambazo hazijapangwa",
-    "title": "Brain space",
-    "mobileWarning": "Brain space inafanya kazi vyema zaidi kwenye skrini kubwa zaidi.",
-    "mobileNote": "Turubai inahitaji kipanya au trackpad.",
-    "openInWrite": "Fungua katika Write →"
+    "headerCount": "Brain space · {{count}} ambazo hazijapangwa"
   },
   "notebook": {
     "choosePhotos": "Chagua picha",

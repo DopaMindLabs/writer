@@ -31,7 +31,7 @@ test('brain tab navigates to /brain-space', async ({ page }) => {
   const tabs = page.getByTestId('mobile-tabs');
   await tabs.getByRole('link', { name: /brain/i }).click();
   await expect(page).toHaveURL(/\/brain-space(\?|$)/);
-  // The canvas renders on phones (mobile notice temporarily disabled).
+  // The canvas renders on phones.
   await expect(page.getByTestId('brain-canvas')).toBeVisible();
 });
 

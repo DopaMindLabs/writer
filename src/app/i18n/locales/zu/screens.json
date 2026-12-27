@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} ezihlelelwanga",
-    "title": "Brain space",
-    "mobileWarning": "Brain space isebenza kahle kakhulu kusikrini esikhulu.",
-    "mobileNote": "Icanvas idinga imouse noma itrackpad.",
-    "openInWrite": "Vula ku-Write →"
+    "headerCount": "Brain space · {{count}} ezihlelelwanga"
   },
   "notebook": {
     "choosePhotos": "Khetha izithombe",

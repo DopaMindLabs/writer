@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} e le'i fa'asoloa",
-    "title": "Brain space",
-    "mobileWarning": "O le Brain space e sili atu ona lelei i luga o se laulau tetele.",
-    "mobileNote": "O le vaaiga e mana'omia se isumu po'o se pa'u.",
-    "openInWrite": "Tatala i le Tusitusi →"
+    "headerCount": "Brain space · {{count}} e le'i fa'asoloa"
   },
   "notebook": {
     "choosePhotos": "Filifili ata",

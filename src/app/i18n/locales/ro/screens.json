@@ -945,11 +945,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} nesortate",
-    "title": "Brain space",
-    "mobileWarning": "Brain space funcționează cel mai bine pe un ecran mai mare.",
-    "mobileNote": "Pânza necesită un mouse sau trackpad.",
-    "openInWrite": "Deschide în Scriere →"
+    "headerCount": "Brain space · {{count}} nesortate"
   },
   "notebook": {
     "choosePhotos": "Alege fotografii",

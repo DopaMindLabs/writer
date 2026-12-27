@@ -949,11 +949,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} gan sórtáil",
-    "title": "Brain space",
-    "mobileWarning": "Oibríonn Brain space is fearr ar scáileán níos mó.",
-    "mobileNote": "Teastaíonn luch nó ceap tadhaill ón gcanabhas.",
-    "openInWrite": "Oscail in Write →"
+    "headerCount": "Brain space · {{count}} gan sórtáil"
   },
   "notebook": {
     "choosePhotos": "Roghnaigh grianghraif",

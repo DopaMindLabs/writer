@@ -945,11 +945,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} nesetříděných",
-    "title": "Brain space",
-    "mobileWarning": "Brain space funguje nejlépe na větší obrazovce.",
-    "mobileNote": "Plátno potřebuje myš nebo touchpad.",
-    "openInWrite": "Otevřít v režimu Psaní →"
+    "headerCount": "Brain space · {{count}} nesetříděných"
   },
   "notebook": {
     "choosePhotos": "Vybrat fotky",

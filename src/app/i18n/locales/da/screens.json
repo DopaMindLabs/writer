@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} usorterede",
-    "title": "Brain space",
-    "mobileWarning": "Brain space fungerer bedst på en større skærm.",
-    "mobileNote": "Lærredet kræver en mus eller trackpad.",
-    "openInWrite": "Åbn i Skrivetilstand →"
+    "headerCount": "Brain space · {{count}} usorterede"
   },
   "notebook": {
     "choosePhotos": "Vælg fotos",

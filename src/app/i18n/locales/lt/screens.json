@@ -945,11 +945,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} nerūšiuota",
-    "title": "Brain space",
-    "mobileWarning": "Brain space geriausiai veikia didesniame ekrane.",
-    "mobileNote": "Drobei reikia pelės arba jutiklinės planšetės.",
-    "openInWrite": "Atidaryti rašyme →"
+    "headerCount": "Brain space · {{count}} nerūšiuota"
   },
   "notebook": {
     "choosePhotos": "Pasirinkti nuotraukas",

@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} ያልተደረደሩ",
-    "title": "Brain space",
-    "mobileWarning": "Brain space ትልቅ ማሳያ ላይ የተሻለ ይሰራል።",
-    "mobileNote": "ካንቫሱ መዳፊት ወይም ትራክፓድ ያስፈልገዋል።",
-    "openInWrite": "በ Write ክፈት →"
+    "headerCount": "Brain space · {{count}} ያልተደረደሩ"
   },
   "notebook": {
     "choosePhotos": "ፎቶዎችን ምረጥ",

@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} rendezetlen",
-    "title": "Brain space",
-    "mobileWarning": "A Brain space nagyobb képernyőn működik a legjobban.",
-    "mobileNote": "A vászonhoz egér vagy érintőpad szükséges.",
-    "openInWrite": "Megnyitás Írásban →"
+    "headerCount": "Brain space · {{count}} rendezetlen"
   },
   "notebook": {
     "choosePhotos": "Fényképek kiválasztása",

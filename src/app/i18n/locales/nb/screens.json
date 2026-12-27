@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} usorterte",
-    "title": "Brain space",
-    "mobileWarning": "Brain space fungerer best på en større skjerm.",
-    "mobileNote": "Lerretet trenger en mus eller en pekeplate.",
-    "openInWrite": "Åpne i Skrivetilstand →"
+    "headerCount": "Brain space · {{count}} usorterte"
   },
   "notebook": {
     "choosePhotos": "Velg bilder",

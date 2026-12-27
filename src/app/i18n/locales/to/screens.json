@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} taʻefakahoko",
-    "title": "Brain space",
-    "mobileWarning": "ʻOku lelei ange ʻa e Brain space ʻi he laulau lahi ange.",
-    "mobileNote": "ʻOku fie maʻu ʻe he kānava ha isimū pe tāmipelo.",
-    "openInWrite": "Keli ʻi he Tohi →"
+    "headerCount": "Brain space · {{count}} taʻefakahoko"
   },
   "notebook": {
     "choosePhotos": "Fili ha ngaahi tā",

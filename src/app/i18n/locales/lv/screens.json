@@ -945,11 +945,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} nešķirots",
-    "title": "Brain space",
-    "mobileWarning": "Brain space vislabāk darbojas lielākā ekrānā.",
-    "mobileNote": "Audeklam nepieciešama pele vai skārienpanelis.",
-    "openInWrite": "Atvērt rakstīšanā →"
+    "headerCount": "Brain space · {{count}} nešķirots"
   },
   "notebook": {
     "choosePhotos": "Izvēlēties fotoattēlus",

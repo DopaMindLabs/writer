@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} por classificar",
-    "title": "Brain space",
-    "mobileWarning": "O Brain space funciona melhor num ecrã maior.",
-    "mobileNote": "O canvas precisa de rato ou trackpad.",
-    "openInWrite": "Abrir em Escrever →"
+    "headerCount": "Brain space · {{count}} por classificar"
   },
   "notebook": {
     "choosePhotos": "Escolher fotografias",

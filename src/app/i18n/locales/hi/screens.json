@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} अनसॉर्टेड",
-    "title": "Brain space",
-    "mobileWarning": "Brain space बड़ी स्क्रीन पर सबसे अच्छा काम करता है।",
-    "mobileNote": "कैनवास को माउस या ट्रैकपैड की ज़रूरत है।",
-    "openInWrite": "Write में खोलें →"
+    "headerCount": "Brain space · {{count}} अनसॉर्टेड"
   },
   "notebook": {
     "choosePhotos": "फ़ोटो चुनें",

@@ -943,11 +943,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · 미분류 {{count}}개",
-    "title": "Brain space",
-    "mobileWarning": "Brain space는 더 큰 화면에서 가장 잘 작동합니다.",
-    "mobileNote": "캔버스에는 마우스 또는 트랙패드가 필요합니다.",
-    "openInWrite": "쓰기 모드에서 열기 →"
+    "headerCount": "Brain space · 미분류 {{count}}개"
   },
   "notebook": {
     "choosePhotos": "사진 선택",
