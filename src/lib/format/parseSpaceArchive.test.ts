@@ -11,6 +11,10 @@ import {
   sampleMetadata,
   seedRichSpace,
 } from '@/test/fixtures';
+import { db } from '@/db/db';
+import { createWriterNotebookSdk } from '@/lib/writerNotebookIntegration/createWriterNotebookSdk';
+import { saveInk } from '@/lib/writerNotebookIntegration/inkStore';
+import { serializeWriterNotebookAsset } from './codecs';
 import { buildSpaceArchive } from './buildSpaceArchive';
 import { parseSpaceArchive } from './parseSpaceArchive';
 
@@ -60,6 +64,46 @@ describe('parseSpaceArchive', () => {
     expect(attachment.id).toBe('att1');
     expect(attachment.blob.type).toBe('image/png');
     expect(await attachment.blob.text()).toBe(ATTACHMENT_BYTES);
+  });
+
+  it('exports a page under Pages while its folder is still arriving from another device', async () => {
+    const snapshot = await readSpaceSnapshot('s1');
+    const page = { ...snapshot.writerNotebookPages[0], folderId: 'in-flight' };
+    const data = { ...snapshot, writerNotebookPages: [page] };
+    const archive = await parseSpaceArchive(await buildSpaceArchive(data, WHEN));
+    expect(archive.writerNotebookPages).toEqual(snapshot.writerNotebookPages);
+    expect(page.folderId).toBe('in-flight');
+  });
+
+  it('projects editable ink and rejects a tampered stroke identity or a mixed page record', async () => {
+    const page = await createWriterNotebookSdk('s1').addPaperPage('notebook1');
+    const stored = await db.writerNotebookPages.get(page.id);
+    if (stored?.kind !== 'ink') throw new Error('Missing ink page');
+    await saveInk(stored, {
+      guide: 'ruled', remove: [], put: [{
+        id: 'dot', order: 0, brush: 'pen', style: { color: '#111111', width: 3, opacity: 1 },
+        points: [{ x: 1, y: 1 }],
+      }],
+    });
+    const data = await readSpaceSnapshot('s1');
+    const asset = data.writerNotebookAssets.find((a) => a.pageId === page.id);
+    if (!asset) throw new Error('Missing stroke asset');
+    const blob = await buildSpaceArchive(data, WHEN);
+    const zip = await JSZip.loadAsync(new Uint8Array(await blob.arrayBuffer()));
+    const svg = await zip.file(/^notebooks\/.*\/page-002\.svg$/)[0].async('text');
+    expect(svg).toContain('<path');
+    expect(svg).not.toContain('<pattern');
+    expect(await zip.file(/^notebooks\/.*\/page-002\.json$/)[0].async('text')).toContain('"guide":"ruled"');
+    const path = 'assets/notebooks/notebook1/' + page.id + '/' + asset.id + '.json';
+    const tampered = await rebuildWith(blob, (archive) => {
+      const row = serializeWriterNotebookAsset({ ...asset, strokeId: 'other' }, path);
+      archive.file('records/writerNotebookAssets/' + asset.id + '.json', JSON.stringify(row));
+    });
+    await expect(parseSpaceArchive(tampered)).rejects.toThrow('Ink identity mismatch');
+    const mixed = await rebuildWith(blob, (archive) => {
+      archive.file('records/writerNotebookPages/' + page.id + '.json', JSON.stringify({ ...stored, width: 2 }));
+    });
+    await expect(parseSpaceArchive(mixed)).rejects.toThrow('Photo data on an ink page');
   });
 
   it('rejects markdown-only (v1) zips with a clear message', async () => {
@@ -266,4 +310,23 @@ describe('parseSpaceArchive', () => {
     expect(archive.docs[0].sectionId).toBe('ghost-section');
     expect(archive.sections.map((s) => s.id).sort()).toEqual(['sec1', 'sec1a']);
   });
+});
+
+it('rejects a page outside its notebook folder list and malformed or duplicate folders', async () => {
+  await seedRichSpace();
+  const snapshot = await readSpaceSnapshot('s1');
+  const blob = await buildSpaceArchive(snapshot, WHEN);
+  const [book] = snapshot.writerNotebooks;
+  const [page] = snapshot.writerNotebookPages;
+  const folder = { id: 'logic', title: 'Logic' };
+  for (const folders of [[folder, folder], [{ ...folder, title: '  ' }], 'invalid', [{ ...folder, id: '' }]]) {
+    const broken = await rebuildWith(blob, (zip) => {
+      zip.file('records/writerNotebooks/' + book.id + '.json', JSON.stringify({ ...book, folders }));
+    });
+    await expect(parseSpaceArchive(broken)).rejects.toThrow(/folder/i);
+  }
+  const orphan = await rebuildWith(blob, (zip) => {
+    zip.file('records/writerNotebookPages/' + page.id + '.json', JSON.stringify({ ...page, folderId: 'missing' }));
+  });
+  await expect(parseSpaceArchive(orphan)).rejects.toThrow(/folder/i);
 });

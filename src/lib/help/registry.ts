@@ -140,8 +140,8 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     slug: 'notebooks',
     category: 'organizing',
     featureArea: 'organizing',
-    keywords: ['notebook', 'photo', 'page', 'camera', 'scan', 'handwriting', 'workshop'],
-    related: ['organising-your-work', 'your-data'],
+    keywords: ['notebook', 'folder', 'move pages', 'photo', 'page', 'camera', 'scan', 'handwriting', 'workshop', 'ink', 'paper', 'pen', 'pencil', 'highlighter', 'width', 'lasso', 'grid', 'ruled'],
+    related: ['organising-your-work', 'views-and-modes', 'your-data'],
   },
   {
     slug: 'views-and-modes',

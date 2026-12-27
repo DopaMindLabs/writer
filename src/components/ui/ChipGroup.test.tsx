@@ -81,3 +81,14 @@ describe('ChipGroup', () => {
     });
   });
 });
+
+it('names swatches, marks the active colour and supports keyboard selection', async () => {
+  const change = vi.fn();
+  const user = userEvent.setup();
+  render(<ChipGroup options={['Ink', 'Plum']} swatches={['var(--ink)', 'var(--pen-4)']}
+    active={1} label="Colour" onChange={change} />);
+  expect(screen.getByRole('button', { name: 'Plum', pressed: true })).toHaveTextContent('✓');
+  await user.tab();
+  await user.keyboard('{Enter}');
+  expect(change).toHaveBeenCalledWith(0);
+});

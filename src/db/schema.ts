@@ -132,9 +132,7 @@ export interface WriterNotebook extends Notebook, ReplicatedEntityMetadata {
   spaceId: string;
 }
 
-export interface WriterNotebookPage extends NotebookPage, ReplicatedEntityMetadata {
-  spaceId: string;
-}
+export type WriterNotebookPage = NotebookPage & ReplicatedEntityMetadata & { spaceId: string };
 
 export interface WriterNotebookAsset extends NotebookAsset, ReplicatedEntityMetadata {
   spaceId: string;

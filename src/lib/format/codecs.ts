@@ -1,3 +1,4 @@
+import { validateFolders } from 'writer-notebook/core';
 import { invariant } from '@/lib/invariant';
 import { isDocStatus } from '@/lib/docInspector/status';
 import type { HighlightColor } from '@/theme/tokens';
@@ -53,6 +54,7 @@ export interface WriterNotebookAssetRecord extends ReplicatedEntityMetadata {
   pageId: string;
   spaceId: string;
   kind: WriterNotebookAsset['kind'];
+  strokeId?: string;
   mime: string;
   size: number;
   createdAt: number;
@@ -92,6 +94,7 @@ export const serializeWriterNotebookAsset = (
   pageId: asset.pageId,
   spaceId: asset.spaceId,
   kind: asset.kind,
+  strokeId: asset.strokeId,
   mime: asset.mime,
   size: asset.size,
   createdAt: asset.createdAt,
@@ -234,6 +237,7 @@ const NOTEBOOK_ASSET_KINDS: readonly WriterNotebookAsset['kind'][] = [
   'source',
   'thumbnail',
   'vector',
+  'ink',
 ];
 
 export const parseSpaceRecord = (value: unknown): Space => {
@@ -333,10 +337,22 @@ export const parseNoteAttachmentRecord = (
   };
 };
 
+const parseFolders = (value: unknown) => {
+  if (value === undefined) return {};
+  invariant(Array.isArray(value), 'Invalid notebook folders');
+  const folders = value.map((entry: unknown) => {
+    const raw = asRaw(entry, 'folder');
+    return { id: readString(raw, 'id', 'folder'), title: readString(raw, 'title', 'folder') };
+  });
+  validateFolders(folders);
+  return { folders };
+};
+
 export const parseWriterNotebookRecord = (value: unknown): WriterNotebook => {
   const raw = asRaw(value, 'writerNotebook');
   return {
     ...parseEntityMetadata(raw, 'writerNotebook'),
+    ...parseFolders(raw.folders),
     id: readString(raw, 'id', 'writerNotebook'),
     spaceId: readString(raw, 'spaceId', 'writerNotebook'),
     title: readString(raw, 'title', 'writerNotebook'),
@@ -345,7 +361,7 @@ export const parseWriterNotebookRecord = (value: unknown): WriterNotebook => {
   };
 };
 
-const parsePageRotation = (value: unknown): WriterNotebookPage['rotation'] => {
+const parsePageRotation = (value: unknown): NonNullable<WriterNotebookPage['rotation']> => {
   if (value === 0 || value === 90 || value === 180 || value === 270) return value;
   throw new TypeError('writerNotebookPage.rotation: expected 0, 90, 180, or 270');
 };
@@ -364,20 +380,30 @@ const parseVectorisation = (
 
 export const parseWriterNotebookPageRecord = (value: unknown): WriterNotebookPage => {
   const raw = asRaw(value, 'writerNotebookPage');
-  return {
+  const identity = {
     ...parseEntityMetadata(raw, 'writerNotebookPage'),
+    ...(raw.folderId === undefined ? {} : { folderId: readString(raw, 'folderId', 'writerNotebookPage') }),
     id: readString(raw, 'id', 'writerNotebookPage'),
     notebookId: readString(raw, 'notebookId', 'writerNotebookPage'),
     spaceId: readString(raw, 'spaceId', 'writerNotebookPage'),
     order: readNumber(raw, 'order', 'writerNotebookPage'),
+    createdAt: readNumber(raw, 'createdAt', 'writerNotebookPage'),
+    updatedAt: readNumber(raw, 'updatedAt', 'writerNotebookPage'),
+  };
+  if (raw.kind === 'ink') {
+    const photoKeys = ['sourceAssetId', 'thumbnailAssetId', 'vectorAssetId', 'rotation', 'width', 'height', 'vectorisation'];
+    invariant(!photoKeys.some((key) => key in raw), 'Photo data on an ink page');
+    return { ...identity, kind: 'ink', guide: readEnum(raw, 'guide', ['off', 'ruled', 'grid'] as const, 'ink') };
+  }
+  invariant(raw.kind === undefined || raw.kind === 'photo', 'Unknown notebook page type');
+  return {
+    ...identity,
     sourceAssetId: readString(raw, 'sourceAssetId', 'writerNotebookPage'),
     thumbnailAssetId: readString(raw, 'thumbnailAssetId', 'writerNotebookPage'),
     vectorAssetId: readOptionalString(raw, 'vectorAssetId', 'writerNotebookPage'),
     width: readNumber(raw, 'width', 'writerNotebookPage'),
     height: readNumber(raw, 'height', 'writerNotebookPage'),
     rotation: parsePageRotation(raw.rotation),
-    createdAt: readNumber(raw, 'createdAt', 'writerNotebookPage'),
-    updatedAt: readNumber(raw, 'updatedAt', 'writerNotebookPage'),
     vectorisation:
       raw.vectorisation === undefined ? undefined : parseVectorisation(raw.vectorisation),
   };
@@ -393,6 +419,7 @@ export const parseWriterNotebookAssetRecord = (
     notebookId: readString(raw, 'notebookId', 'writerNotebookAsset'),
     pageId: readString(raw, 'pageId', 'writerNotebookAsset'),
     spaceId: readString(raw, 'spaceId', 'writerNotebookAsset'),
+    strokeId: readOptionalString(raw, 'strokeId', 'writerNotebookAsset'),
     kind: readEnum(raw, 'kind', NOTEBOOK_ASSET_KINDS, 'writerNotebookAsset'),
     mime: readString(raw, 'mime', 'writerNotebookAsset'),
     size: readNumber(raw, 'size', 'writerNotebookAsset'),

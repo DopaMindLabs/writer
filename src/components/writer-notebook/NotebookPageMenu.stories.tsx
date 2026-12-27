@@ -1,3 +1,4 @@
+import '@/i18n';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { NotebookPageMenu } from './NotebookPageMenu';
 
@@ -19,3 +20,4 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const FirstPage: Story = { args: { canMoveEarlier: false } };
+export const DamagedInk: Story = { args: { onRotate: undefined } };

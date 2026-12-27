@@ -41,14 +41,14 @@ export const SectionLabel = ({
           aria-invalid={rename.error !== null || undefined}
           aria-describedby={rename.error !== null ? errorId : undefined}
           data-testid={`sidebar-section-${sectionId}-rename-input`}
-          className={cn(eyebrowRecipe({ size: 9, tone: 'inherit' }), 'flex-1')}
+          className={cn(eyebrowRecipe({ size: 12, tone: 'ink3' }), 'flex-1')}
         />
         {rename.error !== null && (
           <span
             id={errorId}
             role="alert"
             data-testid={`sidebar-section-${sectionId}-rename-error`}
-            className="pt-0.5 font-mono text-[9px] tracking-normal text-danger"
+            className="pt-0.5 font-sans text-xs tracking-normal text-ink"
           >
             {rename.error}
           </span>
@@ -67,7 +67,7 @@ export const SectionLabel = ({
       data-drag-through=""
       data-testid={`sidebar-section-${sectionId}-label`}
       className={cn(
-        eyebrowRecipe({ size: 9, tone: 'inherit' }),
+        eyebrowRecipe({ size: 12, tone: 'ink3' }),
         'block flex-1 truncate text-left font-normal',
         canModify ? 'cursor-text' : 'cursor-default',
       )}

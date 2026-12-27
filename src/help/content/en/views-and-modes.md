@@ -8,7 +8,7 @@ in the top bar.
 - **Write** — the default editing surface.
 - **Focus** — hide the chrome (`kbd:mod+\`).
 - **Read** — a clean, non-editable reading view.
-- **Split** — two documents side by side.
+- **Split** — your manuscript alongside a second document or reference.
 - **Inspector** — outline, info, and history for the current doc.
 
 ## Write
@@ -28,8 +28,12 @@ your reader will see it.
 
 ## Split
 
-Split view shows two documents side by side — handy for referencing notes while
-you write, or comparing two drafts. It is available on larger screens.
+Choose a second document in the right pane to compare drafts. To write notes beside
+a manuscript, choose a [notebook](notebooks) page by name and number. The picker
+lists paper pages in the current space, including the folder name when a page is filed.
+Page numbers match the open folder. The same writing tools float at the bottom of
+the page in Split and in the notebook. Use the colour square to adjust a brush.
+Open **Page actions** in the pane header to change guides and input settings.
 
 ## The inspector
 

@@ -1,9 +1,9 @@
-import type { Notebook, NotebookAsset, NotebookPage } from './notebook.types';
+import type { PhotoPage, Notebook, NotebookAsset, NotebookPage } from './notebook.types';
 
 type PageEdit = Pick<NotebookPage, 'id' | 'notebookId' | 'updatedAt'>;
 
 export type PagePosition = PageEdit & Pick<NotebookPage, 'order'>;
-export type PageRotationChange = PageEdit & Pick<NotebookPage, 'rotation'>;
+export type PageRotationChange = PageEdit & Pick<PhotoPage, 'rotation'>;
 
 export interface NotebookStore {
   listNotebooks(): Promise<readonly Notebook[]>;

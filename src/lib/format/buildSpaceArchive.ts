@@ -73,6 +73,19 @@ const writeMediaRecords = (zip: JSZip, snapshot: SpaceSnapshot): void => {
   }
 };
 
+// A page can reach this device before the folder list. Export the same unfiled page shown in Writer.
+const archivePages = (snapshot: SpaceSnapshot) => {
+  const books = new Map(snapshot.writerNotebooks.map((book) => [book.id, book]));
+  return snapshot.writerNotebookPages.map((page) => {
+    if (!page.folderId) return page;
+    const book = books.get(page.notebookId);
+    if (!book || book.folders?.some((folder) => folder.id === page.folderId)) return page;
+    const unfiled = { ...page };
+    delete unfiled.folderId;
+    return unfiled;
+  });
+};
+
 const writeRecords = (
   zip: JSZip,
   snapshot: SpaceSnapshot,
@@ -91,7 +104,7 @@ const writeRecords = (
   writeTable(zip, 'revisions', snapshot.revisions);
   writeTable(zip, 'palettes', snapshot.palettes);
   writeTable(zip, 'writerNotebooks', snapshot.writerNotebooks);
-  writeTable(zip, 'writerNotebookPages', snapshot.writerNotebookPages);
+  writeTable(zip, 'writerNotebookPages', archivePages(snapshot));
   writeNotebookAssetRecords(zip, snapshot);
   if (snapshot.docInspectorConfig) {
     zip.file(

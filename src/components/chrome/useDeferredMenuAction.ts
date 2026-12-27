@@ -23,5 +23,6 @@ export const useDeferredMenuAction = () => {
     }
   };
 
-  return { defer, onCloseAutoFocus };
+  // Some menus also have normal items that should restore focus to the trigger.
+  return { defer, onCloseAutoFocus, onCloseIfPending: pending ? onCloseAutoFocus : undefined };
 };

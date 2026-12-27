@@ -25,6 +25,7 @@ describe('SectionLabel', () => {
         rename={makeRename()}
       />,
     );
+    expect(screen.getByTestId('sidebar-section-sec1-label')).toHaveClass('text-ink-3');
     expect(screen.getByTestId('sidebar-section-sec1-label')).toHaveTextContent(
       'Drafts',
     );

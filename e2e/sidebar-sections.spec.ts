@@ -39,19 +39,21 @@ test('sidebar section header label keeps the casing of its name', async ({
   const label = sidebar.locator('[data-testid$="-label"]').first();
   await expect(label).toBeVisible();
 
-  // The eyebrow heading takes its casing from the section name, never from
-  // `text-transform` (design system §3.10) — a section a writer named "Drafts"
-  // must not read "DRAFTS". The label text lives inside a <button>, so assert
-  // the mono eyebrow style lands on the button itself and casts nothing.
+  // The 12 px Geist caption belongs on the button and preserves the writer's
+  // casing, so a section named "Drafts" still reads "Drafts".
   const style = await label.evaluate((el) => {
     const computed = getComputedStyle(el);
     return {
       transform: computed.textTransform,
       fontFamily: computed.fontFamily,
+      fontSize: computed.fontSize,
+      letterSpacing: computed.letterSpacing,
     };
   });
   expect(style.transform).toBe('none');
-  expect(style.fontFamily).toMatch(/mono/i);
+  expect(style.fontFamily.split(',')[0]).toBe('Geist');
+  expect(style.fontSize).toBe('12px');
+  expect(style.letterSpacing).toBe('normal');
 
   const text = (await label.innerText()).trim();
   expect(text).not.toBe(text.toUpperCase());

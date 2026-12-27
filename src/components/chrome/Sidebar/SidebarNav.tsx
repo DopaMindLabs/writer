@@ -37,7 +37,7 @@ export const SidebarNav = ({
 }: SidebarNavProps) => {
   const { t } = useTranslation('chrome');
   const docs = useDocuments(spaceId) ?? [];
-  const notebooks = useWriterNotebookSummaries(spaceId) ?? [];
+  const notebooks = useWriterNotebookSummaries(spaceId);
   const { topSections, docsForSection } = useSidebarSections(sections, docs);
   const { add, startAdd } = useAddDoc(spaceId, space);
   const { addNotebook, error: notebookError } = useAddNotebook(spaceId);
@@ -48,7 +48,10 @@ export const SidebarNav = ({
   // non-configurable so the management affordances hold until it resolves.
   const allowConfiguration = !!templateDef?.allowConfiguration;
 
-  const workshop = { spaceId, onBrainSpace, onMediaLibrary, notesCount };
+  const workshop = {
+    spaceId, onBrainSpace, onMediaLibrary, notesCount, notebooks,
+    activeNotebookId: notebookMatch?.params.notebookId ?? null,
+  };
   const docHref = (docId: string): string =>
     `${routes.docWrite(spaceId, docId)}${modeSuffix}`;
 
@@ -68,8 +71,6 @@ export const SidebarNav = ({
         docsForSection={docsForSection}
         {...workshop}
         activeDocId={activeDocId}
-        notebooks={notebooks}
-        activeNotebookId={notebookMatch?.params.notebookId ?? null}
         canManage={allowConfiguration}
         docHref={docHref}
         startAdd={startAdd}

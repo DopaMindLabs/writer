@@ -1,23 +1,43 @@
+import { useTranslation } from 'react-i18next';
+import { useDraggable } from '@/components/libs/dnd';
+import type { WriterNotebookAsset } from '@/db/schema';
+import type { InkPage } from 'writer-notebook/core';
+import { useInkThumbnail } from './ink/useInkThumbnail';
 import { useEffect, useRef } from 'react';
 import { useObjectUrl } from '@/hooks/useObjectUrl';
 import { cn } from '@/lib/utils';
 
 interface NotebookPageThumbnailProps {
-  readonly blob: Blob;
+  readonly blob?: Blob;
+  readonly ink?: InkPage;
+  readonly assets?: readonly WriterNotebookAsset[];
   readonly pageNumber: number;
   readonly selected: boolean;
   readonly focusWhenSelected?: boolean;
-  readonly onSelect: () => void;
+  readonly dragId?: string;
+  readonly picked?: boolean;
+  readonly unfiled?: boolean;
+  readonly onSelect: (extend: boolean) => void;
 }
 
+const thumbnailClass = (selected: boolean, dragging: boolean, picked?: boolean) => cn(
+  'relative h-24 w-16 shrink-0 border bg-paper p-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink',
+  dragging && 'opacity-50',
+  picked && 'ring-1 ring-ink ring-offset-1 ring-offset-paper-2',
+  selected || picked ? 'border-ink' : 'border-rule hover:border-ink-3',
+);
+
 export const NotebookPageThumbnail = ({
-  blob,
+  blob, ink, assets, dragId, picked, unfiled,
   pageNumber,
   selected,
   focusWhenSelected = false,
   onSelect,
 }: NotebookPageThumbnailProps) => {
-  const url = useObjectUrl(blob);
+  const { t } = useTranslation('screens');
+  const { setNodeRef, listeners, isDragging } = useDraggable({ id: dragId ?? '', disabled: !dragId });
+  const preview = useInkThumbnail(ink, assets);
+  const url = useObjectUrl(blob ?? preview);
   const ref = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -28,18 +48,24 @@ export const NotebookPageThumbnail = ({
 
   return (
     <button
-      ref={ref}
+      ref={(node) => { ref.current = node; setNodeRef(node); }}
+      {...listeners}
       type="button"
-      aria-label={`Page ${String(pageNumber)}`}
+      aria-label={t(unfiled ? 'notebook.unfiledPage' : 'notebook.pageNumber', { number: pageNumber })}
+      aria-pressed={picked}
       aria-current={selected ? 'page' : undefined}
-      onClick={onSelect}
-      className={cn(
-        'relative h-24 w-16 shrink-0 border bg-paper p-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink',
-        selected ? 'border-ink' : 'border-rule hover:border-ink-3',
-      )}
+      onClick={(event) => { onSelect(event.shiftKey); }}
+      className={thumbnailClass(selected, isDragging, picked)}
     >
-      {url ? <img src={url} alt="" aria-hidden className="h-full w-full object-contain" /> : null}
-      <span className="absolute bottom-1 right-1 bg-paper/90 px-1 font-mono text-[9px] text-ink-3">
+      {ink && !url && ink.guide !== 'off' ? (
+        <span aria-hidden className="block h-full w-full" style={{
+          backgroundImage: 'linear-gradient(var(--rule) 1px, transparent 1px)' +
+            (ink.guide === 'grid' ? ',linear-gradient(to right, var(--rule) 1px, transparent 1px)' : ''),
+          backgroundSize: '8px 8px',
+        }} />
+      ) : null}
+      {url ? <img draggable={false} src={url} alt="" aria-hidden className="h-full w-full object-contain" /> : null}
+      <span className="absolute bottom-1 right-1 bg-paper/90 px-1 font-sans text-xs tracking-normal text-ink-3">
         {pageNumber}
       </span>
     </button>
