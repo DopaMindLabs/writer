@@ -263,7 +263,7 @@ In Read, the inspector shows document details as read-only text and hides Histor
 Its Info heading must reach a contrast ratio of at least 4.5:1 in light and dark
 themes and 7:1 in both high-contrast themes.
 
-*Covered by:* `view-modes.spec.ts`, `view-modes-switch.spec.ts`, `doc-inspector.spec.ts`, `WriteScreen.test.tsx`, `FocusScreen.test.tsx`, `ReadScreen.test.tsx`, `SplitScreen.test.tsx`, `ModeToggle.test.tsx`.
+*Covered by:* `view-modes.spec.ts`, `view-modes-switch.spec.ts`, `doc-inspector.spec.ts`, `WriteScreen.test.tsx`, `FocusScreen.test.tsx`, `ReadScreen.test.tsx`, `SplitScreen.test.tsx`, `ModeTabs.test.tsx`, `FocusToggle.test.tsx`.
 
 ---
 
@@ -1172,7 +1172,7 @@ including safe-vector documents, before any rows are written.
 | SIZE | `backup.size` | Human-readable (B / kB / MB) |
 | Actions | — | `restore` for `archive-v3` · `↓ download` (re-downloads the stored blob) · `delete` (confirm dialog → row removed) |
 
-Settings → Export / import accepts structured archives. Markdown-only ZIPs remain readable outside Writer.
+Settings → Export / import accepts structured archives.
 
 **Storage cost.** Blobs sit inside IndexedDB on the `backups` object store. The `payload` field is not indexed (index spec: `'id, when, scope, kind'`) so changing its type to `Blob` did not require a Dexie version bump. Practical implication: many snapshots of a large space can accumulate quickly — there is no auto-prune in v1.
 

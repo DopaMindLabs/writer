@@ -596,7 +596,6 @@
         "deleted": "Snapshot eliminato.",
         "justNow": "Proprio adesso",
         "restore": "Ripristina",
-        "restoreUnavailable": "Questo snapshot è precedente al supporto del ripristino — può solo essere scaricato.",
         "restoreDialogTitle": "Ripristinare questo snapshot?",
         "restoreDialogBody": "Il contenuto attuale di questo spazio verrà sostituito con lo snapshot. Uno snapshot dello stato corrente viene salvato prima, in modo da poter annullare questo ripristino.",
         "restoreConfirm": "Ripristina",

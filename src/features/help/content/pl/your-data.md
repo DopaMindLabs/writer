@@ -44,8 +44,7 @@ sposób na przenoszenie przestrzeni między urządzeniami.
   który możesz pobrać, przywrócić lub usunąć.
 - **Przywróć** migawkę, aby cofnąć całą przestrzeń do tego momentu. Bieżący stan
   jest najpierw zapisywany jako nowa migawka, więc przywrócenie można samo w sobie
-  cofnąć. Migawki utworzone przed wprowadzeniem obsługi przywracania (tylko markdown)
-  można tylko pobrać.
+  cofnąć.
 - Przywracanie z pobranego pliku .zip działa przez import — archiwum wraca jako nowa
   przestrzeń, a istniejąca przestrzeń pozostaje nienaruszona.
 - Podłącz **folder synchronizacji**, aby lustrzanie odzwierciedlić przestrzeń

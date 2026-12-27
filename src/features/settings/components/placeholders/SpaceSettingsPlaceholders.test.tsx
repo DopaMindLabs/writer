@@ -1,18 +1,20 @@
-import type { ComponentType } from 'react';
 import { renderWithProviders } from '@/shared/testing/test-utils';
-import * as Placeholders from './SpaceSettingsPlaceholders';
+import { SpaceTemplatePlaceholder } from './space/SpaceTemplatePlaceholder';
+import { SpacePalettePlaceholder } from './space/SpacePalettePlaceholder';
+import { SpaceSharingPlaceholder } from './space/SpaceSharingPlaceholder';
+import { SpaceMembersPlaceholder } from './space/SpaceMembersPlaceholder';
+import { SpaceExportPlaceholder } from './space/SpaceExportPlaceholder';
 
-const COMPONENTS: (keyof typeof Placeholders)[] = [
-  'SpaceTemplatePlaceholder',
-  'SpacePalettePlaceholder',
-  'SpaceSharingPlaceholder',
-  'SpaceMembersPlaceholder',
-  'SpaceExportPlaceholder',
-];
+const COMPONENTS = {
+  SpaceTemplatePlaceholder,
+  SpacePalettePlaceholder,
+  SpaceSharingPlaceholder,
+  SpaceMembersPlaceholder,
+  SpaceExportPlaceholder,
+};
 
 describe('SpaceSettingsPlaceholders', () => {
-  it.each(COMPONENTS)('renders %s without crashing', (name) => {
-    const Component = Placeholders[name];
+  it.each(Object.entries(COMPONENTS))('renders %s without crashing', (_name, Component) => {
     const { container } = renderWithProviders(<Component />);
     expect(container.firstChild).not.toBeNull();
     expect(container.textContent.length).toBeGreaterThan(0);
@@ -22,10 +24,9 @@ describe('SpaceSettingsPlaceholders', () => {
     it('should match the snapshot of every per-space placeholder panel', () => {
       const { container } = renderWithProviders(
         <div>
-          {COMPONENTS.map((name) => {
-            const Component = Placeholders[name] as ComponentType;
-            return <Component key={name} />;
-          })}
+          {Object.entries(COMPONENTS).map(([name, Component]) => (
+            <Component key={name} />
+          ))}
         </div>,
       );
       expect(container).toMatchSnapshot();

@@ -596,7 +596,6 @@
         "deleted": "Skyndimynd eytt.",
         "justNow": "Rétt í þessu",
         "restore": "Endurheimta",
-        "restoreUnavailable": "Þessi skyndimynd er til frá áður en endurheimtustuðningur var bætt við — hana er aðeins hægt að hlaða niður.",
         "restoreDialogTitle": "Endurheimta þessa skyndimynd?",
         "restoreDialogBody": "Núverandi innihald þessa rýmis verður skipt út fyrir skyndimyndina. Skyndimynd af núverandi ástandi er vistuð fyrst, svo þú getur afturkallað þessa endurheimtu.",
         "restoreConfirm": "Endurheimta",

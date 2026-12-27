@@ -28,7 +28,7 @@ Mú aaye wọlé sí aṣàwákiri yìí láti àkójọ aaye — fun àpẹẹr
 ## Àwọn ẹ̀dà ìtọ́jú, àtúndá & ìsọpọ̀
 
 - Ṣẹ̀dá **àwọn àwòrán** láti agbègbè ẹ̀dà ìtọ́jú aaye; kọ̀ọ̀kan ń fi ori ìlà kun tí o lè gbe sílẹ̀, tún dá, tàbí paarẹ.
-- **Tún dá** àwòrán kan láti yí gbogbo aaye padà sí ìgbà yẹn. Ipò lọwọlọwọ ni a fipamọ́ gẹ́gẹ́ bí àwòrán tuntun ṣáájú, nítorí náà a lè fagilee àtúndá fúnra rẹ̀. Àwọn àwòrán tí a ṣẹ̀dá kí àtúndá to wà (markdown nìkan) lè jẹ gbe sílẹ̀ nìkan.
+- **Tún dá** àwòrán kan láti yí gbogbo aaye padà sí ìgbà yẹn. Ipò lọwọlọwọ ni a fipamọ́ gẹ́gẹ́ bí àwòrán tuntun ṣáájú, nítorí náà a lè fagilee àtúndá fúnra rẹ̀.
 - Àtúndá láti .zip tí **a ti gbe sílẹ̀** ṣiṣẹ́ nípa kíkó wọlé — àkójọ ná padà gẹ́gẹ́ bí aaye tuntun, tí aaye tí o wà kù láìfọwọ́kàn.
 - So **àpò ìsọpọ̀** kan mọ́ láti dárí aaye kan sí ìpamọ́ ìbílẹ̀, ṣèdálẹ̀ ààyè ìsẹjú, tí o sì ṣe ìsọpọ̀ lórí ìbéèrè.
 - Ojú ìwòye ilé ń fihàn chip ipò: ìkìlọ̀ nígbà tí ìsọpọ̀ àti ẹ̀dà ìtọ́jú kò jẹ tan, tí ó yípadà sí **ìsọpọ̀ àpò mí** nígbà tí àpò ìsọpọ̀ bá jẹ sopọ̀.

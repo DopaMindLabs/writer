@@ -596,7 +596,6 @@
         "deleted": "Ögonblicksbild borttagen.",
         "justNow": "Precis nu",
         "restore": "Återställ",
-        "restoreUnavailable": "Den här ögonblicksbilden är från innan återställningsstöd — den kan bara laddas ned.",
         "restoreDialogTitle": "Återställa den här ögonblicksbilden?",
         "restoreDialogBody": "Det aktuella innehållet i det här utrymmet ersätts med ögonblicksbilden. En ögonblicksbild av det aktuella tillståndet sparas först så att du kan ångra den här återställningen.",
         "restoreConfirm": "Återställ",

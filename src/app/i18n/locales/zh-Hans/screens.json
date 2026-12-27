@@ -596,7 +596,6 @@
         "deleted": "快照已删除。",
         "justNow": "刚刚",
         "restore": "恢复",
-        "restoreUnavailable": "此快照早于恢复功能支持时期——只能下载。",
         "restoreDialogTitle": "恢复此快照？",
         "restoreDialogBody": "此空间的当前内容将被快照替换。当前状态的快照会先保存，因此你可以撤销此次恢复。",
         "restoreConfirm": "恢复",

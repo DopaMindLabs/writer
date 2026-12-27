@@ -597,7 +597,6 @@
         "deleted": "Momentinė kopija ištrinta.",
         "justNow": "Ką tik",
         "restore": "Atkurti",
-        "restoreUnavailable": "Ši momentinė kopija sukurta anksčiau nei buvo įdiegtas atkūrimo palaikymas — ją galima tik atsisiųsti.",
         "restoreDialogTitle": "Atkurti šią momentinę kopiją?",
         "restoreDialogBody": "Dabartinis šios erdvės turinys bus pakeistas momentine kopija. Pirmiausia išsaugoma dabartinės būsenos momentinė kopija, kad galėtumėte atšaukti šį atkūrimą.",
         "restoreConfirm": "Atkurti",

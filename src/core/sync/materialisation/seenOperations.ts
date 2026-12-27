@@ -23,36 +23,18 @@ import type { SeenOperation, SyncInboxEntry } from 'writer-sync/operations';
  * advertise identical manifests and the exchange finally goes quiet.
  */
 
-/**
- * An inbox row as persisted storage returns it. Rows written before the inbox
- * carried ordering fields lack them, so the fields are optional at this read
- * boundary even though the type requires them at every write.
- */
-type StoredInboxEntry = Omit<SyncInboxEntry, 'deviceId' | 'logicalAt'> &
-  Partial<Pick<SyncInboxEntry, 'deviceId' | 'logicalAt'>>;
-
-const asSeen = (entry: StoredInboxEntry): SeenOperation | null => {
-  // A row that cannot order its operation describes nothing the manifest can
-  // carry. While its frame survives in the journal the union above still names
-  // the operation; once compacted it is simply no longer advertised.
-  if (entry.deviceId === undefined || entry.logicalAt === undefined) return null;
-  return {
-    accessScopeId: entry.accessScopeId,
-    deviceId: entry.deviceId,
-    operationId: entry.operationId,
-    logicalAt: entry.logicalAt,
-  };
-};
+const asSeen = ({
+  accessScopeId, deviceId, operationId, logicalAt,
+}: SyncInboxEntry): SeenOperation => ({ accessScopeId, deviceId, operationId, logicalAt });
 
 export const seenOperations = async (db: LoremDB): Promise<SeenOperation[]> => {
   const [frames, entries] = await Promise.all([
     db.syncOperations.toArray(),
-    db.syncInbox.toArray() as Promise<StoredInboxEntry[]>,
+    db.syncInbox.toArray(),
   ]);
   const seen = new Map<string, SeenOperation>();
   for (const entry of entries) {
-    const ordered = asSeen(entry);
-    if (ordered !== null) seen.set(String(entry.operationId), ordered);
+    seen.set(String(entry.operationId), asSeen(entry));
   }
 
   // Only an inbox receipt survives compaction or a subsequent revocation.

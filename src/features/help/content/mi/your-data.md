@@ -42,8 +42,7 @@ hoki te huarahi hei neke wāhi i waenga i ngā pūrere.
 - Hangaia ngā **ata** mai i te rohe tiaki tūāhuatanga o te wāhi; ka tāpiri ia ki tētahi raina ka
   taea e koe te tāruatia, whakahokia, rānei mukua.
 - **Whakahokia** tētahi ata hei huri whakamuri i te wāhi katoa ki taua wā. Ka tiakina te āhua
-  o nāianei hei ata hou tuatahi, nō reira ka taea tonu te wetewetea tētahi whakahoki. Ko ngā ata
-  i hangaia i mua i te tautoko whakahoki (mākoha-anake) ka taea anake te tāruatia.
+  o nāianei hei ata hou tuatahi, nō reira ka taea tonu te wetewetea tētahi whakahoki.
 - Ko te whakahoki mai i tētahi .zip **kua tāruatia** mā te kawemai — ka hoki mai te tūāhuatanga
   hei wāhi hou, ā, ka waihotia te wāhi o nāianei kia kore e pāngia.
 - Honoa tētahi **kōpae whakaohooho** hei whakaata i tētahi wāhi ki te rokiroki ōkawa, tautuhia

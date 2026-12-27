@@ -596,7 +596,6 @@
         "deleted": "Øyeblikksbilde slettet.",
         "justNow": "Akkurat nå",
         "restore": "Gjenopprett",
-        "restoreUnavailable": "Dette øyeblikksbildet er fra før gjenopprettingsstøtte — det kan bare lastes ned.",
         "restoreDialogTitle": "Gjenopprett dette øyeblikksbildet?",
         "restoreDialogBody": "Det gjeldende innholdet i dette rommet vil bli erstattet med øyeblikksbildet. Et øyeblikksbilde av den gjeldende tilstanden lagres først, slik at du kan angre denne gjenoppretting.",
         "restoreConfirm": "Gjenopprett",

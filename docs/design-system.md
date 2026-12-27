@@ -942,7 +942,7 @@ The text-based mode switcher. Three modes; active is underlined.
 | `value` | `"write" \| "split" \| "dump"` | `"write"` |
 | `focus` | boolean | `false` |
 
-> **In this repo:** `src/app/navigation/ModeToggle.tsx`.
+> **In this repo:** `src/app/navigation/ModeToggle/`.
 
 ---
 

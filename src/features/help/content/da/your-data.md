@@ -42,8 +42,6 @@ også måden at flytte et rum imellem enheder på.
   du kan downloade, gendanne eller slette.
 - **Gendan** et snapshot for at rulle hele rummet tilbage til det tidspunkt. Den aktuelle
   tilstand gemmes først som et nyt snapshot, så en gendannelse selv kan fortrydes.
-  Snapshots oprettet, inden gendannelsessupport fandtes (markdown-only), kan kun
-  downloades.
 - Gendannelse fra en downloaded .zip fungerer via import — arkivet kommer tilbage som
   et nyt rum, og det eksisterende rum efterlades urørt.
 - Tilslut en **synkroniseringsmappe** for at spejle et rum til lokalt lager, angiv

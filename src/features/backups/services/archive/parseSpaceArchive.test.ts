@@ -62,10 +62,10 @@ describe('parseSpaceArchive', () => {
     expect(await attachment.blob.text()).toBe(ATTACHMENT_BYTES);
   });
 
-  it('rejects markdown-only (v1) zips with a clear message', async () => {
+  it('rejects zips without a manifest with a clear message', async () => {
     const snapshot = await readSpaceSnapshot('s1');
-    const v1 = await buildSpaceMarkdownZip(snapshot, WHEN);
-    await expect(parseSpaceArchive(v1)).rejects.toThrow(/no manifest/i);
+    const withoutManifest = await buildSpaceMarkdownZip(snapshot, WHEN);
+    await expect(parseSpaceArchive(withoutManifest)).rejects.toThrow(/no manifest/i);
   });
 
   it('rejects blobs that are not zip archives', async () => {

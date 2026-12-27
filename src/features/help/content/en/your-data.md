@@ -58,8 +58,7 @@ anything; this is also the way to move a space between devices.
   download, restore, or delete.
 - **Restore** a snapshot to roll the whole space back to that moment. The
   current state is saved as a fresh snapshot first, so a restore can itself be
-  undone. Snapshots created before restore support existed (markdown-only)
-  can only be downloaded.
+  undone.
 - Restoring from a **downloaded** .zip works through importing — the archive
   comes back as a new space, and the existing space is left untouched.
 - Connect a **sync folder** to mirror a space to local storage, set the
@@ -76,10 +75,10 @@ browser data, switching devices, or trying something new.
 
 ## If an import fails
 
-Open the ZIP and look for `manifest.json`. Markdown-only exports are
-readable in a text editor. To restore a whole space, choose a Writer archive
-with a manifest. A failed import leaves your existing spaces intact and
-creates no partial copy. Keep the original ZIP while you check another backup.
+Open the ZIP and look for `manifest.json`. To restore a whole space, choose a
+Writer archive with a manifest. A failed import leaves your existing spaces
+intact and creates no partial copy. Keep the original ZIP while you check
+another backup.
 
 ## If the app fails to start
 

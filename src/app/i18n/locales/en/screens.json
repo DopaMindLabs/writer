@@ -596,7 +596,6 @@
         "deleted": "Snapshot deleted.",
         "justNow": "Just now",
         "restore": "Restore",
-        "restoreUnavailable": "This snapshot predates restore support — it can only be downloaded.",
         "restoreDialogTitle": "Restore this snapshot?",
         "restoreDialogBody": "The current content of this space will be replaced with the snapshot. A snapshot of the current state is saved first, so you can undo this restore.",
         "restoreConfirm": "Restore",

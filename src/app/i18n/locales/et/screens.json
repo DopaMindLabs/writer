@@ -596,7 +596,6 @@
         "deleted": "Hetktõmmis kustutatud.",
         "justNow": "Just praegu",
         "restore": "Taasta",
-        "restoreUnavailable": "See hetktõmmis pärineb ajast enne taastamise toe lisamist — seda saab ainult alla laadida.",
         "restoreDialogTitle": "Taasta see hetktõmmis?",
         "restoreDialogBody": "Selle ruumi praegune sisu asendatakse hetktõmmisega. Esmalt salvestatakse praeguse seisundi hetktõmmis, et saaksite selle taastamise tagasi võtta.",
         "restoreConfirm": "Taasta",

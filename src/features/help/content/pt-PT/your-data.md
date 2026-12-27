@@ -44,8 +44,7 @@ substitui nada; é também a forma de mover um espaço entre dispositivos.
   linha que pode descarregar, restaurar ou eliminar.
 - **Restaure** um instantâneo para fazer o espaço inteiro regredir a esse momento. O
   estado actual é guardado primeiro como um novo instantâneo, pelo que um restauro pode
-  ele próprio ser desfeito. Os instantâneos criados antes de existir suporte para restauro
-  (apenas markdown) só podem ser descarregados.
+  ele próprio ser desfeito.
 - O restauro a partir de um .zip descarregado funciona através da importação — o arquivo
   regressa como um novo espaço e o espaço existente fica intacto.
 - Ligue uma **pasta de sincronização** para espelhar um espaço no armazenamento local,

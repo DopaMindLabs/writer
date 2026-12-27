@@ -596,7 +596,6 @@
         "deleted": "Instantánea eliminada.",
         "justNow": "Ahora mismo",
         "restore": "Restaurar",
-        "restoreUnavailable": "Esta instantánea es anterior a la compatibilidad con restauración — solo se puede descargar.",
         "restoreDialogTitle": "¿Restaurar esta instantánea?",
         "restoreDialogBody": "El contenido actual de este espacio será reemplazado por la instantánea. Primero se guarda una instantánea del estado actual, para que puedas deshacer esta restauración.",
         "restoreConfirm": "Restaurar",

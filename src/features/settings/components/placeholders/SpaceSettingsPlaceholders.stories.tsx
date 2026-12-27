@@ -1,11 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  SpaceTemplatePlaceholder,
-  SpacePalettePlaceholder,
-  SpaceSharingPlaceholder,
-  SpaceMembersPlaceholder,
-  SpaceExportPlaceholder,
-} from './SpaceSettingsPlaceholders';
+import { SpaceTemplatePlaceholder } from './space/SpaceTemplatePlaceholder';
+import { SpacePalettePlaceholder } from './space/SpacePalettePlaceholder';
+import { SpaceSharingPlaceholder } from './space/SpaceSharingPlaceholder';
+import { SpaceMembersPlaceholder } from './space/SpaceMembersPlaceholder';
+import { SpaceExportPlaceholder } from './space/SpaceExportPlaceholder';
 
 const meta = {
   title: 'Settings/Placeholders/SpaceSettingsPlaceholders',

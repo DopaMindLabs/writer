@@ -72,7 +72,7 @@ describe('BackupsHistoryTable', () => {
     expect(screen.queryByTestId('backup-row-b1-restore')).not.toBeInTheDocument();
   });
 
-  it('fires restore for archive-v3 backups', () => {
+  it('fires restore', () => {
     const onRestore = vi.fn();
     const rows = [
       { id: 'b1', when: Date.now(), kind: 'manual', size: 1, format: 'archive-v3' },
@@ -89,27 +89,6 @@ describe('BackupsHistoryTable', () => {
     expect(restoreBtn).toBeEnabled();
     fireEvent.click(restoreBtn);
     expect(onRestore).toHaveBeenCalledOnce();
-  });
-
-  it('disables restore for markdown-only backups and explains why', () => {
-    const onRestore = vi.fn();
-    const rows = [
-      { id: 'b1', when: Date.now(), kind: 'manual', size: 1, format: 'md-zip' },
-    ] as unknown as Backup[];
-    renderWithProviders(
-      <BackupsHistoryTable
-        backups={rows}
-        onDownload={vi.fn()}
-        onDelete={vi.fn()}
-        onRestore={onRestore}
-      />,
-    );
-    const restoreBtn = screen.getByTestId('backup-row-b1-restore');
-    expect(restoreBtn).toBeDisabled();
-    expect(restoreBtn).toHaveAttribute(
-      'title',
-      expect.stringMatching(/predates restore/i),
-    );
   });
 
   describe('snapshot', () => {

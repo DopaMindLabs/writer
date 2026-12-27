@@ -173,7 +173,8 @@ two stages.
 - `operationId`, `accessScopeId`, `entityTable`, `entityId`, `deviceId` are
   non-empty strings;
 - `keyId`, `payloadHash`, `payload`, `signature` are strings — `keyId` and
-  `signature` may be empty, the latter because Stage 1 writes it so;
+  `signature` may be empty here: an unsigned frame is well formed, and refused
+  when its signature is checked (§9);
 - `epoch` and `logicalAt.millis` / `logicalAt.counter` are finite numbers;
 - a `put` carries a non-empty payload.
 

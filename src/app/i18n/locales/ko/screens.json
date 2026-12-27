@@ -596,7 +596,6 @@
         "deleted": "스냅샷이 삭제됐습니다.",
         "justNow": "방금",
         "restore": "복원",
-        "restoreUnavailable": "이 스냅샷은 복원 지원 이전 버전입니다 — 다운로드만 가능합니다.",
         "restoreDialogTitle": "이 스냅샷을 복원하시겠습니까?",
         "restoreDialogBody": "이 스페이스의 현재 콘텐츠가 스냅샷으로 대체됩니다. 현재 상태의 스냅샷이 먼저 저장되므로 이 복원을 취소할 수 있습니다.",
         "restoreConfirm": "복원",

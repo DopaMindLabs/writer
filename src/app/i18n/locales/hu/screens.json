@@ -596,7 +596,6 @@
         "deleted": "Pillanatkép törölve.",
         "justNow": "Imént",
         "restore": "Visszaállítás",
-        "restoreUnavailable": "Ez a pillanatkép a visszaállítási támogatás előtti — csak letölthető.",
         "restoreDialogTitle": "Visszaállítja ezt a pillanatképet?",
         "restoreDialogBody": "E tér jelenlegi tartalma a pillanatképpel lesz felváltva. Először a jelenlegi állapotból készül pillanatkép, így visszavonhatja ezt a visszaállítást.",
         "restoreConfirm": "Visszaállítás",

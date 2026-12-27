@@ -1,17 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  GeneralPlaceholder,
-  AppearancePlaceholder,
-  TypographyPlaceholder,
-  ShortcutsPlaceholder,
-  TemplatesPlaceholder,
-  PalettesPlaceholder,
-  CitationsPlaceholder,
-  AnnotationPlaceholder,
-  ExportPlaceholder,
-  DataPlaceholder,
-  BackupsPlaceholder,
-} from './GlobalSettingsPlaceholders';
+import { GeneralPlaceholder } from './global/GeneralPlaceholder';
+import { AppearancePlaceholder } from './global/AppearancePlaceholder';
+import { TypographyPlaceholder } from './global/TypographyPlaceholder';
+import { ShortcutsPlaceholder } from './global/ShortcutsPlaceholder';
+import { TemplatesPlaceholder } from './global/TemplatesPlaceholder';
+import { PalettesPlaceholder } from './global/PalettesPlaceholder';
+import { CitationsPlaceholder } from './global/CitationsPlaceholder';
+import { AnnotationPlaceholder } from './global/AnnotationPlaceholder';
+import { ExportPlaceholder } from './global/ExportPlaceholder';
+import { DataPlaceholder } from './global/DataPlaceholder';
+import { BackupsPlaceholder } from './global/BackupsPlaceholder';
 
 const meta = {
   title: 'Settings/Placeholders/GlobalSettingsPlaceholders',

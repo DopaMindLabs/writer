@@ -596,7 +596,6 @@
         "deleted": "Snapshot slettet.",
         "justNow": "Lige nu",
         "restore": "Gendan",
-        "restoreUnavailable": "Dette snapshot er fra før genoprettelsessupport — det kan kun downloades.",
         "restoreDialogTitle": "Gendan dette snapshot?",
         "restoreDialogBody": "Det aktuelle indhold i dette rum erstattes med snapshot'et. Et snapshot af den aktuelle tilstand gemmes først, så du kan fortryde denne gendannelse.",
         "restoreConfirm": "Gendan",

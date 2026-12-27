@@ -4,10 +4,8 @@ export { BackupsHistoryTable } from './components/backups/BackupsHistoryTable';
 export { BackupsToolbar } from './components/backups/BackupsToolbar';
 export { FileRestoreHint } from './components/backups/FileRestoreHint';
 export { RestoreBackupDialog } from './components/backups/RestoreBackupDialog';
-export {
-  SpaceExportPlaceholder,
-  SpaceMembersPlaceholder,
-  SpacePalettePlaceholder,
-  SpaceSharingPlaceholder,
-  SpaceTemplatePlaceholder,
-} from './components/placeholders/SpaceSettingsPlaceholders';
+export { SpaceExportPlaceholder } from './components/placeholders/space/SpaceExportPlaceholder';
+export { SpaceMembersPlaceholder } from './components/placeholders/space/SpaceMembersPlaceholder';
+export { SpacePalettePlaceholder } from './components/placeholders/space/SpacePalettePlaceholder';
+export { SpaceSharingPlaceholder } from './components/placeholders/space/SpaceSharingPlaceholder';
+export { SpaceTemplatePlaceholder } from './components/placeholders/space/SpaceTemplatePlaceholder';

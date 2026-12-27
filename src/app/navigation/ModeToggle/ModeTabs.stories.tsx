@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { FocusToggle, ModeTabs } from './ModeToggle';
+import { ModeTabs } from './ModeTabs';
 
 const meta = {
   title: 'Navigation/ModeTabs',
@@ -28,14 +28,4 @@ export const Dump: Story = {
 
 export const NoActiveDoc: Story = {
   args: { mode: 'dump', spaceId: 's1', docId: null },
-};
-
-export const FocusToggleEnter: StoryObj<typeof FocusToggle> = {
-  render: (args) => <FocusToggle {...args} />,
-  args: { mode: 'write', spaceId: 's1', docId: 'd1' },
-};
-
-export const FocusToggleExit: StoryObj<typeof FocusToggle> = {
-  render: (args) => <FocusToggle {...args} />,
-  args: { mode: 'focus', spaceId: 's1', docId: 'd1' },
 };

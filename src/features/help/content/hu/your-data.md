@@ -44,8 +44,7 @@ Menjen a **Beállítások → Exportálás / importálás** menübe, válassza a
   hozzáad egy sort, amelyet letölthet, visszaállíthat vagy törölhet.
 - **Állítson vissza** egy pillanatképet a teljes terület adott pillanatra való
   visszagörgetéséhez. Az aktuális állapot először új pillanatképként mentődik, így
-  a visszaállítás maga is visszavonható. A visszaállítás támogatása előtt létrehozott
-  pillanatképek (csak markdown) csak letölthetők.
+  a visszaállítás maga is visszavonható.
 - A **letöltött** .zip-ből való visszaállítás importáláson keresztül működik —
   az archívum új területként kerül vissza, és a meglévő terület érintetlen marad.
 - Csatlakozzon egy **szinkronizálási mappához** egy terület helyi tároló tükrözéséhez,

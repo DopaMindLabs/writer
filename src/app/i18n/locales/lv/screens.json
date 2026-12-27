@@ -597,7 +597,6 @@
         "deleted": "Momentuzņēmums izdzēsts.",
         "justNow": "Tikko",
         "restore": "Atjaunot",
-        "restoreUnavailable": "Šis momentuzņēmums ir vecāks par atjaunošanas atbalstu — to var tikai lejupielādēt.",
         "restoreDialogTitle": "Atjaunot šo momentuzņēmumu?",
         "restoreDialogBody": "Šīs telpas pašreizējais saturs tiks aizstāts ar momentuzņēmumu. Vispirms tiek saglabāts pašreizējā stāvokļa momentuzņēmums, lai jūs varētu atsaukt šo atjaunošanu.",
         "restoreConfirm": "Atjaunot",

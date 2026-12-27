@@ -597,7 +597,6 @@
         "deleted": "Snímek smazán.",
         "justNow": "Právě teď",
         "restore": "Obnovit",
-        "restoreUnavailable": "Tento snímek pochází z doby před podporou obnovy — lze jej pouze stáhnout.",
         "restoreDialogTitle": "Obnovit tento snímek?",
         "restoreDialogBody": "Aktuální obsah tohoto prostoru bude nahrazen snímkem. Nejdříve se uloží snímek aktuálního stavu, takže tuto obnovu lze vrátit.",
         "restoreConfirm": "Obnovit",

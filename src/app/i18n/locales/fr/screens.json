@@ -596,7 +596,6 @@
         "deleted": "Snapshot supprimé.",
         "justNow": "À l'instant",
         "restore": "Restaurer",
-        "restoreUnavailable": "Ce snapshot est antérieur à la prise en charge de la restauration — il ne peut être que téléchargé.",
         "restoreDialogTitle": "Restaurer ce snapshot ?",
         "restoreDialogBody": "Le contenu actuel de cet espace sera remplacé par le snapshot. Un snapshot de l'état actuel est sauvegardé en premier, afin que tu puisses annuler cette restauration.",
         "restoreConfirm": "Restaurer",

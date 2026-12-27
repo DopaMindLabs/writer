@@ -598,7 +598,6 @@
         "deleted": "Migawka usunięta.",
         "justNow": "Przed chwilą",
         "restore": "Przywróć",
-        "restoreUnavailable": "Ta migawka pochodzi sprzed obsługi przywracania — można ją tylko pobrać.",
         "restoreDialogTitle": "Przywrócić tę migawkę?",
         "restoreDialogBody": "Bieżąca zawartość tej przestrzeni zostanie zastąpiona migawką. Najpierw zostanie zapisana migawka bieżącego stanu, więc możesz cofnąć to przywrócenie.",
         "restoreConfirm": "Przywróć",

@@ -596,7 +596,6 @@
         "deleted": "Snapshot gelöscht.",
         "justNow": "Gerade eben",
         "restore": "Wiederherstellen",
-        "restoreUnavailable": "Dieser Snapshot stammt aus der Zeit vor der Wiederherstellungsfunktion — er kann nur heruntergeladen werden.",
         "restoreDialogTitle": "Diesen Snapshot wiederherstellen?",
         "restoreDialogBody": "Der aktuelle Inhalt dieses Space wird durch den Snapshot ersetzt. Ein Snapshot des aktuellen Zustands wird zuerst gespeichert, sodass du diese Wiederherstellung rückgängig machen kannst.",
         "restoreConfirm": "Wiederherstellen",

@@ -28,7 +28,7 @@ Kawo wuri zuwa wannan mai bincike daga archive na wuri — misali hotuna da kuka
 ## Ajiyewa, maido da haɗa fayil
 
 - Ƙirƙiri **hotuna** daga yankin ajiyewa na wuri; kowanne yana ƙara jeri da za ku iya sauke, maido, ko share.
-- **Maido** hotan don juyar da dukan wuri zuwa wannan lokaci. Ana adana halin yanzu a matsayin hotan sabon farko, don haka a iya soke maido da kansa. Hotuna da aka ƙirƙira kafin goyan bayan maido (markdown kawai) za a iya sauke su kawai.
+- **Maido** hotan don juyar da dukan wuri zuwa wannan lokaci. Ana adana halin yanzu a matsayin hotan sabon farko, don haka a iya soke maido da kansa.
 - Maido daga **.zip da aka sauke** yana aiki ta hanyar shigo da bayani — archive yana dawo a matsayin wuri sabon, kuma wuri da yake akwai an bar shi ba a taɓa.
 - Haɗa **fayil haɗa** don nuna wuri zuwa adana gida, saita tazarar, kuma gudu haɗa a buƙata.
 - Allon gida yana nuna guntun matsayi: gargaɗi yayin da haɗa da ajiyewa ba a kunna, yana canzawa zuwa **fayil haɗa a kan** da zarar fayil haɗa ya haɗa.

@@ -1,15 +1,13 @@
 export { ComingSoonRow } from './components/ComingSoonRow';
 export { SyncTab } from './components/SyncTab';
-export {
-  AnnotationPlaceholder,
-  AppearancePlaceholder,
-  BackupsPlaceholder,
-  CitationsPlaceholder,
-  DataPlaceholder,
-  GeneralPlaceholder,
-  PalettesPlaceholder,
-  ShortcutsPlaceholder,
-} from './components/placeholders/GlobalSettingsPlaceholders';
+export { AnnotationPlaceholder } from './components/placeholders/global/AnnotationPlaceholder';
+export { AppearancePlaceholder } from './components/placeholders/global/AppearancePlaceholder';
+export { BackupsPlaceholder } from './components/placeholders/global/BackupsPlaceholder';
+export { CitationsPlaceholder } from './components/placeholders/global/CitationsPlaceholder';
+export { DataPlaceholder } from './components/placeholders/global/DataPlaceholder';
+export { GeneralPlaceholder } from './components/placeholders/global/GeneralPlaceholder';
+export { PalettesPlaceholder } from './components/placeholders/global/PalettesPlaceholder';
+export { ShortcutsPlaceholder } from './components/placeholders/global/ShortcutsPlaceholder';
 export { AboutTab } from './tabs/AboutTab';
 export { AccessibilityTab } from './tabs/AccessibilityTab';
 export { CloudSyncTab } from './tabs/CloudSyncTab';

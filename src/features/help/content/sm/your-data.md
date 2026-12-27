@@ -48,8 +48,7 @@ aumai; o lenei foi le auala e neke ai se space i va o masini.
   e mafai ona la'ua, toe fa'afo'i, pe tape.
 - **Toe fa'afo'i** se fa'ailoa e toe liliu ai le space atoa i lena taimi. O le
   tulaga o lo'o i ai nei e fa'asao muamua e fai ma fa'ailoa fou, o lea e mafai
-  ona toe fa'aleaogaina se toe fa'afo'i. O fa'ailoa na faia a'o le'i avanoa le
-  lagolago o le toe fa'afo'i (markdown-nauna) e mafai nauna ona la'ua.
+  ona toe fa'aleaogaina se toe fa'afo'i.
 - O le toe fa'afo'i mai se **.zip** na la'ua e fai e ala i le aumai — o le kopi
   e toe fo'i e fai ma space fou, ma e tuu pea le space o lo'o iai.
 - Fa'afeso'ota'i se **faletusi fa'atusa** e fa'ata'atia ai se space i le teuina

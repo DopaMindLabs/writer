@@ -42,8 +42,7 @@ ke liliu ha spesi 'i he vaha'a 'o e ngaahi me'angāue.
   dohi ha laine 'e lava ke hilifaki, fakafoki, pe to'o.
 - **Fakafoki** ha snapshot ke faka'aho'i 'a e spesi kakato ki he taimi ko ia. Ko e tuliki
   lolotonga 'oku tauhi ko ha snapshot fo'ou kimu'a, ko ia ko e fakafoki 'e lava ke ta'e-loto
-  pe ia. Ko e ngaahi snapshot kuo fakatupu kimu'a 'i he tokoni fakafoki (markdown-pē) 'e lava
-  ke hilifaki pe.
+  pe ia.
 - Ko e fakafoki mei ha **.zip kuo hilifaki** 'oku ngāue 'i he hu-mai — ko e kopi 'oku hā ko ha
   spesi fo'ou, pea ko e spesi 'i ai 'oku tuku ta'e-liliu.
 - Hōhoko ha **fōloda sync** ke fakataupotu ha spesi ki he tauhi fakalokolo, seti 'a e vaha'a,

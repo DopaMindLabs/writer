@@ -597,7 +597,6 @@
         "deleted": "Snapshot șters.",
         "justNow": "Chiar acum",
         "restore": "Restaurează",
-        "restoreUnavailable": "Acest snapshot este anterior suportului de restaurare — poate fi doar descărcat.",
         "restoreDialogTitle": "Restaurezi acest snapshot?",
         "restoreDialogBody": "Conținutul curent al acestui spațiu va fi înlocuit cu snapshot-ul. Un snapshot al stării actuale este salvat mai întâi, astfel poți anula această restaurare.",
         "restoreConfirm": "Restaurează",

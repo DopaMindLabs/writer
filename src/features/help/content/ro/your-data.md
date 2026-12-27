@@ -43,8 +43,7 @@ modalitatea de a muta un spațiu între dispozitive.
   rând pe care îl puteți descărca, restaura sau șterge.
 - **Restaurați** un instantaneu pentru a reveni întregul spațiu la acel moment. Starea
   curentă este salvată ca instantaneu nou mai întâi, deci o restaurare poate fi ea
-  însăși anulată. Instantaneele create înainte de suportul pentru restaurare (doar
-  markdown) pot fi doar descărcate.
+  însăși anulată.
 - Restaurarea dintr-un .zip **descărcat** funcționează prin import — arhiva revine ca
   spațiu nou, iar spațiul existent rămâne intact.
 - Conectați un **folder de sincronizare** pentru a oglindi un spațiu în stocarea locală,

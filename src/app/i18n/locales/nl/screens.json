@@ -596,7 +596,6 @@
         "deleted": "Snapshot verwijderd.",
         "justNow": "Zojuist",
         "restore": "Herstellen",
-        "restoreUnavailable": "Deze snapshot dateert van vóór herstelondersteuning — hij kan alleen worden gedownload.",
         "restoreDialogTitle": "Deze snapshot herstellen?",
         "restoreDialogBody": "De huidige inhoud van deze space wordt vervangen door de snapshot. Eerst wordt een snapshot van de huidige toestand opgeslagen, zodat je dit herstel ongedaan kunt maken.",
         "restoreConfirm": "Herstellen",

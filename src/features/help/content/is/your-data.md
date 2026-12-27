@@ -42,7 +42,6 @@ eða möppusamstillingarútflutning frá öðru tæki. Farðu í
   hægt er að hlaða niður, endurheimta eða eyða.
 - **Endurheimtu** skyndimynd til að rúlla öllu svæðinu til baka að þeirri stund. Núverandi
   ástand er vistað sem ný skyndimynd fyrst, þannig hægt er að afturkalla endurheimtu sjálfa.
-  Skyndimyndir búnar til fyrir endurheimtu­stuðning (markdown-eingöngu) má aðeins hlaða niður.
 - Endurheimta úr **hluddri** .zip virkar í gegnum innflutning — safnið kemur til baka sem
   nýtt svæði og núverandi svæði er skilið eftir ósnert.
 - Tengdu **samstillingarmöppu** til að spegla svæði í staðbundna geymslu, stilltu bilin og
