@@ -235,6 +235,8 @@ export interface HighlightPalette extends ReplicatedEntityMetadata {
 export interface Meta {
   key: string;
   value: unknown;
+  /** Only on a local document baseline written by an editor save. */
+  docBodyEditedHere?: true;
 }
 
 export interface SyncEntry {

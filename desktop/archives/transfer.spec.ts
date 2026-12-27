@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { completeTours, createSpaceFromTemplate, PNG_1PX, readDocBody } from '../../e2e/_helpers';
 import * as origins from './origins';
+import { macDeviceSync } from '../deviceSync.mjs';
 
 const revision = 'Lantern';
 const original = 'Marigold';
@@ -15,7 +16,7 @@ const openLibrary = async (page: Page) => {
   await expect(page.getByTestId('home-start-new-space')).toBeVisible();
   await expect(page.getByRole('link', { name: /Continue writing/i })).toHaveCount(0);
   const webEntry = new URL(page.url()).origin === origins.web.origin;
-  await expect(page.getByTestId('home-device-sync')).toHaveCount(webEntry ? 1 : 0);
+  await expect(page.getByTestId('home-device-sync')).toHaveCount(webEntry || macDeviceSync ? 1 : 0);
   return page;
 };
 
@@ -35,6 +36,7 @@ const openAbstract = async (page: Page) => {
   if (!href) throw new Error('Expected the Abstract document link');
   await link.click();
   await expect(page).toHaveURL(new URL(href, page.url()).href);
+  await expect(page.getByTestId('topbar-doc-name')).toHaveText('Abstract');
   return currentDoc(page);
 };
 

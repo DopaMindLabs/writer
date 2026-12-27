@@ -82,6 +82,20 @@ describe('useDocuments — cross-space staleness guard', () => {
 });
 
 describe('useDocument', () => {
+  it('hides the previous draft immediately when switching or clearing the selection', async () => {
+    await db.docs.bulkPut([sampleDoc, { ...sampleDoc, id: 'd2' }]);
+    const initialProps: { id: string | null } = { id: 'd1' };
+    const { result, rerender } = renderHook(({ id }) => useDocument(id), { initialProps });
+    await waitFor(() => { expect(result.current?.id).toBe('d1'); });
+
+    rerender({ id: 'd2' });
+    expect(result.current).toBeUndefined();
+    await waitFor(() => { expect(result.current?.id).toBe('d2'); });
+
+    rerender({ id: null });
+    expect(result.current).toBeUndefined();
+  });
+
   it('returns single doc by id', async () => {
     await db.docs.put(sampleDoc);
     const { result } = renderHook(() => useDocument('d1'));

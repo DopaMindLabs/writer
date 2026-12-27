@@ -153,6 +153,13 @@ const takePeerReady = async (context: TransferContext, proof: string): Promise<v
   }
 };
 
+const refuseDifferentKey = ({ ports, state }: TransferContext, local: string): void => {
+  // The first announcement can precede the other person's confirmation.
+  // Let both ends identify the mismatch before the channel is closed.
+  if (state.started) ports.send({ v: ROOT_TRANSFER_VERSION, kind: 'holds-root', keyId: local });
+  ports.onError?.(new PairingError(PairingErrorCode.KeyConfirmationFailed));
+};
+
 const receiveMessage = async (
   context: TransferContext,
   message: RootTransferMessage,
@@ -176,7 +183,7 @@ const receiveMessage = async (
     const local = ports.heldKeyId();
     if (local === null) return;
     if (local !== message.keyId) {
-      ports.onError?.(new PairingError(PairingErrorCode.KeyConfirmationFailed));
+      refuseDifferentKey(context, local);
       return;
     }
     await attempt(null, 'not-needed');

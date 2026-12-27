@@ -5,7 +5,7 @@ import { db } from '@/db/db';
 import { usePeerLinkStates } from '@/hooks/usePeerLinkStates';
 import { removeTrustedDevice } from '@/lib/writerSyncIntegration/removeTrustedDevice';
 import { useTrustedDevices } from '@/lib/writerSyncIntegration/useTrustedDevices';
-import { asDeviceId } from 'writer-sync/core';
+import { asDeviceId, type DeviceId } from 'writer-sync/core';
 import { PairDeviceSection } from './pairing/PairDeviceSection';
 import { TrustedDeviceList } from './devices/TrustedDeviceList';
 
@@ -28,7 +28,7 @@ import { TrustedDeviceList } from './devices/TrustedDeviceList';
 export const DeviceSyncTab = () => {
   const devices = useTrustedDevices();
   const links = usePeerLinkStates();
-  const [pairing, setPairing] = useState(false);
+  const [pairing, setPairing] = useState<{ expectedDeviceId?: DeviceId } | null>(null);
 
   const remove = (deviceId: string): void => {
     // Removal is also what releases the deletion state that was only being kept
@@ -37,7 +37,7 @@ export const DeviceSyncTab = () => {
   };
 
   const pair = (): void => {
-    setPairing(true);
+    setPairing({});
   };
 
   return (
@@ -50,10 +50,12 @@ export const DeviceSyncTab = () => {
         devices={devices}
         onRemove={remove}
         links={links}
-        onReconnect={pair}
+        onReconnect={(id) => { setPairing({ expectedDeviceId: asDeviceId(id) }); }}
       />
       <PairDeviceSection onPair={pair} />
-      {pairing && <PairDeviceDialog open onOpenChange={setPairing} />}
+      {pairing && (
+        <PairDeviceDialog open {...pairing} onOpenChange={(open) => { if (!open) setPairing(null); }} />
+      )}
     </>
   );
 };

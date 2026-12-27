@@ -415,7 +415,7 @@ describe('runRootSecretHandover', () => {
     wire.disconnect();
     expect(onCompleted).not.toHaveBeenCalled();
     expect(onAborted.mock.calls).toMatchObject([[
-      { status: 'failed', error: { code: PairingErrorCode.KeyConfirmationFailed } },
+      { status: 'failed', error: { code: PairingErrorCode.Interrupted } },
     ]]);
     expect(wire.listenerCount()).toBe(0);
   });
@@ -548,7 +548,76 @@ describe('runRootSecretHandover', () => {
     }
   });
 
-  it('gives up at the deadline when the peer never speaks, exactly once', async () => {
+  it('allows a 30-second gap between confirmations and accepts a verified reply', async () => {
+    const wire = fakeChannel();
+    const onCompleted = vi.fn();
+    const onAborted = vi.fn();
+    const peer = await peerFor(new Uint8Array([6, 6]));
+    const ready = await peerReady(6);
+    vi.useFakeTimers();
+    try {
+      runRootSecretHandover({
+        channel: wire.channel,
+        session: { peer, sessionPrivateKey: ephemeral.privateKey, deviceId: HERE },
+        onCompleted, onAborted,
+      });
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(onAborted).not.toHaveBeenCalled();
+      expect(onCompleted).not.toHaveBeenCalled();
+      wire.deliver(bytesOf({ v: 1, kind: 'holds-root', keyId: localKeyId() }));
+      wire.deliver(bytesOf(ready));
+      await vi.waitFor(() => expect(onCompleted).toHaveBeenCalledOnce());
+      expect(wire.listenerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('checks time when a suspended page resumes before its timeout callback', async () => {
+    const wire = fakeChannel();
+    const peer = await peerFor(new Uint8Array([6, 6]));
+    const onAborted = vi.fn();
+    const onCompleted = vi.fn();
+    let now = Date.now();
+    const running = runRootSecretHandover({
+      channel: wire.channel,
+      session: { peer, sessionPrivateKey: ephemeral.privateKey, deviceId: HERE },
+      now: () => now, onAborted, onCompleted,
+    });
+    try {
+      wire.deliver(bytesOf({ v: 1, kind: 'holds-root', keyId: localKeyId() }));
+      now += TRANSFER_DEADLINE_MILLIS + 1;
+      wire.deliver(bytesOf(await peerReady(6)));
+      expect(onAborted).toHaveBeenCalledExactlyOnceWith({ status: 'timed-out' });
+      expect(onCompleted).not.toHaveBeenCalled();
+    } finally {
+      running.stop();
+    }
+  });
+
+  it('expires a silent peer at the signed deadline without waiting for input', async () => {
+    const wire = fakeChannel();
+    const onAborted = vi.fn();
+    const onCompleted = vi.fn();
+    vi.useFakeTimers();
+    try {
+      const peer = await peerFor(new Uint8Array([4]), Date.now() + 5000);
+      runRootSecretHandover({
+        channel: wire.channel,
+        session: { peer, sessionPrivateKey: null, deviceId: HERE },
+        onCompleted, onAborted,
+      });
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(onAborted).toHaveBeenCalledExactlyOnceWith({ status: 'expired' });
+      expect(onCompleted).not.toHaveBeenCalled();
+      expect(wire.listenerCount()).toBe(0);
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('gives up at the transfer deadline when the peer stalls after announcing, exactly once', async () => {
     vi.useFakeTimers();
     try {
       const wire = fakeChannel();
@@ -566,11 +635,10 @@ describe('runRootSecretHandover', () => {
       });
 
       expect(onAborted).not.toHaveBeenCalled();
+      wire.deliver(bytesOf({ v: 1, kind: 'holds-root', keyId: localKeyId() }));
       await vi.advanceTimersByTimeAsync(TRANSFER_DEADLINE_MILLIS);
 
-      // A peer that never spoke agreed nothing. This once reported a
-      // settlement, and a caller that commits on one would have vouched for a
-      // device on the strength of ten seconds of silence.
+      // An announcement alone never grants trust.
       expect(onAborted).toHaveBeenCalledWith({ status: 'timed-out' });
       expect(onCompleted).not.toHaveBeenCalled();
       expect(wire.listenerCount()).toBe(0);

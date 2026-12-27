@@ -25,6 +25,8 @@ export const SingleSymbol: Story = {};
 /** The reply half, which the joining device shows back. */
 export const Answer: Story = { args: { kind: 'answer' } };
 
+export const CopyWholeReply: Story = { args: { kind: 'answer', payload: payloadOf(2) } };
+
 /** A description too long for one symbol, stepped through by hand. */
 export const MultipleSymbols: Story = { args: { payload: payloadOf(3) } };
 

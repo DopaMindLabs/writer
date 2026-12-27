@@ -28,7 +28,7 @@ export const PairingStartStep = ({ onShow, onScan }: PairingStartStepProps) => {
   return (
     <div className="flex flex-col gap-4" data-testid="pairing-start-step">
       <TypographyMuted variant="xs">{t('settings.pairing.startStep.body')}</TypographyMuted>
-      <Button data-testid="pairing-start-show" onClick={onShow}>
+      <Button autoFocus data-testid="pairing-start-show" onClick={onShow}>
         {t('settings.pairing.startStep.showAction')}
       </Button>
       <Button kind="secondary" data-testid="pairing-start-scan" onClick={onScan}>

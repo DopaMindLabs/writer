@@ -21,14 +21,18 @@ import { createPeerChannelFactory } from './peerChannelFactory';
 /** Names the peer provider, so boot can find the one that carries live work. */
 export const P2P_PROVIDER_ID = 'writer-p2p';
 
+const peerProvider = () => createWebRtcSyncProvider({
+  id: P2P_PROVIDER_ID,
+  openChannel: createPeerChannelFactory(),
+});
+
+/** The Mac app offers direct pairing without an account or a durable sync provider. */
+export const peerOnlySyncConfiguration = (): SyncConfiguration => ({ providers: [peerProvider()] });
+
 export const writerSyncConfiguration = (): SyncConfiguration => {
   const dexieCloud = createDexieCloudProvider();
-  const peers = createWebRtcSyncProvider({
-    id: P2P_PROVIDER_ID,
-    openChannel: createPeerChannelFactory(),
-  });
   return {
-    providers: [dexieCloud, peers],
+    providers: [dexieCloud, peerProvider()],
     bindings: [],
     defaultProviderInstanceId: dexieCloud.id,
     pairingMethods: [],

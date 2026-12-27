@@ -45,6 +45,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Rest: Story = {};
 
+export const PastedReply: Story = {
+  args: { onPasteCode: () => undefined, pasteLabel: 'Or paste the code text' },
+};
+
 /** What a blurry or cropped photo looks like — reported, never silent. */
 export const NoCodeInImage: Story = { args: { scanner: findsNothing } };
 

@@ -93,14 +93,20 @@ export const parseProfile = (
 
 export const getProfile = async (): Promise<Profile> => {
   const row = await db.meta.get(PROFILE_KEY);
-  if (!row) {
-    const fresh = defaultProfile();
-    await db.meta.put({ key: PROFILE_KEY, value: fresh });
-    return fresh;
+  if (row) {
+    const { profile, repaired } = parseProfile(row.value);
+    if (!repaired) return profile;
   }
-  const { profile, repaired } = parseProfile(row.value);
-  if (repaired) await db.meta.put({ key: PROFILE_KEY, value: profile });
-  return profile;
+  // The editor and Device sync may start together, even in different tabs.
+  // Read again under the write lock so every caller uses the winning author.
+  return db.transaction('rw', db.meta, async () => {
+    const stored = await db.meta.get(PROFILE_KEY);
+    const { profile, repaired } = stored
+      ? parseProfile(stored.value)
+      : { profile: defaultProfile(), repaired: true };
+    if (repaired) await db.meta.put({ key: PROFILE_KEY, value: profile });
+    return profile;
+  });
 };
 
 export const updateProfile = async (

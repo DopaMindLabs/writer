@@ -17,5 +17,5 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The reply, once it has been asked for: one code, and one way on from it. */
+/** The reply with both scanning and clipboard available. */
 export const Revealed: Story = {};

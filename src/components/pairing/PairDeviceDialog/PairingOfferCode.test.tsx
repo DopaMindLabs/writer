@@ -42,7 +42,7 @@ describe('PairingOfferCode', () => {
     // is the only possible trigger for the next step.
     expect(onScanReply).not.toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: "It's been scanned — scan the reply" }));
+    await user.click(screen.getByRole('button', { name: 'Scan or paste the reply' }));
 
     expect(onScanReply).toHaveBeenCalledOnce();
   });

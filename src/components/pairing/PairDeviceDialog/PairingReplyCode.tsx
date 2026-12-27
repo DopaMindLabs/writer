@@ -10,8 +10,8 @@ import { TypographyMuted } from '@/components/ui/typography';
  * inside arrives the instant a scan decodes, and a code rendered there would
  * share a screen with the action that dismisses it.
  *
- * The one action moves on to the digits, because nothing reaches this device
- * when its peer reads the code — the user is the only possible trigger.
+ * Copying a reply does not prove that the other device received it. Moving
+ * on to the digits always takes a separate, explicit action.
  */
 
 export interface PairingReplyCodeProps {
@@ -31,10 +31,10 @@ export const PairingReplyCode = ({
   const { t } = useTranslation('screens');
 
   return (
-    <div className="flex flex-col gap-4" data-testid="pairing-reply-code">
+    <div className="flex flex-col gap-2 sm:gap-4" data-testid="pairing-reply-code">
       <TypographyMuted variant="xs">{t('settings.pairing.replyStep.body')}</TypographyMuted>
       <PairingCodeDisplay payload={payload} sessionId={sessionId} kind="answer" />
-      <Button data-testid="pairing-reply-shown" onClick={onHandOver}>
+      <Button className="min-h-11" data-testid="pairing-reply-shown" onClick={onHandOver}>
         {t('settings.pairing.replyStep.done')}
       </Button>
     </div>

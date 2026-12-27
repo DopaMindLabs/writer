@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from '@/test/test-utils';
-import { MAX_QR_CHUNK_BYTES, MAX_QR_PARTS } from 'writer-sync/pairing';
+import { MAX_QR_CHUNK_BYTES, MAX_QR_PARTS, splitIntoQrParts } from 'writer-sync/pairing';
 import { PairingCodeDisplay } from './PairingCodeDisplay';
 
 const SESSION = 'c2Vzc2lvbi1pZC0xMjM0';
@@ -11,6 +11,40 @@ const SESSION = 'c2Vzc2lvbi1pZC0xMjM0';
 const payloadOf = (parts: number): string => 'a'.repeat(MAX_QR_CHUNK_BYTES * parts);
 
 describe('PairingCodeDisplay', () => {
+  it('only writes the complete reply on request, even from the last symbol', async () => {
+    const user = userEvent.setup();
+    const write = vi.spyOn(navigator.clipboard, 'writeText');
+    const payload = payloadOf(2);
+    renderWithProviders(
+      <PairingCodeDisplay payload={payload} sessionId={SESSION} kind="answer" />,
+    );
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    expect(write).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Copy reply' }));
+    expect(write).toHaveBeenCalledExactlyOnceWith(
+      splitIntoQrParts({ sessionId: SESSION, text: payload }).join(' '),
+    );
+    expect(await screen.findByText(/Reply copied/)).toHaveAttribute('role', 'status');
+    expect(screen.getByTestId('pairing-code-payload')).toHaveValue(
+      `W1:${SESSION}:2/2:${'a'.repeat(MAX_QR_CHUNK_BYTES)}`,
+    );
+  });
+
+  it('keeps manual copy available when the clipboard is blocked', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('PRIVATE'));
+    renderWithProviders(
+      <PairingCodeDisplay payload="reply" sessionId={SESSION} kind="answer" />,
+    );
+    const copy = screen.getByRole('button', { name: 'Copy reply' });
+    await user.click(copy);
+    expect(await screen.findByRole('status')).toHaveTextContent(/copy the text/i);
+    expect(screen.getByRole('status')).not.toHaveTextContent('PRIVATE');
+    expect(screen.getByTestId('pairing-code-payload')).toHaveValue(`W1:${SESSION}:1/1:reply`);
+    await user.click(copy);
+    expect(await screen.findByText(/Reply copied/)).toBeVisible();
+  });
+
   it('shows a single offer as a labelled image and copyable text without a pager', () => {
     const payload = payloadOf(1);
     renderWithProviders(

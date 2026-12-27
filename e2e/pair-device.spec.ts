@@ -1,6 +1,5 @@
 import type { Page } from '@playwright/test';
-import { test, expect } from './_helpers';
-import { openCoveredContext } from './_helpers';
+import { test, expect, expectNoA11yViolations, openCoveredContext } from './_helpers';
 
 /**
  * Pairing two devices, end to end.
@@ -138,9 +137,7 @@ test('two devices pair over QR symbols and agree on one verification code', asyn
 });
 
 test('a reply pressed past can be shown again', async ({ page, browser, browserName }) => {
-  // The exchange this protects: the reading device cannot mint a second reply,
-  // so a press on "they have scanned it" before the other device has actually
-  // read the code used to cost both devices the whole pairing.
+  // The reader cannot mint a second reply if the other device missed it.
   const joiner = await openCoveredContext(browser, browserName);
 
   await openPairing(page);
@@ -191,8 +188,8 @@ const PAD_CHARACTERS = 3200;
  * DEFLATE-compressed before it is split, and repetitive padding would compress
  * away to nothing without ever reaching a second symbol.
  */
-const advertiseAnOversizedDescription = async (page: Page): Promise<void> => {
-  await page.addInitScript((count: number) => {
+const advertiseAnOversizedDescription = async (page: Page, kind: 'offer' | 'answer' = 'offer'): Promise<void> => {
+  await page.addInitScript(({ count, target }) => {
     // xorshift32, kept in 32-bit lanes: a multiplicative generator overflows
     // JavaScript's integer precision and decays into a repeating sequence,
     // which would compress away and never reach a second symbol.
@@ -216,7 +213,7 @@ const advertiseAnOversizedDescription = async (page: Page): Promise<void> => {
       ...own,
       get(this: RTCPeerConnection): RTCSessionDescription | null {
         const description = read.call(this) as RTCSessionDescription | null;
-        if (description === null || description.type !== 'offer') return description;
+        if (description === null || description.type !== target) return description;
         return {
           ...description,
           type: description.type,
@@ -224,8 +221,123 @@ const advertiseAnOversizedDescription = async (page: Page): Promise<void> => {
         } as RTCSessionDescription;
       },
     });
-  }, PAD_CHARACTERS);
+  }, { count: PAD_CHARACTERS, target: kind });
 };
+
+/** Leave real WebRTC answers intact but simulate a phone with an unusable initial offer. */
+const disableFirstOffer = async (page: Page): Promise<void> => {
+  await page.addInitScript(() => {
+    const prototype = RTCPeerConnection.prototype;
+    const own = Object.getOwnPropertyDescriptor(prototype, 'localDescription');
+    const read = own?.get;
+    if (!own || !read) throw new Error('Missing local session description');
+    let failed = false;
+    Object.defineProperty(prototype, 'localDescription', {
+      ...own,
+      get(this: RTCPeerConnection): RTCSessionDescription | null {
+        const description = read.call(this) as RTCSessionDescription | null;
+        if (failed || description?.type !== 'offer') return description;
+        failed = true;
+        return null;
+      },
+    });
+  });
+};
+
+test('a phone with no initial offer can return a whole reply without a Mac camera', async ({
+  page, browser, browserName,
+}) => {
+  test.slow();
+  const phone = await openCoveredContext(browser, browserName);
+  await phone.setViewportSize({ width: 375, height: 667 });
+  await advertiseAnOversizedDescription(phone, 'answer');
+  await disableFirstOffer(phone);
+  // Keep the pairing text inside this test instead of the shared system clipboard.
+  await phone.addInitScript(() => {
+    let copied = '';
+    let denied = true;
+    Object.defineProperty(navigator, 'clipboard', { value: {
+      writeText: async (value: string) => {
+        if (denied) {
+          denied = false;
+          throw new DOMException('Denied', 'NotAllowedError');
+        }
+        copied = value;
+      },
+      readText: async () => copied,
+    } });
+  });
+  await openPairing(page);
+  await showCode(page);
+  await phone.goto('/#/settings?tab=deviceSync');
+  await phone.getByTestId('pair-device-open').click();
+  await expect(phone.getByTestId('pairing-scan-instead')).toBeVisible({ timeout: GATHERING_TIMEOUT });
+  await expect(phone.getByTestId('qr-scan-camera')).toBeHidden();
+  await expect(phone.getByTestId('pairing-show-code')).toHaveCount(0);
+  const field = phone.getByLabel('Or paste the code text');
+  await expect(field).toHaveCSS('font-size', '16px');
+  await expect(field).toHaveAttribute('autocapitalize', 'none');
+  await expect(field).toHaveAttribute('autocorrect', 'off');
+  await expectNoA11yViolations(phone, { context: 'Scan without a local offer' });
+  await pasteSymbols(phone, await readSymbols(page));
+  await revealReply(phone);
+  const symbols = await readSymbols(phone);
+  expect(symbols.length).toBeGreaterThan(1);
+  const copy = phone.getByRole('button', { name: 'Copy reply' });
+  expect(await phone.evaluate(() => navigator.clipboard.readText())).toBe('');
+  await copy.click();
+  await expect(phone.getByText(/Couldn’t copy automatically/)).toBeVisible();
+  await expect(phone.getByTestId('pairing-code-payload')).toBeVisible();
+  await copy.press('Enter');
+  await expect(phone.getByText(/Reply copied/)).toBeVisible();
+  // Even the multi-symbol view should keep the next action in sight on a small phone.
+  await expect(phone.getByTestId('pairing-reply-shown')).toBeInViewport({ ratio: 1 });
+  const text = await phone.evaluate(() => navigator.clipboard.readText());
+  expect(text === symbols.join(' ')).toBe(true);
+  await expect(verificationCode(phone)).toHaveCount(0);
+  await expectNoA11yViolations(phone, { context: 'Copy whole reply' });
+  await scanReply(page);
+  await pasteSymbols(page, [text]);
+  await phone.getByRole('button', { name: 'Continue to the six digits' }).click();
+  await expect(verificationCode(page)).toBeVisible({ timeout: GATHERING_TIMEOUT });
+  expect(await verificationCode(page).innerText() === await verificationCode(phone).innerText()).toBe(true);
+  await page.getByTestId('pairing-verification-confirm').click();
+  await expect(page.getByTestId('pair-device-waiting')).toBeVisible();
+  await expect(phone.getByTestId('pair-device-complete')).toHaveCount(0);
+  await phone.getByTestId('pairing-verification-confirm').click();
+  for (const device of [page, phone]) {
+    await expect(device.getByTestId('pair-device-complete')).toBeVisible();
+  }
+});
+
+test('the scanner can restart a failed local offer and show a fresh code', async ({ page }) => {
+  await disableFirstOffer(page);
+  await page.goto('/#/settings?tab=deviceSync');
+  await page.getByTestId('pair-device-open').click();
+  await expect(page.getByTestId('pairing-scan-instead')).toBeVisible({ timeout: GATHERING_TIMEOUT });
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await showCode(page);
+});
+
+test('oversized and mixed replies do not replace a partial scan', async ({ page }) => {
+  await openPairing(page);
+  await openScanner(page);
+  const first = 'W1:one:1/2:first';
+  await pasteSymbols(page, [first]);
+  const invalid = [
+    'x'.repeat(30_000), 'x'.repeat(3000), Array<string>(9).fill(first).join(' '),
+    first + ' W1:one:2/2:' + 'x'.repeat(2601), first + ' W1:one:2/2:!',
+    first + ' W1:other:2/2:b', first + ' ' + first,
+    'W1:two:1/2:a W1:two:2/2:b', 'W1:one:1/3:a W1:one:2/3:b W1:one:3/3:c',
+  ];
+  for (const value of invalid) {
+    await pasteSymbols(page, [value]);
+    await expect(page.getByTestId('pairing-scan-problem')).toBeVisible();
+    await expect(page.getByTestId('pairing-scan-progress')).toContainText('Read 1 of 2');
+    await pasteSymbols(page, [first]);
+    await expect(page.getByTestId('pairing-scan-problem')).toHaveCount(0);
+  }
+});
 
 test('a code too long for one symbol is carried across in parts', async ({
   page,
@@ -433,4 +545,92 @@ test('Profile no longer carries the pairing entry point', async ({ page }) => {
 
   await expect(page.getByTestId('pair-device-open')).toHaveCount(0);
   await expect(page.getByTestId('setting-journal-retention')).toHaveCount(0);
+});
+
+test('a slow local session cannot silently consume the first scan', async ({ page }) => {
+  await openPairing(page);
+  await showCode(page);
+  const own = await readSymbols(page);
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(page.getByTestId('pair-device-dialog')).toBeHidden();
+
+  // Hold a competing transaction on this disposable profile. Counting keeps
+  // it open without changing a row or reading any keys out of the store.
+  const lock = await page.evaluateHandle(() => new Promise<() => void>((resolve, reject) => {
+    const request = indexedDB.open('lipsum-device-vault');
+    request.onerror = () => { reject(new Error('Cannot open test vault')); };
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction('identity', 'readwrite');
+      tx.oncomplete = () => { db.close(); };
+      let held = true;
+      const hold = () => {
+        if (held) tx.objectStore('identity').count().onsuccess = hold;
+      };
+      hold();
+      resolve(() => { held = false; });
+    };
+  }));
+  try {
+    await page.getByTestId('pair-device-open').click();
+    await page.getByTestId('pairing-start-scan').click();
+    await expect(page.getByTestId('pairing-code-scanner')).toHaveCount(0);
+    await expect(page.getByTestId('pair-device-dialog').getByRole('status')).toHaveText('Preparing the scanner…');
+  } finally {
+    await lock.evaluate((release) => { release(); });
+  }
+  await pasteSymbols(page, own);
+  await expect(page.getByTestId('pairing-own-code')).toBeVisible();
+});
+
+test('a session error does not offer a scanner or expose private diagnostics', async ({ page }) => {
+  await page.addInitScript(() => {
+    RTCPeerConnection.prototype.createOffer = async () => {
+      throw new DOMException('Private diagnostic', 'OperationError');
+    };
+  });
+  await page.goto('/#/settings?tab=deviceSync');
+  await page.getByTestId('pair-device-open').click();
+  await expect(page.getByTestId('pair-device-failed')).toBeVisible();
+  await expect(page.getByTestId('pair-device-dialog')).not.toContainText('Private diagnostic');
+  await expect(page.getByTestId('pairing-code-scanner')).toHaveCount(0);
+  await expect(page.getByTestId('pairing-code-display')).toHaveCount(0);
+});
+
+test('a late offer failure keeps the camera live until the user retries', async ({ page }) => {
+  await disableFirstOffer(page);
+  // Hold the initial offer until the user has already opened the viewfinder.
+  await page.addInitScript(() => {
+    const release = new Promise<void>((resolve) => {
+      window.addEventListener('release-offer', () => { resolve(); }, { once: true });
+    });
+    const prototype = RTCPeerConnection.prototype;
+    const setLocal = prototype.setLocalDescription;
+    prototype.setLocalDescription = async function (
+      this: RTCPeerConnection,
+      description?: RTCLocalSessionDescriptionInit,
+    ) {
+      if (description?.type === 'offer') await release;
+      await setLocal.bind(this)(description);
+    };
+  });
+  await openPairing(page);
+  await openScanner(page);
+  await page.getByRole('button', { name: 'Use the camera' }).click();
+  const camera = page.getByTestId('qr-scan-camera');
+  await expect(camera).toBeVisible();
+  const stream = await camera.evaluateHandle((video) => {
+    if (!(video instanceof HTMLVideoElement) || !(video.srcObject instanceof MediaStream)) {
+      throw new Error('Expected a live camera stream');
+    }
+    return video.srcObject;
+  });
+
+  await page.evaluate(() => window.dispatchEvent(new Event('release-offer')));
+  await expect(page.getByTestId('pairing-scan-instead')).toBeVisible({ timeout: GATHERING_TIMEOUT });
+  await expect(camera).toBeVisible();
+  expect(await stream.evaluate((current) => current.active)).toBe(true);
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect.poll(() => stream.evaluate((current) => current.active)).toBe(false);
+  await showCode(page);
 });

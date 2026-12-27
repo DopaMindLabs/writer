@@ -63,12 +63,9 @@ const createSignallerFactory = () => {
     });
 
     let closed = false;
+    const adapter = createQrSignallingAdapter({ identity: identity.keys, peer: session, replayCache });
     return {
-      adapter: createQrSignallingAdapter({
-        identity: identity.keys,
-        peer: session,
-        replayCache,
-      }),
+      adapter,
       deviceId: identity.deviceId,
       sessionId: toBase64Url(crypto.getRandomValues(new Uint8Array(SESSION_ID_BYTES))),
       session,
@@ -76,6 +73,7 @@ const createSignallerFactory = () => {
       close: () => {
         if (closed) return;
         closed = true;
+        adapter.dispose();
         session.close();
       },
     };

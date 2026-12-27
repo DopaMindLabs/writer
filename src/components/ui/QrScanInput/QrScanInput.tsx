@@ -26,6 +26,8 @@ import { QrScanPasteField } from './QrScanPasteField';
 
 export interface QrScanInputProps {
   onScan: (payload: string) => void;
+  /** A pasted value can carry a complete set of symbols in one entry. */
+  onPasteCode?: (text: string) => void;
   /** Injected in tests; defaults to the real detector. */
   scanner?: QrScanner;
   cameraLabel: string;
@@ -45,6 +47,7 @@ export interface QrScanInputProps {
 
 export const QrScanInput = ({
   onScan,
+  onPasteCode,
   scanner,
   cameraLabel,
   cameraStartLabel,
@@ -82,7 +85,7 @@ export const QrScanInput = ({
         onProblem={setProblem}
         unreadableLabel={unreadableLabel}
       />
-      <QrScanPasteField label={pasteLabel} submitLabel={submitLabel} onScan={onScan} />
+      <QrScanPasteField label={pasteLabel} submitLabel={submitLabel} onScan={onPasteCode ?? onScan} />
       {problem !== null && (
         <p role="status" aria-live="polite" className="text-caption text-danger">
           {problem}

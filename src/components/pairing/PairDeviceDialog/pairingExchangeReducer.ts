@@ -22,9 +22,14 @@ import {
 
 export type ExchangePhase =
   | 'creating'
+  | 'gathering'
+  | 'scan-only'
   | 'awaiting-peer'
   | 'authenticating'
   | 'awaiting-confirmation'
+  | 'connecting'
+  | 'waiting'
+  | 'verifying'
   | 'complete'
   | 'failed';
 
@@ -33,7 +38,9 @@ export type ExchangePhase =
  * Always one of a fixed set — never derived from error text, which may carry
  * peer-supplied content (threat model §5.11).
  */
-export type ExchangeFailureReason = 'too-large' | 'expired' | 'trusted-key-mismatch' | 'key-confirmation-failed';
+export type ExchangeFailureReason =
+  | 'too-large' | 'expired' | 'trusted-key-mismatch' | 'key-confirmation-failed'
+  | 'local-connectivity' | 'interrupted' | 'reconnect-mismatch';
 
 export interface PairingExchangeState {
   phase: ExchangePhase;
@@ -44,6 +51,8 @@ export interface PairingExchangeState {
   /** The encoded reply, once minted in answer to a peer's offer. */
   answerPayload: string | null;
   sessionId: string | null;
+  /** Absolute deadline for showing or confirming a code. Transfer has its own clock. */
+  expiresAt: number | null;
   /** What the peer proved, once both payloads are in hand. */
   peer: AuthenticatedPeerParameters | null;
   /**
@@ -58,7 +67,7 @@ export interface PairingExchangeState {
 
 export type PairingExchangeAction =
   | { type: 'restart' }
-  | { type: 'offer-ready'; payload: string; sessionId: string }
+  | { type: 'offer-ready'; payload: string; sessionId: string; expiresAt: number }
   | { type: 'own-code-scanned' }
   | { type: 'answering' }
   | { type: 'peer-payload-received' }
@@ -69,11 +78,15 @@ export type PairingExchangeAction =
       sessionId: string;
       peer: AuthenticatedPeerParameters;
     }
+  | { type: 'progress'; phase: 'gathering' | 'scan-only' | 'connecting' | 'waiting' | 'verifying' }
   | { type: 'confirmed' }
   | { type: 'failed'; reason?: ExchangeFailureReason };
 
 /** The failure codes whose advice differs enough to be named to the user. */
 const NAMED_FAILURES: Partial<Record<PairingErrorCode, ExchangeFailureReason>> = {
+  [PairingErrorCode.LocalConnectivity]: 'local-connectivity',
+  [PairingErrorCode.Interrupted]: 'interrupted',
+  [PairingErrorCode.ReconnectMismatch]: 'reconnect-mismatch',
   [PairingErrorCode.OversizedPayload]: 'too-large',
   [PairingErrorCode.Expired]: 'expired',
   [PairingErrorCode.KeyConfirmationFailed]: 'key-confirmation-failed',
@@ -102,6 +115,7 @@ export const initialExchangeState: PairingExchangeState = {
   offerPayload: null,
   answerPayload: null,
   sessionId: null,
+  expiresAt: null,
   peer: null,
   ownCodeScanned: false,
   failureReason: null,
@@ -120,6 +134,7 @@ export const pairingExchangeReducer = (
         phase: 'awaiting-peer',
         offerPayload: action.payload,
         sessionId: action.sessionId,
+        expiresAt: action.expiresAt,
       };
     case 'own-code-scanned':
       return { ...state, ownCodeScanned: true };
@@ -129,9 +144,9 @@ export const pairingExchangeReducer = (
       // leaving it up would show a code nobody can finish the exchange with.
       return { ...initialExchangeState, role: 'joiner', phase: 'authenticating' };
     case 'peer-payload-received':
-      return { ...state, phase: 'authenticating' };
+      return { ...state, phase: 'authenticating', expiresAt: null };
     case 'authenticated':
-      return { ...state, phase: 'awaiting-confirmation', peer: action.peer };
+      return { ...state, phase: 'awaiting-confirmation', peer: action.peer, expiresAt: action.peer.expiresAt };
     case 'answer-ready':
       return {
         ...state,
@@ -139,10 +154,13 @@ export const pairingExchangeReducer = (
         answerPayload: action.payload,
         sessionId: action.sessionId,
         peer: action.peer,
+        expiresAt: action.peer.expiresAt,
       };
+    case 'progress':
+      return { ...state, phase: action.phase, expiresAt: null };
     case 'confirmed':
-      return { ...state, phase: 'complete' };
+      return { ...state, phase: 'complete', expiresAt: null };
     case 'failed':
-      return { ...state, phase: 'failed', failureReason: action.reason ?? null };
+      return { ...initialExchangeState, phase: 'failed', failureReason: action.reason ?? null };
   }
 };
