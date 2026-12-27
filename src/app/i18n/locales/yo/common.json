@@ -6,9 +6,20 @@
   "about": "Nípa",
   "settings": "Àwọn Ètò",
   "help": "Ìrànlọ́wọ́",
-  "back": "padà",
+  "back": "Padà",
   "comingSoon": {
     "tooltip": "Ń bọ̀ láìpẹ́",
     "defaultHint": "Kò sí láìpẹ́ — ń bọ̀ láìpẹ́."
+  },
+  "controls": {
+    "close": "Pa á dé",
+    "dismiss": "Mú un kúrò",
+    "clearSearch": "Nu ìwákiri",
+    "skipToContent": "Fò lọ sí àkóónú",
+    "imagePreview": "Àwòtẹ́lẹ̀ àwòrán ní ìwọ̀n kíkún.",
+    "closeImage": "Pa àwòrán dé",
+    "previousImage": "Àwòrán ti tẹ́lẹ̀",
+    "nextImage": "Àwòrán tó kàn",
+    "settingsSections": "Àwọn apá ètò"
   }
 }

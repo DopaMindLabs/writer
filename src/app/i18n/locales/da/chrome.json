@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Formatering",
+    "heading": "Overskrift {{level}}",
+    "bullets": "Punktliste",
+    "numbers": "Nummereret liste",
+    "quote": "Blokcitat",
+    "bold": "Fed",
+    "italic": "Kursiv"
+  },
+  "navShell": {
+    "home": "Hjem",
+    "openSpace": "Åbn {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Rum"
+    "landmarkLabel": "Rum",
+    "createSpace": "Opret nyt rum"
   },
   "sidebar": {
     "landmarkLabel": "Rum",
@@ -13,19 +27,74 @@
     "ageMonths": "{{count}}mdr",
     "ageYears": "{{count}}å",
     "workshop": "Værksted",
+    "mediaLibrary": "Bibliotek",
+    "mediaLibraryHint": "PDF-bibliotek",
     "empty": "(tomt)",
     "addDocAria": "Tilføj dokument til {{label}}",
+    "addDocInputAria": "Navn på nyt dokument",
     "docNamePlaceholder": "Dokumentnavn (Enter for at oprette)",
+    "addSection": "Tilføj sektion",
+    "addSectionAria": "Tilføj sektion til dette rum",
+    "sectionNamePlaceholder": "Sektionsnavn (Enter for at oprette)",
     "renameSpace": "Omdøb rum",
     "openSpaceSettings": "Rumindstillinger",
     "openSpaceMenu": "Åbn rummenu",
     "docMenuAria": "Muligheder for {{name}}",
-    "renameDoc": "Omdøb"
+    "renameDoc": "Omdøb",
+    "renameDocHint": "Omdøb (dobbeltklik)",
+    "renameDocAria": "Omdøb dokumentet {{name}}",
+    "moveDocToSection": "Flyt til sektion",
+    "moveDocSearch": "Søg i sektioner…",
+    "moveDocSearchAria": "Søg i sektioner",
+    "moveDocNoSections": "Ingen sektioner fundet",
+    "renameSection": "Omdøb (dobbeltklik)",
+    "renameSectionAria": "Omdøb sektionen {{label}}",
+    "renameSectionReserved": "“Værksted” er et reserveret sektionsnavn",
+    "sectionMenuAria": "Indstillinger for sektionen {{label}}",
+    "sectionAddDoc": "Tilføj dokument",
+    "sectionAddWorkspace": "Tilføj arbejdsområde",
+    "sectionAddNotebook": "Ny notesbog",
+    "notebookUntitled": "Notesbog uden titel",
+    "notebookMenuAria": "Muligheder for {{name}}",
+    "notebookRenameAria": "Omdøb {{name}}",
+    "notebookPageCount": "{{count}} side",
+    "notebookPageCount_other": "{{count}} sider",
+    "notebookCreateError": "Notesbogen kunne ikke oprettes",
+    "notebookDelete": "Slet",
+    "deleteNotebookDialog": {
+      "title": "Slet notesbog",
+      "description": "“{{name}}” og alle dens sider slettes permanent. Det kan ikke fortrydes.",
+      "cancel": "Annullér",
+      "confirm": "Slet notesbog"
+    },
+    "sectionRename": "Omdøb",
+    "sectionDelete": "Slet",
+    "dragAnnouncePickedUp": "Samlede {{label}} op.",
+    "dragAnnounceReordered": "Flyttede {{label}}.",
+    "dragAnnounceMovedToSection": "Flyttede {{label}} til {{section}}.",
+    "dragAnnounceDropped": "Slap {{label}}.",
+    "dragAnnounceCancelled": "Annullerede flytningen af {{label}}.",
+    "dragInstructions": "Tryk på mellemrum eller Enter for at samle en sektion eller et dokument op. Brug piletasterne til at flytte, tryk på mellemrum eller Enter igen for at slippe, eller på Escape for at annullere.",
+    "deleteSectionDialog": {
+      "title": "Slet sektion",
+      "descriptionEmpty": "“{{label}}” slettes permanent. Det kan ikke fortrydes.",
+      "description": "“{{label}}” og dens {{count}} dokument slettes permanent sammen med indhold og historik. Det kan ikke fortrydes.",
+      "description_other": "“{{label}}” og dens {{count}} dokumenter slettes permanent sammen med indhold og historik. Det kan ikke fortrydes.",
+      "cancel": "Annullér",
+      "confirm": "Slet sektion"
+    },
+    "deleteDoc": "Slet",
+    "deleteDialog": {
+      "title": "Slet dokument",
+      "description": "“{{name}}” og dets versionshistorik slettes permanent. Det kan ikke fortrydes.",
+      "cancel": "Annullér",
+      "confirm": "Slet"
+    }
   },
   "topbar": {
     "openNav": "Åbn navigation",
     "citations": "Citater",
-    "cite": "citér",
+    "cite": "Citér",
     "renameDoc": "Omdøb dokument (dobbeltklik)",
     "theme": "Tema",
     "exitFocus": "Forlad fokustilstand",
@@ -44,22 +113,22 @@
     }
   },
   "modeToggle": {
-    "write": "skriv",
-    "read": "læs",
-    "split": "del",
-    "space": "rum"
+    "write": "Skriv",
+    "read": "Læs",
+    "split": "Del",
+    "space": "Rum"
   },
   "mobileNav": {
     "title": "Navigation",
     "close": "Luk navigation"
   },
   "mobileTabs": {
-    "write": "skriv",
-    "read": "læs",
-    "split": "del",
-    "brain": "brain",
-    "cite": "citér",
-    "more": "mere"
+    "write": "Skriv",
+    "read": "Læs",
+    "split": "Del",
+    "brain": "Brain",
+    "cite": "Citér",
+    "more": "Mere"
   },
   "mobileMore": {
     "title": "Mere",
@@ -67,14 +136,13 @@
     "groupDoc": "Dette dokument",
     "groupSpace": "Dette rum",
     "groupApp": "App",
-    "modeLabel": "Tilstand",
-    "menuLabel": "Menu",
-    "settings": "Indstillinger",
+    "settings": "Universelle Indstillinger",
     "spaceSettings": "Rumindstillinger",
     "about": "Om",
     "help": "Hjælp og genveje",
     "whatsNew": "Nyheder",
-    "feedback": "Send feedback…",
+    "accessibility": "Tilgængelighed",
+    "profile": "Profil",
     "contact": "Kontakt"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "Hurtigindstillinger",
     "appearanceLabel": "Udseende",
     "writingLabel": "Skrivning",
+    "settingsLabel": "Indstillinger",
     "themeLabel": "Tema",
     "focusLabel": "Fokustilstand",
     "floatingToolbarLabel": "Flydende værktøjslinje",
@@ -103,13 +172,14 @@
     },
     "whatsNew": "Nyheder",
     "feedback": "Send feedback…",
+    "profile": "Profil",
     "accessibility": "Tilgængelighed",
     "about": "Om",
-    "helpLink": "hjælpecenter →",
-    "fullSettings": "alle indstillinger →",
+    "helpLink": "Hjælpecenter →",
+    "fullSettings": "Universelle Indstillinger →",
     "off": "Fra",
     "on": "Til",
-    "tourCheckmark": "fuldført"
+    "tourCheckmark": "Fuldført"
   },
   "spaceMenu": {
     "thisSpace": "Dette Rum",
@@ -164,7 +234,7 @@
     "history": {
       "title": "Versioner",
       "now": "Nu",
-      "full": "fuld versionshistorik",
+      "full": "Fuld versionshistorik",
       "empty": "Ingen versioner endnu. Versioner gemmes automatisk mens du skriver.",
       "summary": "{{count}} version",
       "summary_other": "{{count}} versioner",
@@ -173,11 +243,11 @@
       "unpin": "Frigør version",
       "restore": "Gendan",
       "kind": {
-        "auto": "auto",
-        "manual": "manuel",
-        "baseline": "udgangs"
+        "auto": "Auto",
+        "manual": "Manuel",
+        "baseline": "Udgangs"
       },
-      "ageNow": "nu",
+      "ageNow": "Lige nu",
       "ageMinutes": "{{count}}m siden",
       "ageHours": "{{count}}h siden",
       "ageDays": "{{count}}d siden"
@@ -190,6 +260,23 @@
       "print": "Udskriv…",
       "wordCount": "Ordtællingsstatistik",
       "trash": "Flyt til papirkurv"
+    },
+    "typography": {
+      "title": "Editorens typografi",
+      "fontLabel": "Skrifttype",
+      "sizeLabel": "Tekststørrelse",
+      "useDefault": "Brug standard",
+      "fontOptions": {
+        "serif": "Serif",
+        "sans": "Sans",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Lille",
+        "base": "Standard",
+        "lg": "Stor",
+        "xl": "Ekstra stor"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "Navngiv denne version (valgfri)",
     "save": "Gem version",
     "cancel": "Annullér"
+  },
+  "pwaUpdate": {
+    "title": "En ny version er tilgængelig",
+    "body": "Genindlæs for at skifte til den nyeste version. Dine tekster bliver på denne enhed og påvirkes ikke.",
+    "action": "Genindlæs"
+  },
+  "peerLink": {
+    "droppedTitle": "En parret enhed er ikke længere forbundet",
+    "droppedBody": "Dine tekster er i sikkerhed på denne enhed. Enheder forbinder direkte, så for at få den tilbage skal der igen bruges en kode på begge skærme — ingen nøgler udveksles en gang til.",
+    "droppedAction": "Åbn enhedssynk"
+  },
+  "pageNav": {
+    "landmarkLabel": "Hovednavigation"
   }
 }

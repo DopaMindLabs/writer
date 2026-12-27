@@ -6,9 +6,20 @@
   "about": "Относно",
   "settings": "Настройки",
   "help": "Помощ",
-  "back": "назад",
+  "back": "Назад",
   "comingSoon": {
     "tooltip": "Скоро",
     "defaultHint": "Все още недостъпно — скоро."
+  },
+  "controls": {
+    "close": "Затвори",
+    "dismiss": "Скрий",
+    "clearSearch": "Изчисти търсенето",
+    "skipToContent": "Към съдържанието",
+    "imagePreview": "Преглед на изображението в пълен размер.",
+    "closeImage": "Затвори изображението",
+    "previousImage": "Предишно изображение",
+    "nextImage": "Следващо изображение",
+    "settingsSections": "Раздели на настройките"
   }
 }

@@ -1,28 +1,27 @@
+import { dateLocale } from '@/shared/utils/dateLocale';
+
 const sameCalendarDay = (a: Date, b: Date): boolean => a.toDateString() === b.toDateString();
 
-/**
- * Formats an annotation's creation time for the highlights panel, relative to
- * `now`: same day → the time (`14:04`), the previous calendar day → the literal
- * `Yesterday`, older → a short date (`24 Oct`). ` · note` is appended when the
- * annotation carries a note.
- */
+const capitalise = (text: string, locale: string): string =>
+  text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
+
+/** `14:04` on the same day, `Yesterday` for the day before, otherwise `24 Oct`. */
 export const formatAnnotationTimestamp = (
   createdAt: number,
-  hasNote: boolean,
   now: Date,
+  language: string,
 ): string => {
+  const locale = dateLocale(language);
   const created = new Date(createdAt);
   const yesterday = new Date(now);
   yesterday.setDate(now.getDate() - 1);
 
-  let base: string;
   if (sameCalendarDay(created, now)) {
-    base = created.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' });
-  } else if (sameCalendarDay(created, yesterday)) {
-    base = 'Yesterday';
-  } else {
-    base = created.toLocaleDateString('en-GB', { month: 'short', day: 'numeric' });
+    return created.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' });
   }
-
-  return hasNote ? `${base} · note` : base;
+  if (sameCalendarDay(created, yesterday)) {
+    const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+    return capitalise(relative.format(-1, 'day'), locale);
+  }
+  return created.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
 };

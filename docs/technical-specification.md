@@ -48,7 +48,7 @@ Toolbars and menus use the same icon catalogue. The floating formatting toolbar 
 | 12 | **Persistence** | IndexedDB persistence for documents and notebooks. Survives reload, route changes, browser restart. |
 | 13 | **Theming** | Four themes: light, dark, high-contrast light, high-contrast dark. Choice persists in `localStorage`. |
 | 14 | **Tours / onboarding** | Driver.js guided tours; auto-trigger on first visit; replay from help menu; per-tour completion tracked in `localStorage`. |
-| 15 | **i18n** | i18next scaffolding (currently English-only; namespaces: `common`, `chrome`, `screens`, `app`, `templates`). |
+| 15 | **i18n** | i18next with English and 35 translated languages (namespaces: `common`, `chrome`, `screens`, `app`, `templates`, `tours`, `help`). |
 | 16 | **Install & offline (PWA)** | Installable progressive web app: manifest + icons, service-worker precache of the app shell (works fully offline), prompt-based updates via a global banner, and a silent persistent-storage request with a status row in Settings → Export / import. |
 | 17 | **PDF library & reader** | A per-space media library of uploaded PDFs — a searchable, filterable, date-grouped reading list with page-wide drop upload — and a reader with a quiet pager, zoom, a glyph rail, side panels, a thumbnail column, and text selection → highlights / underline / strikethrough / notes. File a PDF into the brain space from the reader or by dragging a row onto the canvas. |
 
@@ -1110,10 +1110,14 @@ The language picker updates the document language and saves the selection locall
 Missing translations fall back to English. A key appears only if both translations are missing.
 
 The split view, citation type labels and Brain Space connection directions follow the selected
-language. Tests check the labels in each catalogue directly so an English fallback cannot hide
-an omitted translation.
+language. So do the brain-space note kinds and the dates in the media library and PDF reader.
 
-*Covered by* `i18n.test.ts`, `SplitScreen.test.tsx`, `CitationsPane.test.tsx` and `BrainSpaceDetailDrawer.test.tsx`.
+`catalogues.test.ts` checks every language directly, so an English fallback cannot hide an omitted
+translation: each one has every English label and no leftover ones, the same placeholders, and the
+plural forms its grammar needs. A new English label therefore needs its 35 translations in the same
+change. `common:controls` holds the labels Writer passes to shared `writer-ui` controls.
+
+*Covered by* `i18n.test.ts`, `catalogues.test.ts`, `SplitScreen.test.tsx`, `CitationsPane.test.tsx` and `BrainSpaceDetailDrawer.test.tsx`.
 
 ---
 

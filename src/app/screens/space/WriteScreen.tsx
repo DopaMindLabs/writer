@@ -239,12 +239,13 @@ const WriteInspector = ({
 };
 
 const EmptyState = () => {
+  const { t } = useTranslation('screens');
   return (
     <div className="flex h-full min-w-0 flex-1 items-center justify-center text-ink-3">
       <div className="text-center">
-        <TypographyP variant="empty">Empty space</TypographyP>
+        <TypographyP variant="empty">{t('editor.emptyTitle')}</TypographyP>
         <TypographyMuted className="mt-2">
-          Pick a document from the sidebar to start writing.
+          {t('editor.emptyBody')}
         </TypographyMuted>
       </div>
     </div>

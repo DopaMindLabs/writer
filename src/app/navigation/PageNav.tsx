@@ -18,6 +18,7 @@ const activeLinkClasses = 'text-ink';
 
 export const PageNav = ({ showBack = true, backTo, actions }: PageNavProps) => {
   const { t } = useTranslation('common');
+  const { t: tChrome } = useTranslation('chrome');
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 border-b border-rule px-4 py-4 md:px-12 md:py-5">
       {/* The spacer keeps the nav right-aligned; it reserves width only when a
@@ -40,7 +41,7 @@ export const PageNav = ({ showBack = true, backTo, actions }: PageNavProps) => {
       <div className="flex flex-wrap items-center justify-end gap-3 md:gap-5">
         <nav
           data-testid="page-nav"
-          aria-label="Primary"
+          aria-label={tChrome('pageNav.landmarkLabel')}
           className="flex items-center gap-3 font-sans text-[12px] md:gap-5"
         >
           {PRIMARY_NAV.map((item) =>

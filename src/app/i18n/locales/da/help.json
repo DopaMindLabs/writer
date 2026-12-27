@@ -32,7 +32,10 @@
     "shortcutsHeading": "Tastaturgenveje",
     "hint": "Tryk Esc for at lukke"
   },
-  "shortcuts": { "help": "Åbn hjælp", "focus": "Skift fokustilstand" },
+  "shortcuts": {
+    "help": "Åbn hjælp",
+    "focus": "Skift fokustilstand"
+  },
   "categories": {
     "getting-started": "Kom i gang",
     "writing": "Skrivning og redigering",
@@ -44,5 +47,6 @@
     "customization": "Tilpasning og indstillinger",
     "data": "Dine data",
     "mobile": "Mobil"
-  }
+  },
+  "topicsLabel": "Hjælpeemner"
 }

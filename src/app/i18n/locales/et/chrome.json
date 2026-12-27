@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Vormindamine",
+    "heading": "Pealkiri {{level}}",
+    "bullets": "Täpploend",
+    "numbers": "Nummerdatud loend",
+    "quote": "Plokktsitaat",
+    "bold": "Rasvane",
+    "italic": "Kaldkiri"
+  },
+  "navShell": {
+    "home": "Avaleht",
+    "openSpace": "Ava {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Ruumid"
+    "landmarkLabel": "Ruumid",
+    "createSpace": "Loo uus ruum"
   },
   "sidebar": {
     "landmarkLabel": "Ruum",
@@ -13,19 +27,74 @@
     "ageMonths": "{{count}}k",
     "ageYears": "{{count}}a",
     "workshop": "Töötuba",
+    "mediaLibrary": "Raamatukogu",
+    "mediaLibraryHint": "PDF-teek",
     "empty": "(tühi)",
     "addDocAria": "Lisa dokument {{label}} alla",
+    "addDocInputAria": "Uue dokumendi nimi",
     "docNamePlaceholder": "Dokumendi nimi (Enter loomiseks)",
+    "addSection": "Lisa sektsioon",
+    "addSectionAria": "Lisa sellesse ruumi sektsioon",
+    "sectionNamePlaceholder": "Sektsiooni nimi (loomiseks Enter)",
     "renameSpace": "Nimeta ruum ümber",
     "openSpaceSettings": "Ruumi seaded",
     "openSpaceMenu": "Ava ruumi menüü",
     "docMenuAria": "Valikud: {{name}}",
-    "renameDoc": "Nimeta ümber"
+    "renameDoc": "Nimeta ümber",
+    "renameDocHint": "Nimeta ümber (topeltklõps)",
+    "renameDocAria": "Nimeta dokument {{name}} ümber",
+    "moveDocToSection": "Vii sektsiooni",
+    "moveDocSearch": "Otsi sektsioone…",
+    "moveDocSearchAria": "Otsi sektsioone",
+    "moveDocNoSections": "Sektsioone ei leitud",
+    "renameSection": "Nimeta ümber (topeltklõps)",
+    "renameSectionAria": "Nimeta sektsioon {{label}} ümber",
+    "renameSectionReserved": "„Töötuba“ on reserveeritud sektsiooninimi",
+    "sectionMenuAria": "Sektsiooni {{label}} valikud",
+    "sectionAddDoc": "Lisa dokument",
+    "sectionAddWorkspace": "Lisa tööala",
+    "sectionAddNotebook": "Uus märkmik",
+    "notebookUntitled": "Nimetu märkmik",
+    "notebookMenuAria": "Valikud: {{name}}",
+    "notebookRenameAria": "Nimeta {{name}} ümber",
+    "notebookPageCount": "{{count}} lehekülg",
+    "notebookPageCount_other": "{{count}} lehekülge",
+    "notebookCreateError": "Märkmikku ei saanud luua",
+    "notebookDelete": "Kustuta",
+    "deleteNotebookDialog": {
+      "title": "Kustuta märkmik",
+      "description": "„{{name}}“ ja kõik selle leheküljed kustutatakse jäädavalt. Seda ei saa tagasi võtta.",
+      "cancel": "Tühista",
+      "confirm": "Kustuta märkmik"
+    },
+    "sectionRename": "Nimeta ümber",
+    "sectionDelete": "Kustuta",
+    "dragAnnouncePickedUp": "{{label}} on üles võetud.",
+    "dragAnnounceReordered": "{{label}} on liigutatud.",
+    "dragAnnounceMovedToSection": "{{label}} on viidud sektsiooni {{section}}.",
+    "dragAnnounceDropped": "{{label}} on maha pandud.",
+    "dragAnnounceCancelled": "{{label}}: liigutamine tühistati.",
+    "dragInstructions": "Sektsiooni või dokumendi üles võtmiseks vajutage tühikut või Enterit. Lohistamisel liigutage nooleklahvidega, vajutage maha panemiseks uuesti tühikut või Enterit või tühistamiseks Escape'i.",
+    "deleteSectionDialog": {
+      "title": "Kustuta sektsioon",
+      "descriptionEmpty": "„{{label}}“ kustutatakse jäädavalt. Seda ei saa tagasi võtta.",
+      "description": "„{{label}}“ ja {{count}} dokument selles kustutatakse jäädavalt koos sisu ja ajalooga. Seda ei saa tagasi võtta.",
+      "description_other": "„{{label}}“ ja {{count}} dokumenti selles kustutatakse jäädavalt koos sisu ja ajalooga. Seda ei saa tagasi võtta.",
+      "cancel": "Tühista",
+      "confirm": "Kustuta sektsioon"
+    },
+    "deleteDoc": "Kustuta",
+    "deleteDialog": {
+      "title": "Kustuta dokument",
+      "description": "„{{name}}“ ja selle versiooniajalugu kustutatakse jäädavalt. Seda ei saa tagasi võtta.",
+      "cancel": "Tühista",
+      "confirm": "Kustuta"
+    }
   },
   "topbar": {
     "openNav": "Ava navigatsioon",
     "citations": "Tsitaadid",
-    "cite": "tsiteeri",
+    "cite": "Tsiteeri",
     "renameDoc": "Nimeta dokument ümber (topeltklõps)",
     "theme": "Teema",
     "exitFocus": "Välju fookuse režiimist",
@@ -44,22 +113,22 @@
     }
   },
   "modeToggle": {
-    "write": "kirjuta",
-    "read": "loe",
-    "split": "jaga",
-    "space": "ruum"
+    "write": "Kirjuta",
+    "read": "Loe",
+    "split": "Jaga",
+    "space": "Ruum"
   },
   "mobileNav": {
     "title": "Navigatsioon",
     "close": "Sulge navigatsioon"
   },
   "mobileTabs": {
-    "write": "kirjuta",
-    "read": "loe",
-    "split": "jaga",
-    "brain": "brain",
-    "cite": "tsiteeri",
-    "more": "rohkem"
+    "write": "Kirjuta",
+    "read": "Loe",
+    "split": "Jaga",
+    "brain": "Brain",
+    "cite": "Tsiteeri",
+    "more": "Rohkem"
   },
   "mobileMore": {
     "title": "Rohkem",
@@ -67,14 +136,13 @@
     "groupDoc": "See dokument",
     "groupSpace": "See ruum",
     "groupApp": "Rakendus",
-    "modeLabel": "Režiim",
-    "menuLabel": "Menüü",
-    "settings": "Seaded",
+    "settings": "Universaalsed Seaded",
     "spaceSettings": "Ruumi seaded",
     "about": "Teave",
     "help": "Abi ja otseteed",
     "whatsNew": "Mis uut",
-    "feedback": "Saada tagasisidet…",
+    "accessibility": "Juurdepääs",
+    "profile": "Profiil",
     "contact": "Kontakt"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "Kiirseaded",
     "appearanceLabel": "Välimus",
     "writingLabel": "Kirjutamine",
+    "settingsLabel": "Seaded",
     "themeLabel": "Teema",
     "focusLabel": "Fookuse režiim",
     "floatingToolbarLabel": "Hõljuv tööriistariba",
@@ -103,13 +172,14 @@
     },
     "whatsNew": "Mis uut",
     "feedback": "Saada tagasisidet…",
+    "profile": "Profiil",
     "accessibility": "Juurdepääs",
     "about": "Teave",
-    "helpLink": "abikeskus →",
-    "fullSettings": "kõik seaded →",
+    "helpLink": "Abikeskus →",
+    "fullSettings": "Universaalsed Seaded →",
     "off": "Väljas",
     "on": "Sees",
-    "tourCheckmark": "lõpetatud"
+    "tourCheckmark": "Lõpetatud"
   },
   "spaceMenu": {
     "thisSpace": "See Ruum",
@@ -164,7 +234,7 @@
     "history": {
       "title": "Versioonid",
       "now": "Nüüd",
-      "full": "täielik versiooniajalugu",
+      "full": "Täielik versiooniajalugu",
       "empty": "Veel pole versioone. Versioonid salvestuvad kirjutamise ajal automaatselt.",
       "summary": "{{count}} versioon",
       "summary_other": "{{count}} versiooni",
@@ -173,11 +243,11 @@
       "unpin": "Eemalda kinnitus",
       "restore": "Taasta",
       "kind": {
-        "auto": "auto",
-        "manual": "käsitsi",
-        "baseline": "lähte"
+        "auto": "Auto",
+        "manual": "Käsitsi",
+        "baseline": "Lähte"
       },
-      "ageNow": "nüüd",
+      "ageNow": "Just praegu",
       "ageMinutes": "{{count}}m tagasi",
       "ageHours": "{{count}}t tagasi",
       "ageDays": "{{count}}p tagasi"
@@ -190,6 +260,23 @@
       "print": "Prindi…",
       "wordCount": "Sõnade loendamise statistika",
       "trash": "Liiguta prügikasti"
+    },
+    "typography": {
+      "title": "Redaktori tüpograafia",
+      "fontLabel": "Kirjatüüp",
+      "sizeLabel": "Teksti suurus",
+      "useDefault": "Kasuta vaikeväärtust",
+      "fontOptions": {
+        "serif": "Seriifidega",
+        "sans": "Seriifideta",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Väike",
+        "base": "Vaikimisi",
+        "lg": "Suur",
+        "xl": "Väga suur"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "Nimeta see versioon (valikuline)",
     "save": "Salvesta versioon",
     "cancel": "Tühista"
+  },
+  "pwaUpdate": {
+    "title": "Uus versioon on saadaval",
+    "body": "Laadige uuesti, et minna üle uusimale versioonile. Teie tekstid jäävad sellesse seadmesse ega muutu.",
+    "action": "Laadi uuesti"
+  },
+  "peerLink": {
+    "droppedTitle": "Seotud seade pole enam ühendatud",
+    "droppedBody": "Teie tekstid on selles seadmes turvalised. Seadmed ühenduvad otse, seega on tagasi saamiseks taas vaja koodi mõlemal ekraanil — võtmeid teist korda ei vahetata.",
+    "droppedAction": "Ava seadmete sünkroonimine"
+  },
+  "pageNav": {
+    "landmarkLabel": "Põhinavigatsioon"
   }
 }

@@ -6,9 +6,20 @@
   "about": "E uiga",
   "settings": "Faatulagaga",
   "help": "Fesoasoani",
-  "back": "toe foi",
+  "back": "Toe foi",
   "comingSoon": {
     "tooltip": "O loo sau lata mai",
     "defaultHint": "E le o maua mai — o loo sau lata mai."
+  },
+  "controls": {
+    "close": "Tapuni",
+    "dismiss": "Aveese",
+    "clearSearch": "Tape le su'ega",
+    "skipToContent": "Oso i mea o i totonu",
+    "imagePreview": "Va'aiga atoa o le ata.",
+    "closeImage": "Tapuni le ata",
+    "previousImage": "Ata muamua",
+    "nextImage": "Isi ata",
+    "settingsSections": "Vaega o fa'atulagaga"
   }
 }

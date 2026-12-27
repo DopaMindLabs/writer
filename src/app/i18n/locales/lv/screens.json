@@ -1,4 +1,13 @@
 {
+  "editor": {
+    "crdtErrorTitle": "Neizdevās atvērt šo dokumentu",
+    "crdtErrorBody": "Sagatavojot dokumentu rediģēšanai, radās kļūda. Saglabātais darbs ir drošībā.",
+    "crdtErrorRetry": "Mēģināt vēlreiz",
+    "bodyLabel": "Dokumenta teksts",
+    "emptyTitle": "Tukša telpa",
+    "emptyBody": "Izvēlieties dokumentu sānjoslā, lai sāktu rakstīt.",
+    "placeholder": "Sāciet rakstīt…"
+  },
   "home": {
     "subtitle": "Brīvās rakstīšanas multivisums",
     "titleMain": "LIpsum",
@@ -7,17 +16,23 @@
     "tagline": "Kārtīga vide garu darbu rakstīšanai — daiļliteratūra, pētījumi, esejas, dienasgrāmatas.",
     "continueWriting": "Turpināt rakstīt",
     "startNewSpace": "Sākt jaunu telpu",
-    "syncOffChip": "sinhronizācija/dublējumi nav iespējoti · dati var tikt pazaudēti",
-    "syncOnChip": "mapes sinhronizācija ieslēgta",
+    "deviceSync": "Ierīču sinhronizācija",
+    "releaseTitle": "Nākamā versija: {{date}}",
+    "releaseBody": "Pirms nākamās versijas iestatiet lokālu sinhronizācijas mapi vai dublējumu — dati, kas glabājas tikai šajā pārlūkā, var pazust.",
+    "releaseCountdown_one": "Atlikusi {{count}} diena",
+    "releaseCountdown_other": "Atlikušas {{count}} dienas",
+    "releaseCountdown_zero": "Atlikušas {{count}} dienu",
+    "syncOffChip": "Sinhronizācija/dublējumi nav iespējoti · dati var tikt pazaudēti",
+    "syncOnChip": "Mapes sinhronizācija ieslēgta",
     "syncOnTitle": "Mapes sinhronizācija iespējota",
     "syncOnBody": "Jūsu darbs tiek sinhronizēts ar mapi „{{folder}}” šajā ierīcē.",
     "warningTitle": "Pirmspublicējuma versija",
-    "warningBody": "Nav datu sinhronizācijas. Viss tiek glabāts jūsu pārlūkprogrammā, un, notīrot tās kešatmiņu, jūsu darbs tiks pazaudēts. Varat iespējot sinhronizāciju ar vietējo mapi Universālajos iestatījumos → Sinhronizācija.",
+    "warningBody": "Datu sinhronizācijas nav. Viss glabājas jūsu pārlūkā, un, notīrot kešatmiņu, darbs pazūd. Sinhronizāciju ar lokālu mapi var ieslēgt sadaļā Universālie Iestatījumi → Lokālā sinhronizācija.",
     "versionLine": "Versija {{version}}"
   },
   "about": {
-    "back": "atpakaļ",
-    "title": "par",
+    "back": "Atpakaļ",
+    "title": "Par",
     "greeting": "Sveiki,",
     "paragraph1": "Tas ir paredzēts rakstnieks, kurš vienmēr sāk no jauna. Tam, kurš atver jaunu dokumentu, ieraksta trīs teikumus (vai nevienu), pēc tam pavada 40 minūtes, pielāgojot fontu. Tam, kura labākās idejas nāk pulksten 2 naktī un novērš uzmanību. Tam ar četrpadsmit cilnēm, sešām piezīmju grāmatiņām un melnrakstu, kas mēnesi nav kustējies.",
     "paragraph2Before": "Es to zinu, jo tas esmu es ",
@@ -27,23 +42,23 @@
     "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
     "statusLabel": "Statuss",
     "statusValueStrong": "{{version}}",
-    "statusValueRest": " — nav datu sinhronizācijas. Visi dati tiek glabāti IndexedDB jūsu vietējā pārlūkprogrammā. Ja notīrīsiet pārlūkprogrammas kešatmiņu, jūsu darbs tiks pazaudēts.",
+    "statusValueRest": " — jūsu darbs tiek saglabāts IndexedDB vietējā pārlūkā. Savienošana pārī to sinhronizē tieši starp jūsu ierīcēm, un šifrēta mākoņa sinhronizācija ir beta versijā. Notīrot pārlūka datus, pazūd viss, kas nav sinhronizēts citur.",
     "feedbackBefore": "Es joprojām veidoju šo un man ir daudz ideju ",
     "feedbackAfter": ". Labprāt dzirdētu, kas strādā, kas ne, un ko jūs vēlētos. Atsauksmes ir laipni gaidītas.",
     "sourceLabel": "Avots"
   },
   "settings": {
-    "back": "atpakaļ",
+    "back": "Atpakaļ",
     "windowTitle": "lotem · iestatījumi",
     "breadcrumb": "Universālie Iestatījumi",
     "shellSubtitle": "Universālie Iestatījumi",
-    "comingSoonBadge": "drīzumā",
+    "comingSoonBadge": "Drīzumā",
     "helpAria": "Kas tas ir?",
     "groups": {
       "preferences": "Preferences",
       "writing": "Rakstīšana",
       "data": "Dati",
-      "account": "Konts"
+      "profile": "Konts"
     },
     "tabs": {
       "general": "Vispārīgi",
@@ -58,12 +73,14 @@
       "citations": "Citēšanas stils",
       "annotation": "Anotācijas",
       "backups": "Dublējumi",
-      "sync": "Sinhronizācija",
+      "sync": "Mapes sinhronizācija",
+      "deviceSync": "Ierīču sinhronizācija",
       "export": "Eksports / imports",
       "data": "Jūsu dati",
-      "account": "Konts",
+      "profile": "Profils",
       "about": "Par",
-      "language": "Valoda"
+      "language": "Valoda",
+      "cloudSync": "Mākoņa sinhronizācija"
     },
     "language": {
       "title": "Valoda",
@@ -112,8 +129,8 @@
       "off": "Izslēgts",
       "inherit": "Noklusētais ({{state}})",
       "inheritTooltip": "Mantots no universālajiem iestatījumiem",
-      "stateOn": "ieslēgts",
-      "stateOff": "izslēgts"
+      "stateOn": "Ieslēgts",
+      "stateOff": "Izslēgts"
     },
     "accessibility": {
       "title": "Pieejamība",
@@ -188,11 +205,11 @@
       "themeHint": "Trīs kurētās paletes. Tās regulē visu — bloku krāsas, matiņus, pat graudainību.",
       "themes": {
         "linen": "Lins",
-        "linenSub": "noklusētais",
+        "linenSub": "Noklusētais",
         "studio": "Studija",
-        "studioSub": "neitrāls",
+        "studioSub": "Neitrāls",
         "midnight": "Pusnakts",
-        "midnightSub": "tumšs"
+        "midnightSub": "Tumšs"
       },
       "accentLabel": "Akcents",
       "accentHint": "Izmantots virzīšanai, fokusam, aktīvai rediģēšanas gredzena krāsai.",
@@ -229,8 +246,8 @@
         "quote": "Citāts",
         "loose": "Vaļīga nīte"
       },
-      "rename": "pārsaukt",
-      "tune": "pielāgot"
+      "rename": "Pārsaukt",
+      "tune": "Pielāgot"
     },
     "citations": {
       "title": "Citēšanas stils",
@@ -279,11 +296,16 @@
       "importSpaceLabel": "Importēt telpu",
       "importSpaceHint": "Ievest telpu šajā pārlūkprogrammā no Writer arhīva (.zip) — momentuzņēmuma lejupielāde vai mapes sinhronizācijas eksports no citas ierīces.",
       "importChooseFile": "Izvēlēties arhīvu…",
-      "importing": "importē…",
+      "importing": "Importē…",
       "importFailed": "Imports neizdevās: {{message}}",
       "comingSoonLabel": "Vairāk formātu",
       "comingSoonHint": "Lielapjoma eksports un imports no Markdown mapēm vai Obsidian vault.",
-      "comingSoonTooltip": "Plānots — vēl nav pieejams."
+      "comingSoonTooltip": "Plānots — vēl nav pieejams.",
+      "storageLabel": "Krātuves aizsardzība",
+      "storageHint": "Vai pārlūks ir piekritis sargāt šīs lietotnes datus no automātiskas tīrīšanas. Tas tiek lūgts automātiski; ja lietotne ir instalēta, pārlūki piekrīt daudz biežāk.",
+      "storagePersistent": "Aizsargāts",
+      "storageBestEffort": "Bez garantijas",
+      "storageUnsupported": "Šajā pārlūkā netiek atbalstīts"
     },
     "data": {
       "title": "Jūsu dati",
@@ -300,11 +322,10 @@
     "about": {
       "title": "Par",
       "subtitle": "Versijas informācija un saites.",
-      "comingSoonBody": "Skatiet /about lapu stāstam; šī cilne saturēs versijas informāciju, licenci un izmaiņu žurnālu.",
       "versionLabel": "Versija",
       "versionValue": "{{version}}",
-      "buildLabel": "Versija",
-      "buildValue": "vietējā",
+      "commitLabel": "Commit",
+      "builtLabel": "Izveidots",
       "licenseLabel": "Licence",
       "licenseValue": "PolyForm Noncommercial 1.0.0",
       "linksLabel": "Saites",
@@ -314,19 +335,9 @@
         "feedback": "Nosūtīt atsauksmi"
       }
     },
-    "account": {
-      "title": "Konts",
-      "subtitle": "Pieteikšanās, sinhronizācija starp ierīcēm un koplietotās darbvietas.",
-      "comingSoonBody": "Mākoņa sinhronizācija šodien nav pieejama — Lotem darbojas tikai lokāli. Konts, pieteikšanās un koplietotās darbvietas parādīsies, kad tiks ieviesta sinhronizācija.",
-      "signedOutLabel": "Pieteikties",
-      "signedOutHint": "Mākoņa sinhronizācija vēl nav pieejama. Tas šeit ir, lai parādītu dizainu.",
-      "signInButton": "Pieteikties ar e-pastu",
-      "syncLabel": "Sinhronizēt šo ierīci",
-      "syncHint": "Pēc pieteikšanās jūsu telpas tiks replicētas citās ierīcēs."
-    },
     "typography": {
       "title": "Tipogrāfija",
-      "subtitle": "Noklusētie visās pasaulēs. Atsevišķas pasaules var ignorēt.",
+      "subtitle": "Redaktora teksta noklusējumi visiem dokumentiem. Atsevišķi dokumenti var tos aizstāt dokumenta inspektorā.",
       "comingSoonBody": "Izvēlieties prozas fontu, UI fontu, noklusēto lasīšanas izmēru, rindas augstumu un mēru jaunām pasaulēm.",
       "proseFontLabel": "Prozas fonts",
       "uiFontLabel": "UI fonts",
@@ -335,7 +346,32 @@
       "lineHeightLabel": "Rindas augstums",
       "measureLabel": "Mērs",
       "measureHint": "Maksimālais rindas platums.",
-      "measureValue": "64 ch · ~620 px"
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Redaktora fonts",
+      "editorFontHint": "Redaktora teksta fonts. Virsraksti un pārējā saskarne nemainās.",
+      "editorFontOptions": {
+        "serif": "Ar serifiem",
+        "sans": "Bez serifiem",
+        "mono": "Vienplatuma"
+      },
+      "editorSizeLabel": "Teksta izmērs redaktorā",
+      "editorSizeHint": "Redaktora teksta izmērs. Attiecas tikai uz redaktoru.",
+      "editorSizeOptions": {
+        "sm": "Mazs",
+        "base": "Noklusētais",
+        "lg": "Liels",
+        "xl": "Ļoti liels"
+      },
+      "previewLabel": "Priekšskatījums",
+      "previewBody": "Glāžšķūņa rūķīši dzērumā čiepj Baha koncertflīģeļu vākus. Četri psihi faķīri vēlu vakarā zāģēja guļbūvei durvis.",
+      "perDocLabel": "Redaktora tipogrāfija",
+      "perDocHint": "Aizstāt universālo noklusējumu šim dokumentam.",
+      "perDocFontLabel": "Fonts",
+      "perDocSizeLabel": "Teksta izmērs",
+      "perDocUseDefault": "Izmantot noklusējumu",
+      "perDocInheritedSuffix": "(noklusējums)",
+      "followA11yLabel": "Ievērot Pieejamības teksta izmēru",
+      "followA11yHint": "Kad ieslēgts, redaktora teksts mainās arī atbilstoši teksta izmēram cilnē “Pieejamība”. Izslēdziet, lai redaktora teksta izmērs no tā nebūtu atkarīgs."
     },
     "shortcuts": {
       "title": "Īsinājumtaustiņi",
@@ -353,8 +389,8 @@
         "bold": "Treknraksts",
         "italic": "Slīpraksts",
         "underline": "Pasvītrots",
-        "heading1": "1. virsraksts",
-        "heading2": "2. virsraksts",
+        "heading1": "1. Virsraksts",
+        "heading2": "2. Virsraksts",
         "write": "Rakstīšanas režīms",
         "read": "Lasīšanas režīms",
         "split": "Dalītais režīms"
@@ -382,7 +418,7 @@
       "latestValue": "pirms 12 min · 1 190 vārdi"
     },
     "sync": {
-      "title": "Sinhronizācija",
+      "title": "Lokālā sinhronizācija",
       "subtitle": "Nosūtiet telpas uz izvēlētu mapi. Norādiet uz Google Drive, Dropbox vai iCloud mapi, lai sinhronizētu starp ierīcēm.",
       "unsupportedTitle": "Nav pieejams šajā pārlūkprogrammā",
       "unsupportedBody": "Mapes sinhronizācijai nepieciešama File System Access API, kas pieejama Chrome, Edge un citos Chromium pārlūkprogrammās darbvirsmā. Pārslēdzieties uz atbalstītu pārlūkprogrammu, lai to izmantotu.",
@@ -410,8 +446,8 @@
       "neverSynced": "Nekad nav sinhronizēts",
       "justNow": "tikko",
       "resultsTitle": "Pēdējā izpilde",
-      "spaceOk": "sinhronizēts",
-      "spaceFailed": "neizdevās",
+      "spaceOk": "Sinhronizēts",
+      "spaceFailed": "Neizdevās",
       "historyTitle": "Nesenās sinhronizācijas",
       "historyEmpty": "Sinhronizāciju vēl nav.",
       "columns": {
@@ -422,12 +458,12 @@
         "status": "Statuss"
       },
       "kind": {
-        "auto": "automātisks",
-        "manual": "manuāls"
+        "auto": "Automātisks",
+        "manual": "Manuāls"
       },
       "status": {
-        "ok": "labi",
-        "error": "kļūda"
+        "ok": "Labi",
+        "error": "Kļūda"
       }
     },
     "space": {
@@ -467,8 +503,8 @@
           "quote": "Citāts",
           "loose": "Vaļīga nīte"
         },
-        "rename": "pārsaukt",
-        "tune": "pielāgot"
+        "rename": "Pārsaukt",
+        "tune": "Pielāgot"
       },
       "export": {
         "title": "Eksports",
@@ -483,7 +519,7 @@
           "latex": "LaTeX"
         },
         "lastLabel": "Pēdējais eksports",
-        "lastValue": "nekad"
+        "lastValue": "Nekad"
       },
       "general": {
         "title": "Vispārīgi",
@@ -506,7 +542,7 @@
         "linkLabel": "Koplietojamā saite",
         "linkHint": "Noklusēti tikai lasīšanai. Rediģēšanas privilēģijas seko Dalībniekiem.",
         "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
-        "copy": "kopēt"
+        "copy": "Kopēt"
       },
       "template": {
         "title": "Veidne",
@@ -526,24 +562,24 @@
         "inviteLabel": "Uzaicināt pa e-pastu",
         "inviteHint": "Nosūtīsim tiem saiti, lai pievienotos šai telpai.",
         "invitePlaceholder": "vards@piemers.lv",
-        "inviteButton": "sūtīt uzaicinājumu",
+        "inviteButton": "Sūtīt uzaicinājumu",
         "membersLabel": "Dalībnieki",
         "roles": {
-          "owner": "īpašnieks",
-          "editor": "redaktors",
-          "viewer": "skatītājs"
+          "owner": "Īpašnieks",
+          "editor": "Redaktors",
+          "viewer": "Skatītājs"
         },
-        "you": "jūs"
+        "you": "Jūs"
       },
       "backups": {
         "title": "Dublējumi",
-        "subtitle": "Momentuzņēmt šo telpu kā .zip, ko varat lejupielādēt, saglabāt un atjaunot.",
+        "subtitle": "Izveidojiet šīs telpas momentuzņēmumu .zip failā, ko varat lejupielādēt, paturēt un no tā atjaunot.",
         "retentionHint": "Tiek saglabāti {{count}} jaunākie momentuzņēmumi — vecākie tiek automātiski noņemti.",
-        "snapshotNow": "momentuzņēmt tagad",
-        "snapshotting": "veic momentuzņēmumu…",
+        "snapshotNow": "Momentuzņēmt tagad",
+        "snapshotting": "Veic momentuzņēmumu…",
         "snapshotFailed": "Momentuzņēmums neizdevās: {{message}}",
         "historyTitle": "Vēsture",
-        "empty": "Momentuzņēmumu vēl nav — izveidojiet vienu ar “momentuzņēmt tagad”.",
+        "empty": "Momentuzņēmumu vēl nav — izveidojiet vienu ar „momentuzņēmt tagad”.",
         "columns": {
           "when": "Kad",
           "kind": "Veids",
@@ -551,22 +587,22 @@
           "actions": ""
         },
         "kind": {
-          "manual": "manuāls",
-          "auto": "automātisks",
-          "snapshot": "momentuzņēmums"
+          "manual": "Manuāls",
+          "auto": "Automātisks",
+          "snapshot": "Momentuzņēmums"
         },
-        "download": "↓ lejupielādēt",
-        "delete": "dzēst",
+        "download": "↓ Lejupielādēt",
+        "delete": "Dzēst",
         "deleteConfirm": "Dzēst šo momentuzņēmumu? To nevar atsaukt.",
         "deleted": "Momentuzņēmums izdzēsts.",
-        "justNow": "tikko",
-        "restore": "atjaunot",
+        "justNow": "Tikko",
+        "restore": "Atjaunot",
         "restoreUnavailable": "Šis momentuzņēmums ir vecāks par atjaunošanas atbalstu — to var tikai lejupielādēt.",
         "restoreDialogTitle": "Atjaunot šo momentuzņēmumu?",
         "restoreDialogBody": "Šīs telpas pašreizējais saturs tiks aizstāts ar momentuzņēmumu. Vispirms tiek saglabāts pašreizējā stāvokļa momentuzņēmums, lai jūs varētu atsaukt šo atjaunošanu.",
         "restoreConfirm": "Atjaunot",
         "restoreCancel": "Atcelt",
-        "restoring": "atjauno…",
+        "restoring": "Atjauno…",
         "restored": "Momentuzņēmums atjaunots.",
         "restoreFailed": "Atjaunošana neizdevās: {{message}}",
         "fileRestoreTitle": "Atjaunojat no lejupielādēta .zip?",
@@ -575,7 +611,7 @@
       "sync": {
         "title": "Sinhronizācija",
         "subtitle": "Nosūtiet šo telpu uz pievienoto mapi, manuāli vai pēc grafika. Sinhronizācija ir atdalīta no dublējumiem.",
-        "folderHint": "Pievienojiet mapi Universālajos iestatījumos → Sinhronizācija. Tā pati mape tiek izmantota katrai telpai.",
+        "folderHint": "Pievienojiet mapi sadaļā Universālie Iestatījumi → Lokālā sinhronizācija. Visām telpām tiek izmantota viena un tā pati mape.",
         "intervalHint": "Cik bieži šī telpa tiek sinhronizēta automātiski. Izvēlieties Noklusēto, lai sekotu universālajam automātiskās sinhronizācijas iestatījumam.",
         "syncNow": "Sinhronizēt šo telpu"
       },
@@ -591,6 +627,284 @@
         "cancel": "Atcelt",
         "confirm": "Dzēst telpu"
       }
+    },
+    "pairing": {
+      "title": "Savienot pārī citu ierīci",
+      "subtitle": "Viena ierīce rāda kodu, otra to noskenē. Sāciet jebkurā.",
+      "qrLabel": {
+        "offer": "Šīs ierīces savienošanas kods",
+        "answer": "Šīs ierīces atbildes kods"
+      },
+      "payloadLabel": "Vai kopējiet šo tekstu uz otru ierīci",
+      "tooLarge": "Savienošanas kods ir pārāk liels, lai to parādītu. Atceliet un mēģiniet vēlreiz.",
+      "symbolPosition": "{{index}}. simbols no {{total}}",
+      "previousSymbol": "Iepriekšējais",
+      "nextSymbol": "Tālāk",
+      "creating": "Tiek sagatavots šīs ierīces kods…",
+      "failed": "Šī ierīce nevarēja sagatavot savienošanas kodu. Aizveriet un mēģiniet vēlreiz.",
+      "expired": "Koda derīgums ir beidzies. Aizveriet abās ierīcēs un sāciet no jauna — jauns kods aizņem tikai mirkli.",
+      "keyConfirmationFailed": "Savienošana apstājās, jo ierīces nevarēja apstiprināt vienu un to pašu šifrēšanas atslēgu. Katra ierīce saglabāja savus tekstus. Pārbaudiet savienojumu un mēģiniet vēlreiz. Pirms maināt šifrēšanas iestatījumus, izveidojiet abu ierīču dublējumus.",
+      "keyMismatch": "Šī ierīce nevarēja pārbaudīt otru: tā jau bija savienota pārī, bet uzrādīja citu identitāti. Nesavienojiet to vēlreiz — noņemiet to no ierīču saraksta, un, ja to negaidījāt, uzmanieties, kādā tīklā esat.",
+      "openLabel": "Savienot pārī citu ierīci",
+      "openHint": "Parādiet kodu, ko otra ierīce var noskenēt, lai abas sinhronizētos tieši.",
+      "retention": {
+        "label": "Glabāt sinhronizācijas vēsturi",
+        "hint": "Ierīces, kas prombūtnē ilgāk, tiek atjaunotas no pašreizējā satura, nevis atkārtojot vēsturi.",
+        "days": "{{count}} dienas",
+        "oneYear": "1 gadu"
+      },
+      "scan": {
+        "title": "Nolasīt kodu no otras ierīces",
+        "cameraLabel": "Pavērsiet kameru pret kodu",
+        "cameraStartLabel": "Izmantot kameru",
+        "cameraStopLabel": "Apturēt kameru",
+        "cameraScanningLabel": "Meklē kodu…",
+        "cameraDeniedLabel": "Piekļuve kamerai tika noraidīta. Joprojām varat augšupielādēt fotoattēlu vai ielīmēt kodu zemāk.",
+        "cameraUnavailableLabel": "Šajā ierīcē nav pieejama kamera. Joprojām varat augšupielādēt fotoattēlu vai ielīmēt kodu zemāk.",
+        "fileLabel": "Augšupielādēt koda fotoattēlu",
+        "pasteLabel": "Vai ielīmējiet koda tekstu",
+        "submitLabel": "Izmantot šo kodu",
+        "unreadableLabel": "No šī attēla neizdevās nolasīt savienošanas kodu.",
+        "unrecognised": "Tas neizskatās pēc otras ierīces savienošanas koda.",
+        "wrongSession": "Šis kods pieder citam savienošanas mēģinājumam. Lai to izmantotu, sāciet no jauna.",
+        "progress_one": "Nolasīti {{received}} no {{total}} simboliem. Vēl jānoskenē simbols {{missing}}.",
+        "progress_other": "Nolasīti {{received}} no {{total}} simboliem. Vēl jānoskenē simboli {{missing}}.",
+        "progress_zero": "Nolasīti {{received}} no {{total}} simboliem. Vēl jānoskenē simboli {{missing}}.",
+        "complete": "Visi simboli nolasīti."
+      },
+      "authenticating": "Pārbauda otras ierīces kodu…",
+      "confirm": {
+        "title": "Pārbaudiet, vai kodi sakrīt",
+        "body": "Abām ierīcēm jārāda vienādi seši cipari. Turpiniet tikai tad, ja tā ir.",
+        "codeLabel": "Verifikācijas kods",
+        "action": "Kodi sakrīt",
+        "mismatch": "Ja tie atšķiras, aizveriet un sāciet no jauna."
+      },
+      "complete": {
+        "title": "Ierīces savienotas pārī",
+        "body": "Šī ierīce un otra ierīce tagad uzticas viena otrai."
+      },
+      "startStep": {
+        "body": "Viena ierīce rāda kodu, un otra to noskenē. Izvēlieties, ko šī ierīce dara vispirms.",
+        "showAction": "Rādīt kodu un sākt savienošanu",
+        "scanAction": "Noskenēt kodu otrā ierīcē"
+      },
+      "offerStep": {
+        "body": "Otrā ierīcē atveriet “Savienot pārī citu ierīci” un noskenējiet šo kodu.",
+        "scanAction": "Kods noskenēts — skenēt atbildi",
+        "showAction": "Vēlreiz rādīt manu kodu",
+        "ownCode": "Tas ir šīs ierīces kods. Noskenējiet to, kas redzams otrā ierīcē."
+      },
+      "replyStep": {
+        "body": "Gandrīz gatavs. Noskenējiet šo atbildi ar ierīci, kurā sākāt.",
+        "revealAction": "Rādīt kodu otrai ierīcei",
+        "done": "Kods noskenēts",
+        "showAction": "Vēlreiz rādīt kodu"
+      }
+    },
+    "devices": {
+      "title": "Ierīču sinhronizācija",
+      "subtitle": "Glabājiet vienādus tekstus visās savās ierīcēs. Ierīces savienojas tieši savā starpā — nekas neiet caur serveri.",
+      "list": {
+        "empty": "Citu ierīču vēl nav. Savienojiet vienu, lai abās būtu vienādi teksti.",
+        "thisDevice": "Šī ierīce",
+        "removed": "Noņemta",
+        "added": "Savienota {{date}}",
+        "lastConnected": "Pēdējoreiz pievienota {{when}}",
+        "neverConnected": "Nav pievienota kopš savienošanas",
+        "remove": "Noņemt",
+        "linkConnected": "Pievienota",
+        "linkConnecting": "Savienojas",
+        "linkDropped": "Atvienota",
+        "linkIdle": "Nav pievienota",
+        "reconnect": "Atkārtoti pievienoties",
+        "reconnectLabel": "Atkārtoti pievienot {{name}}",
+        "reconnectUnnamed": "Atkārtoti pievienot šo ierīci",
+        "removalLimitation": "Noņemta ierīce uzreiz tiek atvienota un vairs nevar pievienoties, bet tajā jau esošos tekstus izdzēst nevar. Pieņemiet, ka pazudušā ierīcē joprojām ir viss, kas tajā bija. Noņemšana nav galīga: savienojot ierīci no jauna — un abās pusēs atkal apstiprinot ciparus — sinhronizācija atjaunojas."
+      }
+    },
+    "profile": {
+      "title": "Profils",
+      "subtitle": "Kā jūs redz citi, kad sadarbojaties. Glabājas tikai šajā ierīcē.",
+      "nameLabel": "Parādāmais vārds",
+      "nameHint": "Redzams blakus kursoram, kad sadarbojaties. Nav obligāts.",
+      "namePlaceholder": "Anonīms",
+      "hueLabel": "Klātbūtnes krāsa",
+      "hueHint": "Krāsa, kas citiem rāda jūsu kursoru un atlasi.",
+      "hues": {
+        "presence-1": "Terakota",
+        "presence-2": "Šīfera zila",
+        "presence-3": "Sūnas",
+        "presence-4": "Plūme",
+        "presence-5": "Okers"
+      },
+      "privacyNotice": "Jūsu profils nekad neatstāj šo ierīci. Tas apzīmē jūsu tekstus un kursoru, kad strādājat vairākās cilnēs."
+    },
+    "cloud": {
+      "title": "Mākoņa sinhronizācija (beta)",
+      "subtitle": "Sinhronizējiet šo telpu savās ierīcēs. Teksti tiek šifrēti šajā ierīcē pirms augšupielādes — mēs tos nekad nevaram izlasīt.",
+      "signIn": "Pierakstīties",
+      "signOut": "Izrakstīties",
+      "signInHint": "Vispirms iestatiet paroles frāzi — sinhronizācija nesāksies, kamēr jūsu tekstus nevar šifrēt.",
+      "signInBlocked": "Šajā ierīcē ir nešifrēti teksti. Vispirms iestatiet paroles frāzi, lai tie tiktu šifrēti pirms sinhronizācijas.",
+      "signInFailed": "Neizdevās pierakstīties. Mēģiniet vēlreiz.",
+      "ack": {
+        "title": "Pirms pierakstāties",
+        "description": "Mākoņa sinhronizācija šeit tikai parāda, kā darbojas sinhronizācija.",
+        "noServer": "Šai lietotnei nav sava servera — tā darbojas lokāli jūsu ierīcē, un tur ir jūsu teksti. Sinhronizācija tiek piedāvāta izmēģināšanai, izmantojot Dexie Cloud.",
+        "evaluation": "Pierakstoties automātiski tiek izveidots izmēģinājuma konts, ja jums tāda vēl nav. Izmēģinājuma konti ir derīgi tikai 3 dienas — pēc tam konts un sinhronizētie dati var pazust.",
+        "confirmLabel": "Es saprotu, ka šis ir pagaidu izmēģinājuma konts un sinhronizētie dati pēc 3 dienām var pazust",
+        "backupLabel": "Man ir ieslēgta lokālā ierīču sinhronizācija un/vai dublēšana (nav obligāti)",
+        "continue": "Turpināt",
+        "cancel": "Atcelt"
+      },
+      "keyless": {
+        "checkingTitle": "Tiek iegūts jūsu konts…",
+        "checkingBody": "Tiek pārbaudīts, vai jūsu kontam jau ir šifrēšanas atslēga. Tas aizņems tikai mirkli.",
+        "fetchFailedTitle": "Neizdevās iegūt jūsu kontu",
+        "fetchFailedBody": "Neizdevās sasniegt sinhronizācijas pakalpojumu, lai pārbaudītu kontu. Jūsu teksti šajā ierīcē ir drošībā.",
+        "fetchRetry": "Mēģināt vēlreiz",
+        "offlineTitle": "Jūs esat bezsaistē",
+        "offlineBody": "Mēs pabeigsim konta iegūšanu, tiklīdz būsiet atkal tiešsaistē.",
+        "lockedTitle": "Jūsu teksti šajā ierīcē ir bloķēti",
+        "lockedBody": "Šim kontam jau ir šifrēšanas atslēga. Ievadiet citā ierīcē izveidoto paroles frāzi, lai to atbloķētu šeit.",
+        "lockedAction": "Atbloķēt tagad",
+        "noKeyTitle": "Šim kontam vēl nav šifrēšanas atslēgas",
+        "noKeyBody": "Iestatiet paroles frāzi, lai šifrētu tekstus pirms sinhronizācijas. Ar to atbloķēsiet arī citas ierīces.",
+        "noKeyAction": "Iestatīt šifrēšanu"
+      },
+      "forgetDevice": "Aizmirst šifrēšanu šajā ierīcē",
+      "forgetDeviceHint": "Noņem atslēgu no šī pārlūka. Sinhronizētie dati un citas ierīces nemainās.",
+      "setUp": "Iestatīt šifrēšanu",
+      "unlock": "Atbloķēt šajā ierīcē",
+      "email": {
+        "label": "E-pasts",
+        "placeholder": "jus@example.com",
+        "submit": "Turpināt",
+        "cancel": "Atcelt"
+      },
+      "otp": {
+        "label": "Vienreizējs kods",
+        "submit": "Apstiprināt",
+        "cancel": "Atcelt"
+      },
+      "passphrase": {
+        "title": "Izveidojiet paroles frāzi",
+        "description": "Paroles frāze šifrē jūsu tekstus pirms augšupielādes. Izvēlieties ko garu, ko atcerēsieties — vismaz 12 rakstzīmes.",
+        "label": "Paroles frāze",
+        "confirmLabel": "Apstiprināt paroles frāzi",
+        "placeholder": "Vismaz 12 rakstzīmes",
+        "tooShort": "Izmantojiet vismaz 12 rakstzīmes.",
+        "mismatch": "Paroles frāzes nesakrīt.",
+        "strength": "Stiprums",
+        "hintWeak": "Vāja",
+        "hintFair": "Vidēja",
+        "hintStrong": "Stipra",
+        "submit": "Izveidot",
+        "cancel": "Atcelt"
+      },
+      "unlockDialog": {
+        "title": "Atbloķēt šo ierīci",
+        "description": "Ievadiet paroles frāzi, lai atšifrētu tekstus šajā ierīcē.",
+        "label": "Paroles frāze",
+        "submit": "Atbloķēt",
+        "cancel": "Atcelt",
+        "wrong": "Paroles frāze neder. Mēģiniet vēlreiz vai izmantojiet atkopšanas kodu.",
+        "useRecovery": "Izmantot atkopšanas kodu",
+        "recoveryLabel": "Atkopšanas kods",
+        "recoverySubmit": "Atkopt",
+        "recoveryWrong": "Atkopšanas kods neder šim kontam.",
+        "noEscrow": "Šajā ierīcē vēl nav atslēgas, ko atbloķēt. Vispirms pierakstieties — šifrētā atslēga atnāk kopā ar konta datiem.",
+        "failed": "Atbloķējot radās kļūda. Mēģiniet vēlreiz."
+      },
+      "recovery": {
+        "title": "Saglabājiet atkopšanas kodu",
+        "description": "Tas ir vienīgais ceļš atpakaļ pie šifrētajiem tekstiem, ja visas ierīces aizmirst paroles frāzi. Glabājiet to drošā vietā — vēlreiz to parādīt nevarēsim.",
+        "passphraseNote": "Atcerēties paroles frāzi šajā ierīcē ir ērti, un tas sargā kopiju mūsu serveros — bet nepalīdzēs, ja ierīce pazudīs vai tiks nozagta.",
+        "codeNote": "Atkopšanas kods ir vienīgais ceļš atpakaļ, ja visas ierīces aizmirst paroles frāzi. Ja pazaudēsiet gan frāzi, gan šo kodu, tekstus atgūt nevarēs.",
+        "confirmStored": "Mans atkopšanas kods glabājas drošā vietā",
+        "done": "Pabeigts"
+      },
+      "status": {
+        "label": "Sinhronizācija",
+        "initial": "Tiek palaists",
+        "notInSync": "Gaida sinhronizāciju",
+        "pushing": "Augšupielādē izmaiņas",
+        "pulling": "Lejupielādē izmaiņas",
+        "inSync": "Atjaunināts",
+        "offline": "Bezsaistē",
+        "error": "Sinhronizācijas problēma"
+      },
+      "reconcile": {
+        "failedTitle": "Neizdevās pabeigt sinhronizāciju",
+        "failedBody": "Dažas izmaiņas no citām ierīcēm vēl nav lietotas. Jūsu teksti ir drošībā — nekas nav pazudis.",
+        "retry": "Mēģināt vēlreiz"
+      },
+      "disclosure": {
+        "title": "Ko serveris redz un ko ne",
+        "hiddenTitle": "Ko tas nekad neredz",
+        "visibleTitle": "Ko tas redz",
+        "encrypted": "Jūsu tekstus. Dokumentu un piezīmju saturs, nosaukumi, anotācijas un citātu dati tiek šifrēti šajā ierīcē pirms augšupielādes, tāpēc serveris glabā tikai šifrētu tekstu.",
+        "ids": "Ierakstu identifikatorus un to saistību",
+        "timestamps": "Kad ieraksti izveidoti un mainīti",
+        "kinds": "Piezīmju veidus, citātu atslēgas un gadus",
+        "email": "E-pasta adresi, ar kuru pierakstāties",
+        "network": "Sinhronizācijas laikus un jūsu IP adresi"
+      },
+      "conflict": {
+        "bannerTitle": "Šīs piezīmes tika bloķētas citā ierīcē",
+        "bannerBody": "Ievadiet tur izveidoto paroles frāzi, lai tās atbloķētu.",
+        "bannerAction": "Atbloķēt tagad",
+        "unlockTitle": "Atbloķējiet savas piezīmes",
+        "unlockDescription": "Ievadiet otrā ierīcē izveidoto paroles frāzi. Turpmāk izmantosiet to.",
+        "unlockLabel": "Paroles frāze",
+        "unlockSubmit": "Atbloķēt",
+        "unlockWrong": "Paroles frāze neder. Mēģiniet vēlreiz.",
+        "noPassphrase": "Man nav šīs paroles frāzes",
+        "eraseTitle": "Dzēst konta kopiju?",
+        "eraseBody": "Kad šī ierīce sinhronizēsies, Writer izdzēsīs konta šifrētās piezīmes un pielikumus. Teksti, ko varat atvērt šajā ierīcē, paliks.",
+        "eraseWarningTitle": "To nevar atsaukt",
+        "eraseWarningBody": "Izdzēsto kopiju no konta atgūt nevar. Citās ierīcēs vēl var būt lokālas kopijas un dublējumi.",
+        "eraseFailed": "Writer nevarēja izdzēst konta kopiju. Pārbaudiet, vai esat pierakstījies pareizajā kontā, un mēģiniet vēlreiz vai atgriezieties un atbloķējiet piezīmes.",
+        "eraseWord": "DZĒST",
+        "eraseConfirmLabel": "Ierakstiet {{word}}, lai apstiprinātu",
+        "eraseConfirm": "Dzēst konta kopiju",
+        "eraseBack": "Atpakaļ"
+      },
+      "deviceLimit": {
+        "title": "Šim kontam jau ir četras ierīces",
+        "body": "Mākoņa sinhronizācija ir beta versijā un pagaidām atbalsta četras ierīces. Atbrīvojiet vairs neizmantotas ierīces vietu vai izrakstieties kādā no tām un mēģiniet šeit vēlreiz.",
+        "betaNotice": "Mākoņa sinhronizācija ir beta versijā: pagaidām četras ierīces kontam, vēlāk būs vairāk. Glabājiet svarīgu tekstu lokālus dublējumus vismaz vienā ierīcē."
+      },
+      "devices": {
+        "title": "Jūsu ierīces",
+        "count": "Izmantotās ierīces: {{used}} no {{limit}}",
+        "thisDevice": "Šī ierīce",
+        "deviceLabel": "{{number}}. ierīce",
+        "thisDeviceBadge": "Šī ierīce",
+        "inactiveBadge": "Neaktīva",
+        "joined": "Pievienojās {{date}}",
+        "lastSeen": "Pēdējoreiz redzēta {{when}}",
+        "empty": "Ierīču vēl nav. Šī parādīsies sarakstā, kad jūsu teksti būs šifrēti.",
+        "signOut": "Izrakstīties",
+        "signOutAria": "Izrakstīties šajā ierīcē",
+        "revoke": "Atbrīvot vietu",
+        "revokeAria": "Atbrīvot ierīces {{name}} vietu",
+        "revokeTitle": "Atbrīvot šīs ierīces vietu?",
+        "revokeBody": "Vieta uzreiz ir brīva, tāpēc to var ieņemt cita ierīce. Ierīcei tiek lūgts izrakstīties, bet līdz tam tā turpina sinhronizēties.",
+        "revokeConfirm": "Atbrīvot vietu",
+        "revokeCancel": "Atcelt"
+      },
+      "revoked": {
+        "title": "Šīs ierīces vieta jūsu kontā tika atbrīvota",
+        "body": "Tā vairs neaizņem vietu. Izrakstieties, lai pabeigtu — jūsu teksti paliek šajā ierīcē."
+      },
+      "backupNudge": {
+        "title": "Šīs piezīmes ir tikai šajā ierīcē",
+        "body": "Pierakstieties, lai tās dublētu. Līdz tam, notīrot pārlūku, tās pazudīs."
+      },
+      "tabTitle": "Mākoņa sinhronizācija",
+      "tabSubtitle": "Pierakstieties, lai sinhronizētu tekstus starp ierīcēm mākonī, šifrētus tā, lai serveris tos nevarētu izlasīt."
     }
   },
   "notFound": {
@@ -605,19 +919,30 @@
     "headingAccent": "jūs sākat?",
     "chooseLegend": "Izvēlieties veidni",
     "stage": {
-      "pre-alpha": "eksperimentāls",
-      "alpha": "agrīns",
-      "beta": "beta"
+      "pre-alpha": "Eksperimentāls",
+      "alpha": "Agrīns",
+      "beta": "Beta"
     },
     "nameLabel": "Nosaukums",
     "tagLabel": "Birka",
-    "syncLabel": "mākoņa sinhronizācija —",
-    "syncValue": "izslēgts, vietējais",
+    "syncLabel": "Mākoņa sinhronizācija —",
+    "syncValue": "Izslēgts, vietējais",
     "syncTooltip": "Mākoņa sinhronizācija nav pieejama — šī lietotne pagaidām darbojas tikai lokāli.",
-    "creating": "izveido…",
-    "submitLabel": "ieiet {{name}}",
-    "newSpace": "jauna telpa",
-    "back": "atpakaļ"
+    "creating": "Izveido…",
+    "submitLabel": "Ieiet {{name}}",
+    "newSpace": "Jauna telpa",
+    "back": "Atpakaļ",
+    "lock": {
+      "mismatchTitle": "Jūsu konta šifrēšanas atslēga ir mainījusies",
+      "mismatchBody": "Šai ierīcei ir cita atslēga, tāpēc telpu izveide ir apturēta. Atrisiniet atslēgu konfliktu konta iestatījumos.",
+      "keylessTitle": "Jūsu teksti šajā ierīcē ir bloķēti",
+      "keylessBody": "Esat pierakstījies bez šifrēšanas atslēgas, tāpēc telpu izveide ir apturēta. Atbloķējiet vai iestatiet šifrēšanu konta iestatījumos.",
+      "lockedTitle": "Jūsu teksti ir bloķēti",
+      "lockedBody": "Telpu neizdevās izveidot, jo šifrēšana šajā ierīcē ir bloķēta. Atrisiniet to konta iestatījumos un mēģiniet vēlreiz.",
+      "failedTitle": "Radās kļūda",
+      "failedBody": "Telpu neizdevās izveidot. Mēģiniet vēlreiz.",
+      "action": "Atvērt mākoņa sinhronizācijas iestatījumus"
+    }
   },
   "dump": {
     "headerCount": "Brain space · {{count}} nešķirots",
@@ -626,34 +951,68 @@
     "mobileNote": "Audeklam nepieciešama pele vai skārienpanelis.",
     "openInWrite": "Atvērt rakstīšanā →"
   },
+  "notebook": {
+    "choosePhotos": "Izvēlēties fotoattēlus",
+    "takePhoto": "Uzņemt fotoattēlu",
+    "emptyTitle": "Lapu vēl nav",
+    "emptyBody": "Pievienojiet fotoattēlu vai izvēlieties vairākus attēlus, lai sāktu šo piezīmju grāmatu.",
+    "processing": "Tiek sagatavotas piezīmju grāmatas lapas…",
+    "importError": "Neizdevās pievienot izvēlēto fotoattēlu",
+    "remainingPhotos_zero": "Šai piezīmju grāmatai varat pievienot vēl {{count}} fotoattēlu. Izvēlieties mazāk fotoattēlu, dzēsiet lapu vai izvēlieties citu piezīmju grāmatu.",
+    "remainingPhotos_one": "Šai piezīmju grāmatai varat pievienot vēl {{count}} fotoattēlu. Izvēlieties mazāk fotoattēlu un mēģiniet vēlreiz.",
+    "remainingPhotos_other": "Šai piezīmju grāmatai varat pievienot vēl līdz {{count}} fotoattēliem. Izvēlieties mazāk fotoattēlu un mēģiniet vēlreiz.",
+    "pageUnavailable": "Šīs piezīmju grāmatas lapas attēls nav pieejams.",
+    "loading": "Tiek ielādēta piezīmju grāmata…",
+    "pageRail": "Piezīmju grāmatas lapas",
+    "pageLabel": "{{page}}. lapa",
+    "pagePosition": "{{current}}. lapa no {{total}}",
+    "previousPage": "Iepriekšējā lapa",
+    "nextPage": "Nākamā lapa",
+    "pageActions": "Lapas darbības",
+    "rotateClockwise": "Pagriezt pulksteņrādītāja virzienā",
+    "moveEarlier": "Pārvietot agrāk",
+    "moveLater": "Pārvietot vēlāk",
+    "deletePage": "Dzēst lapu",
+    "deletePageTitle": "Dzēst lapu?",
+    "deletePageDescription": "Lapa un tās saglabātie attēli tiks neatgriezeniski dzēsti.",
+    "cancel": "Atcelt",
+    "originalView": "Oriģināls",
+    "vectorView": "Vektors",
+    "vectorPage": "{{page}}. lapas vektors",
+    "vectorInvalid": "Saglabāto vektora lapu neizdevās pārbaudīt. Sākotnējais attēls joprojām ir pieejams.",
+    "pageActionError": "Neizdevās atjaunināt šo piezīmju grāmatas lapu"
+  },
   "brainSpace": {
     "canvas": {
-      "emptyTitle": "sāciet izgāzt",
-      "emptyHint": "izvēlieties kartes veidu zemāk",
-      "pendingHint": "shift-klikšķiniet citu piezīmi, lai savienotu · esc, lai atceltu"
+      "pdfFailed": "Neizdevās pievienot šo PDF BrainSpace. Pārbaudiet, vai fails ir šīs telpas bibliotēkā, un mēģiniet vēlreiz.",
+      "emptyTitle": "Sāciet izgāzt",
+      "emptyHint": "Izvēlieties kartes veidu zemāk",
+      "pendingHint": "Shift-klikšķiniet citu piezīmi, lai savienotu · esc, lai atceltu"
     },
     "note": {
       "deleteNote": "Dzēst piezīmi",
       "addPicture": "Pievienot attēlu",
-      "addPictureCta": "pievienot attēlu",
+      "addPictureCta": "Pievienot attēlu",
       "openLinkedDoc": "Atvērt saistīto dokumentu",
+      "openLinkedPdf": "Atvērt saistīto PDF",
+      "pdfUnavailable": "PDF nav pieejams",
       "fetchedContent": "Iegūtais saturs",
       "openDetailsLabel": "Atvērt detaļas",
       "openDetailsTitle": "Atvērt detaļu paneli",
-      "titlePlaceholder": "virsraksts",
-      "addTitleCta": "virsraksts",
-      "bodyEmpty": "(klikšķiniet, lai rakstītu)",
+      "titlePlaceholder": "Virsraksts",
+      "addTitleCta": "Virsraksts",
+      "bodyEmpty": "(Klikšķiniet, lai rakstītu)",
       "viewImage": "Skatīt {{name}}",
       "removeImage": "Noņemt {{name}}",
       "resize": "Mainīt piezīmes izmēru",
       "days": {
-        "sun": "svt",
-        "mon": "pir",
-        "tue": "otr",
-        "wed": "tre",
-        "thu": "cet",
-        "fri": "pkt",
-        "sat": "ses"
+        "sun": "Svt",
+        "mon": "Pir",
+        "tue": "Otr",
+        "wed": "Tre",
+        "thu": "Cet",
+        "fri": "Pkt",
+        "sat": "Ses"
       }
     },
     "drawer": {
@@ -666,7 +1025,7 @@
       "bodyPlaceholder": "Rakstiet kaut ko…",
       "picturesLabel": "Attēli",
       "addPicture": "Pievienot attēlu",
-      "pictureLimitHint": "sasniegts {{count}} ierobežojums — noņemiet vienu, lai pievienotu citu.",
+      "pictureLimitHint": "Sasniegts {{count}} ierobežojums — noņemiet vienu, lai pievienotu citu.",
       "linkedDocLabel": "Saistītais dokuments",
       "noLinkedDoc": "— Nav saistīta dok. —",
       "untitledDoc": "Bez virsraksta",
@@ -674,10 +1033,25 @@
       "incomingConnection": "Ienākošais savienojums",
       "outgoingConnection": "Izejošais savienojums",
       "connectionsHeading": "Savienojumi ({{count}})",
-      "connectionsEmpty": "shift-klikšķiniet citu piezīmi audeklā, lai savienotu.",
+      "connectionsEmpty": "Shift-klikšķiniet citu piezīmi audeklā, lai savienotu.",
       "untitledNote": "(bez virsraksta)",
       "removeConnection": "Noņemt savienojumu",
       "deleteNote": "Dzēst piezīmi"
+    },
+    "kinds": {
+      "note": "Doma",
+      "char": "Persona",
+      "place": "Vieta",
+      "lore": "Pasaules stāsts",
+      "question": "Jautājums",
+      "source": "Avots",
+      "claim": "Apgalvojums",
+      "figure": "Ilustrācija",
+      "todo": "Uzdevums",
+      "loose-end": "Neatrisināts jautājums",
+      "blank": "Tukšs",
+      "image": "Attēls",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -711,10 +1085,10 @@
     "title": "Citāti",
     "breadcrumb": "Avoti / ",
     "entries": "{{count}} ieraksti",
-    "searchPlaceholder": "autori, birkas, gads…",
-    "upload": "↑ augšupielādēt .bib / .ris",
-    "add": "pievienot",
-    "cancel": "atcelt",
+    "searchPlaceholder": "Autori, birkas, gads…",
+    "upload": "↑ Augšupielādēt .bib / .ris",
+    "add": "Pievienot",
+    "cancel": "Atcelt",
     "columns": {
       "tag": "Birka",
       "authors": "Autori",
@@ -728,13 +1102,13 @@
     "summary": "{{filtered}} rādīts · {{shown}} šajā lapā",
     "prevPage": "Iepriekšējā lapa",
     "nextPage": "Nākamā lapa",
-    "empty": "citātu vēl nav",
-    "noMatch": "neviena rinda neatbilst jūsu meklēšanai.",
-    "importHint": "importējiet .bib vai pievienojiet manuāli.",
+    "empty": "Citātu vēl nav",
+    "noMatch": "Neviena rinda neatbilst jūsu meklēšanai.",
+    "importHint": "Importējiet .bib vai pievienojiet manuāli.",
     "pasteHeader": "Ielīmēt BibTeX vai virsrakstu",
-    "addCitation": "pievienot citātu",
-    "manualCancel": "atcelt",
-    "adding": "pievieno…",
+    "addCitation": "Pievienot citātu",
+    "manualCancel": "Atcelt",
+    "adding": "Pievieno…",
     "parsing": "Parsē {{name}}…",
     "imported": "Importēts {{added}} citāts(-i){{addedPlural}}{{skippedSuffix}}.",
     "skippedSuffix": ", izlaists {{skipped}} dublikāts(-i){{skippedPlural}}",
@@ -745,11 +1119,11 @@
     "unknownAuthor": "(nezināms)",
     "unknownError": "nezināma kļūda",
     "edit": {
-      "save": "saglabāt",
-      "saving": "saglabā…",
-      "cancel": "atcelt",
-      "delete": "dzēst",
-      "edit": "rediģēt",
+      "save": "Saglabāt",
+      "saving": "Saglabā…",
+      "cancel": "Atcelt",
+      "delete": "Dzēst",
+      "edit": "Rediģēt",
       "tagLabel": "Birka",
       "authorsLabel": "Autori",
       "titleLabel": "Virsraksts",
@@ -764,12 +1138,12 @@
     },
     "bulk": {
       "selectedSummary": "{{count}} atlasīts",
-      "deleteSelected": "dzēst",
-      "setTypePrompt": "iestatīt veidu",
+      "deleteSelected": "Dzēst",
+      "setTypePrompt": "Iestatīt veidu",
       "setTypeAria": "Iestatīt veidu atlasītajiem citātiem",
-      "chooseOption": "izvēlēties…",
+      "chooseOption": "Izvēlēties…",
       "ariaLabel": "Lielapjoma darbības",
-      "clearSelection": "notīrīt",
+      "clearSelection": "Notīrīt",
       "deleted": "Izdzēsti {{count}} citāti.",
       "typeApplied": "Veids iestatīts uz {{type}} {{count}} citātiem.",
       "confirmDelete": "Dzēst {{count}} citātu(-s)? To nevar atsaukt."
@@ -780,7 +1154,7 @@
       "selectCitationAria": "Atlasīt citātu {{key}}",
       "collapseCitationAria": "Sakļaut citātu {{key}}",
       "usedCount": "{{count}}× izmantots",
-      "unused": "neizmantots",
+      "unused": "Neizmantots",
       "copyTag": "Kopēt birku",
       "copyTagAria": "Kopēt birku {{value}}",
       "copiedTitle": "Nokopēts",
@@ -788,6 +1162,159 @@
     },
     "manualAdd": {
       "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Bibliotēka",
+    "heading": "Bibliotēka",
+    "emptyCaption": "Augšupielādējiet PDF, lai to lasītu un izceltu blakus savam tekstam.",
+    "upload": {
+      "action": "Pievienot PDF",
+      "busy": "Pievieno PDF…",
+      "reason": {
+        "failed": "Neizdevās augšupielādēt {{name}}.",
+        "mime": "{{name}} nav PDF.",
+        "size": "{{name}} pārsniedz 50 MB ierobežojumu.",
+        "not-pdf": "{{name}} nav derīgs PDF.",
+        "corrupt": "Neizdevās nolasīt {{name}} — fails var būt bojāts."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} lapa",
+      "pages_other": "{{count}} lapas",
+      "pages_zero": "{{count}} lapu",
+      "openAria": "Atvērt {{name}}",
+      "deleteAria": "Dzēst {{name}}",
+      "deleteTitle": "Dzēst šo PDF?",
+      "deleteDescription": "Tā izcēlumi tiks dzēsti. Piezīmes saglabās tekstu, bet zaudēs avotu.",
+      "deleteConfirm": "Dzēst",
+      "deleteCancel": "Atcelt"
+    },
+    "row": {
+      "highlights_one": "{{count}} izcēlums",
+      "highlights_other": "{{count}} izcēlumi",
+      "highlights_zero": "{{count}} izcēlumu",
+      "noHighlights": "—",
+      "menuAria": "Darbības ar {{name}}",
+      "menuOpen": "Atvērt",
+      "menuDelete": "Dzēst…"
+    },
+    "list": {
+      "counts": "PDF: {{pdfs}} · Anotācijas: {{annotations}}",
+      "searchPlaceholder": "Meklēt nosaukumu, autoru, birku…",
+      "searchLabel": "Meklēt bibliotēkā",
+      "filtersLabel": "Filtrēt bibliotēku",
+      "filterAll": "Visi",
+      "filterUnread": "Nelasīti",
+      "filterAnnotated": "Ar anotācijām",
+      "filterCited": "Citēti",
+      "citedUnavailable": "Vajadzīgas citātu saites — vēl nav pieejams.",
+      "sortValue": "Kārtot: {{value}}",
+      "sortRecent": "Nesenie",
+      "sortName": "Nosaukums",
+      "sortPages": "Lapas",
+      "groupToday": "Pievienoti šodien",
+      "groupThisWeek": "Agrāk šonedēļ",
+      "empty": "Neviens PDF neatbilst.",
+      "footerShowing": "Rāda {{shown}} no {{total}} · Nometiet failus jebkur šajā lapā",
+      "footerBrainSpace": "Pievienošana <strong>brain space</strong> nav obligāta — no lasītāja, vai uzvelciet rindu uz audekla",
+      "dropHint": "Nometiet PDF, lai tos pievienotu"
+    },
+    "viewer": {
+      "prevPage": "Iepriekšējā lapa",
+      "nextPage": "Nākamā lapa",
+      "pageReadout": "{{page}}. / {{total}} lapa",
+      "pageLabel": "{{page}}. lapa no {{total}}",
+      "loading": "Tiek attēlota lapa…",
+      "errorTitle": "Šo PDF neizdevās parādīt.",
+      "errorBody": "Fails var būt bojāts, vai lasītājs nevarēja startēt.",
+      "retry": "Mēģināt vēlreiz"
+    }
+  },
+  "mediaViewer": {
+    "back": "Atpakaļ uz bibliotēku",
+    "missingTitle": "PDF nav atrasts",
+    "missingCaption": "Šī PDF bibliotēkā vairs nav."
+  },
+  "mediaPicker": {
+    "title": "Izvēlēties PDF",
+    "description": "Pievienojiet PDF no bibliotēkas vai augšupielādējiet jaunu.",
+    "empty": "PDF vēl nav — augšupielādējiet kādu, lai to pievienotu.",
+    "choose": "Izvēlēties"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Dzeltens",
+      "pink": "Rozā",
+      "blue": "Zils",
+      "green": "Zaļš",
+      "ash": "Lavandas"
+    },
+    "markAria": "Izcēlums, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Anotēt atlasi",
+    "underline": "Pasvītrots",
+    "strikethrough": "Pārsvītrojums",
+    "note": "Piezīme",
+    "cite": "Citēt",
+    "noteEyebrow": "{{page}}. lpp. · Izcēlums + piezīme",
+    "noteCancelHint": "Esc atceļ",
+    "noteSaveHint": "↵ Saglabāt",
+    "noteSaving": "Saglabā…",
+    "noteSaveFailed": "Neizdevās saglabāt piezīmi. Nospiediet Enter, lai mēģinātu vēlreiz.",
+    "notePlaceholder": "Pievienojiet piezīmi…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Pievienot piezīmi…",
+    "editNote": "Rediģēt piezīmi…",
+    "remove": "Noņemt: {{kind}}",
+    "kinds": {
+      "highlight": "izcēlums",
+      "underline": "pasvītrojums",
+      "strikethrough": "pārsvītrojums"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Izcēlumi un piezīmes",
+    "pageLabel": "{{page}}. lpp.",
+    "emptyCaption": "Atlasiet tekstu PDF failā, lai to izceltu.",
+    "timestampWithNote": "{{time}} · piezīme"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Lapu sīktēli",
+    "railToggle": "Lasītāja paneļi",
+    "info": "Dokumenta informācija",
+    "overflow": "Vairāk",
+    "focus": {
+      "enter": "Fokusa režīms",
+      "exit": "Iziet no fokusa režīma"
+    },
+    "tick": "Izcēlums {{page}}. lapā",
+    "crumbSuffix": " · {{page}}. lapa no {{total}}",
+    "thumbs": {
+      "region": "Lapu sīktēli",
+      "page": "{{page}}. lapa"
+    },
+    "rows": {
+      "name": "Nosaukums",
+      "pages": "Lapas",
+      "size": "Izmērs",
+      "added": "Pievienots",
+      "highlights": "Izcēlumi"
+    },
+    "menu": {
+      "zoomIn": "Tuvināt",
+      "zoomOut": "Tālināt",
+      "resetZoom": "Atiestatīt tālummaiņu",
+      "addToBrainSpace": "Pievienot BrainSpace",
+      "openLibrary": "Atvērt bibliotēku"
+    },
+    "zoom": {
+      "zoomIn": "Tuvināt",
+      "zoomOut": "Tālināt",
+      "reset": "Atiestatīt tālummaiņu, pašlaik {{pct}} %"
     }
   }
 }

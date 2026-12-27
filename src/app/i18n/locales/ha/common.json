@@ -6,9 +6,20 @@
   "about": "Game da",
   "settings": "Saituna",
   "help": "Taimako",
-  "back": "baya",
+  "back": "Baya",
   "comingSoon": {
     "tooltip": "Yana zuwa nan ba da jimawa ba",
     "defaultHint": "Bai samu ba tukuna — yana zuwa nan ba da jimawa ba."
+  },
+  "controls": {
+    "close": "Rufe",
+    "dismiss": "Kawar",
+    "clearSearch": "Share bincike",
+    "skipToContent": "Tsallaka zuwa abun ciki",
+    "imagePreview": "Duban hoto a cikakken girma.",
+    "closeImage": "Rufe hoto",
+    "previousImage": "Hoton baya",
+    "nextImage": "Hoto na gaba",
+    "settingsSections": "Sassan saituna"
   }
 }

@@ -1,4 +1,5 @@
 {
+  "exportError": "Faili iliyohamishwa haikuweza kuhifadhiwa. Angalia kiendelezi cha faili na ujaribu folda nyingine.",
   "bootErrorLabel": "Hitilafu ya kuanzisha",
   "bootErrorResetHint": "Hili likiendelea kutokea, unaweza kufuta data ya ndani ya programu na kuanza upya.",
   "bootErrorResetAction": "Weka upya data ya ndani…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Hii itafuta kabisa kila kitu ambacho programu imehifadhi kwenye kivinjari hiki — hati, madokezo, manukuu na nakala rudufu. Haiwezi kutenduliwa.",
   "bootErrorResetConfirm": "Futa yote",
   "bootErrorResetCancel": "Ghairi",
+  "cloudKeyErrorLabel": "Madokezo yako hayawezi kufunguliwa",
+  "cloudKeyErrorTitle": "Madokezo haya yalifungwa kwenye kifaa kingine",
+  "cloudKeyErrorBody": "Weka kaulisiri uliyounda huko ili kuyafungua. Kifaa hiki kimeingia kwenye akaunti, lakini bado hakiwezi kuyasoma.",
+  "cloudKeyErrorUnlockAction": "Fungua kwenye mipangilio",
+  "cloudKeyErrorResetAction": "Badala yake, weka upya kifaa hiki",
+  "cloudKeyErrorResetTitle": "Weka upya kifaa hiki?",
+  "cloudKeyErrorResetBody": "Hii inafuta madokezo yaliyo kwenye kivinjari hiki na kuanza upya. Madokezo kwenye vifaa vyako vingine yanabaki.",
+  "cloudKeyErrorResetConfirm": "Weka upya kifaa hiki",
+  "cloudKeyErrorResetCancel": "Ghairi",
+  "cloudKeyErrorResetFailedTitle": "Kifaa hiki hakikuweza kuwekwa upya",
+  "cloudKeyErrorResetFailedBody": "Hitilafu ilitokea wakati wa kufuta kifaa hiki. Hakuna kilichobadilika.",
+  "cloudKeyErrorResetRetry": "Jaribu tena",
+  "routeErrorLabel": "Hitilafu imetokea",
+  "routeErrorHint": "Kwa kawaida kupakia upya hutatua tatizo.",
+  "routeErrorReload": "Pakia upya",
   "booting": "Inaanzisha…"
 }

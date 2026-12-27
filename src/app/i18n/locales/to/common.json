@@ -6,9 +6,20 @@
   "about": "Fekauʻaki",
   "settings": "Ngaahi Setupi",
   "help": "Tokoni",
-  "back": "foki",
+  "back": "Foki",
   "comingSoon": {
     "tooltip": "Haʻu vave",
     "defaultHint": "ʻIkai lava — haʻu vave."
+  },
+  "controls": {
+    "close": "Tāpuni",
+    "dismiss": "Tukuange",
+    "clearSearch": "Fakamaʻa ʻa e kumi",
+    "skipToContent": "Puna ki he kakano",
+    "imagePreview": "Vakai ʻīmisi ʻi hono lahi kakato.",
+    "closeImage": "Tāpuni ʻa e ʻīmisi",
+    "previousImage": "ʻĪmisi ki muʻa",
+    "nextImage": "ʻĪmisi hoko",
+    "settingsSections": "Ngaahi konga ʻo e sētingi"
   }
 }

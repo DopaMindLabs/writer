@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Ìṣe ìpilẹ̀ṣẹ̀",
+    "heading": "Àkọlé {{level}}",
+    "bullets": "Àtòkọ alámì",
+    "numbers": "Àtòkọ onínọ́mbà",
+    "quote": "Àyọkà",
+    "bold": "Gígọ́",
+    "italic": "Ìdáralù"
+  },
+  "navShell": {
+    "home": "Ilé",
+    "openSpace": "Ṣí {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Àwọn àyè"
+    "landmarkLabel": "Àwọn àyè",
+    "createSpace": "Ṣẹ̀dá àyè tuntun"
   },
   "sidebar": {
     "landmarkLabel": "Àyè",
@@ -13,19 +27,74 @@
     "ageMonths": "{{count}}o",
     "ageYears": "{{count}}o",
     "workshop": "Iléṣé",
+    "mediaLibrary": "Ilé ìkàwé",
+    "mediaLibraryHint": "Ilé ìkàwé PDF",
     "empty": "(òfìfo)",
     "addDocAria": "Fi doko kún {{label}}",
+    "addDocInputAria": "Orúkọ ìwé tuntun",
     "docNamePlaceholder": "Orúkọ doko (Enter láti ṣẹ̀dá)",
+    "addSection": "Fi apá kún un",
+    "addSectionAria": "Fi apá kún àyè yìí",
+    "sectionNamePlaceholder": "Orúkọ apá (Enter láti ṣẹ̀dá)",
     "renameSpace": "Tún àyè sọ orúkọ",
     "openSpaceSettings": "Àwọn ètò àyè",
     "openSpaceMenu": "Ṣílẹ̀kùn àkójọpọ̀ àyè",
     "docMenuAria": "Àwọn àṣàyàn fún {{name}}",
-    "renameDoc": "Tún sọ orúkọ"
+    "renameDoc": "Tún sọ orúkọ",
+    "renameDocHint": "Yí orúkọ padà (tẹ̀ ẹ́ lẹ́ẹ̀mejì)",
+    "renameDocAria": "Yí orúkọ ìwé {{name}} padà",
+    "moveDocToSection": "Gbé e lọ sí apá",
+    "moveDocSearch": "Wá àwọn apá…",
+    "moveDocSearchAria": "Wá àwọn apá",
+    "moveDocNoSections": "A kò rí apá kankan",
+    "renameSection": "Yí orúkọ padà (tẹ̀ ẹ́ lẹ́ẹ̀mejì)",
+    "renameSectionAria": "Yí orúkọ apá {{label}} padà",
+    "renameSectionReserved": "“Iléṣé” jẹ́ orúkọ apá tí a ti yà sọ́tọ̀",
+    "sectionMenuAria": "Àwọn àṣàyàn fún apá {{label}}",
+    "sectionAddDoc": "Fi ìwé kún un",
+    "sectionAddWorkspace": "Fi ibi iṣẹ́ kún un",
+    "sectionAddNotebook": "Ìwé àkọsílẹ̀ tuntun",
+    "notebookUntitled": "Ìwé àkọsílẹ̀ aláìlórúkọ",
+    "notebookMenuAria": "Àwọn àṣàyàn fún {{name}}",
+    "notebookRenameAria": "Yí orúkọ {{name}} padà",
+    "notebookPageCount": "Ojú ìwé {{count}}",
+    "notebookPageCount_other": "Ojú ìwé {{count}}",
+    "notebookCreateError": "A kò lè ṣẹ̀dá ìwé àkọsílẹ̀ náà",
+    "notebookDelete": "Pa",
+    "deleteNotebookDialog": {
+      "title": "Pa ìwé àkọsílẹ̀ rẹ́",
+      "description": "A óò pa “{{name}}” àti gbogbo ojú ìwé rẹ̀ rẹ́ títí láé. A kò lè dá èyí padà.",
+      "cancel": "Fagilé",
+      "confirm": "Pa ìwé àkọsílẹ̀ rẹ́"
+    },
+    "sectionRename": "Tún sọ orúkọ",
+    "sectionDelete": "Pa",
+    "dragAnnouncePickedUp": "A ti gbé {{label}}.",
+    "dragAnnounceReordered": "A ti sún {{label}}.",
+    "dragAnnounceMovedToSection": "A ti gbé {{label}} lọ sí {{section}}.",
+    "dragAnnounceDropped": "A ti gbé {{label}} kalẹ̀.",
+    "dragAnnounceCancelled": "A ti fagi lé gbígbé {{label}}.",
+    "dragInstructions": "Láti gbé apá tàbí ìwé, tẹ Space tàbí Enter. Nígbà tí o bá ń fà á, lo àwọn bọ́tìnnì ọfà láti sún un, tẹ Space tàbí Enter lẹ́ẹ̀kan sí i láti gbé e kalẹ̀, tàbí Escape láti fagi lé e.",
+    "deleteSectionDialog": {
+      "title": "Pa apá rẹ́",
+      "descriptionEmpty": "A óò pa “{{label}}” rẹ́ títí láé. A kò lè dá èyí padà.",
+      "description": "A óò pa “{{label}}” àti ìwé {{count}} tó wà nínú rẹ̀ rẹ́ títí láé, pẹ̀lú àkóónú àti ìtàn. A kò lè dá èyí padà.",
+      "description_other": "A óò pa “{{label}}” àti ìwé {{count}} tó wà nínú rẹ̀ rẹ́ títí láé, pẹ̀lú àkóónú àti ìtàn. A kò lè dá èyí padà.",
+      "cancel": "Fagilé",
+      "confirm": "Pa apá rẹ́"
+    },
+    "deleteDoc": "Pa",
+    "deleteDialog": {
+      "title": "Pa ìwé rẹ́",
+      "description": "A óò pa “{{name}}” àti ìtàn ẹ̀dà rẹ̀ rẹ́ títí láé. A kò lè dá èyí padà.",
+      "cancel": "Fagilé",
+      "confirm": "Pa"
+    }
   },
   "topbar": {
     "openNav": "Ṣílẹ̀kùn ìrìnàjò",
     "citations": "Àyọkà",
-    "cite": "yọ àyọkà",
+    "cite": "Yọ àyọkà",
     "renameDoc": "Tún doko sọ orúkọ (tẹ̀ ní ìgbà méjì)",
     "theme": "Ìṣàlàyé",
     "exitFocus": "Jáde nínú ipo ìfọkànsí",
@@ -44,22 +113,22 @@
     }
   },
   "modeToggle": {
-    "write": "kọ",
-    "read": "kà",
-    "split": "pínyà",
-    "space": "àyè"
+    "write": "Kọ",
+    "read": "Kà",
+    "split": "Pínyà",
+    "space": "Àyè"
   },
   "mobileNav": {
     "title": "Ìrìnàjò",
     "close": "Pa ìrìnàjò"
   },
   "mobileTabs": {
-    "write": "kọ",
-    "read": "kà",
-    "split": "pin",
-    "brain": "brain",
-    "cite": "yọ àyọkà",
-    "more": "síwájú"
+    "write": "Kọ",
+    "read": "Kà",
+    "split": "Pin",
+    "brain": "Brain",
+    "cite": "Yọ àyọkà",
+    "more": "Síwájú"
   },
   "mobileMore": {
     "title": "Síwájú",
@@ -67,14 +136,13 @@
     "groupDoc": "Iwe yii",
     "groupSpace": "Ibi yii",
     "groupApp": "App",
-    "modeLabel": "Ipo",
-    "menuLabel": "Àkójọpọ̀",
-    "settings": "Àwọn ètò",
+    "settings": "Ètò Àgbáyé",
     "spaceSettings": "Àwọn ètò àyè",
     "about": "Nípa",
     "help": "Ìrànlọ́wọ́ àti àwọn ọ̀nà àbúyọ",
     "whatsNew": "Ohun tuntun",
-    "feedback": "Fi èrò ránṣẹ́…",
+    "accessibility": "Ìráyé",
+    "profile": "Àwòrán ara ẹni",
     "contact": "Olubasọrọ"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "Àwọn ètò yára",
     "appearanceLabel": "Ìrísí",
     "writingLabel": "Kíkọ",
+    "settingsLabel": "Àwọn ètò",
     "themeLabel": "Ìṣàlàyé",
     "focusLabel": "Ipo ìfọkànsí",
     "floatingToolbarLabel": "Pẹpẹ irinṣẹ́ tó ń léfòó",
@@ -103,13 +172,14 @@
     },
     "whatsNew": "Ohun tuntun",
     "feedback": "Fi èrò ránṣẹ́…",
+    "profile": "Àwòrán ara ẹni",
     "accessibility": "Ìráyé",
     "about": "Nípa",
-    "helpLink": "ilé-ìṣẹ́ ìrànlọ́wọ́ →",
-    "fullSettings": "gbogbo àwọn ètò →",
+    "helpLink": "Ilé-ìṣẹ́ ìrànlọ́wọ́ →",
+    "fullSettings": "Ètò Àgbáyé →",
     "off": "Pa",
     "on": "Tan",
-    "tourCheckmark": "tí parí"
+    "tourCheckmark": "Tí parí"
   },
   "spaceMenu": {
     "thisSpace": "Àyè Yìí",
@@ -164,7 +234,7 @@
     "history": {
       "title": "Àwọn Ẹlẹ́lẹ́",
       "now": "Nísisìyí",
-      "full": "ìtàn ẹlẹ́lẹ́ pípéye",
+      "full": "Ìtàn ẹlẹ́lẹ́ pípéye",
       "empty": "Kò sí ẹlẹ́lẹ́ síbẹ̀. Àwọn ẹlẹ́lẹ́ ni a ń tọ́jú ní àdàálẹ̀ bí o ti ń kọ.",
       "summary": "{{count}} ẹlẹ́lẹ́",
       "summary_other": "{{count}} àwọn ẹlẹ́lẹ́",
@@ -173,11 +243,11 @@
       "unpin": "Yọ pín kúrò",
       "restore": "Padà",
       "kind": {
-        "auto": "auto",
-        "manual": "ọwọ́",
-        "baseline": "ìpilẹ̀ṣẹ̀"
+        "auto": "Auto",
+        "manual": "Ọwọ́",
+        "baseline": "Ìpilẹ̀ṣẹ̀"
       },
-      "ageNow": "nísisìyí",
+      "ageNow": "Ní báyìí",
       "ageMinutes": "{{count}}m sẹ́yìn",
       "ageHours": "{{count}}wk sẹ́yìn",
       "ageDays": "{{count}}j sẹ́yìn"
@@ -190,6 +260,23 @@
       "print": "Tẹ̀…",
       "wordCount": "Ìṣirò ọ̀rọ̀",
       "trash": "Lọ sí pótì àlàfí"
+    },
+    "typography": {
+      "title": "Ìtò lẹ́tà olóòtú",
+      "fontLabel": "Irú lẹ́tà",
+      "sizeLabel": "Ìwọ̀n ọ̀rọ̀",
+      "useDefault": "Lo ti àbáwọlé",
+      "fontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Kékeré",
+        "base": "Ìpìlẹ̀",
+        "lg": "Nlá",
+        "xl": "Tóbi gan-an"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "Sọ orúkọ fún ẹlẹ́lẹ́ yìí (ìyàn)",
     "save": "Tọ́jú ẹlẹ́lẹ́",
     "cancel": "Fagilé"
+  },
+  "pwaUpdate": {
+    "title": "Ẹ̀dà tuntun wà",
+    "body": "Tún gbé e láti gba ẹ̀dà tuntun jù lọ. Ìkọ̀wé rẹ yóò wà lórí ẹ̀rọ yìí, kò sì ní yí padà.",
+    "action": "Tún gbé e"
+  },
+  "peerLink": {
+    "droppedTitle": "Ẹ̀rọ tí a so pọ̀ kan kò sopọ̀ mọ́",
+    "droppedBody": "Ìkọ̀wé rẹ wà láìléwu lórí ẹ̀rọ yìí. Àwọn ẹ̀rọ máa ń sopọ̀ tààrà, nítorí náà mímú un padà nílò kóòdù lórí ojú ìbòjú méjèèjì lẹ́ẹ̀kan sí i — a kì í pààrọ̀ kọ́kọ́rọ́ lẹ́ẹ̀kejì.",
+    "droppedAction": "Ṣí ìmújúpọ̀ ẹ̀rọ"
+  },
+  "pageNav": {
+    "landmarkLabel": "Ìlọkiri pàtàkì"
   }
 }

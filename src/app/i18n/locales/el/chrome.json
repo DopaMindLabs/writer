@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Μορφοποίηση",
+    "heading": "Επικεφαλίδα {{level}}",
+    "bullets": "Λίστα με κουκκίδες",
+    "numbers": "Αριθμημένη λίστα",
+    "quote": "Παράθεση",
+    "bold": "Έντονα",
+    "italic": "Πλάγια"
+  },
+  "navShell": {
+    "home": "Αρχική",
+    "openSpace": "Άνοιγμα {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Χώροι"
+    "landmarkLabel": "Χώροι",
+    "createSpace": "Δημιουργία νέου χώρου"
   },
   "sidebar": {
     "landmarkLabel": "Χώρος",
@@ -13,19 +27,74 @@
     "ageMonths": "{{count}}μ",
     "ageYears": "{{count}}χ",
     "workshop": "Εργαστήριο",
+    "mediaLibrary": "Βιβλιοθήκη",
+    "mediaLibraryHint": "Βιβλιοθήκη PDF",
     "empty": "(άδειο)",
     "addDocAria": "Προσθήκη εγγράφου στο {{label}}",
+    "addDocInputAria": "Όνομα νέου εγγράφου",
     "docNamePlaceholder": "Όνομα εγγράφου (Enter για δημιουργία)",
+    "addSection": "Προσθήκη ενότητας",
+    "addSectionAria": "Προσθήκη ενότητας σε αυτόν τον χώρο",
+    "sectionNamePlaceholder": "Όνομα ενότητας (Enter για δημιουργία)",
     "renameSpace": "Μετονομασία χώρου",
     "openSpaceSettings": "Ρυθμίσεις χώρου",
     "openSpaceMenu": "Άνοιγμα μενού χώρου",
     "docMenuAria": "Επιλογές για {{name}}",
-    "renameDoc": "Μετονομασία"
+    "renameDoc": "Μετονομασία",
+    "renameDocHint": "Μετονομασία (διπλό κλικ)",
+    "renameDocAria": "Μετονομασία εγγράφου {{name}}",
+    "moveDocToSection": "Μετακίνηση σε ενότητα",
+    "moveDocSearch": "Αναζήτηση ενοτήτων…",
+    "moveDocSearchAria": "Αναζήτηση ενοτήτων",
+    "moveDocNoSections": "Δεν βρέθηκαν ενότητες",
+    "renameSection": "Μετονομασία (διπλό κλικ)",
+    "renameSectionAria": "Μετονομασία ενότητας {{label}}",
+    "renameSectionReserved": "Το «Εργαστήριο» είναι δεσμευμένο όνομα ενότητας",
+    "sectionMenuAria": "Επιλογές για την ενότητα {{label}}",
+    "sectionAddDoc": "Προσθήκη εγγράφου",
+    "sectionAddWorkspace": "Προσθήκη χώρου εργασίας",
+    "sectionAddNotebook": "Νέο σημειωματάριο",
+    "notebookUntitled": "Σημειωματάριο χωρίς τίτλο",
+    "notebookMenuAria": "Επιλογές για {{name}}",
+    "notebookRenameAria": "Μετονομασία {{name}}",
+    "notebookPageCount": "{{count}} σελίδα",
+    "notebookPageCount_other": "{{count}} σελίδες",
+    "notebookCreateError": "Δεν ήταν δυνατή η δημιουργία σημειωματαρίου",
+    "notebookDelete": "Διαγραφή",
+    "deleteNotebookDialog": {
+      "title": "Διαγραφή σημειωματαρίου",
+      "description": "Το «{{name}}» και όλες οι σελίδες του θα διαγραφούν οριστικά. Αυτό δεν μπορεί να αναιρεθεί.",
+      "cancel": "Άκυρο",
+      "confirm": "Διαγραφή σημειωματαρίου"
+    },
+    "sectionRename": "Μετονομασία",
+    "sectionDelete": "Διαγραφή",
+    "dragAnnouncePickedUp": "Επιλέχθηκε για μετακίνηση: {{label}}.",
+    "dragAnnounceReordered": "Μετακινήθηκε: {{label}}.",
+    "dragAnnounceMovedToSection": "Το {{label}} μετακινήθηκε στο {{section}}.",
+    "dragAnnounceDropped": "Τοποθετήθηκε: {{label}}.",
+    "dragAnnounceCancelled": "Ακυρώθηκε η μετακίνηση: {{label}}.",
+    "dragInstructions": "Για να πιάσεις μια ενότητα ή ένα έγγραφο, πάτησε Διάστημα ή Enter. Κατά τη μεταφορά, χρησιμοποίησε τα βέλη, πάτησε ξανά Διάστημα ή Enter για να το αφήσεις, ή Escape για ακύρωση.",
+    "deleteSectionDialog": {
+      "title": "Διαγραφή ενότητας",
+      "descriptionEmpty": "Η ενότητα «{{label}}» θα διαγραφεί οριστικά. Αυτό δεν μπορεί να αναιρεθεί.",
+      "description": "Η ενότητα «{{label}}» και {{count}} έγγραφό της θα διαγραφούν οριστικά, μαζί με το περιεχόμενο και το ιστορικό. Αυτό δεν μπορεί να αναιρεθεί.",
+      "description_other": "Η ενότητα «{{label}}» και {{count}} έγγραφά της θα διαγραφούν οριστικά, μαζί με το περιεχόμενο και το ιστορικό. Αυτό δεν μπορεί να αναιρεθεί.",
+      "cancel": "Άκυρο",
+      "confirm": "Διαγραφή ενότητας"
+    },
+    "deleteDoc": "Διαγραφή",
+    "deleteDialog": {
+      "title": "Διαγραφή εγγράφου",
+      "description": "Το «{{name}}» και το ιστορικό εκδόσεών του θα διαγραφούν οριστικά. Αυτό δεν μπορεί να αναιρεθεί.",
+      "cancel": "Άκυρο",
+      "confirm": "Διαγραφή"
+    }
   },
   "topbar": {
     "openNav": "Άνοιγμα πλοήγησης",
     "citations": "Παραπομπές",
-    "cite": "παραπομπή",
+    "cite": "Παραπομπή",
     "renameDoc": "Μετονομασία εγγράφου (διπλό κλικ)",
     "theme": "Θέμα",
     "exitFocus": "Έξοδος από κατάσταση εστίασης",
@@ -44,22 +113,22 @@
     }
   },
   "modeToggle": {
-    "write": "γράψε",
-    "read": "διάβασε",
-    "split": "διαίρεση",
-    "space": "χώρος"
+    "write": "Γράψε",
+    "read": "Διάβασε",
+    "split": "Διαίρεση",
+    "space": "Χώρος"
   },
   "mobileNav": {
     "title": "Πλοήγηση",
     "close": "Κλείσιμο πλοήγησης"
   },
   "mobileTabs": {
-    "write": "γράψε",
-    "read": "διάβασε",
-    "split": "διαχωρισμός",
-    "brain": "brain",
-    "cite": "παραπομπή",
-    "more": "περισσότερα"
+    "write": "Γράψε",
+    "read": "Διάβασε",
+    "split": "Διαχωρισμός",
+    "brain": "Brain",
+    "cite": "Παραπομπή",
+    "more": "Περισσότερα"
   },
   "mobileMore": {
     "title": "Περισσότερα",
@@ -67,14 +136,13 @@
     "groupDoc": "Αυτό το έγγραφο",
     "groupSpace": "Αυτός ο χώρος",
     "groupApp": "Εφαρμογή",
-    "modeLabel": "Λειτουργία",
-    "menuLabel": "Μενού",
-    "settings": "Ρυθμίσεις",
+    "settings": "Γενικες Ρυθμισεις",
     "spaceSettings": "Ρυθμίσεις χώρου",
     "about": "Σχετικά",
     "help": "Βοήθεια και συντομεύσεις",
     "whatsNew": "Τι νέο υπάρχει",
-    "feedback": "Αποστολή σχολίων…",
+    "accessibility": "Προσβασιμότητα",
+    "profile": "Προφίλ",
     "contact": "Επικοινωνία"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "Γρήγορες ρυθμίσεις",
     "appearanceLabel": "Εμφάνιση",
     "writingLabel": "Γραφή",
+    "settingsLabel": "Ρυθμίσεις",
     "themeLabel": "Θέμα",
     "focusLabel": "Κατάσταση εστίασης",
     "floatingToolbarLabel": "Πλωτή γραμμή εργαλείων",
@@ -103,13 +172,14 @@
     },
     "whatsNew": "Τι νέο υπάρχει",
     "feedback": "Αποστολή σχολίων…",
+    "profile": "Προφίλ",
     "accessibility": "Προσβασιμότητα",
     "about": "Σχετικά",
-    "helpLink": "κέντρο βοήθειας →",
-    "fullSettings": "όλες οι ρυθμίσεις →",
+    "helpLink": "Κέντρο βοήθειας →",
+    "fullSettings": "Γενικες Ρυθμισεις →",
     "off": "Ανενεργό",
     "on": "Ενεργό",
-    "tourCheckmark": "ολοκληρώθηκε"
+    "tourCheckmark": "Ολοκληρώθηκε"
   },
   "spaceMenu": {
     "thisSpace": "Αυτος Ο Χωρος",
@@ -164,7 +234,7 @@
     "history": {
       "title": "Εκδοσεις",
       "now": "Τωρα",
-      "full": "πλήρες ιστορικό εκδόσεων",
+      "full": "Πλήρες ιστορικό εκδόσεων",
       "empty": "Δεν υπάρχουν ακόμα εκδόσεις. Οι εκδόσεις αποθηκεύονται αυτόματα ενώ γράφεις.",
       "summary": "{{count}} έκδοση",
       "summary_other": "{{count}} εκδόσεις",
@@ -173,11 +243,11 @@
       "unpin": "Ξεκαρφίτσωμα έκδοσης",
       "restore": "Επαναφορά",
       "kind": {
-        "auto": "αυτο",
-        "manual": "χειρ",
-        "baseline": "αρχική"
+        "auto": "Αυτο",
+        "manual": "Χειρ",
+        "baseline": "Αρχική"
       },
-      "ageNow": "τώρα",
+      "ageNow": "Μόλις τώρα",
       "ageMinutes": "πριν {{count}}λ",
       "ageHours": "πριν {{count}}ω",
       "ageDays": "πριν {{count}}μ"
@@ -190,6 +260,23 @@
       "print": "Εκτύπωση…",
       "wordCount": "Στατιστικά καταμέτρησης λέξεων",
       "trash": "Μετακίνηση στον κάδο"
+    },
+    "typography": {
+      "title": "Τυπογραφία επεξεργαστή",
+      "fontLabel": "Γραμματοσειρά",
+      "sizeLabel": "Μέγεθος κειμένου",
+      "useDefault": "Χρήση προεπιλογής",
+      "fontOptions": {
+        "serif": "Με πατούρες",
+        "sans": "Χωρίς πατούρες",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Μικρό",
+        "base": "Προεπιλογή",
+        "lg": "Μεγάλο",
+        "xl": "Πολύ μεγάλο"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "Ονόμασε αυτή την έκδοση (προαιρετικό)",
     "save": "Αποθήκευση έκδοσης",
     "cancel": "Άκυρο"
+  },
+  "pwaUpdate": {
+    "title": "Υπάρχει νέα έκδοση",
+    "body": "Επαναφόρτωσε για να περάσεις στην πιο πρόσφατη έκδοση. Τα κείμενά σου μένουν σε αυτή τη συσκευή και δεν επηρεάζονται.",
+    "action": "Επαναφόρτωση"
+  },
+  "peerLink": {
+    "droppedTitle": "Μια συζευγμένη συσκευή δεν είναι πλέον συνδεδεμένη",
+    "droppedBody": "Τα κείμενά σου είναι ασφαλή σε αυτή τη συσκευή. Οι συσκευές συνδέονται απευθείας, οπότε για να επανέλθει χρειάζεται ξανά κωδικός και στις δύο οθόνες — τα κλειδιά δεν ανταλλάσσονται δεύτερη φορά.",
+    "droppedAction": "Άνοιγμα συγχρονισμού συσκευών"
+  },
+  "pageNav": {
+    "landmarkLabel": "Κύρια πλοήγηση"
   }
 }

@@ -1,6 +1,7 @@
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { renderWithProviders, screen } from '@/shared/testing/test-utils';
+import i18n from '@/app/i18n';
+import { act, renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { CloudKeyConflictDialog } from './CloudKeyConflictDialog';
 
 const render = (
@@ -18,6 +19,10 @@ const render = (
   );
 
 describe('CloudKeyConflictDialog', () => {
+  afterEach(async () => {
+    await act(() => i18n.changeLanguage('en'));
+  });
+
   it('adopts the account key with the entered passphrase', async () => {
     const onAdopt = vi.fn().mockResolvedValue(undefined);
     const onResolved = vi.fn();
@@ -90,5 +95,23 @@ describe('CloudKeyConflictDialog', () => {
 
     await userEvent.click(eraseBtn);
     expect(onErase).toHaveBeenCalledTimes(1);
+  });
+
+  it('arms the erase with the translated word, however its accents are typed', async () => {
+    await i18n.changeLanguage('to');
+    const word = i18n.t('settings.cloud.conflict.eraseWord', { ns: 'screens' });
+    render();
+    await userEvent.click(
+      screen.getByRole('button', {
+        name: i18n.t('settings.cloud.conflict.noPassphrase', { ns: 'screens' }),
+      }),
+    );
+
+    await userEvent.type(
+      screen.getByTestId('cloud-conflict-erase-input'),
+      word.normalize('NFD').toLowerCase(),
+    );
+    expect(word.normalize('NFD')).not.toBe(word);
+    expect(screen.getByTestId('cloud-conflict-erase')).toBeEnabled();
   });
 });

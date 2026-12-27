@@ -42,7 +42,7 @@ export const NotebookPageViewer = ({ blob, vectorBlob, pageNumber, rotation }: N
         {view === 'vector' && vector.document ? (
           <SafeVectorPage document={vector.document} pageNumber={pageNumber} rotation={rotation} />
         ) : url ? (
-          <img src={url} alt={`Page ${String(pageNumber)}`} style={{ transform: `rotate(${String(rotation)}deg)` }} className="max-h-full max-w-full border border-rule bg-paper object-contain" />
+          <img src={url} alt={t('notebook.pageLabel', { page: pageNumber })} style={{ transform: `rotate(${String(rotation)}deg)` }} className="max-h-full max-w-full border border-rule bg-paper object-contain" />
         ) : null}
       </div>
     </div>

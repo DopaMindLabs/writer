@@ -6,9 +6,20 @@
   "about": "Mō",
   "settings": "Tautuhinga",
   "help": "Āwhina",
-  "back": "hoki",
+  "back": "Hoki",
   "comingSoon": {
     "tooltip": "Kei te haere mai",
     "defaultHint": "Kāore anō kia wātea — kei te haere mai."
+  },
+  "controls": {
+    "close": "Katia",
+    "dismiss": "Whakakāhoretia",
+    "clearSearch": "Ūkuia te rapu",
+    "skipToContent": "Peke ki te ihirangi",
+    "imagePreview": "Arokite whakaahua rahi katoa.",
+    "closeImage": "Katia te whakaahua",
+    "previousImage": "Whakaahua o mua",
+    "nextImage": "Whakaahua o muri",
+    "settingsSections": "Ngā wāhanga tautuhinga"
   }
 }

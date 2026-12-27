@@ -32,7 +32,10 @@
     "shortcutsHeading": "Njia za mkato za kibodi",
     "hint": "Bonyeza Esc kufunga"
   },
-  "shortcuts": { "help": "Fungua msaada", "focus": "Geuza hali ya umakini" },
+  "shortcuts": {
+    "help": "Fungua msaada",
+    "focus": "Geuza hali ya umakini"
+  },
   "categories": {
     "getting-started": "Kuanza",
     "writing": "Kuandika na kuhariri",
@@ -44,5 +47,6 @@
     "customization": "Ubinafsishaji na mipangilio",
     "data": "Data yako",
     "mobile": "Simu"
-  }
+  },
+  "topicsLabel": "Mada za usaidizi"
 }

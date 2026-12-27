@@ -34,12 +34,12 @@ export const SpaceRail = ({ activeSpaceId }: SpaceRailProps) => {
           <Link
             to={routes.templates()}
             className="flex h-9 w-9 items-center justify-center rounded-md text-ink-3 hover:bg-paper hover:text-ink-2"
-            aria-label="Create new space"
+            aria-label={t('spaceRail.createSpace')}
           >
             <Icon icon="add" size="md" />
           </Link>
         </TooltipTrigger>
-        <TooltipContent side="right">Create new space</TooltipContent>
+        <TooltipContent side="right">{t('spaceRail.createSpace')}</TooltipContent>
       </Tooltip>
       <div className="flex-1" />
       <SpaceRailSettings />

@@ -10,6 +10,7 @@
   "noResults": "Neviens raksts neatbilst „{{query}}“.",
   "resultsCount_one": "{{count}} rezultāts",
   "resultsCount_other": "{{count}} rezultāti",
+  "resultsCount_zero": "{{count}} rezultātu",
   "browseAll": "Pārlūkot visas tēmas",
   "languagePickerLabel": "Palīdzības valoda",
   "allFeatures": {
@@ -32,7 +33,10 @@
     "shortcutsHeading": "Tastatūras saīsnes",
     "hint": "Nospied Esc, lai aizvērtu"
   },
-  "shortcuts": { "help": "Atvērt palīdzību", "focus": "Pārslēgt fokusa režīmu" },
+  "shortcuts": {
+    "help": "Atvērt palīdzību",
+    "focus": "Pārslēgt fokusa režīmu"
+  },
   "categories": {
     "getting-started": "Sākums",
     "writing": "Rakstīšana un rediģēšana",
@@ -44,5 +48,6 @@
     "customization": "Pielāgošana un iestatījumi",
     "data": "Tavi dati",
     "mobile": "Mobilais"
-  }
+  },
+  "topicsLabel": "Palīdzības tēmas"
 }

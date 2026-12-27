@@ -32,7 +32,10 @@
     "shortcutsHeading": "Scorciatoie da tastiera",
     "hint": "Premi Esc per chiudere"
   },
-  "shortcuts": { "help": "Apri l'aiuto", "focus": "Attiva/disattiva modalità focus" },
+  "shortcuts": {
+    "help": "Apri l'aiuto",
+    "focus": "Attiva/disattiva modalità focus"
+  },
   "categories": {
     "getting-started": "Iniziare",
     "writing": "Scrittura ed editing",
@@ -44,5 +47,6 @@
     "customization": "Personalizzazione e impostazioni",
     "data": "I tuoi dati",
     "mobile": "Mobile"
-  }
+  },
+  "topicsLabel": "Argomenti della guida"
 }

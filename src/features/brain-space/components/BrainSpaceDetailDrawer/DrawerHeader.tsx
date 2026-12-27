@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { db } from '@/core/database/db';
 import { updateReplicatedRow } from '@/core/sync/metadata/updateReplicatedRow';
-import { NOTE_KIND_LABEL } from '@/features/brain-space/data/noteKindLabel';
 import { NoteState, type Note } from '@/core/database/schema';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
@@ -36,7 +35,7 @@ export const DrawerHeader = ({
     <header className="flex items-start justify-between border-b border-rule p-4">
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <Eyebrow asChild>
-          <span>{NOTE_KIND_LABEL[note.kind]}</span>
+          <span>{t(`brainSpace.kinds.${note.kind}`)}</span>
         </Eyebrow>
         <TextField
           data-testid="brain-detail-drawer-title"

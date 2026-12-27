@@ -6,9 +6,20 @@
   "about": "Om",
   "settings": "Innstillinger",
   "help": "Hjelp",
-  "back": "tilbake",
+  "back": "Tilbake",
   "comingSoon": {
     "tooltip": "Kommer snart",
     "defaultHint": "Ikke tilgjengelig ennå — kommer snart."
+  },
+  "controls": {
+    "close": "Lukk",
+    "dismiss": "Skjul",
+    "clearSearch": "Tøm søket",
+    "skipToContent": "Hopp til innhold",
+    "imagePreview": "Forhåndsvisning av bildet i full størrelse.",
+    "closeImage": "Lukk bildet",
+    "previousImage": "Forrige bilde",
+    "nextImage": "Neste bilde",
+    "settingsSections": "Deler av innstillingene"
   }
 }

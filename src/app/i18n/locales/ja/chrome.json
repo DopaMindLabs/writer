@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "書式設定",
+    "heading": "見出し {{level}}",
+    "bullets": "箇条書き",
+    "numbers": "番号付きリスト",
+    "quote": "引用ブロック",
+    "bold": "太字",
+    "italic": "斜体"
+  },
+  "navShell": {
+    "home": "ホーム",
+    "openSpace": "{{tag}} を開く — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "スペース"
+    "landmarkLabel": "スペース",
+    "createSpace": "新しいスペースを作成"
   },
   "sidebar": {
     "landmarkLabel": "スペース",
@@ -13,14 +27,69 @@
     "ageMonths": "{{count}}ヶ月",
     "ageYears": "{{count}}年",
     "workshop": "ワークショップ",
+    "mediaLibrary": "ライブラリ",
+    "mediaLibraryHint": "PDFライブラリ",
     "empty": "(空)",
     "addDocAria": "{{label}} にドキュメントを追加",
+    "addDocInputAria": "新しい文書の名前",
     "docNamePlaceholder": "ドキュメント名 (Enter で作成)",
+    "addSection": "セクションを追加",
+    "addSectionAria": "このスペースにセクションを追加",
+    "sectionNamePlaceholder": "セクション名（Enterで作成）",
     "renameSpace": "スペースの名前を変更",
     "openSpaceSettings": "スペース設定",
     "openSpaceMenu": "スペースメニューを開く",
     "docMenuAria": "{{name}} のオプション",
-    "renameDoc": "名前を変更"
+    "renameDoc": "名前を変更",
+    "renameDocHint": "名前を変更（ダブルクリック）",
+    "renameDocAria": "文書「{{name}}」の名前を変更",
+    "moveDocToSection": "セクションへ移動",
+    "moveDocSearch": "セクションを検索…",
+    "moveDocSearchAria": "セクションを検索",
+    "moveDocNoSections": "セクションが見つかりません",
+    "renameSection": "名前を変更（ダブルクリック）",
+    "renameSectionAria": "セクション「{{label}}」の名前を変更",
+    "renameSectionReserved": "「ワークショップ」は予約済みのセクション名です",
+    "sectionMenuAria": "セクション「{{label}}」のオプション",
+    "sectionAddDoc": "文書を追加",
+    "sectionAddWorkspace": "ワークスペースを追加",
+    "sectionAddNotebook": "新しいノートブック",
+    "notebookUntitled": "無題のノートブック",
+    "notebookMenuAria": "{{name}} のオプション",
+    "notebookRenameAria": "「{{name}}」の名前を変更",
+    "notebookPageCount": "{{count}}ページ",
+    "notebookPageCount_other": "{{count}}ページ",
+    "notebookCreateError": "ノートブックを作成できませんでした",
+    "notebookDelete": "削除",
+    "deleteNotebookDialog": {
+      "title": "ノートブックを削除",
+      "description": "「{{name}}」とそのすべてのページが完全に削除されます。この操作は取り消せません。",
+      "cancel": "キャンセル",
+      "confirm": "ノートブックを削除"
+    },
+    "sectionRename": "名前を変更",
+    "sectionDelete": "削除",
+    "dragAnnouncePickedUp": "{{label}}をつかみました。",
+    "dragAnnounceReordered": "{{label}}を移動しました。",
+    "dragAnnounceMovedToSection": "{{label}}を{{section}}に移動しました。",
+    "dragAnnounceDropped": "{{label}}を置きました。",
+    "dragAnnounceCancelled": "{{label}}の移動を取り消しました。",
+    "dragInstructions": "セクションや文書をつかむには、スペースキーまたはEnterキーを押します。ドラッグ中は矢印キーで動かし、もう一度スペースキーまたはEnterキーを押すと置けます。Escapeキーで取り消します。",
+    "deleteSectionDialog": {
+      "title": "セクションを削除",
+      "descriptionEmpty": "「{{label}}」が完全に削除されます。この操作は取り消せません。",
+      "description": "「{{label}}」とその中の{{count}}件の文書が、内容と履歴も含めて完全に削除されます。この操作は取り消せません。",
+      "description_other": "「{{label}}」とその中の{{count}}件の文書が、内容と履歴も含めて完全に削除されます。この操作は取り消せません。",
+      "cancel": "キャンセル",
+      "confirm": "セクションを削除"
+    },
+    "deleteDoc": "削除",
+    "deleteDialog": {
+      "title": "文書を削除",
+      "description": "「{{name}}」とそのバージョン履歴が完全に削除されます。この操作は取り消せません。",
+      "cancel": "キャンセル",
+      "confirm": "削除"
+    }
   },
   "topbar": {
     "openNav": "ナビゲーションを開く",
@@ -57,7 +126,7 @@
     "write": "書く",
     "read": "読む",
     "split": "分割",
-    "brain": "brain",
+    "brain": "Brain",
     "cite": "引用",
     "more": "詳細"
   },
@@ -67,14 +136,13 @@
     "groupDoc": "このドキュメント",
     "groupSpace": "このスペース",
     "groupApp": "アプリ",
-    "modeLabel": "モード",
-    "menuLabel": "メニュー",
-    "settings": "設定",
+    "settings": "ユニバーサル設定",
     "spaceSettings": "スペース設定",
     "about": "概要",
     "help": "ヘルプとショートカット",
     "whatsNew": "新着情報",
-    "feedback": "フィードバックを送信…",
+    "accessibility": "アクセシビリティ",
+    "profile": "プロフィール",
     "contact": "お問い合わせ"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "クイック設定",
     "appearanceLabel": "外観",
     "writingLabel": "執筆",
+    "settingsLabel": "設定",
     "themeLabel": "テーマ",
     "focusLabel": "フォーカスモード",
     "floatingToolbarLabel": "フローティングツールバー",
@@ -103,10 +172,11 @@
     },
     "whatsNew": "新着情報",
     "feedback": "フィードバックを送信…",
+    "profile": "プロフィール",
     "accessibility": "アクセシビリティ",
     "about": "概要",
     "helpLink": "ヘルプセンター →",
-    "fullSettings": "すべての設定 →",
+    "fullSettings": "ユニバーサル設定 →",
     "off": "オフ",
     "on": "オン",
     "tourCheckmark": "完了"
@@ -177,7 +247,7 @@
         "manual": "手動",
         "baseline": "起点"
       },
-      "ageNow": "今",
+      "ageNow": "たった今",
       "ageMinutes": "{{count}}分前",
       "ageHours": "{{count}}時間前",
       "ageDays": "{{count}}日前"
@@ -190,6 +260,23 @@
       "print": "印刷…",
       "wordCount": "単語数の統計",
       "trash": "ゴミ箱に移動"
+    },
+    "typography": {
+      "title": "エディターの文字組み",
+      "fontLabel": "書体",
+      "sizeLabel": "文字サイズ",
+      "useDefault": "既定値を使用",
+      "fontOptions": {
+        "serif": "セリフ",
+        "sans": "サンセリフ",
+        "mono": "等幅"
+      },
+      "sizeOptions": {
+        "sm": "小",
+        "base": "デフォルト",
+        "lg": "大",
+        "xl": "特大"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "このバージョンに名前を付ける (任意)",
     "save": "バージョンを保存",
     "cancel": "キャンセル"
+  },
+  "pwaUpdate": {
+    "title": "新しいバージョンがあります",
+    "body": "再読み込みすると最新バージョンになります。文章はこのデバイスに残り、影響を受けません。",
+    "action": "再読み込み"
+  },
+  "peerLink": {
+    "droppedTitle": "ペアリング済みのデバイスが接続されていません",
+    "droppedBody": "文章はこのデバイスで安全に保管されています。デバイスは直接つながるため、再接続には両方の画面でもう一度コードが必要です — 鍵が再び交換されることはありません。",
+    "droppedAction": "デバイス同期を開く"
+  },
+  "pageNav": {
+    "landmarkLabel": "メインナビゲーション"
   }
 }

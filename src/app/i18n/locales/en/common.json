@@ -10,5 +10,16 @@
   "comingSoon": {
     "tooltip": "Coming soon",
     "defaultHint": "Not available yet — coming soon."
+  },
+  "controls": {
+    "close": "Close",
+    "dismiss": "Dismiss",
+    "clearSearch": "Clear search",
+    "skipToContent": "Skip to content",
+    "imagePreview": "Full-size image preview.",
+    "closeImage": "Close image",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "settingsSections": "Settings sections"
   }
 }

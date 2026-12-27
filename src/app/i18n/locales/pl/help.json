@@ -10,6 +10,8 @@
   "noResults": "Brak artykułów pasujących do „{{query}}”.",
   "resultsCount_one": "{{count}} wynik",
   "resultsCount_other": "{{count}} wyników",
+  "resultsCount_few": "{{count}} wyniki",
+  "resultsCount_many": "{{count}} wyników",
   "browseAll": "Przeglądaj wszystkie tematy",
   "languagePickerLabel": "Język pomocy",
   "allFeatures": {
@@ -32,7 +34,10 @@
     "shortcutsHeading": "Skróty klawiszowe",
     "hint": "Naciśnij Esc, aby zamknąć"
   },
-  "shortcuts": { "help": "Otwórz pomoc", "focus": "Przełącz tryb skupienia" },
+  "shortcuts": {
+    "help": "Otwórz pomoc",
+    "focus": "Przełącz tryb skupienia"
+  },
   "categories": {
     "getting-started": "Pierwsze kroki",
     "writing": "Pisanie i edycja",
@@ -44,5 +49,6 @@
     "customization": "Personalizacja i ustawienia",
     "data": "Twoje dane",
     "mobile": "Mobile"
-  }
+  },
+  "topicsLabel": "Tematy pomocy"
 }

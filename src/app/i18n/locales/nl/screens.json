@@ -1,4 +1,13 @@
 {
+  "editor": {
+    "crdtErrorTitle": "Dit document kon niet worden geopend",
+    "crdtErrorBody": "Er ging iets mis bij het klaarzetten van dit document. Je opgeslagen werk is veilig.",
+    "crdtErrorRetry": "Opnieuw proberen",
+    "bodyLabel": "Documenttekst",
+    "emptyTitle": "Lege space",
+    "emptyBody": "Kies een document in de zijbalk om te beginnen met schrijven.",
+    "placeholder": "Begin met schrijven…"
+  },
   "home": {
     "subtitle": "Vrij schrijfmultiversum",
     "titleMain": "LIpsum",
@@ -7,17 +16,22 @@
     "tagline": "Een opgeruimde plek voor lange teksten — fictie, onderzoek, essays, dagboeken.",
     "continueWriting": "Verder schrijven",
     "startNewSpace": "Nieuwe space starten",
-    "syncOffChip": "sync/back-ups niet ingeschakeld · gegevens kunnen verloren gaan",
-    "syncOnChip": "mapsync aan",
+    "deviceSync": "Apparaatsync",
+    "releaseTitle": "Volgende versie: {{date}}",
+    "releaseBody": "Stel vóór de nieuwe versie een lokale syncmap of back-up in — gegevens die alleen in deze browser staan, kunnen verloren gaan.",
+    "releaseCountdown_one": "Nog {{count}} dag",
+    "releaseCountdown_other": "Nog {{count}} dagen",
+    "syncOffChip": "Sync/back-ups niet ingeschakeld · gegevens kunnen verloren gaan",
+    "syncOnChip": "Mapsync aan",
     "syncOnTitle": "Mapsync ingeschakeld",
     "syncOnBody": "Je werk wordt gesynchroniseerd naar de map „{{folder}}” op dit apparaat.",
     "warningTitle": "Pre-releasebuild",
-    "warningBody": "Geen gegevenssynchronisatie. Alles leeft in je browser en bij het wissen van de cache gaat je werk verloren. Je kunt synchronisatie naar een lokale map inschakelen via Instellingen → Local Sync.",
+    "warningBody": "Geen gegevenssynchronisatie. Alles staat in je browser, en als je de cache wist, raak je je werk kwijt. Je kunt sync naar een lokale map inschakelen via Globale Instellingen → Lokale sync.",
     "versionLine": "Versie {{version}}"
   },
   "about": {
-    "back": "terug",
-    "title": "over",
+    "back": "Terug",
+    "title": "Over",
     "greeting": "Hoi,",
     "paragraph1": "Dit is voor de schrijver die steeds opnieuw begint. Die een nieuw document opent, drie zinnen tikt (of nul), en dan 40 minuten lang het lettertype aanpast. Wiens beste ideeën om 2 uur 's nachts komen en zich laten afleiden. Met veertien tabs, zes notitieboekjes, en een concept dat al een maand niet bewogen heeft.",
     "paragraph2Before": "Ik weet dat, want dat ben ik ",
@@ -27,19 +41,24 @@
     "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
     "statusLabel": "Status",
     "statusValueStrong": "{{version}}",
-    "statusValueRest": " — er is geen gegevenssynchronisatie. Alles wordt opgeslagen in IndexedDB in je lokale browser. Als je je browsercache wist, gaat je werk verloren.",
+    "statusValueRest": " — je werk wordt opgeslagen in IndexedDB in je lokale browser. Apparaatkoppeling synchroniseert het rechtstreeks tussen je apparaten, en versleutelde cloudsync is in bèta. Als je je browsergegevens wist, raak je alles kwijt wat niet elders is gesynchroniseerd.",
     "feedbackBefore": "Ik bouw dit nog en heb veel ideeën ",
     "feedbackAfter": ". Ik hoor graag wat werkt, wat niet werkt, en wat je zou willen dat bestond. Feedback is welkom.",
     "sourceLabel": "Bron"
   },
   "settings": {
-    "back": "terug",
+    "back": "Terug",
     "windowTitle": "lotem · instellingen",
     "breadcrumb": "Instellingen",
     "shellSubtitle": "Globale Instellingen",
-    "comingSoonBadge": "binnenkort",
+    "comingSoonBadge": "Binnenkort",
     "helpAria": "Wat is dit?",
-    "groups": { "preferences": "Voorkeuren", "writing": "Schrijven", "data": "Gegevens", "account": "Account" },
+    "groups": {
+      "preferences": "Voorkeuren",
+      "writing": "Schrijven",
+      "data": "Gegevens",
+      "profile": "Account"
+    },
     "tabs": {
       "general": "Algemeen",
       "appearance": "Uiterlijk",
@@ -53,12 +72,14 @@
       "citations": "Citaatstijl",
       "annotation": "Annotaties",
       "backups": "Back-ups",
-      "sync": "Synchronisatie",
+      "sync": "Mapsync",
+      "deviceSync": "Apparaatsync",
       "export": "Exporteren / importeren",
       "data": "Je gegevens",
-      "account": "Account",
+      "profile": "Profiel",
       "about": "Over",
-      "language": "Taal"
+      "language": "Taal",
+      "cloudSync": "Cloudsync"
     },
     "language": {
       "title": "Taal",
@@ -107,8 +128,8 @@
       "off": "Uit",
       "inherit": "Standaard ({{state}})",
       "inheritTooltip": "Geërfd van globale instellingen",
-      "stateOn": "aan",
-      "stateOff": "uit"
+      "stateOn": "Aan",
+      "stateOff": "Uit"
     },
     "accessibility": {
       "title": "Toegankelijkheid",
@@ -169,7 +190,11 @@
       "keyboardHintsHint": "Toon {{modifier}}-sneltoetsen in tooltips en bij hoeken van knoppen.",
       "startupLabel": "Openen bij opstarten",
       "startupHint": "Wat je ziet als je de app start.",
-      "startupOptions": { "lastView": "Laatste weergave", "home": "Start", "brainSpace": "Brain Space" }
+      "startupOptions": {
+        "lastView": "Laatste weergave",
+        "home": "Start",
+        "brainSpace": "Brain Space"
+      }
     },
     "appearance": {
       "title": "Uiterlijk",
@@ -179,16 +204,20 @@
       "themeHint": "Drie paletten. Ze stemmen alles af — blokkleuren, hairlines en zelfs de korrel.",
       "themes": {
         "linen": "Linnen",
-        "linenSub": "standaard",
+        "linenSub": "Standaard",
         "studio": "Studio",
-        "studioSub": "neutraal",
+        "studioSub": "Neutraal",
         "midnight": "Middernacht",
-        "midnightSub": "donker"
+        "midnightSub": "Donker"
       },
       "accentLabel": "Accent",
       "accentHint": "Gebruikt voor hover, focus, actieve bewerkring.",
       "densityLabel": "Dichtheid",
-      "densityOptions": { "cozy": "Gezellig", "default": "Standaard", "compact": "Compact" }
+      "densityOptions": {
+        "cozy": "Gezellig",
+        "default": "Standaard",
+        "compact": "Compact"
+      }
     },
     "templates": {
       "title": "Sjablonen",
@@ -216,8 +245,8 @@
         "quote": "Citaat",
         "loose": "Los eind"
       },
-      "rename": "hernoemen",
-      "tune": "afstemmen"
+      "rename": "Hernoemen",
+      "tune": "Afstemmen"
     },
     "citations": {
       "title": "Citaatstijl",
@@ -225,7 +254,12 @@
       "comingSoonBody": "Kies een globale stijl (Chicago, APA, MLA…) met overschrijvingen per space.",
       "styleLabel": "Standaardstijl",
       "styleHint": "Gebruikt bij het invoegen van een nieuw citaat. Overschrijvingen per space komen later.",
-      "options": { "chicago": "Chicago", "apa": "APA", "mla": "MLA", "ieee": "IEEE" }
+      "options": {
+        "chicago": "Chicago",
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE"
+      }
     },
     "annotation": {
       "title": "Annotaties",
@@ -244,18 +278,33 @@
       "comingSoonBody": "Bulk-export naar .zip, import vanuit een andere LIpsum-bundel of Markdown-directory.",
       "formatLabel": "Exportformaat",
       "formatHint": "Exports per document en per space gebruiken dezelfde standaard.",
-      "formats": { "markdown": "Markdown", "html": "HTML", "pdf": "PDF", "docx": ".docx", "latex": "LaTeX" },
+      "formats": {
+        "markdown": "Markdown",
+        "html": "HTML",
+        "pdf": "PDF",
+        "docx": ".docx",
+        "latex": "LaTeX"
+      },
       "importLabel": "Importeren uit",
       "importHint": "Breng een andere LIpsum-bundel of een directory met Markdown-bestanden binnen.",
-      "importOptions": { "bundle": "LIpsum-bundel (.zip)", "markdown": "Markdown-map", "obsidian": "Obsidian-vault" },
+      "importOptions": {
+        "bundle": "LIpsum-bundel (.zip)",
+        "markdown": "Markdown-map",
+        "obsidian": "Obsidian-vault"
+      },
       "importSpaceLabel": "Een space importeren",
       "importSpaceHint": "Breng een space in deze browser vanuit een Writer-archief (.zip) — een snapshot-download of een mapsync-export van een ander apparaat.",
       "importChooseFile": "Archief kiezen…",
-      "importing": "importeren…",
+      "importing": "Importeren…",
       "importFailed": "Importeren mislukt: {{message}}",
       "comingSoonLabel": "Meer formaten",
       "comingSoonHint": "Bulk-export en -import vanuit Markdown-mappen of Obsidian-vaults.",
-      "comingSoonTooltip": "Gepland — nog niet beschikbaar."
+      "comingSoonTooltip": "Gepland — nog niet beschikbaar.",
+      "storageLabel": "Opslagbescherming",
+      "storageHint": "Of de browser heeft toegezegd de gegevens van deze app te beschermen tegen automatisch opruimen. Dit wordt automatisch gevraagd; als je de app installeert, stemmen browsers veel eerder toe.",
+      "storagePersistent": "Beschermd",
+      "storageBestEffort": "Zonder garantie",
+      "storageUnsupported": "Niet ondersteund in deze browser"
     },
     "data": {
       "title": "Je gegevens",
@@ -272,29 +321,22 @@
     "about": {
       "title": "Over",
       "subtitle": "Build-info en links.",
-      "comingSoonBody": "Zie de /about-pagina voor het verhaal; dit tabblad bevat build-info, licentie en changelog.",
       "versionLabel": "Versie",
       "versionValue": "{{version}}",
-      "buildLabel": "Build",
-      "buildValue": "lokaal",
+      "commitLabel": "Commit",
+      "builtLabel": "Gebouwd",
       "licenseLabel": "Licentie",
       "licenseValue": "PolyForm Noncommercial 1.0.0",
       "linksLabel": "Links",
-      "links": { "source": "Bron", "changelog": "Changelog", "feedback": "Feedback sturen" }
-    },
-    "account": {
-      "title": "Account",
-      "subtitle": "Aanmelden, synchronisatie over apparaten en gedeelde werkruimten.",
-      "comingSoonBody": "Cloud-sync is vandaag niet beschikbaar — Lotem is alleen lokaal. Account, aanmelden en gedeelde werkruimten komen met de sync.",
-      "signedOutLabel": "Aanmelden",
-      "signedOutHint": "Cloud-sync is nog niet beschikbaar. Dit is hier om het ontwerp te tonen.",
-      "signInButton": "Met e-mail aanmelden",
-      "syncLabel": "Dit apparaat synchroniseren",
-      "syncHint": "Zodra je bent aangemeld, repliceren je spaces naar andere apparaten."
+      "links": {
+        "source": "Bron",
+        "changelog": "Changelog",
+        "feedback": "Feedback sturen"
+      }
     },
     "typography": {
       "title": "Typografie",
-      "subtitle": "Standaarden voor alle werelden. Afzonderlijke werelden kunnen overschrijven.",
+      "subtitle": "Standaarden voor de tekst in de editor voor alle documenten. Afzonderlijke documenten kunnen ze overschrijven via de documentinspector.",
       "comingSoonBody": "Kies het prozalettertype, UI-lettertype, standaard leesgrootte, regelhoogte en maat voor nieuwe werelden.",
       "proseFontLabel": "Prozalettertype",
       "uiFontLabel": "UI-lettertype",
@@ -303,7 +345,32 @@
       "lineHeightLabel": "Regelhoogte",
       "measureLabel": "Maat",
       "measureHint": "Maximale regelbreedte.",
-      "measureValue": "64 ch · ~620 px"
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Lettertype van de editor",
+      "editorFontHint": "Het lettertype voor de tekst in de editor. Koppen en de rest van de interface veranderen niet.",
+      "editorFontOptions": {
+        "serif": "Met schreef",
+        "sans": "Schreefloos",
+        "mono": "Vaste breedte"
+      },
+      "editorSizeLabel": "Tekstgrootte in de editor",
+      "editorSizeHint": "Grootte van de tekst in de editor. Geldt alleen voor de editor.",
+      "editorSizeOptions": {
+        "sm": "Klein",
+        "base": "Standaard",
+        "lg": "Groot",
+        "xl": "Extra groot"
+      },
+      "previewLabel": "Voorbeeld",
+      "previewBody": "Pa's wijze lynx bezag vroom het fikse aquaduct. Zweedse ex-vip, behoorlijk gek op quantumfysica.",
+      "perDocLabel": "Typografie van de editor",
+      "perDocHint": "De globale standaard voor dit document overschrijven.",
+      "perDocFontLabel": "Lettertype",
+      "perDocSizeLabel": "Tekstgrootte",
+      "perDocUseDefault": "Standaard gebruiken",
+      "perDocInheritedSuffix": "(standaard)",
+      "followA11yLabel": "Tekstgrootte van Toegankelijkheid volgen",
+      "followA11yHint": "Als dit aanstaat, schaalt de tekst in de editor mee met de tekstgrootte op het tabblad Toegankelijkheid. Zet dit uit om de tekstgrootte in de editor daar los van te houden."
     },
     "shortcuts": {
       "title": "Sneltoetsen",
@@ -333,15 +400,24 @@
       "subtitle": "Exporteer, herstel en maak snapshots van je lokale gegevens.",
       "comingSoonBody": "Geplande lokale snapshots, handmatige export naar .zip en herstel vanuit een eerdere back-up.",
       "intervalLabel": "Interval auto-snapshot",
-      "intervalOptions": { "5min": "5 min", "10min": "10 min", "30min": "30 min", "off": "Uit" },
+      "intervalOptions": {
+        "5min": "5 min",
+        "10min": "10 min",
+        "30min": "30 min",
+        "off": "Uit"
+      },
       "keepLabel": "Bewaren",
       "keepHint": "Oudere snapshots worden automatisch verwijderd.",
-      "keepOptions": { "last50": "Laatste 50", "days7": "7 dagen", "days30": "30 dagen" },
+      "keepOptions": {
+        "last50": "Laatste 50",
+        "days7": "7 dagen",
+        "days30": "30 dagen"
+      },
       "latestLabel": "Laatste",
       "latestValue": "12 min geleden · 1.190 woorden"
     },
     "sync": {
-      "title": "Synchronisatie",
+      "title": "Lokale sync",
       "subtitle": "Stuur je spaces naar een map die je kiest. Wijs naar een Google Drive-, Dropbox- of iCloud-map om tussen apparaten te synchroniseren.",
       "unsupportedTitle": "Niet beschikbaar in deze browser",
       "unsupportedBody": "Mapsync vereist de File System Access API, beschikbaar in Chrome, Edge en andere Chromium-browsers op desktop. Wissel naar een ondersteunde browser.",
@@ -369,13 +445,25 @@
       "neverSynced": "Nooit gesynchroniseerd",
       "justNow": "zojuist",
       "resultsTitle": "Laatste uitvoering",
-      "spaceOk": "gesynchroniseerd",
-      "spaceFailed": "mislukt",
+      "spaceOk": "Gesynchroniseerd",
+      "spaceFailed": "Mislukt",
       "historyTitle": "Recente syncs",
       "historyEmpty": "Nog geen syncs.",
-      "columns": { "when": "Wanneer", "space": "Space", "kind": "Type", "size": "Grootte", "status": "Status" },
-      "kind": { "auto": "auto", "manual": "handmatig" },
-      "status": { "ok": "ok", "error": "fout" }
+      "columns": {
+        "when": "Wanneer",
+        "space": "Space",
+        "kind": "Type",
+        "size": "Grootte",
+        "status": "Status"
+      },
+      "kind": {
+        "auto": "Auto",
+        "manual": "Handmatig"
+      },
+      "status": {
+        "ok": "Ok",
+        "error": "Fout"
+      }
     },
     "space": {
       "breadcrumb": "Space · Instellingen",
@@ -414,8 +502,8 @@
           "quote": "Citaat",
           "loose": "Los eind"
         },
-        "rename": "hernoemen",
-        "tune": "afstemmen"
+        "rename": "Hernoemen",
+        "tune": "Afstemmen"
       },
       "export": {
         "title": "Exporteren",
@@ -423,9 +511,14 @@
         "comingSoonBody": "Exporteer naar Markdown-.zip (vandaag via back-ups), LaTeX, HTML of PDF — alles op één plek.",
         "formatLabel": "Formaat",
         "formatHint": "Markdown verschijnt eerst; de rest volgt.",
-        "formats": { "markdown": "Markdown", "html": "HTML", "pdf": "PDF", "latex": "LaTeX" },
+        "formats": {
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF",
+          "latex": "LaTeX"
+        },
         "lastLabel": "Laatste export",
-        "lastValue": "nooit"
+        "lastValue": "Nooit"
       },
       "general": {
         "title": "Algemeen",
@@ -440,11 +533,15 @@
         "subtitle": "Bepaal hoe deze space wordt gedeeld.",
         "comingSoonBody": "Zichtbaarheid per space en gedeelde links. Komt met cloud-sync.",
         "visibilityLabel": "Zichtbaarheid",
-        "visibilityOptions": { "private": "Privé", "link": "Iedereen met link", "members": "Alleen leden" },
+        "visibilityOptions": {
+          "private": "Privé",
+          "link": "Iedereen met link",
+          "members": "Alleen leden"
+        },
         "linkLabel": "Deelbare link",
         "linkHint": "Standaard alleen-lezen. Bewerkingsrechten volgen Leden.",
         "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
-        "copy": "kopiëren"
+        "copy": "Kopiëren"
       },
       "template": {
         "title": "Sjabloon",
@@ -464,36 +561,47 @@
         "inviteLabel": "Uitnodigen per e-mail",
         "inviteHint": "We sturen ze een link om deze space te bezoeken.",
         "invitePlaceholder": "naam@voorbeeld.com",
-        "inviteButton": "uitnodiging sturen",
+        "inviteButton": "Uitnodiging sturen",
         "membersLabel": "Leden",
-        "roles": { "owner": "eigenaar", "editor": "redacteur", "viewer": "lezer" },
-        "you": "jij"
+        "roles": {
+          "owner": "Eigenaar",
+          "editor": "Redacteur",
+          "viewer": "Lezer"
+        },
+        "you": "Jij"
       },
       "backups": {
         "title": "Back-ups",
-        "subtitle": "Maak een snapshot van deze space als Markdown-.zip die je kunt downloaden en bewaren.",
-        "comingSoonHint": "Formaten LaTeX, HTML en PDF komen eraan. Herstellen vanuit bestand komt met de import.",
+        "subtitle": "Maak een snapshot van deze space als .zip die je kunt downloaden, bewaren en terugzetten.",
         "retentionHint": "We bewaren de {{count}} meest recente snapshots — oudere worden automatisch verwijderd.",
-        "snapshotNow": "nu snapshot",
-        "snapshotting": "snapshotten…",
+        "snapshotNow": "Nu snapshot",
+        "snapshotting": "Snapshotten…",
         "snapshotFailed": "Snapshot mislukt: {{message}}",
-        "restoreLabel": "↑ herstellen vanuit bestand",
         "historyTitle": "Geschiedenis",
-        "empty": "Nog geen snapshots — maak er een met “nu snapshot”.",
-        "columns": { "when": "Wanneer", "kind": "Type", "size": "Grootte", "actions": "" },
-        "kind": { "manual": "handmatig", "auto": "auto", "snapshot": "snapshot" },
-        "download": "↓ downloaden",
-        "delete": "verwijderen",
+        "empty": "Nog geen snapshots — maak er een met “Nu snapshot”.",
+        "columns": {
+          "when": "Wanneer",
+          "kind": "Type",
+          "size": "Grootte",
+          "actions": ""
+        },
+        "kind": {
+          "manual": "Handmatig",
+          "auto": "Auto",
+          "snapshot": "Snapshot"
+        },
+        "download": "↓ Downloaden",
+        "delete": "Verwijderen",
         "deleteConfirm": "Deze snapshot verwijderen? Geen ongedaan maken.",
         "deleted": "Snapshot verwijderd.",
-        "justNow": "zojuist",
-        "restore": "herstellen",
+        "justNow": "Zojuist",
+        "restore": "Herstellen",
         "restoreUnavailable": "Deze snapshot dateert van vóór herstelondersteuning — hij kan alleen worden gedownload.",
         "restoreDialogTitle": "Deze snapshot herstellen?",
         "restoreDialogBody": "De huidige inhoud van deze space wordt vervangen door de snapshot. Eerst wordt een snapshot van de huidige toestand opgeslagen, zodat je dit herstel ongedaan kunt maken.",
         "restoreConfirm": "Herstellen",
         "restoreCancel": "Annuleren",
-        "restoring": "herstellen…",
+        "restoring": "Herstellen…",
         "restored": "Snapshot hersteld.",
         "restoreFailed": "Herstellen mislukt: {{message}}",
         "fileRestoreTitle": "Herstellen vanuit een gedownloade .zip?",
@@ -502,7 +610,7 @@
       "sync": {
         "title": "Synchronisatie",
         "subtitle": "Stuur deze space naar de verbonden map, handmatig of volgens schema. Sync is gescheiden van back-ups.",
-        "folderHint": "Verbind een map in globale Instellingen → Synchronisatie. Dezelfde map wordt voor elke space gebruikt.",
+        "folderHint": "Verbind een map via Globale Instellingen → Lokale sync. Voor elke space wordt dezelfde map gebruikt.",
         "intervalHint": "Hoe vaak deze space automatisch synchroniseert. Kies Standaard om de globale instelling te volgen.",
         "syncNow": "Deze space synchroniseren"
       },
@@ -518,6 +626,283 @@
         "cancel": "Annuleren",
         "confirm": "Space verwijderen"
       }
+    },
+    "pairing": {
+      "title": "Nog een apparaat koppelen",
+      "subtitle": "Het ene apparaat toont een code, het andere scant die. Begin op welk apparaat je wilt.",
+      "qrLabel": {
+        "offer": "Koppelcode van dit apparaat",
+        "answer": "Antwoordcode van dit apparaat"
+      },
+      "payloadLabel": "Of kopieer deze tekst naar het andere apparaat",
+      "tooLarge": "Deze koppelcode is te groot om te tonen. Annuleer en probeer het opnieuw.",
+      "symbolPosition": "Symbool {{index}} van {{total}}",
+      "previousSymbol": "Vorige",
+      "nextSymbol": "Volgende",
+      "creating": "Code van dit apparaat wordt voorbereid…",
+      "failed": "Dit apparaat kon geen koppelcode voorbereiden. Sluit dit en probeer het opnieuw.",
+      "expired": "Die code is verlopen. Sluit dit op beide apparaten en begin opnieuw — een nieuwe code kost maar even.",
+      "keyConfirmationFailed": "Het koppelen is gestopt omdat de apparaten niet dezelfde versleutelingssleutel konden bevestigen. Elk apparaat heeft zijn teksten behouden. Controleer de verbinding en probeer het opnieuw. Maak een back-up van beide apparaten voordat je versleutelingsinstellingen wijzigt.",
+      "keyMismatch": "Dit apparaat kon het andere niet verifiëren: je hebt het al eerder gekoppeld, maar het toonde een andere identiteit. Koppel het niet opnieuw — verwijder het uit de apparatenlijst en let op welk netwerk je gebruikt als je dit niet verwachtte.",
+      "openLabel": "Nog een apparaat koppelen",
+      "openHint": "Toon een code die je andere apparaat kan scannen, zodat de twee rechtstreeks synchroniseren.",
+      "retention": {
+        "label": "Syncgeschiedenis bewaren voor",
+        "hint": "Apparaten die langer weg zijn, bouwen zich opnieuw op uit de huidige inhoud in plaats van de geschiedenis af te spelen.",
+        "days": "{{count}} dagen",
+        "oneYear": "1 jaar"
+      },
+      "scan": {
+        "title": "De code van je andere apparaat lezen",
+        "cameraLabel": "Richt je camera op de code",
+        "cameraStartLabel": "De camera gebruiken",
+        "cameraStopLabel": "De camera stoppen",
+        "cameraScanningLabel": "Zoeken naar een code…",
+        "cameraDeniedLabel": "Cameratoegang is geweigerd. Je kunt nog steeds een foto uploaden of de code hieronder plakken.",
+        "cameraUnavailableLabel": "Er is geen camera beschikbaar op dit apparaat. Je kunt nog steeds een foto uploaden of de code hieronder plakken.",
+        "fileLabel": "Een foto van de code uploaden",
+        "pasteLabel": "Of plak de codetekst",
+        "submitLabel": "Deze code gebruiken",
+        "unreadableLabel": "Er kon geen koppelcode uit die afbeelding worden gelezen.",
+        "unrecognised": "Dat lijkt geen koppelcode van de partner van dit apparaat.",
+        "wrongSession": "Die code hoort bij een andere koppelpoging. Begin opnieuw om hem te gebruiken.",
+        "progress_one": "{{received}} van {{total}} symbolen gelezen. Nog te scannen: symbool {{missing}}.",
+        "progress_other": "{{received}} van {{total}} symbolen gelezen. Nog te scannen: symbolen {{missing}}.",
+        "complete": "Alle symbolen gelezen."
+      },
+      "authenticating": "De code van je andere apparaat wordt gecontroleerd…",
+      "confirm": {
+        "title": "Controleer of de codes gelijk zijn",
+        "body": "Beide apparaten moeten dezelfde zes cijfers tonen. Ga alleen verder als dat zo is.",
+        "codeLabel": "Verificatiecode",
+        "action": "De codes zijn gelijk",
+        "mismatch": "Als ze verschillen, sluit dit dan en begin opnieuw."
+      },
+      "complete": {
+        "title": "Apparaten gekoppeld",
+        "body": "Dit apparaat en je andere apparaat vertrouwen elkaar nu."
+      },
+      "startStep": {
+        "body": "Het ene apparaat toont een code en het andere scant die. Kies wat dit apparaat eerst doet.",
+        "showAction": "Een code tonen om te koppelen",
+        "scanAction": "De code op je andere apparaat scannen"
+      },
+      "offerStep": {
+        "body": "Open op je andere apparaat ‘Nog een apparaat koppelen’ en scan deze code.",
+        "scanAction": "Hij is gescand — het antwoord scannen",
+        "showAction": "Mijn code opnieuw tonen",
+        "ownCode": "Dat is de code van dit apparaat zelf. Scan de code op je andere apparaat."
+      },
+      "replyStep": {
+        "body": "Bijna klaar. Scan dit antwoord met het apparaat waarop je begon.",
+        "revealAction": "De code voor je andere apparaat tonen",
+        "done": "Hij is gescand",
+        "showAction": "De code opnieuw tonen"
+      }
+    },
+    "devices": {
+      "title": "Apparaatsync",
+      "subtitle": "Houd je teksten gelijk op al je apparaten. Apparaten verbinden rechtstreeks met elkaar — er gaat niets via een server.",
+      "list": {
+        "empty": "Nog geen andere apparaten. Koppel er een om je teksten op beide gelijk te houden.",
+        "thisDevice": "Dit apparaat",
+        "removed": "Verwijderd",
+        "added": "Gekoppeld op {{date}}",
+        "lastConnected": "Laatst verbonden {{when}}",
+        "neverConnected": "Niet verbonden sinds het koppelen",
+        "remove": "Verwijderen",
+        "linkConnected": "Verbonden",
+        "linkConnecting": "Verbinden",
+        "linkDropped": "Verbinding verbroken",
+        "linkIdle": "Niet verbonden",
+        "reconnect": "Opnieuw verbinden",
+        "reconnectLabel": "{{name}} opnieuw verbinden",
+        "reconnectUnnamed": "Dit gekoppelde apparaat opnieuw verbinden",
+        "removalLimitation": "Als je een apparaat verwijdert, wordt de verbinding meteen verbroken en kan het niet meer verbinden, maar de teksten die er al op staan worden niet gewist. Ga ervan uit dat een verloren apparaat alles nog heeft. Verwijderen is niet definitief: als je het apparaat opnieuw koppelt — en jullie allebei de cijfers weer bevestigen — werkt de sync weer."
+      }
+    },
+    "profile": {
+      "title": "Profiel",
+      "subtitle": "Hoe je verschijnt als je samenwerkt. Alleen op dit apparaat opgeslagen.",
+      "nameLabel": "Weergavenaam",
+      "nameHint": "Staat naast je cursor als je samenwerkt. Optioneel.",
+      "namePlaceholder": "Anoniem",
+      "hueLabel": "Aanwezigheidskleur",
+      "hueHint": "De kleur die je cursor en selectie aan anderen toont.",
+      "hues": {
+        "presence-1": "Terracotta",
+        "presence-2": "Leisteenblauw",
+        "presence-3": "Mos",
+        "presence-4": "Pruim",
+        "presence-5": "Oker"
+      },
+      "privacyNotice": "Je profiel verlaat dit apparaat nooit. Het labelt je teksten en je cursor als je in meer dan één tabblad werkt."
+    },
+    "cloud": {
+      "title": "Cloudsync (bèta)",
+      "subtitle": "Synchroniseer deze space op al je apparaten. Je teksten worden op dit apparaat versleuteld voordat ze worden geüpload — wij kunnen ze nooit lezen.",
+      "signIn": "Aanmelden",
+      "signOut": "Afmelden",
+      "signInHint": "Stel eerst je wachtwoordzin in — de sync kan pas starten als je teksten versleuteld kunnen worden.",
+      "signInBlocked": "Er staan onversleutelde teksten op dit apparaat. Stel eerst je wachtwoordzin in, zodat ze versleuteld zijn voordat ze synchroniseren.",
+      "signInFailed": "Aanmelden is niet gelukt. Probeer het opnieuw.",
+      "ack": {
+        "title": "Voordat je je aanmeldt",
+        "description": "Cloudsync laat hier alleen zien hoe synchroniseren werkt.",
+        "noServer": "Deze app heeft geen eigen server — het is een lokale app die op je apparaat draait, en daar staan ook je teksten. De sync wordt als proef aangeboden via Dexie Cloud.",
+        "evaluation": "Bij het aanmelden wordt automatisch een proefaccount gemaakt als je er nog geen hebt. Proefaccounts zijn maar 3 dagen geldig — daarna kunnen het account en gesynchroniseerde gegevens verloren gaan.",
+        "confirmLabel": "Ik begrijp dat dit een tijdelijk proefaccount is en dat gesynchroniseerde gegevens na 3 dagen verloren kunnen gaan",
+        "backupLabel": "Ik heb lokale apparaatsync en/of een back-up ingeschakeld (optioneel)",
+        "continue": "Doorgaan",
+        "cancel": "Annuleren"
+      },
+      "keyless": {
+        "checkingTitle": "Je account wordt opgehaald…",
+        "checkingBody": "We controleren of je account al een versleutelingssleutel heeft. Dit duurt maar even.",
+        "fetchFailedTitle": "We konden je account niet ophalen",
+        "fetchFailedBody": "We konden de syncdienst niet bereiken om je account te controleren. Je teksten op dit apparaat zijn veilig.",
+        "fetchRetry": "Opnieuw proberen",
+        "offlineTitle": "Je bent offline",
+        "offlineBody": "We halen je account verder op zodra je weer online bent.",
+        "lockedTitle": "Je teksten zijn op dit apparaat vergrendeld",
+        "lockedBody": "Dit account heeft al een versleutelingssleutel. Voer de wachtwoordzin in die je op een ander apparaat hebt gemaakt om het hier te ontgrendelen.",
+        "lockedAction": "Nu ontgrendelen",
+        "noKeyTitle": "Dit account heeft nog geen versleutelingssleutel",
+        "noKeyBody": "Stel een wachtwoordzin in om je teksten te versleutelen voordat ze synchroniseren. Je gebruikt hem ook om je andere apparaten te ontgrendelen.",
+        "noKeyAction": "Versleuteling instellen"
+      },
+      "forgetDevice": "Versleuteling op dit apparaat vergeten",
+      "forgetDeviceHint": "Verwijdert de sleutel uit deze browser. Je gesynchroniseerde gegevens en andere apparaten veranderen niet.",
+      "setUp": "Versleuteling instellen",
+      "unlock": "Ontgrendelen op dit apparaat",
+      "email": {
+        "label": "E-mail",
+        "placeholder": "jij@example.com",
+        "submit": "Doorgaan",
+        "cancel": "Annuleren"
+      },
+      "otp": {
+        "label": "Eenmalige code",
+        "submit": "Verifiëren",
+        "cancel": "Annuleren"
+      },
+      "passphrase": {
+        "title": "Maak je wachtwoordzin",
+        "description": "Je wachtwoordzin versleutelt je teksten voordat ze worden geüpload. Kies iets langs dat je onthoudt — minstens 12 tekens.",
+        "label": "Wachtwoordzin",
+        "confirmLabel": "Wachtwoordzin bevestigen",
+        "placeholder": "Minstens 12 tekens",
+        "tooShort": "Gebruik minstens 12 tekens.",
+        "mismatch": "De wachtwoordzinnen komen niet overeen.",
+        "strength": "Sterkte",
+        "hintWeak": "Zwak",
+        "hintFair": "Redelijk",
+        "hintStrong": "Sterk",
+        "submit": "Maken",
+        "cancel": "Annuleren"
+      },
+      "unlockDialog": {
+        "title": "Dit apparaat ontgrendelen",
+        "description": "Voer je wachtwoordzin in om je teksten op dit apparaat te ontsleutelen.",
+        "label": "Wachtwoordzin",
+        "submit": "Ontgrendelen",
+        "cancel": "Annuleren",
+        "wrong": "Die wachtwoordzin klopt niet. Probeer het opnieuw of gebruik je herstelcode.",
+        "useRecovery": "Een herstelcode gebruiken",
+        "recoveryLabel": "Herstelcode",
+        "recoverySubmit": "Herstellen",
+        "recoveryWrong": "Die herstelcode hoort niet bij dit account.",
+        "noEscrow": "Er is nog geen sleutel om te ontgrendelen op dit apparaat. Meld je eerst aan — je versleutelde sleutel komt mee met de gegevens van je account.",
+        "failed": "Er ging iets mis bij het ontgrendelen. Probeer het opnieuw."
+      },
+      "recovery": {
+        "title": "Bewaar je herstelcode",
+        "description": "Dit is de enige weg terug naar je versleutelde teksten als alle apparaten de wachtwoordzin vergeten. Bewaar hem op een veilige plek — we kunnen hem niet nog eens tonen.",
+        "passphraseNote": "Je wachtwoordzin op dit apparaat onthouden is handig en beschermt de kopie op onze servers — maar het helpt niet als dit apparaat kwijtraakt of wordt gestolen.",
+        "codeNote": "De herstelcode is de enige weg terug als alle apparaten de wachtwoordzin vergeten. Raak je zowel de wachtwoordzin als deze code kwijt, dan zijn je teksten niet te herstellen.",
+        "confirmStored": "Ik heb mijn herstelcode op een veilige plek bewaard",
+        "done": "Klaar"
+      },
+      "status": {
+        "label": "Synchronisatie",
+        "initial": "Opstarten",
+        "notInSync": "Wachten op sync",
+        "pushing": "Wijzigingen uploaden",
+        "pulling": "Wijzigingen downloaden",
+        "inSync": "Bijgewerkt",
+        "offline": "Offline",
+        "error": "Syncprobleem"
+      },
+      "reconcile": {
+        "failedTitle": "Sync kon niet worden afgerond",
+        "failedBody": "Sommige wijzigingen van je andere apparaten zijn nog niet toegepast. Je teksten zijn veilig — er is niets verloren gegaan.",
+        "retry": "Opnieuw proberen"
+      },
+      "disclosure": {
+        "title": "Wat de server wel en niet kan zien",
+        "hiddenTitle": "Wat hij nooit ziet",
+        "visibleTitle": "Wat hij wel ziet",
+        "encrypted": "Je teksten. De inhoud van documenten en notities, titels, annotaties en citaatgegevens worden op dit apparaat versleuteld voordat ze worden geüpload, dus de server bewaart alleen versleutelde tekst.",
+        "ids": "Kenmerken van records en hoe ze samenhangen",
+        "timestamps": "Wanneer records zijn gemaakt en gewijzigd",
+        "kinds": "Soorten notities, en sleutels en jaren van citaten",
+        "email": "Het e-mailadres waarmee je je aanmeldt",
+        "network": "Synctijden en je IP-adres"
+      },
+      "conflict": {
+        "bannerTitle": "Deze notities zijn op een ander apparaat vergrendeld",
+        "bannerBody": "Voer de wachtwoordzin in die je daar hebt gemaakt om ze te ontgrendelen.",
+        "bannerAction": "Nu ontgrendelen",
+        "unlockTitle": "Ontgrendel je notities",
+        "unlockDescription": "Voer de wachtwoordzin in die je op je andere apparaat hebt gemaakt. Vanaf nu gebruik je die.",
+        "unlockLabel": "Wachtwoordzin",
+        "unlockSubmit": "Ontgrendelen",
+        "unlockWrong": "Die wachtwoordzin klopt niet. Probeer het opnieuw.",
+        "noPassphrase": "Ik heb die wachtwoordzin niet",
+        "eraseTitle": "De kopie van het account wissen?",
+        "eraseBody": "Als dit apparaat synchroniseert, wist Writer de versleutelde notities en bijlagen van het account. De teksten die je op dit apparaat kunt openen, blijven bewaard.",
+        "eraseWarningTitle": "Dit kan niet ongedaan worden gemaakt",
+        "eraseWarningBody": "Je kunt de gewiste kopie niet terughalen uit je account. Andere apparaten hebben misschien nog lokale kopieën en back-ups.",
+        "eraseFailed": "Writer kon de kopie van het account niet wissen. Controleer of je bij het juiste account bent aangemeld en probeer het opnieuw, of ga terug om je notities te ontgrendelen.",
+        "eraseWord": "WISSEN",
+        "eraseConfirmLabel": "Typ {{word}} om te bevestigen",
+        "eraseConfirm": "De kopie van het account wissen",
+        "eraseBack": "Terug"
+      },
+      "deviceLimit": {
+        "title": "Dit account heeft al vier apparaten",
+        "body": "Cloudsync is in bèta en ondersteunt voorlopig vier apparaten. Geef de plek vrij van een apparaat dat je niet meer gebruikt, of meld je op een ervan af, en probeer het hier opnieuw.",
+        "betaNotice": "Cloudsync is in bèta: voorlopig vier apparaten per account, later meer. Bewaar lokale back-ups van belangrijke teksten op minstens één apparaat."
+      },
+      "devices": {
+        "title": "Je apparaten",
+        "count": "{{used}} van {{limit}} apparaten in gebruik",
+        "thisDevice": "Dit apparaat",
+        "deviceLabel": "Apparaat {{number}}",
+        "thisDeviceBadge": "Dit apparaat",
+        "inactiveBadge": "Inactief",
+        "joined": "Toegevoegd op {{date}}",
+        "lastSeen": "Laatst gezien {{when}}",
+        "empty": "Nog geen apparaten. Dit apparaat komt in de lijst zodra je teksten versleuteld zijn.",
+        "signOut": "Afmelden",
+        "signOutAria": "Afmelden op dit apparaat",
+        "revoke": "Plek vrijgeven",
+        "revokeAria": "Plek van {{name}} vrijgeven",
+        "revokeTitle": "De plek van dit apparaat vrijgeven?",
+        "revokeBody": "De plek is meteen vrij, dus een ander apparaat kan hem gebruiken. Dat apparaat wordt gevraagd zich af te melden, maar blijft tot dan synchroniseren.",
+        "revokeConfirm": "Plek vrijgeven",
+        "revokeCancel": "Annuleren"
+      },
+      "revoked": {
+        "title": "De plek van dit apparaat in je account is vrijgegeven",
+        "body": "Het heeft geen plek meer. Meld je af om dit af te ronden — je teksten blijven op dit apparaat."
+      },
+      "backupNudge": {
+        "title": "Deze notities staan alleen op dit apparaat",
+        "body": "Meld je aan om er een back-up van te maken. Tot die tijd raak je ze kwijt als je deze browser wist."
+      },
+      "tabTitle": "Cloudsync",
+      "tabSubtitle": "Meld je aan om je teksten via de cloud tussen apparaten te synchroniseren, versleuteld zodat de server ze niet kan lezen."
     }
   },
   "notFound": {
@@ -532,19 +917,30 @@
     "headingAccent": "ga je starten?",
     "chooseLegend": "Kies een sjabloon",
     "stage": {
-      "pre-alpha": "experimenteel",
-      "alpha": "vroeg",
-      "beta": "beta"
+      "pre-alpha": "Experimenteel",
+      "alpha": "Vroeg",
+      "beta": "Beta"
     },
     "nameLabel": "Naam",
     "tagLabel": "Tag",
-    "syncLabel": "cloud-sync —",
-    "syncValue": "uit, lokaal",
+    "syncLabel": "Cloud-sync —",
+    "syncValue": "Uit, lokaal",
     "syncTooltip": "Cloud-sync is niet beschikbaar — deze app is voorlopig alleen lokaal.",
-    "creating": "aan het maken…",
+    "creating": "Aan het maken…",
     "submitLabel": "{{name}} binnengaan",
-    "newSpace": "nieuwe space",
-    "back": "terug"
+    "newSpace": "Nieuwe space",
+    "back": "Terug",
+    "lock": {
+      "mismatchTitle": "De versleutelingssleutel van je account is gewijzigd",
+      "mismatchBody": "Dit apparaat heeft een andere sleutel, dus spaces maken is gepauzeerd. Los het sleutelconflict op in je accountinstellingen.",
+      "keylessTitle": "Je teksten zijn op dit apparaat vergrendeld",
+      "keylessBody": "Je bent aangemeld zonder versleutelingssleutel, dus spaces maken is gepauzeerd. Ontgrendel de versleuteling of stel die in via je accountinstellingen.",
+      "lockedTitle": "Je teksten zijn vergrendeld",
+      "lockedBody": "De space kon niet worden gemaakt omdat de versleuteling op dit apparaat vergrendeld is. Los dit op in je accountinstellingen en probeer het opnieuw.",
+      "failedTitle": "Er ging iets mis",
+      "failedBody": "De space kon niet worden gemaakt. Probeer het opnieuw.",
+      "action": "Cloudsync-instellingen openen"
+    }
   },
   "dump": {
     "headerCount": "Brain Space · {{count}} ongesorteerd",
@@ -553,34 +949,68 @@
     "mobileNote": "Het canvas heeft een muis of trackpad nodig.",
     "openInWrite": "Openen in Schrijven →"
   },
+  "notebook": {
+    "choosePhotos": "Foto's kiezen",
+    "takePhoto": "Foto maken",
+    "emptyTitle": "Nog geen pagina's",
+    "emptyBody": "Voeg een foto toe of kies meerdere afbeeldingen om dit notitieboek te beginnen.",
+    "processing": "Pagina's worden voorbereid…",
+    "importError": "De gekozen foto kon niet worden toegevoegd",
+    "remainingPhotos_zero": "Dit notitieboek is vol. Verwijder een pagina of kies een ander notitieboek.",
+    "remainingPhotos_one": "Je kunt nog 1 foto aan dit notitieboek toevoegen. Kies één foto om het opnieuw te proberen.",
+    "remainingPhotos_other": "Je kunt nog maximaal {{count}} foto's aan dit notitieboek toevoegen. Kies minder foto's om het opnieuw te proberen.",
+    "pageUnavailable": "De afbeelding van deze pagina is niet beschikbaar.",
+    "loading": "Notitieboek laden…",
+    "pageRail": "Pagina's van het notitieboek",
+    "pageLabel": "Pagina {{page}}",
+    "pagePosition": "Pagina {{current}} van {{total}}",
+    "previousPage": "Vorige pagina",
+    "nextPage": "Volgende pagina",
+    "pageActions": "Pagina-acties",
+    "rotateClockwise": "Rechtsom draaien",
+    "moveEarlier": "Naar voren verplaatsen",
+    "moveLater": "Naar achteren verplaatsen",
+    "deletePage": "Pagina verwijderen",
+    "deletePageTitle": "Pagina verwijderen?",
+    "deletePageDescription": "De pagina en de opgeslagen afbeeldingen ervan worden definitief verwijderd.",
+    "cancel": "Annuleren",
+    "originalView": "Origineel",
+    "vectorView": "Vector",
+    "vectorPage": "Pagina {{page}} als vector",
+    "vectorInvalid": "De opgeslagen vectorpagina kon niet worden gecontroleerd. De originele afbeelding is nog beschikbaar.",
+    "pageActionError": "Deze pagina van het notitieboek kon niet worden bijgewerkt"
+  },
   "brainSpace": {
     "canvas": {
-      "emptyTitle": "begin te dumpen",
-      "emptyHint": "kies een kaarttype hieronder",
-      "pendingHint": "shift-klik een andere notitie om te verbinden · esc om te annuleren"
+      "pdfFailed": "Deze PDF kon niet aan BrainSpace worden toegevoegd. Controleer of het bestand in de bibliotheek van deze space staat en probeer het opnieuw.",
+      "emptyTitle": "Begin te dumpen",
+      "emptyHint": "Kies een kaarttype hieronder",
+      "pendingHint": "Shift-klik een andere notitie om te verbinden · esc om te annuleren"
     },
     "note": {
       "deleteNote": "Notitie verwijderen",
       "addPicture": "Afbeelding toevoegen",
-      "addPictureCta": "voeg een afbeelding toe",
+      "addPictureCta": "Voeg een afbeelding toe",
       "openLinkedDoc": "Gekoppeld document openen",
+      "openLinkedPdf": "Gekoppelde PDF openen",
+      "pdfUnavailable": "PDF niet beschikbaar",
       "fetchedContent": "Opgehaalde inhoud",
       "openDetailsLabel": "Details openen",
       "openDetailsTitle": "Detailpaneel openen",
-      "titlePlaceholder": "titel",
-      "addTitleCta": "titel",
-      "bodyEmpty": "(klik om te schrijven)",
+      "titlePlaceholder": "Titel",
+      "addTitleCta": "Titel",
+      "bodyEmpty": "(Klik om te schrijven)",
       "viewImage": "{{name}} bekijken",
       "removeImage": "{{name}} verwijderen",
       "resize": "Notitie vergroten/verkleinen",
       "days": {
-        "sun": "zo",
-        "mon": "ma",
-        "tue": "di",
-        "wed": "wo",
-        "thu": "do",
-        "fri": "vr",
-        "sat": "za"
+        "sun": "Zo",
+        "mon": "Ma",
+        "tue": "Di",
+        "wed": "Wo",
+        "thu": "Do",
+        "fri": "Vr",
+        "sat": "Za"
       }
     },
     "drawer": {
@@ -593,7 +1023,7 @@
       "bodyPlaceholder": "Schrijf iets…",
       "picturesLabel": "Afbeeldingen",
       "addPicture": "Afbeelding toevoegen",
-      "pictureLimitHint": "limiet van {{count}} bereikt — verwijder er één om een nieuwe toe te voegen.",
+      "pictureLimitHint": "Limiet van {{count}} bereikt — verwijder er één om een nieuwe toe te voegen.",
       "linkedDocLabel": "Gekoppeld document",
       "noLinkedDoc": "— Geen gekoppeld document —",
       "untitledDoc": "Naamloos",
@@ -601,10 +1031,25 @@
       "incomingConnection": "Inkomende verbinding",
       "outgoingConnection": "Uitgaande verbinding",
       "connectionsHeading": "Verbindingen ({{count}})",
-      "connectionsEmpty": "shift-klik een andere notitie op het canvas om te verbinden.",
+      "connectionsEmpty": "Shift-klik een andere notitie op het canvas om te verbinden.",
       "untitledNote": "(naamloos)",
       "removeConnection": "Verbinding verwijderen",
       "deleteNote": "Notitie verwijderen"
+    },
+    "kinds": {
+      "note": "Gedachte",
+      "char": "Persoon",
+      "place": "Plaats",
+      "lore": "Achtergrond",
+      "question": "Vraag",
+      "source": "Bron",
+      "claim": "Bewering",
+      "figure": "Figuur",
+      "todo": "Taak",
+      "loose-end": "Los eindje",
+      "blank": "Leeg",
+      "image": "Afbeelding",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -638,58 +1083,65 @@
     "title": "Citaten",
     "breadcrumb": "Bronnen / ",
     "entries": "{{count}} items",
-    "searchPlaceholder": "auteurs, tags, jaar…",
-    "upload": "↑ .bib / .ris uploaden",
-    "add": "toevoegen",
-    "cancel": "annuleren",
-    "columns": { "tag": "Tag", "authors": "Auteurs", "title": "Titel", "year": "Jaar", "type": "Type", "used": "Gebruikt" },
+    "searchPlaceholder": "Auteurs, tags, jaar…",
+    "upload": "↑ .Bib / .ris uploaden",
+    "add": "Toevoegen",
+    "cancel": "Annuleren",
+    "columns": {
+      "tag": "Tag",
+      "authors": "Auteurs",
+      "title": "Titel",
+      "year": "Jaar",
+      "type": "Type",
+      "used": "Gebruikt"
+    },
     "style": "Stijl — Chicago (Auteur-datum)",
     "exportBib": "Exporteren Als .bib",
     "summary": "{{filtered}} getoond · {{shown}} op deze pagina",
     "prevPage": "Vorige pagina",
     "nextPage": "Volgende pagina",
-    "empty": "nog geen citaten",
-    "noMatch": "geen rijen komen overeen met je zoekopdracht.",
-    "importHint": "importeer een .bib of voeg er handmatig één toe.",
+    "empty": "Nog geen citaten",
+    "noMatch": "Geen rijen komen overeen met je zoekopdracht.",
+    "importHint": "Importeer een .bib of voeg er handmatig één toe.",
     "pasteHeader": "Plak BibTeX of een titel",
-    "addCitation": "citaat toevoegen",
-    "manualCancel": "annuleren",
-    "adding": "toevoegen…",
+    "addCitation": "Citaat toevoegen",
+    "manualCancel": "Annuleren",
+    "adding": "Toevoegen…",
     "parsing": "{{name}} parsen…",
     "imported": "{{added}} citaat{{addedPlural}} geïmporteerd{{skippedSuffix}}.",
     "skippedSuffix": ", {{skipped}} duplicaat{{skippedPlural}} overgeslagen",
     "skippedSuffixShort": ", {{skipped}} overgeslagen",
     "failed": "Parsen mislukt: {{message}}",
     "failedManual": "Mislukt: {{message}}",
-    "addedOne": "1 citaat toegevoegd.",
+    "addedOne": "1 Citaat toegevoegd.",
     "unknownAuthor": "(onbekend)",
     "unknownError": "onbekende fout",
     "edit": {
-      "save": "opslaan",
-      "saving": "opslaan…",
-      "cancel": "annuleren",
-      "delete": "verwijderen",
-      "edit": "bewerken",
+      "save": "Opslaan",
+      "saving": "Opslaan…",
+      "cancel": "Annuleren",
+      "delete": "Verwijderen",
+      "edit": "Bewerken",
       "tagLabel": "Tag",
       "authorsLabel": "Auteurs",
       "titleLabel": "Titel",
       "yearLabel": "Jaar",
       "typeLabel": "Type",
       "duplicateKey": "Tag „{{key}}\" wordt al gebruikt in deze space.",
-      "updated": "1 citaat bijgewerkt.",
-      "deleteOne": "1 citaat verwijderd.",
+      "updated": "1 Citaat bijgewerkt.",
+      "deleteOne": "1 Citaat verwijderd.",
       "confirmDeleteUsed": "Dit citaat wordt {{count}}× gebruikt in je documenten. Toch verwijderen?",
       "confirmDeleteSingle": "Citaat „{{key}}\" verwijderen? Geen ongedaan maken.",
       "untitled": "(naamloos)"
     },
     "bulk": {
       "selectedSummary": "{{count}} geselecteerd",
-      "deleteSelected": "verwijderen",
-      "setTypePrompt": "type instellen",
+      "deleteSelected": "Verwijderen",
+      "setTypePrompt": "Type instellen",
       "setTypeAria": "Type instellen voor geselecteerde citaten",
-      "chooseOption": "kies…",
+      "chooseOption": "Kies…",
       "ariaLabel": "Bulkacties",
-      "clearSelection": "wissen",
+      "clearSelection": "Wissen",
       "deleted": "{{count}} citaten verwijderd.",
       "typeApplied": "Type {{type}} toegepast op {{count}} citaten.",
       "confirmDelete": "{{count}} citaat(en) verwijderen? Geen ongedaan maken."
@@ -700,7 +1152,7 @@
       "selectCitationAria": "Citaat {{key}} selecteren",
       "collapseCitationAria": "Citaat {{key}} samenvouwen",
       "usedCount": "{{count}}× gebruikt",
-      "unused": "ongebruikt",
+      "unused": "Ongebruikt",
       "copyTag": "Tag kopiëren",
       "copyTagAria": "Tag {{value}} kopiëren",
       "copiedTitle": "Gekopieerd",
@@ -708,6 +1160,157 @@
     },
     "manualAdd": {
       "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Bibliotheek",
+    "heading": "Bibliotheek",
+    "emptyCaption": "Upload een PDF om die naast je tekst te lezen en te markeren.",
+    "upload": {
+      "action": "PDF toevoegen",
+      "busy": "PDF wordt toegevoegd…",
+      "reason": {
+        "failed": "{{name}} kon niet worden geüpload.",
+        "mime": "{{name}} is geen PDF.",
+        "size": "{{name}} is groter dan de limiet van 50 MB.",
+        "not-pdf": "{{name}} is geen geldige PDF.",
+        "corrupt": "{{name}} kon niet worden gelezen — het bestand is misschien beschadigd."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} pagina",
+      "pages_other": "{{count}} pagina's",
+      "openAria": "{{name}} openen",
+      "deleteAria": "{{name}} verwijderen",
+      "deleteTitle": "Deze PDF verwijderen?",
+      "deleteDescription": "De markeringen worden verwijderd. Notities houden hun tekst, maar verliezen de bron.",
+      "deleteConfirm": "Verwijderen",
+      "deleteCancel": "Annuleren"
+    },
+    "row": {
+      "highlights_one": "{{count}} markering",
+      "highlights_other": "{{count}} markeringen",
+      "noHighlights": "—",
+      "menuAria": "Acties voor {{name}}",
+      "menuOpen": "Openen",
+      "menuDelete": "Verwijderen…"
+    },
+    "list": {
+      "counts": "{{pdfs}} PDF's · {{annotations}} annotaties",
+      "searchPlaceholder": "Zoek op titel, auteur, tag…",
+      "searchLabel": "De bibliotheek doorzoeken",
+      "filtersLabel": "De bibliotheek filteren",
+      "filterAll": "Alle",
+      "filterUnread": "Ongelezen",
+      "filterAnnotated": "Geannoteerd",
+      "filterCited": "Geciteerd",
+      "citedUnavailable": "Heeft citaatkoppelingen nodig — nog niet beschikbaar.",
+      "sortValue": "Sorteren: {{value}}",
+      "sortRecent": "Recent",
+      "sortName": "Naam",
+      "sortPages": "Pagina's",
+      "groupToday": "Vandaag toegevoegd",
+      "groupThisWeek": "Eerder deze week",
+      "empty": "Geen PDF's gevonden.",
+      "footerShowing": "{{shown}} van {{total}} getoond · Zet bestanden ergens op deze pagina neer",
+      "footerBrainSpace": "Toevoegen aan <strong>Brain Space</strong> is optioneel — vanuit de lezer, of sleep een rij naar het canvas",
+      "dropHint": "Zet PDF's hier neer om ze toe te voegen"
+    },
+    "viewer": {
+      "prevPage": "Vorige pagina",
+      "nextPage": "Volgende pagina",
+      "pageReadout": "Pagina {{page}} / {{total}}",
+      "pageLabel": "Pagina {{page}} van {{total}}",
+      "loading": "Pagina wordt weergegeven…",
+      "errorTitle": "Deze PDF kon niet worden weergegeven.",
+      "errorBody": "Het bestand is misschien beschadigd, of de lezer kon niet starten.",
+      "retry": "Opnieuw proberen"
+    }
+  },
+  "mediaViewer": {
+    "back": "Terug naar bibliotheek",
+    "missingTitle": "PDF niet gevonden",
+    "missingCaption": "Deze PDF staat niet meer in de bibliotheek."
+  },
+  "mediaPicker": {
+    "title": "Een PDF kiezen",
+    "description": "Voeg een PDF uit je bibliotheek toe of upload een nieuwe.",
+    "empty": "Nog geen PDF's — upload er een om toe te voegen.",
+    "choose": "Kiezen"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Geel",
+      "pink": "Roze",
+      "blue": "Blauw",
+      "green": "Groen",
+      "ash": "Lavendel"
+    },
+    "markAria": "Markering, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Selectie annoteren",
+    "underline": "Onderstrepen",
+    "strikethrough": "Doorhalen",
+    "note": "Notitie",
+    "cite": "Citeren",
+    "noteEyebrow": "P. {{page}} · Markering + notitie",
+    "noteCancelHint": "Esc annuleert",
+    "noteSaveHint": "↵ Opslaan",
+    "noteSaving": "Opslaan…",
+    "noteSaveFailed": "Je notitie kon niet worden opgeslagen. Druk op Enter om het opnieuw te proberen.",
+    "notePlaceholder": "Voeg een notitie toe…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Notitie toevoegen…",
+    "editNote": "Notitie bewerken…",
+    "remove": "{{kind}} verwijderen",
+    "kinds": {
+      "highlight": "Markering",
+      "underline": "Onderstreping",
+      "strikethrough": "Doorhaling"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Markeringen en notities",
+    "pageLabel": "P. {{page}}",
+    "emptyCaption": "Selecteer tekst in de PDF om die te markeren.",
+    "timestampWithNote": "{{time}} · notitie"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Paginaminiaturen",
+    "railToggle": "Leespanelen",
+    "info": "Documentinfo",
+    "overflow": "Meer",
+    "focus": {
+      "enter": "Focusmodus",
+      "exit": "Focusmodus verlaten"
+    },
+    "tick": "Markering op pagina {{page}}",
+    "crumbSuffix": " · pagina {{page}} van {{total}}",
+    "thumbs": {
+      "region": "Paginaminiaturen",
+      "page": "Pagina {{page}}"
+    },
+    "rows": {
+      "name": "Naam",
+      "pages": "Pagina's",
+      "size": "Grootte",
+      "added": "Toegevoegd",
+      "highlights": "Markeringen"
+    },
+    "menu": {
+      "zoomIn": "Inzoomen",
+      "zoomOut": "Uitzoomen",
+      "resetZoom": "Zoom herstellen",
+      "addToBrainSpace": "Toevoegen aan BrainSpace",
+      "openLibrary": "Bibliotheek openen"
+    },
+    "zoom": {
+      "zoomIn": "Inzoomen",
+      "zoomOut": "Uitzoomen",
+      "reset": "Zoom herstellen, nu {{pct}}%"
     }
   }
 }

@@ -1,4 +1,5 @@
 {
+  "exportError": "De export kon niet worden opgeslagen. Controleer de bestandsextensie en probeer een andere map.",
   "bootErrorLabel": "Opstartfout",
   "bootErrorResetHint": "Als dit blijft gebeuren, kun je de lokale gegevens van de app wissen en opnieuw beginnen.",
   "bootErrorResetAction": "Lokale gegevens opnieuw instellen…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Hiermee wordt alles permanent verwijderd wat deze app in je browser heeft opgeslagen — documenten, notities, citaten en back-ups. Dit kan niet ongedaan worden gemaakt.",
   "bootErrorResetConfirm": "Alles wissen",
   "bootErrorResetCancel": "Annuleren",
+  "cloudKeyErrorLabel": "Je notities kunnen niet worden geopend",
+  "cloudKeyErrorTitle": "Deze notities zijn op een ander apparaat vergrendeld",
+  "cloudKeyErrorBody": "Voer de wachtwoordzin in die je daar hebt gemaakt om ze te ontgrendelen. Dit apparaat is aangemeld, maar kan ze nog niet lezen.",
+  "cloudKeyErrorUnlockAction": "Ontgrendelen in instellingen",
+  "cloudKeyErrorResetAction": "Dit apparaat resetten",
+  "cloudKeyErrorResetTitle": "Dit apparaat resetten?",
+  "cloudKeyErrorResetBody": "Hiermee wis je de notities in deze browser en begin je opnieuw. Notities op je andere apparaten blijven bewaard.",
+  "cloudKeyErrorResetConfirm": "Dit apparaat resetten",
+  "cloudKeyErrorResetCancel": "Annuleren",
+  "cloudKeyErrorResetFailedTitle": "Dit apparaat kon niet worden gereset",
+  "cloudKeyErrorResetFailedBody": "Er ging iets mis bij het wissen van dit apparaat. Er is niets gewijzigd.",
+  "cloudKeyErrorResetRetry": "Opnieuw proberen",
+  "routeErrorLabel": "Er ging iets mis",
+  "routeErrorHint": "Herladen helpt meestal.",
+  "routeErrorReload": "Herladen",
   "booting": "Opstarten…"
 }

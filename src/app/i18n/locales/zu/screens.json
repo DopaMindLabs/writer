@@ -1,4 +1,13 @@
 {
+  "editor": {
+    "crdtErrorTitle": "Le dokhumenti ayikwazanga ukuvuleka",
+    "crdtErrorBody": "Kukhona okungahambanga kahle ngesikhathi kulungiselwa ukuhlela le dokhumenti. Umsebenzi wakho ogciniwe uphephile.",
+    "crdtErrorRetry": "Zama futhi",
+    "bodyLabel": "Umbhalo wedokhumenti",
+    "emptyTitle": "Isikhala esingenalutho",
+    "emptyBody": "Khetha idokhumenti kubha eseceleni ukuze uqale ukubhala.",
+    "placeholder": "Qala ukubhala…"
+  },
   "home": {
     "subtitle": "Umhlaba wokubhala wamahhala",
     "titleMain": "LIpsum",
@@ -7,17 +16,22 @@
     "tagline": "Indawo ekhululekile yokubhala obudude — izindaba, ucwaningo, iziqephu, ijenali.",
     "continueWriting": "Qhubeka nokubhala",
     "startNewSpace": "Qala indawo entsha",
-    "syncOffChip": "ukuvumelanisa/amakhophi asandulela awakho · idatha ingalahleka",
-    "syncOnChip": "ukuvumelanisa kwefoldha kusebenza",
+    "deviceSync": "Ukuvumelanisa kwamadivayisi",
+    "releaseTitle": "Ukukhishwa okulandelayo: {{date}}",
+    "releaseBody": "Ngaphambi kokukhishwa okulandelayo, setha ifolda yokuvumelanisa yasendaweni noma isipele — idatha ekulesi siphequluli kuphela ingalahleka.",
+    "releaseCountdown_one": "Kusele usuku olungu-{{count}}",
+    "releaseCountdown_other": "Kusele izinsuku ezingu-{{count}}",
+    "syncOffChip": "Ukuvumelanisa/amakhophi asandulela awakho · idatha ingalahleka",
+    "syncOnChip": "Ukuvumelanisa kwefoldha kusebenza",
     "syncOnTitle": "Ukuvumelanisa Kwefoldha Kusebenza",
     "syncOnBody": "Umsebenzi wakho uvumelaniswa ku-foldha ethi «{{folder}}» kule divayisi.",
     "warningTitle": "Ukwakhiwa ngaphambi kokukhishwa",
-    "warningBody": "Ayikho ukuvumelanisa kwedatha. Konke kuhlala esiphequluli sakho futhi ukusula isigcino sawo kuzakulahleka umsebenzi wakho. Ungavumela ukuvumelanisa kufoldha yendawo ku-Izilungiselelo Zomhlaba → Ukuvumelanisa.",
+    "warningBody": "Akukho ukuvumelanisa kwedatha. Konke kukusiphequluli sakho futhi ukusula inqolobane kuzosula umsebenzi wakho. Ungavula ukuvumelanisa nefolda yasendaweni ku-Izilungiselelo Zomhlaba → Ukuvumelanisa kwasendaweni.",
     "versionLine": "Inguqulo {{version}}"
   },
   "about": {
-    "back": "buyela",
-    "title": "mayelana",
+    "back": "Buyela",
+    "title": "Mayelana",
     "greeting": "Sawubona,",
     "paragraph1": "Loku kwenzelwe umbhali oqala kabusha ngaso sonke isikhathi. Lowo ovula idokhumenti entsha, abhale izigatjana ezintathu (noma ayikho), bese athi cishe amaminithi angama-40 elungisa uhlobo lwamagama. Lowo izinhlelo zakhe ezinhle ezibuya phakathi nobusuku futhi zimphazamise. Lowo onezikhangelo eziyishumi nane, amadaftha ayisithupha, nedaftha elingangeni phambili inyanga yonke.",
     "paragraph2Before": "Ngazi, ngoba lowo ngikhona ",
@@ -27,23 +41,23 @@
     "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
     "statusLabel": "Isimo",
     "statusValueStrong": "{{version}}",
-    "statusValueRest": " — ayikho ukuvumelanisa kwedatha. Yonke idatha igcinwa ku-IndexedDB kusiphequluli sakho sendawo. Uma usula isigcino sesiphequluli sakho, umsebenzi wakho uzalahleka.",
+    "statusValueRest": " — umsebenzi wakho ugcinwa ku-IndexedDB yesiphequluli sakho sasendaweni. Ukumatanisa kuwuvumelanisa ngqo phakathi kwamadivayisi akho, kanti ukuvumelanisa kwefu okubethelwe kuse-beta. Uma usula idatha yesiphequluli, uzolahlekelwa yikho konke okungavumelanisiwe kwenye indawo.",
     "feedbackBefore": "Ngisalwakha loku futhi nginemicabango eminingi ",
     "feedbackAfter": ". Ngingathanda ukuzwa okusebenzayo, okungasebenzi, nokufisa ukuba khona. Impendulo iwamukelekile.",
     "sourceLabel": "Umthombo"
   },
   "settings": {
-    "back": "buyela",
+    "back": "Buyela",
     "windowTitle": "lotem · izilungiselelo",
     "breadcrumb": "Izilungiselelo Zomhlaba",
     "shellSubtitle": "Izilungiselelo Zomhlaba",
-    "comingSoonBadge": "kuzofika maduze",
+    "comingSoonBadge": "Kuzofika maduze",
     "helpAria": "Lokhu kuyini?",
     "groups": {
       "preferences": "Izintandokazi",
       "writing": "Ukubhala",
       "data": "Idatha",
-      "account": "I-akhawunti"
+      "profile": "I-akhawunti"
     },
     "tabs": {
       "general": "Jikelele",
@@ -58,12 +72,14 @@
       "citations": "Isitayela sokukhomba",
       "annotation": "Iziqaphelo",
       "backups": "Amakhophi asandulela",
-      "sync": "Ukuvumelanisa",
+      "sync": "Ukuvumelanisa kwefolda",
+      "deviceSync": "Ukuvumelanisa kwamadivayisi",
       "export": "Thuma / Ngenisa",
       "data": "Idatha yakho",
-      "account": "I-akhawunti",
+      "profile": "Iphrofayela",
       "about": "Mayelana",
-      "language": "Ulimi"
+      "language": "Ulimi",
+      "cloudSync": "Ukuvumelanisa kwefu"
     },
     "language": {
       "title": "Ulimi",
@@ -112,8 +128,8 @@
       "off": "Ivaliwe",
       "inherit": "Okuzenzakalelayo ({{state}})",
       "inheritTooltip": "Iphiwe nge-izilungiselelo zomhlaba",
-      "stateOn": "ivulekile",
-      "stateOff": "ivaliwe"
+      "stateOn": "Ivulekile",
+      "stateOff": "Ivaliwe"
     },
     "accessibility": {
       "title": "Ukufinyelela",
@@ -188,11 +204,11 @@
       "themeHint": "Amapaleti amathathu aqulunqiwe. Alungisa konke — imibala yamabhlogo, imigqa yezinwele, neyombhlaba.",
       "themes": {
         "linen": "Linen",
-        "linenSub": "okuzenzakalelayo",
+        "linenSub": "Okuzenzakalelayo",
         "studio": "Studio",
-        "studioSub": "neutral",
+        "studioSub": "Neutral",
         "midnight": "Midnight",
-        "midnightSub": "ubumnyama"
+        "midnightSub": "Ubumnyama"
       },
       "accentLabel": "Isikhombisi",
       "accentHint": "Kusetshenziswa ku-hover, ukugxila, indandatho yokuhlelela esebenzayo.",
@@ -229,8 +245,8 @@
         "quote": "Iqotsho",
         "loose": "Isiphetho esingaqediwe"
       },
-      "rename": "nika igama elisha",
-      "tune": "lungisa"
+      "rename": "Nika igama elisha",
+      "tune": "Lungisa"
     },
     "citations": {
       "title": "Isitayela sokukhomba",
@@ -279,11 +295,16 @@
       "importSpaceLabel": "Ngenisa indawo",
       "importSpaceHint": "Letha indawo kulesi siphequluli kusuka ku-akayivi ye-Writer (.zip) — ukudownlouda isithombe sesimo noma ukuthumela ukuvumelanisa kwefoldha kusuka kudivayisi enye.",
       "importChooseFile": "Khetha i-akayivi…",
-      "importing": "kuyangena…",
+      "importing": "Kuyangena…",
       "importFailed": "Ukungena kuhlulekile: {{message}}",
       "comingSoonLabel": "Amaformat angeziwe",
       "comingSoonHint": "Thumela ngokugcwele futhi ngenisa kusuka kumafoldha e-Markdown noma amavault e-Obsidian.",
-      "comingSoonTooltip": "Kuhlelelwe — akukho okutholakalayo okwamanje."
+      "comingSoonTooltip": "Kuhlelelwe — akukho okutholakalayo okwamanje.",
+      "storageLabel": "Ukuvikelwa kwesitoreji",
+      "storageHint": "Ukuthi isiphequluli sivumile yini ukuvikela idatha yale app ekuhlanzweni okuzenzakalelayo. Kucelwa ngokuzenzakalela; uma ufaka i-app, amathuba okuthi iziphequluli zivume makhulu kakhulu.",
+      "storagePersistent": "Kuvikelwe",
+      "storageBestEffort": "Asikho isiqinisekiso",
+      "storageUnsupported": "Akusekelwa kulesi siphequluli"
     },
     "data": {
       "title": "Idatha yakho",
@@ -300,11 +321,10 @@
     "about": {
       "title": "Mayelana",
       "subtitle": "Ulwazi lokwakhiwa nezixhumaniso.",
-      "comingSoonBody": "Bona ikhasi /about ngendaba; leli thebhu lizoba nolwazi lokwakhiwa, ilayisense, nomlando wezinguquko.",
       "versionLabel": "Inguqulo",
       "versionValue": "{{version}}",
-      "buildLabel": "Ukwakhiwa",
-      "buildValue": "yendawo",
+      "commitLabel": "I-commit",
+      "builtLabel": "Yakhiwe",
       "licenseLabel": "Ilayisense",
       "licenseValue": "PolyForm Noncommercial 1.0.0",
       "linksLabel": "Izixhumaniso",
@@ -314,19 +334,9 @@
         "feedback": "Thumela impendulo"
       }
     },
-    "account": {
-      "title": "I-akhawunti",
-      "subtitle": "Ukungena, ukuvumelanisa phakathi kwezidivayisi, namaziko omsebenzi axhumanisiwe.",
-      "comingSoonBody": "Ukuvumelanisa kwefu akutholakali namuhla — i-Lotem iyendawo kuphela. I-akhawunti, ukungena, namaziko omsebenzi axhumanisiwe kuzofika ukuvumelanisa kukufika.",
-      "signedOutLabel": "Ngena",
-      "signedOutHint": "Ukuvumelanisa kwefu akukho okwamanje. Lokhu kukhona ukuze kubonise umklamo.",
-      "signInButton": "Ngena nge-imeyili",
-      "syncLabel": "Vumelanisa le divayisi",
-      "syncHint": "Uma ungene, izindawo zakho zizosinakwa kwezinye izidivayisi."
-    },
     "typography": {
       "title": "Ukubhala ngezinhlamvu",
-      "subtitle": "Okuzenzakalelayo ezindaweni zonke. Umhlaba ngamunye unganqoba.",
+      "subtitle": "Okuzenzakalelayo kombhalo womhleli kuwo wonke amadokhumenti. Idokhumenti ngayinye ingakushintsha kumhloli wedokhumenti.",
       "comingSoonBody": "Khetha uhlobo lwamagama lwendaba, uhlobo lwamagama le-UI, ubukhulu bokufunda obuzenzakalelayo, ubude bemigqa, nesilinganiso somhlaba omusha.",
       "proseFontLabel": "Uhlobo lwamagama lwendaba",
       "uiFontLabel": "Uhlobo lwamagama le-UI",
@@ -335,7 +345,32 @@
       "lineHeightLabel": "Ubude bemigqa",
       "measureLabel": "Isilinganiso",
       "measureHint": "Ukukhula komugqa okukhulu.",
-      "measureValue": "64 ch · ~620 px"
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Ifonti yomhleli",
+      "editorFontHint": "Ifonti esetshenziselwa umbhalo womhleli. Izihloko nengxenye esele yesikrini akushintshi.",
+      "editorFontOptions": {
+        "serif": "I-serif",
+        "sans": "I-sans-serif",
+        "mono": "Ububanzi obulinganayo"
+      },
+      "editorSizeLabel": "Usayizi wombhalo womhleli",
+      "editorSizeHint": "Usayizi wombhalo womhleli. Uthinta umhleli kuphela.",
+      "editorSizeOptions": {
+        "sm": "Omncane",
+        "base": "Okuzenzakalelayo",
+        "lg": "Omkhulu",
+        "xl": "Omkhulu kakhulu"
+      },
+      "previewLabel": "Ukubuka kuqala",
+      "previewBody": "Umuntu ngumuntu ngabantu. Izinyoni zicula kamnandi ngaphansi kwesihlahla esikhulu ekuseni.",
+      "perDocLabel": "Ithayiphografi yomhleli",
+      "perDocHint": "Shintsha okuzenzakalelayo okuvamile kule dokhumenti.",
+      "perDocFontLabel": "Ifonti",
+      "perDocSizeLabel": "Usayizi wombhalo",
+      "perDocUseDefault": "Sebenzisa okuzenzakalelayo",
+      "perDocInheritedSuffix": "(okuzenzakalelayo)",
+      "followA11yLabel": "Landela usayizi wombhalo Wokufinyeleleka",
+      "followA11yHint": "Uma kuvuliwe, umbhalo womhleli uphinde ulandele usayizi wombhalo okuthebhu Yokufinyeleleka. Kuvale ukuze usayizi womhleli uzimele."
     },
     "shortcuts": {
       "title": "Izikhombisi",
@@ -382,7 +417,7 @@
       "latestValue": "imizuzu e-12 edlule · amagama e-1,190"
     },
     "sync": {
-      "title": "Ukuvumelanisa",
+      "title": "Ukuvumelanisa kwasendaweni",
       "subtitle": "Sukazelela izindawo zakho kufoldha oyikhethayo. Khomba ku-foldha ye-Google Drive, Dropbox, noma iCloud ukuze uvumelanise phakathi kwezidivayisi.",
       "unsupportedTitle": "Akutholakali kulesi siphequluli",
       "unsupportedBody": "Ukuvumelanisa kwefoldha kudinga i-File System Access API, etholakala ku-Chrome, Edge, neziphequluli ezinye ze-Chromium ku-desktop. Shintsha kwisiphequluli esisekelelwa ukusisebenzisa.",
@@ -410,8 +445,8 @@
       "neverSynced": "Akukaze kuvumelaniswe",
       "justNow": "manje nje",
       "resultsTitle": "Ukugijima kokugcina",
-      "spaceOk": "kuvumelanisiwe",
-      "spaceFailed": "kuhlulekile",
+      "spaceOk": "Kuvumelanisiwe",
+      "spaceFailed": "Kuhlulekile",
       "historyTitle": "Ukuvumelanisa kwakamuva",
       "historyEmpty": "Akukho ukuvumelanisa okwamanje.",
       "columns": {
@@ -422,12 +457,12 @@
         "status": "Isimo"
       },
       "kind": {
-        "auto": "okuzenzakalelayo",
-        "manual": "ngesandla"
+        "auto": "Okuzenzakalelayo",
+        "manual": "Ngesandla"
       },
       "status": {
-        "ok": "kulungile",
-        "error": "iphutha"
+        "ok": "Kulungile",
+        "error": "Iphutha"
       }
     },
     "space": {
@@ -467,8 +502,8 @@
           "quote": "Iqotsho",
           "loose": "Isiphetho esingaqediwe"
         },
-        "rename": "nika igama elisha",
-        "tune": "lungisa"
+        "rename": "Nika igama elisha",
+        "tune": "Lungisa"
       },
       "export": {
         "title": "Thumela",
@@ -483,7 +518,7 @@
           "latex": "LaTeX"
         },
         "lastLabel": "Ukuthumela kokugcina",
-        "lastValue": "akukaze kwenzeke"
+        "lastValue": "Akukaze kwenzeke"
       },
       "general": {
         "title": "Jikelele",
@@ -506,7 +541,7 @@
         "linkLabel": "Ixhumaniso elingabelwana nalo",
         "linkHint": "Ukufunda kuphela ngokuzenzakalelayo. Amalungelo okuhlelela alandela Amalungu.",
         "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
-        "copy": "kopisha"
+        "copy": "Kopisha"
       },
       "template": {
         "title": "Ithempulethi",
@@ -526,24 +561,24 @@
         "inviteLabel": "Mema nge-imeyili",
         "inviteHint": "Sizobathumela ixhumaniso lokujoyina lendawo.",
         "invitePlaceholder": "igama@isibonelo.com",
-        "inviteButton": "thumela isimemo",
+        "inviteButton": "Thumela isimemo",
         "membersLabel": "Amalungu",
         "roles": {
-          "owner": "umnikazi",
-          "editor": "umhleli",
-          "viewer": "umbukeli"
+          "owner": "Umnikazi",
+          "editor": "Umhleli",
+          "viewer": "Umbukeli"
         },
-        "you": "wena"
+        "you": "Wena"
       },
       "backups": {
         "title": "Amakhophi asandulela",
-        "subtitle": "Thatha isithombe sesimo salendawo njengo-.zip ongasiklandula, ugcine, futhi ubuyisele kusona.",
+        "subtitle": "Thatha isithombe salesi sikhala njenge-.zip ongayilanda, uyigcine futhi ubuyisele kuyo.",
         "retentionHint": "Igcina izithombe ze-{{count}} zakamuva — ezindala zisuswa ngokuzenzakalelayo.",
-        "snapshotNow": "thatha isithombe sesimo manje",
-        "snapshotting": "ithatha isithombe sesimo…",
+        "snapshotNow": "Thatha isithombe sesimo manje",
+        "snapshotting": "Ithatha isithombe sesimo…",
         "snapshotFailed": "Ukuthatha isithombe sesimo kuhlulekile: {{message}}",
         "historyTitle": "Umlando",
-        "empty": "Azikho izithombe okwamanje — dala enye nge-“thatha isithombe sesimo manje”.",
+        "empty": "Azikho izithombe okwamanje — dala enye nge-«thatha isithombe sesimo manje».",
         "columns": {
           "when": "Nini",
           "kind": "Uhlobo",
@@ -551,22 +586,22 @@
           "actions": ""
         },
         "kind": {
-          "manual": "ngesandla",
-          "auto": "okuzenzakalelayo",
-          "snapshot": "isithombe sesimo"
+          "manual": "Ngesandla",
+          "auto": "Okuzenzakalelayo",
+          "snapshot": "Isithombe sesimo"
         },
-        "download": "↓ klandula",
-        "delete": "susa",
+        "download": "↓ Klandula",
+        "delete": "Susa",
         "deleteConfirm": "Susa lesi sithombe sesimo? Akubuyi.",
         "deleted": "Isithombe sesimo sisusiwe.",
-        "justNow": "manje nje",
-        "restore": "buyisela",
+        "justNow": "Manje nje",
+        "restore": "Buyisela",
         "restoreUnavailable": "Lesi sithombe sesimo sidlula ukusekela kokubuyiselwa — singaklandulwa kuphela.",
         "restoreDialogTitle": "Buyisela lesi sithombe sesimo?",
         "restoreDialogBody": "Okuqukethwe okwamanje kwalendawo kuzobuyiselwa ngesithombe sesimo. Isithombe sesimo sezimo zamanje sigcinwa kuqala, ukuze ube nevolisa ukubuyisela loku.",
         "restoreConfirm": "Buyisela",
         "restoreCancel": "Khansela",
-        "restoring": "iyabuyisela…",
+        "restoring": "Iyabuyisela…",
         "restored": "Isithombe sesimo sibuyiselwe.",
         "restoreFailed": "Ukubuyisela kuhlulekile: {{message}}",
         "fileRestoreTitle": "Ubuyiselela kusuka ku-.zip eklandulwayo?",
@@ -575,7 +610,7 @@
       "sync": {
         "title": "Ukuvumelanisa",
         "subtitle": "Sukazelela lendawo kufoldha exhunyiwe, ngesandla noma ngeshejuli. Ukuvumelanisa kuhlukanisiwe ne-Amakhophi asandulela.",
-        "folderHint": "Xhuma ifoldha ku-Izilungiselelo Zomhlaba → Ukuvumelanisa. Ifoldha efanayo isetshenziswa kuzonke izindawo.",
+        "folderHint": "Xhuma ifolda ku-Izilungiselelo Zomhlaba → Ukuvumelanisa kwasendaweni. Ifolda efanayo isetshenziselwa zonke izikhala.",
         "intervalHint": "Kangaki lendawo ivumelaniswa ngokuzenzakalelayo. Khetha Okuzenzakalelayo ukuze ulandele izilungiselelo ze-ukuvumelanisa okuzenzakalelayo womhlaba.",
         "syncNow": "Vumelanisa lendawo"
       },
@@ -591,6 +626,283 @@
         "cancel": "Khansela",
         "confirm": "Susa indawo"
       }
+    },
+    "pairing": {
+      "title": "Matanisa enye idivayisi",
+      "subtitle": "Idivayisi eyodwa ibonisa ikhodi, enye iyayiskena. Qala kunoma iyiphi.",
+      "qrLabel": {
+        "offer": "Ikhodi yokumatanisa evela kule divayisi",
+        "answer": "Ikhodi yempendulo evela kule divayisi"
+      },
+      "payloadLabel": "Noma kopisha lo mbhalo uwuyise kwenye idivayisi",
+      "tooLarge": "Le khodi yokumatanisa inkulu kakhulu ukuthi iboniswe. Khansela bese uzama futhi.",
+      "symbolPosition": "Uphawu {{index}} kokungu-{{total}}",
+      "previousSymbol": "Okwedlule",
+      "nextSymbol": "Okulandelayo",
+      "creating": "Ilungisa ikhodi yale divayisi…",
+      "failed": "Le divayisi ayikwazanga ukulungisa ikhodi yokumatanisa. Vala bese uzama futhi.",
+      "expired": "Le khodi iphelelwe yisikhathi. Yivale kuwo womabili amadivayisi bese uqala phansi — ikhodi entsha ithatha umzuzwana nje.",
+      "keyConfirmationFailed": "Ukumatanisa kumile ngoba amadivayisi awakwazanga ukuqinisekisa ukhiye ofanayo wokubethela. Idivayisi ngayinye igcine umbhalo wayo. Hlola ukuxhumana bese uzama futhi. Yenza isipele samadivayisi womabili ngaphambi kokushintsha izilungiselelo zokubethela.",
+      "keyMismatch": "Le divayisi ayikwazanga ukuqinisekisa enye: wake wayimatanisa ngaphambili, kodwa ibonise ubunikazi obuhlukile. Ungayimatanisi futhi — yisuse ohlwini lwamadivayisi futhi, uma ubungakulindele lokhu, qaphela ukuthi ukuyiphi inethiwekhi.",
+      "openLabel": "Matanisa enye idivayisi",
+      "openHint": "Bonisa ikhodi enye idivayisi engayiskena, ukuze zombili zivumelane ngqo.",
+      "retention": {
+        "label": "Gcina umlando wokuvumelanisa isikhathi esingu",
+        "hint": "Amadivayisi abekude isikhathi eside kunalokho akhiwa kabusha ngokuqukethwe kwamanje esikhundleni sokuphinda umlando.",
+        "days": "Izinsuku ezingu-{{count}}",
+        "oneYear": "Unyaka ongu-1"
+      },
+      "scan": {
+        "title": "Funda ikhodi evela kwenye idivayisi",
+        "cameraLabel": "Khomba ikhamera ekhodini",
+        "cameraStartLabel": "Sebenzisa ikhamera",
+        "cameraStopLabel": "Misa ikhamera",
+        "cameraScanningLabel": "Isesha ikhodi…",
+        "cameraDeniedLabel": "Imvume yekhamera inqatshiwe. Usengakwazi ukulayisha isithombe, noma unamathisele ikhodi ngezansi.",
+        "cameraUnavailableLabel": "Ayikho ikhamera kule divayisi. Usengakwazi ukulayisha isithombe, noma unamathisele ikhodi ngezansi.",
+        "fileLabel": "Layisha isithombe sekhodi",
+        "pasteLabel": "Noma unamathisele umbhalo wekhodi",
+        "submitLabel": "Sebenzisa le khodi",
+        "unreadableLabel": "Ikhodi yokumatanisa ayikwazanga ukufundeka kuleso sithombe.",
+        "unrecognised": "Lokho akubukeki kuyikhodi yokumatanisa evela kwenye idivayisi.",
+        "wrongSession": "Leyo khodi ngeyomunye umzamo wokumatanisa. Qala phansi ukuze uyisebenzise.",
+        "progress_one": "Kufundwe izimpawu ezingu-{{received}} kwezingu-{{total}}. Okusamele kuskenwe: uphawu {{missing}}.",
+        "progress_other": "Kufundwe izimpawu ezingu-{{received}} kwezingu-{{total}}. Okusamele kuskenwe: izimpawu {{missing}}.",
+        "complete": "Zonke izimpawu zifundiwe."
+      },
+      "authenticating": "Ihlola ikhodi evela kwenye idivayisi…",
+      "confirm": {
+        "title": "Hlola ukuthi amakhodi ayafana",
+        "body": "Womabili amadivayisi kufanele abonise izinombolo eziyisithupha ezifanayo. Qhubeka kuphela uma kunjalo.",
+        "codeLabel": "Ikhodi yokuqinisekisa",
+        "action": "Amakhodi ayafana",
+        "mismatch": "Uma ehlukile, vala lokhu bese uqala phansi."
+      },
+      "complete": {
+        "title": "Amadivayisi amatanisiwe",
+        "body": "Le divayisi nenye idivayisi yakho manje ziyathembana."
+      },
+      "startStep": {
+        "body": "Idivayisi eyodwa ibonisa ikhodi bese enye iyayiskena. Khetha ukuthi le divayisi yenzani kuqala.",
+        "showAction": "Bonisa ikhodi ukuze uqale ukumatanisa",
+        "scanAction": "Skena ikhodi ekwenye idivayisi"
+      },
+      "offerStep": {
+        "body": "Kwenye idivayisi, vula “Matanisa enye idivayisi”, bese uskena le khodi.",
+        "scanAction": "Isiyiskenile — skena impendulo yayo",
+        "showAction": "Bonisa ikhodi yami futhi",
+        "ownCode": "Leyo ikhodi yale divayisi uqobo. Skena eboniswa kwenye."
+      },
+      "replyStep": {
+        "body": "Sekuseduze ukuqeda. Skena le mpendulo ngedivayisi oqale ngayo.",
+        "revealAction": "Bonisa ikhodi yenye idivayisi",
+        "done": "Ikhodi iskeniwe",
+        "showAction": "Bonisa ikhodi futhi"
+      }
+    },
+    "devices": {
+      "title": "Ukuvumelanisa kwamadivayisi",
+      "subtitle": "Gcina umbhalo wakho ufana kuwo wonke amadivayisi akho. Amadivayisi axhumana ngqo — akukho okudlula kuseva.",
+      "list": {
+        "empty": "Awekho amanye amadivayisi okwamanje. Matanisa eyodwa ukuze umbhalo wakho ufane kuzo zombili.",
+        "thisDevice": "Le divayisi",
+        "removed": "Isusiwe",
+        "added": "Imataniswe ngo-{{date}}",
+        "lastConnected": "Igcine ukuxhumana {{when}}",
+        "neverConnected": "Ayikaze ixhumeke selokhu yamataniswa",
+        "remove": "Susa",
+        "linkConnected": "Ixhunyiwe",
+        "linkConnecting": "Iyaxhuma",
+        "linkDropped": "Inqamukile",
+        "linkIdle": "Ayixhunyiwe",
+        "reconnect": "Xhuma Kabusha",
+        "reconnectLabel": "Xhuma kabusha i-{{name}}",
+        "reconnectUnnamed": "Xhuma kabusha le divayisi ematanisiwe",
+        "removalLimitation": "Ukususa idivayisi kuyinqamula ngokushesha futhi kuvimbe ukuthi iphinde ixhume, kodwa akukwazi ukusula umbhalo osuvele ukuyo. Thatha ngokuthi idivayisi elahlekile isenakho konke ebinakho. Ukususa akukhona okunomphela: ukuyimatanisa futhi — izinombolo ziqinisekiswe futhi nhlangothi zombili — kubuyisa ukuvumelanisa."
+      }
+    },
+    "profile": {
+      "title": "Iphrofayela",
+      "subtitle": "Indlela obonakala ngayo uma usebenzisana nabanye. Kugcinwa kule divayisi kuphela.",
+      "nameLabel": "Igama eliboniswayo",
+      "nameHint": "Liboniswa eduze kwekhesa yakho uma usebenzisana nabanye. Akuphoqelekile.",
+      "namePlaceholder": "Ongaziwa",
+      "hueLabel": "Umbala wokuba khona",
+      "hueHint": "Umbala obonisa abanye ikhesa yakho nokukhethile.",
+      "hues": {
+        "presence-1": "Umbala wobumba",
+        "presence-2": "Okwesibhakabhaka okumpunga",
+        "presence-3": "Okuluhlaza kobulembu",
+        "presence-4": "Okunsomi kweplamu",
+        "presence-5": "Umbala we-ochre"
+      },
+      "privacyNotice": "Iphrofayela yakho ayiphumi nakanye kule divayisi. Iphawula umbhalo wakho nekhesa yakho uma usebenza emathebhini angaphezu kweyodwa."
+    },
+    "cloud": {
+      "title": "Ukuvumelanisa kwefu (i-beta)",
+      "subtitle": "Vumelanisa lesi sikhala phakathi kwamadivayisi akho. Umbhalo ubethelwa kule divayisi ngaphambi kokulayishwa — asisoze sakwazi ukuwufunda.",
+      "signIn": "Ngena",
+      "signOut": "Phuma",
+      "signInHint": "Setha umushwana wakho wokungena kuqala — ukuvumelanisa akukwazi ukuqala umbhalo wakho ungakakwazi ukubethelwa.",
+      "signInBlocked": "Kukhona umbhalo ongabethelwe kule divayisi. Setha umushwana wakho wokungena kuqala, ukuze ubethelwe ngaphambi kokuvumelaniswa.",
+      "signInFailed": "Ukungena akuphumelelanga. Zama futhi.",
+      "ack": {
+        "title": "Ngaphambi kokuthi ungene",
+        "description": "Ukuvumelanisa kwefu lapha kungokokubonisa kuphela ukuthi ukuvumelanisa kusebenza kanjani.",
+        "noServer": "Le app ayinayo iseva yayo — iyi-app yasendaweni esebenza kudivayisi yakho, futhi umbhalo wakho ukhona lapho. Ukuvumelanisa kunikezwa nge-Dexie Cloud ukuze ukuzame.",
+        "evaluation": "Ukungena kudala i-akhawunti yokuzama ngokuzenzakalela, uma ungakabi nayo. Ama-akhawunti okuzama ahlala izinsuku ezi-3 kuphela — ngemva kwalokho, i-akhawunti nedatha evumelanisiwe kungalahleka.",
+        "confirmLabel": "Ngiyaqonda ukuthi le yi-akhawunti yokuzama yesikhashana nokuthi idatha evumelanisiwe ingalahleka ngemva kwezinsuku ezi-3",
+        "backupLabel": "Ngivule ukuvumelanisa kwamadivayisi kwasendaweni kanye/noma isipele (akuphoqelekile)",
+        "continue": "Qhubeka",
+        "cancel": "Khansela"
+      },
+      "keyless": {
+        "checkingTitle": "Ilanda i-akhawunti yakho…",
+        "checkingBody": "Ihlola ukuthi i-akhawunti yakho isinawo yini ukhiye wokubethela. Lokhu kuthatha umzuzwana nje.",
+        "fetchFailedTitle": "I-akhawunti yakho ayikwazanga ukulandwa",
+        "fetchFailedBody": "Asikwazanga ukufinyelela isevisi yokuvumelanisa ukuze sihlole i-akhawunti yakho. Umbhalo wakho okule divayisi uphephile.",
+        "fetchRetry": "Zama futhi",
+        "offlineTitle": "Awukho ku-inthanethi",
+        "offlineBody": "Sizoqeda ukulanda i-akhawunti yakho lapho nje usubuyele ku-inthanethi.",
+        "lockedTitle": "Umbhalo wakho ukhiyiwe kule divayisi",
+        "lockedBody": "Le akhawunti isinawo ukhiye wokubethela. Faka umushwana wokungena owawenza kwenye idivayisi ukuze uyivule lapha.",
+        "lockedAction": "Vula manje",
+        "noKeyTitle": "Le akhawunti ayikabi nawo ukhiye wokubethela",
+        "noKeyBody": "Setha umushwana wokungena ukuze umbhalo wakho ubethelwe ngaphambi kokuvumelaniswa. Uzowusebenzisa nokuvula amanye amadivayisi akho.",
+        "noKeyAction": "Setha ukubethela"
+      },
+      "forgetDevice": "Khohlwa ukubethela kule divayisi",
+      "forgetDeviceHint": "Lokhu kususa ukhiye kulesi siphequluli. Idatha evumelanisiwe namanye amadivayisi akho akuthinteki.",
+      "setUp": "Setha ukubethela",
+      "unlock": "Vula kule divayisi",
+      "email": {
+        "label": "I-imeyili",
+        "placeholder": "wena@example.com",
+        "submit": "Qhubeka",
+        "cancel": "Khansela"
+      },
+      "otp": {
+        "label": "Ikhodi yesikhathi esisodwa",
+        "submit": "Qinisekisa",
+        "cancel": "Khansela"
+      },
+      "passphrase": {
+        "title": "Dala umushwana wakho wokungena",
+        "description": "Umushwana wokungena ubethela umbhalo wakho ngaphambi kokulayishwa. Khetha into ende ozoyikhumbula — okungenani izinhlamvu ezingu-12.",
+        "label": "Umushwana wokungena",
+        "confirmLabel": "Qinisekisa umushwana wokungena",
+        "placeholder": "Okungenani izinhlamvu ezingu-12",
+        "tooShort": "Sebenzisa okungenani izinhlamvu ezingu-12.",
+        "mismatch": "Imishwana yokungena ayifani.",
+        "strength": "Amandla",
+        "hintWeak": "Ubuthaka",
+        "hintFair": "Uphakathi nendawo",
+        "hintStrong": "Uqinile",
+        "submit": "Dala",
+        "cancel": "Khansela"
+      },
+      "unlockDialog": {
+        "title": "Vula le divayisi",
+        "description": "Faka umushwana wakho wokungena ukuze ususe ukubethela embhalweni wakho kule divayisi.",
+        "label": "Umushwana wokungena",
+        "submit": "Vula",
+        "cancel": "Khansela",
+        "wrong": "Lowo mushwana wokungena awufani. Zama futhi, noma usebenzise ikhodi yakho yokubuyisela.",
+        "useRecovery": "Sebenzisa ikhodi yokubuyisela esikhundleni salokho",
+        "recoveryLabel": "Ikhodi yokubuyisela",
+        "recoverySubmit": "Buyisela",
+        "recoveryWrong": "Leyo khodi yokubuyisela ayihambisani nale akhawunti.",
+        "noEscrow": "Awukabi khona ukhiye ongavulwa kule divayisi. Ngena kuqala — ukhiye obethelwe ufika nedatha ye-akhawunti yakho.",
+        "failed": "Kukhona okungahambanga kahle ngesikhathi kuvulwa. Zama futhi."
+      },
+      "recovery": {
+        "title": "Gcina ikhodi yakho yokubuyisela",
+        "description": "Le ukuphela kwendlela yokubuyela embhalweni wakho obethelwe uma wonke amadivayisi ekhohlwa umushwana wokungena. Yigcine endaweni ephephile — asikwazi ukuyibonisa futhi.",
+        "passphraseNote": "Ukukhumbula umushwana wokungena kule divayisi kulula, futhi kuvikela ikhophi ekumaseva ethu — kodwa akusizi uma idivayisi ilahleka noma yebiwa.",
+        "codeNote": "Ikhodi yokubuyisela iyona kuphela indlela yokubuya uma wonke amadivayisi ekhohlwa umushwana wokungena. Uma ulahlekelwa yikho kokubili, umbhalo wakho awukwazi ukubuyiselwa.",
+        "confirmStored": "Ngiyigcine endaweni ephephile ikhodi yami yokubuyisela",
+        "done": "Kwenziwe"
+      },
+      "status": {
+        "label": "Ukuvumelanisa",
+        "initial": "Iyaqala",
+        "notInSync": "Ilinde ukuvumelanisa",
+        "pushing": "Ilayisha izinguquko",
+        "pulling": "Ilanda izinguquko",
+        "inSync": "Kusesikhathini",
+        "offline": "Akukho ku-inthanethi",
+        "error": "Inkinga yokuvumelanisa"
+      },
+      "reconcile": {
+        "failedTitle": "Ukuvumelanisa akukwazanga ukuqeda",
+        "failedBody": "Ezinye izinguquko ezivela kwamanye amadivayisi akho azikasebenzi. Umbhalo wakho uphephile — akukho okulahlekile.",
+        "retry": "Zama futhi"
+      },
+      "disclosure": {
+        "title": "Lokho iseva engakubona nengeke ikubone",
+        "hiddenTitle": "Lokho engasoze yakubona",
+        "visibleTitle": "Lokho ekubonayo",
+        "encrypted": "Umbhalo wakho. Okuqukethwe kwamadokhumenti namanothi, izihloko, izichasiselo nemininingwane yezikhombo kubethelwa kule divayisi ngaphambi kokulayishwa, ngakho iseva igcina umbhalo obethelwe kuphela.",
+        "ids": "Izihlonzi zamarekhodi nokuthi amarekhodi axhumene kanjani",
+        "timestamps": "Ukuthi amarekhodi adalwe futhi ashintshwa nini",
+        "kinds": "Izinhlobo zamanothi, kanye nokhiye neminyaka yezikhombo",
+        "email": "Ikheli le-imeyili ongena ngalo",
+        "network": "Izikhathi zokuvumelanisa nekheli lakho le-IP"
+      },
+      "conflict": {
+        "bannerTitle": "La manothi akhiywe kwenye idivayisi",
+        "bannerBody": "Faka umushwana wokungena owawenza lapho ukuze uwavule.",
+        "bannerAction": "Vula manje",
+        "unlockTitle": "Vula amanothi akho",
+        "unlockDescription": "Faka umushwana wokungena owawenza kwenye idivayisi yakho. Uzosebenzisa wona kusukela manje.",
+        "unlockLabel": "Umushwana wokungena",
+        "unlockSubmit": "Vula",
+        "unlockWrong": "Lowo mushwana wokungena awufani. Zama futhi.",
+        "noPassphrase": "Anginawo lowo mushwana wokungena",
+        "eraseTitle": "Sula ikhophi ye-akhawunti?",
+        "eraseBody": "Lapho le divayisi ivumelanisa, i-Writer izosula amanothi abethelwe nokunamathiselwe kwe-akhawunti. Umbhalo ongawuvula kule divayisi uyagcinwa.",
+        "eraseWarningTitle": "Lokhu akukwazi ukuhlehliswa",
+        "eraseWarningBody": "Awukwazi ukubuyisela ikhophi esuliwe ku-akhawunti yakho. Amanye amadivayisi angase abe namakhophi asendaweni nezipele.",
+        "eraseFailed": "I-Writer ayikwazanga ukusula ikhophi ye-akhawunti. Hlola ukuthi ungene ku-akhawunti efanele bese uzama futhi, noma ubuyele emuva ukuze uvule amanothi akho.",
+        "eraseWord": "SULA",
+        "eraseConfirmLabel": "Bhala u-{{word}} ukuze uqinisekise",
+        "eraseConfirm": "Sula ikhophi ye-akhawunti",
+        "eraseBack": "Emuva"
+      },
+      "deviceLimit": {
+        "title": "Le akhawunti isinamadivayisi amane",
+        "body": "Ukuvumelanisa kwefu kuse-beta futhi okwamanje kusekela amadivayisi amane. Khulula indawo yedivayisi ongasayisebenzisi, noma uphume kweyodwa, bese uzama futhi lapha.",
+        "betaNotice": "Ukuvumelanisa kwefu kuse-beta: amadivayisi amane nge-akhawunti okwamanje, amaningi kamuva. Gcina izipele zasendaweni zombhalo obalulekile okungenani kudivayisi eyodwa."
+      },
+      "devices": {
+        "title": "Amadivayisi akho",
+        "count": "Kusetshenziswa amadivayisi angu-{{used}} kwangu-{{limit}}",
+        "thisDevice": "Le divayisi",
+        "deviceLabel": "Idivayisi {{number}}",
+        "thisDeviceBadge": "Le divayisi",
+        "inactiveBadge": "Ayisebenzi",
+        "joined": "Ijoyine ngo-{{date}}",
+        "lastSeen": "Igcine ukubonwa {{when}}",
+        "empty": "Awekho amadivayisi okwamanje. Le izongena ohlwini uma umbhalo wakho usubethelwe.",
+        "signOut": "Phuma",
+        "signOutAria": "Phuma kule divayisi",
+        "revoke": "Khulula indawo",
+        "revokeAria": "Khulula indawo ye-{{name}}",
+        "revokeTitle": "Khulula indawo yale divayisi?",
+        "revokeBody": "Indawo ikhululeka ngokushesha, ngakho enye idivayisi ingayithatha. Idivayisi icelwa ukuthi iphume, kodwa iyaqhubeka nokuvumelanisa kuze kube yileso sikhathi.",
+        "revokeConfirm": "Khulula indawo",
+        "revokeCancel": "Khansela"
+      },
+      "revoked": {
+        "title": "Indawo yale divayisi ku-akhawunti yakho ikhululiwe",
+        "body": "Ayisenayo indawo. Phuma ukuze uqede — umbhalo wakho uhlala kule divayisi."
+      },
+      "backupNudge": {
+        "title": "La manothi akule divayisi kuphela",
+        "body": "Ngena ukuze wenze isipele sawo. Kuze kube yileso sikhathi, ukusula isiphequluli kuzokwenza alahleke."
+      },
+      "tabTitle": "Ukuvumelanisa kwefu",
+      "tabSubtitle": "Ngena ukuze uvumelanise umbhalo wakho phakathi kwamadivayisi ngefu, ubethelwe ukuze iseva ingakwazi ukuwufunda."
     }
   },
   "notFound": {
@@ -605,19 +917,30 @@
     "headingAccent": "iqala ngani?",
     "chooseLegend": "Khetha ithempulethi",
     "stage": {
-      "pre-alpha": "ukuhlolwa",
-      "alpha": "ekuqaleni",
-      "beta": "beta"
+      "pre-alpha": "Ukuhlolwa",
+      "alpha": "Ekuqaleni",
+      "beta": "Beta"
     },
     "nameLabel": "Igama",
     "tagLabel": "Umfanekiso",
-    "syncLabel": "ukuvumelanisa kwefu —",
-    "syncValue": "ivaliwe, yendawo",
+    "syncLabel": "Ukuvumelanisa kwefu —",
+    "syncValue": "Ivaliwe, yendawo",
     "syncTooltip": "Ukuvumelanisa kwefu akutholakali — lolu hlelo lweyendawo kuphela okwamanje.",
-    "creating": "iyakha…",
-    "submitLabel": "ngena {{name}}",
-    "newSpace": "indawo entsha",
-    "back": "buyela"
+    "creating": "Iyakha…",
+    "submitLabel": "Ngena {{name}}",
+    "newSpace": "Indawo entsha",
+    "back": "Buyela",
+    "lock": {
+      "mismatchTitle": "Ukhiye wokubethela we-akhawunti yakho ushintshile",
+      "mismatchBody": "Le divayisi inokhiye ohlukile, ngakho ukudala izikhala kumisiwe. Xazulula ukungqubuzana kokhiye ezilungiselelweni ze-akhawunti.",
+      "keylessTitle": "Umbhalo wakho ukhiyiwe kule divayisi",
+      "keylessBody": "Ungene ngaphandle kokhiye wokubethela, ngakho ukudala izikhala kumisiwe. Vula noma usethe ukubethela ezilungiselelweni ze-akhawunti.",
+      "lockedTitle": "Umbhalo wakho ukhiyiwe",
+      "lockedBody": "Isikhala asikwazanga ukudalwa ngoba ukubethela kukhiyiwe kule divayisi. Kulungise ezilungiselelweni ze-akhawunti, bese uzama futhi.",
+      "failedTitle": "Kukhona okungahambanga kahle",
+      "failedBody": "Isikhala asikwazanga ukudalwa. Zama futhi.",
+      "action": "Vula izilungiselelo zokuvumelanisa kwefu"
+    }
   },
   "dump": {
     "headerCount": "Brain space · {{count}} ezihlelelwanga",
@@ -626,23 +949,57 @@
     "mobileNote": "Icanvas idinga imouse noma itrackpad.",
     "openInWrite": "Vula ku-Write →"
   },
+  "notebook": {
+    "choosePhotos": "Khetha izithombe",
+    "takePhoto": "Thatha isithombe",
+    "emptyTitle": "Awekho amakhasi okwamanje",
+    "emptyBody": "Engeza isithombe noma ukhethe izithombe ezimbalwa ukuze uqale le ncwadi yamanothi.",
+    "processing": "Ilungisa amakhasi encwadi yamanothi…",
+    "importError": "Isithombe esikhethiwe asikwazanga ukungezwa",
+    "remainingPhotos_zero": "Le ncwadi yamanothi igcwele. Sula ikhasi noma ukhethe enye incwadi yamanothi.",
+    "remainingPhotos_one": "Ungangeza isithombe esingu-1 ngaphezulu kule ncwadi yamanothi. Khetha isithombe esisodwa ukuze uzame futhi.",
+    "remainingPhotos_other": "Ungangeza izithombe ezifika ku-{{count}} ngaphezulu kule ncwadi yamanothi. Khetha izithombe ezimbalwa ukuze uzame futhi.",
+    "pageUnavailable": "Isithombe saleli khasi asitholakali.",
+    "loading": "Ilayisha incwadi yamanothi…",
+    "pageRail": "Amakhasi encwadi yamanothi",
+    "pageLabel": "Ikhasi {{page}}",
+    "pagePosition": "Ikhasi {{current}} kwangu-{{total}}",
+    "previousPage": "Ikhasi langaphambilini",
+    "nextPage": "Ikhasi elilandelayo",
+    "pageActions": "Izenzo zekhasi",
+    "rotateClockwise": "Phendulela kwesokudla",
+    "moveEarlier": "Hambisa ngaphambili",
+    "moveLater": "Hambisa ngemuva",
+    "deletePage": "Sula ikhasi",
+    "deletePageTitle": "Sula ikhasi?",
+    "deletePageDescription": "Leli khasi nezithombe zalo ezigciniwe kuzosulwa unomphela.",
+    "cancel": "Khansela",
+    "originalView": "Okwangempela",
+    "vectorView": "I-vector",
+    "vectorPage": "Ikhasi {{page}} le-vector",
+    "vectorInvalid": "Ikhasi le-vector eligciniwe alikwazanga ukuqinisekiswa. Isithombe sangempela sisatholakala.",
+    "pageActionError": "Leli khasi lencwadi yamanothi alikwazanga ukubuyekezwa"
+  },
   "brainSpace": {
     "canvas": {
-      "emptyTitle": "qala ukukhipha imicabango",
-      "emptyHint": "khetha uhlobo lekhadi ngezansi",
-      "pendingHint": "shift-cindezela inothi elinye ukuxhuma · esc ukukhansela"
+      "pdfFailed": "Le PDF ayikwazanga ukungezwa ku-BrainSpace. Hlola ukuthi ifayela likumtapo walesi sikhala bese uzama futhi.",
+      "emptyTitle": "Qala ukukhipha imicabango",
+      "emptyHint": "Khetha uhlobo lekhadi ngezansi",
+      "pendingHint": "Shift-cindezela inothi elinye ukuxhuma · esc ukukhansela"
     },
     "note": {
       "deleteNote": "Susa inothi",
       "addPicture": "Engeza isithombe",
-      "addPictureCta": "engeza isithombe",
+      "addPictureCta": "Engeza isithombe",
       "openLinkedDoc": "Vula idokhumenti exhunyiwe",
+      "openLinkedPdf": "Vula i-PDF exhunyiwe",
+      "pdfUnavailable": "I-PDF ayitholakali",
       "fetchedContent": "Okuqukethwe okutholiwe",
       "openDetailsLabel": "Vula imininingwane",
       "openDetailsTitle": "Vula iphaneli yemiiningwane",
-      "titlePlaceholder": "isihloko",
-      "addTitleCta": "isihloko",
-      "bodyEmpty": "(cindezela ukubhala)",
+      "titlePlaceholder": "Isihloko",
+      "addTitleCta": "Isihloko",
+      "bodyEmpty": "(Cindezela ukubhala)",
       "viewImage": "Buka {{name}}",
       "removeImage": "Susa {{name}}",
       "resize": "Guqula ubukhulu bwenothi",
@@ -666,7 +1023,7 @@
       "bodyPlaceholder": "Bhala okuthile…",
       "picturesLabel": "Izithombe",
       "addPicture": "Engeza isithombe",
-      "pictureLimitHint": "umkhawulo we-{{count}} ufinyelele — susa enye ukuze weneze enye.",
+      "pictureLimitHint": "Umkhawulo we-{{count}} ufinyelele — susa enye ukuze weneze enye.",
       "linkedDocLabel": "Idokhumenti Exhunyiwe",
       "noLinkedDoc": "— Ayikho idokhumenti exhunyiwe —",
       "untitledDoc": "Engenasihloho",
@@ -674,10 +1031,25 @@
       "incomingConnection": "Uxhumano olungenayo",
       "outgoingConnection": "Uxhumano oluphumayo",
       "connectionsHeading": "Izixhumaniso ({{count}})",
-      "connectionsEmpty": "shift-cindezela inothi elinye ku-canvas ukuxhuma.",
+      "connectionsEmpty": "Shift-cindezela inothi elinye ku-canvas ukuxhuma.",
       "untitledNote": "(engenasihloho)",
       "removeConnection": "Susa uxhumaniso",
       "deleteNote": "Susa inothi"
+    },
+    "kinds": {
+      "note": "Umcabango",
+      "char": "Umuntu",
+      "place": "Indawo",
+      "lore": "Umlando wendaba",
+      "question": "Umbuzo",
+      "source": "Umthombo",
+      "claim": "Isimangalo",
+      "figure": "Umdwebo",
+      "todo": "Okumele kwenziwe",
+      "loose-end": "Okungakaqedwa",
+      "blank": "Akunalutho",
+      "image": "Isithombe",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -711,10 +1083,10 @@
     "title": "Izikhombo",
     "breadcrumb": "Imithombo / ",
     "entries": "{{count}} izingeniso",
-    "searchPlaceholder": "ababhali, imilayezo, unyaka…",
-    "upload": "↑ layisha .bib / .ris",
-    "add": "engeza",
-    "cancel": "khansela",
+    "searchPlaceholder": "Ababhali, imilayezo, unyaka…",
+    "upload": "↑ Layisha .bib / .ris",
+    "add": "Engeza",
+    "cancel": "Khansela",
     "columns": {
       "tag": "Umfanekiso",
       "authors": "Ababhali",
@@ -728,13 +1100,13 @@
     "summary": "{{filtered}} zibonakalayo · {{shown}} kuleli khasi",
     "prevPage": "Ikhasi langaphambilini",
     "nextPage": "Ikhasi elilandelayo",
-    "empty": "azikho izikhombo okwamanje",
-    "noMatch": "azikho izingqimba ezifanayo nasosolweni lwakho.",
-    "importHint": "ngenisa .bib noma engeza enye ngesandla.",
+    "empty": "Azikho izikhombo okwamanje",
+    "noMatch": "Azikho izingqimba ezifanayo nasosolweni lwakho.",
+    "importHint": "Ngenisa .bib noma engeza enye ngesandla.",
     "pasteHeader": "Namathisela i-BibTeX noma isihloko",
-    "addCitation": "engeza isikhombo",
-    "manualCancel": "khansela",
-    "adding": "iyengeza…",
+    "addCitation": "Engeza isikhombo",
+    "manualCancel": "Khansela",
+    "adding": "Iyengeza…",
     "parsing": "Iphihliza {{name}}…",
     "imported": "Zingenisiwe izikhombo {{added}}{{addedPlural}}{{skippedSuffix}}.",
     "skippedSuffix": ", zwelwa amakhophi {{skipped}}{{skippedPlural}}",
@@ -745,11 +1117,11 @@
     "unknownAuthor": "(akwaziwa)",
     "unknownError": "iphutha elingawaziwa",
     "edit": {
-      "save": "gcina",
-      "saving": "iyagcina…",
-      "cancel": "khansela",
-      "delete": "susa",
-      "edit": "hlela",
+      "save": "Gcina",
+      "saving": "Iyagcina…",
+      "cancel": "Khansela",
+      "delete": "Susa",
+      "edit": "Hlela",
       "tagLabel": "Umfanekiso",
       "authorsLabel": "Ababhali",
       "titleLabel": "Isihloko",
@@ -764,12 +1136,12 @@
     },
     "bulk": {
       "selectedSummary": "{{count}} ezikhethiwe",
-      "deleteSelected": "susa",
-      "setTypePrompt": "beka uhlobo",
+      "deleteSelected": "Susa",
+      "setTypePrompt": "Beka uhlobo",
       "setTypeAria": "Beka uhlobo kwezikhombo ezikhethiwe",
-      "chooseOption": "khetha…",
+      "chooseOption": "Khetha…",
       "ariaLabel": "Izenzo zequthu",
-      "clearSelection": "sula ukukhetha",
+      "clearSelection": "Sula ukukhetha",
       "deleted": "Zisusiwe izikhombo {{count}}.",
       "typeApplied": "Ubeka uhlobo lwe-{{type}} ku-izikhombo ze-{{count}}.",
       "confirmDelete": "Susa izikhombo ze-{{count}}? Akubuyi."
@@ -780,7 +1152,7 @@
       "selectCitationAria": "Khetha isikhombo {{key}}",
       "collapseCitationAria": "Songa isikhombo {{key}}",
       "usedCount": "esetshenzisiwe ngamahlandla {{count}}×",
-      "unused": "ayikasetshenziswa",
+      "unused": "Ayikasetshenziswa",
       "copyTag": "Kopisha umfanekiso",
       "copyTagAria": "Kopisha umfanekiso {{value}}",
       "copiedTitle": "Ikopiwe",
@@ -788,6 +1160,157 @@
     },
     "manualAdd": {
       "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Umtapo wezincwadi",
+    "heading": "Umtapo wezincwadi",
+    "emptyCaption": "Layisha i-PDF ukuze uyifunde futhi uyigqamise eduze kombhalo wakho.",
+    "upload": {
+      "action": "Engeza i-PDF",
+      "busy": "Yengeza i-PDF…",
+      "reason": {
+        "failed": "I-{{name}} ayikwazanga ukulayishwa.",
+        "mime": "I-{{name}} ayiyona i-PDF.",
+        "size": "I-{{name}} yeqa umkhawulo ongu-50 MB.",
+        "not-pdf": "I-{{name}} ayiyona i-PDF evumelekile.",
+        "corrupt": "I-{{name}} ayikwazanga ukufundwa — kungenzeka yonakele."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "Ikhasi elingu-{{count}}",
+      "pages_other": "Amakhasi angu-{{count}}",
+      "openAria": "Vula i-{{name}}",
+      "deleteAria": "Sula i-{{name}}",
+      "deleteTitle": "Sula le PDF?",
+      "deleteDescription": "Okugqanyisiwe kwayo kuzosulwa. Amanothi azogcina umbhalo wawo kodwa alahlekelwe umthombo.",
+      "deleteConfirm": "Susa",
+      "deleteCancel": "Khansela"
+    },
+    "row": {
+      "highlights_one": "Okugqanyisiwe okungu-{{count}}",
+      "highlights_other": "Okugqanyisiwe okungu-{{count}}",
+      "noHighlights": "—",
+      "menuAria": "Izenzo ze-{{name}}",
+      "menuOpen": "Vula",
+      "menuDelete": "Sula…"
+    },
+    "list": {
+      "counts": "Ama-PDF angu-{{pdfs}} · izichasiselo ezingu-{{annotations}}",
+      "searchPlaceholder": "Sesha isihloko, umbhali, ithegi…",
+      "searchLabel": "Sesha umtapo",
+      "filtersLabel": "Hlunga umtapo",
+      "filterAll": "Konke",
+      "filterUnread": "Okungafundiwe",
+      "filterAnnotated": "Okunezichasiselo",
+      "filterCited": "Okucashuniwe",
+      "citedUnavailable": "Kudinga izixhumanisi zezikhombo — akukatholakali.",
+      "sortValue": "Hlela: {{value}}",
+      "sortRecent": "Okwakamuva",
+      "sortName": "Igama",
+      "sortPages": "Amakhasi",
+      "groupToday": "Okungezwe namuhla",
+      "groupThisWeek": "Ngaphambilini kuleli sonto",
+      "empty": "Ayikho i-PDF ehambisanayo.",
+      "footerShowing": "Kuboniswa okungu-{{shown}} kokungu-{{total}} · Donsela amafayela noma kuphi kuleli khasi",
+      "footerBrainSpace": "Ukwengeza ku-<strong>brain space</strong> akuphoqelekile — kusukela kumfundi, noma uhudulele umugqa ebhodini",
+      "dropHint": "Donsela ama-PDF lapha ukuze uwangeze"
+    },
+    "viewer": {
+      "prevPage": "Ikhasi langaphambilini",
+      "nextPage": "Ikhasi elilandelayo",
+      "pageReadout": "Ikhasi {{page}} / {{total}}",
+      "pageLabel": "Ikhasi {{page}} kwangu-{{total}}",
+      "loading": "Ibonisa ikhasi…",
+      "errorTitle": "Le PDF ayikwazanga ukuboniswa.",
+      "errorBody": "Kungenzeka ifayela lonakele, noma umfundi akakwazanga ukuqala.",
+      "retry": "Zama futhi"
+    }
+  },
+  "mediaViewer": {
+    "back": "Buyela emtapweni",
+    "missingTitle": "I-PDF ayitholakalanga",
+    "missingCaption": "Le PDF ayisekho emtapweni."
+  },
+  "mediaPicker": {
+    "title": "Khetha i-PDF",
+    "description": "Namathisela i-PDF evela emtapweni wakho, noma ulayishe entsha.",
+    "empty": "Awekho ama-PDF okwamanje — layisha eyodwa ukuze uyinamathisele.",
+    "choose": "Khetha"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Okuphuzi",
+      "pink": "Okuphinki",
+      "blue": "Okuluhlaza okwesibhakabhaka",
+      "green": "Okuluhlaza okotshani",
+      "ash": "I-lavender"
+    },
+    "markAria": "Okugqanyisiwe, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Faka isichasiselo kokukhethiwe",
+    "underline": "Khomba ngomugqa",
+    "strikethrough": "Umugqa odabulayo",
+    "note": "Inothi",
+    "cite": "Caphuna",
+    "noteEyebrow": "Ikh. {{page}} · Okugqanyisiwe + inothi",
+    "noteCancelHint": "Esc ukuze ukhansele",
+    "noteSaveHint": "↵ Gcina",
+    "noteSaving": "Iyagcina…",
+    "noteSaveFailed": "Inothi alikwazanga ukugcinwa. Cindezela u-Enter ukuze uzame futhi.",
+    "notePlaceholder": "Bhala inothi…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Engeza inothi…",
+    "editNote": "Hlela inothi…",
+    "remove": "Susa {{kind}}",
+    "kinds": {
+      "highlight": "okugqanyisiwe",
+      "underline": "umugqa ngaphansi",
+      "strikethrough": "umugqa odabulayo"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Okugqanyisiwe namanothi",
+    "pageLabel": "Ikh. {{page}}",
+    "emptyCaption": "Khetha umbhalo ku-PDF ukuze uwugqamise.",
+    "timestampWithNote": "{{time}} · inothi"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Izithonjana zamakhasi",
+    "railToggle": "Amaphaneli omfundi",
+    "info": "Ulwazi lwedokhumenti",
+    "overflow": "Okuningi",
+    "focus": {
+      "enter": "Imodi yokugxila",
+      "exit": "Phuma kumodi yokugxila"
+    },
+    "tick": "Okugqanyisiwe ekhasini {{page}}",
+    "crumbSuffix": " · ikhasi {{page}} kwangu-{{total}}",
+    "thumbs": {
+      "region": "Izithonjana zamakhasi",
+      "page": "Ikhasi {{page}}"
+    },
+    "rows": {
+      "name": "Igama",
+      "pages": "Amakhasi",
+      "size": "Ubukhulu",
+      "added": "Kungezwe",
+      "highlights": "Okugqanyisiwe"
+    },
+    "menu": {
+      "zoomIn": "Sondeza",
+      "zoomOut": "Hlehlisa",
+      "resetZoom": "Setha kabusha ukusondeza",
+      "addToBrainSpace": "Engeza ku-BrainSpace",
+      "openLibrary": "Vula umtapo"
+    },
+    "zoom": {
+      "zoomIn": "Sondeza",
+      "zoomOut": "Hlehlisa",
+      "reset": "Setha kabusha ukusondeza, manje kungu-{{pct}}%"
     }
   }
 }

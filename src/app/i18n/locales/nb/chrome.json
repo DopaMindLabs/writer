@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Formatering",
+    "heading": "Overskrift {{level}}",
+    "bullets": "Punktliste",
+    "numbers": "Nummerert liste",
+    "quote": "Blokksitat",
+    "bold": "Fet",
+    "italic": "Kursiv"
+  },
+  "navShell": {
+    "home": "Hjem",
+    "openSpace": "Åpne {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Rom"
+    "landmarkLabel": "Rom",
+    "createSpace": "Opprett nytt rom"
   },
   "sidebar": {
     "landmarkLabel": "Rom",
@@ -13,19 +27,74 @@
     "ageMonths": "{{count}}mnd",
     "ageYears": "{{count}}å",
     "workshop": "Verksted",
+    "mediaLibrary": "Bibliotek",
+    "mediaLibraryHint": "PDF-bibliotek",
     "empty": "(tomt)",
     "addDocAria": "Legg til dokument i {{label}}",
+    "addDocInputAria": "Navn på nytt dokument",
     "docNamePlaceholder": "Dokumentnavn (Enter for å opprette)",
+    "addSection": "Legg til seksjon",
+    "addSectionAria": "Legg til seksjon i dette rommet",
+    "sectionNamePlaceholder": "Seksjonsnavn (Enter for å opprette)",
     "renameSpace": "Gi rommet nytt navn",
     "openSpaceSettings": "Rominnstillinger",
     "openSpaceMenu": "Åpne rommeny",
     "docMenuAria": "Alternativer for {{name}}",
-    "renameDoc": "Gi nytt navn"
+    "renameDoc": "Gi nytt navn",
+    "renameDocHint": "Gi nytt navn (dobbeltklikk)",
+    "renameDocAria": "Gi dokumentet {{name}} nytt navn",
+    "moveDocToSection": "Flytt til seksjon",
+    "moveDocSearch": "Søk i seksjoner…",
+    "moveDocSearchAria": "Søk i seksjoner",
+    "moveDocNoSections": "Ingen seksjoner funnet",
+    "renameSection": "Gi nytt navn (dobbeltklikk)",
+    "renameSectionAria": "Gi seksjonen {{label}} nytt navn",
+    "renameSectionReserved": "«Verksted» er et reservert seksjonsnavn",
+    "sectionMenuAria": "Alternativer for seksjonen {{label}}",
+    "sectionAddDoc": "Legg til dokument",
+    "sectionAddWorkspace": "Legg til arbeidsområde",
+    "sectionAddNotebook": "Ny notatbok",
+    "notebookUntitled": "Notatbok uten navn",
+    "notebookMenuAria": "Alternativer for {{name}}",
+    "notebookRenameAria": "Gi {{name}} nytt navn",
+    "notebookPageCount": "{{count}} side",
+    "notebookPageCount_other": "{{count}} sider",
+    "notebookCreateError": "Notatboken kunne ikke opprettes",
+    "notebookDelete": "Slett",
+    "deleteNotebookDialog": {
+      "title": "Slett notatbok",
+      "description": "«{{name}}» og alle sidene slettes permanent. Dette kan ikke angres.",
+      "cancel": "Avbryt",
+      "confirm": "Slett notatbok"
+    },
+    "sectionRename": "Gi nytt navn",
+    "sectionDelete": "Slett",
+    "dragAnnouncePickedUp": "Plukket opp {{label}}.",
+    "dragAnnounceReordered": "Flyttet {{label}}.",
+    "dragAnnounceMovedToSection": "Flyttet {{label}} til {{section}}.",
+    "dragAnnounceDropped": "Slapp {{label}}.",
+    "dragAnnounceCancelled": "Avbrøt flyttingen av {{label}}.",
+    "dragInstructions": "Trykk på mellomrom eller Enter for å plukke opp en seksjon eller et dokument. Bruk piltastene til å flytte, trykk på mellomrom eller Enter igjen for å slippe, eller på Escape for å avbryte.",
+    "deleteSectionDialog": {
+      "title": "Slett seksjon",
+      "descriptionEmpty": "«{{label}}» slettes permanent. Dette kan ikke angres.",
+      "description": "«{{label}}» og {{count}} dokument i den slettes permanent, med innhold og historikk. Dette kan ikke angres.",
+      "description_other": "«{{label}}» og {{count}} dokumenter i den slettes permanent, med innhold og historikk. Dette kan ikke angres.",
+      "cancel": "Avbryt",
+      "confirm": "Slett seksjon"
+    },
+    "deleteDoc": "Slett",
+    "deleteDialog": {
+      "title": "Slett dokument",
+      "description": "«{{name}}» og versjonshistorikken slettes permanent. Dette kan ikke angres.",
+      "cancel": "Avbryt",
+      "confirm": "Slett"
+    }
   },
   "topbar": {
     "openNav": "Åpne navigasjon",
     "citations": "Sitater",
-    "cite": "siter",
+    "cite": "Siter",
     "renameDoc": "Gi dokumentet nytt navn (dobbeltklikk)",
     "theme": "Tema",
     "exitFocus": "Avslutt fokusmodus",
@@ -44,22 +113,22 @@
     }
   },
   "modeToggle": {
-    "write": "skriv",
-    "read": "les",
-    "split": "del",
-    "space": "rom"
+    "write": "Skriv",
+    "read": "Les",
+    "split": "Del",
+    "space": "Rom"
   },
   "mobileNav": {
     "title": "Navigasjon",
     "close": "Lukk navigasjon"
   },
   "mobileTabs": {
-    "write": "skriv",
-    "read": "les",
-    "split": "del",
-    "brain": "brain",
-    "cite": "siter",
-    "more": "mer"
+    "write": "Skriv",
+    "read": "Les",
+    "split": "Del",
+    "brain": "Brain",
+    "cite": "Siter",
+    "more": "Mer"
   },
   "mobileMore": {
     "title": "Mer",
@@ -67,14 +136,13 @@
     "groupDoc": "Dette dokumentet",
     "groupSpace": "Dette rommet",
     "groupApp": "App",
-    "modeLabel": "Modus",
-    "menuLabel": "Meny",
-    "settings": "Innstillinger",
+    "settings": "Universelle Innstillinger",
     "spaceSettings": "Rominnstillinger",
     "about": "Om",
     "help": "Hjelp og snarveier",
     "whatsNew": "Nyheter",
-    "feedback": "Send tilbakemelding…",
+    "accessibility": "Tilgjengelighet",
+    "profile": "Profil",
     "contact": "Kontakt"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "Hurtiginnstillinger",
     "appearanceLabel": "Utseende",
     "writingLabel": "Skriving",
+    "settingsLabel": "Innstillinger",
     "themeLabel": "Tema",
     "focusLabel": "Fokusmodus",
     "floatingToolbarLabel": "Flytende verktøylinje",
@@ -103,13 +172,14 @@
     },
     "whatsNew": "Nyheter",
     "feedback": "Send tilbakemelding…",
+    "profile": "Profil",
     "accessibility": "Tilgjengelighet",
     "about": "Om",
-    "helpLink": "hjelpsenter →",
-    "fullSettings": "alle innstillinger →",
+    "helpLink": "Hjelpsenter →",
+    "fullSettings": "Universelle Innstillinger →",
     "off": "Av",
     "on": "På",
-    "tourCheckmark": "fullført"
+    "tourCheckmark": "Fullført"
   },
   "spaceMenu": {
     "thisSpace": "Dette Rommet",
@@ -164,7 +234,7 @@
     "history": {
       "title": "Versjoner",
       "now": "Nå",
-      "full": "full versjonshistorikk",
+      "full": "Full versjonshistorikk",
       "empty": "Ingen versjoner ennå. Versjoner lagres automatisk mens du skriver.",
       "summary": "{{count}} versjon",
       "summary_other": "{{count}} versjoner",
@@ -173,11 +243,11 @@
       "unpin": "Løs versjon",
       "restore": "Gjenopprett",
       "kind": {
-        "auto": "auto",
-        "manual": "manuell",
-        "baseline": "utgangs"
+        "auto": "Auto",
+        "manual": "Manuell",
+        "baseline": "Utgangs"
       },
-      "ageNow": "nå",
+      "ageNow": "Akkurat nå",
       "ageMinutes": "{{count}}m siden",
       "ageHours": "{{count}}t siden",
       "ageDays": "{{count}}d siden"
@@ -190,6 +260,23 @@
       "print": "Skriv ut…",
       "wordCount": "Ordtellingsstatistikk",
       "trash": "Flytt til papirkurv"
+    },
+    "typography": {
+      "title": "Typografi i redigering",
+      "fontLabel": "Skrifttype",
+      "sizeLabel": "Tekststørrelse",
+      "useDefault": "Bruk standard",
+      "fontOptions": {
+        "serif": "Serif",
+        "sans": "Sans",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Liten",
+        "base": "Standard",
+        "lg": "Stor",
+        "xl": "Ekstra stor"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "Gi denne versjonen et navn (valgfritt)",
     "save": "Lagre versjon",
     "cancel": "Avbryt"
+  },
+  "pwaUpdate": {
+    "title": "En ny versjon er tilgjengelig",
+    "body": "Last inn på nytt for å bytte til den nyeste versjonen. Tekstene dine blir på denne enheten og påvirkes ikke.",
+    "action": "Last inn på nytt"
+  },
+  "peerLink": {
+    "droppedTitle": "En paret enhet er ikke lenger tilkoblet",
+    "droppedBody": "Tekstene dine er trygge på denne enheten. Enheter kobler seg direkte sammen, så for å få den tilbake trengs en kode på begge skjermene igjen — ingen nøkler utveksles en gang til.",
+    "droppedAction": "Åpne enhetssynk"
+  },
+  "pageNav": {
+    "landmarkLabel": "Hovednavigasjon"
   }
 }

@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Formato",
+    "heading": "Encabezado {{level}}",
+    "bullets": "Lista con viñetas",
+    "numbers": "Lista numerada",
+    "quote": "Cita en bloque",
+    "bold": "Negrita",
+    "italic": "Cursiva"
+  },
+  "navShell": {
+    "home": "Inicio",
+    "openSpace": "Abrir {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Espacios"
+    "landmarkLabel": "Espacios",
+    "createSpace": "Crear nuevo espacio"
   },
   "sidebar": {
     "landmarkLabel": "Espacio",
@@ -13,19 +27,74 @@
     "ageMonths": "{{count}}m",
     "ageYears": "{{count}}a",
     "workshop": "Taller",
+    "mediaLibrary": "Biblioteca",
+    "mediaLibraryHint": "Biblioteca de PDF",
     "empty": "(vacío)",
     "addDocAria": "Añadir documento a {{label}}",
+    "addDocInputAria": "Nombre del nuevo documento",
     "docNamePlaceholder": "Nombre del documento (Enter para crear)",
+    "addSection": "Añadir sección",
+    "addSectionAria": "Añadir sección a este espacio",
+    "sectionNamePlaceholder": "Nombre de la sección (Intro para crear)",
     "renameSpace": "Renombrar espacio",
     "openSpaceSettings": "Configuración del espacio",
     "openSpaceMenu": "Abrir menú del espacio",
     "docMenuAria": "Opciones para {{name}}",
-    "renameDoc": "Renombrar"
+    "renameDoc": "Renombrar",
+    "renameDocHint": "Renombrar (doble clic)",
+    "renameDocAria": "Renombrar documento {{name}}",
+    "moveDocToSection": "Mover a sección",
+    "moveDocSearch": "Buscar secciones…",
+    "moveDocSearchAria": "Buscar secciones",
+    "moveDocNoSections": "No se encontraron secciones",
+    "renameSection": "Renombrar (doble clic)",
+    "renameSectionAria": "Renombrar sección {{label}}",
+    "renameSectionReserved": "«Taller» es un nombre de sección reservado",
+    "sectionMenuAria": "Opciones de la sección {{label}}",
+    "sectionAddDoc": "Añadir documento",
+    "sectionAddWorkspace": "Añadir área de trabajo",
+    "sectionAddNotebook": "Nuevo cuaderno",
+    "notebookUntitled": "Cuaderno sin título",
+    "notebookMenuAria": "Opciones para {{name}}",
+    "notebookRenameAria": "Renombrar {{name}}",
+    "notebookPageCount": "{{count}} página",
+    "notebookPageCount_other": "{{count}} páginas",
+    "notebookCreateError": "No se pudo crear el cuaderno",
+    "notebookDelete": "Eliminar",
+    "deleteNotebookDialog": {
+      "title": "Eliminar cuaderno",
+      "description": "«{{name}}» y todas sus páginas se eliminarán de forma permanente. No se puede deshacer.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar cuaderno"
+    },
+    "sectionRename": "Renombrar",
+    "sectionDelete": "Eliminar",
+    "dragAnnouncePickedUp": "{{label}} recogido.",
+    "dragAnnounceReordered": "{{label}} movido.",
+    "dragAnnounceMovedToSection": "{{label}} movido a {{section}}.",
+    "dragAnnounceDropped": "{{label}} soltado.",
+    "dragAnnounceCancelled": "Se canceló el movimiento de {{label}}.",
+    "dragInstructions": "Para recoger una sección o un documento, pulsa Espacio o Intro. Mientras lo arrastras, usa las flechas para moverlo, pulsa Espacio o Intro otra vez para soltarlo, o Escape para cancelar.",
+    "deleteSectionDialog": {
+      "title": "Eliminar sección",
+      "descriptionEmpty": "«{{label}}» se eliminará de forma permanente. No se puede deshacer.",
+      "description": "«{{label}}» y su {{count}} documento se eliminarán de forma permanente, junto con su contenido e historial. No se puede deshacer.",
+      "description_other": "«{{label}}» y sus {{count}} documentos se eliminarán de forma permanente, junto con su contenido e historial. No se puede deshacer.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar sección"
+    },
+    "deleteDoc": "Eliminar",
+    "deleteDialog": {
+      "title": "Eliminar documento",
+      "description": "«{{name}}» y su historial de versiones se eliminarán de forma permanente. No se puede deshacer.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar"
+    }
   },
   "topbar": {
     "openNav": "Abrir navegación",
     "citations": "Citas",
-    "cite": "citar",
+    "cite": "Citar",
     "renameDoc": "Renombrar documento (doble clic)",
     "theme": "Tema",
     "exitFocus": "Salir del modo enfoque",
@@ -44,22 +113,22 @@
     }
   },
   "modeToggle": {
-    "write": "escribir",
-    "read": "leer",
-    "split": "dividir",
-    "space": "espacio"
+    "write": "Escribir",
+    "read": "Leer",
+    "split": "Dividir",
+    "space": "Espacio"
   },
   "mobileNav": {
     "title": "Navegación",
     "close": "Cerrar navegación"
   },
   "mobileTabs": {
-    "write": "escribir",
-    "read": "leer",
-    "split": "dividir",
-    "brain": "brain",
-    "cite": "citar",
-    "more": "más"
+    "write": "Escribir",
+    "read": "Leer",
+    "split": "Dividir",
+    "brain": "Brain",
+    "cite": "Citar",
+    "more": "Más"
   },
   "mobileMore": {
     "title": "Más",
@@ -67,14 +136,13 @@
     "groupDoc": "Este doc",
     "groupSpace": "Este espacio",
     "groupApp": "App",
-    "modeLabel": "Modo",
-    "menuLabel": "Menú",
-    "settings": "Configuración",
+    "settings": "Configuración Global",
     "spaceSettings": "Configuración del espacio",
     "about": "Acerca de",
     "help": "Ayuda y atajos",
     "whatsNew": "Novedades",
-    "feedback": "Enviar comentarios…",
+    "accessibility": "Accesibilidad",
+    "profile": "Perfil",
     "contact": "Contacto"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "Configuración rápida",
     "appearanceLabel": "Apariencia",
     "writingLabel": "Escritura",
+    "settingsLabel": "Configuración",
     "themeLabel": "Tema",
     "focusLabel": "Modo enfoque",
     "floatingToolbarLabel": "Barra de herramientas flotante",
@@ -103,13 +172,14 @@
     },
     "whatsNew": "Novedades",
     "feedback": "Enviar comentarios…",
+    "profile": "Perfil",
     "accessibility": "Accesibilidad",
     "about": "Acerca de",
-    "helpLink": "centro de ayuda →",
-    "fullSettings": "configuración completa →",
+    "helpLink": "Centro de ayuda →",
+    "fullSettings": "Configuración Global →",
     "off": "Desactivado",
     "on": "Activado",
-    "tourCheckmark": "completado"
+    "tourCheckmark": "Completado"
   },
   "spaceMenu": {
     "thisSpace": "Este Espacio",
@@ -164,7 +234,7 @@
     "history": {
       "title": "Versiones",
       "now": "Ahora",
-      "full": "historial completo de versiones",
+      "full": "Historial completo de versiones",
       "empty": "Aún no hay versiones. Las versiones se guardan automáticamente mientras escribes.",
       "summary": "{{count}} versión",
       "summary_other": "{{count}} versiones",
@@ -173,11 +243,11 @@
       "unpin": "Desfijar versión",
       "restore": "Restaurar",
       "kind": {
-        "auto": "auto",
-        "manual": "manual",
-        "baseline": "inicial"
+        "auto": "Auto",
+        "manual": "Manual",
+        "baseline": "Inicial"
       },
-      "ageNow": "ahora",
+      "ageNow": "Ahora mismo",
       "ageMinutes": "hace {{count}}m",
       "ageHours": "hace {{count}}h",
       "ageDays": "hace {{count}}d"
@@ -190,6 +260,23 @@
       "print": "Imprimir…",
       "wordCount": "Estadísticas de recuento",
       "trash": "Mover a la papelera"
+    },
+    "typography": {
+      "title": "Tipografía del editor",
+      "fontLabel": "Tipo de letra",
+      "sizeLabel": "Tamaño del texto",
+      "useDefault": "Usar valor predeterminado",
+      "fontOptions": {
+        "serif": "Con serifa",
+        "sans": "Sin serifa",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Pequeño",
+        "base": "Por defecto",
+        "lg": "Grande",
+        "xl": "Extra grande"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "Pon nombre a esta versión (opcional)",
     "save": "Guardar versión",
     "cancel": "Cancelar"
+  },
+  "pwaUpdate": {
+    "title": "Hay una nueva versión disponible",
+    "body": "Recarga para pasar a la última versión. Tus textos se quedan en este dispositivo y no se ven afectados.",
+    "action": "Recargar"
+  },
+  "peerLink": {
+    "droppedTitle": "Un dispositivo vinculado ya no está conectado",
+    "droppedBody": "Tus textos están a salvo en este dispositivo. Los dispositivos se conectan directamente, así que para recuperarlo hace falta otra vez un código en ambas pantallas — las claves no se intercambian una segunda vez.",
+    "droppedAction": "Abrir sincronización de dispositivos"
+  },
+  "pageNav": {
+    "landmarkLabel": "Navegación principal"
   }
 }

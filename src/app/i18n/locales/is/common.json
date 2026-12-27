@@ -6,9 +6,20 @@
   "about": "Um",
   "settings": "Stillingar",
   "help": "Hjálp",
-  "back": "til baka",
+  "back": "Til baka",
   "comingSoon": {
     "tooltip": "Væntanlegt",
     "defaultHint": "Ekki tiltækt enn — væntanlegt."
+  },
+  "controls": {
+    "close": "Loka",
+    "dismiss": "Fela",
+    "clearSearch": "Hreinsa leit",
+    "skipToContent": "Fara að efni",
+    "imagePreview": "Forskoðun myndar í fullri stærð.",
+    "closeImage": "Loka mynd",
+    "previousImage": "Fyrri mynd",
+    "nextImage": "Næsta mynd",
+    "settingsSections": "Hlutar stillinga"
   }
 }

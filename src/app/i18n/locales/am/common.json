@@ -10,5 +10,16 @@
   "comingSoon": {
     "tooltip": "በቅርቡ ይመጣል",
     "defaultHint": "ገና አይገኝም — በቅርቡ ይመጣል።"
+  },
+  "controls": {
+    "close": "ዝጋ",
+    "dismiss": "አሰናብት",
+    "clearSearch": "ፍለጋውን አጽዳ",
+    "skipToContent": "ወደ ይዘቱ ዝለል",
+    "imagePreview": "በሙሉ መጠን የምስል ቅድመ-ዕይታ።",
+    "closeImage": "ምስሉን ዝጋ",
+    "previousImage": "ቀዳሚ ምስል",
+    "nextImage": "ቀጣይ ምስል",
+    "settingsSections": "የቅንብሮች ክፍሎች"
   }
 }

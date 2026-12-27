@@ -1,4 +1,5 @@
 {
+  "exportError": "Ekki tókst að vista útflutninginn. Athugaðu skráarendinguna og prófaðu aðra möppu.",
   "bootErrorLabel": "Ræsivilla",
   "bootErrorResetHint": "Ef þetta heldur áfram geturðu eytt staðbundnum gögnum forritsins og byrjað upp á nýtt.",
   "bootErrorResetAction": "Endurstilla staðbundin gögn…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Þetta eyðir varanlega öllu sem forritið hefur vistað í þessum vafra — skjölum, glósum, tilvitnunum og öryggisafritum. Það er ekki hægt að afturkalla.",
   "bootErrorResetConfirm": "Eyða öllu",
   "bootErrorResetCancel": "Hætta við",
+  "cloudKeyErrorLabel": "Ekki er hægt að opna glósurnar þínar",
+  "cloudKeyErrorTitle": "Þessum glósum var læst á öðru tæki",
+  "cloudKeyErrorBody": "Sláðu inn lykilsetninguna sem þú bjóst til þar til að opna þær. Tækið er skráð inn en getur ekki lesið þær enn.",
+  "cloudKeyErrorUnlockAction": "Opna í stillingum",
+  "cloudKeyErrorResetAction": "Endurstilla þetta tæki í staðinn",
+  "cloudKeyErrorResetTitle": "Endurstilla þetta tæki?",
+  "cloudKeyErrorResetBody": "Þetta eyðir glósunum í þessum vafra og byrjar upp á nýtt. Glósur á öðrum tækjum þínum haldast.",
+  "cloudKeyErrorResetConfirm": "Endurstilla þetta tæki",
+  "cloudKeyErrorResetCancel": "Hætta við",
+  "cloudKeyErrorResetFailedTitle": "Ekki tókst að endurstilla tækið",
+  "cloudKeyErrorResetFailedBody": "Eitthvað fór úrskeiðis við að eyða gögnum tækisins. Engu var breytt.",
+  "cloudKeyErrorResetRetry": "Reyna aftur",
+  "routeErrorLabel": "Eitthvað fór úrskeiðis",
+  "routeErrorHint": "Yfirleitt dugar að endurhlaða.",
+  "routeErrorReload": "Endurhlaða",
   "booting": "Ræsi upp…"
 }

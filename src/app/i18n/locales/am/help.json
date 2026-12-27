@@ -32,7 +32,10 @@
     "shortcutsHeading": "የቁልፍ ሰሌዳ አቋራጮች",
     "hint": "ለመዝጋት Esc ይጫኑ"
   },
-  "shortcuts": { "help": "እገዛን ይክፈቱ", "focus": "ትኩረት ሁነታን ይቀይሩ" },
+  "shortcuts": {
+    "help": "እገዛን ይክፈቱ",
+    "focus": "ትኩረት ሁነታን ይቀይሩ"
+  },
   "categories": {
     "getting-started": "መጀመር",
     "writing": "ጽሁፍ እና ማስተካከያ",
@@ -44,5 +47,6 @@
     "customization": "ግላዊነት እና ቅንብሮች",
     "data": "የእርስዎ ውሂብ",
     "mobile": "ሞባይል"
-  }
+  },
+  "topicsLabel": "የእገዛ ርዕሶች"
 }

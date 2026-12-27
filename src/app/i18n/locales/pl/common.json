@@ -6,9 +6,20 @@
   "about": "Informacje",
   "settings": "Ustawienia",
   "help": "Pomoc",
-  "back": "wstecz",
+  "back": "Wstecz",
   "comingSoon": {
     "tooltip": "Wkrótce",
     "defaultHint": "Jeszcze niedostępne — wkrótce."
+  },
+  "controls": {
+    "close": "Zamknij",
+    "dismiss": "Ukryj",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "skipToContent": "Przejdź do treści",
+    "imagePreview": "Podgląd obrazu w pełnym rozmiarze.",
+    "closeImage": "Zamknij obraz",
+    "previousImage": "Poprzedni obraz",
+    "nextImage": "Następny obraz",
+    "settingsSections": "Sekcje ustawień"
   }
 }

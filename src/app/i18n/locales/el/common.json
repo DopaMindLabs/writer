@@ -6,9 +6,20 @@
   "about": "Σχετικά",
   "settings": "Ρυθμίσεις",
   "help": "Βοήθεια",
-  "back": "πίσω",
+  "back": "Πίσω",
   "comingSoon": {
     "tooltip": "Σύντομα",
     "defaultHint": "Δεν είναι ακόμη διαθέσιμο — σύντομα."
+  },
+  "controls": {
+    "close": "Κλείσιμο",
+    "dismiss": "Απόκρυψη",
+    "clearSearch": "Καθαρισμός αναζήτησης",
+    "skipToContent": "Μετάβαση στο περιεχόμενο",
+    "imagePreview": "Προεπισκόπηση εικόνας σε πλήρες μέγεθος.",
+    "closeImage": "Κλείσιμο εικόνας",
+    "previousImage": "Προηγούμενη εικόνα",
+    "nextImage": "Επόμενη εικόνα",
+    "settingsSections": "Ενότητες ρυθμίσεων"
   }
 }

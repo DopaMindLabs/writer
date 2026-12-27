@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Formatering",
+    "heading": "Rubrik {{level}}",
+    "bullets": "Punktlista",
+    "numbers": "Numrerad lista",
+    "quote": "Blockcitat",
+    "bold": "Fet",
+    "italic": "Kursiv"
+  },
+  "navShell": {
+    "home": "Hem",
+    "openSpace": "Öppna {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Utrymmen"
+    "landmarkLabel": "Utrymmen",
+    "createSpace": "Skapa nytt utrymme"
   },
   "sidebar": {
     "landmarkLabel": "Utrymme",
@@ -13,19 +27,74 @@
     "ageMonths": "{{count}}mån",
     "ageYears": "{{count}}å",
     "workshop": "Verkstad",
+    "mediaLibrary": "Bibliotek",
+    "mediaLibraryHint": "PDF-bibliotek",
     "empty": "(tomt)",
     "addDocAria": "Lägg till dokument i {{label}}",
+    "addDocInputAria": "Namn på nytt dokument",
     "docNamePlaceholder": "Dokumentnamn (Enter för att skapa)",
+    "addSection": "Lägg till sektion",
+    "addSectionAria": "Lägg till sektion i utrymmet",
+    "sectionNamePlaceholder": "Sektionsnamn (Enter för att skapa)",
     "renameSpace": "Byt namn på utrymme",
     "openSpaceSettings": "Utrymmesinställningar",
     "openSpaceMenu": "Öppna utrymmesmeny",
     "docMenuAria": "Alternativ för {{name}}",
-    "renameDoc": "Byt namn"
+    "renameDoc": "Byt namn",
+    "renameDocHint": "Byt namn (dubbelklicka)",
+    "renameDocAria": "Byt namn på dokumentet {{name}}",
+    "moveDocToSection": "Flytta till sektion",
+    "moveDocSearch": "Sök sektioner…",
+    "moveDocSearchAria": "Sök sektioner",
+    "moveDocNoSections": "Inga sektioner hittades",
+    "renameSection": "Byt namn (dubbelklicka)",
+    "renameSectionAria": "Byt namn på sektionen {{label}}",
+    "renameSectionReserved": "”Verkstad” är ett reserverat sektionsnamn",
+    "sectionMenuAria": "Alternativ för sektionen {{label}}",
+    "sectionAddDoc": "Lägg till dokument",
+    "sectionAddWorkspace": "Lägg till arbetsyta",
+    "sectionAddNotebook": "Ny anteckningsbok",
+    "notebookUntitled": "Namnlös anteckningsbok",
+    "notebookMenuAria": "Alternativ för {{name}}",
+    "notebookRenameAria": "Byt namn på {{name}}",
+    "notebookPageCount": "{{count}} sida",
+    "notebookPageCount_other": "{{count}} sidor",
+    "notebookCreateError": "Anteckningsboken kunde inte skapas",
+    "notebookDelete": "Ta bort",
+    "deleteNotebookDialog": {
+      "title": "Ta bort anteckningsbok",
+      "description": "”{{name}}” och alla dess sidor tas bort permanent. Det kan inte ångras.",
+      "cancel": "Avbryt",
+      "confirm": "Ta bort anteckningsbok"
+    },
+    "sectionRename": "Byt namn",
+    "sectionDelete": "Ta bort",
+    "dragAnnouncePickedUp": "Plockade upp {{label}}.",
+    "dragAnnounceReordered": "Flyttade {{label}}.",
+    "dragAnnounceMovedToSection": "Flyttade {{label}} till {{section}}.",
+    "dragAnnounceDropped": "Släppte {{label}}.",
+    "dragAnnounceCancelled": "Avbröt flytten av {{label}}.",
+    "dragInstructions": "Tryck på blanksteg eller Enter för att plocka upp en sektion eller ett dokument. Använd piltangenterna för att flytta, tryck på blanksteg eller Enter igen för att släppa, eller på Escape för att avbryta.",
+    "deleteSectionDialog": {
+      "title": "Ta bort sektion",
+      "descriptionEmpty": "”{{label}}” tas bort permanent. Det kan inte ångras.",
+      "description": "”{{label}}” och dess {{count}} dokument tas bort permanent, med innehåll och historik. Det kan inte ångras.",
+      "description_other": "”{{label}}” och dess {{count}} dokument tas bort permanent, med innehåll och historik. Det kan inte ångras.",
+      "cancel": "Avbryt",
+      "confirm": "Ta bort sektion"
+    },
+    "deleteDoc": "Ta bort",
+    "deleteDialog": {
+      "title": "Ta bort dokument",
+      "description": "”{{name}}” och dess versionshistorik tas bort permanent. Det kan inte ångras.",
+      "cancel": "Avbryt",
+      "confirm": "Ta bort"
+    }
   },
   "topbar": {
     "openNav": "Öppna navigering",
     "citations": "Citat",
-    "cite": "citera",
+    "cite": "Citera",
     "renameDoc": "Byt namn på dokument (dubbelklicka)",
     "theme": "Tema",
     "exitFocus": "Avsluta fokusläge",
@@ -44,22 +113,22 @@
     }
   },
   "modeToggle": {
-    "write": "skriv",
-    "read": "läs",
-    "split": "dela",
-    "space": "utrymme"
+    "write": "Skriv",
+    "read": "Läs",
+    "split": "Dela",
+    "space": "Utrymme"
   },
   "mobileNav": {
     "title": "Navigering",
     "close": "Stäng navigering"
   },
   "mobileTabs": {
-    "write": "skriv",
-    "read": "läs",
-    "split": "dela",
-    "brain": "brain",
-    "cite": "citera",
-    "more": "mer"
+    "write": "Skriv",
+    "read": "Läs",
+    "split": "Dela",
+    "brain": "Brain",
+    "cite": "Citera",
+    "more": "Mer"
   },
   "mobileMore": {
     "title": "Mer",
@@ -67,14 +136,13 @@
     "groupDoc": "Det här dokumentet",
     "groupSpace": "Det här utrymmet",
     "groupApp": "App",
-    "modeLabel": "Läge",
-    "menuLabel": "Meny",
-    "settings": "Inställningar",
+    "settings": "Universella Inställningar",
     "spaceSettings": "Utrymmesinställningar",
     "about": "Om",
     "help": "Hjälp och genvägar",
     "whatsNew": "Nyheter",
-    "feedback": "Skicka feedback…",
+    "accessibility": "Tillgänglighet",
+    "profile": "Profil",
     "contact": "Kontakt"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "Snabbinställningar",
     "appearanceLabel": "Utseende",
     "writingLabel": "Skrivande",
+    "settingsLabel": "Inställningar",
     "themeLabel": "Tema",
     "focusLabel": "Fokusläge",
     "floatingToolbarLabel": "Flytande verktygsfält",
@@ -103,13 +172,14 @@
     },
     "whatsNew": "Nyheter",
     "feedback": "Skicka feedback…",
+    "profile": "Profil",
     "accessibility": "Tillgänglighet",
     "about": "Om",
-    "helpLink": "hjälpcenter →",
-    "fullSettings": "alla inställningar →",
+    "helpLink": "Hjälpcenter →",
+    "fullSettings": "Universella Inställningar →",
     "off": "Av",
     "on": "På",
-    "tourCheckmark": "klar"
+    "tourCheckmark": "Klar"
   },
   "spaceMenu": {
     "thisSpace": "Detta Utrymme",
@@ -164,7 +234,7 @@
     "history": {
       "title": "Versioner",
       "now": "Nu",
-      "full": "fullständig versionshistorik",
+      "full": "Fullständig versionshistorik",
       "empty": "Inga versioner ännu. Versioner sparas automatiskt medan du skriver.",
       "summary": "{{count}} version",
       "summary_other": "{{count}} versioner",
@@ -173,11 +243,11 @@
       "unpin": "Lossa version",
       "restore": "Återställ",
       "kind": {
-        "auto": "auto",
-        "manual": "manuell",
-        "baseline": "utgångs"
+        "auto": "Auto",
+        "manual": "Manuell",
+        "baseline": "Utgångs"
       },
-      "ageNow": "nu",
+      "ageNow": "Precis nu",
       "ageMinutes": "för {{count}}m sedan",
       "ageHours": "för {{count}}h sedan",
       "ageDays": "för {{count}}d sedan"
@@ -190,6 +260,23 @@
       "print": "Skriv ut…",
       "wordCount": "Ordräkningsstatistik",
       "trash": "Flytta till papperskorgen"
+    },
+    "typography": {
+      "title": "Redigerarens typografi",
+      "fontLabel": "Typsnitt",
+      "sizeLabel": "Textstorlek",
+      "useDefault": "Använd standard",
+      "fontOptions": {
+        "serif": "Serif",
+        "sans": "Sans",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Liten",
+        "base": "Standard",
+        "lg": "Stor",
+        "xl": "Extra stor"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "Namnge denna version (valfritt)",
     "save": "Spara version",
     "cancel": "Avbryt"
+  },
+  "pwaUpdate": {
+    "title": "En ny version finns tillgänglig",
+    "body": "Ladda om för att byta till den senaste versionen. Dina texter stannar på enheten och påverkas inte.",
+    "action": "Ladda om"
+  },
+  "peerLink": {
+    "droppedTitle": "En parkopplad enhet är inte längre ansluten",
+    "droppedBody": "Dina texter är säkra på den här enheten. Enheter ansluter direkt till varandra, så för att få tillbaka den behövs en kod på båda skärmarna igen — inga nycklar byts en andra gång.",
+    "droppedAction": "Öppna enhetssynk"
+  },
+  "pageNav": {
+    "landmarkLabel": "Huvudnavigering"
   }
 }

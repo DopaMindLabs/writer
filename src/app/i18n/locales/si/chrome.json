@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "හැඩතල ගැන්වීම",
+    "heading": "ශීර්ෂය {{level}}",
+    "bullets": "බුලට් ලැයිස්තුව",
+    "numbers": "අංකිත ලැයිස්තුව",
+    "quote": "උපුටන කොටුව",
+    "bold": "තද",
+    "italic": "ඇල"
+  },
+  "navShell": {
+    "home": "මුල් පිටුව",
+    "openSpace": "{{tag}} විවෘත කරන්න — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "අවකාශ"
+    "landmarkLabel": "අවකාශ",
+    "createSpace": "නව අවකාශයක් සාදන්න"
   },
   "sidebar": {
     "landmarkLabel": "අවකාශය",
@@ -13,14 +27,69 @@
     "ageMonths": "{{count}}ම",
     "ageYears": "{{count}}ව",
     "workshop": "වැඩමුළුව",
+    "mediaLibrary": "පුස්තකාලය",
+    "mediaLibraryHint": "PDF පුස්තකාලය",
     "empty": "(හිස්)",
     "addDocAria": "{{label}} වෙත ලේඛනය එක් කරන්න",
+    "addDocInputAria": "නව ලේඛනයේ නම",
     "docNamePlaceholder": "ලේඛන නාමය (නිර්මාණයට Enter)",
+    "addSection": "කොටසක් එක් කරන්න",
+    "addSectionAria": "මෙම අවකාශයට කොටසක් එක් කරන්න",
+    "sectionNamePlaceholder": "කොටසේ නම (සෑදීමට Enter)",
     "renameSpace": "අවකාශය නැවත නම් කරන්න",
     "openSpaceSettings": "අවකාශ සැකසුම්",
     "openSpaceMenu": "අවකාශ මෙනුව විවෘත කරන්න",
     "docMenuAria": "{{name}} සඳහා විකල්ප",
-    "renameDoc": "නැවත නම් කරන්න"
+    "renameDoc": "නැවත නම් කරන්න",
+    "renameDocHint": "නම වෙනස් කරන්න (දෙවරක් ක්ලික් කරන්න)",
+    "renameDocAria": "{{name}} ලේඛනයේ නම වෙනස් කරන්න",
+    "moveDocToSection": "කොටසකට ගෙන යන්න",
+    "moveDocSearch": "කොටස් සොයන්න…",
+    "moveDocSearchAria": "කොටස් සොයන්න",
+    "moveDocNoSections": "කොටස් හමු නොවීය",
+    "renameSection": "නම වෙනස් කරන්න (දෙවරක් ක්ලික් කරන්න)",
+    "renameSectionAria": "{{label}} කොටසේ නම වෙනස් කරන්න",
+    "renameSectionReserved": "“වැඩමුළුව” වෙන් කළ කොටස් නමකි",
+    "sectionMenuAria": "{{label}} කොටස සඳහා විකල්ප",
+    "sectionAddDoc": "ලේඛනයක් එක් කරන්න",
+    "sectionAddWorkspace": "වැඩබිමක් එක් කරන්න",
+    "sectionAddNotebook": "නව සටහන් පොත",
+    "notebookUntitled": "නම් නොකළ සටහන් පොත",
+    "notebookMenuAria": "{{name}} සඳහා විකල්ප",
+    "notebookRenameAria": "{{name}} නම වෙනස් කරන්න",
+    "notebookPageCount": "පිටු {{count}}",
+    "notebookPageCount_other": "පිටු {{count}}",
+    "notebookCreateError": "සටහන් පොත සෑදීමට නොහැකි විය",
+    "notebookDelete": "ඉවත් කරන්න",
+    "deleteNotebookDialog": {
+      "title": "සටහන් පොත මකන්න",
+      "description": "“{{name}}” සහ එහි සියලු පිටු ස්ථිරවම මැකෙනු ඇත. මෙය අහෝසි කළ නොහැක.",
+      "cancel": "අවලංගු",
+      "confirm": "සටහන් පොත මකන්න"
+    },
+    "sectionRename": "නැවත නම් කරන්න",
+    "sectionDelete": "ඉවත් කරන්න",
+    "dragAnnouncePickedUp": "{{label}} ඔසවන ලදී.",
+    "dragAnnounceReordered": "{{label}} ගෙන යන ලදී.",
+    "dragAnnounceMovedToSection": "{{label}} {{section}} වෙත ගෙන යන ලදී.",
+    "dragAnnounceDropped": "{{label}} තබන ලදී.",
+    "dragAnnounceCancelled": "{{label}} ගෙන යාම අවලංගු කරන ලදී.",
+    "dragInstructions": "කොටසක් හෝ ලේඛනයක් ඔසවන්න Space හෝ Enter ඔබන්න. ඇදගෙන යන විට ඊතල යතුරුවලින් ගෙන යන්න, තැබීමට නැවත Space හෝ Enter ඔබන්න, නැතහොත් අවලංගු කිරීමට Escape ඔබන්න.",
+    "deleteSectionDialog": {
+      "title": "කොටස මකන්න",
+      "descriptionEmpty": "“{{label}}” ස්ථිරවම මැකෙනු ඇත. මෙය අහෝසි කළ නොහැක.",
+      "description": "“{{label}}” සහ එහි ඇති ලේඛන {{count}}, අන්තර්ගතය සහ ඉතිහාසය සමඟ ස්ථිරවම මැකෙනු ඇත. මෙය අහෝසි කළ නොහැක.",
+      "description_other": "“{{label}}” සහ එහි ඇති ලේඛන {{count}}, අන්තර්ගතය සහ ඉතිහාසය සමඟ ස්ථිරවම මැකෙනු ඇත. මෙය අහෝසි කළ නොහැක.",
+      "cancel": "අවලංගු",
+      "confirm": "කොටස මකන්න"
+    },
+    "deleteDoc": "ඉවත් කරන්න",
+    "deleteDialog": {
+      "title": "ලේඛනය මකන්න",
+      "description": "“{{name}}” සහ එහි අනුවාද ඉතිහාසය ස්ථිරවම මැකෙනු ඇත. මෙය අහෝසි කළ නොහැක.",
+      "cancel": "අවලංගු",
+      "confirm": "ඉවත් කරන්න"
+    }
   },
   "topbar": {
     "openNav": "සංචාලනය විවෘත කරන්න",
@@ -57,7 +126,7 @@
     "write": "ලියන්න",
     "read": "කියවන්න",
     "split": "බෙදන්න",
-    "brain": "brain",
+    "brain": "Brain",
     "cite": "උද්ධෘතය",
     "more": "තවත්"
   },
@@ -67,14 +136,13 @@
     "groupDoc": "මෙම ලේඛනය",
     "groupSpace": "මෙම අවකාශය",
     "groupApp": "යෙදුම",
-    "modeLabel": "මාදිලිය",
-    "menuLabel": "මෙනුව",
-    "settings": "සැකසුම්",
+    "settings": "විශ්වීය සැකසීම්",
     "spaceSettings": "අවකාශ සැකසුම්",
     "about": "ගැන",
     "help": "උපකාර සහ කෙටිමං",
     "whatsNew": "අලුත් කුමක්ද",
-    "feedback": "ප්‍රතිපෝෂණය යවන්න…",
+    "accessibility": "ප්‍රවේශ්‍යතාව",
+    "profile": "පැතිකඩ",
     "contact": "සම්බන්ධ කරන්න"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "ඉක්මන් සැකසුම්",
     "appearanceLabel": "පෙනුම",
     "writingLabel": "ලිවීම",
+    "settingsLabel": "සැකසුම්",
     "themeLabel": "තේමාව",
     "focusLabel": "අවධාන මාදිලිය",
     "floatingToolbarLabel": "පාවෙන මෙවලම් තීරුව",
@@ -103,10 +172,11 @@
     },
     "whatsNew": "අලුත් කුමක්ද",
     "feedback": "ප්‍රතිපෝෂණය යවන්න…",
+    "profile": "පැතිකඩ",
     "accessibility": "ප්‍රවේශ්‍යතාව",
     "about": "ගැන",
     "helpLink": "උපකාර මධ්‍යස්ථානය →",
-    "fullSettings": "සියලුම සැකසුම් →",
+    "fullSettings": "විශ්වීය සැකසීම් →",
     "off": "අක්‍රිය",
     "on": "ක්‍රියාත්මක",
     "tourCheckmark": "අවසන්"
@@ -177,7 +247,7 @@
         "manual": "අතින්",
         "baseline": "මූලික"
       },
-      "ageNow": "දැන්",
+      "ageNow": "දැන්ම",
       "ageMinutes": "{{count}}ම පෙර",
       "ageHours": "{{count}}පැ පෙර",
       "ageDays": "{{count}}ද පෙර"
@@ -190,6 +260,23 @@
       "print": "මුද්‍රණය…",
       "wordCount": "වචන ගණන් සංඛ්‍යාලේඛන",
       "trash": "කුණු කූඩයට ගෙනයන්න"
+    },
+    "typography": {
+      "title": "සංස්කාරකයේ අකුරු සැකසුම",
+      "fontLabel": "අකුරු විලාසය",
+      "sizeLabel": "පෙළ ප්‍රමාණය",
+      "useDefault": "පෙරනිමිය භාවිත කරන්න",
+      "fontOptions": {
+        "serif": "සෙරිෆ්",
+        "sans": "සැන්ස්-සෙරිෆ්",
+        "mono": "මොනෝ"
+      },
+      "sizeOptions": {
+        "sm": "කුඩා",
+        "base": "පෙරනිමි",
+        "lg": "විශාල",
+        "xl": "අතිරේකව විශාල"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "මෙම අනුවාදයට නම් දෙන්න (විකල්ප)",
     "save": "අනුවාදය සුරකින්න",
     "cancel": "අවලංගු"
+  },
+  "pwaUpdate": {
+    "title": "නව අනුවාදයක් තිබේ",
+    "body": "නවතම අනුවාදයට මාරු වීමට නැවත පූරණය කරන්න. ඔබේ ලිවීම් මෙම උපාංගයේම පවතින අතර එයට බලපෑමක් නැත.",
+    "action": "නැවත පූරණය කරන්න"
+  },
+  "peerLink": {
+    "droppedTitle": "යුගල කළ උපාංගයක් තවදුරටත් සම්බන්ධ නැත",
+    "droppedBody": "ඔබේ ලිවීම් මෙම උපාංගයේ සුරක්ෂිතයි. උපාංග සෘජුවම සම්බන්ධ වන බැවින්, එය නැවත ගෙන ඒමට තිර දෙකෙහිම නැවත කේතයක් අවශ්‍යයි — යතුරු දෙවන වරට හුවමාරු නොවේ.",
+    "droppedAction": "උපාංග සමමුහූර්ත කිරීම විවෘත කරන්න"
+  },
+  "pageNav": {
+    "landmarkLabel": "ප්‍රධාන සංචාලනය"
   }
 }

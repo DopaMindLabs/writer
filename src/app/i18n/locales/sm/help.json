@@ -32,7 +32,10 @@
     "shortcutsHeading": "Vavalo o le piano",
     "hint": "Oomi Esc e tapuni"
   },
-  "shortcuts": { "help": "Tatala fesoasoani", "focus": "Suia le tulaga taulai" },
+  "shortcuts": {
+    "help": "Tatala fesoasoani",
+    "focus": "Suia le tulaga taulai"
+  },
   "categories": {
     "getting-started": "Amataga",
     "writing": "Tusitusi ma faasaʻo",
@@ -44,5 +47,6 @@
     "customization": "Faapitoa ma faatulagaga",
     "data": "Ou faamaumauga",
     "mobile": "Telefoni feaveai"
-  }
+  },
+  "topicsLabel": "Autu o le fesoasoani"
 }

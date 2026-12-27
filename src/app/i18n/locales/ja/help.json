@@ -32,7 +32,10 @@
     "shortcutsHeading": "キーボードショートカット",
     "hint": "Escで閉じる"
   },
-  "shortcuts": { "help": "ヘルプを開く", "focus": "フォーカスモードを切り替え" },
+  "shortcuts": {
+    "help": "ヘルプを開く",
+    "focus": "フォーカスモードを切り替え"
+  },
   "categories": {
     "getting-started": "はじめに",
     "writing": "執筆と編集",
@@ -44,5 +47,6 @@
     "customization": "カスタマイズと設定",
     "data": "あなたのデータ",
     "mobile": "モバイル"
-  }
+  },
+  "topicsLabel": "ヘルプのトピック"
 }

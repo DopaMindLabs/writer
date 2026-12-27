@@ -10,5 +10,16 @@
   "comingSoon": {
     "tooltip": "जल्द आ रहा है",
     "defaultHint": "अभी उपलब्ध नहीं — जल्द आ रहा है।"
+  },
+  "controls": {
+    "close": "बंद करें",
+    "dismiss": "छिपाएँ",
+    "clearSearch": "खोज साफ़ करें",
+    "skipToContent": "सीधे सामग्री पर जाएँ",
+    "imagePreview": "पूरे आकार में चित्र का पूर्वावलोकन।",
+    "closeImage": "चित्र बंद करें",
+    "previousImage": "पिछला चित्र",
+    "nextImage": "अगला चित्र",
+    "settingsSections": "सेटिंग्स के खंड"
   }
 }

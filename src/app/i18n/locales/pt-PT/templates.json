@@ -2,32 +2,32 @@
   "blank": {
     "label": "Em branco",
     "tag": "EB",
-    "description": "começar do zero"
+    "description": "Começar do zero"
   },
   "fiction": {
     "label": "Escrita de ficção",
     "tag": "FI",
-    "description": "romance · conto · argumento"
+    "description": "Romance · conto · argumento"
   },
   "humanities": {
     "label": "Tese · investigação",
     "tag": "TH",
-    "description": "trabalho académico extenso"
+    "description": "Trabalho académico extenso"
   },
   "journal": {
     "label": "Diário",
     "tag": "DI",
-    "description": "diário, sem pressão"
+    "description": "Diário, sem pressão"
   },
   "serial": {
     "label": "Série",
     "tag": "SE",
-    "description": "ensaios recorrentes · newsletter"
+    "description": "Ensaios recorrentes · newsletter"
   },
   "six": {
     "label": "Seis Portas · colaborativo",
     "tag": "SD",
-    "description": "mundo partilhado · vários autores"
+    "description": "Mundo partilhado · vários autores"
   },
   "technical": {
     "label": "Técnico · Relatório científico",
@@ -37,6 +37,6 @@
   "bioinformatics": {
     "label": "Bioinformática",
     "tag": "BX",
-    "description": "pipelines · métodos · caderno de laboratório"
+    "description": "Pipelines · métodos · caderno de laboratório"
   }
 }

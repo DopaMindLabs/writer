@@ -1,4 +1,5 @@
 {
+  "exportError": "Exportul nu a putut fi salvat. Verifică extensia fișierului și încearcă alt folder.",
   "bootErrorLabel": "Eroare la pornire",
   "bootErrorResetHint": "Dacă problema persistă, poți șterge datele locale ale aplicației și poți începe din nou.",
   "bootErrorResetAction": "Resetează datele locale…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Aceasta șterge definitiv tot ce a salvat aplicația în acest browser — documente, notițe, citări și copii de rezervă. Nu se poate anula.",
   "bootErrorResetConfirm": "Șterge tot",
   "bootErrorResetCancel": "Anulează",
+  "cloudKeyErrorLabel": "Notițele tale nu pot fi deschise",
+  "cloudKeyErrorTitle": "Aceste notițe au fost blocate pe alt dispozitiv",
+  "cloudKeyErrorBody": "Introdu fraza de acces creată acolo pentru a le debloca. Acest dispozitiv este conectat, dar încă nu le poate citi.",
+  "cloudKeyErrorUnlockAction": "Deblochează în setări",
+  "cloudKeyErrorResetAction": "Resetează în schimb acest dispozitiv",
+  "cloudKeyErrorResetTitle": "Resetezi acest dispozitiv?",
+  "cloudKeyErrorResetBody": "Notițele stocate în acest browser vor fi șterse și vei lua totul de la capăt. Notițele de pe celelalte dispozitive se păstrează.",
+  "cloudKeyErrorResetConfirm": "Resetează acest dispozitiv",
+  "cloudKeyErrorResetCancel": "Anulează",
+  "cloudKeyErrorResetFailedTitle": "Acest dispozitiv nu a putut fi resetat",
+  "cloudKeyErrorResetFailedBody": "Ceva nu a mers la ștergerea datelor de pe acest dispozitiv. Nu s-a schimbat nimic.",
+  "cloudKeyErrorResetRetry": "Încearcă din nou",
+  "routeErrorLabel": "Ceva nu a mers bine",
+  "routeErrorHint": "De obicei ajută o reîncărcare.",
+  "routeErrorReload": "Reîncarcă",
   "booting": "Pornește…"
 }

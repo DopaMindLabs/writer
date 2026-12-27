@@ -32,7 +32,10 @@
     "shortcutsHeading": "Gajerun hanyoyin keyboard",
     "hint": "Danna Esc don rufewa"
   },
-  "shortcuts": { "help": "Bude taimako", "focus": "Sauya yanayin mai da hankali" },
+  "shortcuts": {
+    "help": "Bude taimako",
+    "focus": "Sauya yanayin mai da hankali"
+  },
   "categories": {
     "getting-started": "Farawa",
     "writing": "Rubutu da gyara",
@@ -44,5 +47,6 @@
     "customization": "Daidaitawa da saituna",
     "data": "Bayananka",
     "mobile": "Wayar hannu"
-  }
+  },
+  "topicsLabel": "Batutuwan taimako"
 }

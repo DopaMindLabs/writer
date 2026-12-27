@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "서식",
+    "heading": "제목 {{level}}",
+    "bullets": "글머리 기호 목록",
+    "numbers": "번호 매기기 목록",
+    "quote": "인용 블록",
+    "bold": "굵게",
+    "italic": "기울임꼴"
+  },
+  "navShell": {
+    "home": "홈",
+    "openSpace": "{{tag}} 열기 — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "스페이스"
+    "landmarkLabel": "스페이스",
+    "createSpace": "새 스페이스 만들기"
   },
   "sidebar": {
     "landmarkLabel": "스페이스",
@@ -13,14 +27,69 @@
     "ageMonths": "{{count}}개월",
     "ageYears": "{{count}}년",
     "workshop": "워크숍",
+    "mediaLibrary": "라이브러리",
+    "mediaLibraryHint": "PDF 라이브러리",
     "empty": "(비어 있음)",
     "addDocAria": "{{label}}에 문서 추가",
+    "addDocInputAria": "새 문서 이름",
     "docNamePlaceholder": "문서 이름 (Enter로 생성)",
+    "addSection": "섹션 추가",
+    "addSectionAria": "이 스페이스에 섹션 추가",
+    "sectionNamePlaceholder": "섹션 이름(Enter로 만들기)",
     "renameSpace": "스페이스 이름 변경",
     "openSpaceSettings": "스페이스 설정",
     "openSpaceMenu": "스페이스 메뉴 열기",
     "docMenuAria": "{{name}} 옵션",
-    "renameDoc": "이름 변경"
+    "renameDoc": "이름 변경",
+    "renameDocHint": "이름 바꾸기(두 번 클릭)",
+    "renameDocAria": "문서 {{name}} 이름 바꾸기",
+    "moveDocToSection": "섹션으로 이동",
+    "moveDocSearch": "섹션 검색…",
+    "moveDocSearchAria": "섹션 검색",
+    "moveDocNoSections": "섹션을 찾을 수 없습니다",
+    "renameSection": "이름 바꾸기(두 번 클릭)",
+    "renameSectionAria": "섹션 {{label}} 이름 바꾸기",
+    "renameSectionReserved": "‘워크숍’은 예약된 섹션 이름입니다",
+    "sectionMenuAria": "섹션 {{label}} 옵션",
+    "sectionAddDoc": "문서 추가",
+    "sectionAddWorkspace": "작업 공간 추가",
+    "sectionAddNotebook": "새 노트북",
+    "notebookUntitled": "제목 없는 노트북",
+    "notebookMenuAria": "{{name}} 옵션",
+    "notebookRenameAria": "{{name}} 이름 바꾸기",
+    "notebookPageCount": "{{count}}쪽",
+    "notebookPageCount_other": "{{count}}쪽",
+    "notebookCreateError": "노트북을 만들지 못했습니다",
+    "notebookDelete": "삭제",
+    "deleteNotebookDialog": {
+      "title": "노트북 삭제",
+      "description": "‘{{name}}’ 및 모든 페이지가 영구적으로 삭제됩니다. 되돌릴 수 없습니다.",
+      "cancel": "취소",
+      "confirm": "노트북 삭제"
+    },
+    "sectionRename": "이름 변경",
+    "sectionDelete": "삭제",
+    "dragAnnouncePickedUp": "{{label}} 항목을 집었습니다.",
+    "dragAnnounceReordered": "{{label}} 항목을 옮겼습니다.",
+    "dragAnnounceMovedToSection": "{{label}} 항목을 {{section}}(으)로 옮겼습니다.",
+    "dragAnnounceDropped": "{{label}} 항목을 놓았습니다.",
+    "dragAnnounceCancelled": "{{label}} 이동을 취소했습니다.",
+    "dragInstructions": "섹션이나 문서를 집으려면 스페이스 또는 Enter 키를 누르세요. 끄는 동안 화살표 키로 옮기고, 스페이스 또는 Enter 키를 다시 누르면 놓고, Escape 키를 누르면 취소합니다.",
+    "deleteSectionDialog": {
+      "title": "섹션 삭제",
+      "descriptionEmpty": "‘{{label}}’ 섹션이 영구적으로 삭제됩니다. 되돌릴 수 없습니다.",
+      "description": "‘{{label}}’ 섹션과 그 안의 문서 {{count}}개가 내용 및 기록과 함께 영구적으로 삭제됩니다. 되돌릴 수 없습니다.",
+      "description_other": "‘{{label}}’ 섹션과 그 안의 문서 {{count}}개가 내용 및 기록과 함께 영구적으로 삭제됩니다. 되돌릴 수 없습니다.",
+      "cancel": "취소",
+      "confirm": "섹션 삭제"
+    },
+    "deleteDoc": "삭제",
+    "deleteDialog": {
+      "title": "문서 삭제",
+      "description": "‘{{name}}’ 및 버전 기록이 영구적으로 삭제됩니다. 되돌릴 수 없습니다.",
+      "cancel": "취소",
+      "confirm": "삭제"
+    }
   },
   "topbar": {
     "openNav": "탐색 열기",
@@ -57,7 +126,7 @@
     "write": "쓰기",
     "read": "읽기",
     "split": "분할",
-    "brain": "brain",
+    "brain": "Brain",
     "cite": "인용",
     "more": "더보기"
   },
@@ -67,14 +136,13 @@
     "groupDoc": "이 문서",
     "groupSpace": "이 스페이스",
     "groupApp": "앱",
-    "modeLabel": "모드",
-    "menuLabel": "메뉴",
-    "settings": "설정",
+    "settings": "유니버설 설정",
     "spaceSettings": "스페이스 설정",
     "about": "정보",
     "help": "도움말 및 단축키",
     "whatsNew": "새 소식",
-    "feedback": "피드백 보내기…",
+    "accessibility": "접근성",
+    "profile": "프로필",
     "contact": "연락처"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "빠른 설정",
     "appearanceLabel": "모양",
     "writingLabel": "쓰기",
+    "settingsLabel": "설정",
     "themeLabel": "테마",
     "focusLabel": "포커스 모드",
     "floatingToolbarLabel": "플로팅 도구 모음",
@@ -103,10 +172,11 @@
     },
     "whatsNew": "새 소식",
     "feedback": "피드백 보내기…",
+    "profile": "프로필",
     "accessibility": "접근성",
     "about": "정보",
     "helpLink": "도움말 센터 →",
-    "fullSettings": "전체 설정 →",
+    "fullSettings": "유니버설 설정 →",
     "off": "끔",
     "on": "켬",
     "tourCheckmark": "완료"
@@ -177,7 +247,7 @@
         "manual": "수동",
         "baseline": "기준"
       },
-      "ageNow": "지금",
+      "ageNow": "방금",
       "ageMinutes": "{{count}}분 전",
       "ageHours": "{{count}}시간 전",
       "ageDays": "{{count}}일 전"
@@ -190,6 +260,23 @@
       "print": "인쇄…",
       "wordCount": "단어 수 통계",
       "trash": "휴지통으로 이동"
+    },
+    "typography": {
+      "title": "편집기 타이포그래피",
+      "fontLabel": "글꼴",
+      "sizeLabel": "텍스트 크기",
+      "useDefault": "기본값 사용",
+      "fontOptions": {
+        "serif": "세리프",
+        "sans": "산세리프",
+        "mono": "고정폭"
+      },
+      "sizeOptions": {
+        "sm": "작게",
+        "base": "기본",
+        "lg": "크게",
+        "xl": "매우 크게"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "이 버전의 이름을 지정 (선택 사항)",
     "save": "버전 저장",
     "cancel": "취소"
+  },
+  "pwaUpdate": {
+    "title": "새 버전이 있습니다",
+    "body": "새로 고치면 최신 버전으로 바뀝니다. 글은 이 기기에 그대로 남으며 영향을 받지 않습니다.",
+    "action": "새로 고침"
+  },
+  "peerLink": {
+    "droppedTitle": "페어링된 기기의 연결이 끊어졌습니다",
+    "droppedBody": "글은 이 기기에 안전하게 있습니다. 기기끼리 직접 연결되므로 다시 연결하려면 두 화면에서 코드를 다시 사용해야 합니다 — 키는 다시 교환하지 않습니다.",
+    "droppedAction": "기기 동기화 열기"
+  },
+  "pageNav": {
+    "landmarkLabel": "기본 탐색"
   }
 }

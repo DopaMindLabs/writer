@@ -1,4 +1,5 @@
 {
+  "exportError": "E le'i mafai ona sefe le faila na auina atu. Siaki le fa'ai'uga o le faila ma taumafai i se isi faila teu.",
   "bootErrorLabel": "Mea sese o le amataga",
   "bootErrorResetHint": "Afai e faaauau ona tupu lenei mea, e mafai ona e tapeina faamaumauga i totonu o le polokalama ma toe amata.",
   "bootErrorResetAction": "Toe seti faamaumauga i totonu…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "O le a tape tumau ai mea uma ua teuina e le polokalama i lenei suʻesuʻega — pepa, faamatalaga, upusii ma kopi faasao. E lē mafai ona toe faafoʻi.",
   "bootErrorResetConfirm": "Tape mea uma",
   "bootErrorResetCancel": "Faaleaogaina",
+  "cloudKeyErrorLabel": "E le mafai ona tatala au fa'amatalaga",
+  "cloudKeyErrorTitle": "Na loka nei fa'amatalaga i se isi masini",
+  "cloudKeyErrorBody": "Tusi le fuaitau faalilolilo na e faia iina e tatala ai. Ua saini i totonu lenei masini, ae e le'i mafai ona faitau i ai.",
+  "cloudKeyErrorUnlockAction": "Tatala i fa'atulagaga",
+  "cloudKeyErrorResetAction": "Toe seti lenei masini nai lo lena",
+  "cloudKeyErrorResetTitle": "Toe seti lenei masini?",
+  "cloudKeyErrorResetBody": "O le a tapeina ai fa'amatalaga o teu i lenei su'esu'e ma amata fou. O le a tumau fa'amatalaga i isi au masini.",
+  "cloudKeyErrorResetConfirm": "Toe seti lenei masini",
+  "cloudKeyErrorResetCancel": "Faaleaogaina",
+  "cloudKeyErrorResetFailedTitle": "E le'i mafai ona toe seti lenei masini",
+  "cloudKeyErrorResetFailedBody": "Na iai se fa'aletonu a'o tapeina le masini. E leai se mea na suia.",
+  "cloudKeyErrorResetRetry": "Toe taumafai",
+  "routeErrorLabel": "Na iai se fa'aletonu",
+  "routeErrorHint": "E masani ona fesoasoani le toe uta.",
+  "routeErrorReload": "Toe uta",
   "booting": "O amata…"
 }

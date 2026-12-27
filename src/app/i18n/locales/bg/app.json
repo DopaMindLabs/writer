@@ -1,4 +1,5 @@
 {
+  "exportError": "Експортът не можа да се запази. Провери разширението на файла и опитай друга папка.",
   "bootErrorLabel": "Грешка при стартиране",
   "bootErrorResetHint": "Ако това продължава, можеш да изтриеш локалните данни на приложението и да започнеш отначало.",
   "bootErrorResetAction": "Нулиране на локалните данни…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Това изтрива завинаги всичко, което приложението е запазило в този браузър — документи, бележки, цитати и резервни копия. Не може да бъде отменено.",
   "bootErrorResetConfirm": "Изтрий всичко",
   "bootErrorResetCancel": "Отказ",
+  "cloudKeyErrorLabel": "Бележките ти не могат да се отворят",
+  "cloudKeyErrorTitle": "Тези бележки са заключени на друго устройство",
+  "cloudKeyErrorBody": "Въведи паролата фраза, създадена там, за да ги отключиш. Това устройство е в профила ти, но още не може да ги прочете.",
+  "cloudKeyErrorUnlockAction": "Отключи в настройките",
+  "cloudKeyErrorResetAction": "Вместо това нулирай устройството",
+  "cloudKeyErrorResetTitle": "Да се нулира ли това устройство?",
+  "cloudKeyErrorResetBody": "Това изтрива бележките в този браузър и започва отначало. Бележките на другите ти устройства се запазват.",
+  "cloudKeyErrorResetConfirm": "Нулирай това устройство",
+  "cloudKeyErrorResetCancel": "Отказ",
+  "cloudKeyErrorResetFailedTitle": "Устройството не можа да се нулира",
+  "cloudKeyErrorResetFailedBody": "Нещо се обърка при изтриването на данните от устройството. Нищо не е променено.",
+  "cloudKeyErrorResetRetry": "Опитай отново",
+  "routeErrorLabel": "Нещо се обърка",
+  "routeErrorHint": "Обикновено презареждането помага.",
+  "routeErrorReload": "Презареди",
   "booting": "Стартиране…"
 }

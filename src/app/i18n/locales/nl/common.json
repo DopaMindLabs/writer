@@ -6,9 +6,20 @@
   "about": "Over",
   "settings": "Instellingen",
   "help": "Help",
-  "back": "terug",
+  "back": "Terug",
   "comingSoon": {
     "tooltip": "Binnenkort",
     "defaultHint": "Nog niet beschikbaar — binnenkort."
+  },
+  "controls": {
+    "close": "Sluiten",
+    "dismiss": "Verbergen",
+    "clearSearch": "Zoekopdracht wissen",
+    "skipToContent": "Naar de inhoud",
+    "imagePreview": "Voorbeeld van de afbeelding op volledige grootte.",
+    "closeImage": "Afbeelding sluiten",
+    "previousImage": "Vorige afbeelding",
+    "nextImage": "Volgende afbeelding",
+    "settingsSections": "Onderdelen van instellingen"
   }
 }

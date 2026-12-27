@@ -1,4 +1,5 @@
 {
+  "exportError": "A kò lè fi fáìlì tí a gbé jáde pamọ́. Ṣàyẹ̀wò ìparí orúkọ fáìlì náà kí o sì gbìyànjú fódà mìíràn.",
   "bootErrorLabel": "Àṣìṣe Ìbẹ̀rẹ̀",
   "bootErrorResetHint": "Tí èyí bá ń ṣẹlẹ̀ léraléra, o lè pa dátà orílẹ̀ àppù rẹ́ kí o sì bẹ̀rẹ̀ tuntun.",
   "bootErrorResetAction": "Tún dátà orílẹ̀ ṣe…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Èyí yóò pa gbogbo ohun tí àppù ti fi pamọ́ sínú aṣàwákiri yìí rẹ́ pátápátá — àwọn àkọsílẹ̀, àkíyèsí, ìtọ́kasí àti àfipamọ́. Kò ṣeé dá padà.",
   "bootErrorResetConfirm": "Pa gbogbo rẹ̀ rẹ́",
   "bootErrorResetCancel": "Fagilé",
+  "cloudKeyErrorLabel": "A kò lè ṣí àwọn àkọsílẹ̀ rẹ",
+  "cloudKeyErrorTitle": "A ti ti àwọn àkọsílẹ̀ wọ̀nyí lórí ẹ̀rọ mìíràn",
+  "cloudKeyErrorBody": "Tẹ gbólóhùn ìwọlé tí o ṣẹ̀dá níbẹ̀ láti ṣí wọn. Ẹ̀rọ yìí ti wọlé, ṣùgbọ́n kò tíì lè kà wọ́n.",
+  "cloudKeyErrorUnlockAction": "Ṣí i nínú ètò",
+  "cloudKeyErrorResetAction": "Dípò bẹ́ẹ̀, tún ẹ̀rọ yìí tò",
+  "cloudKeyErrorResetTitle": "Ṣé kí a tún ẹ̀rọ yìí tò?",
+  "cloudKeyErrorResetBody": "Èyí yóò nu àwọn àkọsílẹ̀ tó wà nínú aṣàwákiri yìí, yóò sì bẹ̀rẹ̀ tuntun. Àwọn àkọsílẹ̀ lórí àwọn ẹ̀rọ rẹ mìíràn yóò wà síbẹ̀.",
+  "cloudKeyErrorResetConfirm": "Tún ẹ̀rọ yìí tò",
+  "cloudKeyErrorResetCancel": "Fagilé",
+  "cloudKeyErrorResetFailedTitle": "A kò lè tún ẹ̀rọ yìí tò",
+  "cloudKeyErrorResetFailedBody": "Àṣìṣe kan ṣẹlẹ̀ nígbà tí a ń nu ẹ̀rọ yìí. Kò sí ohun tó yí padà.",
+  "cloudKeyErrorResetRetry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+  "routeErrorLabel": "Àṣìṣe kan ṣẹlẹ̀",
+  "routeErrorHint": "Àtúngbé máa ń ṣèrànwọ́ nígbà púpọ̀.",
+  "routeErrorReload": "Tún gbé e",
   "booting": "Ń bẹ̀rẹ̀…"
 }

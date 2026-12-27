@@ -10,6 +10,7 @@
   "noResults": "Žádný článek neodpovídá „{{query}}“.",
   "resultsCount_one": "{{count}} výsledek",
   "resultsCount_other": "{{count}} výsledků",
+  "resultsCount_few": "{{count}} výsledky",
   "browseAll": "Procházet všechna témata",
   "languagePickerLabel": "Jazyk nápovědy",
   "allFeatures": {
@@ -32,7 +33,10 @@
     "shortcutsHeading": "Klávesové zkratky",
     "hint": "Stiskni Esc pro zavření"
   },
-  "shortcuts": { "help": "Otevřít nápovědu", "focus": "Přepnout režim soustředění" },
+  "shortcuts": {
+    "help": "Otevřít nápovědu",
+    "focus": "Přepnout režim soustředění"
+  },
   "categories": {
     "getting-started": "Začátek",
     "writing": "Psaní a editace",
@@ -44,5 +48,6 @@
     "customization": "Přizpůsobení a nastavení",
     "data": "Tvá data",
     "mobile": "Mobil"
-  }
+  },
+  "topicsLabel": "Témata nápovědy"
 }

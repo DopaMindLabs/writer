@@ -10,5 +10,16 @@
   "comingSoon": {
     "tooltip": "곧 출시",
     "defaultHint": "아직 사용할 수 없음 — 곧 출시."
+  },
+  "controls": {
+    "close": "닫기",
+    "dismiss": "닫기",
+    "clearSearch": "검색어 지우기",
+    "skipToContent": "본문으로 건너뛰기",
+    "imagePreview": "원본 크기 이미지 미리보기입니다.",
+    "closeImage": "이미지 닫기",
+    "previousImage": "이전 이미지",
+    "nextImage": "다음 이미지",
+    "settingsSections": "설정 섹션"
   }
 }

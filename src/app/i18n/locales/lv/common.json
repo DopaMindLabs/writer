@@ -6,9 +6,20 @@
   "about": "Par",
   "settings": "Iestatījumi",
   "help": "Palīdzība",
-  "back": "atpakaļ",
+  "back": "Atpakaļ",
   "comingSoon": {
     "tooltip": "Drīzumā",
     "defaultHint": "Vēl nav pieejams — drīzumā."
+  },
+  "controls": {
+    "close": "Aizvērt",
+    "dismiss": "Paslēpt",
+    "clearSearch": "Notīrīt meklēšanu",
+    "skipToContent": "Pāriet uz saturu",
+    "imagePreview": "Attēla priekšskatījums pilnā izmērā.",
+    "closeImage": "Aizvērt attēlu",
+    "previousImage": "Iepriekšējais attēls",
+    "nextImage": "Nākamais attēls",
+    "settingsSections": "Iestatījumu sadaļas"
   }
 }

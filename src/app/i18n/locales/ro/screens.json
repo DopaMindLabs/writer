@@ -1,4 +1,13 @@
 {
+  "editor": {
+    "crdtErrorTitle": "Acest document nu a putut fi deschis",
+    "crdtErrorBody": "Ceva nu a mers la pregătirea documentului pentru editare. Munca salvată este în siguranță.",
+    "crdtErrorRetry": "Încearcă din nou",
+    "bodyLabel": "Textul documentului",
+    "emptyTitle": "Spațiu gol",
+    "emptyBody": "Alege un document din bara laterală pentru a începe să scrii.",
+    "placeholder": "Începe să scrii…"
+  },
   "home": {
     "subtitle": "Multivers de scriere gratuit",
     "titleMain": "LIpsum",
@@ -7,17 +16,23 @@
     "tagline": "Un spațiu curat pentru scriere de lungă durată — ficțiune, cercetare, eseuri, jurnale.",
     "continueWriting": "Continuă să scrii",
     "startNewSpace": "Creează un spațiu nou",
-    "syncOffChip": "sincronizare/copii de rezervă dezactivate · datele pot fi pierdute",
-    "syncOnChip": "sincronizare folder activată",
+    "deviceSync": "Sincronizarea dispozitivelor",
+    "releaseTitle": "Următoarea versiune: {{date}}",
+    "releaseBody": "Înainte de următoarea versiune, configurează un folder local de sincronizare sau o copie de rezervă — datele stocate doar în acest browser se pot pierde.",
+    "releaseCountdown_one": "A rămas {{count}} zi",
+    "releaseCountdown_other": "Au rămas {{count}} de zile",
+    "releaseCountdown_few": "Au rămas {{count}} zile",
+    "syncOffChip": "Sincronizare/copii de rezervă dezactivate · datele pot fi pierdute",
+    "syncOnChip": "Sincronizare folder activată",
     "syncOnTitle": "Sincronizare folder activată",
     "syncOnBody": "Munca ta se sincronizează cu folderul „{{folder}}” de pe acest dispozitiv.",
     "warningTitle": "Versiune pre-lansare",
-    "warningBody": "Fără sincronizare de date. Totul se află în browser — ștergerea cache-ului duce la pierderea muncii. Poți activa sincronizarea cu un folder local în Setări universale → Sincronizare.",
+    "warningBody": "Fără sincronizarea datelor. Totul se află în browserul tău, iar golirea memoriei cache îți șterge munca. Poți activa sincronizarea cu un folder local în Setări Universale → Sincronizare locală.",
     "versionLine": "Versiunea {{version}}"
   },
   "about": {
-    "back": "înapoi",
-    "title": "despre",
+    "back": "Înapoi",
+    "title": "Despre",
     "greeting": "Bună,",
     "paragraph1": "Aceasta este pentru scriitorul care tot reia de la capăt. Cel care deschide un document nou, scrie trei propoziții (sau niciuna), apoi petrece 40 de minute ajustând fontul. Cel ale cărui idei bune vin la 2 noaptea și se pierd. Cel cu paisprezece file deschise, șase caiete și un draft care n-a mai avansat de o lună.",
     "paragraph2Before": "Știu, pentru că acesta sunt eu ",
@@ -27,23 +42,23 @@
     "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
     "statusLabel": "Status",
     "statusValueStrong": "{{version}}",
-    "statusValueRest": " — nu există sincronizare de date. Toate datele sunt salvate în IndexedDB în browserul tău local. Dacă ștergi cache-ul browserului, munca ta se va pierde.",
+    "statusValueRest": " — munca ta este salvată în IndexedDB, în browserul tău local. Asocierea o sincronizează direct între dispozitivele tale, iar sincronizarea criptată în cloud este în versiune beta. Dacă ștergi datele browserului, pierzi tot ce nu este sincronizat în altă parte.",
     "feedbackBefore": "Încă construiesc asta și am o mulțime de idei ",
     "feedbackAfter": ". Aș adorea să aud ce funcționează, ce nu și ce ai dori să existe. Feedback-ul este binevenit.",
     "sourceLabel": "Sursă"
   },
   "settings": {
-    "back": "înapoi",
+    "back": "Înapoi",
     "windowTitle": "lotem · setări",
     "breadcrumb": "Setări Universale",
     "shellSubtitle": "Setări Universale",
-    "comingSoonBadge": "în curând",
+    "comingSoonBadge": "În curând",
     "helpAria": "Ce este aceasta?",
     "groups": {
       "preferences": "Preferințe",
       "writing": "Scriere",
       "data": "Date",
-      "account": "Cont"
+      "profile": "Cont"
     },
     "tabs": {
       "general": "General",
@@ -58,12 +73,14 @@
       "citations": "Stil citate",
       "annotation": "Adnotări",
       "backups": "Copii de rezervă",
-      "sync": "Sincronizare",
+      "sync": "Sincronizarea folderului",
+      "deviceSync": "Sincronizarea dispozitivelor",
       "export": "Export / import",
       "data": "Datele tale",
-      "account": "Cont",
+      "profile": "Profil",
       "about": "Despre",
-      "language": "Limbă"
+      "language": "Limbă",
+      "cloudSync": "Sincronizare în cloud"
     },
     "language": {
       "title": "Limbă",
@@ -112,8 +129,8 @@
       "off": "Dezactivat",
       "inherit": "Implicit ({{state}})",
       "inheritTooltip": "Moștenit din setările universale",
-      "stateOn": "activat",
-      "stateOff": "dezactivat"
+      "stateOn": "Activat",
+      "stateOff": "Dezactivat"
     },
     "accessibility": {
       "title": "Accesibilitate",
@@ -188,11 +205,11 @@
       "themeHint": "Trei palete selectate. Ajustează totul — culorile blocurilor, liniile, chiar și graunțul.",
       "themes": {
         "linen": "Linen",
-        "linenSub": "implicit",
+        "linenSub": "Implicit",
         "studio": "Studio",
-        "studioSub": "neutru",
+        "studioSub": "Neutru",
         "midnight": "Midnight",
-        "midnightSub": "întunecat"
+        "midnightSub": "Întunecat"
       },
       "accentLabel": "Accent",
       "accentHint": "Folosit pentru hover, focus, inelul de editare activă.",
@@ -229,8 +246,8 @@
         "quote": "Citat",
         "loose": "Fir nerezolvat"
       },
-      "rename": "redenumește",
-      "tune": "ajustează"
+      "rename": "Redenumește",
+      "tune": "Ajustează"
     },
     "citations": {
       "title": "Stil citate",
@@ -279,11 +296,16 @@
       "importSpaceLabel": "Importă un spațiu",
       "importSpaceHint": "Adaugă un spațiu în acest browser dintr-o arhivă Writer (.zip) — un snapshot descărcat sau un export de sincronizare folder de pe alt dispozitiv.",
       "importChooseFile": "Alege arhiva…",
-      "importing": "se importă…",
+      "importing": "Se importă…",
       "importFailed": "Import eșuat: {{message}}",
       "comingSoonLabel": "Mai multe formate",
       "comingSoonHint": "Export și import în bloc din foldere Markdown sau vault-uri Obsidian.",
-      "comingSoonTooltip": "Planificat — nu este disponibil încă."
+      "comingSoonTooltip": "Planificat — nu este disponibil încă.",
+      "storageLabel": "Protecția stocării",
+      "storageHint": "Arată dacă browserul a acceptat să protejeze datele acestei aplicații de curățarea automată. Cererea este automată; dacă instalezi aplicația, browserele acceptă mult mai des.",
+      "storagePersistent": "Protejat",
+      "storageBestEffort": "Fără garanție",
+      "storageUnsupported": "Neacceptat în acest browser"
     },
     "data": {
       "title": "Datele tale",
@@ -300,11 +322,10 @@
     "about": {
       "title": "Despre",
       "subtitle": "Informații despre versiune și linkuri.",
-      "comingSoonBody": "Consultă pagina /about pentru poveste; această filă va găzdui informații despre versiune, licență și jurnal de modificări.",
       "versionLabel": "Versiune",
       "versionValue": "{{version}}",
-      "buildLabel": "Build",
-      "buildValue": "local",
+      "commitLabel": "Commit",
+      "builtLabel": "Compilat",
       "licenseLabel": "Licență",
       "licenseValue": "PolyForm Noncommercial 1.0.0",
       "linksLabel": "Linkuri",
@@ -314,19 +335,9 @@
         "feedback": "Trimite feedback"
       }
     },
-    "account": {
-      "title": "Cont",
-      "subtitle": "Autentificare, sincronizare între dispozitive și spații de lucru partajate.",
-      "comingSoonBody": "Sincronizarea în cloud nu este disponibilă momentan — Lotem funcționează doar local. Contul, autentificarea și spațiile de lucru partajate vor fi disponibile când va fi lansată sincronizarea.",
-      "signedOutLabel": "Autentifică-te",
-      "signedOutHint": "Sincronizarea în cloud nu este disponibilă încă. Aceasta este afișată pentru a prezenta design-ul.",
-      "signInButton": "Autentifică-te cu e-mail",
-      "syncLabel": "Sincronizează acest dispozitiv",
-      "syncHint": "Odată ce te autentifici, spațiile tale se vor replica pe alte dispozitive."
-    },
     "typography": {
       "title": "Tipografie",
-      "subtitle": "Valori implicite pentru toate lumile. Lumile individuale le pot suprascrie.",
+      "subtitle": "Valorile implicite ale textului din editor pentru toate documentele. Fiecare document le poate înlocui din inspectorul de document.",
       "comingSoonBody": "Alege fontul pentru proză, fontul UI, dimensiunea implicită de citire, înălțimea rândului și măsura pentru lumile noi.",
       "proseFontLabel": "Font proză",
       "uiFontLabel": "Font UI",
@@ -335,7 +346,32 @@
       "lineHeightLabel": "Înălțime rând",
       "measureLabel": "Măsură",
       "measureHint": "Lățimea maximă a rândului.",
-      "measureValue": "64 ch · ~620 px"
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Fontul editorului",
+      "editorFontHint": "Fontul folosit pentru textul din editor. Titlurile și restul interfeței nu se schimbă.",
+      "editorFontOptions": {
+        "serif": "Cu serife",
+        "sans": "Fără serife",
+        "mono": "Monospațiat"
+      },
+      "editorSizeLabel": "Dimensiunea textului în editor",
+      "editorSizeHint": "Dimensiunea textului din editor. Afectează doar editorul.",
+      "editorSizeOptions": {
+        "sm": "Mic",
+        "base": "Implicit",
+        "lg": "Mare",
+        "xl": "Foarte mare"
+      },
+      "previewLabel": "Previzualizare",
+      "previewBody": "Muzicologă în bej vând whisky și tequila, preț fix.",
+      "perDocLabel": "Tipografia editorului",
+      "perDocHint": "Înlocuiește valoarea implicită universală pentru acest document.",
+      "perDocFontLabel": "Font",
+      "perDocSizeLabel": "Dimensiunea textului",
+      "perDocUseDefault": "Folosește valoarea implicită",
+      "perDocInheritedSuffix": "(implicit)",
+      "followA11yLabel": "Urmează dimensiunea textului din Accesibilitate",
+      "followA11yHint": "Când e activat, textul din editor se adaptează și la dimensiunea textului din fila Accesibilitate. Dezactivează pentru ca dimensiunea din editor să nu depindă de ea."
     },
     "shortcuts": {
       "title": "Scurtături",
@@ -382,7 +418,7 @@
       "latestValue": "acum 12 min · 1.190 cuvinte"
     },
     "sync": {
-      "title": "Sincronizare",
+      "title": "Sincronizare locală",
       "subtitle": "Trimite spațiile tale într-un folder ales. Indică un folder Google Drive, Dropbox sau iCloud pentru a sincroniza între dispozitive.",
       "unsupportedTitle": "Indisponibil în acest browser",
       "unsupportedBody": "Sincronizarea folderelor necesită API-ul File System Access, disponibil în Chrome, Edge și alte browsere Chromium pe desktop. Treci la un browser acceptat pentru a-l folosi.",
@@ -410,8 +446,8 @@
       "neverSynced": "Niciodată sincronizat",
       "justNow": "chiar acum",
       "resultsTitle": "Ultima rulare",
-      "spaceOk": "sincronizat",
-      "spaceFailed": "eșuat",
+      "spaceOk": "Sincronizat",
+      "spaceFailed": "Eșuat",
       "historyTitle": "Sincronizări recente",
       "historyEmpty": "Nicio sincronizare încă.",
       "columns": {
@@ -422,12 +458,12 @@
         "status": "Status"
       },
       "kind": {
-        "auto": "auto",
-        "manual": "manual"
+        "auto": "Auto",
+        "manual": "Manual"
       },
       "status": {
-        "ok": "ok",
-        "error": "eroare"
+        "ok": "Ok",
+        "error": "Eroare"
       }
     },
     "space": {
@@ -467,8 +503,8 @@
           "quote": "Citat",
           "loose": "Fir nerezolvat"
         },
-        "rename": "redenumește",
-        "tune": "ajustează"
+        "rename": "Redenumește",
+        "tune": "Ajustează"
       },
       "export": {
         "title": "Export",
@@ -483,7 +519,7 @@
           "latex": "LaTeX"
         },
         "lastLabel": "Ultimul export",
-        "lastValue": "niciodată"
+        "lastValue": "Niciodată"
       },
       "general": {
         "title": "General",
@@ -506,7 +542,7 @@
         "linkLabel": "Link partajabil",
         "linkHint": "Doar citire implicit. Privilegiile de editare urmează setările Membrilor.",
         "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
-        "copy": "copiază"
+        "copy": "Copiază"
       },
       "template": {
         "title": "Șablon",
@@ -526,24 +562,24 @@
         "inviteLabel": "Invită prin e-mail",
         "inviteHint": "Le vom trimite un link pentru a se alătura acestui spațiu.",
         "invitePlaceholder": "nume@exemplu.com",
-        "inviteButton": "trimite invitație",
+        "inviteButton": "Trimite invitație",
         "membersLabel": "Membri",
         "roles": {
-          "owner": "proprietar",
-          "editor": "editor",
-          "viewer": "vizitator"
+          "owner": "Proprietar",
+          "editor": "Editor",
+          "viewer": "Vizitator"
         },
-        "you": "tu"
+        "you": "Tu"
       },
       "backups": {
         "title": "Copii de rezervă",
-        "subtitle": "Creează un snapshot al acestui spațiu ca .zip pe care îl poți descărca, păstra și restaura.",
+        "subtitle": "Fă un instantaneu al acestui spațiu ca .zip pe care îl poți descărca, păstra și folosi la restaurare.",
         "retentionHint": "Se păstrează cele mai recente {{count}} snapshot-uri — cele mai vechi sunt eliminate automat.",
-        "snapshotNow": "snapshot acum",
-        "snapshotting": "se creează snapshot…",
+        "snapshotNow": "Snapshot acum",
+        "snapshotting": "Se creează snapshot…",
         "snapshotFailed": "Snapshot eșuat: {{message}}",
         "historyTitle": "Istoric",
-        "empty": "Niciun snapshot încă — creează unul cu “snapshot acum”.",
+        "empty": "Niciun snapshot încă — creează unul cu „snapshot acum”.",
         "columns": {
           "when": "Când",
           "kind": "Tip",
@@ -551,22 +587,22 @@
           "actions": ""
         },
         "kind": {
-          "manual": "manual",
-          "auto": "auto",
-          "snapshot": "snapshot"
+          "manual": "Manual",
+          "auto": "Auto",
+          "snapshot": "Snapshot"
         },
-        "download": "↓ descarcă",
-        "delete": "șterge",
+        "download": "↓ Descarcă",
+        "delete": "Șterge",
         "deleteConfirm": "Ștergi acest snapshot? Această acțiune nu poate fi anulată.",
         "deleted": "Snapshot șters.",
-        "justNow": "chiar acum",
-        "restore": "restaurează",
+        "justNow": "Chiar acum",
+        "restore": "Restaurează",
         "restoreUnavailable": "Acest snapshot este anterior suportului de restaurare — poate fi doar descărcat.",
         "restoreDialogTitle": "Restaurezi acest snapshot?",
         "restoreDialogBody": "Conținutul curent al acestui spațiu va fi înlocuit cu snapshot-ul. Un snapshot al stării actuale este salvat mai întâi, astfel poți anula această restaurare.",
         "restoreConfirm": "Restaurează",
         "restoreCancel": "Anulează",
-        "restoring": "se restaurează…",
+        "restoring": "Se restaurează…",
         "restored": "Snapshot restaurat.",
         "restoreFailed": "Restaurare eșuată: {{message}}",
         "fileRestoreTitle": "Restaurezi dintr-un .zip descărcat?",
@@ -575,7 +611,7 @@
       "sync": {
         "title": "Sincronizare",
         "subtitle": "Trimite acest spațiu în folderul conectat, manual sau conform unui program. Sincronizarea este separată de Copii de rezervă.",
-        "folderHint": "Conectează un folder în Setări universale → Sincronizare. Același folder este folosit pentru fiecare spațiu.",
+        "folderHint": "Conectează un folder în Setări Universale → Sincronizare locală. Același folder este folosit pentru toate spațiile.",
         "intervalHint": "Cât de des se sincronizează automat acest spațiu. Alege Implicit pentru a urma setarea universală de sincronizare automată.",
         "syncNow": "Sincronizează acest spațiu"
       },
@@ -591,6 +627,284 @@
         "cancel": "Anulează",
         "confirm": "Șterge spațiul"
       }
+    },
+    "pairing": {
+      "title": "Asociază alt dispozitiv",
+      "subtitle": "Un dispozitiv arată un cod, celălalt îl scanează. Începe pe oricare.",
+      "qrLabel": {
+        "offer": "Cod de asociere de pe acest dispozitiv",
+        "answer": "Cod de răspuns de pe acest dispozitiv"
+      },
+      "payloadLabel": "Sau copiază acest text pe celălalt dispozitiv",
+      "tooLarge": "Acest cod de asociere este prea mare pentru a fi afișat. Anulează și încearcă din nou.",
+      "symbolPosition": "Simbolul {{index}} din {{total}}",
+      "previousSymbol": "Înapoi",
+      "nextSymbol": "Următor",
+      "creating": "Se pregătește codul acestui dispozitiv…",
+      "failed": "Acest dispozitiv nu a putut pregăti un cod de asociere. Închide și încearcă din nou.",
+      "expired": "Codul a expirat. Închide pe ambele dispozitive și ia-o de la capăt — un cod nou durează doar o clipă.",
+      "keyConfirmationFailed": "Asocierea s-a oprit deoarece dispozitivele nu au putut confirma aceeași cheie de criptare. Fiecare dispozitiv și-a păstrat textele. Verifică conexiunea și încearcă din nou. Fă o copie de rezervă a ambelor dispozitive înainte de a schimba setările de criptare.",
+      "keyMismatch": "Acest dispozitiv nu l-a putut verifica pe celălalt: l-ai mai asociat, dar a prezentat o altă identitate. Nu îl asocia din nou — elimină-l din lista de dispozitive și, dacă nu te așteptai la asta, ai grijă în ce rețea te afli.",
+      "openLabel": "Asociază alt dispozitiv",
+      "openHint": "Arată un cod pe care celălalt dispozitiv îl poate scana, ca cele două să se sincronizeze direct.",
+      "retention": {
+        "label": "Păstrează istoricul sincronizării timp de",
+        "hint": "Dispozitivele absente mai mult timp se refac din conținutul actual, în loc să reia istoricul.",
+        "days": "{{count}} de zile",
+        "oneYear": "1 an"
+      },
+      "scan": {
+        "title": "Citește codul de pe celălalt dispozitiv",
+        "cameraLabel": "Îndreaptă camera spre cod",
+        "cameraStartLabel": "Folosește camera",
+        "cameraStopLabel": "Oprește camera",
+        "cameraScanningLabel": "Se caută un cod…",
+        "cameraDeniedLabel": "Accesul la cameră a fost refuzat. Poți totuși să încarci o fotografie sau să lipești codul mai jos.",
+        "cameraUnavailableLabel": "Pe acest dispozitiv nu există o cameră disponibilă. Poți totuși să încarci o fotografie sau să lipești codul mai jos.",
+        "fileLabel": "Încarcă o fotografie a codului",
+        "pasteLabel": "Sau lipește textul codului",
+        "submitLabel": "Folosește acest cod",
+        "unreadableLabel": "Nu s-a putut citi niciun cod de asociere din imagine.",
+        "unrecognised": "Nu pare a fi un cod de asociere de la celălalt dispozitiv.",
+        "wrongSession": "Codul aparține altei încercări de asociere. Ia-o de la capăt pentru a-l folosi.",
+        "progress_one": "S-au citit {{received}} din {{total}} simboluri. Mai este de scanat: simbolul {{missing}}.",
+        "progress_other": "S-au citit {{received}} din {{total}} simboluri. Mai sunt de scanat: simbolurile {{missing}}.",
+        "progress_few": "S-au citit {{received}} din {{total}} simboluri. Mai sunt de scanat: simbolurile {{missing}}.",
+        "complete": "Toate simbolurile au fost citite."
+      },
+      "authenticating": "Se verifică codul de pe celălalt dispozitiv…",
+      "confirm": {
+        "title": "Verifică dacă codurile coincid",
+        "body": "Ambele dispozitive trebuie să arate aceleași șase cifre. Continuă doar dacă este așa.",
+        "codeLabel": "Cod de verificare",
+        "action": "Codurile coincid",
+        "mismatch": "Dacă diferă, închide și ia-o de la capăt."
+      },
+      "complete": {
+        "title": "Dispozitive asociate",
+        "body": "Acest dispozitiv și celălalt au acum încredere unul în altul."
+      },
+      "startStep": {
+        "body": "Un dispozitiv arată un cod, iar celălalt îl scanează. Alege ce face mai întâi acest dispozitiv.",
+        "showAction": "Arată un cod pentru a începe asocierea",
+        "scanAction": "Scanează codul de pe celălalt dispozitiv"
+      },
+      "offerStep": {
+        "body": "Pe celălalt dispozitiv, deschide „Asociază alt dispozitiv”, apoi scanează acest cod.",
+        "scanAction": "A fost scanat — scanează răspunsul",
+        "showAction": "Arată din nou codul meu",
+        "ownCode": "Acesta este codul acestui dispozitiv. Scanează-l pe cel afișat pe celălalt."
+      },
+      "replyStep": {
+        "body": "Aproape gata. Scanează acest răspuns cu dispozitivul pe care ai început.",
+        "revealAction": "Arată codul pentru celălalt dispozitiv",
+        "done": "A fost scanat",
+        "showAction": "Arată din nou codul"
+      }
+    },
+    "devices": {
+      "title": "Sincronizarea dispozitivelor",
+      "subtitle": "Păstrează aceleași texte pe toate dispozitivele tale. Dispozitivele se conectează direct între ele — nimic nu trece printr-un server.",
+      "list": {
+        "empty": "Încă nu există alte dispozitive. Asociază unul pentru a avea aceleași texte pe ambele.",
+        "thisDevice": "Acest dispozitiv",
+        "removed": "Eliminat",
+        "added": "Asociat pe {{date}}",
+        "lastConnected": "Ultima conectare {{when}}",
+        "neverConnected": "Neconectat de la asociere",
+        "remove": "Elimină",
+        "linkConnected": "Conectat",
+        "linkConnecting": "Se conectează",
+        "linkDropped": "Deconectat",
+        "linkIdle": "Neconectat",
+        "reconnect": "Reconectează",
+        "reconnectLabel": "Reconectează {{name}}",
+        "reconnectUnnamed": "Reconectează acest dispozitiv asociat",
+        "removalLimitation": "Eliminarea unui dispozitiv îl deconectează imediat și îl împiedică să se reconecteze, dar nu poate șterge textele aflate deja pe el. Consideră că un dispozitiv pierdut are în continuare tot ce avea. Eliminarea nu e definitivă: dacă asociezi din nou dispozitivul — cu cifrele confirmate iar pe ambele părți — sincronizarea se reia."
+      }
+    },
+    "profile": {
+      "title": "Profil",
+      "subtitle": "Cum apari când colaborezi. Stocat doar pe acest dispozitiv.",
+      "nameLabel": "Nume afișat",
+      "nameHint": "Apare lângă cursorul tău când colaborezi. Opțional.",
+      "namePlaceholder": "Anonim",
+      "hueLabel": "Culoarea prezenței",
+      "hueHint": "Culoarea care le arată celorlalți cursorul și selecția ta.",
+      "hues": {
+        "presence-1": "Teracotă",
+        "presence-2": "Albastru-ardezie",
+        "presence-3": "Mușchi",
+        "presence-4": "Prună",
+        "presence-5": "Ocru"
+      },
+      "privacyNotice": "Profilul tău nu părăsește niciodată acest dispozitiv. Îți marchează textele și cursorul când lucrezi în mai multe file."
+    },
+    "cloud": {
+      "title": "Sincronizare în cloud (beta)",
+      "subtitle": "Sincronizează acest spațiu pe dispozitivele tale. Textele sunt criptate pe acest dispozitiv înainte de încărcare — noi nu le putem citi niciodată.",
+      "signIn": "Conectează-te",
+      "signOut": "Deconectează-te",
+      "signInHint": "Configurează mai întâi fraza de acces — sincronizarea nu poate începe până când textele tale nu pot fi criptate.",
+      "signInBlocked": "Pe acest dispozitiv sunt texte necriptate. Configurează mai întâi fraza de acces, ca să fie criptate înainte de sincronizare.",
+      "signInFailed": "Conectarea nu a reușit. Încearcă din nou.",
+      "ack": {
+        "title": "Înainte să te conectezi",
+        "description": "Aici, sincronizarea în cloud arată doar cum funcționează sincronizarea.",
+        "noServer": "Aplicația nu are un server propriu — rulează local pe dispozitivul tău, iar textele tale sunt acolo. Sincronizarea este oferită de probă prin Dexie Cloud.",
+        "evaluation": "La conectare se creează automat un cont de probă, dacă nu ai deja unul. Conturile de probă sunt valabile doar 3 zile — după aceea, contul și datele sincronizate se pot pierde.",
+        "confirmLabel": "Înțeleg că acesta este un cont de probă temporar și că datele sincronizate se pot pierde după 3 zile",
+        "backupLabel": "Am activat sincronizarea locală a dispozitivelor și/sau copia de rezervă (opțional)",
+        "continue": "Continuă",
+        "cancel": "Anulează"
+      },
+      "keyless": {
+        "checkingTitle": "Se preia contul tău…",
+        "checkingBody": "Se verifică dacă are deja contul tău o cheie de criptare. Durează doar o clipă.",
+        "fetchFailedTitle": "Contul tău nu a putut fi preluat",
+        "fetchFailedBody": "Nu am putut contacta serviciul de sincronizare pentru a-ți verifica contul. Textele tale de pe acest dispozitiv sunt în siguranță.",
+        "fetchRetry": "Încearcă din nou",
+        "offlineTitle": "Ești offline",
+        "offlineBody": "Terminăm de preluat contul de îndată ce revii online.",
+        "lockedTitle": "Textele tale sunt blocate pe acest dispozitiv",
+        "lockedBody": "Acest cont are deja o cheie de criptare. Introdu fraza de acces creată pe alt dispozitiv pentru a-l debloca aici.",
+        "lockedAction": "Deblochează acum",
+        "noKeyTitle": "Acest cont nu are încă o cheie de criptare",
+        "noKeyBody": "Configurează o frază de acces pentru a-ți cripta textele înainte de sincronizare. O vei folosi și la deblocarea celorlalte dispozitive.",
+        "noKeyAction": "Configurează criptarea"
+      },
+      "forgetDevice": "Uită criptarea pe acest dispozitiv",
+      "forgetDeviceHint": "Elimină cheia din acest browser. Datele sincronizate și celelalte dispozitive nu sunt afectate.",
+      "setUp": "Configurează criptarea",
+      "unlock": "Deblochează pe acest dispozitiv",
+      "email": {
+        "label": "E-mail",
+        "placeholder": "tu@example.com",
+        "submit": "Continuă",
+        "cancel": "Anulează"
+      },
+      "otp": {
+        "label": "Cod de unică folosință",
+        "submit": "Verifică",
+        "cancel": "Anulează"
+      },
+      "passphrase": {
+        "title": "Creează-ți fraza de acces",
+        "description": "Fraza de acces îți criptează textele înainte de încărcare. Alege ceva lung, pe care îl vei ține minte — cel puțin 12 caractere.",
+        "label": "Frază de acces",
+        "confirmLabel": "Confirmă fraza de acces",
+        "placeholder": "Cel puțin 12 caractere",
+        "tooShort": "Folosește cel puțin 12 caractere.",
+        "mismatch": "Frazele de acces nu coincid.",
+        "strength": "Putere",
+        "hintWeak": "Slabă",
+        "hintFair": "Acceptabilă",
+        "hintStrong": "Puternică",
+        "submit": "Creează",
+        "cancel": "Anulează"
+      },
+      "unlockDialog": {
+        "title": "Deblochează acest dispozitiv",
+        "description": "Introdu fraza de acces pentru a-ți decripta textele pe acest dispozitiv.",
+        "label": "Frază de acces",
+        "submit": "Deblochează",
+        "cancel": "Anulează",
+        "wrong": "Fraza de acces nu se potrivește. Încearcă din nou sau folosește codul de recuperare.",
+        "useRecovery": "Folosește un cod de recuperare",
+        "recoveryLabel": "Cod de recuperare",
+        "recoverySubmit": "Recuperează",
+        "recoveryWrong": "Codul de recuperare nu se potrivește cu acest cont.",
+        "noEscrow": "Încă nu există o cheie de deblocat pe acest dispozitiv. Conectează-te mai întâi — cheia criptată vine odată cu datele contului.",
+        "failed": "Ceva nu a mers la deblocare. Încearcă din nou."
+      },
+      "recovery": {
+        "title": "Salvează codul de recuperare",
+        "description": "Este singura cale înapoi la textele criptate dacă toate dispozitivele uită fraza de acces. Păstrează-l într-un loc sigur — nu îl putem afișa din nou.",
+        "passphraseNote": "Memorarea frazei de acces pe acest dispozitiv este comodă și protejează copia de pe serverele noastre — dar nu ajută dacă dispozitivul este pierdut sau furat.",
+        "codeNote": "Codul de recuperare este singura cale înapoi dacă toate dispozitivele uită fraza de acces. Dacă pierzi și fraza, și acest cod, textele nu mai pot fi recuperate.",
+        "confirmStored": "Mi-am păstrat codul de recuperare într-un loc sigur",
+        "done": "Gata"
+      },
+      "status": {
+        "label": "Sincronizare",
+        "initial": "Se pornește",
+        "notInSync": "Se așteaptă sincronizarea",
+        "pushing": "Se încarcă modificările",
+        "pulling": "Se descarcă modificările",
+        "inSync": "La zi",
+        "offline": "Offline",
+        "error": "Problemă de sincronizare"
+      },
+      "reconcile": {
+        "failedTitle": "Sincronizarea nu s-a putut încheia",
+        "failedBody": "Unele modificări de pe celelalte dispozitive nu au fost încă aplicate. Textele tale sunt în siguranță — nu s-a pierdut nimic.",
+        "retry": "Încearcă din nou"
+      },
+      "disclosure": {
+        "title": "Ce poate și ce nu poate vedea serverul",
+        "hiddenTitle": "Ce nu vede niciodată",
+        "visibleTitle": "Ce vede",
+        "encrypted": "Textele tale. Conținutul documentelor și al notițelor, titlurile, adnotările și detaliile citatelor sunt criptate pe acest dispozitiv înainte de încărcare, așa că serverul stochează doar text cifrat.",
+        "ids": "Identificatorii înregistrărilor și legăturile dintre ele",
+        "timestamps": "Când au fost create și modificate înregistrările",
+        "kinds": "Tipurile de notițe, plus cheile și anii citatelor",
+        "email": "Adresa de e-mail cu care te conectezi",
+        "network": "Orele de sincronizare și adresa ta IP"
+      },
+      "conflict": {
+        "bannerTitle": "Aceste notițe au fost blocate pe alt dispozitiv",
+        "bannerBody": "Introdu fraza de acces creată acolo pentru a le debloca.",
+        "bannerAction": "Deblochează acum",
+        "unlockTitle": "Deblochează-ți notițele",
+        "unlockDescription": "Introdu fraza de acces creată pe celălalt dispozitiv. De acum înainte o vei folosi pe aceea.",
+        "unlockLabel": "Frază de acces",
+        "unlockSubmit": "Deblochează",
+        "unlockWrong": "Fraza de acces nu se potrivește. Încearcă din nou.",
+        "noPassphrase": "Nu am acea frază de acces",
+        "eraseTitle": "Ștergi copia din cont?",
+        "eraseBody": "Când acest dispozitiv se sincronizează, Writer va șterge notițele și atașamentele criptate din cont. Textele pe care le poți deschide pe acest dispozitiv se păstrează.",
+        "eraseWarningTitle": "Această acțiune nu poate fi anulată",
+        "eraseWarningBody": "Nu poți recupera din cont copia ștearsă. Alte dispozitive pot avea încă exemplare locale și copii de rezervă.",
+        "eraseFailed": "Writer nu a putut șterge copia din cont. Verifică dacă ești în contul potrivit și încearcă din nou sau întoarce-te pentru a-ți debloca notițele.",
+        "eraseWord": "ȘTERGE",
+        "eraseConfirmLabel": "Scrie {{word}} pentru a confirma",
+        "eraseConfirm": "Șterge copia din cont",
+        "eraseBack": "Înapoi"
+      },
+      "deviceLimit": {
+        "title": "Acest cont are deja patru dispozitive",
+        "body": "Sincronizarea în cloud este în versiune beta și acceptă deocamdată patru dispozitive. Eliberează locul unuia pe care nu îl mai folosești sau deconectează-te de pe unul, apoi încearcă din nou aici.",
+        "betaNotice": "Sincronizarea în cloud este în versiune beta: deocamdată patru dispozitive pe cont, mai multe în viitor. Păstrează copii de rezervă locale ale textelor importante pe cel puțin un dispozitiv."
+      },
+      "devices": {
+        "title": "Dispozitivele tale",
+        "count": "{{used}} din {{limit}} dispozitive în uz",
+        "thisDevice": "Acest dispozitiv",
+        "deviceLabel": "Dispozitivul {{number}}",
+        "thisDeviceBadge": "Acest dispozitiv",
+        "inactiveBadge": "Inactiv",
+        "joined": "Adăugat pe {{date}}",
+        "lastSeen": "Văzut ultima dată {{when}}",
+        "empty": "Încă nu există dispozitive. Acesta va apărea în listă după ce textele tale sunt criptate.",
+        "signOut": "Deconectează-te",
+        "signOutAria": "Deconectează-te de pe acest dispozitiv",
+        "revoke": "Eliberează locul",
+        "revokeAria": "Eliberează locul pentru {{name}}",
+        "revokeTitle": "Eliberezi locul acestui dispozitiv?",
+        "revokeBody": "Locul se eliberează imediat, deci îl poate ocupa alt dispozitiv. Dispozitivului i se cere să se deconecteze, dar continuă să se sincronizeze până atunci.",
+        "revokeConfirm": "Eliberează locul",
+        "revokeCancel": "Anulează"
+      },
+      "revoked": {
+        "title": "Locul acestui dispozitiv din contul tău a fost eliberat",
+        "body": "Nu mai ocupă un loc. Deconectează-te pentru a încheia — textele tale rămân pe acest dispozitiv."
+      },
+      "backupNudge": {
+        "title": "Aceste notițe sunt doar pe acest dispozitiv",
+        "body": "Conectează-te pentru a le salva o copie. Până atunci, le pierzi dacă golești browserul."
+      },
+      "tabTitle": "Sincronizare în cloud",
+      "tabSubtitle": "Conectează-te pentru a-ți sincroniza textele între dispozitive prin cloud, criptate astfel încât serverul să nu le poată citi."
     }
   },
   "notFound": {
@@ -605,19 +919,30 @@
     "headingAccent": "începi?",
     "chooseLegend": "Alege un șablon",
     "stage": {
-      "pre-alpha": "experimental",
-      "alpha": "timpuriu",
-      "beta": "beta"
+      "pre-alpha": "Experimental",
+      "alpha": "Timpuriu",
+      "beta": "Beta"
     },
     "nameLabel": "Nume",
     "tagLabel": "Etichetă",
-    "syncLabel": "sincronizare cloud —",
-    "syncValue": "dezactivat, local",
+    "syncLabel": "Sincronizare cloud —",
+    "syncValue": "Dezactivat, local",
     "syncTooltip": "Sincronizarea cloud este indisponibilă — aplicația este deocamdată doar locală.",
-    "creating": "se creează…",
-    "submitLabel": "intră în {{name}}",
-    "newSpace": "spațiu nou",
-    "back": "înapoi"
+    "creating": "Se creează…",
+    "submitLabel": "Intră în {{name}}",
+    "newSpace": "Spațiu nou",
+    "back": "Înapoi",
+    "lock": {
+      "mismatchTitle": "Cheia de criptare a contului tău s-a schimbat",
+      "mismatchBody": "Acest dispozitiv are altă cheie, așa că nu se pot crea spații deocamdată. Rezolvă conflictul de chei în setările contului.",
+      "keylessTitle": "Textele tale sunt blocate pe acest dispozitiv",
+      "keylessBody": "Ești conectat fără cheie de criptare, așa că nu se pot crea spații deocamdată. Deblochează sau configurează criptarea în setările contului.",
+      "lockedTitle": "Textele tale sunt blocate",
+      "lockedBody": "Spațiul nu a putut fi creat deoarece criptarea este blocată pe acest dispozitiv. Rezolvă asta în setările contului, apoi încearcă din nou.",
+      "failedTitle": "Ceva nu a mers bine",
+      "failedBody": "Spațiul nu a putut fi creat. Încearcă din nou.",
+      "action": "Deschide setările de sincronizare în cloud"
+    }
   },
   "dump": {
     "headerCount": "Brain space · {{count}} nesortate",
@@ -626,34 +951,69 @@
     "mobileNote": "Pânza necesită un mouse sau trackpad.",
     "openInWrite": "Deschide în Scriere →"
   },
+  "notebook": {
+    "choosePhotos": "Alege fotografii",
+    "takePhoto": "Fă o fotografie",
+    "emptyTitle": "Încă nu există pagini",
+    "emptyBody": "Adaugă o fotografie sau alege mai multe imagini pentru a începe acest caiet.",
+    "processing": "Se pregătesc paginile caietului…",
+    "importError": "Fotografia selectată nu a putut fi adăugată",
+    "remainingPhotos_zero": "Acest caiet este plin. Șterge o pagină sau alege alt caiet.",
+    "remainingPhotos_one": "Mai poți adăuga 1 fotografie în acest caiet. Alege o singură fotografie pentru a încerca din nou.",
+    "remainingPhotos_other": "Mai poți adăuga până la {{count}} de fotografii în acest caiet. Alege mai puține fotografii pentru a încerca din nou.",
+    "remainingPhotos_few": "Mai poți adăuga până la {{count}} fotografii în acest caiet. Alege mai puține fotografii pentru a încerca din nou.",
+    "pageUnavailable": "Imaginea acestei pagini de caiet nu este disponibilă.",
+    "loading": "Se încarcă caietul…",
+    "pageRail": "Paginile caietului",
+    "pageLabel": "Pagina {{page}}",
+    "pagePosition": "Pagina {{current}} din {{total}}",
+    "previousPage": "Pagina anterioară",
+    "nextPage": "Pagina următoare",
+    "pageActions": "Acțiuni pentru pagină",
+    "rotateClockwise": "Rotește spre dreapta",
+    "moveEarlier": "Mută mai devreme",
+    "moveLater": "Mută mai târziu",
+    "deletePage": "Șterge pagina",
+    "deletePageTitle": "Ștergi pagina?",
+    "deletePageDescription": "Pagina și imaginile ei stocate vor fi șterse definitiv.",
+    "cancel": "Anulează",
+    "originalView": "Original",
+    "vectorView": "Vector",
+    "vectorPage": "Pagina {{page}} vectorială",
+    "vectorInvalid": "Pagina vectorială stocată nu a putut fi validată. Imaginea originală este în continuare disponibilă.",
+    "pageActionError": "Această pagină de caiet nu a putut fi actualizată"
+  },
   "brainSpace": {
     "canvas": {
-      "emptyTitle": "începe să arunci idei",
-      "emptyHint": "alege un tip de card mai jos",
-      "pendingHint": "shift-clic pe altă notă pentru a conecta · esc pentru a anula"
+      "pdfFailed": "Acest PDF nu a putut fi adăugat în BrainSpace. Verifică dacă fișierul este în biblioteca acestui spațiu și încearcă din nou.",
+      "emptyTitle": "Începe să arunci idei",
+      "emptyHint": "Alege un tip de card mai jos",
+      "pendingHint": "Shift-clic pe altă notă pentru a conecta · esc pentru a anula"
     },
     "note": {
       "deleteNote": "Șterge nota",
       "addPicture": "Adaugă imagine",
-      "addPictureCta": "adaugă o imagine",
+      "addPictureCta": "Adaugă o imagine",
       "openLinkedDoc": "Deschide documentul legat",
+      "openLinkedPdf": "Deschide PDF-ul asociat",
+      "pdfUnavailable": "PDF indisponibil",
       "fetchedContent": "Conținut preluat",
       "openDetailsLabel": "Deschide detalii",
       "openDetailsTitle": "Deschide panoul de detalii",
-      "titlePlaceholder": "titlu",
-      "addTitleCta": "titlu",
-      "bodyEmpty": "(clic pentru a scrie)",
+      "titlePlaceholder": "Titlu",
+      "addTitleCta": "Titlu",
+      "bodyEmpty": "(Clic pentru a scrie)",
       "viewImage": "Vezi {{name}}",
       "removeImage": "Elimină {{name}}",
       "resize": "Redimensionează nota",
       "days": {
-        "sun": "dum",
-        "mon": "lun",
-        "tue": "mar",
-        "wed": "mie",
-        "thu": "joi",
-        "fri": "vin",
-        "sat": "sâm"
+        "sun": "Dum",
+        "mon": "Lun",
+        "tue": "Mar",
+        "wed": "Mie",
+        "thu": "Joi",
+        "fri": "Vin",
+        "sat": "Sâm"
       }
     },
     "drawer": {
@@ -666,7 +1026,7 @@
       "bodyPlaceholder": "Scrie ceva…",
       "picturesLabel": "Imagini",
       "addPicture": "Adaugă imagine",
-      "pictureLimitHint": "limita de {{count}} atinsă — elimină una pentru a adăuga alta.",
+      "pictureLimitHint": "Limita de {{count}} atinsă — elimină una pentru a adăuga alta.",
       "linkedDocLabel": "Document legat",
       "noLinkedDoc": "— Niciun document legat —",
       "untitledDoc": "Fără titlu",
@@ -674,10 +1034,25 @@
       "incomingConnection": "Conexiune de intrare",
       "outgoingConnection": "Conexiune de ieșire",
       "connectionsHeading": "Conexiuni ({{count}})",
-      "connectionsEmpty": "shift-clic pe altă notă de pe pânză pentru a conecta.",
+      "connectionsEmpty": "Shift-clic pe altă notă de pe pânză pentru a conecta.",
       "untitledNote": "(fără titlu)",
       "removeConnection": "Elimină conexiunea",
       "deleteNote": "Șterge nota"
+    },
+    "kinds": {
+      "note": "Gând",
+      "char": "Persoană",
+      "place": "Loc",
+      "lore": "Fundal",
+      "question": "Întrebare",
+      "source": "Sursă",
+      "claim": "Afirmație",
+      "figure": "Figură",
+      "todo": "De făcut",
+      "loose-end": "Chestiune nerezolvată",
+      "blank": "Gol",
+      "image": "Imagine",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -711,10 +1086,10 @@
     "title": "Citate",
     "breadcrumb": "Surse / ",
     "entries": "{{count}} înregistrări",
-    "searchPlaceholder": "autori, etichete, an…",
-    "upload": "↑ încarcă .bib / .ris",
-    "add": "adaugă",
-    "cancel": "anulează",
+    "searchPlaceholder": "Autori, etichete, an…",
+    "upload": "↑ Încarcă .bib / .ris",
+    "add": "Adaugă",
+    "cancel": "Anulează",
     "columns": {
       "tag": "Etichetă",
       "authors": "Autori",
@@ -728,13 +1103,13 @@
     "summary": "{{filtered}} afișate · {{shown}} pe această pagină",
     "prevPage": "Pagina anterioară",
     "nextPage": "Pagina următoare",
-    "empty": "nicio citație încă",
-    "noMatch": "niciun rând nu corespunde căutării.",
-    "importHint": "importă un fișier .bib sau adaugă unul manual.",
+    "empty": "Nicio citație încă",
+    "noMatch": "Niciun rând nu corespunde căutării.",
+    "importHint": "Importă un fișier .bib sau adaugă unul manual.",
     "pasteHeader": "Lipește BibTeX sau un titlu",
-    "addCitation": "adaugă citație",
-    "manualCancel": "anulează",
-    "adding": "se adaugă…",
+    "addCitation": "Adaugă citație",
+    "manualCancel": "Anulează",
+    "adding": "Se adaugă…",
     "parsing": "Se procesează {{name}}…",
     "imported": "S-au importat {{added}} citație{{addedPlural}}{{skippedSuffix}}.",
     "skippedSuffix": ", s-au omis {{skipped}} duplicat{{skippedPlural}}",
@@ -745,11 +1120,11 @@
     "unknownAuthor": "(necunoscut)",
     "unknownError": "eroare necunoscută",
     "edit": {
-      "save": "salvează",
-      "saving": "se salvează…",
-      "cancel": "anulează",
-      "delete": "șterge",
-      "edit": "editează",
+      "save": "Salvează",
+      "saving": "Se salvează…",
+      "cancel": "Anulează",
+      "delete": "Șterge",
+      "edit": "Editează",
       "tagLabel": "Etichetă",
       "authorsLabel": "Autori",
       "titleLabel": "Titlu",
@@ -764,12 +1139,12 @@
     },
     "bulk": {
       "selectedSummary": "{{count}} selectate",
-      "deleteSelected": "șterge",
-      "setTypePrompt": "setează tipul",
+      "deleteSelected": "Șterge",
+      "setTypePrompt": "Setează tipul",
       "setTypeAria": "Setează tipul pentru citațiile selectate",
-      "chooseOption": "alege…",
+      "chooseOption": "Alege…",
       "ariaLabel": "Acțiuni în bloc",
-      "clearSelection": "golește",
+      "clearSelection": "Golește",
       "deleted": "S-au șters {{count}} citații.",
       "typeApplied": "S-a setat tipul {{type}} pentru {{count}} citații.",
       "confirmDelete": "Ștergi {{count}} citație(i)? Această acțiune nu poate fi anulată."
@@ -780,7 +1155,7 @@
       "selectCitationAria": "Selectează citația {{key}}",
       "collapseCitationAria": "Restrânge citația {{key}}",
       "usedCount": "folosit de {{count}}×",
-      "unused": "nefolosit",
+      "unused": "Nefolosit",
       "copyTag": "Copiază eticheta",
       "copyTagAria": "Copiază eticheta {{value}}",
       "copiedTitle": "Copiat",
@@ -788,6 +1163,159 @@
     },
     "manualAdd": {
       "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Bibliotecă",
+    "heading": "Bibliotecă",
+    "emptyCaption": "Încarcă un PDF ca să îl citești și să îl evidențiezi lângă textul tău.",
+    "upload": {
+      "action": "Adaugă PDF",
+      "busy": "Se adaugă PDF-ul…",
+      "reason": {
+        "failed": "{{name}} nu a putut fi încărcat.",
+        "mime": "{{name}} nu este un PDF.",
+        "size": "{{name}} depășește limita de 50 MB.",
+        "not-pdf": "{{name}} nu este un PDF valid.",
+        "corrupt": "{{name}} nu a putut fi citit — poate fi deteriorat."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} pagină",
+      "pages_other": "{{count}} de pagini",
+      "pages_few": "{{count}} pagini",
+      "openAria": "Deschide {{name}}",
+      "deleteAria": "Șterge {{name}}",
+      "deleteTitle": "Ștergi acest PDF?",
+      "deleteDescription": "Evidențierile lui vor fi șterse. Notițele își păstrează textul, dar pierd sursa.",
+      "deleteConfirm": "Șterge",
+      "deleteCancel": "Anulează"
+    },
+    "row": {
+      "highlights_one": "{{count}} evidențiere",
+      "highlights_other": "{{count}} de evidențieri",
+      "highlights_few": "{{count}} evidențieri",
+      "noHighlights": "—",
+      "menuAria": "Acțiuni pentru {{name}}",
+      "menuOpen": "Deschide",
+      "menuDelete": "Șterge…"
+    },
+    "list": {
+      "counts": "{{pdfs}} PDF-uri · {{annotations}} adnotări",
+      "searchPlaceholder": "Caută titlu, autor, etichetă…",
+      "searchLabel": "Caută în bibliotecă",
+      "filtersLabel": "Filtrează biblioteca",
+      "filterAll": "Toate",
+      "filterUnread": "Necitite",
+      "filterAnnotated": "Adnotate",
+      "filterCited": "Citate",
+      "citedUnavailable": "Are nevoie de legături cu citatele — încă nu este disponibil.",
+      "sortValue": "Sortează: {{value}}",
+      "sortRecent": "Recente",
+      "sortName": "Nume",
+      "sortPages": "Pagini",
+      "groupToday": "Adăugate azi",
+      "groupThisWeek": "Mai devreme în această săptămână",
+      "empty": "Niciun PDF nu se potrivește.",
+      "footerShowing": "Se afișează {{shown}} din {{total}} · Lasă fișiere oriunde pe această pagină",
+      "footerBrainSpace": "Adăugarea în <strong>brain space</strong> este opțională — din cititor sau trage un rând pe planșă",
+      "dropHint": "Lasă aici PDF-uri pentru a le adăuga"
+    },
+    "viewer": {
+      "prevPage": "Pagina anterioară",
+      "nextPage": "Pagina următoare",
+      "pageReadout": "Pagina {{page}} / {{total}}",
+      "pageLabel": "Pagina {{page}} din {{total}}",
+      "loading": "Se afișează pagina…",
+      "errorTitle": "Acest PDF nu a putut fi afișat.",
+      "errorBody": "Fișierul poate fi deteriorat sau cititorul nu a putut porni.",
+      "retry": "Încearcă din nou"
+    }
+  },
+  "mediaViewer": {
+    "back": "Înapoi la bibliotecă",
+    "missingTitle": "PDF negăsit",
+    "missingCaption": "Acest PDF nu mai este în bibliotecă."
+  },
+  "mediaPicker": {
+    "title": "Alege un PDF",
+    "description": "Atașează un PDF din biblioteca ta sau încarcă unul nou.",
+    "empty": "Încă nu există PDF-uri — încarcă unul pentru a-l atașa.",
+    "choose": "Alege"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Galben",
+      "pink": "Roz",
+      "blue": "Albastru",
+      "green": "Verde",
+      "ash": "Lavandă"
+    },
+    "markAria": "Evidențiere, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Adnotează selecția",
+    "underline": "Subliniat",
+    "strikethrough": "Tăiat",
+    "note": "Notiță",
+    "cite": "Citează",
+    "noteEyebrow": "P. {{page}} · Evidențiere + notiță",
+    "noteCancelHint": "Esc anulează",
+    "noteSaveHint": "↵ Salvează",
+    "noteSaving": "Se salvează…",
+    "noteSaveFailed": "Notița nu a putut fi salvată. Apasă Enter pentru a încerca din nou.",
+    "notePlaceholder": "Adaugă o notiță…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Adaugă notiță…",
+    "editNote": "Editează notița…",
+    "remove": "Elimină: {{kind}}",
+    "kinds": {
+      "highlight": "evidențiere",
+      "underline": "subliniere",
+      "strikethrough": "text tăiat"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Evidențieri și notițe",
+    "pageLabel": "P. {{page}}",
+    "emptyCaption": "Selectează text în PDF pentru a-l evidenția.",
+    "timestampWithNote": "{{time}} · notiță"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Miniaturile paginilor",
+    "railToggle": "Panourile cititorului",
+    "info": "Informații despre document",
+    "overflow": "Mai mult",
+    "focus": {
+      "enter": "Mod focus",
+      "exit": "Ieși din modul focus"
+    },
+    "tick": "Evidențiere la pagina {{page}}",
+    "crumbSuffix": " · pagina {{page}} din {{total}}",
+    "thumbs": {
+      "region": "Miniaturile paginilor",
+      "page": "Pagina {{page}}"
+    },
+    "rows": {
+      "name": "Nume",
+      "pages": "Pagini",
+      "size": "Dimensiune",
+      "added": "Adăugat",
+      "highlights": "Evidențieri"
+    },
+    "menu": {
+      "zoomIn": "Mărește",
+      "zoomOut": "Micșorează",
+      "resetZoom": "Resetează zoomul",
+      "addToBrainSpace": "Adaugă în BrainSpace",
+      "openLibrary": "Deschide biblioteca"
+    },
+    "zoom": {
+      "zoomIn": "Mărește",
+      "zoomOut": "Micșorează",
+      "reset": "Resetează zoomul, acum {{pct}}%"
     }
   }
 }

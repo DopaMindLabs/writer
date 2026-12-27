@@ -2,7 +2,11 @@
   "editor": {
     "crdtErrorTitle": "Couldn't open this document",
     "crdtErrorBody": "Something went wrong preparing this document for editing. Your saved work is safe.",
-    "crdtErrorRetry": "Try again"
+    "crdtErrorRetry": "Try again",
+    "bodyLabel": "Document body",
+    "emptyTitle": "Empty space",
+    "emptyBody": "Pick a document from the sidebar to start writing.",
+    "placeholder": "Start writing…"
   },
   "home": {
     "subtitle": "Free writing multiverse",
@@ -707,13 +711,13 @@
         "lastConnected": "Last connected {{when}}",
         "neverConnected": "Not connected since pairing",
         "remove": "Remove",
-      "linkConnected": "Connected",
-      "linkConnecting": "Connecting",
-      "linkDropped": "Disconnected",
-      "linkIdle": "Not connected",
-      "reconnect": "Reconnect",
-      "reconnectLabel": "Reconnect {{name}}",
-      "reconnectUnnamed": "Reconnect this paired device",
+        "linkConnected": "Connected",
+        "linkConnecting": "Connecting",
+        "linkDropped": "Disconnected",
+        "linkIdle": "Not connected",
+        "reconnect": "Reconnect",
+        "reconnectLabel": "Reconnect {{name}}",
+        "reconnectUnnamed": "Reconnect this paired device",
         "removalLimitation": "Removing a device disconnects it straight away and stops it connecting again, but it cannot reach back and erase the writing already on it. Treat a lost device as still holding whatever it had. Removal is not final: pairing the device afresh — with both of you confirming the digits again — restores sync."
       }
     },
@@ -1031,6 +1035,21 @@
       "untitledNote": "(untitled)",
       "removeConnection": "Remove connection",
       "deleteNote": "Delete note"
+    },
+    "kinds": {
+      "note": "Thought",
+      "char": "Person",
+      "place": "Place",
+      "lore": "Lore",
+      "question": "Question",
+      "source": "Source",
+      "claim": "Claim",
+      "figure": "Figure",
+      "todo": "Todo",
+      "loose-end": "Loose end",
+      "blank": "Blank",
+      "image": "Image",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -1256,7 +1275,8 @@
   "pdfHighlights": {
     "title": "Highlights & notes",
     "pageLabel": "P. {{page}}",
-    "emptyCaption": "Select text in the PDF to highlight it."
+    "emptyCaption": "Select text in the PDF to highlight it.",
+    "timestampWithNote": "{{time}} · note"
   },
   "pdfReader": {
     "thumbsToggle": "Page thumbnails",

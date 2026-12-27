@@ -1,4 +1,5 @@
 {
+  "exportError": "Impossibile salvare l'esportazione. Controlla l'estensione del file e prova un'altra cartella.",
   "bootErrorLabel": "Errore di avvio",
   "bootErrorResetHint": "Se il problema persiste, puoi cancellare i dati locali dell’app e ricominciare da capo.",
   "bootErrorResetAction": "Reimposta i dati locali…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Questa operazione elimina definitivamente tutto ciò che l’app ha salvato in questo browser: documenti, note, citazioni e backup. Non può essere annullata.",
   "bootErrorResetConfirm": "Cancella tutto",
   "bootErrorResetCancel": "Annulla",
+  "cloudKeyErrorLabel": "Impossibile aprire le tue note",
+  "cloudKeyErrorTitle": "Queste note sono state bloccate su un altro dispositivo",
+  "cloudKeyErrorBody": "Inserisci la passphrase che hai creato lì per sbloccarle. Questo dispositivo ha effettuato l'accesso, ma non può ancora leggerle.",
+  "cloudKeyErrorUnlockAction": "Sblocca nelle impostazioni",
+  "cloudKeyErrorResetAction": "Reimposta invece questo dispositivo",
+  "cloudKeyErrorResetTitle": "Reimpostare questo dispositivo?",
+  "cloudKeyErrorResetBody": "Cancella le note salvate in questo browser e ricomincia da zero. Le note salvate sugli altri tuoi dispositivi restano.",
+  "cloudKeyErrorResetConfirm": "Reimposta questo dispositivo",
+  "cloudKeyErrorResetCancel": "Annulla",
+  "cloudKeyErrorResetFailedTitle": "Impossibile reimpostare questo dispositivo",
+  "cloudKeyErrorResetFailedBody": "Qualcosa è andato storto durante la cancellazione. Non è stato modificato nulla.",
+  "cloudKeyErrorResetRetry": "Riprova",
+  "routeErrorLabel": "Qualcosa è andato storto",
+  "routeErrorHint": "Di solito basta ricaricare.",
+  "routeErrorReload": "Ricarica",
   "booting": "Avvio…"
 }

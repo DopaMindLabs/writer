@@ -6,9 +6,20 @@
   "about": "Mayelana",
   "settings": "Izilungiselelo",
   "help": "Usizo",
-  "back": "emuva",
+  "back": "Emuva",
   "comingSoon": {
     "tooltip": "Kuyeza maduze",
     "defaultHint": "Akukatholakali — kuyeza maduze."
+  },
+  "controls": {
+    "close": "Vala",
+    "dismiss": "Chitha",
+    "clearSearch": "Sula usesho",
+    "skipToContent": "Yeqela kokuqukethwe",
+    "imagePreview": "Ukubuka isithombe ngosayizi ogcwele.",
+    "closeImage": "Vala isithombe",
+    "previousImage": "Isithombe esedlule",
+    "nextImage": "Isithombe esilandelayo",
+    "settingsSections": "Izigaba zezilungiselelo"
   }
 }

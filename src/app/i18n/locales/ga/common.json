@@ -6,9 +6,20 @@
   "about": "Maidir le",
   "settings": "Socruithe",
   "help": "Cabhair",
-  "back": "ar ais",
+  "back": "Ar ais",
   "comingSoon": {
     "tooltip": "Ag teacht go luath",
     "defaultHint": "Níl sé ar fáil go fóill — ag teacht go luath."
+  },
+  "controls": {
+    "close": "Dún",
+    "dismiss": "Folaigh",
+    "clearSearch": "Glan an cuardach",
+    "skipToContent": "Léim go dtí an t-ábhar",
+    "imagePreview": "Réamhamharc lánmhéide ar an íomhá.",
+    "closeImage": "Dún an íomhá",
+    "previousImage": "An íomhá roimhe seo",
+    "nextImage": "An chéad íomhá eile",
+    "settingsSections": "Ranna na socruithe"
   }
 }

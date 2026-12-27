@@ -6,9 +6,20 @@
   "about": "Apie",
   "settings": "Nustatymai",
   "help": "Pagalba",
-  "back": "atgal",
+  "back": "Atgal",
   "comingSoon": {
     "tooltip": "Netrukus",
     "defaultHint": "Dar neprieinama — netrukus."
+  },
+  "controls": {
+    "close": "Uždaryti",
+    "dismiss": "Slėpti",
+    "clearSearch": "Išvalyti paiešką",
+    "skipToContent": "Pereiti prie turinio",
+    "imagePreview": "Viso dydžio vaizdo peržiūra.",
+    "closeImage": "Uždaryti vaizdą",
+    "previousImage": "Ankstesnis vaizdas",
+    "nextImage": "Kitas vaizdas",
+    "settingsSections": "Nustatymų skyriai"
   }
 }

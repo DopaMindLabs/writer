@@ -6,9 +6,20 @@
   "about": "Despre",
   "settings": "Setări",
   "help": "Ajutor",
-  "back": "înapoi",
+  "back": "Înapoi",
   "comingSoon": {
     "tooltip": "În curând",
     "defaultHint": "Încă indisponibil — în curând."
+  },
+  "controls": {
+    "close": "Închide",
+    "dismiss": "Ascunde",
+    "clearSearch": "Golește căutarea",
+    "skipToContent": "Sari la conținut",
+    "imagePreview": "Previzualizarea imaginii la dimensiune completă.",
+    "closeImage": "Închide imaginea",
+    "previousImage": "Imaginea anterioară",
+    "nextImage": "Imaginea următoare",
+    "settingsSections": "Secțiunile setărilor"
   }
 }

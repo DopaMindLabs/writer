@@ -80,7 +80,7 @@ describe('groupMediaByRecency', () => {
       item({ id: 'aug', createdAt: at(2024, 7, 20) }),
       item({ id: 'dec', createdAt: at(2023, 11, 5) }),
     ];
-    const groups = groupMediaByRecency(items, now);
+    const groups = groupMediaByRecency(items, now, 'en');
     expect(groups.map((g) => g.kind)).toEqual(['today', 'week', 'month', 'month']);
     expect(groups[0].items.map((m) => m.id)).toEqual(['today']);
     expect(groups[1].items.map((m) => m.id)).toEqual(['week']);
@@ -89,12 +89,17 @@ describe('groupMediaByRecency', () => {
     expect(groups[3].monthLabel).toBe('December 2023');
   });
 
+  it('names months in the app language', () => {
+    const [group] = groupMediaByRecency([item({ id: 'aug', createdAt: at(2024, 7, 20) })], now, 'fr');
+    expect(group.monthLabel).toBe('août');
+  });
+
   it('collects same-month items into one group in order', () => {
     const items = [
       item({ id: 'a', createdAt: at(2024, 7, 25) }),
       item({ id: 'b', createdAt: at(2024, 7, 3) }),
     ];
-    const groups = groupMediaByRecency(items, now);
+    const groups = groupMediaByRecency(items, now, 'en');
     expect(groups).toHaveLength(1);
     expect(groups[0].items.map((m) => m.id)).toEqual(['a', 'b']);
   });

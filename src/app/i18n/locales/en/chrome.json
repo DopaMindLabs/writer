@@ -13,7 +13,8 @@
     "openSpace": "Open {{tag}} — {{name}}"
   },
   "spaceRail": {
-    "landmarkLabel": "Spaces"
+    "landmarkLabel": "Spaces",
+    "createSpace": "Create new space"
   },
   "sidebar": {
     "landmarkLabel": "Space",
@@ -315,7 +316,10 @@
   },
   "peerLink": {
     "droppedTitle": "A paired device is no longer connected",
-    "droppedBody": "Your writing is safe on this device. Devices connect directly, so bringing it back needs a code on both screens again \u2014 no keys change hands a second time.",
+    "droppedBody": "Your writing is safe on this device. Devices connect directly, so bringing it back needs a code on both screens again — no keys change hands a second time.",
     "droppedAction": "Open device sync"
+  },
+  "pageNav": {
+    "landmarkLabel": "Primary"
   }
 }

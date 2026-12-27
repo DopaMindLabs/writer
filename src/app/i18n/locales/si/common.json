@@ -10,5 +10,16 @@
   "comingSoon": {
     "tooltip": "ඉක්මනින් එනවා",
     "defaultHint": "තවම නොමැත — ඉක්මනින් එනවා."
+  },
+  "controls": {
+    "close": "වසන්න",
+    "dismiss": "සඟවන්න",
+    "clearSearch": "සෙවුම හිස් කරන්න",
+    "skipToContent": "අන්තර්ගතයට යන්න",
+    "imagePreview": "සම්පූර්ණ ප්‍රමාණයේ රූප පෙරදසුන.",
+    "closeImage": "රූපය වසන්න",
+    "previousImage": "පෙර රූපය",
+    "nextImage": "ඊළඟ රූපය",
+    "settingsSections": "සැකසීම් කොටස්"
   }
 }

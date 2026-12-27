@@ -1,4 +1,13 @@
 {
+  "editor": {
+    "crdtErrorTitle": "A kò lè ṣí ìwé yìí",
+    "crdtErrorBody": "Àṣìṣe kan ṣẹlẹ̀ nígbà tí a ń pèsè ìwé yìí fún àtúnṣe. Iṣẹ́ tí o fi pamọ́ wà láìléwu.",
+    "crdtErrorRetry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+    "bodyLabel": "Ọ̀rọ̀ inú ìwé",
+    "emptyTitle": "Àyè òfìfo",
+    "emptyBody": "Yan ìwé kan láti ẹ̀gbẹ́ láti bẹ̀rẹ̀ kíkọ.",
+    "placeholder": "Bẹ̀rẹ̀ kíkọ…"
+  },
   "home": {
     "subtitle": "Àgbáálá ìkọ̀wé ọ̀fẹ́",
     "titleMain": "LIpsum",
@@ -7,17 +16,22 @@
     "tagline": "Àyè àìdíwọ̀n fún ìkọ̀wé gígùn — ìtàn, ìwádìí, ìdásọ̀, àkọọ́lẹ̀ ojoojúmọ́.",
     "continueWriting": "Tẹ̀síwájú ìkọ̀wé",
     "startNewSpace": "Bẹ̀rẹ̀ àyè tuntun",
-    "syncOffChip": "ìmújúpọ̀/ìfipamọ́ kò jẹ́ mímú ṣiṣẹ́ · àwọn dátà lè sọnù",
-    "syncOnChip": "ìmújúpọ̀ fódà jẹ́ mímú ṣiṣẹ́",
+    "deviceSync": "Ìmújúpọ̀ ẹ̀rọ",
+    "releaseTitle": "Ìtẹ̀jáde tó ń bọ̀: {{date}}",
+    "releaseBody": "Ṣáájú ìtẹ̀jáde tó ń bọ̀, ṣètò fódà ìmújúpọ̀ ti abẹ́lé tàbí ẹ̀dà ìpamọ́ — dátà tó wà nínú aṣàwákiri yìí nìkan lè sọnù.",
+    "releaseCountdown_one": "Ó ku ọjọ́ {{count}}",
+    "releaseCountdown_other": "Ó ku ọjọ́ {{count}}",
+    "syncOffChip": "Ìmújúpọ̀/ìfipamọ́ kò jẹ́ mímú ṣiṣẹ́ · àwọn dátà lè sọnù",
+    "syncOnChip": "Ìmújúpọ̀ fódà jẹ́ mímú ṣiṣẹ́",
     "syncOnTitle": "Ìmújúpọ̀ Fódà Ti Ṣiṣẹ́",
     "syncOnBody": "Iṣẹ́ rẹ ń ṣiṣẹ́ pọ̀ sí fódà «{{folder}}» lórí ẹrọ yìí.",
     "warningTitle": "Ìkọ́ ṣáájú ìfilọ́lẹ̀",
-    "warningBody": "Kò sí ìmújúpọ̀ dátà. Ohun gbogbo wà nínú aṣàwákiri rẹ; fífiṣapá àkọọ́lẹ̀ rẹ jẹ́ yíọ iṣẹ́ rẹ. O lè mú ìmújúpọ̀ sí fódà agbègbè ṣiṣẹ́ nínú Ètò Àgbáyé → Ìmújúpọ̀.",
+    "warningBody": "Kò sí ìmújúpọ̀ dátà. Gbogbo nǹkan wà nínú aṣàwákiri rẹ, tí o bá sì nu àkójọ ìgbà díẹ̀, iṣẹ́ rẹ yóò parẹ́. O lè tan ìmújúpọ̀ sí fódà abẹ́lé nínú Ètò Àgbáyé → Ìmújúpọ̀ abẹ́lé.",
     "versionLine": "Ẹ̀dà {{version}}"
   },
   "about": {
-    "back": "padà",
-    "title": "nípa",
+    "back": "Padà",
+    "title": "Nípa",
     "greeting": "Ẹ káàbọ̀,",
     "paragraph1": "Èyí jẹ́ fún olùkọ̀wé tó ń bẹ̀rẹ̀ ìkọ̀wé ní ìgbà gbogbo. Ẹni tó ń ṣí ìwé tuntun, kọ ọ̀pọ̀lọpọ̀ gbolohun mẹ́ta (tàbí kò sí), lẹ́yìn náà ó lo ìṣẹ́jú 40 ní ṣíṣe ìtúnṣe irú àkọ̀wé. Ẹni tó jẹ́ pé àwọn èrò tó dára jù lọ wá sí òru ọjọ́ mẹ́ta kan tó sì dà ní àdàrọ. Ẹni tó ní ìdamẹ́rin àwọn tabs mẹ́rìnlá, àwọn ìwé àkọọ́lẹ̀ mẹ́fà, àti ìkọ̀wé àkọ́ kan tí kò sí ìyípadà fún oṣù kan.",
     "paragraph2Before": "Mo mọ̀, nítorí pé èmi nìyẹn ",
@@ -27,23 +41,23 @@
     "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
     "statusLabel": "Ipò",
     "statusValueStrong": "{{version}}",
-    "statusValueRest": " — kò sí ìmújúpọ̀ dátà. Gbogbo dátà ni a tọ́jú sínú IndexedDB nínú aṣàwákiri agbègbè rẹ. Tí o bá fiṣapá àkọọ́lẹ̀ rẹ, a ó sọnù iṣẹ́ rẹ.",
+    "statusValueRest": " — a fi iṣẹ́ rẹ pamọ́ sínú IndexedDB aṣàwákiri rẹ. Ìsopọ̀ máa ń mú un júpọ̀ tààrà láàárín àwọn ẹ̀rọ rẹ, ìmújúpọ̀ àwọsánmà tí a pàrokò sì wà ní beta. Tí o bá nu dátà aṣàwákiri, wàá pàdánù ohunkóhun tí kò mújúpọ̀ sí ibòmíràn.",
     "feedbackBefore": "Mo ń tún kọ́ èyí síbẹ̀ àti mo ní ọ̀pọ̀lọpọ̀ èrò ",
     "feedbackAfter": ". Mo fẹ́ gbọ́ ohun tó ń ṣiṣẹ́, ohun tó kò ṣiṣẹ́, àti ohun tí o fẹ́ kí ó wà. Ẹ̀sọ jẹ́ mímọ̀ sí.",
     "sourceLabel": "Orísun"
   },
   "settings": {
-    "back": "padà",
+    "back": "Padà",
     "windowTitle": "lotem · ètò",
     "breadcrumb": "Ètò Àgbáyé",
     "shellSubtitle": "Ètò Àgbáyé",
-    "comingSoonBadge": "ó ń bọ̀ ní kíákíá",
+    "comingSoonBadge": "Ó ń bọ̀ ní kíákíá",
     "helpAria": "Kíní èyí?",
     "groups": {
       "preferences": "Àṣàyàn",
       "writing": "Ìkọ̀wé",
       "data": "Dátà",
-      "account": "Àkọọ́lẹ̀"
+      "profile": "Àkáǹtì"
     },
     "tabs": {
       "general": "Gbogbogbò",
@@ -58,12 +72,14 @@
       "citations": "Ọ̀nà ìtọ́ka",
       "annotation": "Àwọn àlàyé",
       "backups": "Ìfipamọ́",
-      "sync": "Ìmújúpọ̀",
+      "sync": "Ìmújúpọ̀ fódà",
+      "deviceSync": "Ìmújúpọ̀ ẹ̀rọ",
       "export": "Gbóná / Gbèrú",
       "data": "Dátà rẹ",
-      "account": "Àkọọ́lẹ̀",
+      "profile": "Àwòrán ara ẹni",
       "about": "Nípa",
-      "language": "Èdè"
+      "language": "Èdè",
+      "cloudSync": "Ìmújúpọ̀ àwọsánmà"
     },
     "language": {
       "title": "Èdè",
@@ -112,8 +128,8 @@
       "off": "Pa dà",
       "inherit": "Ìpìlẹ̀ ({{state}})",
       "inheritTooltip": "Jogún láti ètò àgbáyé",
-      "stateOn": "ṣí",
-      "stateOff": "pa dà"
+      "stateOn": "Ṣí",
+      "stateOff": "Pa dà"
     },
     "accessibility": {
       "title": "Wíwọlé",
@@ -188,11 +204,11 @@
       "themeHint": "Àwọn àwọ̀ mẹ́ta tó ti mú ṣe. Wọ́n ṣe ìdíwọ̀n ohun gbogbo — àwọ̀ àwọn àkọsílẹ̀, àwọn ìlà dára, àti àpẹrẹ pàápàá.",
       "themes": {
         "linen": "Linen",
-        "linenSub": "ìpìlẹ̀",
+        "linenSub": "Ìpìlẹ̀",
         "studio": "Studio",
-        "studioSub": "aláìdojúkọ",
+        "studioSub": "Aláìdojúkọ",
         "midnight": "Midnight",
-        "midnightSub": "òkùnkùn"
+        "midnightSub": "Òkùnkùn"
       },
       "accentLabel": "Àmì ìtọpinpin",
       "accentHint": "A ń lò fún hover, ìfọ̀kànsí, oruka tó ń ṣatúnṣe ní ìgbà.",
@@ -229,8 +245,8 @@
         "quote": "Àwòkọ́",
         "loose": "Ìparí tí a kò pé"
       },
-      "rename": "tún ń pe",
-      "tune": "ṣe ìdíwọ̀n"
+      "rename": "Tún ń pe",
+      "tune": "Ṣe ìdíwọ̀n"
     },
     "citations": {
       "title": "Ọ̀nà ìtọ́ka",
@@ -279,11 +295,16 @@
       "importSpaceLabel": "Gbèrú àyè",
       "importSpaceHint": "Mú àyè wọlé sínú aṣàwákiri yìí láti ìkọlé Writer (.zip) — ìgbóná snapshot tàbí ìgbóná ìmújúpọ̀ fódà láti ẹrọ mìíràn.",
       "importChooseFile": "Yan ìkọlé…",
-      "importing": "ń gbèrú…",
+      "importing": "Ń gbèrú…",
       "importFailed": "Gbèrú kùnà: {{message}}",
       "comingSoonLabel": "Àwọn ọ̀nà mìíràn",
       "comingSoonHint": "Gbóná tó pọ̀ àti gbèrú láti àwọn fódà Markdown tàbí àwọn vault Obsidian.",
-      "comingSoonTooltip": "Tí a gbèrò — kò sí síbẹ̀ tíì."
+      "comingSoonTooltip": "Tí a gbèrò — kò sí síbẹ̀ tíì.",
+      "storageLabel": "Ààbò ìpamọ́",
+      "storageHint": "Bóyá aṣàwákiri ti gbà láti dáàbò bo dátà áàpù yìí lọ́wọ́ ìmọ́tótó aládàáṣe. A máa ń béèrè rẹ̀ fúnra rẹ̀; tí o bá fi áàpù náà sórí ẹ̀rọ, ó ṣeé ṣe jù kí aṣàwákiri gbà.",
+      "storagePersistent": "Ó ní ààbò",
+      "storageBestEffort": "Kò sí ìdánilójú",
+      "storageUnsupported": "Kò ṣiṣẹ́ nínú aṣàwákiri yìí"
     },
     "data": {
       "title": "Dátà rẹ",
@@ -300,11 +321,10 @@
     "about": {
       "title": "Nípa",
       "subtitle": "Àlàyé ìkọ́ àti àwọn ọ̀nà ìsopọ̀.",
-      "comingSoonBody": "Wo ojú-ìwé /about fún ìtàn; tab yìí máa ń gbé àlàyé ìkọ́, àṣẹ, àti àkọsílẹ̀ àtúnṣe.",
       "versionLabel": "Ẹ̀dà",
       "versionValue": "{{version}}",
-      "buildLabel": "Ìkọ́",
-      "buildValue": "agbègbè",
+      "commitLabel": "Commit",
+      "builtLabel": "A kọ́ ọ",
       "licenseLabel": "Àṣẹ",
       "licenseValue": "PolyForm Noncommercial 1.0.0",
       "linksLabel": "Àwọn ọ̀nà ìsopọ̀",
@@ -314,19 +334,9 @@
         "feedback": "Fi ẹ̀sọ ránṣẹ́"
       }
     },
-    "account": {
-      "title": "Àkọọ́lẹ̀",
-      "subtitle": "Wíwọlé, ìmújúpọ̀ kọjá àwọn ẹrọ, àti àwọn àyè iṣẹ́ àjọ.",
-      "comingSoonBody": "Ìmújúpọ̀ ìgbàgbò kò sí lónìí — Lotem jẹ́ agbègbè nìkan. Àkọọ́lẹ̀, wíwọlé, àti àwọn àyè iṣẹ́ àjọ máa ń wá nígbà tí ìmújúpọ̀ bá dé.",
-      "signedOutLabel": "Wọlé",
-      "signedOutHint": "Ìmújúpọ̀ ìgbàgbò kò sí síbẹ̀ tíì. Eléyìí wà níbí láti ṣe àfihàn ìpèlépèlé.",
-      "signInButton": "Wọlé pẹ̀lú íméèlì",
-      "syncLabel": "Ṣe ìmújúpọ̀ ẹrọ yìí",
-      "syncHint": "Lẹ́yìn tí o wọlé, àwọn àyè rẹ máa ń dàakọ sí àwọn ẹrọ mìíràn."
-    },
     "typography": {
       "title": "Àkọwé",
-      "subtitle": "Àwọn ìpìlẹ̀ kọjá àwọn àgbáyé gbogbo. Ọ̀kọ̀ọ̀kan àgbáyé lè ṣe àtúnṣe.",
+      "subtitle": "Àwọn àbáwọlé fún ọ̀rọ̀ olóòtú nínú gbogbo ìwé. Ìwé kọ̀ọ̀kan lè yí wọn padà nínú olùyẹ̀wò ìwé.",
       "comingSoonBody": "Yan ìkọ̀wé ìtàn, ìkọ̀wé UI, ìwọ̀n ìkaàwé ìpìlẹ̀, gígùn ìlà, àti ìwọ̀n fún àwọn àgbáyé tuntun.",
       "proseFontLabel": "Ìkọ̀wé ìtàn",
       "uiFontLabel": "Ìkọ̀wé UI",
@@ -335,7 +345,32 @@
       "lineHeightLabel": "Gígùn ìlà",
       "measureLabel": "Ìwọ̀n",
       "measureHint": "Gígùn ìlà tó pọ̀ jù.",
-      "measureValue": "64 ch · ~620 px"
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Irú lẹ́tà olóòtú",
+      "editorFontHint": "Irú lẹ́tà fún ọ̀rọ̀ inú olóòtú. Àwọn àkọlé àti ìyókù ojú áàpù kò yí padà.",
+      "editorFontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Ìbú dọ́gba"
+      },
+      "editorSizeLabel": "Ìwọ̀n ọ̀rọ̀ olóòtú",
+      "editorSizeHint": "Ìwọ̀n ọ̀rọ̀ inú olóòtú. Olóòtú nìkan ni ó kàn.",
+      "editorSizeOptions": {
+        "sm": "Kékeré",
+        "base": "Ìpìlẹ̀",
+        "lg": "Nlá",
+        "xl": "Tóbi gan-an"
+      },
+      "previewLabel": "Àwòtẹ́lẹ̀",
+      "previewBody": "Ìwà lẹwà ọmọ ènìyàn. Bí ọmọdé bá láṣọ bí àgbà, kò lè ní àkísà bí àgbà.",
+      "perDocLabel": "Ìtò lẹ́tà olóòtú",
+      "perDocHint": "Yí ti àbáwọlé gbogbogbò padà fún ìwé yìí.",
+      "perDocFontLabel": "Irú lẹ́tà",
+      "perDocSizeLabel": "Ìwọ̀n ọ̀rọ̀",
+      "perDocUseDefault": "Lo ti àbáwọlé",
+      "perDocInheritedSuffix": "(àbáwọlé)",
+      "followA11yLabel": "Tẹ̀lé ìwọ̀n ọ̀rọ̀ Ìráyèsí",
+      "followA11yHint": "Tí ó bá wà ní títàn, ọ̀rọ̀ olóòtú yóò tún bá ìwọ̀n ọ̀rọ̀ inú táàbù Ìráyèsí yí padà. Pa á kí ìwọ̀n olóòtú lè dá dúró."
     },
     "shortcuts": {
       "title": "Àwọn ọ̀nà àpéèṣe",
@@ -382,7 +417,7 @@
       "latestValue": "ìṣẹ́jú 12 sẹ́yìn · ọ̀rọ̀ 1,190"
     },
     "sync": {
-      "title": "Ìmújúpọ̀",
+      "title": "Ìmújúpọ̀ abẹ́lé",
       "subtitle": "Gbé àwọn àyè rẹ lọ sí fódà tí o yàn. Tọ́ka rẹ̀ sí fódà Google Drive, Dropbox, tàbí iCloud láti ṣe ìmújúpọ̀ kọjá àwọn ẹrọ.",
       "unsupportedTitle": "Kò sí nínú aṣàwákiri yìí",
       "unsupportedBody": "Ìmújúpọ̀ fódà nílò File System Access API, tó wà nínú Chrome, Edge, àti àwọn aṣàwákiri Chromium mìíràn lórí desktop. Yí padà sí aṣàwákiri tó jẹ́ mímú ṣiṣẹ́ láti lò rẹ̀.",
@@ -410,8 +445,8 @@
       "neverSynced": "A kò tíì ṣe ìmújúpọ̀ rí",
       "justNow": "ní báyìí",
       "resultsTitle": "Ìṣe ìkẹyìn",
-      "spaceOk": "ti ṣe ìmújúpọ̀",
-      "spaceFailed": "kùnà",
+      "spaceOk": "Ti ṣe ìmújúpọ̀",
+      "spaceFailed": "Kùnà",
       "historyTitle": "Àwọn ìmújúpọ̀ aládìgbò",
       "historyEmpty": "Kò sí ìmújúpọ̀ síbẹ̀.",
       "columns": {
@@ -422,12 +457,12 @@
         "status": "Ipò"
       },
       "kind": {
-        "auto": "àìfọwọ́kan",
-        "manual": "àfọwọ́ṣe"
+        "auto": "Àìfọwọ́kan",
+        "manual": "Àfọwọ́ṣe"
       },
       "status": {
-        "ok": "dára",
-        "error": "àṣìṣe"
+        "ok": "Dára",
+        "error": "Àṣìṣe"
       }
     },
     "space": {
@@ -467,8 +502,8 @@
           "quote": "Àwòkọ́",
           "loose": "Ìparí tí a kò pé"
         },
-        "rename": "tún ń pe",
-        "tune": "ṣe ìdíwọ̀n"
+        "rename": "Tún ń pe",
+        "tune": "Ṣe ìdíwọ̀n"
       },
       "export": {
         "title": "Gbóná",
@@ -483,7 +518,7 @@
           "latex": "LaTeX"
         },
         "lastLabel": "Ìgbóná ìkẹyìn",
-        "lastValue": "kò tíì ṣe rí"
+        "lastValue": "Kò tíì ṣe rí"
       },
       "general": {
         "title": "Gbogbogbò",
@@ -506,7 +541,7 @@
         "linkLabel": "Ọ̀nà ìsopọ̀ tí a lè pín",
         "linkHint": "Kíkà nìkan ní ìpìlẹ̀. Àṣẹ ṣíṣe àtúnṣe ń tẹ̀ lẹ́yìn Àwọn ọmọ ẹgbẹ́.",
         "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
-        "copy": "dàkọ"
+        "copy": "Dàkọ"
       },
       "template": {
         "title": "Àpẹẹrẹ",
@@ -526,24 +561,24 @@
         "inviteLabel": "Pè nípasẹ̀ íméèlì",
         "inviteHint": "A ó fi ọ̀nà ìsopọ̀ ránṣẹ́ sí wọn láti darapọ̀ mọ̀ àyè yìí.",
         "invitePlaceholder": "orukọ@àpẹẹrẹ.com",
-        "inviteButton": "fi ìpè ránṣẹ́",
+        "inviteButton": "Fi ìpè ránṣẹ́",
         "membersLabel": "Àwọn ọmọ ẹgbẹ́",
         "roles": {
-          "owner": "olóni",
-          "editor": "olùṣàtúnṣe",
-          "viewer": "olùjẹ̀rìí"
+          "owner": "Olóni",
+          "editor": "Olùṣàtúnṣe",
+          "viewer": "Olùjẹ̀rìí"
         },
-        "you": "ìwọ"
+        "you": "Ìwọ"
       },
       "backups": {
         "title": "Ìfipamọ́",
-        "subtitle": "Ya àwòrán àyè yìí gẹ́gẹ́ bí .zip tí o lè gba gbà, tọ́jú, àti padà síi.",
+        "subtitle": "Ya ẹ̀dà àyè yìí bí .zip tí o lè gbà sílẹ̀, tọ́jú, tí o sì lè mú padà.",
         "retentionHint": "Ń tọ́jú àwọn àwòrán {{count}} tó tún wà — àwọn àtijọ́ ń yọ láìfọwọ́kan.",
-        "snapshotNow": "ya àwòrán báyìí",
-        "snapshotting": "ń ya àwòrán…",
+        "snapshotNow": "Ya àwòrán báyìí",
+        "snapshotting": "Ń ya àwòrán…",
         "snapshotFailed": "Ìyáwòrán kùnà: {{message}}",
         "historyTitle": "Ìtàn",
-        "empty": "Kò sí àwòrán síbẹ̀ — ṣẹ̀dá ọ̀kan pẹ̀lú “ya àwòrán báyìí”.",
+        "empty": "Kò sí àwòrán síbẹ̀ — ṣẹ̀dá ọ̀kan pẹ̀lú «ya àwòrán báyìí».",
         "columns": {
           "when": "Ìgbà",
           "kind": "Irúfẹ́",
@@ -551,22 +586,22 @@
           "actions": ""
         },
         "kind": {
-          "manual": "àfọwọ́ṣe",
-          "auto": "àìfọwọ́kan",
-          "snapshot": "àwòrán"
+          "manual": "Àfọwọ́ṣe",
+          "auto": "Àìfọwọ́kan",
+          "snapshot": "Àwòrán"
         },
-        "download": "↓ gba gbà",
-        "delete": "pa",
+        "download": "↓ Gba gbà",
+        "delete": "Pa",
         "deleteConfirm": "Pa àwòrán yìí? Kò lè padà.",
         "deleted": "À ti pa àwòrán.",
-        "justNow": "ní báyìí",
-        "restore": "tún ṣe",
+        "justNow": "Ní báyìí",
+        "restore": "Tún ṣe",
         "restoreUnavailable": "Àwòrán yìí ti ṣáájú ìtọ́ tún ṣe — a lè gba gbà nìkan.",
         "restoreDialogTitle": "Tún àwòrán yìí ṣe?",
         "restoreDialogBody": "Àkóónú lónìí fún àyè yìí máa ń rọ́pò àwòrán náà. A tọ́jú àwòrán ìpò lónìí àkọ́kọ́, nítorí náà o lè ṣe àtúmọ̀ ìtún ṣe yìí.",
         "restoreConfirm": "Tún ṣe",
         "restoreCancel": "Fagilé",
-        "restoring": "ń tún ṣe…",
+        "restoring": "Ń tún ṣe…",
         "restored": "À ti tún ṣe àwòrán.",
         "restoreFailed": "Ìtún ṣe kùnà: {{message}}",
         "fileRestoreTitle": "Tún ṣe láti .zip tí a gba gbà?",
@@ -575,7 +610,7 @@
       "sync": {
         "title": "Ìmújúpọ̀",
         "subtitle": "Gbé àyè yìí lọ sí fódà tó sopọ̀, àfọwọ́ṣe tàbí lórí ètò àkókò. Ìmújúpọ̀ yàtọ̀ sí Ìfipamọ́.",
-        "folderHint": "So fódà pọ̀ nínú Ètò Àgbáyé → Ìmújúpọ̀. Fódà kan náà ni a ń lò fún gbogbo àyè.",
+        "folderHint": "So fódà kan pọ̀ nínú Ètò Àgbáyé → Ìmújúpọ̀ abẹ́lé. Fódà kan náà ni a ń lò fún gbogbo àyè.",
         "intervalHint": "Iye ìgbà tí àyè yìí ń ṣe ìmújúpọ̀ láìfọwọ́kan. Yan Ìpìlẹ̀ láti tẹ̀lé ètò auto-ìmújúpọ̀ àgbáyé.",
         "syncNow": "Ṣe ìmújúpọ̀ àyè yìí"
       },
@@ -591,6 +626,283 @@
         "cancel": "Fagilé",
         "confirm": "Pa àyè"
       }
+    },
+    "pairing": {
+      "title": "So ẹ̀rọ mìíràn pọ̀",
+      "subtitle": "Ẹ̀rọ kan máa fi kóòdù hàn, èkejì yóò ṣe àyẹ̀wò rẹ̀. Bẹ̀rẹ̀ láti èyíkéyìí.",
+      "qrLabel": {
+        "offer": "Kóòdù ìsopọ̀ láti ẹ̀rọ yìí",
+        "answer": "Kóòdù ìdáhùn láti ẹ̀rọ yìí"
+      },
+      "payloadLabel": "Tàbí da ọ̀rọ̀ yìí kọ sí ẹ̀rọ kejì",
+      "tooLarge": "Kóòdù ìsopọ̀ yìí tóbi jù láti fi hàn. Fagi lé e kí o sì tún gbìyànjú.",
+      "symbolPosition": "Àmì {{index}} nínú {{total}}",
+      "previousSymbol": "Ti tẹ́lẹ̀",
+      "nextSymbol": "Tókàn",
+      "creating": "A ń pèsè kóòdù ẹ̀rọ yìí…",
+      "failed": "Ẹ̀rọ yìí kò lè pèsè kóòdù ìsopọ̀. Pa á dé kí o sì tún gbìyànjú.",
+      "expired": "Àkókò kóòdù yìí ti parí. Pa á dé lórí ẹ̀rọ méjèèjì kí o sì bẹ̀rẹ̀ láti ìbẹ̀rẹ̀ — kóòdù tuntun kì í pẹ́.",
+      "keyConfirmationFailed": "Ìsopọ̀ dúró nítorí pé àwọn ẹ̀rọ náà kò lè jẹ́rìí sí kọ́kọ́rọ́ ìpàrokò kan náà. Ẹ̀rọ kọ̀ọ̀kan ṣì ní ìkọ̀wé rẹ̀. Ṣàyẹ̀wò ìsopọ̀ kí o sì tún gbìyànjú. Ṣe ẹ̀dà ìpamọ́ ẹ̀rọ méjèèjì kí o tó yí ètò ìpàrokò padà.",
+      "keyMismatch": "Ẹ̀rọ yìí kò lè jẹ́rìí sí èkejì: o ti so ó pọ̀ rí, ṣùgbọ́n ó fi ìdánimọ̀ mìíràn hàn. Má ṣe tún so ó pọ̀ — yọ ọ́ kúrò nínú àtòkọ ẹ̀rọ, tí o kò bá sì retí èyí, ṣọ́ra nípa nẹ́tíwọ́ọ̀kì tí o wà lórí rẹ̀.",
+      "openLabel": "So ẹ̀rọ mìíràn pọ̀",
+      "openHint": "Fi kóòdù kan hàn tí ẹ̀rọ kejì lè ṣe àyẹ̀wò rẹ̀, kí àwọn méjèèjì lè jùmọ̀ mújúpọ̀ tààrà.",
+      "retention": {
+        "label": "Pa ìtàn ìmújúpọ̀ mọ́ fún",
+        "hint": "Àwọn ẹ̀rọ tí ó ti jìnnà jù bẹ́ẹ̀ lọ ni a óò tún kọ́ láti inú àkóónú ìsinsìnyí dípò títún ìtàn ṣe.",
+        "days": "Ọjọ́ {{count}}",
+        "oneYear": "Ọdún 1"
+      },
+      "scan": {
+        "title": "Ka kóòdù láti ẹ̀rọ kejì",
+        "cameraLabel": "Dojú kámẹ́rà kọ kóòdù náà",
+        "cameraStartLabel": "Lo kámẹ́rà",
+        "cameraStopLabel": "Dá kámẹ́rà dúró",
+        "cameraScanningLabel": "A ń wá kóòdù…",
+        "cameraDeniedLabel": "A kọ̀ ìyọ̀ǹda kámẹ́rà. O ṣì lè gbé fọ́tò sókè, tàbí kí o lẹ kóòdù náà mọ́ ìsàlẹ̀.",
+        "cameraUnavailableLabel": "Kò sí kámẹ́rà lórí ẹ̀rọ yìí. O ṣì lè gbé fọ́tò sókè, tàbí kí o lẹ kóòdù náà mọ́ ìsàlẹ̀.",
+        "fileLabel": "Gbé fọ́tò kóòdù náà sókè",
+        "pasteLabel": "Tàbí lẹ ọ̀rọ̀ kóòdù náà mọ́ ibí",
+        "submitLabel": "Lo kóòdù yìí",
+        "unreadableLabel": "A kò lè ka kóòdù ìsopọ̀ láti inú àwòrán yẹn.",
+        "unrecognised": "Ìyẹn kò jọ kóòdù ìsopọ̀ láti ẹ̀rọ kejì.",
+        "wrongSession": "Kóòdù yẹn jẹ́ ti ìgbìyànjú ìsopọ̀ mìíràn. Bẹ̀rẹ̀ láti ìbẹ̀rẹ̀ láti lò ó.",
+        "progress_one": "A ti ka àmì {{received}} nínú {{total}}. Èyí tó kù láti ṣàyẹ̀wò: àmì {{missing}}.",
+        "progress_other": "A ti ka àmì {{received}} nínú {{total}}. Àwọn tó kù láti ṣàyẹ̀wò: àmì {{missing}}.",
+        "complete": "A ti ka gbogbo àmì."
+      },
+      "authenticating": "A ń ṣàyẹ̀wò kóòdù láti ẹ̀rọ kejì…",
+      "confirm": {
+        "title": "Ṣàyẹ̀wò bí àwọn kóòdù bá bára mu",
+        "body": "Ẹ̀rọ méjèèjì yẹ kí ó fi nọ́mbà mẹ́fà kan náà hàn. Tẹ̀síwájú kìkì tí ó bá rí bẹ́ẹ̀.",
+        "codeLabel": "Kóòdù ìjẹ́rìí",
+        "action": "Àwọn kóòdù bára mu",
+        "mismatch": "Tí wọ́n bá yàtọ̀, pa èyí dé kí o sì bẹ̀rẹ̀ láti ìbẹ̀rẹ̀."
+      },
+      "complete": {
+        "title": "A ti so àwọn ẹ̀rọ pọ̀",
+        "body": "Ẹ̀rọ yìí àti ẹ̀rọ rẹ kejì ti fọkàn tán ara wọn báyìí."
+      },
+      "startStep": {
+        "body": "Ẹ̀rọ kan máa fi kóòdù hàn, èkejì yóò sì ṣe àyẹ̀wò rẹ̀. Yan ohun tí ẹ̀rọ yìí yóò kọ́kọ́ ṣe.",
+        "showAction": "Fi kóòdù hàn láti bẹ̀rẹ̀ ìsopọ̀",
+        "scanAction": "Ṣàyẹ̀wò kóòdù lórí ẹ̀rọ kejì"
+      },
+      "offerStep": {
+        "body": "Lórí ẹ̀rọ kejì, ṣí “So ẹ̀rọ mìíràn pọ̀”, lẹ́yìn náà ṣàyẹ̀wò kóòdù yìí.",
+        "scanAction": "Ó ti ṣàyẹ̀wò rẹ̀ — ṣàyẹ̀wò ìdáhùn rẹ̀",
+        "showAction": "Tún fi kóòdù mi hàn",
+        "ownCode": "Kóòdù ẹ̀rọ yìí gan-an nìyẹn. Ṣàyẹ̀wò èyí tó hàn lórí èkejì."
+      },
+      "replyStep": {
+        "body": "Ó kù díẹ̀. Fi ẹ̀rọ tí o fi bẹ̀rẹ̀ ṣàyẹ̀wò ìdáhùn yìí.",
+        "revealAction": "Fi kóòdù fún ẹ̀rọ kejì hàn",
+        "done": "A ti ṣàyẹ̀wò kóòdù náà",
+        "showAction": "Tún fi kóòdù náà hàn"
+      }
+    },
+    "devices": {
+      "title": "Ìmújúpọ̀ ẹ̀rọ",
+      "subtitle": "Jẹ́ kí ìkọ̀wé rẹ rí bákan náà lórí gbogbo ẹ̀rọ rẹ. Àwọn ẹ̀rọ máa ń sopọ̀ tààrà mọ́ ara wọn — kò sí ohun tó ń gba orí sáfà kọjá.",
+      "list": {
+        "empty": "Kò tíì sí ẹ̀rọ mìíràn. So ọ̀kan pọ̀ kí ìkọ̀wé rẹ lè rí bákan náà lórí méjèèjì.",
+        "thisDevice": "Ẹ̀rọ yìí",
+        "removed": "A ti yọ ọ́",
+        "added": "A so ó pọ̀ ní {{date}}",
+        "lastConnected": "Ó sopọ̀ kẹ́yìn {{when}}",
+        "neverConnected": "Kò tíì sopọ̀ láti ìgbà tí a so ó pọ̀",
+        "remove": "Yọ kúrò",
+        "linkConnected": "Ó ti sopọ̀",
+        "linkConnecting": "Ó ń sopọ̀",
+        "linkDropped": "Ìsopọ̀ ti já",
+        "linkIdle": "Kò sopọ̀",
+        "reconnect": "Tún sopọ̀",
+        "reconnectLabel": "Tún {{name}} so",
+        "reconnectUnnamed": "Tún ẹ̀rọ tí a so pọ̀ yìí so",
+        "removalLimitation": "Yíyọ ẹ̀rọ kan máa já ìsopọ̀ rẹ̀ lójú ẹsẹ̀, kò sì ní lè sopọ̀ mọ́, ṣùgbọ́n kò lè nu ìkọ̀wé tó ti wà lórí rẹ̀. Kà á sí pé ẹ̀rọ tó sọnù ṣì ní gbogbo ohun tó ní. Yíyọ kì í ṣe títí láé: tí o bá tún ẹ̀rọ náà so pọ̀ — tí a sì tún jẹ́rìí sí àwọn nọ́mbà ní ẹ̀gbẹ́ méjèèjì — ìmújúpọ̀ yóò padà."
+      }
+    },
+    "profile": {
+      "title": "Àwòrán ara ẹni",
+      "subtitle": "Bí o ṣe ń hàn nígbà tí o bá ń bá ẹlòmíràn ṣiṣẹ́. Orí ẹ̀rọ yìí nìkan ni a fi pamọ́ sí.",
+      "nameLabel": "Orúkọ tó ń hàn",
+      "nameHint": "Ó ń hàn lẹ́gbẹ̀ẹ́ kọ́sọ̀ rẹ nígbà tí o bá ń bá ẹlòmíràn ṣiṣẹ́. Kì í ṣe dandan.",
+      "namePlaceholder": "Aláìlórúkọ",
+      "hueLabel": "Àwọ̀ ìwàníbẹ̀",
+      "hueHint": "Àwọ̀ tó ń fi kọ́sọ̀ àti ohun tí o yàn han àwọn ẹlòmíràn.",
+      "hues": {
+        "presence-1": "Àwọ̀ amọ̀",
+        "presence-2": "Búlúù òkúta",
+        "presence-3": "Ewé mọ́sì",
+        "presence-4": "Àwọ̀ plum",
+        "presence-5": "Àwọ̀ ilẹ̀pa"
+      },
+      "privacyNotice": "Àwòrán ara ẹni rẹ kò ní kúrò lórí ẹ̀rọ yìí láé. Ó ń sàmì sí ìkọ̀wé àti kọ́sọ̀ rẹ nígbà tí o bá ń ṣiṣẹ́ nínú táàbù ju ọ̀kan lọ."
+    },
+    "cloud": {
+      "title": "Ìmújúpọ̀ àwọsánmà (beta)",
+      "subtitle": "Mú àyè yìí júpọ̀ láàárín àwọn ẹ̀rọ rẹ. A máa ń pàrokò ìkọ̀wé lórí ẹ̀rọ yìí kí a tó gbé e sókè — a kò lè kà á láé.",
+      "signIn": "Wọlé",
+      "signOut": "Jáde",
+      "signInHint": "Kọ́kọ́ ṣètò gbólóhùn ìwọlé rẹ — ìmújúpọ̀ kò lè bẹ̀rẹ̀ títí tí a ó fi lè pàrokò ìkọ̀wé rẹ.",
+      "signInBlocked": "Ìkọ̀wé tí a kò pàrokò wà lórí ẹ̀rọ yìí. Kọ́kọ́ ṣètò gbólóhùn ìwọlé rẹ, kí a lè pàrokò rẹ̀ kí ó tó mújúpọ̀.",
+      "signInFailed": "Ìwọlé kò yọrí sí rere. Tún gbìyànjú.",
+      "ack": {
+        "title": "Kí o tó wọlé",
+        "description": "Ìmújúpọ̀ àwọsánmà níbí wà láti fi hàn bí ìmújúpọ̀ ṣe ń ṣiṣẹ́ nìkan.",
+        "noServer": "Áàpù yìí kò ní sáfà tirẹ̀ — áàpù abẹ́lé ni, ó ń ṣiṣẹ́ lórí ẹ̀rọ rẹ, ibẹ̀ sì ni ìkọ̀wé rẹ wà. A pèsè ìmújúpọ̀ nípasẹ̀ Dexie Cloud fún ọ láti dán wò.",
+        "evaluation": "Ìwọlé máa ń ṣẹ̀dá àkáǹtì ìdánwò fúnra rẹ̀, tí o kò bá tíì ní ọ̀kan. Ọjọ́ 3 nìkan ni àkáǹtì ìdánwò ń lò — lẹ́yìn náà, àkáǹtì àti dátà tí a mújúpọ̀ lè sọnù.",
+        "confirmLabel": "Mo mọ̀ pé àkáǹtì ìdánwò onígbà díẹ̀ ni èyí, àti pé dátà tí a mújúpọ̀ lè sọnù lẹ́yìn ọjọ́ 3",
+        "backupLabel": "Mo ti tan ìmújúpọ̀ ẹ̀rọ abẹ́lé àti/tàbí ẹ̀dà ìpamọ́ (kì í ṣe dandan)",
+        "continue": "Tẹ̀síwájú",
+        "cancel": "Fagilé"
+      },
+      "keyless": {
+        "checkingTitle": "A ń mú àkáǹtì rẹ wá…",
+        "checkingBody": "A ń wò bóyá àkáǹtì rẹ ti ní kọ́kọ́rọ́ ìpàrokò. Èyí kì í pẹ́.",
+        "fetchFailedTitle": "A kò lè mú àkáǹtì rẹ wá",
+        "fetchFailedBody": "A kò lè dé ọ̀dọ̀ iṣẹ́ ìmújúpọ̀ láti ṣàyẹ̀wò àkáǹtì rẹ. Ìkọ̀wé rẹ lórí ẹ̀rọ yìí wà láìléwu.",
+        "fetchRetry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+        "offlineTitle": "O kò sí lórí ìlà",
+        "offlineBody": "A óò parí mímú àkáǹtì rẹ wá ní kété tí o bá padà sórí ìlà.",
+        "lockedTitle": "A ti ti ìkọ̀wé rẹ lórí ẹ̀rọ yìí",
+        "lockedBody": "Àkáǹtì yìí ti ní kọ́kọ́rọ́ ìpàrokò. Tẹ gbólóhùn ìwọlé tí o ṣẹ̀dá lórí ẹ̀rọ mìíràn láti ṣí i níbí.",
+        "lockedAction": "Ṣí i báyìí",
+        "noKeyTitle": "Àkáǹtì yìí kò tíì ní kọ́kọ́rọ́ ìpàrokò",
+        "noKeyBody": "Ṣètò gbólóhùn ìwọlé láti pàrokò ìkọ̀wé rẹ kí ó tó mújúpọ̀. Òun náà ni wàá lò láti ṣí àwọn ẹ̀rọ rẹ mìíràn.",
+        "noKeyAction": "Ṣètò ìpàrokò"
+      },
+      "forgetDevice": "Gbàgbé ìpàrokò lórí ẹ̀rọ yìí",
+      "forgetDeviceHint": "Èyí yóò yọ kọ́kọ́rọ́ kúrò nínú aṣàwákiri yìí. Kò kan dátà tí a mújúpọ̀ tàbí àwọn ẹ̀rọ rẹ mìíràn.",
+      "setUp": "Ṣètò ìpàrokò",
+      "unlock": "Ṣí i lórí ẹ̀rọ yìí",
+      "email": {
+        "label": "Ímeèlì",
+        "placeholder": "iwo@example.com",
+        "submit": "Tẹ̀síwájú",
+        "cancel": "Fagilé"
+      },
+      "otp": {
+        "label": "Kóòdù ìgbà kan",
+        "submit": "Jẹ́rìí",
+        "cancel": "Fagilé"
+      },
+      "passphrase": {
+        "title": "Ṣẹ̀dá gbólóhùn ìwọlé rẹ",
+        "description": "Gbólóhùn ìwọlé máa ń pàrokò ìkọ̀wé rẹ kí a tó gbé e sókè. Yan ohun gígùn tí wàá rántí — ó kéré tán lẹ́tà 12.",
+        "label": "Gbólóhùn ìwọlé",
+        "confirmLabel": "Jẹ́rìí sí gbólóhùn ìwọlé",
+        "placeholder": "Ó kéré tán lẹ́tà 12",
+        "tooShort": "Lo ó kéré tán lẹ́tà 12.",
+        "mismatch": "Àwọn gbólóhùn ìwọlé kò bára mu.",
+        "strength": "Agbára",
+        "hintWeak": "Kò lágbára",
+        "hintFair": "Ó wà láàárín",
+        "hintStrong": "Ó lágbára",
+        "submit": "Ṣẹ̀dá",
+        "cancel": "Fagilé"
+      },
+      "unlockDialog": {
+        "title": "Ṣí ẹ̀rọ yìí",
+        "description": "Tẹ gbólóhùn ìwọlé rẹ láti tú ìkọ̀wé rẹ lórí ẹ̀rọ yìí.",
+        "label": "Gbólóhùn ìwọlé",
+        "submit": "Ṣí i",
+        "cancel": "Fagilé",
+        "wrong": "Gbólóhùn ìwọlé yẹn kò bára mu. Tún gbìyànjú, tàbí lo kóòdù ìgbàpadà rẹ.",
+        "useRecovery": "Lo kóòdù ìgbàpadà dípò rẹ̀",
+        "recoveryLabel": "Kóòdù ìgbàpadà",
+        "recoverySubmit": "Gbà á padà",
+        "recoveryWrong": "Kóòdù ìgbàpadà yẹn kò bá àkáǹtì yìí mu.",
+        "noEscrow": "Kò tíì sí kọ́kọ́rọ́ láti ṣí lórí ẹ̀rọ yìí. Kọ́kọ́ wọlé — kọ́kọ́rọ́ tí a pàrokò máa ń dé pẹ̀lú dátà àkáǹtì rẹ.",
+        "failed": "Àṣìṣe kan ṣẹlẹ̀ nígbà tí a ń ṣí i. Tún gbìyànjú."
+      },
+      "recovery": {
+        "title": "Fi kóòdù ìgbàpadà rẹ pamọ́",
+        "description": "Èyí nìkan ni ọ̀nà láti padà sí ìkọ̀wé rẹ tí a pàrokò tí gbogbo ẹ̀rọ bá gbàgbé gbólóhùn ìwọlé. Fi í sí ibi tó ní ààbò — a kò lè tún un fi hàn.",
+        "passphraseNote": "Rírántí gbólóhùn ìwọlé lórí ẹ̀rọ yìí rọrùn, ó sì ń dáàbò bo ẹ̀dà tó wà lórí àwọn sáfà wa — ṣùgbọ́n kò ní ṣèrànwọ́ tí ẹ̀rọ náà bá sọnù tàbí tí wọ́n jí i.",
+        "codeNote": "Kóòdù ìgbàpadà nìkan ni ọ̀nà tí gbogbo ẹ̀rọ bá gbàgbé gbólóhùn ìwọlé. Tí o bá pàdánù gbólóhùn ìwọlé àti kóòdù yìí, a kò lè gba ìkọ̀wé rẹ padà.",
+        "confirmStored": "Mo ti fi kóòdù ìgbàpadà mi sí ibi tó ní ààbò",
+        "done": "Tán"
+      },
+      "status": {
+        "label": "Ìmújúpọ̀",
+        "initial": "Ó ń bẹ̀rẹ̀",
+        "notInSync": "Ó ń dúró láti mújúpọ̀",
+        "pushing": "Ó ń gbé àwọn àyípadà sókè",
+        "pulling": "Ó ń gba àwọn àyípadà sílẹ̀",
+        "inSync": "Ó ti bá ìgbà mu",
+        "offline": "Kò sí lórí ìlà",
+        "error": "Ìṣòro ìmújúpọ̀"
+      },
+      "reconcile": {
+        "failedTitle": "Ìmújúpọ̀ kò lè parí",
+        "failedBody": "Àwọn àyípadà kan láti àwọn ẹ̀rọ rẹ mìíràn kò tíì wọlé. Ìkọ̀wé rẹ wà láìléwu — kò sí ohun tó sọnù.",
+        "retry": "Gbìyànjú lẹ́ẹ̀kan sí i"
+      },
+      "disclosure": {
+        "title": "Ohun tí sáfà lè rí àti èyí tí kò lè rí",
+        "hiddenTitle": "Ohun tí kò rí láé",
+        "visibleTitle": "Ohun tí ó ń rí",
+        "encrypted": "Ìkọ̀wé rẹ. A máa ń pàrokò àkóónú ìwé àti àkọsílẹ̀, àkọlé, àlàyé àti kúlẹ̀kúlẹ̀ ìtọ́ka lórí ẹ̀rọ yìí kí a tó gbé wọn sókè, nítorí náà ọ̀rọ̀ tí a pàrokò nìkan ni sáfà ń tọ́jú.",
+        "ids": "Àwọn àmì ìdánimọ̀ àkọsílẹ̀ àti bí wọ́n ṣe so mọ́ ara wọn",
+        "timestamps": "Ìgbà tí a ṣẹ̀dá àti tí a yí àwọn àkọsílẹ̀ padà",
+        "kinds": "Irú àwọn àkọsílẹ̀, pẹ̀lú kọ́kọ́rọ́ àti ọdún ìtọ́ka",
+        "email": "Àdírẹ́sì ímeèlì tí o fi ń wọlé",
+        "network": "Àkókò ìmújúpọ̀ àti àdírẹ́sì IP rẹ"
+      },
+      "conflict": {
+        "bannerTitle": "A ti ti àwọn àkọsílẹ̀ wọ̀nyí lórí ẹ̀rọ mìíràn",
+        "bannerBody": "Tẹ gbólóhùn ìwọlé tí o ṣẹ̀dá níbẹ̀ láti ṣí wọn.",
+        "bannerAction": "Ṣí i báyìí",
+        "unlockTitle": "Ṣí àwọn àkọsílẹ̀ rẹ",
+        "unlockDescription": "Tẹ gbólóhùn ìwọlé tí o ṣẹ̀dá lórí ẹ̀rọ rẹ kejì. Òun ni wàá máa lò láti ìsinsìnyí lọ.",
+        "unlockLabel": "Gbólóhùn ìwọlé",
+        "unlockSubmit": "Ṣí i",
+        "unlockWrong": "Gbólóhùn ìwọlé yẹn kò bára mu. Tún gbìyànjú.",
+        "noPassphrase": "N kò ní gbólóhùn ìwọlé yẹn",
+        "eraseTitle": "Ṣé kí a pa ẹ̀dà àkáǹtì rẹ́?",
+        "eraseBody": "Nígbà tí ẹ̀rọ yìí bá mújúpọ̀, Writer yóò pa àwọn àkọsílẹ̀ àti àsomọ́ tí a pàrokò nínú àkáǹtì rẹ́. Ìkọ̀wé tí o lè ṣí lórí ẹ̀rọ yìí yóò wà síbẹ̀.",
+        "eraseWarningTitle": "A kò lè dá èyí padà",
+        "eraseWarningBody": "O kò lè gba ẹ̀dà tí a pa rẹ́ padà láti inú àkáǹtì rẹ. Àwọn ẹ̀rọ mìíràn ṣì lè ní ẹ̀dà abẹ́lé àti ẹ̀dà ìpamọ́.",
+        "eraseFailed": "Writer kò lè pa ẹ̀dà àkáǹtì rẹ́. Rí i dájú pé inú àkáǹtì tó tọ́ ni o wọlé sí kí o sì tún gbìyànjú, tàbí padà sẹ́yìn láti ṣí àwọn àkọsílẹ̀ rẹ.",
+        "eraseWord": "PAARE",
+        "eraseConfirmLabel": "Tẹ {{word}} láti jẹ́rìí",
+        "eraseConfirm": "Pa ẹ̀dà àkáǹtì rẹ́",
+        "eraseBack": "Padà"
+      },
+      "deviceLimit": {
+        "title": "Àkáǹtì yìí ti ní ẹ̀rọ mẹ́rin",
+        "body": "Ìmújúpọ̀ àwọsánmà wà ní beta, ẹ̀rọ mẹ́rin ni ó ń ṣiṣẹ́ fún báyìí. Tú àyè ẹ̀rọ tí o kò lò mọ́ sílẹ̀, tàbí jáde lórí ọ̀kan, lẹ́yìn náà tún gbìyànjú níbí.",
+        "betaNotice": "Ìmújúpọ̀ àwọsánmà wà ní beta: ẹ̀rọ mẹ́rin fún àkáǹtì kan báyìí, púpọ̀ sí i nígbà tó bá yá. Tọ́jú ẹ̀dà ìpamọ́ abẹ́lé ti ìkọ̀wé pàtàkì lórí ó kéré tán ẹ̀rọ kan."
+      },
+      "devices": {
+        "title": "Àwọn ẹ̀rọ rẹ",
+        "count": "Ẹ̀rọ {{used}} nínú {{limit}} ni a ń lò",
+        "thisDevice": "Ẹ̀rọ yìí",
+        "deviceLabel": "Ẹ̀rọ {{number}}",
+        "thisDeviceBadge": "Ẹ̀rọ yìí",
+        "inactiveBadge": "Kò ṣiṣẹ́",
+        "joined": "Ó darapọ̀ ní {{date}}",
+        "lastSeen": "A rí i kẹ́yìn {{when}}",
+        "empty": "Kò tíì sí ẹ̀rọ kankan. Èyí yóò wọ inú àtòkọ nígbà tí a bá ti pàrokò ìkọ̀wé rẹ.",
+        "signOut": "Jáde",
+        "signOutAria": "Jáde lórí ẹ̀rọ yìí",
+        "revoke": "Tú àyè sílẹ̀",
+        "revokeAria": "Tú àyè {{name}} sílẹ̀",
+        "revokeTitle": "Ṣé kí a tú àyè ẹ̀rọ yìí sílẹ̀?",
+        "revokeBody": "Àyè náà yóò ṣí sílẹ̀ lójú ẹsẹ̀, nítorí náà ẹ̀rọ mìíràn lè gbà á. A óò ní kí ẹ̀rọ náà jáde, ṣùgbọ́n yóò máa mújúpọ̀ títí di ìgbà náà.",
+        "revokeConfirm": "Tú àyè sílẹ̀",
+        "revokeCancel": "Fagilé"
+      },
+      "revoked": {
+        "title": "A ti tú àyè ẹ̀rọ yìí sílẹ̀ nínú àkáǹtì rẹ",
+        "body": "Kò ní àyè mọ́. Jáde láti parí — ìkọ̀wé rẹ yóò wà lórí ẹ̀rọ yìí."
+      },
+      "backupNudge": {
+        "title": "Orí ẹ̀rọ yìí nìkan ni àwọn àkọsílẹ̀ wọ̀nyí wà",
+        "body": "Wọlé láti ṣe ẹ̀dà ìpamọ́ wọn. Títí di ìgbà náà, tí o bá nu aṣàwákiri, wọn yóò sọnù."
+      },
+      "tabTitle": "Ìmújúpọ̀ àwọsánmà",
+      "tabSubtitle": "Wọlé láti mú ìkọ̀wé rẹ júpọ̀ láàárín àwọn ẹ̀rọ nípasẹ̀ àwọsánmà, a pàrokò rẹ̀ kí sáfà má baà lè kà á."
     }
   },
   "notFound": {
@@ -605,19 +917,30 @@
     "headingAccent": "ni o ń bẹ̀rẹ̀?",
     "chooseLegend": "Yan àpẹẹrẹ",
     "stage": {
-      "pre-alpha": "ìdánwò",
-      "alpha": "ìbẹ̀rẹ̀",
-      "beta": "beta"
+      "pre-alpha": "Ìdánwò",
+      "alpha": "Ìbẹ̀rẹ̀",
+      "beta": "Beta"
     },
     "nameLabel": "Orúkọ",
     "tagLabel": "Àmì",
-    "syncLabel": "ìmújúpọ̀ ìgbàgbò —",
-    "syncValue": "pa dà, agbègbè",
+    "syncLabel": "Ìmújúpọ̀ ìgbàgbò —",
+    "syncValue": "Pa dà, agbègbè",
     "syncTooltip": "Ìmújúpọ̀ ìgbàgbò kò sí — ètò yìí jẹ́ agbègbè nìkan fún ìsinsinyìí.",
-    "creating": "ń ṣẹ̀dá…",
-    "submitLabel": "wọ́ {{name}}",
-    "newSpace": "àyè tuntun",
-    "back": "padà"
+    "creating": "Ń ṣẹ̀dá…",
+    "submitLabel": "Wọ́ {{name}}",
+    "newSpace": "Àyè tuntun",
+    "back": "Padà",
+    "lock": {
+      "mismatchTitle": "Kọ́kọ́rọ́ ìpàrokò àkáǹtì rẹ ti yí padà",
+      "mismatchBody": "Ẹ̀rọ yìí ní kọ́kọ́rọ́ mìíràn, nítorí náà a ti dá ṣíṣẹ̀dá àyè dúró. Yanjú ìjà kọ́kọ́rọ́ náà nínú ètò àkáǹtì.",
+      "keylessTitle": "A ti ti ìkọ̀wé rẹ lórí ẹ̀rọ yìí",
+      "keylessBody": "O wọlé láìní kọ́kọ́rọ́ ìpàrokò, nítorí náà a ti dá ṣíṣẹ̀dá àyè dúró. Ṣí tàbí ṣètò ìpàrokò nínú ètò àkáǹtì.",
+      "lockedTitle": "A ti ti ìkọ̀wé rẹ",
+      "lockedBody": "A kò lè ṣẹ̀dá àyè náà nítorí pé a ti ti ìpàrokò lórí ẹ̀rọ yìí. Yanjú rẹ̀ nínú ètò àkáǹtì, lẹ́yìn náà tún gbìyànjú.",
+      "failedTitle": "Àṣìṣe kan ṣẹlẹ̀",
+      "failedBody": "A kò lè ṣẹ̀dá àyè náà. Tún gbìyànjú.",
+      "action": "Ṣí ètò ìmújúpọ̀ àwọsánmà"
+    }
   },
   "dump": {
     "headerCount": "Brain space · {{count}} tí a kò ṣètò",
@@ -626,23 +949,57 @@
     "mobileNote": "Ìgbàrọ nílò eku tàbí trackpad.",
     "openInWrite": "Ṣí nínú Write →"
   },
+  "notebook": {
+    "choosePhotos": "Yan àwọn fọ́tò",
+    "takePhoto": "Ya fọ́tò",
+    "emptyTitle": "Kò tíì sí ojú ìwé",
+    "emptyBody": "Fi fọ́tò kan kún un tàbí yan àwọn àwòrán púpọ̀ láti bẹ̀rẹ̀ ìwé àkọsílẹ̀ yìí.",
+    "processing": "A ń pèsè àwọn ojú ìwé àkọsílẹ̀…",
+    "importError": "A kò lè fi fọ́tò tí o yàn kún un",
+    "remainingPhotos_zero": "Ìwé àkọsílẹ̀ yìí ti kún. Pa ojú ìwé kan rẹ́ tàbí yan ìwé àkọsílẹ̀ mìíràn.",
+    "remainingPhotos_one": "O lè fi fọ́tò 1 sí i kún ìwé àkọsílẹ̀ yìí. Yan fọ́tò kan ṣoṣo láti tún gbìyànjú.",
+    "remainingPhotos_other": "O lè fi fọ́tò tó tó {{count}} sí i kún ìwé àkọsílẹ̀ yìí. Dín iye fọ́tò kù láti tún gbìyànjú.",
+    "pageUnavailable": "Àwòrán ojú ìwé àkọsílẹ̀ yìí kò sí.",
+    "loading": "A ń gbé ìwé àkọsílẹ̀ wá…",
+    "pageRail": "Àwọn ojú ìwé àkọsílẹ̀",
+    "pageLabel": "Ojú ìwé {{page}}",
+    "pagePosition": "Ojú ìwé {{current}} nínú {{total}}",
+    "previousPage": "Ojú-ìwé tó ṣáájú",
+    "nextPage": "Ojú-ìwé tó tẹ̀le",
+    "pageActions": "Àwọn ìṣe ojú ìwé",
+    "rotateClockwise": "Yí i sí ọ̀tún",
+    "moveEarlier": "Sún un síwájú",
+    "moveLater": "Sún un sẹ́yìn",
+    "deletePage": "Pa ojú ìwé rẹ́",
+    "deletePageTitle": "Ṣé kí a pa ojú ìwé rẹ́?",
+    "deletePageDescription": "A óò pa ojú ìwé yìí àti àwọn àwòrán rẹ̀ tí a fi pamọ́ rẹ́ títí láé.",
+    "cancel": "Fagilé",
+    "originalView": "Ti ìpilẹ̀ṣẹ̀",
+    "vectorView": "Vector",
+    "vectorPage": "Ojú ìwé {{page}} ní vector",
+    "vectorInvalid": "A kò lè jẹ́rìí sí ojú ìwé vector tí a fi pamọ́. Àwòrán ìpilẹ̀ṣẹ̀ ṣì wà.",
+    "pageActionError": "A kò lè ṣe àtúnṣe ojú ìwé àkọsílẹ̀ yìí"
+  },
   "brainSpace": {
     "canvas": {
-      "emptyTitle": "bẹ̀rẹ̀ ìsọnù",
-      "emptyHint": "yan irú káàdì ní ìsàlẹ̀",
-      "pendingHint": "shift-tẹ àkọsílẹ̀ mìíràn láti sopọ̀ · esc láti fagilé"
+      "pdfFailed": "A kò lè fi PDF yìí kún BrainSpace. Rí i dájú pé fáìlì náà wà nínú ilé ìkàwé àyè yìí kí o sì tún gbìyànjú.",
+      "emptyTitle": "Bẹ̀rẹ̀ ìsọnù",
+      "emptyHint": "Yan irú káàdì ní ìsàlẹ̀",
+      "pendingHint": "Shift-tẹ àkọsílẹ̀ mìíràn láti sopọ̀ · esc láti fagilé"
     },
     "note": {
       "deleteNote": "Pa àkọsílẹ̀",
       "addPicture": "Fikún àwòrán",
-      "addPictureCta": "fikún àwòrán",
+      "addPictureCta": "Fikún àwòrán",
       "openLinkedDoc": "Ṣí ìwé tó sopọ̀",
+      "openLinkedPdf": "Ṣí PDF tí a so mọ́ ọn",
+      "pdfUnavailable": "PDF kò sí",
       "fetchedContent": "Àkóónú tí a gba",
       "openDetailsLabel": "Ṣí àwọn àlàyé",
       "openDetailsTitle": "Ṣí fèrèsé àwọn àlàyé",
-      "titlePlaceholder": "àkọlé",
-      "addTitleCta": "àkọlé",
-      "bodyEmpty": "(tẹ láti kọ̀wé)",
+      "titlePlaceholder": "Àkọlé",
+      "addTitleCta": "Àkọlé",
+      "bodyEmpty": "(Tẹ láti kọ̀wé)",
       "viewImage": "Wo {{name}}",
       "removeImage": "Yọ {{name}}",
       "resize": "Yí ìwọ̀n àkọsílẹ̀ padà",
@@ -666,7 +1023,7 @@
       "bodyPlaceholder": "Kọ ohun kan…",
       "picturesLabel": "Àwọn àwòrán",
       "addPicture": "Fikún àwòrán",
-      "pictureLimitHint": "ìdiwọ̀n {{count}} ti dé — yọ ọ̀kan láti fikún mìíràn.",
+      "pictureLimitHint": "Ìdiwọ̀n {{count}} ti dé — yọ ọ̀kan láti fikún mìíràn.",
       "linkedDocLabel": "Ìwé tó sopọ̀",
       "noLinkedDoc": "— Kò sí ìwé tó sopọ̀ —",
       "untitledDoc": "Aláìní àkọlé",
@@ -674,10 +1031,25 @@
       "incomingConnection": "Ìsopọ̀ tó ń wọlé",
       "outgoingConnection": "Ìsopọ̀ tó ń jáde",
       "connectionsHeading": "Àwọn ìsopọ̀ ({{count}})",
-      "connectionsEmpty": "shift-tẹ àkọsílẹ̀ mìíràn lórí ìgbàrọ láti sopọ̀.",
+      "connectionsEmpty": "Shift-tẹ àkọsílẹ̀ mìíràn lórí ìgbàrọ láti sopọ̀.",
       "untitledNote": "(aláìní àkọlé)",
       "removeConnection": "Yọ ìsopọ̀",
       "deleteNote": "Pa àkọsílẹ̀"
+    },
+    "kinds": {
+      "note": "Èrò",
+      "char": "Ènìyàn",
+      "place": "Ibi",
+      "lore": "Ìtàn àtẹ̀yìnwá",
+      "question": "Ìbéèrè",
+      "source": "Orísun",
+      "claim": "Ìsọ",
+      "figure": "Àwòrán àlàyé",
+      "todo": "Láti ṣe",
+      "loose-end": "Ohun tí kò tíì parí",
+      "blank": "Òfìfo",
+      "image": "Àwòrán",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -711,10 +1083,10 @@
     "title": "Àwọn ìtọ́ka",
     "breadcrumb": "Àwọn orísun / ",
     "entries": "{{count}} àwọn ìwò",
-    "searchPlaceholder": "àwọn òǹkọ̀wé, àmì, ọdún…",
-    "upload": "↑ gbe .bib / .ris sókè",
-    "add": "fikún",
-    "cancel": "fagilé",
+    "searchPlaceholder": "Àwọn òǹkọ̀wé, àmì, ọdún…",
+    "upload": "↑ Gbe .bib / .ris sókè",
+    "add": "Fikún",
+    "cancel": "Fagilé",
     "columns": {
       "tag": "Àmì",
       "authors": "Àwọn Òǹk̀ọẁé",
@@ -728,13 +1100,13 @@
     "summary": "{{filtered}} tí a ṣí · {{shown}} lórí ìwé yìí",
     "prevPage": "Ojú-ìwé tó ṣáájú",
     "nextPage": "Ojú-ìwé tó tẹ̀le",
-    "empty": "kò sí ìtọ́ka síbẹ̀",
-    "noMatch": "kò sí ìlà tó bá ìwádìí rẹ mu.",
-    "importHint": "gbèrú .bib tàbí fikún ọ̀kan pẹ̀lú ọwọ́.",
+    "empty": "Kò sí ìtọ́ka síbẹ̀",
+    "noMatch": "Kò sí ìlà tó bá ìwádìí rẹ mu.",
+    "importHint": "Gbèrú .bib tàbí fikún ọ̀kan pẹ̀lú ọwọ́.",
     "pasteHeader": "Lẹ BibTeX tàbí àkọlé",
-    "addCitation": "fikún ìtọ́ka",
-    "manualCancel": "fagilé",
-    "adding": "ń fikún…",
+    "addCitation": "Fikún ìtọ́ka",
+    "manualCancel": "Fagilé",
+    "adding": "Ń fikún…",
     "parsing": "Ń ṣe ìwádìí {{name}}…",
     "imported": "Gbèrú ìtọ́ka {{added}}{{addedPlural}}{{skippedSuffix}}.",
     "skippedSuffix": ", fo {{skipped}} ẹ̀dà{{skippedPlural}}",
@@ -745,11 +1117,11 @@
     "unknownAuthor": "(aláìmọ̀)",
     "unknownError": "àṣìṣe aláìmọ̀",
     "edit": {
-      "save": "tọ́jú",
-      "saving": "ń tọ́jú…",
-      "cancel": "fagilé",
-      "delete": "pa",
-      "edit": "ṣàtúnṣe",
+      "save": "Tọ́jú",
+      "saving": "Ń tọ́jú…",
+      "cancel": "Fagilé",
+      "delete": "Pa",
+      "edit": "Ṣàtúnṣe",
       "tagLabel": "Àmì",
       "authorsLabel": "Àwọn òǹkọ̀wé",
       "titleLabel": "Àkọlé",
@@ -764,12 +1136,12 @@
     },
     "bulk": {
       "selectedSummary": "{{count}} tí a yàn",
-      "deleteSelected": "pa",
-      "setTypePrompt": "ṣèdíwọ̀n irúfẹ́",
+      "deleteSelected": "Pa",
+      "setTypePrompt": "Ṣèdíwọ̀n irúfẹ́",
       "setTypeAria": "Ṣèdíwọ̀n irúfẹ́ fún àwọn ìtọ́ka tí a yàn",
-      "chooseOption": "yàn…",
+      "chooseOption": "Yàn…",
       "ariaLabel": "Àwọn ìṣe ọ̀pọ̀lọpọ̀",
-      "clearSelection": "pa yíyan dà",
+      "clearSelection": "Pa yíyan dà",
       "deleted": "À ti pa àwọn ìtọ́ka {{count}}.",
       "typeApplied": "Ṣèdíwọ̀n irúfẹ́ sí {{type}} lórí àwọn ìtọ́ka {{count}}.",
       "confirmDelete": "Pa àwọn ìtọ́ka {{count}}? Kò lè padà."
@@ -780,7 +1152,7 @@
       "selectCitationAria": "Yan ìtọ́ka {{key}}",
       "collapseCitationAria": "Dín ìtọ́ka {{key}} kù",
       "usedCount": "ló {{count}}×",
-      "unused": "a kò tíì lò",
+      "unused": "A kò tíì lò",
       "copyTag": "Dàkọ àmì",
       "copyTagAria": "Dàkọ àmì {{value}}",
       "copiedTitle": "À ti dàkọ",
@@ -788,6 +1160,157 @@
     },
     "manualAdd": {
       "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Ilé ìkàwé",
+    "heading": "Ilé ìkàwé",
+    "emptyCaption": "Gbé PDF sókè láti kà á kí o sì tẹnu mọ́ ọn lẹ́gbẹ̀ẹ́ ìkọ̀wé rẹ.",
+    "upload": {
+      "action": "Fi PDF kún un",
+      "busy": "A ń fi PDF kún un…",
+      "reason": {
+        "failed": "A kò lè gbé {{name}} sókè.",
+        "mime": "{{name}} kì í ṣe PDF.",
+        "size": "{{name}} ju ààlà 50 MB lọ.",
+        "not-pdf": "{{name}} kì í ṣe PDF tó tọ́.",
+        "corrupt": "A kò lè ka {{name}} — ó lè ti bàjẹ́."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "Ojú ìwé {{count}}",
+      "pages_other": "Ojú ìwé {{count}}",
+      "openAria": "Ṣí {{name}}",
+      "deleteAria": "Pa {{name}} rẹ́",
+      "deleteTitle": "Ṣé kí a pa PDF yìí rẹ́?",
+      "deleteDescription": "A óò pa àwọn ìtẹnumọ́ rẹ̀ rẹ́. Àwọn àkọsílẹ̀ yóò pa ọ̀rọ̀ wọn mọ́ ṣùgbọ́n wọn yóò pàdánù orísun wọn.",
+      "deleteConfirm": "Pa",
+      "deleteCancel": "Fagilé"
+    },
+    "row": {
+      "highlights_one": "Ìtẹnumọ́ {{count}}",
+      "highlights_other": "Ìtẹnumọ́ {{count}}",
+      "noHighlights": "—",
+      "menuAria": "Àwọn ìṣe fún {{name}}",
+      "menuOpen": "Ṣí",
+      "menuDelete": "Pa á rẹ́…"
+    },
+    "list": {
+      "counts": "PDF {{pdfs}} · àlàyé {{annotations}}",
+      "searchPlaceholder": "Wá àkọlé, òǹkọ̀wé, àmì…",
+      "searchLabel": "Wá nínú ilé ìkàwé",
+      "filtersLabel": "Ṣe àṣàyàn ilé ìkàwé",
+      "filterAll": "Gbogbo rẹ̀",
+      "filterUnread": "A kò tíì kà",
+      "filterAnnotated": "Tó ní àlàyé",
+      "filterCited": "Tí a tọ́ka sí",
+      "citedUnavailable": "Ó nílò ìsopọ̀ ìtọ́ka — kò tíì sí.",
+      "sortValue": "Tò ó: {{value}}",
+      "sortRecent": "Àìpẹ́",
+      "sortName": "Orúkọ",
+      "sortPages": "Ojú ìwé",
+      "groupToday": "A fi kún un lónìí",
+      "groupThisWeek": "Ìbẹ̀rẹ̀ ọ̀sẹ̀ yìí",
+      "empty": "Kò sí PDF tó bá a mu.",
+      "footerShowing": "A ń fi {{shown}} hàn nínú {{total}} · Ju fáìlì síbikíbi lórí ojú ìwé yìí",
+      "footerBrainSpace": "Fífi kún <strong>brain space</strong> kì í ṣe dandan — láti inú òǹkàwé, tàbí fa ìlà kan sórí pátákó",
+      "dropHint": "Ju PDF síbí láti fi kún un"
+    },
+    "viewer": {
+      "prevPage": "Ojú-ìwé tó ṣáájú",
+      "nextPage": "Ojú-ìwé tó tẹ̀le",
+      "pageReadout": "Ojú ìwé {{page}} / {{total}}",
+      "pageLabel": "Ojú ìwé {{page}} nínú {{total}}",
+      "loading": "A ń fi ojú ìwé hàn…",
+      "errorTitle": "A kò lè fi PDF yìí hàn.",
+      "errorBody": "Fáìlì náà lè ti bàjẹ́, tàbí òǹkàwé kò lè bẹ̀rẹ̀.",
+      "retry": "Gbìyànjú lẹ́ẹ̀kan sí i"
+    }
+  },
+  "mediaViewer": {
+    "back": "Padà sí ilé ìkàwé",
+    "missingTitle": "A kò rí PDF",
+    "missingCaption": "PDF yìí kò sí nínú ilé ìkàwé mọ́."
+  },
+  "mediaPicker": {
+    "title": "Yan PDF",
+    "description": "So PDF kan mọ́ ọn láti ilé ìkàwé rẹ, tàbí gbé tuntun sókè.",
+    "empty": "Kò tíì sí PDF — gbé ọ̀kan sókè láti so ó mọ́ ọn.",
+    "choose": "Yan"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Yẹ́lò",
+      "pink": "Pínńkì",
+      "blue": "Búlúù",
+      "green": "Àwọ̀ ewé",
+      "ash": "Lafẹ́ńdà"
+    },
+    "markAria": "Ìtẹnumọ́, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Ṣàlàyé ohun tí o yàn",
+    "underline": "Ìlà ní ìsàlẹ̀",
+    "strikethrough": "Ìlà ìparẹ́",
+    "note": "Àkíyèsí",
+    "cite": "Yọ àyọkà",
+    "noteEyebrow": "Oj. {{page}} · Ìtẹnumọ́ + àkíyèsí",
+    "noteCancelHint": "Esc láti fagi lé e",
+    "noteSaveHint": "↵ Fi pamọ́",
+    "noteSaving": "Ń tọ́jú…",
+    "noteSaveFailed": "A kò lè fi àkíyèsí náà pamọ́. Tẹ Enter láti tún gbìyànjú.",
+    "notePlaceholder": "Kọ àkíyèsí kan…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Fi àkíyèsí kún un…",
+    "editNote": "Ṣàtúnṣe àkíyèsí…",
+    "remove": "Yọ {{kind}} kúrò",
+    "kinds": {
+      "highlight": "ìtẹnumọ́",
+      "underline": "ìlà abẹ́",
+      "strikethrough": "ìlà ìparẹ́"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Àwọn ìtẹnumọ́ àti àkíyèsí",
+    "pageLabel": "Oj. {{page}}",
+    "emptyCaption": "Yan ọ̀rọ̀ nínú PDF láti tẹnu mọ́ ọn.",
+    "timestampWithNote": "{{time}} · àkíyèsí"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Àwọn àwòrán kékeré ojú ìwé",
+    "railToggle": "Àwọn pánẹ́ẹ̀lì òǹkàwé",
+    "info": "Ìwífún ìwé",
+    "overflow": "Síwájú",
+    "focus": {
+      "enter": "Ipo ìfọkànsí",
+      "exit": "Jáde nínú ipo ìfọkànsí"
+    },
+    "tick": "Ìtẹnumọ́ ní ojú ìwé {{page}}",
+    "crumbSuffix": " · ojú ìwé {{page}} nínú {{total}}",
+    "thumbs": {
+      "region": "Àwọn àwòrán kékeré ojú ìwé",
+      "page": "Ojú ìwé {{page}}"
+    },
+    "rows": {
+      "name": "Orúkọ",
+      "pages": "Ojú ìwé",
+      "size": "Ìwọ̀n",
+      "added": "Ọjọ́ tí a fi kún un",
+      "highlights": "Àwọn ìtẹnumọ́"
+    },
+    "menu": {
+      "zoomIn": "Mú un tóbi",
+      "zoomOut": "Mú un kéré",
+      "resetZoom": "Dá ìwọ̀n padà",
+      "addToBrainSpace": "Fi kún BrainSpace",
+      "openLibrary": "Ṣí ilé ìkàwé"
+    },
+    "zoom": {
+      "zoomIn": "Mú un tóbi",
+      "zoomOut": "Mú un kéré",
+      "reset": "Dá ìwọ̀n padà, {{pct}}% ni báyìí"
     }
   }
 }

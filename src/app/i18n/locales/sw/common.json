@@ -6,9 +6,20 @@
   "about": "Kuhusu",
   "settings": "Mipangilio",
   "help": "Msaada",
-  "back": "rudi",
+  "back": "Rudi",
   "comingSoon": {
     "tooltip": "Inakuja hivi karibuni",
     "defaultHint": "Bado haipatikani — inakuja hivi karibuni."
+  },
+  "controls": {
+    "close": "Funga",
+    "dismiss": "Ondoa",
+    "clearSearch": "Futa utafutaji",
+    "skipToContent": "Ruka hadi kwenye maudhui",
+    "imagePreview": "Hakikisho la picha kwa ukubwa kamili.",
+    "closeImage": "Funga picha",
+    "previousImage": "Picha iliyotangulia",
+    "nextImage": "Picha inayofuata",
+    "settingsSections": "Sehemu za mipangilio"
   }
 }

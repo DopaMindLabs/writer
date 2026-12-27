@@ -1,4 +1,13 @@
 {
+  "editor": {
+    "crdtErrorTitle": "Dokumentet kunne ikke åbnes",
+    "crdtErrorBody": "Noget gik galt, da dokumentet skulle gøres klar til redigering. Dit gemte arbejde er i sikkerhed.",
+    "crdtErrorRetry": "Prøv igen",
+    "bodyLabel": "Dokumentets tekst",
+    "emptyTitle": "Tomt rum",
+    "emptyBody": "Vælg et dokument i sidepanelet for at begynde at skrive.",
+    "placeholder": "Begynd at skrive…"
+  },
   "home": {
     "subtitle": "Frit skrivende multiversum",
     "titleMain": "LIpsum",
@@ -7,17 +16,22 @@
     "tagline": "Et roligt rum til langformat skrivning — fiktion, forskning, essays, dagbøger.",
     "continueWriting": "Fortsæt med at skrive",
     "startNewSpace": "Start et nyt rum",
-    "syncOffChip": "synkronisering/sikkerhedskopier ikke aktiveret · data kan gå tabt",
-    "syncOnChip": "mappesynkronisering slået til",
+    "deviceSync": "Enhedssynk",
+    "releaseTitle": "Næste version: {{date}}",
+    "releaseBody": "Sørg for, at en lokal synkmappe eller sikkerhedskopi er sat op inden næste version — data, der kun ligger i denne browser, kan gå tabt.",
+    "releaseCountdown_one": "{{count}} dag tilbage",
+    "releaseCountdown_other": "{{count}} dage tilbage",
+    "syncOffChip": "Synkronisering/sikkerhedskopier ikke aktiveret · data kan gå tabt",
+    "syncOnChip": "Mappesynkronisering slået til",
     "syncOnTitle": "Mappesynkronisering aktiveret",
     "syncOnBody": "Dit arbejde synkroniseres til mappen “{{folder}}” på denne enhed.",
     "warningTitle": "Forhåndsudgivelsesversion",
-    "warningBody": "Ingen datasynkronisering. Alt ligger i din browser, og hvis du rydder browserens cache, mister du dit arbejde. Du kan aktivere synkronisering til en lokal mappe i Universelle indstillinger → Synkronisering.",
+    "warningBody": "Ingen datasynkronisering. Alt ligger i din browser, og hvis du rydder cachen, mister du dit arbejde. Du kan slå synkronisering til en lokal mappe til i Universelle Indstillinger → Lokal synk.",
     "versionLine": "Version {{version}}"
   },
   "about": {
-    "back": "tilbage",
-    "title": "om",
+    "back": "Tilbage",
+    "title": "Om",
     "greeting": "Hej,",
     "paragraph1": "Dette er til den skribent, der hele tiden starter forfra. Den, der åbner et nyt dokument, skriver tre sætninger (eller ingen) og derefter bruger 40 minutter på at justere skrifttypen. Den, hvis bedste idéer dukker op klokken 2 om natten og straks bliver glemt. Den med fjorten faner, seks notesbøger og et udkast, der ikke er rykket sig en tøddel i en måned.",
     "paragraph2Before": "Jeg ved det, for det er mig ",
@@ -27,23 +41,23 @@
     "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
     "statusLabel": "Status",
     "statusValueStrong": "{{version}}",
-    "statusValueRest": " — der er ingen datasynkronisering. Alle data gemmes i IndexedDB i din lokale browser. Hvis du rydder din browsercache, vil dit arbejde gå tabt.",
+    "statusValueRest": " — dit arbejde gemmes i IndexedDB i din lokale browser. Parring synkroniserer det direkte mellem dine enheder, og krypteret cloudsynk er i beta. Hvis du rydder browserdata, mister du alt, der ikke er synkroniseret andre steder.",
     "feedbackBefore": "Jeg bygger stadig på dette og har masser af idéer ",
     "feedbackAfter": ". Jeg vil meget gerne høre, hvad der virker, hvad der ikke gør, og hvad du savner. Feedback er velkommen.",
     "sourceLabel": "Kildekode"
   },
   "settings": {
-    "back": "tilbage",
+    "back": "Tilbage",
     "windowTitle": "lotem · indstillinger",
     "breadcrumb": "Universelle Indstillinger",
     "shellSubtitle": "Universelle Indstillinger",
-    "comingSoonBadge": "kommer snart",
+    "comingSoonBadge": "Kommer snart",
     "helpAria": "Hvad er dette?",
     "groups": {
       "preferences": "Præferencer",
       "writing": "Skrivning",
       "data": "Data",
-      "account": "Konto"
+      "profile": "Konto"
     },
     "tabs": {
       "general": "Generelt",
@@ -58,12 +72,14 @@
       "citations": "Citationsstil",
       "annotation": "Annotationer",
       "backups": "Sikkerhedskopier",
-      "sync": "Synkronisering",
+      "sync": "Mappesynk",
+      "deviceSync": "Enhedssynk",
       "export": "Eksport / import",
       "data": "Dine data",
-      "account": "Konto",
+      "profile": "Profil",
       "about": "Om",
-      "language": "Sprog"
+      "language": "Sprog",
+      "cloudSync": "Cloudsynk"
     },
     "language": {
       "title": "Sprog",
@@ -112,8 +128,8 @@
       "off": "Fra",
       "inherit": "Standard ({{state}})",
       "inheritTooltip": "Nedarvet fra universelle indstillinger",
-      "stateOn": "til",
-      "stateOff": "fra"
+      "stateOn": "Til",
+      "stateOff": "Fra"
     },
     "accessibility": {
       "title": "Tilgængelighed",
@@ -188,11 +204,11 @@
       "themeHint": "Tre kuratorede paletter. De justerer alt — blokfarver, hårlinjer, endda kornet.",
       "themes": {
         "linen": "Linen",
-        "linenSub": "standard",
+        "linenSub": "Standard",
         "studio": "Studio",
-        "studioSub": "neutral",
+        "studioSub": "Neutral",
         "midnight": "Midnight",
-        "midnightSub": "mørk"
+        "midnightSub": "Mørk"
       },
       "accentLabel": "Accent",
       "accentHint": "Bruges til hover, fokus, aktiv redigeringsring.",
@@ -229,8 +245,8 @@
         "quote": "Citat",
         "loose": "Løs tråd"
       },
-      "rename": "omdøb",
-      "tune": "juster"
+      "rename": "Omdøb",
+      "tune": "Juster"
     },
     "citations": {
       "title": "Citationsstil",
@@ -279,11 +295,16 @@
       "importSpaceLabel": "Importér et rum",
       "importSpaceHint": "Hent et rum ind i denne browser fra et Writer-arkiv (.zip) — et snapshotdownload eller en mappesynkroniseringseksport fra en anden enhed.",
       "importChooseFile": "Vælg arkiv…",
-      "importing": "importerer…",
+      "importing": "Importerer…",
       "importFailed": "Import mislykkedes: {{message}}",
       "comingSoonLabel": "Flere formater",
       "comingSoonHint": "Masseeksport og -import fra Markdown-mapper eller Obsidian-vaults.",
-      "comingSoonTooltip": "Planlagt — ikke tilgængeligt endnu."
+      "comingSoonTooltip": "Planlagt — ikke tilgængeligt endnu.",
+      "storageLabel": "Beskyttelse af lager",
+      "storageHint": "Om browseren har sagt ja til at beskytte appens data mod automatisk oprydning. Der spørges automatisk; hvis du installerer appen, er det langt mere sandsynligt, at browseren siger ja.",
+      "storagePersistent": "Beskyttet",
+      "storageBestEffort": "Ingen garanti",
+      "storageUnsupported": "Understøttes ikke i denne browser"
     },
     "data": {
       "title": "Dine data",
@@ -300,11 +321,10 @@
     "about": {
       "title": "Om",
       "subtitle": "Byggeinfo og links.",
-      "comingSoonBody": "Se /about-siden for historien; denne fane vil huse byggeinfo, licens og changelog.",
       "versionLabel": "Version",
       "versionValue": "{{version}}",
-      "buildLabel": "Build",
-      "buildValue": "lokal",
+      "commitLabel": "Commit",
+      "builtLabel": "Bygget",
       "licenseLabel": "Licens",
       "licenseValue": "PolyForm Noncommercial 1.0.0",
       "linksLabel": "Links",
@@ -314,19 +334,9 @@
         "feedback": "Send feedback"
       }
     },
-    "account": {
-      "title": "Konto",
-      "subtitle": "Log ind, synkronisér på tværs af enheder og delte arbejdsrum.",
-      "comingSoonBody": "Skysynkronisering er ikke tilgængeligt i dag — Lotem er kun lokal. Konto, login og delte arbejdsrum kommer, når synkronisering lanceres.",
-      "signedOutLabel": "Log ind",
-      "signedOutHint": "Skysynkronisering er ikke tilgængeligt endnu. Dette er her for at vise designet.",
-      "signInButton": "Log ind med e-mail",
-      "syncLabel": "Synkronisér denne enhed",
-      "syncHint": "Når du logger ind, replikeres dine rum til andre enheder."
-    },
     "typography": {
       "title": "Typografi",
-      "subtitle": "Standarder på tværs af alle verdener. Individuelle verdener kan tilsidesætte.",
+      "subtitle": "Standarder for editorens tekst i alle dokumenter. Enkelte dokumenter kan tilsidesætte dem i dokumentinspektøren.",
       "comingSoonBody": "Vælg prosaskrifttype, UI-skrifttype, standard læsestørrelse, linjehøjde og mål for nye verdener.",
       "proseFontLabel": "Prosaeskrifttype",
       "uiFontLabel": "UI-skrifttype",
@@ -335,7 +345,32 @@
       "lineHeightLabel": "Linjehøjde",
       "measureLabel": "Mål",
       "measureHint": "Maksimal linjebredde.",
-      "measureValue": "64 ch · ~620 px"
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Editorens skrifttype",
+      "editorFontHint": "Skrifttypen til teksten i editoren. Overskrifter og resten af brugerfladen påvirkes ikke.",
+      "editorFontOptions": {
+        "serif": "Serif",
+        "sans": "Sans",
+        "mono": "Fast bredde"
+      },
+      "editorSizeLabel": "Tekststørrelse i editoren",
+      "editorSizeHint": "Størrelsen på teksten i editoren. Påvirker kun editoren.",
+      "editorSizeOptions": {
+        "sm": "Lille",
+        "base": "Standard",
+        "lg": "Stor",
+        "xl": "Ekstra stor"
+      },
+      "previewLabel": "Forhåndsvisning",
+      "previewBody": "Quizdeltagerne spiste jordbær med fløde, mens cirkusklovnen Walther spillede på xylofon.",
+      "perDocLabel": "Editorens typografi",
+      "perDocHint": "Tilsidesæt den universelle standard for dette dokument.",
+      "perDocFontLabel": "Skrifttype",
+      "perDocSizeLabel": "Tekststørrelse",
+      "perDocUseDefault": "Brug standard",
+      "perDocInheritedSuffix": "(standard)",
+      "followA11yLabel": "Følg tekststørrelsen i Tilgængelighed",
+      "followA11yHint": "Når det er slået til, følger teksten i editoren også tekststørrelsen på fanen Tilgængelighed. Slå det fra for at gøre editorens tekststørrelse uafhængig af den."
     },
     "shortcuts": {
       "title": "Genveje",
@@ -382,7 +417,7 @@
       "latestValue": "for 12 min siden · 1.190 ord"
     },
     "sync": {
-      "title": "Synkronisering",
+      "title": "Lokal synk",
       "subtitle": "Send dine rum til en mappe du vælger. Peg den mod en Google Drive-, Dropbox- eller iCloud-mappe for at synkronisere på tværs af enheder.",
       "unsupportedTitle": "Ikke tilgængeligt i denne browser",
       "unsupportedBody": "Mappesynkronisering kræver File System Access API, som er tilgængeligt i Chrome, Edge og andre Chromium-browsere på desktop. Skift til en understøttet browser for at bruge det.",
@@ -410,8 +445,8 @@
       "neverSynced": "Aldrig synkroniseret",
       "justNow": "lige nu",
       "resultsTitle": "Seneste kørsel",
-      "spaceOk": "synkroniseret",
-      "spaceFailed": "mislykkedes",
+      "spaceOk": "Synkroniseret",
+      "spaceFailed": "Mislykkedes",
       "historyTitle": "Nylige synkroniseringer",
       "historyEmpty": "Ingen synkroniseringer endnu.",
       "columns": {
@@ -422,12 +457,12 @@
         "status": "Status"
       },
       "kind": {
-        "auto": "auto",
-        "manual": "manuel"
+        "auto": "Auto",
+        "manual": "Manuel"
       },
       "status": {
-        "ok": "ok",
-        "error": "fejl"
+        "ok": "Ok",
+        "error": "Fejl"
       }
     },
     "space": {
@@ -467,8 +502,8 @@
           "quote": "Citat",
           "loose": "Løs tråd"
         },
-        "rename": "omdøb",
-        "tune": "juster"
+        "rename": "Omdøb",
+        "tune": "Juster"
       },
       "export": {
         "title": "Eksport",
@@ -483,7 +518,7 @@
           "latex": "LaTeX"
         },
         "lastLabel": "Seneste eksport",
-        "lastValue": "aldrig"
+        "lastValue": "Aldrig"
       },
       "general": {
         "title": "Generelt",
@@ -506,7 +541,7 @@
         "linkLabel": "Delbart link",
         "linkHint": "Skrivebeskyttet som standard. Redigeringsprivilegier følger Medlemmer.",
         "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
-        "copy": "kopiér"
+        "copy": "Kopiér"
       },
       "template": {
         "title": "Skabelon",
@@ -526,21 +561,21 @@
         "inviteLabel": "Invitér via e-mail",
         "inviteHint": "Vi sender dem et link til at deltage i dette rum.",
         "invitePlaceholder": "navn@eksempel.dk",
-        "inviteButton": "send invitation",
+        "inviteButton": "Send invitation",
         "membersLabel": "Medlemmer",
         "roles": {
-          "owner": "ejer",
-          "editor": "redaktør",
-          "viewer": "læser"
+          "owner": "Ejer",
+          "editor": "Redaktør",
+          "viewer": "Læser"
         },
-        "you": "dig"
+        "you": "Dig"
       },
       "backups": {
         "title": "Sikkerhedskopier",
-        "subtitle": "Tag et snapshot af dette rum som en .zip, du kan downloade, beholde og gendanne fra.",
+        "subtitle": "Tag et øjebliksbillede af dette rum som .zip, som du kan downloade, beholde og gendanne fra.",
         "retentionHint": "Beholder de {{count}} seneste snapshots — ældre fjernes automatisk.",
-        "snapshotNow": "snapshot nu",
-        "snapshotting": "tager snapshot…",
+        "snapshotNow": "Snapshot nu",
+        "snapshotting": "Tager snapshot…",
         "snapshotFailed": "Snapshot mislykkedes: {{message}}",
         "historyTitle": "Historik",
         "empty": "Ingen snapshots endnu — opret et med “snapshot nu”.",
@@ -551,22 +586,22 @@
           "actions": ""
         },
         "kind": {
-          "manual": "manuel",
-          "auto": "auto",
-          "snapshot": "snapshot"
+          "manual": "Manuel",
+          "auto": "Auto",
+          "snapshot": "Snapshot"
         },
-        "download": "↓ download",
-        "delete": "slet",
+        "download": "↓ Download",
+        "delete": "Slet",
         "deleteConfirm": "Slet dette snapshot? Det kan ikke fortrydes.",
         "deleted": "Snapshot slettet.",
-        "justNow": "lige nu",
-        "restore": "gendan",
+        "justNow": "Lige nu",
+        "restore": "Gendan",
         "restoreUnavailable": "Dette snapshot er fra før genoprettelsessupport — det kan kun downloades.",
         "restoreDialogTitle": "Gendan dette snapshot?",
         "restoreDialogBody": "Det aktuelle indhold i dette rum erstattes med snapshot'et. Et snapshot af den aktuelle tilstand gemmes først, så du kan fortryde denne gendannelse.",
         "restoreConfirm": "Gendan",
         "restoreCancel": "Annullér",
-        "restoring": "gendanner…",
+        "restoring": "Gendanner…",
         "restored": "Snapshot gendannet.",
         "restoreFailed": "Gendannelse mislykkedes: {{message}}",
         "fileRestoreTitle": "Gendanner fra et downloadet .zip?",
@@ -575,7 +610,7 @@
       "sync": {
         "title": "Synkronisering",
         "subtitle": "Send dette rum til den tilsluttede mappe, manuelt eller efter en tidsplan. Synkronisering er adskilt fra sikkerhedskopier.",
-        "folderHint": "Tilslut en mappe i Universelle indstillinger → Synkronisering. Den samme mappe bruges til hvert rum.",
+        "folderHint": "Forbind en mappe i Universelle Indstillinger → Lokal synk. Den samme mappe bruges til alle rum.",
         "intervalHint": "Hvor ofte dette rum synkroniseres automatisk. Vælg Standard for at følge den universelle auto-synkroniseringsindstilling.",
         "syncNow": "Synkronisér dette rum"
       },
@@ -591,6 +626,283 @@
         "cancel": "Annullér",
         "confirm": "Slet rum"
       }
+    },
+    "pairing": {
+      "title": "Par en anden enhed",
+      "subtitle": "Den ene enhed viser en kode, den anden scanner den. Start på den, du vil.",
+      "qrLabel": {
+        "offer": "Parringskode fra denne enhed",
+        "answer": "Svarkode fra denne enhed"
+      },
+      "payloadLabel": "Eller kopiér denne tekst til den anden enhed",
+      "tooLarge": "Parringskoden er for stor til at blive vist. Annuller, og prøv igen.",
+      "symbolPosition": "Symbol {{index}} af {{total}}",
+      "previousSymbol": "Forrige",
+      "nextSymbol": "Næste",
+      "creating": "Gør enhedens kode klar…",
+      "failed": "Enheden kunne ikke lave en parringskode. Luk dette, og prøv igen.",
+      "expired": "Koden er udløbet. Luk dette på begge enheder, og start forfra — en ny kode tager kun et øjeblik.",
+      "keyConfirmationFailed": "Parringen stoppede, fordi enhederne ikke kunne bekræfte den samme krypteringsnøgle. Hver enhed har beholdt sine tekster. Tjek forbindelsen, og prøv igen. Lav en sikkerhedskopi af begge enheder, før du ændrer krypteringsindstillinger.",
+      "keyMismatch": "Enheden kunne ikke bekræfte den anden: Du har parret den før, men den viste en anden identitet. Par den ikke igen — fjern den fra enhedslisten, og hvis du ikke ventede det, så vær opmærksom på, hvilket netværk du er på.",
+      "openLabel": "Par en anden enhed",
+      "openHint": "Vis en kode, som din anden enhed kan scanne, så de to kan synkronisere direkte.",
+      "retention": {
+        "label": "Behold synkhistorik i",
+        "hint": "Enheder, der er væk længere, genopbygges ud fra det aktuelle indhold i stedet for at afspille historikken.",
+        "days": "{{count}} dage",
+        "oneYear": "1 år"
+      },
+      "scan": {
+        "title": "Læs koden fra din anden enhed",
+        "cameraLabel": "Ret kameraet mod koden",
+        "cameraStartLabel": "Brug kameraet",
+        "cameraStopLabel": "Stop kameraet",
+        "cameraScanningLabel": "Leder efter en kode…",
+        "cameraDeniedLabel": "Adgang til kameraet blev afvist. Du kan stadig uploade et foto eller indsætte koden nedenfor.",
+        "cameraUnavailableLabel": "Der er intet kamera på denne enhed. Du kan stadig uploade et foto eller indsætte koden nedenfor.",
+        "fileLabel": "Upload et foto af koden",
+        "pasteLabel": "Eller indsæt kodens tekst",
+        "submitLabel": "Brug denne kode",
+        "unreadableLabel": "Der kunne ikke læses en parringskode fra billedet.",
+        "unrecognised": "Det ligner ikke en parringskode fra enhedens makker.",
+        "wrongSession": "Koden hører til et andet parringsforsøg. Start forfra for at bruge den.",
+        "progress_one": "Læste {{received}} af {{total}} symboler. Mangler at scanne: symbol {{missing}}.",
+        "progress_other": "Læste {{received}} af {{total}} symboler. Mangler at scanne: symbolerne {{missing}}.",
+        "complete": "Alle symboler er læst."
+      },
+      "authenticating": "Tjekker koden fra din anden enhed…",
+      "confirm": {
+        "title": "Tjek, at koderne er ens",
+        "body": "Begge enheder skal vise de samme seks cifre. Fortsæt kun, hvis de gør.",
+        "codeLabel": "Bekræftelseskode",
+        "action": "Koderne er ens",
+        "mismatch": "Hvis de er forskellige, så luk dette, og start forfra."
+      },
+      "complete": {
+        "title": "Enhederne er parret",
+        "body": "Denne enhed og din anden enhed stoler nu på hinanden."
+      },
+      "startStep": {
+        "body": "Den ene enhed viser en kode, og den anden scanner den. Vælg, hvad denne enhed gør først.",
+        "showAction": "Vis en kode for at starte parring",
+        "scanAction": "Scan koden på din anden enhed"
+      },
+      "offerStep": {
+        "body": "Åbn Par en anden enhed på din anden enhed, og scan så denne kode.",
+        "scanAction": "Den er scannet — scan svaret",
+        "showAction": "Vis min kode igen",
+        "ownCode": "Det er enhedens egen kode. Scan den, der vises på din anden enhed."
+      },
+      "replyStep": {
+        "body": "Næsten færdig. Scan dette svar med den enhed, du startede på.",
+        "revealAction": "Vis koden til din anden enhed",
+        "done": "Den er scannet",
+        "showAction": "Vis koden igen"
+      }
+    },
+    "devices": {
+      "title": "Enhedssynk",
+      "subtitle": "Hold dine tekster ens på alle dine enheder. Enhederne forbinder direkte til hinanden — intet går gennem en server.",
+      "list": {
+        "empty": "Ingen andre enheder endnu. Par en for at holde dine tekster ens på begge.",
+        "thisDevice": "Denne enhed",
+        "removed": "Fjernet",
+        "added": "Parret {{date}}",
+        "lastConnected": "Sidst forbundet {{when}}",
+        "neverConnected": "Ikke forbundet siden parringen",
+        "remove": "Fjern",
+        "linkConnected": "Forbundet",
+        "linkConnecting": "Forbinder",
+        "linkDropped": "Afbrudt",
+        "linkIdle": "Ikke forbundet",
+        "reconnect": "Genopret forbindelsen",
+        "reconnectLabel": "Genopret forbindelsen til {{name}}",
+        "reconnectUnnamed": "Genopret forbindelsen til denne parrede enhed",
+        "removalLimitation": "Når du fjerner en enhed, afbrydes den med det samme og kan ikke forbinde igen, men de tekster, der allerede er på den, kan ikke slettes. Gå ud fra, at en mistet enhed stadig har alt, hvad den havde. Fjernelsen er ikke endelig: Hvis du parrer enheden på ny — og I begge bekræfter cifrene igen — virker synkroniseringen igen."
+      }
+    },
+    "profile": {
+      "title": "Profil",
+      "subtitle": "Sådan vises du, når du samarbejder. Gemmes kun på denne enhed.",
+      "nameLabel": "Vist navn",
+      "nameHint": "Vises ved din markør, når du samarbejder. Valgfrit.",
+      "namePlaceholder": "Anonym",
+      "hueLabel": "Tilstedeværelsesfarve",
+      "hueHint": "Farven, der viser din markør og markering for andre.",
+      "hues": {
+        "presence-1": "Terrakotta",
+        "presence-2": "Skiferblå",
+        "presence-3": "Mos",
+        "presence-4": "Blomme",
+        "presence-5": "Okker"
+      },
+      "privacyNotice": "Din profil forlader aldrig denne enhed. Den mærker dine tekster og din markør, når du arbejder i mere end én fane."
+    },
+    "cloud": {
+      "title": "Cloudsynk (beta)",
+      "subtitle": "Synkronisér dette rum på tværs af dine enheder. Dine tekster krypteres på denne enhed, før de uploades — vi kan aldrig læse dem.",
+      "signIn": "Log ind",
+      "signOut": "Log ud",
+      "signInHint": "Opret din adgangssætning først — synkroniseringen kan ikke starte, før dine tekster kan krypteres.",
+      "signInBlocked": "Der er ukrypterede tekster på denne enhed. Opret din adgangssætning først, så de krypteres, før de synkroniseres.",
+      "signInFailed": "Du kunne ikke logges ind. Prøv igen.",
+      "ack": {
+        "title": "Før du logger ind",
+        "description": "Cloudsynk viser her kun, hvordan synkronisering virker.",
+        "noServer": "Appen har ingen egen server — det er en lokal app, der kører på din enhed, og dér ligger dine tekster. Synkronisering tilbydes til afprøvning via Dexie Cloud.",
+        "evaluation": "Når du logger ind, oprettes der automatisk en prøvekonto, hvis du ikke har en. Prøvekonti gælder kun i 3 dage — derefter kan kontoen og synkroniserede data gå tabt.",
+        "confirmLabel": "Jeg forstår, at dette er en midlertidig prøvekonto, og at synkroniserede data kan gå tabt efter 3 dage",
+        "backupLabel": "Jeg har slået lokal enhedssynk og/eller sikkerhedskopiering til (valgfrit)",
+        "continue": "Fortsæt",
+        "cancel": "Annullér"
+      },
+      "keyless": {
+        "checkingTitle": "Henter din konto…",
+        "checkingBody": "Tjekker, om din konto allerede har en krypteringsnøgle. Det tager kun et øjeblik.",
+        "fetchFailedTitle": "Vi kunne ikke hente din konto",
+        "fetchFailedBody": "Vi kunne ikke få fat i synktjenesten for at tjekke din konto. Dine tekster på denne enhed er i sikkerhed.",
+        "fetchRetry": "Prøv igen",
+        "offlineTitle": "Du er offline",
+        "offlineBody": "Vi henter din konto færdig, så snart du er online igen.",
+        "lockedTitle": "Dine tekster er låst på denne enhed",
+        "lockedBody": "Kontoen har allerede en krypteringsnøgle. Indtast den adgangssætning, du oprettede på en anden enhed, for at låse den op her.",
+        "lockedAction": "Lås op nu",
+        "noKeyTitle": "Kontoen har ingen krypteringsnøgle endnu",
+        "noKeyBody": "Opret en adgangssætning for at kryptere dine tekster, før de synkroniseres. Du skal bruge den til at låse dine andre enheder op.",
+        "noKeyAction": "Opsæt kryptering"
+      },
+      "forgetDevice": "Glem kryptering på denne enhed",
+      "forgetDeviceHint": "Fjerner nøglen fra denne browser. Dine synkroniserede data og andre enheder påvirkes ikke.",
+      "setUp": "Opsæt kryptering",
+      "unlock": "Lås op på denne enhed",
+      "email": {
+        "label": "E-mail",
+        "placeholder": "dig@example.com",
+        "submit": "Fortsæt",
+        "cancel": "Annullér"
+      },
+      "otp": {
+        "label": "Engangskode",
+        "submit": "Bekræft",
+        "cancel": "Annullér"
+      },
+      "passphrase": {
+        "title": "Opret din adgangssætning",
+        "description": "Din adgangssætning krypterer dine tekster, før de uploades. Vælg noget langt, som du kan huske — mindst 12 tegn.",
+        "label": "Adgangssætning",
+        "confirmLabel": "Bekræft adgangssætning",
+        "placeholder": "Mindst 12 tegn",
+        "tooShort": "Brug mindst 12 tegn.",
+        "mismatch": "Adgangssætningerne er ikke ens.",
+        "strength": "Styrke",
+        "hintWeak": "Svag",
+        "hintFair": "Rimelig",
+        "hintStrong": "Stærk",
+        "submit": "Opret",
+        "cancel": "Annullér"
+      },
+      "unlockDialog": {
+        "title": "Lås denne enhed op",
+        "description": "Indtast din adgangssætning for at dekryptere dine tekster på denne enhed.",
+        "label": "Adgangssætning",
+        "submit": "Lås op",
+        "cancel": "Annullér",
+        "wrong": "Adgangssætningen passer ikke. Prøv igen, eller brug din gendannelseskode.",
+        "useRecovery": "Brug en gendannelseskode i stedet",
+        "recoveryLabel": "Gendannelseskode",
+        "recoverySubmit": "Gendan",
+        "recoveryWrong": "Gendannelseskoden passer ikke til denne konto.",
+        "noEscrow": "Der er endnu ingen nøgle at låse op på denne enhed. Log ind først — din krypterede nøgle følger med kontoens data.",
+        "failed": "Noget gik galt under oplåsningen. Prøv igen."
+      },
+      "recovery": {
+        "title": "Gem din gendannelseskode",
+        "description": "Det er den eneste vej tilbage til dine krypterede tekster, hvis alle enheder glemmer adgangssætningen. Gem den et sikkert sted — vi kan ikke vise den igen.",
+        "passphraseNote": "Det er praktisk at huske adgangssætningen på denne enhed, og det beskytter kopien på vores servere — men det hjælper ikke, hvis enheden bliver væk eller stjålet.",
+        "codeNote": "Gendannelseskoden er den eneste vej tilbage, hvis alle enheder glemmer adgangssætningen. Mister du både adgangssætningen og denne kode, kan dine tekster ikke gendannes.",
+        "confirmStored": "Jeg har gemt min gendannelseskode et sikkert sted",
+        "done": "Færdig"
+      },
+      "status": {
+        "label": "Synkronisering",
+        "initial": "Starter op",
+        "notInSync": "Venter på synkronisering",
+        "pushing": "Uploader ændringer",
+        "pulling": "Downloader ændringer",
+        "inSync": "Opdateret",
+        "offline": "Offline",
+        "error": "Synkproblem"
+      },
+      "reconcile": {
+        "failedTitle": "Synkroniseringen kunne ikke gøres færdig",
+        "failedBody": "Nogle ændringer fra dine andre enheder er ikke anvendt endnu. Dine tekster er i sikkerhed — intet er gået tabt.",
+        "retry": "Prøv igen"
+      },
+      "disclosure": {
+        "title": "Hvad serveren kan og ikke kan se",
+        "hiddenTitle": "Hvad den aldrig ser",
+        "visibleTitle": "Hvad den ser",
+        "encrypted": "Dine tekster. Indhold i dokumenter og noter, titler, annotationer og citationsoplysninger krypteres på denne enhed, før de uploades, så serveren kun gemmer krypteret tekst.",
+        "ids": "Posters id'er, og hvordan de hænger sammen",
+        "timestamps": "Hvornår poster blev oprettet og ændret",
+        "kinds": "Typer af noter samt citationsnøgler og årstal",
+        "email": "Den e-mailadresse, du logger ind med",
+        "network": "Synktidspunkter og din IP-adresse"
+      },
+      "conflict": {
+        "bannerTitle": "Disse noter blev låst på en anden enhed",
+        "bannerBody": "Indtast den adgangssætning, du oprettede der, for at låse dem op.",
+        "bannerAction": "Lås op nu",
+        "unlockTitle": "Lås dine noter op",
+        "unlockDescription": "Indtast den adgangssætning, du oprettede på din anden enhed. Det er den, du bruger fra nu af.",
+        "unlockLabel": "Adgangssætning",
+        "unlockSubmit": "Lås op",
+        "unlockWrong": "Adgangssætningen passer ikke. Prøv igen.",
+        "noPassphrase": "Jeg har ikke den adgangssætning",
+        "eraseTitle": "Slet kontoens kopi?",
+        "eraseBody": "Når denne enhed synkroniserer, sletter Writer kontoens krypterede noter og vedhæftninger. De tekster, du kan åbne på denne enhed, bliver bevaret.",
+        "eraseWarningTitle": "Det kan ikke fortrydes",
+        "eraseWarningBody": "Du kan ikke få den slettede kopi tilbage fra din konto. Andre enheder har måske stadig lokale kopier og sikkerhedskopier.",
+        "eraseFailed": "Writer kunne ikke slette kontoens kopi. Tjek, at du er logget ind på den rigtige konto, og prøv igen, eller gå tilbage for at låse dine noter op.",
+        "eraseWord": "SLET",
+        "eraseConfirmLabel": "Skriv {{word}} for at bekræfte",
+        "eraseConfirm": "Slet kontoens kopi",
+        "eraseBack": "Tilbage"
+      },
+      "deviceLimit": {
+        "title": "Kontoen har allerede fire enheder",
+        "body": "Cloudsynk er i beta og understøtter fire enheder lige nu. Frigør pladsen for en enhed, du ikke længere bruger, eller log ud på en af dem, og prøv igen her.",
+        "betaNotice": "Cloudsynk er i beta: fire enheder pr. konto lige nu, flere senere. Behold lokale sikkerhedskopier af vigtige tekster på mindst én enhed."
+      },
+      "devices": {
+        "title": "Dine enheder",
+        "count": "{{used}} af {{limit}} enheder i brug",
+        "thisDevice": "Denne enhed",
+        "deviceLabel": "Enhed {{number}}",
+        "thisDeviceBadge": "Denne enhed",
+        "inactiveBadge": "Inaktiv",
+        "joined": "Kom med {{date}}",
+        "lastSeen": "Sidst set {{when}}",
+        "empty": "Ingen enheder endnu. Denne kommer på listen, når dine tekster er krypteret.",
+        "signOut": "Log ud",
+        "signOutAria": "Log ud på denne enhed",
+        "revoke": "Frigør plads",
+        "revokeAria": "Frigør pladsen for {{name}}",
+        "revokeTitle": "Frigør enhedens plads?",
+        "revokeBody": "Pladsen er ledig med det samme, så en anden enhed kan tage den. Enheden bliver bedt om at logge ud, men synkroniserer, indtil den gør det.",
+        "revokeConfirm": "Frigør plads",
+        "revokeCancel": "Annullér"
+      },
+      "revoked": {
+        "title": "Denne enheds plads på din konto er frigjort",
+        "body": "Den har ikke længere en plads. Log ud for at afslutte — dine tekster bliver på enheden."
+      },
+      "backupNudge": {
+        "title": "Disse noter er kun på denne enhed",
+        "body": "Log ind for at sikkerhedskopiere dem. Indtil da mister du dem, hvis du rydder browseren."
+      },
+      "tabTitle": "Cloudsynk",
+      "tabSubtitle": "Log ind for at synkronisere dine tekster mellem enheder via skyen, krypteret, så serveren ikke kan læse dem."
     }
   },
   "notFound": {
@@ -605,19 +917,30 @@
     "headingAccent": "starter du?",
     "chooseLegend": "Vælg en skabelon",
     "stage": {
-      "pre-alpha": "eksperimentel",
-      "alpha": "tidlig",
-      "beta": "beta"
+      "pre-alpha": "Eksperimentel",
+      "alpha": "Tidlig",
+      "beta": "Beta"
     },
     "nameLabel": "Navn",
     "tagLabel": "Kode",
-    "syncLabel": "skysynkronisering —",
-    "syncValue": "fra, lokal",
+    "syncLabel": "Skysynkronisering —",
+    "syncValue": "Fra, lokal",
     "syncTooltip": "Skysynkronisering er ikke tilgængeligt — denne app er kun lokal for nu.",
-    "creating": "opretter…",
-    "submitLabel": "gå ind i {{name}}",
-    "newSpace": "nyt rum",
-    "back": "tilbage"
+    "creating": "Opretter…",
+    "submitLabel": "Gå ind i {{name}}",
+    "newSpace": "Nyt rum",
+    "back": "Tilbage",
+    "lock": {
+      "mismatchTitle": "Din kontos krypteringsnøgle er ændret",
+      "mismatchBody": "Enheden har en anden nøgle, så oprettelse af rum er sat på pause. Løs nøglekonflikten i kontoindstillingerne.",
+      "keylessTitle": "Dine tekster er låst på denne enhed",
+      "keylessBody": "Du er logget ind uden en krypteringsnøgle, så oprettelse af rum er sat på pause. Lås op, eller opsæt kryptering i kontoindstillingerne.",
+      "lockedTitle": "Dine tekster er låst",
+      "lockedBody": "Rummet kunne ikke oprettes, fordi krypteringen er låst på denne enhed. Løs det i kontoindstillingerne, og prøv igen.",
+      "failedTitle": "Noget gik galt",
+      "failedBody": "Rummet kunne ikke oprettes. Prøv igen.",
+      "action": "Åbn indstillinger for cloudsynk"
+    }
   },
   "dump": {
     "headerCount": "Brain space · {{count}} usorterede",
@@ -626,34 +949,68 @@
     "mobileNote": "Lærredet kræver en mus eller trackpad.",
     "openInWrite": "Åbn i Skrivetilstand →"
   },
+  "notebook": {
+    "choosePhotos": "Vælg fotos",
+    "takePhoto": "Tag foto",
+    "emptyTitle": "Ingen sider endnu",
+    "emptyBody": "Tilføj et foto, eller vælg flere billeder for at starte notesbogen.",
+    "processing": "Gør notesbogens sider klar…",
+    "importError": "Det valgte foto kunne ikke tilføjes",
+    "remainingPhotos_zero": "Notesbogen er fuld. Slet en side, eller vælg en anden notesbog.",
+    "remainingPhotos_one": "Du kan tilføje 1 foto mere til notesbogen. Vælg et enkelt foto for at prøve igen.",
+    "remainingPhotos_other": "Du kan tilføje op til {{count}} fotos mere til notesbogen. Vælg færre fotos for at prøve igen.",
+    "pageUnavailable": "Billedet af denne side er ikke tilgængeligt.",
+    "loading": "Indlæser notesbogen…",
+    "pageRail": "Notesbogens sider",
+    "pageLabel": "Side {{page}}",
+    "pagePosition": "Side {{current}} af {{total}}",
+    "previousPage": "Forrige side",
+    "nextPage": "Næste side",
+    "pageActions": "Sidehandlinger",
+    "rotateClockwise": "Rotér med uret",
+    "moveEarlier": "Flyt tidligere",
+    "moveLater": "Flyt senere",
+    "deletePage": "Slet side",
+    "deletePageTitle": "Slet siden?",
+    "deletePageDescription": "Siden og dens gemte billeder slettes permanent.",
+    "cancel": "Annullér",
+    "originalView": "Original",
+    "vectorView": "Vektor",
+    "vectorPage": "Side {{page}} som vektor",
+    "vectorInvalid": "Den gemte vektorside kunne ikke kontrolleres. Det originale billede er stadig tilgængeligt.",
+    "pageActionError": "Siden i notesbogen kunne ikke opdateres"
+  },
   "brainSpace": {
     "canvas": {
-      "emptyTitle": "begynd at dumpe",
-      "emptyHint": "vælg en korttype nedenfor",
-      "pendingHint": "shift-klik en anden note for at forbinde · esc for at annullere"
+      "pdfFailed": "PDF'en kunne ikke tilføjes til BrainSpace. Tjek, at filen er i rummets bibliotek, og prøv igen.",
+      "emptyTitle": "Begynd at dumpe",
+      "emptyHint": "Vælg en korttype nedenfor",
+      "pendingHint": "Shift-klik en anden note for at forbinde · esc for at annullere"
     },
     "note": {
       "deleteNote": "Slet note",
       "addPicture": "Tilføj billede",
-      "addPictureCta": "tilføj et billede",
+      "addPictureCta": "Tilføj et billede",
       "openLinkedDoc": "Åbn tilknyttet dokument",
+      "openLinkedPdf": "Åbn tilknyttet PDF",
+      "pdfUnavailable": "PDF ikke tilgængelig",
       "fetchedContent": "Hentet indhold",
       "openDetailsLabel": "Åbn detaljer",
       "openDetailsTitle": "Åbn detaljer-panel",
-      "titlePlaceholder": "titel",
-      "addTitleCta": "titel",
-      "bodyEmpty": "(klik for at skrive)",
+      "titlePlaceholder": "Titel",
+      "addTitleCta": "Titel",
+      "bodyEmpty": "(Klik for at skrive)",
       "viewImage": "Vis {{name}}",
       "removeImage": "Fjern {{name}}",
       "resize": "Tilpas notestørrelse",
       "days": {
-        "sun": "søn",
-        "mon": "man",
-        "tue": "tir",
-        "wed": "ons",
-        "thu": "tor",
-        "fri": "fre",
-        "sat": "lør"
+        "sun": "Søn",
+        "mon": "Man",
+        "tue": "Tir",
+        "wed": "Ons",
+        "thu": "Tor",
+        "fri": "Fre",
+        "sat": "Lør"
       }
     },
     "drawer": {
@@ -666,7 +1023,7 @@
       "bodyPlaceholder": "Skriv noget…",
       "picturesLabel": "Billeder",
       "addPicture": "Tilføj billede",
-      "pictureLimitHint": "grænse på {{count}} nået — fjern et for at tilføje et andet.",
+      "pictureLimitHint": "Grænse på {{count}} nået — fjern et for at tilføje et andet.",
       "linkedDocLabel": "Tilknyttet dokument",
       "noLinkedDoc": "— Intet tilknyttet dokument —",
       "untitledDoc": "Uden titel",
@@ -674,10 +1031,25 @@
       "incomingConnection": "Indgående forbindelse",
       "outgoingConnection": "Udgående forbindelse",
       "connectionsHeading": "Forbindelser ({{count}})",
-      "connectionsEmpty": "shift-klik en anden note på lærredet for at forbinde.",
+      "connectionsEmpty": "Shift-klik en anden note på lærredet for at forbinde.",
       "untitledNote": "(uden titel)",
       "removeConnection": "Fjern forbindelse",
       "deleteNote": "Slet note"
+    },
+    "kinds": {
+      "note": "Tanke",
+      "char": "Person",
+      "place": "Sted",
+      "lore": "Baggrund",
+      "question": "Spørgsmål",
+      "source": "Kilde",
+      "claim": "Påstand",
+      "figure": "Figur",
+      "todo": "Opgave",
+      "loose-end": "Løs ende",
+      "blank": "Tom",
+      "image": "Billede",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -711,10 +1083,10 @@
     "title": "Citationer",
     "breadcrumb": "Kilder / ",
     "entries": "{{count}} poster",
-    "searchPlaceholder": "forfattere, koder, år…",
-    "upload": "↑ upload .bib / .ris",
-    "add": "tilføj",
-    "cancel": "annullér",
+    "searchPlaceholder": "Forfattere, koder, år…",
+    "upload": "↑ Upload .bib / .ris",
+    "add": "Tilføj",
+    "cancel": "Annullér",
     "columns": {
       "tag": "Kode",
       "authors": "Forfattere",
@@ -728,13 +1100,13 @@
     "summary": "{{filtered}} vist · {{shown}} på denne side",
     "prevPage": "Forrige side",
     "nextPage": "Næste side",
-    "empty": "ingen citationer endnu",
-    "noMatch": "ingen rækker matcher din søgning.",
-    "importHint": "importér en .bib eller tilføj en manuelt.",
+    "empty": "Ingen citationer endnu",
+    "noMatch": "Ingen rækker matcher din søgning.",
+    "importHint": "Importér en .bib eller tilføj en manuelt.",
     "pasteHeader": "Indsæt BibTeX eller en titel",
-    "addCitation": "tilføj citation",
-    "manualCancel": "annullér",
-    "adding": "tilføjer…",
+    "addCitation": "Tilføj citation",
+    "manualCancel": "Annullér",
+    "adding": "Tilføjer…",
     "parsing": "Analyserer {{name}}…",
     "imported": "Importerede {{added}} citation{{addedPlural}}{{skippedSuffix}}.",
     "skippedSuffix": ", sprang {{skipped}} duplikat{{skippedPlural}} over",
@@ -745,11 +1117,11 @@
     "unknownAuthor": "(ukendt)",
     "unknownError": "ukendt fejl",
     "edit": {
-      "save": "gem",
-      "saving": "gemmer…",
-      "cancel": "annullér",
-      "delete": "slet",
-      "edit": "rediger",
+      "save": "Gem",
+      "saving": "Gemmer…",
+      "cancel": "Annullér",
+      "delete": "Slet",
+      "edit": "Rediger",
       "tagLabel": "Kode",
       "authorsLabel": "Forfattere",
       "titleLabel": "Titel",
@@ -764,12 +1136,12 @@
     },
     "bulk": {
       "selectedSummary": "{{count}} valgt",
-      "deleteSelected": "slet",
-      "setTypePrompt": "angiv type",
+      "deleteSelected": "Slet",
+      "setTypePrompt": "Angiv type",
       "setTypeAria": "Angiv type for valgte citationer",
-      "chooseOption": "vælg…",
+      "chooseOption": "Vælg…",
       "ariaLabel": "Massehandlinger",
-      "clearSelection": "ryd",
+      "clearSelection": "Ryd",
       "deleted": "Slettede {{count}} citationer.",
       "typeApplied": "Satte type til {{type}} på {{count}} citationer.",
       "confirmDelete": "Slet {{count}} citation(er)? Det kan ikke fortrydes."
@@ -780,7 +1152,7 @@
       "selectCitationAria": "Vælg citation {{key}}",
       "collapseCitationAria": "Skjul citation {{key}}",
       "usedCount": "{{count}}× brugt",
-      "unused": "ubrugt",
+      "unused": "Ubrugt",
       "copyTag": "Kopiér kode",
       "copyTagAria": "Kopiér kode {{value}}",
       "copiedTitle": "Kopieret",
@@ -788,6 +1160,157 @@
     },
     "manualAdd": {
       "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Bibliotek",
+    "heading": "Bibliotek",
+    "emptyCaption": "Upload en PDF for at læse og fremhæve den ved siden af din tekst.",
+    "upload": {
+      "action": "Tilføj PDF",
+      "busy": "Tilføjer PDF…",
+      "reason": {
+        "failed": "{{name}} kunne ikke uploades.",
+        "mime": "{{name}} er ikke en PDF.",
+        "size": "{{name}} er større end grænsen på 50 MB.",
+        "not-pdf": "{{name}} er ikke en gyldig PDF.",
+        "corrupt": "{{name}} kunne ikke læses — filen er måske beskadiget."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} side",
+      "pages_other": "{{count}} sider",
+      "openAria": "Åbn {{name}}",
+      "deleteAria": "Slet {{name}}",
+      "deleteTitle": "Slet denne PDF?",
+      "deleteDescription": "Fremhævningerne slettes. Noter beholder deres tekst, men mister kilden.",
+      "deleteConfirm": "Slet",
+      "deleteCancel": "Annullér"
+    },
+    "row": {
+      "highlights_one": "{{count}} fremhævning",
+      "highlights_other": "{{count}} fremhævninger",
+      "noHighlights": "—",
+      "menuAria": "Handlinger for {{name}}",
+      "menuOpen": "Åbn",
+      "menuDelete": "Slet…"
+    },
+    "list": {
+      "counts": "{{pdfs}} PDF'er · {{annotations}} annotationer",
+      "searchPlaceholder": "Søg titel, forfatter, tag…",
+      "searchLabel": "Søg i biblioteket",
+      "filtersLabel": "Filtrer biblioteket",
+      "filterAll": "Alle",
+      "filterUnread": "Ulæste",
+      "filterAnnotated": "Annoterede",
+      "filterCited": "Citerede",
+      "citedUnavailable": "Kræver citationslinks — ikke tilgængeligt endnu.",
+      "sortValue": "Sortér: {{value}}",
+      "sortRecent": "Seneste",
+      "sortName": "Navn",
+      "sortPages": "Sider",
+      "groupToday": "Tilføjet i dag",
+      "groupThisWeek": "Tidligere på ugen",
+      "empty": "Ingen PDF'er matcher.",
+      "footerShowing": "Viser {{shown}} af {{total}} · Slip filer hvor som helst på siden",
+      "footerBrainSpace": "Det er valgfrit at tilføje til <strong>brain space</strong> — fra læseren, eller træk en række over på lærredet",
+      "dropHint": "Slip PDF'er for at tilføje dem"
+    },
+    "viewer": {
+      "prevPage": "Forrige side",
+      "nextPage": "Næste side",
+      "pageReadout": "Side {{page}} / {{total}}",
+      "pageLabel": "Side {{page}} af {{total}}",
+      "loading": "Viser siden…",
+      "errorTitle": "PDF'en kunne ikke vises.",
+      "errorBody": "Filen er måske beskadiget, eller læseren kunne ikke starte.",
+      "retry": "Prøv igen"
+    }
+  },
+  "mediaViewer": {
+    "back": "Tilbage til biblioteket",
+    "missingTitle": "PDF ikke fundet",
+    "missingCaption": "PDF'en er ikke længere i biblioteket."
+  },
+  "mediaPicker": {
+    "title": "Vælg en PDF",
+    "description": "Vedhæft en PDF fra dit bibliotek, eller upload en ny.",
+    "empty": "Ingen PDF'er endnu — upload en for at vedhæfte den.",
+    "choose": "Vælg"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Gul",
+      "pink": "Lyserød",
+      "blue": "Blå",
+      "green": "Grøn",
+      "ash": "Lavendel"
+    },
+    "markAria": "Fremhævning, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Annotér markeringen",
+    "underline": "Understreget",
+    "strikethrough": "Gennemstreget",
+    "note": "Note",
+    "cite": "Citér",
+    "noteEyebrow": "S. {{page}} · Fremhævning + note",
+    "noteCancelHint": "Esc annullerer",
+    "noteSaveHint": "↵ Gem",
+    "noteSaving": "Gemmer…",
+    "noteSaveFailed": "Noten kunne ikke gemmes. Tryk på Enter for at prøve igen.",
+    "notePlaceholder": "Tilføj en note…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Tilføj note…",
+    "editNote": "Rediger note…",
+    "remove": "Fjern {{kind}}",
+    "kinds": {
+      "highlight": "fremhævning",
+      "underline": "understregning",
+      "strikethrough": "gennemstregning"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Fremhævninger og noter",
+    "pageLabel": "S. {{page}}",
+    "emptyCaption": "Markér tekst i PDF'en for at fremhæve den.",
+    "timestampWithNote": "{{time}} · note"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Sideminiaturer",
+    "railToggle": "Læserpaneler",
+    "info": "Dokumentinfo",
+    "overflow": "Mere",
+    "focus": {
+      "enter": "Fokustilstand",
+      "exit": "Forlad fokustilstand"
+    },
+    "tick": "Fremhævning på side {{page}}",
+    "crumbSuffix": " · side {{page}} af {{total}}",
+    "thumbs": {
+      "region": "Sideminiaturer",
+      "page": "Side {{page}}"
+    },
+    "rows": {
+      "name": "Navn",
+      "pages": "Sider",
+      "size": "Størrelse",
+      "added": "Tilføjet",
+      "highlights": "Fremhævninger"
+    },
+    "menu": {
+      "zoomIn": "Zoom ind",
+      "zoomOut": "Zoom ud",
+      "resetZoom": "Nulstil zoom",
+      "addToBrainSpace": "Tilføj til BrainSpace",
+      "openLibrary": "Åbn biblioteket"
+    },
+    "zoom": {
+      "zoomIn": "Zoom ind",
+      "zoomOut": "Zoom ud",
+      "reset": "Nulstil zoom, nu {{pct}} %"
     }
   }
 }

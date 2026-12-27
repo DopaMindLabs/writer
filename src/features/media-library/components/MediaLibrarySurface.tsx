@@ -31,23 +31,29 @@ interface MediaLibrarySurfaceProps {
   onOpenItem?: (item: MediaItem) => void;
 }
 
+interface SectionLabelling {
+  readonly now: Date;
+  readonly language: string;
+  readonly today: string;
+  readonly week: string;
+}
+
 /** Recent sort is grouped by date; name and pages sorts render as one flat list. */
 const buildSections = (
   items: MediaItem[],
   sort: MediaSort,
-  now: Date,
-  labels: { today: string; week: string },
+  { now, language, today, week }: SectionLabelling,
 ): MediaSection[] => {
   if (sort !== 'recent') {
     return items.length > 0 ? [{ key: 'flat', label: null, items }] : [];
   }
-  return groupMediaByRecency(items, now).map((group) => ({
+  return groupMediaByRecency(items, now, language).map((group) => ({
     key: group.id,
     label:
       group.kind === 'today'
-        ? labels.today
+        ? today
         : group.kind === 'week'
-          ? labels.week
+          ? week
           : group.monthLabel ?? '',
     items: group.items,
   }));
@@ -77,7 +83,7 @@ const openVia =
  * (see `libraryView`); this surface owns only the view state and composition.
  */
 export const MediaLibrarySurface = ({ spaceId, onOpenItem }: MediaLibrarySurfaceProps) => {
-  const { t } = useTranslation('screens');
+  const { t, i18n } = useTranslation('screens');
   const navigate = useNavigate();
   const items = useMediaItems(spaceId);
   const counts = usePdfAnnotationCounts(spaceId);
@@ -90,7 +96,9 @@ export const MediaLibrarySurface = ({ spaceId, onOpenItem }: MediaLibrarySurface
   const openMedia = openVia(navigate, spaceId, onOpenItem);
 
   const visible = sortMedia(filterMedia(items, counts, filter, query), sort);
-  const sections = buildSections(visible, sort, new Date(), {
+  const sections = buildSections(visible, sort, {
+    now: new Date(),
+    language: i18n.language,
     today: t('mediaLibrary.list.groupToday'),
     week: t('mediaLibrary.list.groupThisWeek'),
   });

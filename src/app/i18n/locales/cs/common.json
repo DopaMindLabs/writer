@@ -6,9 +6,20 @@
   "about": "O aplikaci",
   "settings": "Nastavení",
   "help": "Nápověda",
-  "back": "zpět",
+  "back": "Zpět",
   "comingSoon": {
     "tooltip": "Již brzy",
     "defaultHint": "Zatím nedostupné — již brzy."
+  },
+  "controls": {
+    "close": "Zavřít",
+    "dismiss": "Skrýt",
+    "clearSearch": "Vymazat hledání",
+    "skipToContent": "Přejít na obsah",
+    "imagePreview": "Náhled obrázku v plné velikosti.",
+    "closeImage": "Zavřít obrázek",
+    "previousImage": "Předchozí obrázek",
+    "nextImage": "Další obrázek",
+    "settingsSections": "Části nastavení"
   }
 }

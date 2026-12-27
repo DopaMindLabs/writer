@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "ቅርጸት",
+    "heading": "ርዕስ {{level}}",
+    "bullets": "ባለ ነጥብ ዝርዝር",
+    "numbers": "ባለ ቁጥር ዝርዝር",
+    "quote": "የጥቅስ ክፍል",
+    "bold": "ወፍራም",
+    "italic": "ሰያፍ"
+  },
+  "navShell": {
+    "home": "መነሻ",
+    "openSpace": "{{tag}} ክፈት — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "ቦታዎች"
+    "landmarkLabel": "ቦታዎች",
+    "createSpace": "አዲስ ቦታ ፍጠር"
   },
   "sidebar": {
     "landmarkLabel": "ቦታ",
@@ -13,14 +27,69 @@
     "ageMonths": "{{count}}ወ",
     "ageYears": "{{count}}ዓ",
     "workshop": "አውደ ጥናት",
+    "mediaLibrary": "ቤተ መጻሕፍት",
+    "mediaLibraryHint": "የPDF ቤተ-መጽሐፍት",
     "empty": "(ባዶ)",
     "addDocAria": "ሰነድ ወደ {{label}} አክል",
+    "addDocInputAria": "የአዲስ ሰነድ ስም",
     "docNamePlaceholder": "የሰነድ ስም (ለመፍጠር Enter)",
+    "addSection": "ክፍል ጨምር",
+    "addSectionAria": "በዚህ ቦታ ክፍል ጨምር",
+    "sectionNamePlaceholder": "የክፍል ስም (ለመፍጠር Enter)",
     "renameSpace": "ቦታን እንደገና ሰይም",
     "openSpaceSettings": "የቦታ ቅንብሮች",
     "openSpaceMenu": "የቦታ ምናሌን ክፈት",
     "docMenuAria": "ለ {{name}} አማራጮች",
-    "renameDoc": "እንደገና ሰይም"
+    "renameDoc": "እንደገና ሰይም",
+    "renameDocHint": "ስም ቀይር (ሁለቴ ጠቅ ያድርጉ)",
+    "renameDocAria": "የሰነድ {{name}} ስም ቀይር",
+    "moveDocToSection": "ወደ ክፍል አንቀሳቅስ",
+    "moveDocSearch": "ክፍሎችን ፈልግ…",
+    "moveDocSearchAria": "ክፍሎችን ፈልግ",
+    "moveDocNoSections": "ምንም ክፍል አልተገኘም",
+    "renameSection": "ስም ቀይር (ሁለቴ ጠቅ ያድርጉ)",
+    "renameSectionAria": "የክፍል {{label}} ስም ቀይር",
+    "renameSectionReserved": "“አውደ ጥናት” የተያዘ የክፍል ስም ነው",
+    "sectionMenuAria": "የክፍል {{label}} አማራጮች",
+    "sectionAddDoc": "ሰነድ ጨምር",
+    "sectionAddWorkspace": "የሥራ ቦታ ጨምር",
+    "sectionAddNotebook": "አዲስ የማስታወሻ ደብተር",
+    "notebookUntitled": "ርዕስ የሌለው የማስታወሻ ደብተር",
+    "notebookMenuAria": "ለ {{name}} አማራጮች",
+    "notebookRenameAria": "የ{{name}} ስም ቀይር",
+    "notebookPageCount": "{{count}} ገጽ",
+    "notebookPageCount_other": "{{count}} ገጾች",
+    "notebookCreateError": "የማስታወሻ ደብተሩን መፍጠር አልተቻለም",
+    "notebookDelete": "ሰርዝ",
+    "deleteNotebookDialog": {
+      "title": "የማስታወሻ ደብተር ሰርዝ",
+      "description": "“{{name}}” እና ሁሉም ገጾቹ ለዘለቄታው ይሰረዛሉ። ይህ ሊቀለበስ አይችልም።",
+      "cancel": "ሰርዝ",
+      "confirm": "የማስታወሻ ደብተር ሰርዝ"
+    },
+    "sectionRename": "እንደገና ሰይም",
+    "sectionDelete": "ሰርዝ",
+    "dragAnnouncePickedUp": "{{label}} ተነሥቷል።",
+    "dragAnnounceReordered": "{{label}} ተንቀሳቅሷል።",
+    "dragAnnounceMovedToSection": "{{label}} ወደ {{section}} ተዛውሯል።",
+    "dragAnnounceDropped": "{{label}} ተቀምጧል።",
+    "dragAnnounceCancelled": "{{label}}ን ማንቀሳቀስ ተሰርዟል።",
+    "dragInstructions": "ክፍል ወይም ሰነድ ለማንሣት Space ወይም Enter ይጫኑ። በሚጎትቱበት ጊዜ በቀስት ቁልፎች ያንቀሳቅሱ፣ ለማስቀመጥ እንደገና Space ወይም Enter ይጫኑ፣ ለመሰረዝ ደግሞ Escape ይጫኑ።",
+    "deleteSectionDialog": {
+      "title": "ክፍል ሰርዝ",
+      "descriptionEmpty": "“{{label}}” ለዘለቄታው ይሰረዛል። ይህ ሊቀለበስ አይችልም።",
+      "description": "“{{label}}” እና በውስጡ ያለው {{count}} ሰነድ ከይዘቱና ከታሪኩ ጋር ለዘለቄታው ይሰረዛሉ። ይህ ሊቀለበስ አይችልም።",
+      "description_other": "“{{label}}” እና በውስጡ ያሉት {{count}} ሰነዶች ከይዘታቸውና ከታሪካቸው ጋር ለዘለቄታው ይሰረዛሉ። ይህ ሊቀለበስ አይችልም።",
+      "cancel": "ሰርዝ",
+      "confirm": "ክፍል ሰርዝ"
+    },
+    "deleteDoc": "ሰርዝ",
+    "deleteDialog": {
+      "title": "ሰነድ ሰርዝ",
+      "description": "“{{name}}” እና የስሪት ታሪኩ ለዘለቄታው ይሰረዛሉ። ይህ ሊቀለበስ አይችልም።",
+      "cancel": "ሰርዝ",
+      "confirm": "ሰርዝ"
+    }
   },
   "topbar": {
     "openNav": "ዳሰሳ ክፈት",
@@ -57,7 +126,7 @@
     "write": "ጻፍ",
     "read": "አንብብ",
     "split": "ክፈፍ",
-    "brain": "brain",
+    "brain": "Brain",
     "cite": "ጥቀስ",
     "more": "ተጨማሪ"
   },
@@ -67,14 +136,13 @@
     "groupDoc": "ይህ ሰነድ",
     "groupSpace": "ይህ ቦታ",
     "groupApp": "መተግበሪያ",
-    "modeLabel": "ሁነታ",
-    "menuLabel": "ምናሌ",
-    "settings": "ቅንብሮች",
+    "settings": "ዓለም አቀፍ ቅንብሮች",
     "spaceSettings": "የቦታ ቅንብሮች",
     "about": "ስለ",
     "help": "እገዛ እና አቋራጭ",
     "whatsNew": "አዲስ ምን አለ",
-    "feedback": "አስተያየት ላክ…",
+    "accessibility": "ተደራሽነት",
+    "profile": "መገለጫ",
     "contact": "ያነጋግሩን"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "ፈጣን ቅንብሮች",
     "appearanceLabel": "መልክ",
     "writingLabel": "መጻፍ",
+    "settingsLabel": "ቅንብሮች",
     "themeLabel": "ገጽታ",
     "focusLabel": "የትኩረት ሁነታ",
     "floatingToolbarLabel": "ተንሳፋፊ መሳሪያ ሳጥን",
@@ -103,10 +172,11 @@
     },
     "whatsNew": "አዲስ ምን አለ",
     "feedback": "አስተያየት ላክ…",
+    "profile": "መገለጫ",
     "accessibility": "ተደራሽነት",
     "about": "ስለ",
     "helpLink": "የእገዛ ማዕከል →",
-    "fullSettings": "ሁሉም ቅንብሮች →",
+    "fullSettings": "ዓለም አቀፍ ቅንብሮች →",
     "off": "ጠፍቷል",
     "on": "በርቷል",
     "tourCheckmark": "ተጠናቋል"
@@ -177,7 +247,7 @@
         "manual": "በእጅ",
         "baseline": "መነሻ"
       },
-      "ageNow": "አሁን",
+      "ageNow": "አሁን ብቻ",
       "ageMinutes": "{{count}}ደ በፊት",
       "ageHours": "{{count}}ሰ በፊት",
       "ageDays": "{{count}}ቀ በፊት"
@@ -190,6 +260,23 @@
       "print": "አትም…",
       "wordCount": "የቃላት ቆጠራ ስታቲስቲክስ",
       "trash": "ወደ መጣያ አንቀሳቅስ"
+    },
+    "typography": {
+      "title": "የአርታዒው የፊደል አቀማመጥ",
+      "fontLabel": "ቅርጸ-ቁምፊ",
+      "sizeLabel": "የጽሑፍ መጠን",
+      "useDefault": "ነባሪውን ተጠቀም",
+      "fontOptions": {
+        "serif": "ሴሪፍ",
+        "sans": "ሳንስ-ሴሪፍ",
+        "mono": "ሞኖ"
+      },
+      "sizeOptions": {
+        "sm": "ትንሽ",
+        "base": "ነባሪ",
+        "lg": "ትልቅ",
+        "xl": "በጣም ትልቅ"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "ይህን ስሪት ስም ስጥ (አማራጭ)",
     "save": "ስሪት አስቀምጥ",
     "cancel": "ሰርዝ"
+  },
+  "pwaUpdate": {
+    "title": "አዲስ ስሪት አለ",
+    "body": "ወደ የቅርብ ጊዜው ስሪት ለመሄድ እንደገና ይጫኑ። ጽሑፍዎ በዚህ መሣሪያ ላይ ይቆያል፤ ምንም አይነካውም።",
+    "action": "እንደገና ጫን"
+  },
+  "peerLink": {
+    "droppedTitle": "የተጣመረ መሣሪያ ከእንግዲህ አልተገናኘም",
+    "droppedBody": "ጽሑፍዎ በዚህ መሣሪያ ላይ ደህና ነው። መሣሪያዎች በቀጥታ ስለሚገናኙ፣ መልሶ ለማገናኘት በሁለቱም ማያ ገጾች ላይ እንደገና ኮድ ያስፈልጋል — ቁልፎች ለሁለተኛ ጊዜ አይለዋወጡም።",
+    "droppedAction": "የመሣሪያ ሲንክን ክፈት"
+  },
+  "pageNav": {
+    "landmarkLabel": "ዋና ዳሰሳ"
   }
 }

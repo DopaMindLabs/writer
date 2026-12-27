@@ -1,4 +1,5 @@
 {
+  "exportError": "Níorbh fhéidir an easpórtáil a shábháil. Seiceáil iarmhír an chomhaid agus bain triail as fillteán eile.",
   "bootErrorLabel": "Earráid tosaithe",
   "bootErrorResetHint": "Má leanann sé seo ag tarlú, is féidir leat sonraí áitiúla na haipe a scriosadh agus tosú as an nua.",
   "bootErrorResetAction": "Athshocraigh sonraí áitiúla…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Scriosfaidh sé seo go buan gach rud atá sábháilte ag an aip sa bhrabhsálaí seo — doiciméid, nótaí, tagairtí agus cúltacaí. Ní féidir é a chealú.",
   "bootErrorResetConfirm": "Scrios gach rud",
   "bootErrorResetCancel": "Cealaigh",
+  "cloudKeyErrorLabel": "Ní féidir do nótaí a oscailt",
+  "cloudKeyErrorTitle": "Cuireadh na nótaí seo faoi ghlas ar ghléas eile",
+  "cloudKeyErrorBody": "Cuir isteach an frása faire a chruthaigh tú ansin chun iad a dhíghlasáil. Tá an gléas seo sínithe isteach, ach ní féidir leis iad a léamh go fóill.",
+  "cloudKeyErrorUnlockAction": "Díghlasáil sna socruithe",
+  "cloudKeyErrorResetAction": "Athshocraigh an gléas seo ina ionad",
+  "cloudKeyErrorResetTitle": "Athshocraigh an gléas seo?",
+  "cloudKeyErrorResetBody": "Glanann sé seo na nótaí atá stóráilte sa bhrabhsálaí seo agus tosaíonn sé as an nua. Coinnítear na nótaí ar do ghléasanna eile.",
+  "cloudKeyErrorResetConfirm": "Athshocraigh an gléas seo",
+  "cloudKeyErrorResetCancel": "Cealaigh",
+  "cloudKeyErrorResetFailedTitle": "Níorbh fhéidir an gléas seo a athshocrú",
+  "cloudKeyErrorResetFailedBody": "Tharla fadhb agus an gléas á ghlanadh. Níor athraíodh aon rud.",
+  "cloudKeyErrorResetRetry": "Bain triail eile as",
+  "routeErrorLabel": "Tharla fadhb",
+  "routeErrorHint": "Is iondúil go gcabhraíonn athlódáil.",
+  "routeErrorReload": "Athlódáil",
   "booting": "Á thosú…"
 }

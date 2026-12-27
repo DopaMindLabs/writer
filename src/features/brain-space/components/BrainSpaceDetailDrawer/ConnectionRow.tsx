@@ -1,6 +1,5 @@
 import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
 import { useTranslation } from 'react-i18next';
-import { NOTE_KIND_LABEL } from '@/features/brain-space/data/noteKindLabel';
 import type { Note } from '@/core/database/schema';
 import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
@@ -49,7 +48,7 @@ export const ConnectionRow = ({
         <span className="min-w-0 truncate">{label}</span>
         {note && (
           <Eyebrow asChild>
-            <span>{NOTE_KIND_LABEL[note.kind]}</span>
+            <span>{t(`brainSpace.kinds.${note.kind}`)}</span>
           </Eyebrow>
         )}
       </ButtonBase>

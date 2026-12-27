@@ -2,32 +2,32 @@
   "blank": {
     "label": "Vide",
     "tag": "VI",
-    "description": "partir de zéro"
+    "description": "Partir de zéro"
   },
   "fiction": {
     "label": "Écriture de fiction",
     "tag": "FI",
-    "description": "roman · nouvelle · scénario"
+    "description": "Roman · nouvelle · scénario"
   },
   "humanities": {
     "label": "Thèse · recherche",
     "tag": "TH",
-    "description": "travail académique long"
+    "description": "Travail académique long"
   },
   "journal": {
     "label": "Journal",
     "tag": "JO",
-    "description": "quotidien, sans pression"
+    "description": "Quotidien, sans pression"
   },
   "serial": {
     "label": "Série",
     "tag": "SE",
-    "description": "essais récurrents · newsletter"
+    "description": "Essais récurrents · newsletter"
   },
   "six": {
     "label": "Six Portes · collaboratif",
     "tag": "SD",
-    "description": "monde partagé · plusieurs auteurs"
+    "description": "Monde partagé · plusieurs auteurs"
   },
   "technical": {
     "label": "Technique · Rapport scientifique",
@@ -37,6 +37,6 @@
   "bioinformatics": {
     "label": "Bio-informatique",
     "tag": "BX",
-    "description": "pipelines · méthodes · cahier de labo"
+    "description": "Pipelines · méthodes · cahier de labo"
   }
 }

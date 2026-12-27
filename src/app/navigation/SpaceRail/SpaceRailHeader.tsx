@@ -7,11 +7,12 @@ import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export const SpaceRailHeader = () => {
   const { t } = useTranslation('screens');
+  const { t: tCommon } = useTranslation('common');
   return (
     <>
       <Link
         to={routes.home()}
-        aria-label="Home"
+        aria-label={tCommon('home')}
         className="mb-1 flex h-7 w-7 items-center justify-center font-serif text-lg leading-none tracking-tight text-ink hover:bg-paper focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
       >
         L

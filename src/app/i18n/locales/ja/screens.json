@@ -1,4 +1,13 @@
 {
+  "editor": {
+    "crdtErrorTitle": "この文書を開けませんでした",
+    "crdtErrorBody": "文書の編集準備中に問題が発生しました。保存済みの作業は安全です。",
+    "crdtErrorRetry": "もう一度試す",
+    "bodyLabel": "文書の本文",
+    "emptyTitle": "空のスペース",
+    "emptyBody": "サイドバーから文書を選んで書き始めましょう。",
+    "placeholder": "書き始めましょう…"
+  },
   "home": {
     "subtitle": "自由な執筆のマルチバース",
     "titleMain": "LIpsum",
@@ -7,12 +16,17 @@
     "tagline": "長文執筆のためのすっきりしたスペース — 小説、研究、エッセイ、日記。",
     "continueWriting": "執筆を続ける",
     "startNewSpace": "新しいスペースを始める",
+    "deviceSync": "デバイス同期",
+    "releaseTitle": "次のリリース：{{date}}",
+    "releaseBody": "次のリリースの前に、ローカル同期フォルダーかバックアップを設定してください — このブラウザーにしかないデータは失われることがあります。",
+    "releaseCountdown_one": "残り{{count}}日",
+    "releaseCountdown_other": "残り{{count}}日",
     "syncOffChip": "同期/バックアップ無効 · データが失われる可能性があります",
     "syncOnChip": "フォルダ同期オン",
     "syncOnTitle": "フォルダ同期が有効です",
     "syncOnBody": "このデバイスの「{{folder}}」フォルダに作業内容が同期されます。",
     "warningTitle": "プレリリースビルド",
-    "warningBody": "データ同期はありません。すべてブラウザ内に保存されており、キャッシュを消去すると作業内容が失われます。ユニバーサル設定 → 同期 でローカルフォルダへの同期を有効にできます。",
+    "warningBody": "データは同期されません。すべてブラウザー内にあり、キャッシュを消去すると作業内容も消えます。ローカルフォルダーへの同期は ユニバーサル設定 → ローカル同期 で有効にできます。",
     "versionLine": "バージョン {{version}}"
   },
   "about": {
@@ -27,7 +41,7 @@
     "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
     "statusLabel": "ステータス",
     "statusValueStrong": "{{version}}",
-    "statusValueRest": " — データ同期はありません。すべてのデータはローカルブラウザの IndexedDB に保存されます。ブラウザのキャッシュを消去すると、作業内容が失われます。",
+    "statusValueRest": " — 作業内容はローカルブラウザーのIndexedDBに保存されます。ペアリングするとデバイス間で直接同期され、暗号化されたクラウド同期はベータ版です。ブラウザーのデータを消去すると、ほかの場所に同期していないものはすべて失われます。",
     "feedbackBefore": "まだ構築中で、アイデアがたくさんあります",
     "feedbackAfter": "。何が良くて、何が悪くて、何があったらいいかをぜひ聞かせてください。フィードバックは大歓迎です。",
     "sourceLabel": "ソース"
@@ -43,7 +57,7 @@
       "preferences": "環境設定",
       "writing": "執筆",
       "data": "データ",
-      "account": "アカウント"
+      "profile": "アカウント"
     },
     "tabs": {
       "general": "一般",
@@ -58,12 +72,14 @@
       "citations": "引用スタイル",
       "annotation": "注釈",
       "backups": "バックアップ",
-      "sync": "同期",
+      "sync": "フォルダー同期",
+      "deviceSync": "デバイス同期",
       "export": "エクスポート / インポート",
       "data": "データ",
-      "account": "アカウント",
+      "profile": "プロフィール",
       "about": "アプリについて",
-      "language": "言語"
+      "language": "言語",
+      "cloudSync": "クラウド同期"
     },
     "language": {
       "title": "言語",
@@ -259,7 +275,7 @@
     "export": {
       "title": "エクスポート / インポート",
       "subtitle": "LIpsum Writer との間でデータを移動します。",
-      "comingSoonBody": ".zip への一括エクスポート、別の LIpsum バンドルまたは Markdown ディレクトリからのインポート。",
+      "comingSoonBody": ".Zip への一括エクスポート、別の LIpsum バンドルまたは Markdown ディレクトリからのインポート。",
       "formatLabel": "エクスポート形式",
       "formatHint": "ドキュメントごとおよびスペースごとのエクスポートは同じデフォルトを使用します。",
       "formats": {
@@ -283,7 +299,12 @@
       "importFailed": "インポート失敗：{{message}}",
       "comingSoonLabel": "その他の形式",
       "comingSoonHint": "Markdown フォルダまたは Obsidian vault からの一括エクスポートとインポート。",
-      "comingSoonTooltip": "予定中 — まだ利用できません。"
+      "comingSoonTooltip": "予定中 — まだ利用できません。",
+      "storageLabel": "ストレージの保護",
+      "storageHint": "ブラウザーが、このアプリのデータを自動削除から守ることに同意しているかどうかです。自動で要求されます。アプリをインストールすると、同意される可能性がずっと高くなります。",
+      "storagePersistent": "保護されています",
+      "storageBestEffort": "保証なし",
+      "storageUnsupported": "このブラウザーでは非対応"
     },
     "data": {
       "title": "データ",
@@ -300,11 +321,10 @@
     "about": {
       "title": "アプリについて",
       "subtitle": "ビルド情報とリンク。",
-      "comingSoonBody": "ストーリーは /about ページをご覧ください。このタブにはビルド情報、ライセンス、変更履歴が表示されます。",
       "versionLabel": "バージョン",
       "versionValue": "{{version}}",
-      "buildLabel": "ビルド",
-      "buildValue": "ローカル",
+      "commitLabel": "コミット",
+      "builtLabel": "ビルド日時",
       "licenseLabel": "ライセンス",
       "licenseValue": "PolyForm Noncommercial 1.0.0",
       "linksLabel": "リンク",
@@ -314,19 +334,9 @@
         "feedback": "フィードバックを送る"
       }
     },
-    "account": {
-      "title": "アカウント",
-      "subtitle": "サインイン、デバイス間同期、共有ワークスペース。",
-      "comingSoonBody": "クラウド同期は現在利用できません — Lotem はローカル専用です。アカウント、サインイン、共有ワークスペースは同期リリース時に追加されます。",
-      "signedOutLabel": "サインイン",
-      "signedOutHint": "クラウド同期はまだ利用できません。デザイン表示のために配置されています。",
-      "signInButton": "メールでサインイン",
-      "syncLabel": "このデバイスを同期",
-      "syncHint": "サインイン後、スペースが他のデバイスに複製されます。"
-    },
     "typography": {
       "title": "タイポグラフィ",
-      "subtitle": "すべてのワールドのデフォルト設定。個別のワールドで上書きできます。",
+      "subtitle": "すべての文書に適用されるエディター本文の既定値です。文書ごとに、文書インスペクターで上書きできます。",
       "comingSoonBody": "新しいワールドの文章フォント、UIフォント、デフォルト閲覧サイズ、行の高さ、文字数を選択します。",
       "proseFontLabel": "文章フォント",
       "uiFontLabel": "UI フォント",
@@ -335,7 +345,32 @@
       "lineHeightLabel": "行の高さ",
       "measureLabel": "文字数",
       "measureHint": "最大行幅。",
-      "measureValue": "64 ch · ~620 px"
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "エディターの書体",
+      "editorFontHint": "エディター本文に使う書体です。見出しやその他の画面は変わりません。",
+      "editorFontOptions": {
+        "serif": "セリフ",
+        "sans": "サンセリフ",
+        "mono": "等幅"
+      },
+      "editorSizeLabel": "エディターの文字サイズ",
+      "editorSizeHint": "エディター本文の文字サイズです。エディターにのみ適用されます。",
+      "editorSizeOptions": {
+        "sm": "小",
+        "base": "デフォルト",
+        "lg": "大",
+        "xl": "特大"
+      },
+      "previewLabel": "プレビュー",
+      "previewBody": "いろはにほへと ちりぬるを わかよたれそ つねならむ。あのイーハトーヴォのすきとおった風。",
+      "perDocLabel": "エディターの文字組み",
+      "perDocHint": "この文書では全体の既定値を上書きします。",
+      "perDocFontLabel": "書体",
+      "perDocSizeLabel": "文字サイズ",
+      "perDocUseDefault": "既定値を使用",
+      "perDocInheritedSuffix": "（既定）",
+      "followA11yLabel": "アクセシビリティの文字サイズに合わせる",
+      "followA11yHint": "オンにすると、エディターの文字も「アクセシビリティ」タブの文字サイズに合わせて拡大縮小されます。エディターの文字サイズを別にしたい場合はオフにしてください。"
     },
     "shortcuts": {
       "title": "ショートカット",
@@ -382,7 +417,7 @@
       "latestValue": "12分前 · 1,190語"
     },
     "sync": {
-      "title": "同期",
+      "title": "ローカル同期",
       "subtitle": "選択したフォルダにスペースをプッシュします。Google Drive、Dropbox、または iCloud フォルダを指定してデバイス間で同期します。",
       "unsupportedTitle": "このブラウザでは利用できません",
       "unsupportedBody": "フォルダ同期には File System Access API が必要です。デスクトップの Chrome、Edge、その他の Chromium ブラウザで利用可能です。対応ブラウザに切り替えてください。",
@@ -537,13 +572,13 @@
       },
       "backups": {
         "title": "バックアップ",
-        "subtitle": "このスペースをダウンロード、保持、復元できる .zip としてスナップショットします。",
+        "subtitle": "このスペースのスナップショットを .zip で作成し、ダウンロード、保管、復元ができます。",
         "retentionHint": "最新 {{count}} 件のスナップショットを保持 — 古いものは自動的に削除されます。",
         "snapshotNow": "今すぐスナップショット",
         "snapshotting": "スナップショット中…",
         "snapshotFailed": "スナップショット失敗：{{message}}",
         "historyTitle": "履歴",
-        "empty": "スナップショットがありません — 「“今すぐスナップショット”」で作成してください。",
+        "empty": "スナップショットがありません — 「今すぐスナップショット」で作成してください。",
         "columns": {
           "when": "日時",
           "kind": "種類",
@@ -575,7 +610,7 @@
       "sync": {
         "title": "同期",
         "subtitle": "このスペースを接続フォルダに手動またはスケジュールでプッシュします。同期はバックアップとは別です。",
-        "folderHint": "ユニバーサル設定 → 同期 でフォルダを接続してください。すべてのスペースで同じフォルダが使用されます。",
+        "folderHint": "ユニバーサル設定 → ローカル同期 でフォルダーを接続してください。すべてのスペースで同じフォルダーを使います。",
         "intervalHint": "このスペースが自動同期される頻度。ユニバーサル自動同期設定に従うには「デフォルト」を選択してください。",
         "syncNow": "このスペースを同期"
       },
@@ -591,6 +626,283 @@
         "cancel": "キャンセル",
         "confirm": "スペースを削除"
       }
+    },
+    "pairing": {
+      "title": "別のデバイスをペアリング",
+      "subtitle": "一方のデバイスがコードを表示し、もう一方が読み取ります。どちらから始めてもかまいません。",
+      "qrLabel": {
+        "offer": "このデバイスのペアリングコード",
+        "answer": "このデバイスの応答コード"
+      },
+      "payloadLabel": "または、この文字列をもう一方のデバイスにコピー",
+      "tooLarge": "このペアリングコードは大きすぎて表示できません。キャンセルしてもう一度お試しください。",
+      "symbolPosition": "シンボル {{index}} / {{total}}",
+      "previousSymbol": "前へ",
+      "nextSymbol": "次へ",
+      "creating": "このデバイスのコードを準備しています…",
+      "failed": "このデバイスでペアリングコードを準備できませんでした。閉じてもう一度お試しください。",
+      "expired": "コードの有効期限が切れました。両方のデバイスで閉じて最初からやり直してください — 新しいコードはすぐに作成できます。",
+      "keyConfirmationFailed": "デバイス間で同じ暗号化キーを確認できなかったため、ペアリングを中止しました。文章はそれぞれのデバイスに残っています。接続を確認してもう一度お試しください。暗号化設定を変更する前に、両方のデバイスをバックアップしてください。",
+      "keyMismatch": "このデバイスは相手を確認できませんでした。以前にペアリングしていますが、異なる身元が示されました。再びペアリングせず、デバイス一覧から削除してください。心当たりがない場合は、接続中のネットワークに注意してください。",
+      "openLabel": "別のデバイスをペアリング",
+      "openHint": "もう一方のデバイスが読み取れるコードを表示し、2台を直接同期させます。",
+      "retention": {
+        "label": "同期履歴の保存期間",
+        "hint": "これより長く離れていたデバイスは、履歴をたどらず、現在の内容から作り直されます。",
+        "days": "{{count}}日",
+        "oneYear": "1年"
+      },
+      "scan": {
+        "title": "もう一方のデバイスのコードを読み取る",
+        "cameraLabel": "カメラをコードに向けてください",
+        "cameraStartLabel": "カメラを使う",
+        "cameraStopLabel": "カメラを停止",
+        "cameraScanningLabel": "コードを探しています…",
+        "cameraDeniedLabel": "カメラの使用が許可されませんでした。写真をアップロードするか、下にコードを貼り付けることもできます。",
+        "cameraUnavailableLabel": "このデバイスで使えるカメラがありません。写真をアップロードするか、下にコードを貼り付けることもできます。",
+        "fileLabel": "コードの写真をアップロード",
+        "pasteLabel": "またはコードの文字列を貼り付け",
+        "submitLabel": "このコードを使う",
+        "unreadableLabel": "この画像からペアリングコードを読み取れませんでした。",
+        "unrecognised": "もう一方のデバイスのペアリングコードではないようです。",
+        "wrongSession": "このコードは別のペアリングのものです。使うには最初からやり直してください。",
+        "progress_one": "{{total}}個中{{received}}個のシンボルを読み取りました。残りのシンボル：{{missing}}。",
+        "progress_other": "{{total}}個中{{received}}個のシンボルを読み取りました。残りのシンボル：{{missing}}。",
+        "complete": "すべてのシンボルを読み取りました。"
+      },
+      "authenticating": "もう一方のデバイスのコードを確認しています…",
+      "confirm": {
+        "title": "コードが一致するか確認",
+        "body": "両方のデバイスに同じ6桁の数字が表示されるはずです。一致する場合だけ続けてください。",
+        "codeLabel": "確認コード",
+        "action": "コードが一致する",
+        "mismatch": "異なる場合は、閉じて最初からやり直してください。"
+      },
+      "complete": {
+        "title": "デバイスをペアリングしました",
+        "body": "このデバイスともう一方のデバイスが互いを信頼するようになりました。"
+      },
+      "startStep": {
+        "body": "一方のデバイスがコードを表示し、もう一方が読み取ります。このデバイスが先に行うことを選んでください。",
+        "showAction": "コードを表示してペアリングを始める",
+        "scanAction": "もう一方のデバイスのコードを読み取る"
+      },
+      "offerStep": {
+        "body": "もう一方のデバイスで「別のデバイスをペアリング」を開き、このコードを読み取ってください。",
+        "scanAction": "読み取れたので、応答を読み取る",
+        "showAction": "自分のコードをもう一度表示",
+        "ownCode": "これはこのデバイス自身のコードです。もう一方に表示されているコードを読み取ってください。"
+      },
+      "replyStep": {
+        "body": "あと少しです。最初に始めたデバイスでこの応答を読み取ってください。",
+        "revealAction": "もう一方のデバイス用のコードを表示",
+        "done": "コードが読み取られた",
+        "showAction": "コードをもう一度表示"
+      }
+    },
+    "devices": {
+      "title": "デバイス同期",
+      "subtitle": "すべてのデバイスで文章を同じ状態に保ちます。デバイスどうしが直接つながり、サーバーは経由しません。",
+      "list": {
+        "empty": "ほかのデバイスはまだありません。ペアリングすると、両方で文章を同じ状態に保てます。",
+        "thisDevice": "このデバイス",
+        "removed": "削除済み",
+        "added": "{{date}}にペアリング",
+        "lastConnected": "最終接続：{{when}}",
+        "neverConnected": "ペアリング後は未接続",
+        "remove": "削除",
+        "linkConnected": "接続済み",
+        "linkConnecting": "接続中",
+        "linkDropped": "切断されました",
+        "linkIdle": "未接続",
+        "reconnect": "再接続",
+        "reconnectLabel": "{{name}}に再接続",
+        "reconnectUnnamed": "このペアリング済みデバイスに再接続",
+        "removalLimitation": "デバイスを削除するとすぐに切断され、再接続できなくなりますが、すでにそこにある文章は消せません。紛失したデバイスには、すべてが残っていると考えてください。削除は取り消せます。もう一度ペアリングし、両側で数字を確認すると、同期が再開します。"
+      }
+    },
+    "profile": {
+      "title": "プロフィール",
+      "subtitle": "共同作業中の自分の表示方法です。このデバイスにだけ保存されます。",
+      "nameLabel": "表示名",
+      "nameHint": "共同作業中にカーソルの横に表示されます。任意です。",
+      "namePlaceholder": "匿名",
+      "hueLabel": "在席カラー",
+      "hueHint": "ほかの人に自分のカーソルと選択範囲を示す色です。",
+      "hues": {
+        "presence-1": "テラコッタ",
+        "presence-2": "スレートブルー",
+        "presence-3": "モスグリーン",
+        "presence-4": "プラム",
+        "presence-5": "オーカー"
+      },
+      "privacyNotice": "プロフィールがこのデバイスの外に出ることはありません。複数のタブで作業するとき、自分の文章とカーソルの目印になります。"
+    },
+    "cloud": {
+      "title": "クラウド同期（ベータ）",
+      "subtitle": "このスペースをデバイス間で同期します。文章はアップロード前にこのデバイスで暗号化され、当方が読むことはできません。",
+      "signIn": "サインイン",
+      "signOut": "サインアウト",
+      "signInHint": "先にパスフレーズを設定してください — 文章を暗号化できるまで同期は始まりません。",
+      "signInBlocked": "このデバイスには暗号化されていない文章があります。同期前に暗号化されるよう、先にパスフレーズを設定してください。",
+      "signInFailed": "サインインできませんでした。もう一度お試しください。",
+      "ack": {
+        "title": "サインインの前に",
+        "description": "ここでのクラウド同期は、同期の仕組みを紹介するためのものです。",
+        "noServer": "このアプリに独自のサーバーはありません。お使いのデバイス上で動くローカルアプリで、文章もそこにあります。同期はDexie Cloudを通じて試用として提供しています。",
+        "evaluation": "アカウントがまだない場合、サインインすると試用アカウントが自動で作成されます。試用アカウントの有効期間は3日だけです — その後、アカウントと同期済みデータが失われることがあります。",
+        "confirmLabel": "一時的な試用アカウントであり、同期済みデータが3日後に失われる可能性があることを理解しました",
+        "backupLabel": "ローカルのデバイス同期やバックアップを有効にしました（任意）",
+        "continue": "続ける",
+        "cancel": "キャンセル"
+      },
+      "keyless": {
+        "checkingTitle": "アカウントを取得しています…",
+        "checkingBody": "アカウントに暗号化キーがあるか確認しています。すぐに終わります。",
+        "fetchFailedTitle": "アカウントを取得できませんでした",
+        "fetchFailedBody": "同期サービスに接続できず、アカウントを確認できませんでした。このデバイスの文章は安全です。",
+        "fetchRetry": "もう一度試す",
+        "offlineTitle": "オフラインです",
+        "offlineBody": "オンラインに戻り次第、アカウントの取得を完了します。",
+        "lockedTitle": "文章はこのデバイスでロックされています",
+        "lockedBody": "このアカウントにはすでに暗号化キーがあります。別のデバイスで作成したパスフレーズを入力して、ここでロックを解除してください。",
+        "lockedAction": "今すぐロックを解除",
+        "noKeyTitle": "このアカウントにはまだ暗号化キーがありません",
+        "noKeyBody": "同期前に文章を暗号化するパスフレーズを設定します。ほかのデバイスのロック解除にも使います。",
+        "noKeyAction": "暗号化を設定"
+      },
+      "forgetDevice": "このデバイスから暗号化キーを消去",
+      "forgetDeviceHint": "このブラウザーからキーを削除します。同期済みデータとほかのデバイスには影響しません。",
+      "setUp": "暗号化を設定",
+      "unlock": "このデバイスでロックを解除",
+      "email": {
+        "label": "メール",
+        "placeholder": "you@example.com",
+        "submit": "続ける",
+        "cancel": "キャンセル"
+      },
+      "otp": {
+        "label": "ワンタイムコード",
+        "submit": "確認",
+        "cancel": "キャンセル"
+      },
+      "passphrase": {
+        "title": "パスフレーズを作成",
+        "description": "パスフレーズは、アップロード前に文章を暗号化します。12文字以上の、覚えられる長いものにしてください。",
+        "label": "パスフレーズ",
+        "confirmLabel": "パスフレーズの確認",
+        "placeholder": "12文字以上",
+        "tooShort": "12文字以上にしてください。",
+        "mismatch": "パスフレーズが一致しません。",
+        "strength": "強度",
+        "hintWeak": "弱い",
+        "hintFair": "普通",
+        "hintStrong": "強い",
+        "submit": "作成",
+        "cancel": "キャンセル"
+      },
+      "unlockDialog": {
+        "title": "このデバイスのロックを解除",
+        "description": "パスフレーズを入力して、このデバイスの文章を復号します。",
+        "label": "パスフレーズ",
+        "submit": "ロックを解除",
+        "cancel": "キャンセル",
+        "wrong": "パスフレーズが一致しません。もう一度試すか、復旧コードを使ってください。",
+        "useRecovery": "代わりに復旧コードを使う",
+        "recoveryLabel": "復旧コード",
+        "recoverySubmit": "復旧",
+        "recoveryWrong": "この復旧コードはこのアカウントのものではありません。",
+        "noEscrow": "このデバイスには、ロックを解除するキーがまだありません。先にサインインしてください — 暗号化されたキーはアカウントのデータと一緒に届きます。",
+        "failed": "ロックの解除中に問題が発生しました。もう一度お試しください。"
+      },
+      "recovery": {
+        "title": "復旧コードを保存",
+        "description": "すべてのデバイスでパスフレーズが失われたとき、暗号化された文章を取り戻す唯一の手段です。安全な場所に保管してください — もう一度表示することはできません。",
+        "passphraseNote": "このデバイスにパスフレーズを記憶させると便利で、サーバー上のコピーも保護されますが、デバイスの紛失や盗難には役立ちません。",
+        "codeNote": "復旧コードは、すべてのデバイスでパスフレーズが失われたときの唯一の手段です。パスフレーズとこのコードの両方を失うと、文章は復旧できません。",
+        "confirmStored": "復旧コードを安全な場所に保管しました",
+        "done": "完了"
+      },
+      "status": {
+        "label": "同期",
+        "initial": "開始しています",
+        "notInSync": "同期を待っています",
+        "pushing": "変更をアップロードしています",
+        "pulling": "変更をダウンロードしています",
+        "inSync": "最新です",
+        "offline": "オフライン",
+        "error": "同期の問題"
+      },
+      "reconcile": {
+        "failedTitle": "同期を完了できませんでした",
+        "failedBody": "ほかのデバイスの変更の一部がまだ反映されていません。文章は安全で、何も失われていません。",
+        "retry": "もう一度試す"
+      },
+      "disclosure": {
+        "title": "サーバーに見えるもの、見えないもの",
+        "hiddenTitle": "決して見えないもの",
+        "visibleTitle": "見えるもの",
+        "encrypted": "あなたの文章。文書とノートの内容、タイトル、注釈、引用の詳細はアップロード前にこのデバイスで暗号化されるため、サーバーに保存されるのは暗号文だけです。",
+        "ids": "記録の識別子と、記録どうしのつながり",
+        "timestamps": "記録の作成日時と変更日時",
+        "kinds": "ノートの種類、引用のキーと年",
+        "email": "サインインに使うメールアドレス",
+        "network": "同期の日時とIPアドレス"
+      },
+      "conflict": {
+        "bannerTitle": "これらのノートは別のデバイスでロックされています",
+        "bannerBody": "そのデバイスで作成したパスフレーズを入力してロックを解除してください。",
+        "bannerAction": "今すぐロックを解除",
+        "unlockTitle": "ノートのロックを解除",
+        "unlockDescription": "もう一方のデバイスで作成したパスフレーズを入力してください。今後はそのパスフレーズを使います。",
+        "unlockLabel": "パスフレーズ",
+        "unlockSubmit": "ロックを解除",
+        "unlockWrong": "パスフレーズが一致しません。もう一度お試しください。",
+        "noPassphrase": "そのパスフレーズがわかりません",
+        "eraseTitle": "アカウントのコピーを削除しますか？",
+        "eraseBody": "このデバイスが同期すると、Writerはアカウントの暗号化されたノートと添付ファイルを削除します。このデバイスで開ける文章は残ります。",
+        "eraseWarningTitle": "この操作は取り消せません",
+        "eraseWarningBody": "削除したコピーをアカウントから復元することはできません。ほかのデバイスには、ローカルのコピーやバックアップが残っている場合があります。",
+        "eraseFailed": "Writerはアカウントのコピーを削除できませんでした。正しいアカウントにサインインしているか確認してもう一度試すか、戻ってノートのロックを解除してください。",
+        "eraseWord": "削除",
+        "eraseConfirmLabel": "確認のため「{{word}}」と入力してください",
+        "eraseConfirm": "アカウントのコピーを削除",
+        "eraseBack": "戻る"
+      },
+      "deviceLimit": {
+        "title": "このアカウントにはすでに4台のデバイスがあります",
+        "body": "クラウド同期はベータ版で、現在は4台まで対応しています。使わなくなったデバイスの枠を空けるか、どれかでサインアウトしてから、ここでもう一度お試しください。",
+        "betaNotice": "クラウド同期はベータ版です。現在は1アカウント4台までで、今後増える予定です。大切な文章は、少なくとも1台のデバイスにローカルバックアップを残してください。"
+      },
+      "devices": {
+        "title": "あなたのデバイス",
+        "count": "{{limit}}台中{{used}}台を使用中",
+        "thisDevice": "このデバイス",
+        "deviceLabel": "デバイス {{number}}",
+        "thisDeviceBadge": "このデバイス",
+        "inactiveBadge": "休止中",
+        "joined": "{{date}}に追加",
+        "lastSeen": "最終確認：{{when}}",
+        "empty": "デバイスはまだありません。文章が暗号化されると、このデバイスが一覧に表示されます。",
+        "signOut": "サインアウト",
+        "signOutAria": "このデバイスでサインアウト",
+        "revoke": "枠を空ける",
+        "revokeAria": "{{name}}の枠を空ける",
+        "revokeTitle": "このデバイスの枠を空けますか？",
+        "revokeBody": "枠はすぐに空き、別のデバイスが使えるようになります。対象のデバイスにはサインアウトが求められますが、それまでは同期が続きます。",
+        "revokeConfirm": "枠を空ける",
+        "revokeCancel": "キャンセル"
+      },
+      "revoked": {
+        "title": "アカウント上のこのデバイスの枠が空けられました",
+        "body": "このデバイスはもう枠を使っていません。サインアウトすると完了します — 文章はこのデバイスに残ります。"
+      },
+      "backupNudge": {
+        "title": "これらのノートはこのデバイスにしかありません",
+        "body": "サインインしてバックアップしてください。それまでは、ブラウザーのデータを消すとノートも失われます。"
+      },
+      "tabTitle": "クラウド同期",
+      "tabSubtitle": "サインインすると、サーバーには読めない形で暗号化された文章を、クラウド経由でデバイス間で同期できます。"
     }
   },
   "notFound": {
@@ -617,7 +929,18 @@
     "creating": "作成中…",
     "submitLabel": "{{name}} へ進む",
     "newSpace": "新しいスペース",
-    "back": "戻る"
+    "back": "戻る",
+    "lock": {
+      "mismatchTitle": "アカウントの暗号化キーが変更されました",
+      "mismatchBody": "このデバイスのキーが異なるため、スペースの作成を停止しています。アカウント設定でキーの不一致を解決してください。",
+      "keylessTitle": "文章はこのデバイスでロックされています",
+      "keylessBody": "暗号化キーなしでサインインしているため、スペースの作成を停止しています。アカウント設定で暗号化のロックを解除するか、設定してください。",
+      "lockedTitle": "文章はロックされています",
+      "lockedBody": "このデバイスで暗号化がロックされているため、スペースを作成できませんでした。アカウント設定で解決してから、もう一度お試しください。",
+      "failedTitle": "問題が発生しました",
+      "failedBody": "スペースを作成できませんでした。もう一度お試しください。",
+      "action": "クラウド同期の設定を開く"
+    }
   },
   "dump": {
     "headerCount": "Brain space · 未整理 {{count}} 件",
@@ -626,8 +949,40 @@
     "mobileNote": "キャンバスにはマウスまたはトラックパッドが必要です。",
     "openInWrite": "書き込みモードで開く →"
   },
+  "notebook": {
+    "choosePhotos": "写真を選ぶ",
+    "takePhoto": "写真を撮る",
+    "emptyTitle": "ページはまだありません",
+    "emptyBody": "写真を追加するか、複数の画像を選んで、このノートブックを始めましょう。",
+    "processing": "ノートブックのページを準備しています…",
+    "importError": "選択した写真を追加できませんでした",
+    "remainingPhotos_zero": "このノートブックはいっぱいです。ページを削除するか、別のノートブックを選んでください。",
+    "remainingPhotos_one": "このノートブックに追加できる写真はあと1枚です。1枚だけ選んでもう一度お試しください。",
+    "remainingPhotos_other": "このノートブックに追加できる写真はあと{{count}}枚です。枚数を減らしてもう一度お試しください。",
+    "pageUnavailable": "このノートブックのページ画像を表示できません。",
+    "loading": "ノートブックを読み込んでいます…",
+    "pageRail": "ノートブックのページ",
+    "pageLabel": "{{page}}ページ",
+    "pagePosition": "{{current}} / {{total}}ページ",
+    "previousPage": "前のページ",
+    "nextPage": "次のページ",
+    "pageActions": "ページの操作",
+    "rotateClockwise": "右に回転",
+    "moveEarlier": "前へ移動",
+    "moveLater": "後ろへ移動",
+    "deletePage": "ページを削除",
+    "deletePageTitle": "ページを削除しますか？",
+    "deletePageDescription": "このページと保存された画像が完全に削除されます。",
+    "cancel": "キャンセル",
+    "originalView": "元の画像",
+    "vectorView": "ベクター",
+    "vectorPage": "{{page}}ページのベクター",
+    "vectorInvalid": "保存されたベクターページを検証できませんでした。元の画像は引き続き使えます。",
+    "pageActionError": "このノートブックのページを更新できませんでした"
+  },
   "brainSpace": {
     "canvas": {
+      "pdfFailed": "このPDFをBrainSpaceに追加できませんでした。ファイルがこのスペースのライブラリにあるか確認して、もう一度お試しください。",
       "emptyTitle": "ダンプを始める",
       "emptyHint": "下からカードタイプを選んでください",
       "pendingHint": "別のノートを Shift+クリックして接続 · Esc でキャンセル"
@@ -637,6 +992,8 @@
       "addPicture": "画像を追加",
       "addPictureCta": "画像を追加",
       "openLinkedDoc": "リンクされたドキュメントを開く",
+      "openLinkedPdf": "リンクされたPDFを開く",
+      "pdfUnavailable": "PDFを利用できません",
       "fetchedContent": "取得済みコンテンツ",
       "openDetailsLabel": "詳細を開く",
       "openDetailsTitle": "詳細パネルを開く",
@@ -678,6 +1035,21 @@
       "untitledNote": "（無題）",
       "removeConnection": "接続を削除",
       "deleteNote": "ノートを削除"
+    },
+    "kinds": {
+      "note": "考え",
+      "char": "人物",
+      "place": "場所",
+      "lore": "設定",
+      "question": "質問",
+      "source": "出典",
+      "claim": "主張",
+      "figure": "図",
+      "todo": "やること",
+      "loose-end": "未解決",
+      "blank": "空白",
+      "image": "画像",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -712,7 +1084,7 @@
     "breadcrumb": "資料 / ",
     "entries": "{{count}} 件",
     "searchPlaceholder": "著者、タグ、年…",
-    "upload": "↑ .bib / .ris をアップロード",
+    "upload": "↑ .Bib / .ris をアップロード",
     "add": "追加",
     "cancel": "キャンセル",
     "columns": {
@@ -724,13 +1096,13 @@
       "used": "使用"
     },
     "style": "スタイル — Chicago（著者-日付）",
-    "exportBib": ".bib としてエクスポート",
+    "exportBib": ".Bib としてエクスポート",
     "summary": "{{filtered}} 件表示中 · このページに {{shown}} 件",
     "prevPage": "前のページ",
     "nextPage": "次のページ",
     "empty": "引用がまだありません",
     "noMatch": "検索に一致する行がありません。",
-    "importHint": ".bib をインポートするか、手動で追加してください。",
+    "importHint": ".Bib をインポートするか、手動で追加してください。",
     "pasteHeader": "BibTeX またはタイトルを貼り付け",
     "addCitation": "引用を追加",
     "manualCancel": "キャンセル",
@@ -788,6 +1160,157 @@
     },
     "manualAdd": {
       "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "ライブラリ",
+    "heading": "ライブラリ",
+    "emptyCaption": "PDFをアップロードすると、文章の横で読んだりハイライトしたりできます。",
+    "upload": {
+      "action": "PDFを追加",
+      "busy": "PDFを追加しています…",
+      "reason": {
+        "failed": "{{name}}をアップロードできませんでした。",
+        "mime": "{{name}}はPDFではありません。",
+        "size": "{{name}}は50 MBの上限を超えています。",
+        "not-pdf": "{{name}}は有効なPDFではありません。",
+        "corrupt": "{{name}}を読み取れませんでした — 破損している可能性があります。"
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}}ページ",
+      "pages_other": "{{count}}ページ",
+      "openAria": "{{name}}を開く",
+      "deleteAria": "{{name}}を削除",
+      "deleteTitle": "このPDFを削除しますか？",
+      "deleteDescription": "このPDFのハイライトは削除されます。ノートの文章は残りますが、出典は失われます。",
+      "deleteConfirm": "削除",
+      "deleteCancel": "キャンセル"
+    },
+    "row": {
+      "highlights_one": "ハイライト{{count}}件",
+      "highlights_other": "ハイライト{{count}}件",
+      "noHighlights": "—",
+      "menuAria": "{{name}}の操作",
+      "menuOpen": "開く",
+      "menuDelete": "削除…"
+    },
+    "list": {
+      "counts": "PDF {{pdfs}}件 · 注釈 {{annotations}}件",
+      "searchPlaceholder": "タイトル、著者、タグを検索…",
+      "searchLabel": "ライブラリを検索",
+      "filtersLabel": "ライブラリを絞り込む",
+      "filterAll": "すべて",
+      "filterUnread": "未読",
+      "filterAnnotated": "注釈あり",
+      "filterCited": "引用済み",
+      "citedUnavailable": "引用とのリンクが必要です — まだ利用できません。",
+      "sortValue": "並べ替え：{{value}}",
+      "sortRecent": "最近使った順",
+      "sortName": "名前",
+      "sortPages": "ページ数",
+      "groupToday": "今日追加",
+      "groupThisWeek": "今週",
+      "empty": "一致するPDFがありません。",
+      "footerShowing": "{{total}}件中{{shown}}件を表示 · このページのどこにでもファイルをドロップできます",
+      "footerBrainSpace": "<strong>brain space</strong>への追加は任意です — リーダーから、または行をボードにドラッグして追加できます",
+      "dropHint": "PDFをドロップして追加"
+    },
+    "viewer": {
+      "prevPage": "前のページ",
+      "nextPage": "次のページ",
+      "pageReadout": "{{page}} / {{total}}ページ",
+      "pageLabel": "{{page}} / {{total}}ページ",
+      "loading": "ページを表示しています…",
+      "errorTitle": "このPDFを表示できませんでした。",
+      "errorBody": "ファイルが破損しているか、リーダーを起動できなかった可能性があります。",
+      "retry": "もう一度試す"
+    }
+  },
+  "mediaViewer": {
+    "back": "ライブラリに戻る",
+    "missingTitle": "PDFが見つかりません",
+    "missingCaption": "このPDFはライブラリにありません。"
+  },
+  "mediaPicker": {
+    "title": "PDFを選ぶ",
+    "description": "ライブラリのPDFを添付するか、新しくアップロードしてください。",
+    "empty": "PDFはまだありません — アップロードすると添付できます。",
+    "choose": "選ぶ"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "黄",
+      "pink": "ピンク",
+      "blue": "青",
+      "green": "緑",
+      "ash": "ラベンダー"
+    },
+    "markAria": "ハイライト、{{color}}：{{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "選択範囲に注釈を付ける",
+    "underline": "下線",
+    "strikethrough": "取り消し線",
+    "note": "メモ",
+    "cite": "引用",
+    "noteEyebrow": "{{page}}ページ · ハイライト＋メモ",
+    "noteCancelHint": "Escでキャンセル",
+    "noteSaveHint": "↵ 保存",
+    "noteSaving": "保存中…",
+    "noteSaveFailed": "メモを保存できませんでした。Enterキーを押してもう一度お試しください。",
+    "notePlaceholder": "メモを書く…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "メモを追加…",
+    "editNote": "メモを編集…",
+    "remove": "{{kind}}を削除",
+    "kinds": {
+      "highlight": "ハイライト",
+      "underline": "下線",
+      "strikethrough": "取り消し線"
+    }
+  },
+  "pdfHighlights": {
+    "title": "ハイライトとメモ",
+    "pageLabel": "{{page}}ページ",
+    "emptyCaption": "PDFの文字を選択するとハイライトできます。",
+    "timestampWithNote": "{{time}} · メモ"
+  },
+  "pdfReader": {
+    "thumbsToggle": "ページのサムネイル",
+    "railToggle": "リーダーのパネル",
+    "info": "文書情報",
+    "overflow": "詳細",
+    "focus": {
+      "enter": "フォーカスモード",
+      "exit": "フォーカスモードを終了"
+    },
+    "tick": "{{page}}ページのハイライト",
+    "crumbSuffix": " · {{page}} / {{total}}ページ",
+    "thumbs": {
+      "region": "ページのサムネイル",
+      "page": "{{page}}ページ"
+    },
+    "rows": {
+      "name": "名前",
+      "pages": "ページ数",
+      "size": "サイズ",
+      "added": "追加日",
+      "highlights": "ハイライト"
+    },
+    "menu": {
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "resetZoom": "拡大率をリセット",
+      "addToBrainSpace": "BrainSpaceに追加",
+      "openLibrary": "ライブラリを開く"
+    },
+    "zoom": {
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "reset": "拡大率をリセット（現在{{pct}}%）"
     }
   }
 }

@@ -6,9 +6,20 @@
   "about": "Teave",
   "settings": "Seaded",
   "help": "Abi",
-  "back": "tagasi",
+  "back": "Tagasi",
   "comingSoon": {
     "tooltip": "Tulekul",
     "defaultHint": "Pole veel saadaval — tulekul."
+  },
+  "controls": {
+    "close": "Sulge",
+    "dismiss": "Peida",
+    "clearSearch": "Tühjenda otsing",
+    "skipToContent": "Liigu sisu juurde",
+    "imagePreview": "Pildi eelvaade täissuuruses.",
+    "closeImage": "Sulge pilt",
+    "previousImage": "Eelmine pilt",
+    "nextImage": "Järgmine pilt",
+    "settingsSections": "Seadete jaotised"
   }
 }
