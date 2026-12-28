@@ -593,7 +593,7 @@
           "auto": "ʻotomētiki",
           "snapshot": "Fakaʻasi"
         },
-        "download": "↓ Tikiake",
+        "download": "Tikiake",
         "delete": "Fakaʻauha",
         "deleteConfirm": "Fakaʻauha ʻa e fakaʻasi ko ʻeni? ʻOku ʻikai lava ke toe fokotuʻu.",
         "deleted": "Kuo fakaʻauha ʻa e fakaʻasi.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Ngaahi Hoko / ",
     "entries": "{{count}} ngaahi ulufale",
     "searchPlaceholder": "Kau tohi, ngaahi fakatohu, taʻu…",
-    "upload": "↑ Hikiange .bib / .ris",
+    "upload": "Hikiange .bib / .ris",
     "add": "Fakaʻaongaʻi",
     "cancel": "Fakaʻauha",
     "columns": {

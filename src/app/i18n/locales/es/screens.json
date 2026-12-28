@@ -593,7 +593,7 @@
           "auto": "Auto",
           "snapshot": "Instantánea"
         },
-        "download": "↓ Descargar",
+        "download": "Descargar",
         "delete": "Eliminar",
         "deleteConfirm": "¿Eliminar esta instantánea? Esto no se puede deshacer.",
         "deleted": "Instantánea eliminada.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Fuentes / ",
     "entries": "{{count}} entradas",
     "searchPlaceholder": "Autores, etiquetas, año…",
-    "upload": "↑ Subir .bib / .ris",
+    "upload": "Subir .bib / .ris",
     "add": "Añadir",
     "cancel": "Cancelar",
     "columns": {

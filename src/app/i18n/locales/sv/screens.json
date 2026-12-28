@@ -593,7 +593,7 @@
           "auto": "Auto",
           "snapshot": "Ögonblicksbild"
         },
-        "download": "↓ Ladda ned",
+        "download": "Ladda ned",
         "delete": "Ta bort",
         "deleteConfirm": "Ta bort den här ögonblicksbilden? Det kan inte ångras.",
         "deleted": "Ögonblicksbild borttagen.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Källor / ",
     "entries": "{{count}} poster",
     "searchPlaceholder": "Författare, koder, år…",
-    "upload": "↑ Ladda upp .bib / .ris",
+    "upload": "Ladda upp .bib / .ris",
     "add": "Lägg till",
     "cancel": "Avbryt",
     "columns": {

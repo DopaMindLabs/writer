@@ -593,7 +593,7 @@
           "auto": "Aunoa",
           "snapshot": "Va'aiga"
         },
-        "download": "↓ Tikiake",
+        "download": "Tikiake",
         "delete": "Tapeese",
         "deleteConfirm": "Tapeese lenei va'aiga? E le mafai ona toe fa'afo'i.",
         "deleted": "Ua tapeese le va'aiga.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Puna / ",
     "entries": "{{count}} ulufale",
     "searchPlaceholder": "Tusitala, fa'ailoga, tausaga…",
-    "upload": "↑ Tukiake .bib / .ris",
+    "upload": "Tukiake .bib / .ris",
     "add": "Fa'aopoopo",
     "cancel": "Fa'aleaogaina",
     "columns": {

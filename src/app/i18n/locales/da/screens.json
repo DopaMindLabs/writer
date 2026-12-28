@@ -593,7 +593,7 @@
           "auto": "Auto",
           "snapshot": "Snapshot"
         },
-        "download": "↓ Download",
+        "download": "Download",
         "delete": "Slet",
         "deleteConfirm": "Slet dette snapshot? Det kan ikke fortrydes.",
         "deleted": "Snapshot slettet.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Kilder / ",
     "entries": "{{count}} poster",
     "searchPlaceholder": "Forfattere, koder, år…",
-    "upload": "↑ Upload .bib / .ris",
+    "upload": "Upload .bib / .ris",
     "add": "Tilføj",
     "cancel": "Annullér",
     "columns": {

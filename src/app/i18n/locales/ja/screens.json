@@ -593,7 +593,7 @@
           "auto": "自動",
           "snapshot": "スナップショット"
         },
-        "download": "↓ ダウンロード",
+        "download": "ダウンロード",
         "delete": "削除",
         "deleteConfirm": "このスナップショットを削除しますか？この操作は元に戻せません。",
         "deleted": "スナップショットを削除しました。",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "資料 / ",
     "entries": "{{count}} 件",
     "searchPlaceholder": "著者、タグ、年…",
-    "upload": "↑ .Bib / .ris をアップロード",
+    "upload": ".Bib / .ris をアップロード",
     "add": "追加",
     "cancel": "キャンセル",
     "columns": {

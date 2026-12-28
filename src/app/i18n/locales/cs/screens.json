@@ -594,7 +594,7 @@
           "auto": "Auto",
           "snapshot": "Snímek"
         },
-        "download": "↓ Stáhnout",
+        "download": "Stáhnout",
         "delete": "Smazat",
         "deleteConfirm": "Smazat tento snímek? Tuto akci nelze vrátit.",
         "deleted": "Snímek smazán.",
@@ -1085,7 +1085,7 @@
     "breadcrumb": "Zdroje / ",
     "entries": "{{count}} záznamů",
     "searchPlaceholder": "Autoři, zkratky, rok…",
-    "upload": "↑ Nahrát .bib / .ris",
+    "upload": "Nahrát .bib / .ris",
     "add": "Přidat",
     "cancel": "Zrušit",
     "columns": {

@@ -593,7 +593,7 @@
           "auto": "Automaatne",
           "snapshot": "Hetktõmmis"
         },
-        "download": "↓ Laadi alla",
+        "download": "Laadi alla",
         "delete": "Kustuta",
         "deleteConfirm": "Kustuta see hetktõmmis? Seda ei saa tagasi võtta.",
         "deleted": "Hetktõmmis kustutatud.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Allikad / ",
     "entries": "{{count}} kirjet",
     "searchPlaceholder": "Autorid, sildid, aasta…",
-    "upload": "↑ Lae üles .bib / .ris",
+    "upload": "Lae üles .bib / .ris",
     "add": "Lisa",
     "cancel": "Tühista",
     "columns": {

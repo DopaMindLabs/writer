@@ -595,7 +595,7 @@
           "auto": "Auto",
           "snapshot": "Migawka"
         },
-        "download": "↓ Pobierz",
+        "download": "Pobierz",
         "delete": "Usuń",
         "deleteConfirm": "Usunąć tę migawkę? Tej operacji nie można cofnąć.",
         "deleted": "Migawka usunięta.",
@@ -1088,7 +1088,7 @@
     "breadcrumb": "Źródła / ",
     "entries": "{{count}} wpisów",
     "searchPlaceholder": "Autorzy, etykiety, rok…",
-    "upload": "↑ Wgraj .bib / .ris",
+    "upload": "Wgraj .bib / .ris",
     "add": "Dodaj",
     "cancel": "Anuluj",
     "columns": {

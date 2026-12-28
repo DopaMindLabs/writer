@@ -593,7 +593,7 @@
           "auto": "ራስ-ሰር",
           "snapshot": "ስናፕሾት"
         },
-        "download": "↓ አውርድ",
+        "download": "አውርድ",
         "delete": "ሰርዝ",
         "deleteConfirm": "ይህን ስናፕሾት ሰርዝ? ቀልብ የለም።",
         "deleted": "ስናፕሾቱ ተሰርዟል።",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "ምንጮች / ",
     "entries": "{{count}} ግቤቶች",
     "searchPlaceholder": "ደራሲዎች፣ መለያዎች፣ ዓመት…",
-    "upload": "↑ .Bib / .ris አስጫን",
+    "upload": ".Bib / .ris አስጫን",
     "add": "አክል",
     "cancel": "ሰርዝ",
     "columns": {

@@ -593,7 +593,7 @@
           "auto": "Auto",
           "snapshot": "Snapshot"
         },
-        "download": "↓ Downloaden",
+        "download": "Downloaden",
         "delete": "Verwijderen",
         "deleteConfirm": "Deze snapshot verwijderen? Geen ongedaan maken.",
         "deleted": "Snapshot verwijderd.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Bronnen / ",
     "entries": "{{count}} items",
     "searchPlaceholder": "Auteurs, tags, jaar…",
-    "upload": "↑ .Bib / .ris uploaden",
+    "upload": ".Bib / .ris uploaden",
     "add": "Toevoegen",
     "cancel": "Annuleren",
     "columns": {

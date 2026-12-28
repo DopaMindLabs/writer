@@ -594,7 +594,7 @@
           "auto": "Automatinis",
           "snapshot": "Momentinė kopija"
         },
-        "download": "↓ Atsisiųsti",
+        "download": "Atsisiųsti",
         "delete": "Ištrinti",
         "deleteConfirm": "Ištrinti šią momentinę kopiją? Tai negali būti atšaukta.",
         "deleted": "Momentinė kopija ištrinta.",
@@ -1085,7 +1085,7 @@
     "breadcrumb": "Šaltiniai / ",
     "entries": "{{count}} įrašai",
     "searchPlaceholder": "Autoriai, žymos, metai…",
-    "upload": "↑ Įkelti .bib / .ris",
+    "upload": "Įkelti .bib / .ris",
     "add": "Pridėti",
     "cancel": "Atšaukti",
     "columns": {

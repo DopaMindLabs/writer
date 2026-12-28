@@ -593,7 +593,7 @@
           "auto": "Sjálfvirkt",
           "snapshot": "Skyndimynd"
         },
-        "download": "↓ Hlaða niður",
+        "download": "Hlaða niður",
         "delete": "Eyða",
         "deleteConfirm": "Eyða þessari skyndimynd? Þetta er ekki hægt að afturkalla.",
         "deleted": "Skyndimynd eytt.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Heimildir / ",
     "entries": "{{count}} færslur",
     "searchPlaceholder": "Höfundar, merki, ár…",
-    "upload": "↑ Hlaða upp .bib / .ris",
+    "upload": "Hlaða upp .bib / .ris",
     "add": "Bæta við",
     "cancel": "Hætta við",
     "columns": {

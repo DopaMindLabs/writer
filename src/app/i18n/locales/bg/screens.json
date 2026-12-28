@@ -593,7 +593,7 @@
           "auto": "Автоматично",
           "snapshot": "Снимка"
         },
-        "download": "↓ Изтегли",
+        "download": "Изтегли",
         "delete": "Изтрий",
         "deleteConfirm": "Да се изтрие тази снимка? Това не може да се отмени.",
         "deleted": "Снимката е изтрита.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Източници / ",
     "entries": "{{count}} записа",
     "searchPlaceholder": "Автори, етикети, година…",
-    "upload": "↑ Качи .bib / .ris",
+    "upload": "Качи .bib / .ris",
     "add": "Добави",
     "cancel": "Отмени",
     "columns": {

@@ -593,7 +593,7 @@
           "auto": "Auto",
           "snapshot": "Snapshot"
         },
-        "download": "↓ Download",
+        "download": "Download",
         "delete": "Delete",
         "deleteConfirm": "Delete this snapshot? This cannot be undone.",
         "deleted": "Snapshot deleted.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Sources / ",
     "entries": "{{count}} entries",
     "searchPlaceholder": "Authors, tags, year…",
-    "upload": "↑ Upload .bib / .ris",
+    "upload": "Upload .bib / .ris",
     "add": "Add",
     "cancel": "Cancel",
     "columns": {

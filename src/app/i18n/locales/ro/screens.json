@@ -594,7 +594,7 @@
           "auto": "Auto",
           "snapshot": "Snapshot"
         },
-        "download": "↓ Descarcă",
+        "download": "Descarcă",
         "delete": "Șterge",
         "deleteConfirm": "Ștergi acest snapshot? Această acțiune nu poate fi anulată.",
         "deleted": "Snapshot șters.",
@@ -1085,7 +1085,7 @@
     "breadcrumb": "Surse / ",
     "entries": "{{count}} înregistrări",
     "searchPlaceholder": "Autori, etichete, an…",
-    "upload": "↑ Încarcă .bib / .ris",
+    "upload": "Încarcă .bib / .ris",
     "add": "Adaugă",
     "cancel": "Anulează",
     "columns": {

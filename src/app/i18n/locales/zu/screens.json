@@ -593,7 +593,7 @@
           "auto": "Okuzenzakalelayo",
           "snapshot": "Isithombe sesimo"
         },
-        "download": "↓ Klandula",
+        "download": "Klandula",
         "delete": "Susa",
         "deleteConfirm": "Susa lesi sithombe sesimo? Akubuyi.",
         "deleted": "Isithombe sesimo sisusiwe.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Imithombo / ",
     "entries": "{{count}} izingeniso",
     "searchPlaceholder": "Ababhali, imilayezo, unyaka…",
-    "upload": "↑ Layisha .bib / .ris",
+    "upload": "Layisha .bib / .ris",
     "add": "Engeza",
     "cancel": "Khansela",
     "columns": {

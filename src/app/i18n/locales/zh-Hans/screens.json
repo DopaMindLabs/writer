@@ -593,7 +593,7 @@
           "auto": "自动",
           "snapshot": "快照"
         },
-        "download": "↓ 下载",
+        "download": "下载",
         "delete": "删除",
         "deleteConfirm": "删除此快照？此操作无法撤销。",
         "deleted": "快照已删除。",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "资料 / ",
     "entries": "{{count}} 条",
     "searchPlaceholder": "作者、标签、年份…",
-    "upload": "↑ 上传 .bib / .ris",
+    "upload": "上传 .bib / .ris",
     "add": "添加",
     "cancel": "取消",
     "columns": {

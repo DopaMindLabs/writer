@@ -593,7 +593,7 @@
           "auto": "Auto",
           "snapshot": "Øyeblikksbilde"
         },
-        "download": "↓ Last ned",
+        "download": "Last ned",
         "delete": "Slett",
         "deleteConfirm": "Slett dette øyeblikksbildet? Dette kan ikke angres.",
         "deleted": "Øyeblikksbilde slettet.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Kilder / ",
     "entries": "{{count}} oppføringer",
     "searchPlaceholder": "Forfattere, koder, år…",
-    "upload": "↑ Last opp .bib / .ris",
+    "upload": "Last opp .bib / .ris",
     "add": "Legg til",
     "cancel": "Avbryt",
     "columns": {

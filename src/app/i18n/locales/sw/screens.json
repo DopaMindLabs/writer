@@ -593,7 +593,7 @@
           "auto": "Otomatiki",
           "snapshot": "Picha ya hali"
         },
-        "download": "↓ Pakua",
+        "download": "Pakua",
         "delete": "Futa",
         "deleteConfirm": "Futa picha hii ya hali? Haiwezekani kurudisha.",
         "deleted": "Picha ya hali imefutwa.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Vyanzo / ",
     "entries": "{{count}} ingizo",
     "searchPlaceholder": "Waandishi, lebo, mwaka…",
-    "upload": "↑ Pakia .bib / .ris",
+    "upload": "Pakia .bib / .ris",
     "add": "Ongeza",
     "cancel": "Ghairi",
     "columns": {

@@ -593,7 +593,7 @@
           "auto": "Àìfọwọ́kan",
           "snapshot": "Àwòrán"
         },
-        "download": "↓ Gba gbà",
+        "download": "Gba gbà",
         "delete": "Pa",
         "deleteConfirm": "Pa àwòrán yìí? Kò lè padà.",
         "deleted": "À ti pa àwòrán.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Àwọn orísun / ",
     "entries": "{{count}} àwọn ìwò",
     "searchPlaceholder": "Àwọn òǹkọ̀wé, àmì, ọdún…",
-    "upload": "↑ Gbe .bib / .ris sókè",
+    "upload": "Gbe .bib / .ris sókè",
     "add": "Fikún",
     "cancel": "Fagilé",
     "columns": {

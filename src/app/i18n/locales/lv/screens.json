@@ -594,7 +594,7 @@
           "auto": "Automātisks",
           "snapshot": "Momentuzņēmums"
         },
-        "download": "↓ Lejupielādēt",
+        "download": "Lejupielādēt",
         "delete": "Dzēst",
         "deleteConfirm": "Dzēst šo momentuzņēmumu? To nevar atsaukt.",
         "deleted": "Momentuzņēmums izdzēsts.",
@@ -1084,7 +1084,7 @@
     "breadcrumb": "Avoti / ",
     "entries": "{{count}} ieraksti",
     "searchPlaceholder": "Autori, birkas, gads…",
-    "upload": "↑ Augšupielādēt .bib / .ris",
+    "upload": "Augšupielādēt .bib / .ris",
     "add": "Pievienot",
     "cancel": "Atcelt",
     "columns": {

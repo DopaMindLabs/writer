@@ -593,7 +593,7 @@
           "auto": "Aunoa",
           "snapshot": "Tirohanga"
         },
-        "download": "↓ Tikiake",
+        "download": "Tikiake",
         "delete": "Mukua",
         "deleteConfirm": "Mukua tēnei tirohanga? Kāore e taea te whakahoki.",
         "deleted": "Kua mukua te tirohanga.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Ngā Puna / ",
     "entries": "{{count}} urunga",
     "searchPlaceholder": "Ngā kaituhi, ngā tohu, te tau…",
-    "upload": "↑ Tukiake .bib / .ris",
+    "upload": "Tukiake .bib / .ris",
     "add": "Tāpiri",
     "cancel": "Whakakore",
     "columns": {

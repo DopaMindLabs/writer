@@ -1170,7 +1170,7 @@ including safe-vector documents, before any rows are written.
 | WHEN | `backup.when` | Relative time ("just now", "12 min ago", "3 h ago", "2 d ago", or ISO date for older entries) |
 | KIND | `backup.kind` | Currently always `manual` |
 | SIZE | `backup.size` | Human-readable (B / kB / MB) |
-| Actions | — | `restore` for `archive-v3` · `↓ download` (re-downloads the stored blob) · `delete` (confirm dialog → row removed) |
+| Actions | — | `restore` for `archive-v3` · `download` (re-downloads the stored blob) · `delete` (confirm dialog → row removed) |
 
 Settings → Export / import accepts structured archives.
 

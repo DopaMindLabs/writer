@@ -593,7 +593,7 @@
           "auto": "Auto",
           "snapshot": "Snapshot"
         },
-        "download": "↓ Herunterladen",
+        "download": "Herunterladen",
         "delete": "Löschen",
         "deleteConfirm": "Diesen Snapshot löschen? Kein Zurück.",
         "deleted": "Snapshot gelöscht.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Quellen / ",
     "entries": "{{count}} Einträge",
     "searchPlaceholder": "Autoren, Tags, Jahr…",
-    "upload": "↑ .Bib / .ris hochladen",
+    "upload": ".Bib / .ris hochladen",
     "add": "Hinzufügen",
     "cancel": "Abbrechen",
     "columns": {

@@ -7,6 +7,7 @@ import {
   Icon,
   PlusIcon,
   SearchField,
+  UploadIcon,
 } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 
@@ -54,6 +55,7 @@ export const CitationsToolbar = ({
         >
           {(open) => (
             <Button kind="ghost" size="sm" onClick={open} data-testid="citations-upload">
+              <Icon icon={UploadIcon} size="xs" />
               {t('citations.upload')}
             </Button>
           )}

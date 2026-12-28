@@ -593,7 +593,7 @@
           "auto": "Automatikus",
           "snapshot": "Pillanatkép"
         },
-        "download": "↓ Letöltés",
+        "download": "Letöltés",
         "delete": "Törlés",
         "deleteConfirm": "Törli ezt a pillanatképet? Ez nem vonható vissza.",
         "deleted": "Pillanatkép törölve.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Források / ",
     "entries": "{{count}} bejegyzés",
     "searchPlaceholder": "Szerzők, címkék, év…",
-    "upload": "↑ .Bib / .ris feltöltése",
+    "upload": ".Bib / .ris feltöltése",
     "add": "Hozzáadás",
     "cancel": "Mégse",
     "columns": {

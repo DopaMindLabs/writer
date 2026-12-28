@@ -175,8 +175,8 @@
     "profile": "Profile",
     "accessibility": "Accessibility",
     "about": "About",
-    "helpLink": "Help Center →",
-    "fullSettings": "Universal settings →",
+    "helpLink": "Help Center",
+    "fullSettings": "Universal settings",
     "off": "Off",
     "on": "On",
     "tourCheckmark": "Completed"

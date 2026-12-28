@@ -593,7 +593,7 @@
           "auto": "Ta atomatik",
           "snapshot": "Hoto"
         },
-        "download": "↓ Zazzage",
+        "download": "Zazzage",
         "delete": "Share",
         "deleteConfirm": "Share wannan hoto? Ba za a iya dawo da shi ba.",
         "deleted": "An share hoto.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "Tushe / ",
     "entries": "{{count}} bayanan",
     "searchPlaceholder": "Marubuta, tags, shekara…",
-    "upload": "↑ Ɗora .bib / .ris",
+    "upload": "Ɗora .bib / .ris",
     "add": "Ƙara",
     "cancel": "Soke",
     "columns": {

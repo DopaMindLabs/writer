@@ -596,7 +596,7 @@
           "auto": "Uathoibríoch",
           "snapshot": "Pictiúr-ghrianghraf"
         },
-        "download": "↓ Íoslódáil",
+        "download": "Íoslódáil",
         "delete": "Scrios",
         "deleteConfirm": "An bhfuil tú ag iarraidh an pictiúr-ghrianghraf seo a scriosadh? Ní féidir seo a chúlghairm.",
         "deleted": "Pictiúr-ghrianghraf scriosta.",
@@ -1091,7 +1091,7 @@
     "breadcrumb": "Foinsí / ",
     "entries": "{{count}} iontrálacha",
     "searchPlaceholder": "Údair, clibeanna, bliain…",
-    "upload": "↑ Uaslódáil .bib / .ris",
+    "upload": "Uaslódáil .bib / .ris",
     "add": "Cuir leis",
     "cancel": "Cealaigh",
     "columns": {

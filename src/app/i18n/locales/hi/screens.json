@@ -593,7 +593,7 @@
           "auto": "ऑटो",
           "snapshot": "स्नैपशॉट"
         },
-        "download": "↓ डाउनलोड",
+        "download": "डाउनलोड",
         "delete": "हटाएँ",
         "deleteConfirm": "इस स्नैपशॉट को हटाएँ? इसे पूर्ववत नहीं किया जा सकता।",
         "deleted": "स्नैपशॉट हटाया गया।",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "स्रोत / ",
     "entries": "{{count}} प्रविष्टियाँ",
     "searchPlaceholder": "लेखक, टैग, वर्ष…",
-    "upload": "↑ .Bib / .ris अपलोड करें",
+    "upload": ".Bib / .ris अपलोड करें",
     "add": "जोड़ें",
     "cancel": "रद्द करें",
     "columns": {

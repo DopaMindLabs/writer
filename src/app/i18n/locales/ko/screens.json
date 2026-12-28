@@ -593,7 +593,7 @@
           "auto": "자동",
           "snapshot": "스냅샷"
         },
-        "download": "↓ 다운로드",
+        "download": "다운로드",
         "delete": "삭제",
         "deleteConfirm": "이 스냅샷을 삭제하시겠습니까? 되돌릴 수 없습니다.",
         "deleted": "스냅샷이 삭제됐습니다.",
@@ -1082,7 +1082,7 @@
     "breadcrumb": "자료 / ",
     "entries": "{{count}}개 항목",
     "searchPlaceholder": "저자, 태그, 연도…",
-    "upload": "↑ .Bib / .ris 업로드",
+    "upload": ".Bib / .ris 업로드",
     "add": "추가",
     "cancel": "취소",
     "columns": {
