@@ -203,6 +203,7 @@
       "subtitle": "Kolor, typografia, zagęszczenie. Nastrój, jaki ma nadawać ta aplikacja.",
       "comingSoonBody": "Wyselekcjonowane palety motywów, kolor akcentu i zagęszczenie. Bieżący przełącznik motywu znajduje się w szybkich ustawieniach szyny świata.",
       "themeLabel": "Motyw",
+      "themeActive": "Włączone",
       "themeHint": "Trzy wyselekcjonowane palety. Dostosowują wszystko — kolory bloków, linie, nawet ziarno.",
       "themes": {
         "linen": "Linen",
@@ -343,6 +344,8 @@
       "proseFontLabel": "Czcionka prozy",
       "uiFontLabel": "Czcionka interfejsu",
       "proseSizeLabel": "Rozmiar prozy",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Domyślny dla nowych światów.",
       "lineHeightLabel": "Wysokość linii",
       "measureLabel": "Miara",

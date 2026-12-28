@@ -1,7 +1,6 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase, cn } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { swatchRecipe } from '@dopamindlabs/writer-pdf/annotations';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { PdfAnnotation } from '@/core/database/schema';
 
 interface PdfRailTicksProps {

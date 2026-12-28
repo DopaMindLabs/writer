@@ -1,4 +1,4 @@
-import { Button, ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { Button, ButtonBase } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 
 interface CitationEditActionsProps {

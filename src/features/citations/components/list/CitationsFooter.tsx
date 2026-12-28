@@ -54,7 +54,7 @@ export const CitationsFooter = ({
       </div>
       <Button
         kind="ghost"
-        size="xs"
+        size="sm"
         onClick={onExport}
         disabled={totalCitations === 0}
         data-testid="citations-export"

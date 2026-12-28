@@ -1,4 +1,17 @@
 {
+  "close": "Închide",
+  "dismiss": "Ascunde",
+  "skipToContent": "Sari la conținut",
+  "settingsSections": "Secțiunile setărilor",
+  "clearSearch": "Golește căutarea",
+  "image": {
+    "open": "Vezi {{name}}",
+    "remove": "Elimină {{name}}",
+    "close": "Închide imaginea",
+    "next": "Imaginea următoare",
+    "previous": "Imaginea anterioară",
+    "description": "Previzualizarea imaginii la dimensiune completă."
+  },
   "untitled": "Fără titlu",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "În curând",
     "defaultHint": "Încă indisponibil — în curând."
-  },
-  "controls": {
-    "close": "Închide",
-    "dismiss": "Ascunde",
-    "clearSearch": "Golește căutarea",
-    "skipToContent": "Sari la conținut",
-    "imagePreview": "Previzualizarea imaginii la dimensiune completă.",
-    "closeImage": "Închide imaginea",
-    "previousImage": "Imaginea anterioară",
-    "nextImage": "Imaginea următoare",
-    "settingsSections": "Secțiunile setărilor"
   }
 }

@@ -7,7 +7,7 @@ import {
   DialogPrimitivePortal,
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
-} from '@dopamindlabs/writer-ui/dialog-parts';
+} from '@dopamindlabs/writer-ui/Dialog.primitives';
 import { useUI } from '@/core/state/ui';
 import { useDocument } from '@/features/documents/queries';
 import { DocInspector } from './DocInspector';

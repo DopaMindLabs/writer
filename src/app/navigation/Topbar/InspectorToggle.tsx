@@ -1,7 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { useUI } from '@/core/state/ui';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import {
+  IconButton,
+  PanelRightIcon,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@dopamindlabs/writer-ui';
 
 export const InspectorToggle = () => {
   const { t } = useTranslation('chrome');
@@ -14,7 +19,7 @@ export const InspectorToggle = () => {
       <TooltipTrigger asChild>
         <IconButton
           data-testid="topbar-inspector-toggle"
-          icon="panels"
+          icon={PanelRightIcon}
           label={t('topbar.inspector')}
           active={inspectorOpen}
           strokeWidth={inspectorOpen ? 2.6 : 2}

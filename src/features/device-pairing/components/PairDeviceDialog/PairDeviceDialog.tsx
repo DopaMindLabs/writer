@@ -6,7 +6,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@dopamindlabs/writer-ui/dialog';
+} from '@dopamindlabs/writer-ui';
 import { PairDeviceDialogBody } from './PairDeviceDialogBody';
 import { usePairingExchange, type UsePairingExchangeOptions } from './usePairingExchange';
 
@@ -41,7 +41,7 @@ export const PairDeviceDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent data-testid="pair-device-dialog" className="max-w-md">
+      <DialogContent closeLabel={t('common:close')} data-testid="pair-device-dialog" className="max-w-md">
         <DialogHeader>
           <DialogTitle>{t('settings.pairing.title')}</DialogTitle>
           <DialogDescription>{t('settings.pairing.subtitle')}</DialogDescription>

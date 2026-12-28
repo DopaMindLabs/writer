@@ -1,10 +1,6 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { Button, cn, ExternalLinkIcon, Icon, Label, LinkIcon, Select } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import type { Note, Doc } from '@/core/database/schema';
-import { Select } from '@dopamindlabs/writer-ui/Select';
-import { Label } from '@dopamindlabs/writer-ui/Label';
-import { Button } from '@dopamindlabs/writer-ui/Button';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 
 interface LinkedDocSectionProps {
@@ -34,7 +30,7 @@ export const LinkedDocSection = ({
           'mb-2 flex items-center gap-1.5',
         )}
       >
-        <Icon icon="link" size="xs" />
+        <Icon icon={LinkIcon} size="xs" />
         {t('brainSpace.drawer.linkedDocLabel')}
       </Label>
       <div className="flex items-center gap-2">
@@ -59,7 +55,7 @@ export const LinkedDocSection = ({
             onClick={onOpenDoc}
             className="gap-1.5 border-ink px-3 py-2 font-sans text-[12px]"
           >
-            <Icon icon="openExternal" size="xs" />
+            <Icon icon={ExternalLinkIcon} size="xs" />
             {t('brainSpace.drawer.openDoc')}
           </Button>
         )}

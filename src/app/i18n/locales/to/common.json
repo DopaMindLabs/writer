@@ -1,4 +1,17 @@
 {
+  "close": "Tāpuni",
+  "dismiss": "Tukuange",
+  "skipToContent": "Puna ki he kakano",
+  "settingsSections": "Ngaahi konga ʻo e sētingi",
+  "clearSearch": "Fakamaʻa ʻa e kumi",
+  "image": {
+    "open": "Sio ki {{name}}",
+    "remove": "Toʻo {{name}}",
+    "close": "Tāpuni ʻa e ʻīmisi",
+    "next": "ʻĪmisi hoko",
+    "previous": "ʻĪmisi ki muʻa",
+    "description": "Vakai ʻīmisi ʻi hono lahi kakato."
+  },
   "untitled": "ʻIkai ha kupu ʻuluʻi",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "Haʻu vave",
     "defaultHint": "ʻIkai lava — haʻu vave."
-  },
-  "controls": {
-    "close": "Tāpuni",
-    "dismiss": "Tukuange",
-    "clearSearch": "Fakamaʻa ʻa e kumi",
-    "skipToContent": "Puna ki he kakano",
-    "imagePreview": "Vakai ʻīmisi ʻi hono lahi kakato.",
-    "closeImage": "Tāpuni ʻa e ʻīmisi",
-    "previousImage": "ʻĪmisi ki muʻa",
-    "nextImage": "ʻĪmisi hoko",
-    "settingsSections": "Ngaahi konga ʻo e sētingi"
   }
 }

@@ -201,6 +201,7 @@
       "subtitle": "Farbe, Typo, Dichte. Die Stimmung, die du setzen willst.",
       "comingSoonBody": "Themen-Paletten, Akzentfarbe und Dichte. Der heutige Themenschalter lebt in den Schnelleinstellungen am Rail.",
       "themeLabel": "Thema",
+      "themeActive": "An",
       "themeHint": "Drei Paletten. Sie justieren alles — Blockfarben, Hairlines, sogar die Körnung.",
       "themes": {
         "linen": "Leinen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Prosa-Schrift",
       "uiFontLabel": "UI-Schrift",
       "proseSizeLabel": "Prosa-Größe",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Standard für neue Welten.",
       "lineHeightLabel": "Zeilenhöhe",
       "measureLabel": "Maß",

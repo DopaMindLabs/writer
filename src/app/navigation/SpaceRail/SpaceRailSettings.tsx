@@ -1,12 +1,15 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { useTranslation } from 'react-i18next';
-import { cn } from '@dopamindlabs/writer-ui/cn';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
 import {
+  cn,
+  EllipsisVerticalIcon,
+  Icon,
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@dopamindlabs/writer-ui/popover';
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@dopamindlabs/writer-ui';
+import { useTranslation } from 'react-i18next';
 import { QuickSettingsPopover } from '@/app/navigation/QuickSettings';
 
 export const SpaceRailSettings = () => {
@@ -25,7 +28,7 @@ export const SpaceRailSettings = () => {
               'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink',
             )}
           >
-            <Icon icon="options" size="md" />
+            <Icon icon={EllipsisVerticalIcon} size="md" />
           </PopoverTrigger>
         </TooltipTrigger>
         <TooltipContent side="right">

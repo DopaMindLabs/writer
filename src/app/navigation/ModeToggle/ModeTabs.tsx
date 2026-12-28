@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { invariant } from '@/shared/utils/invariant';
-import { cn } from '@dopamindlabs/writer-ui/cn';
+import { BookOpenIcon, BrainIcon, cn, Columns2Icon, PencilIcon } from '@dopamindlabs/writer-ui';
 import { routes } from '@/app/routes/routes';
 import type { Mode, DocumentTabKey, ModeTabDefinition } from './ModeToggle.types';
 import { TabLink } from '@dopamindlabs/writer-ui/TabLink';
@@ -22,10 +22,10 @@ const PER_DOC_BUILDERS: Record<DocumentTabKey, DocumentRouteBuilder> = {
 };
 
 const TABS: ModeTabDefinition[] = [
-  { key: 'write', labelKey: 'modeToggle.write', perDoc: true },
-  { key: 'read', labelKey: 'modeToggle.read', perDoc: true },
-  { key: 'split', labelKey: 'modeToggle.split', perDoc: true },
-  { key: 'dump', labelKey: 'modeToggle.space', perDoc: false },
+  { key: 'write', icon: PencilIcon, labelKey: 'modeToggle.write', perDoc: true },
+  { key: 'read', icon: BookOpenIcon, labelKey: 'modeToggle.read', perDoc: true },
+  { key: 'split', icon: Columns2Icon, labelKey: 'modeToggle.split', perDoc: true },
+  { key: 'dump', icon: BrainIcon, labelKey: 'modeToggle.space', perDoc: false },
 ];
 
 interface BuildTabHrefArgs {
@@ -77,7 +77,7 @@ export const ModeTabs = ({ mode, spaceId, docId, fallbackDocId }: ModeTabsProps)
         return (
           <TabLink
             key={tab.key}
-            icon={tab.key}
+            icon={tab.icon}
             desktopOnly={tab.key === 'split'}
             to={to}
             active={active}

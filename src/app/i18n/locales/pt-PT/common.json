@@ -1,4 +1,17 @@
 {
+  "close": "Fechar",
+  "dismiss": "Dispensar",
+  "skipToContent": "Ir para o conteúdo",
+  "settingsSections": "Secções das definições",
+  "clearSearch": "Limpar pesquisa",
+  "image": {
+    "open": "Ver {{name}}",
+    "remove": "Remover {{name}}",
+    "close": "Fechar imagem",
+    "next": "Imagem seguinte",
+    "previous": "Imagem anterior",
+    "description": "Pré-visualização da imagem em tamanho real."
+  },
   "untitled": "Sem título",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "Em breve",
     "defaultHint": "Ainda não disponível — em breve."
-  },
-  "controls": {
-    "close": "Fechar",
-    "dismiss": "Dispensar",
-    "clearSearch": "Limpar pesquisa",
-    "skipToContent": "Ir para o conteúdo",
-    "imagePreview": "Pré-visualização da imagem em tamanho real.",
-    "closeImage": "Fechar imagem",
-    "previousImage": "Imagem anterior",
-    "nextImage": "Imagem seguinte",
-    "settingsSections": "Secções das definições"
   }
 }

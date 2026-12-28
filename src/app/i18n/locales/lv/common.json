@@ -1,4 +1,17 @@
 {
+  "close": "Aizvērt",
+  "dismiss": "Paslēpt",
+  "skipToContent": "Pāriet uz saturu",
+  "settingsSections": "Iestatījumu sadaļas",
+  "clearSearch": "Notīrīt meklēšanu",
+  "image": {
+    "open": "Skatīt {{name}}",
+    "remove": "Noņemt {{name}}",
+    "close": "Aizvērt attēlu",
+    "next": "Nākamais attēls",
+    "previous": "Iepriekšējais attēls",
+    "description": "Attēla priekšskatījums pilnā izmērā."
+  },
   "untitled": "Bez nosaukuma",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "Drīzumā",
     "defaultHint": "Vēl nav pieejams — drīzumā."
-  },
-  "controls": {
-    "close": "Aizvērt",
-    "dismiss": "Paslēpt",
-    "clearSearch": "Notīrīt meklēšanu",
-    "skipToContent": "Pāriet uz saturu",
-    "imagePreview": "Attēla priekšskatījums pilnā izmērā.",
-    "closeImage": "Aizvērt attēlu",
-    "previousImage": "Iepriekšējais attēls",
-    "nextImage": "Nākamais attēls",
-    "settingsSections": "Iestatījumu sadaļas"
   }
 }

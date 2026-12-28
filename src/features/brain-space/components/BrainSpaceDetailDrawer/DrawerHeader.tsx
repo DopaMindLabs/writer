@@ -3,9 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { db } from '@/core/database/db';
 import { updateReplicatedRow } from '@/core/sync/metadata/updateReplicatedRow';
 import { NoteState, type Note } from '@/core/database/schema';
-import { TextField } from '@dopamindlabs/writer-ui/TextField';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
+import { CloseIcon, Eyebrow, IconButton, TextField } from '@dopamindlabs/writer-ui';
 
 export const DrawerHeader = ({
   note,
@@ -53,7 +51,7 @@ export const DrawerHeader = ({
       </div>
       <IconButton
         data-testid="brain-detail-drawer-close"
-        icon="close"
+        icon={CloseIcon}
         label={t('brainSpace.drawer.closeAriaLabel')}
         buttonSize="sm"
         iconSize="sm"

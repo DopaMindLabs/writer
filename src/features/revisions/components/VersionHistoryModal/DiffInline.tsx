@@ -20,8 +20,8 @@ export const DiffInline = ({ oldText, newText }: DiffTextProps) => {
         <span
           key={i}
           className={cn(
-            seg.op === 'added' && 'bg-success-bg text-success',
-            seg.op === 'removed' && 'bg-danger-bg text-danger line-through',
+            seg.op === 'added' && 'writer-status-success',
+            seg.op === 'removed' && 'writer-status-error line-through',
           )}
         >
           {seg.value}

@@ -17,14 +17,10 @@ export const HelpSearch = () => {
   return (
     <div>
       <SearchField
+        clearLabel={t('common:clearSearch')}
         data-testid="help-search"
         value={query}
-        onChange={(e) => {
-          setQuery(e.target.value);
-        }}
-        onClear={() => {
-          setQuery('');
-        }}
+        onValueChange={setQuery}
         placeholder={t('searchPlaceholder')}
         aria-label={t('searchLabel')}
       />

@@ -201,6 +201,7 @@
       "subtitle": "색상, 폰트, 밀도. 이 앱에 원하는 분위기.",
       "comingSoonBody": "엄선된 테마 팔레트, 강조 색상, 밀도. 현재 테마 전환은 월드 레일의 빠른 설정에 있습니다.",
       "themeLabel": "테마",
+      "themeActive": "켜짐",
       "themeHint": "세 가지 엄선된 팔레트. 블록 색상, 헤어라인, 그레인까지 모든 것을 조정합니다.",
       "themes": {
         "linen": "린넨",
@@ -341,6 +342,8 @@
       "proseFontLabel": "문장 폰트",
       "uiFontLabel": "UI 폰트",
       "proseSizeLabel": "문장 크기",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "새 월드의 기본값.",
       "lineHeightLabel": "줄 높이",
       "measureLabel": "자 수",

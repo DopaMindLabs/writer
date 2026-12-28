@@ -201,6 +201,7 @@
       "subtitle": "Tae, momotuhi, pāpātanga. Te āhua e hiahia ana koe.",
       "comingSoonBody": "Ngā kaupeka tae āhuatia, tae ā-ira, me te pāpātanga. Ko te hurihanga kaupeka o nāianei kei roto i ngā tautuhinga tere o te rēlia ao.",
       "themeLabel": "Kaupeka",
+      "themeActive": "Tuwhera",
       "themeHint": "Ngā kaupeka e toru i āhuatia. Ka whakatikatika katoa — ngā tae poraka, ngā aho māuiui, tae noa ki te kiri.",
       "themes": {
         "linen": "Aho",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Momotuhi kupu",
       "uiFontLabel": "Momotuhi kanohi-mata",
       "proseSizeLabel": "Rahi kupu",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Taunoa mō ngā ao hou.",
       "lineHeightLabel": "Teitei rārangi",
       "measureLabel": "Ine",

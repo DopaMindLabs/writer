@@ -28,9 +28,9 @@ export const MediaLibraryControls = ({
   return (
     <div className="mb-2 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-rule pb-3">
       <SearchField
+        clearLabel={t('common:clearSearch')}
         value={query}
-        onChange={(event) => { onQueryChange(event.target.value); }}
-        onClear={() => { onQueryChange(''); }}
+        onValueChange={onQueryChange}
         placeholder={t('mediaLibrary.list.searchPlaceholder')}
         aria-label={t('mediaLibrary.list.searchLabel')}
         data-testid="media-library-search"

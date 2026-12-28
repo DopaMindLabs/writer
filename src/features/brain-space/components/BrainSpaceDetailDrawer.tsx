@@ -6,7 +6,7 @@ import {
   DialogPrimitivePortal,
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
-} from '@dopamindlabs/writer-ui/dialog-parts';
+} from '@dopamindlabs/writer-ui/Dialog.primitives';
 import { db } from '@/core/database/db';
 import { useUI } from '@/core/state/ui';
 import { useEncryptedLiveQuery } from '@/shared/hooks/useEncryptedLiveQuery';

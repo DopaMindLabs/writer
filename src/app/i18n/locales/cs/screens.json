@@ -202,6 +202,7 @@
       "subtitle": "Barva, písmo, hustota. Nálada, kterou chceš navodit.",
       "comingSoonBody": "Kurátorské palety motivů, barva zvýraznění a hustota. Aktuální přepínač motivu se nachází v rychlém nastavení na postranním panelu.",
       "themeLabel": "Motiv",
+      "themeActive": "Zapnuto",
       "themeHint": "Tři kurátorské palety. Ladí vše — barvy bloků, tenké linky i strukturu.",
       "themes": {
         "linen": "Linen",
@@ -342,6 +343,8 @@
       "proseFontLabel": "Písmo textu",
       "uiFontLabel": "Písmo rozhraní",
       "proseSizeLabel": "Velikost textu",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Výchozí pro nové světy.",
       "lineHeightLabel": "Výška řádku",
       "measureLabel": "Míra",

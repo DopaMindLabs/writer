@@ -1,8 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
+import { Eyebrow, PlaceholderInput, SettingRow } from '@dopamindlabs/writer-ui';
 import { TabHeader } from '@/features/settings/components/TabHeader';
-import { PlaceholderInput } from '@dopamindlabs/writer-ui/PlaceholderPrimitives';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export const SpaceMembersPlaceholder = () => {
   const { t } = useTranslation('screens');

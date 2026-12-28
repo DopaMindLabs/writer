@@ -1,5 +1,5 @@
 import { useUI, DEFAULT_PDF_READER_PREF } from '@/core/state/ui';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { FilesIcon, IconButton, PanelRightIcon } from '@dopamindlabs/writer-ui';
 
 interface PdfReaderToggleProps {
   mediaId: string;
@@ -30,7 +30,7 @@ export const PdfReaderToggle = ({
 
   return (
     <IconButton
-      icon={field === 'thumbs' ? 'thumbnails' : 'panels'}
+      icon={field === 'thumbs' ? FilesIcon : PanelRightIcon}
       label={label}
       data-testid={testId}
       active={invert ? !value : value}

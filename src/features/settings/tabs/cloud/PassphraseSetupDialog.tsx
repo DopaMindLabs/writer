@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-} from '@dopamindlabs/writer-ui/dialog';
+} from '@dopamindlabs/writer-ui';
 // A pure NFKC normaliser, not backend behaviour — imported from its own module
 // rather than routed through a capability.
 import { canonicalisePassphrase } from '@/core/cloud/crypto/keys';
@@ -100,7 +100,7 @@ export const PassphraseSetupDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent data-testid="passphrase-setup-dialog" className="max-w-md">
+      <DialogContent closeLabel={t('common:close')} data-testid="passphrase-setup-dialog" className="max-w-md">
         <DialogHeader>
           <DialogTitle>{k('title')}</DialogTitle>
           <DialogDescription>{k('description')}</DialogDescription>

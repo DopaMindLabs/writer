@@ -201,6 +201,7 @@
       "subtitle": "Colore, tipografia, densità. L'atmosfera che vuoi creare.",
       "comingSoonBody": "Palette di temi curate, colore d'accento e densità. Il selettore di tema attuale si trova nelle impostazioni rapide della barra laterale.",
       "themeLabel": "Tema",
+      "themeActive": "Attivo",
       "themeHint": "Tre palette curate. Regolano tutto — colori dei blocchi, linee sottili, persino la trama.",
       "themes": {
         "linen": "Linen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Carattere del testo",
       "uiFontLabel": "Carattere interfaccia",
       "proseSizeLabel": "Dimensione testo",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Predefinita per i nuovi mondi.",
       "lineHeightLabel": "Altezza riga",
       "measureLabel": "Misura",

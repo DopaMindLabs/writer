@@ -4,8 +4,8 @@ import {
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
-} from '@dopamindlabs/writer-ui/dropdown-menu';
-import { SearchableMenuList } from '@dopamindlabs/writer-ui/SearchableMenuList';
+  SearchableMenuList,
+} from '@dopamindlabs/writer-ui';
 import { useSections } from '@/features/documents/hooks/useSections';
 import { moveDoc } from '@/features/documents/services';
 import type { Doc } from '@/core/database/schema';
@@ -47,6 +47,7 @@ export const DocSectionSubmenu = ({ doc, onDone }: DocSectionSubmenuProps) => {
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent className="w-64">
         <SearchableMenuList
+          clearLabel={t('common:clearSearch')}
           items={items}
           selectedId={doc.sectionId}
           onSelect={onSelect}

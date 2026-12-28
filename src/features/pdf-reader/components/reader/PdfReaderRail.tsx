@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ReaderRail } from '@dopamindlabs/writer-ui/ReaderPanel';
+import { InfoIcon, PilcrowIcon, ReaderRail } from '@dopamindlabs/writer-ui';
 import type { PdfReaderPanel } from '@/core/state/ui';
 import type { PdfAnnotation } from '@/core/database/schema';
 import { PdfRailTicks } from './PdfRailTicks';
@@ -32,11 +32,12 @@ export const PdfReaderRail = ({
       items={[
         {
           id: 'highlights',
+          icon: PilcrowIcon,
           label: t('pdfHighlights.title'),
           count: annotations.length,
           testId: 'pdf-rail-highlights',
         },
-        { id: 'info', label: t('pdfReader.info'), testId: 'pdf-rail-info' },
+        { id: 'info', icon: InfoIcon, label: t('pdfReader.info'), testId: 'pdf-rail-info' },
       ]}
       overlay={
         <PdfRailTicks

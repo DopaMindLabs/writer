@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { Button } from '@dopamindlabs/writer-ui/Button';
+import { Button, Icon, RestoreIcon } from '@dopamindlabs/writer-ui';
 import type { BackupRowProps } from './BackupsHistoryTable.types';
 
 export const RestoreButton = ({ backup, onRestore }: Pick<BackupRowProps, 'backup' | 'onRestore'>) => {
@@ -15,7 +14,7 @@ export const RestoreButton = ({ backup, onRestore }: Pick<BackupRowProps, 'backu
         onRestore(backup);
       }}
     >
-      <Icon icon="restore" size="xs" />
+      <Icon icon={RestoreIcon} size="xs" />
       {t('settings.space.backups.restore')}
     </Button>
   );

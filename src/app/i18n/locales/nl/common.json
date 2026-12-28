@@ -1,4 +1,17 @@
 {
+  "close": "Sluiten",
+  "dismiss": "Verbergen",
+  "skipToContent": "Naar de inhoud",
+  "settingsSections": "Onderdelen van instellingen",
+  "clearSearch": "Zoekopdracht wissen",
+  "image": {
+    "open": "{{name}} bekijken",
+    "remove": "{{name}} verwijderen",
+    "close": "Afbeelding sluiten",
+    "next": "Volgende afbeelding",
+    "previous": "Vorige afbeelding",
+    "description": "Voorbeeld van de afbeelding op volledige grootte."
+  },
   "untitled": "Naamloos",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "Binnenkort",
     "defaultHint": "Nog niet beschikbaar — binnenkort."
-  },
-  "controls": {
-    "close": "Sluiten",
-    "dismiss": "Verbergen",
-    "clearSearch": "Zoekopdracht wissen",
-    "skipToContent": "Naar de inhoud",
-    "imagePreview": "Voorbeeld van de afbeelding op volledige grootte.",
-    "closeImage": "Afbeelding sluiten",
-    "previousImage": "Vorige afbeelding",
-    "nextImage": "Volgende afbeelding",
-    "settingsSections": "Onderdelen van instellingen"
   }
 }

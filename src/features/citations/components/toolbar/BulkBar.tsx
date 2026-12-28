@@ -1,5 +1,4 @@
-import { Button, ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { cn } from '@dopamindlabs/writer-ui/cn';
+import { Button, ButtonBase, cn } from '@dopamindlabs/writer-ui';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 import { useTranslation } from 'react-i18next';
 import type { Citation } from '@/core/database/schema';

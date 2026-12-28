@@ -39,7 +39,7 @@ exports[`ComingSoon > snapshot > should match the snapshot across tooltip, badge
         </button>
       </span>
       <span
-        class="inline-block bg-paper-2 px-1.5 py-0.5 font-sans text-[12px] text-ink-3 absolute right-1 top-1"
+        class="inline-block bg-paper-2 px-1.5 py-0.5 writer-caption absolute right-1 top-1"
         data-testid="coming-soon-badge"
       >
         Coming soon
@@ -63,7 +63,7 @@ exports[`ComingSoon > snapshot > should match the snapshot across tooltip, badge
         class="pointer-events-none absolute inset-0 flex items-center justify-center bg-paper/40"
       >
         <span
-          class="inline-block bg-paper-2 font-sans text-[12px] text-ink-3 px-2 py-1"
+          class="inline-block bg-paper-2 writer-caption px-2 py-1"
           data-testid="coming-soon-badge"
         >
           Coming soon

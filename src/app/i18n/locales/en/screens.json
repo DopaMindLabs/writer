@@ -201,6 +201,7 @@
       "subtitle": "Colour, type, density. The mood you want this thing to set.",
       "comingSoonBody": "Curated theme palettes, accent colour, and density. Today's theme switch lives in the world rail's quick settings.",
       "themeLabel": "Theme",
+      "themeActive": "On",
       "themeHint": "Three curated palettes. They tune everything — block colours, hairlines, even the grain.",
       "themes": {
         "linen": "Linen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Prose font",
       "uiFontLabel": "UI font",
       "proseSizeLabel": "Prose size",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Default for new worlds.",
       "lineHeightLabel": "Line height",
       "measureLabel": "Measure",

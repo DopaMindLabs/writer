@@ -1,4 +1,4 @@
-import { Dialog } from '@dopamindlabs/writer-ui/dialog';
+import { Dialog } from '@dopamindlabs/writer-ui';
 import type { DXCUserInteraction } from '@/core/cloud/cloudClient';
 import { CloudLoginContent } from './CloudLoginContent';
 

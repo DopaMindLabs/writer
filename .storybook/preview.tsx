@@ -2,7 +2,7 @@ import { useLayoutEffect, type ReactNode } from 'react';
 import type { Preview, Decorator, Loader } from '@storybook/react-vite';
 import { MemoryRouter } from 'react-router-dom';
 import { sb } from 'storybook/test';
-import { TooltipProvider } from '@dopamindlabs/writer-ui/tooltip';
+import { TooltipProvider } from '@dopamindlabs/writer-ui';
 import { db } from '@/core/database/db';
 import { useUI, type Theme } from '@/core/state/ui';
 import { TOURS_STORAGE_KEY } from '@/features/onboarding';

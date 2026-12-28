@@ -5,26 +5,26 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
   <div>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Space · Settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Template
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         The structural template this space was created with.
       </p>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Current template
           </div>
@@ -37,7 +37,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               Fiction
             </div>
             <div
-              class="font-sans text-[12px] leading-none text-ink-3 mt-0.5"
+              class="text-caption leading-none text-ink-3 mt-0.5"
             >
               Manuscript · World · Workshop
             </div>
@@ -45,16 +45,16 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Change template
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Reflows existing sections and docs to the new template.
           </div>
@@ -70,17 +70,17 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Space · Settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Highlight palette
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Five named, tunable highlight colours for this space.
       </p>
@@ -99,23 +99,23 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
             class="min-w-0 flex-1"
           >
             <div
-              class="font-serif text-[14px] font-medium text-ink"
+              class="text-body font-medium text-ink"
             >
               Evidence
             </div>
             <div
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               #FFF3A8
             </div>
           </div>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Rename
           </span>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Tune
           </span>
@@ -132,23 +132,23 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
             class="min-w-0 flex-1"
           >
             <div
-              class="font-serif text-[14px] font-medium text-ink"
+              class="text-body font-medium text-ink"
             >
               To revise
             </div>
             <div
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               #FFD6E0
             </div>
           </div>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Rename
           </span>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Tune
           </span>
@@ -165,23 +165,23 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
             class="min-w-0 flex-1"
           >
             <div
-              class="font-serif text-[14px] font-medium text-ink"
+              class="text-body font-medium text-ink"
             >
               Reference
             </div>
             <div
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               #CFE3FA
             </div>
           </div>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Rename
           </span>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Tune
           </span>
@@ -198,23 +198,23 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
             class="min-w-0 flex-1"
           >
             <div
-              class="font-serif text-[14px] font-medium text-ink"
+              class="text-body font-medium text-ink"
             >
               Quote
             </div>
             <div
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               #D6EBCF
             </div>
           </div>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Rename
           </span>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Tune
           </span>
@@ -231,23 +231,23 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
             class="min-w-0 flex-1"
           >
             <div
-              class="font-serif text-[14px] font-medium text-ink"
+              class="text-body font-medium text-ink"
             >
               Loose end
             </div>
             <div
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               #E8E8E8
             </div>
           </div>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Rename
           </span>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Tune
           </span>
@@ -256,26 +256,26 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Space · Settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Sharing
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Control how this space is shared.
       </p>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Visibility
           </div>
@@ -285,17 +285,18 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
             class="flex flex-wrap gap-1.5"
           >
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+              class="writer-chip"
+              data-active="true"
             >
               Private
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Anyone with link
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Members only
             </span>
@@ -303,16 +304,16 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Shareable link
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Read-only by default. Editing privileges follow Members.
           </div>
@@ -323,7 +324,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
           >
             <span
               aria-hidden="true"
-              class="inline-block border border-rule bg-paper px-2.5 py-1.5 text-[14px] text-ink"
+              class="writer-field-line writer-field-padded inline-block text-field text-ink"
               style="width: 320px;"
             >
               https://lipsum.app/s/hollowmere/share/…
@@ -339,31 +340,31 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Space · Settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Members
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Co-writers and reviewers with access to this space.
       </p>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Invite by email
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             We'll send them a link to join this space.
           </div>
@@ -374,7 +375,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
           >
             <span
               aria-hidden="true"
-              class="inline-block border border-rule bg-paper px-2.5 py-1.5 text-[14px] text-ink"
+              class="writer-field-line writer-field-padded inline-block text-field text-ink"
               style="width: 260px;"
             >
               name@example.com
@@ -421,7 +422,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               </div>
             </div>
             <span
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               Owner
             </span>
@@ -449,7 +450,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               </div>
             </div>
             <span
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               Editor
             </span>
@@ -477,7 +478,7 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
               </div>
             </div>
             <span
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               Viewer
             </span>
@@ -487,31 +488,31 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Space · Settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Export
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Move this space's content into another tool.
       </p>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Format
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Markdown ships first; the rest follow.
           </div>
@@ -521,22 +522,23 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
             class="flex flex-wrap gap-1.5"
           >
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+              class="writer-chip"
+              data-active="true"
             >
               Markdown
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               HTML
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               PDF
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               LaTeX
             </span>
@@ -544,11 +546,11 @@ exports[`SpaceSettingsPlaceholders > snapshot > should match the snapshot of eve
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Last export
           </div>

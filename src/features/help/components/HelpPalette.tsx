@@ -1,19 +1,20 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { useDeferredValue, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import {
+  ArrowUpRightIcon,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@dopamindlabs/writer-ui/dialog';
-import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
+  Eyebrow,
+  Icon,
+  SearchField,
+} from '@dopamindlabs/writer-ui';
+import { useDeferredValue, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/app/routes/routes';
 import { useHelp } from '@/features/help/state/useHelp';
 import { searchHelp } from '@/features/help/searchHelp';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { PaletteBody } from './HelpPalette/PaletteBody';
 
 export const HelpPalette = () => {
@@ -36,6 +37,7 @@ export const HelpPalette = () => {
   return (
     <Dialog open={helpOpen} onOpenChange={handleOpenChange}>
       <DialogContent
+        closeLabel={t('common:close')}
         data-testid="help-palette"
         className="top-[12%] max-w-xl translate-y-0 gap-0 p-0"
       >
@@ -46,15 +48,11 @@ export const HelpPalette = () => {
 
         <div className="border-b border-rule px-4 py-3">
           <SearchField
+            clearLabel={t('common:clearSearch')}
             data-testid="help-palette-search"
             autoFocus
             value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-            }}
-            onClear={() => {
-              setQuery('');
-            }}
+            onValueChange={setQuery}
             placeholder={t('searchPlaceholder')}
             aria-label={t('searchLabel')}
           />
@@ -70,7 +68,7 @@ export const HelpPalette = () => {
             onClick={close}
             className="inline-flex items-center gap-1 text-[13px] text-ink-2 hover:text-ink"
           >
-            <Icon icon="openArticle" />
+            <Icon icon={ArrowUpRightIcon} />
             {t('openCenter')}
           </Link>
           <Eyebrow asChild>

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import { Dialog, DialogContent } from '@dopamindlabs/writer-ui/dialog';
+import { Dialog, DialogContent } from '@dopamindlabs/writer-ui';
 import { CloudKeyConflictEraseStep } from './CloudKeyConflictEraseStep';
 
 const meta = {
@@ -11,7 +11,7 @@ const meta = {
   decorators: [
     (Story) => (
       <Dialog open>
-        <DialogContent>
+        <DialogContent closeLabel="Close">
           <Story />
         </DialogContent>
       </Dialog>

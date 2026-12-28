@@ -1,8 +1,13 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { Button, ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { cn } from '@dopamindlabs/writer-ui/cn';
-import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
-import { FileInputTrigger } from '@dopamindlabs/writer-ui/FileInputTrigger';
+import {
+  Button,
+  ButtonBase,
+  CloseIcon,
+  cn,
+  FileInputTrigger,
+  Icon,
+  PlusIcon,
+  SearchField,
+} from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 
 interface CitationsToolbarProps {
@@ -33,9 +38,9 @@ export const CitationsToolbar = ({
     >
       <div className="w-full md:w-[360px] md:max-w-[40%]">
         <SearchField
+          clearLabel={t('common:clearSearch')}
           value={query}
-          onChange={(e) => { onQueryChange(e.target.value); }}
-          onClear={() => { onQueryChange(''); }}
+          onValueChange={onQueryChange}
           placeholder={t('citations.searchPlaceholder')}
           className="text-[12px]"
           data-testid="citations-search"
@@ -58,7 +63,7 @@ export const CitationsToolbar = ({
           className="inline-flex items-center gap-1 text-ink-3 hover:text-ink"
           data-testid="citations-add-toggle"
         >
-          <Icon icon={adding ? 'close' : 'add'} size="xs" />
+          <Icon icon={adding ? CloseIcon : PlusIcon} size="xs" />
           {adding ? t('citations.cancel') : t('citations.add')}
         </ButtonBase>
       </div>

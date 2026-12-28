@@ -8,7 +8,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
   >
     <button
       aria-label="Expand inspector"
-      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink"
+      class="writer-focus-ring writer-icon-button"
       data-testid="doc-inspector-icons-expand"
       title="Expand inspector"
       type="button"
@@ -33,7 +33,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     />
     <button
       aria-label="Outline"
-      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper hover:text-ink"
+      class="writer-focus-ring writer-icon-button hover:bg-paper"
       data-testid="doc-inspector-icons-outline"
       title="Outline"
       type="button"
@@ -54,7 +54,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     </button>
     <button
       aria-label="Info"
-      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper hover:text-ink"
+      class="writer-focus-ring writer-icon-button hover:bg-paper"
       data-testid="doc-inspector-icons-info"
       title="Info"
       type="button"
@@ -76,7 +76,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     <button
       aria-current="page"
       aria-label="History"
-      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink"
+      class="writer-focus-ring writer-icon-button hover:bg-paper"
       data-testid="doc-inspector-icons-history"
       title="History"
       type="button"
@@ -97,7 +97,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     </button>
     <button
       aria-label="Actions"
-      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper hover:text-ink"
+      class="writer-focus-ring writer-icon-button hover:bg-paper"
       data-testid="doc-inspector-icons-actions"
       title="Actions"
       type="button"
@@ -121,7 +121,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     />
     <button
       aria-label="Collapse inspector"
-      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink"
+      class="writer-focus-ring writer-icon-button"
       data-testid="doc-inspector-icons-collapse"
       title="Collapse inspector"
       type="button"
@@ -152,7 +152,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
   >
     <button
       aria-label="Expand inspector"
-      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink"
+      class="writer-focus-ring writer-icon-button"
       data-testid="doc-inspector-icons-expand"
       title="Expand inspector"
       type="button"
@@ -178,7 +178,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     <button
       aria-current="page"
       aria-label="Outline"
-      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink"
+      class="writer-focus-ring writer-icon-button hover:bg-paper"
       data-testid="doc-inspector-icons-outline"
       title="Outline"
       type="button"
@@ -199,7 +199,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     </button>
     <button
       aria-label="Info"
-      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper hover:text-ink"
+      class="writer-focus-ring writer-icon-button hover:bg-paper"
       data-testid="doc-inspector-icons-info"
       title="Info"
       type="button"
@@ -220,7 +220,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     </button>
     <button
       aria-label="History"
-      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper hover:text-ink"
+      class="writer-focus-ring writer-icon-button hover:bg-paper"
       data-testid="doc-inspector-icons-history"
       title="History"
       type="button"
@@ -241,7 +241,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     </button>
     <button
       aria-label="Actions"
-      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper hover:text-ink"
+      class="writer-focus-ring writer-icon-button hover:bg-paper"
       data-testid="doc-inspector-icons-actions"
       title="Actions"
       type="button"
@@ -265,7 +265,7 @@ exports[`DocInspectorIcons > snapshot > should match the snapshot across all var
     />
     <button
       aria-label="Collapse inspector"
-      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink"
+      class="writer-focus-ring writer-icon-button"
       data-testid="doc-inspector-icons-collapse"
       title="Collapse inspector"
       type="button"

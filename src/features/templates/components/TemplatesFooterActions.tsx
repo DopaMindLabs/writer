@@ -1,7 +1,5 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ArrowRightIcon, ButtonBase, Eyebrow, Icon } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export interface TemplatesFooterActionsProps {
   submitting: boolean;
@@ -42,7 +40,7 @@ export const TemplatesFooterActions = ({
         className="inline-flex items-center gap-2 font-serif text-[18px] italic text-ink underline underline-offset-4 hover:text-ink-2 disabled:opacity-50"
       >
         {submitting ? t('templates.creating') : submitLabel}
-        {!submitting && <Icon icon="forward" />}
+        {!submitting && <Icon icon={ArrowRightIcon} />}
       </ButtonBase>
     </div>
   );

@@ -4,7 +4,7 @@ exports[`FocusToggle > renders focus enter link in write mode 1`] = `
 <div>
   <a
     aria-label="Enter focus mode"
-    class="inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+    class="writer-icon-button writer-focus-ring"
     data-discover="true"
     data-state="closed"
     data-testid="focus-toggle"
@@ -32,7 +32,7 @@ exports[`FocusToggle > renders icon-only exit-focus link when focused 1`] = `
 <div>
   <a
     aria-label="Exit focus mode"
-    class="inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+    class="writer-icon-button writer-focus-ring"
     data-discover="true"
     data-state="closed"
     data-testid="focus-toggle"

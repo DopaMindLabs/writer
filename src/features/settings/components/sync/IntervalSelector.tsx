@@ -17,7 +17,7 @@ export const IntervalSelector = ({
   ariaLabel,
 }: IntervalSelectorProps) => {
   const { t } = useTranslation('screens');
-  const options: ChipGroupOption[] = [
+  const options: ChipGroupOption<number>[] = [
     ...(inheritLabel !== undefined
       ? [{ label: inheritLabel, value: INHERIT_INTERVAL }]
       : []),

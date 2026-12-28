@@ -201,6 +201,7 @@
       "subtitle": "颜色、字体、密度。你希望这个应用呈现的氛围。",
       "comingSoonBody": "精选主题调色板、强调色和密度。当前主题切换位于世界轨道的快速设置中。",
       "themeLabel": "主题",
+      "themeActive": "开启",
       "themeHint": "三款精选调色板，调整一切——色块、发丝线，甚至纹理。",
       "themes": {
         "linen": "亚麻",
@@ -341,6 +342,8 @@
       "proseFontLabel": "正文字体",
       "uiFontLabel": "界面字体",
       "proseSizeLabel": "正文大小",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "新世界的默认值。",
       "lineHeightLabel": "行高",
       "measureLabel": "行宽",

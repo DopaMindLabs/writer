@@ -2,10 +2,10 @@ import { useTranslation } from 'react-i18next';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-} from '@dopamindlabs/writer-ui/dialog';
+} from '@dopamindlabs/writer-ui';
 import { PassphraseUnlockFields } from './PassphraseUnlockFields';
 import { usePassphraseUnlockForm, type UnlockAction } from './usePassphraseUnlockForm';
 
@@ -41,7 +41,7 @@ export const PassphraseUnlockDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent data-testid="passphrase-unlock-dialog" className="max-w-md">
+      <DialogContent closeLabel={t('common:close')} data-testid="passphrase-unlock-dialog" className="max-w-md">
         <DialogHeader>
           <DialogTitle>{k('title')}</DialogTitle>
           <DialogDescription>{k('description')}</DialogDescription>

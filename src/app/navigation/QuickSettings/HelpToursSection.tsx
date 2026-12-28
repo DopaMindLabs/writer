@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getCompleted, TOUR_IDS, TOURS, type TourId, useTour } from '@/features/onboarding';
-import { MenuItem } from '@dopamindlabs/writer-ui/MenuItem';
-import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
-import { PopoverClose } from '@dopamindlabs/writer-ui/popover';
-import { useCoarsePointer } from '@dopamindlabs/writer-ui/useCoarsePointer';
-import { QuickSettingsLabel } from '@dopamindlabs/writer-ui/QuickSettingsLabel';
+import { Kbd, MenuItem, PopoverClose, QuickSettingsLabel, useCoarsePointer } from '@dopamindlabs/writer-ui';
 
 export const HelpToursSection = () => {
   const { t } = useTranslation(['chrome', 'tours']);

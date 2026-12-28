@@ -201,6 +201,7 @@
       "subtitle": "Värv, kiri, tihedus. Meeleolu, mida soovite luua.",
       "comingSoonBody": "Kureeritud teemapaletid, aktsentvärvus ja tihedus. Tänane teema lüliti asub maailma rööbas' kiirseadetes.",
       "themeLabel": "Teema",
+      "themeActive": "Sees",
       "themeHint": "Kolm kureeritud paletti. Need häälestuvad kõike — blokivärvid, juukseniidid, isegi tera.",
       "themes": {
         "linen": "Lina",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Proosafont",
       "uiFontLabel": "UI font",
       "proseSizeLabel": "Proosasuurus",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Vaikimisi uute maailmade jaoks.",
       "lineHeightLabel": "Reavahekõrgus",
       "measureLabel": "Mõõt",

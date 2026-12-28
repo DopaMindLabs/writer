@@ -1,4 +1,17 @@
 {
+  "close": "Dún",
+  "dismiss": "Folaigh",
+  "skipToContent": "Léim go dtí an t-ábhar",
+  "settingsSections": "Ranna na socruithe",
+  "clearSearch": "Glan an cuardach",
+  "image": {
+    "open": "Féach ar {{name}}",
+    "remove": "Bain {{name}}",
+    "close": "Dún an íomhá",
+    "next": "An chéad íomhá eile",
+    "previous": "An íomhá roimhe seo",
+    "description": "Réamhamharc lánmhéide ar an íomhá."
+  },
   "untitled": "Gan teideal",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "Ag teacht go luath",
     "defaultHint": "Níl sé ar fáil go fóill — ag teacht go luath."
-  },
-  "controls": {
-    "close": "Dún",
-    "dismiss": "Folaigh",
-    "clearSearch": "Glan an cuardach",
-    "skipToContent": "Léim go dtí an t-ábhar",
-    "imagePreview": "Réamhamharc lánmhéide ar an íomhá.",
-    "closeImage": "Dún an íomhá",
-    "previousImage": "An íomhá roimhe seo",
-    "nextImage": "An chéad íomhá eile",
-    "settingsSections": "Ranna na socruithe"
   }
 }

@@ -1,14 +1,14 @@
 import type { SyntheticEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Button,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from '@dopamindlabs/writer-ui/dialog';
-import { Label } from '@dopamindlabs/writer-ui/Label';
-import { TextField } from '@dopamindlabs/writer-ui/TextField';
-import { Button } from '@dopamindlabs/writer-ui/Button';
-import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
+  InlineBanner,
+  Label,
+  TextField,
+} from '@dopamindlabs/writer-ui';
 import type { DXCUserInteraction } from '@/core/cloud/cloudClient';
 
 interface Field {
@@ -62,7 +62,7 @@ export const CloudLoginContent = ({
   };
 
   return (
-    <DialogContent data-testid="cloud-login-dialog" className="max-w-sm">
+    <DialogContent closeLabel={t('common:close')} data-testid="cloud-login-dialog" className="max-w-sm">
       <DialogHeader>
         <DialogTitle>{interaction.title}</DialogTitle>
       </DialogHeader>

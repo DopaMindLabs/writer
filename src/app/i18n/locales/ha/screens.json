@@ -201,6 +201,7 @@
       "subtitle": "Launi, nau'in haruffa, yawan ɗaukar kaya. Yanayin da kake so wannan abin ya saita.",
       "comingSoonBody": "Tarin jigogi masu kyau, launi na ƙawa, da yawan ɗaukar kaya. Canjin jigo na yau yana a cikin saitunan sauri na karkace duniya.",
       "themeLabel": "Jigo",
+      "themeActive": "A kunna",
       "themeHint": "Tarukan jigogi uku masu kyau. Suna daidaita komai — launin tubalan, layukan gashi, ko da ƙira.",
       "themes": {
         "linen": "Linen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Rubutun rubutu",
       "uiFontLabel": "Rubutun UI",
       "proseSizeLabel": "Girman rubutu",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Ƙayyadaddun don duniyoyi sababbi.",
       "lineHeightLabel": "Tsayin layi",
       "measureLabel": "Ma'auni",

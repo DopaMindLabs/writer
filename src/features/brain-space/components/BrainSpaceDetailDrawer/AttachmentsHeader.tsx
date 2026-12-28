@@ -1,8 +1,6 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { cn, Icon, ImagePlusIcon, Label } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { MAX_NOTE_IMAGES } from '@/features/brain-space/data/note-attachments';
-import { Label } from '@dopamindlabs/writer-ui/Label';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 
 export const AttachmentsHeader = ({ count }: { count: number }) => {
@@ -17,7 +15,7 @@ export const AttachmentsHeader = ({ count }: { count: number }) => {
           'flex items-center gap-1.5',
         )}
       >
-        <Icon icon="addImage" size="xs" />
+        <Icon icon={ImagePlusIcon} size="xs" />
         {t('brainSpace.drawer.picturesLabel')}
       </Label>
       <span

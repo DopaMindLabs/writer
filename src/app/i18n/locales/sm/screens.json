@@ -201,6 +201,7 @@
       "subtitle": "Lanu, momotuhi, maualuga. Le tu'itu'i e e mana'o i ai.",
       "comingSoonBody": "Fa'aaliga lanu fa'ataoto, lanu fa'a'ese, ma maualuga. O le suiga fa'aaliga o le taimi nei o lo'o i le faaili saosaoa o le nofoaga ao.",
       "themeLabel": "Fa'aaliga",
+      "themeActive": "Tatala",
       "themeHint": "Fa'aaliga e tolu ua fa'ataoto. E fa'aleleia mea uma — lanu poloka, laina manifinifi, ae o'o lava i le pa'epa'e.",
       "themes": {
         "linen": "Lafu",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Momotuhi tusi",
       "uiFontLabel": "Momotuhi fa'atagata",
       "proseSizeLabel": "Lapoa tusi",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Fa'ataunuuga mo lalolagi fou.",
       "lineHeightLabel": "Maualuga laina",
       "measureLabel": "Fua",

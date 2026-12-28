@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ArrowRightIcon, Icon } from '@dopamindlabs/writer-ui';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/app/routes/routes';
 
@@ -19,7 +19,7 @@ export const AllFeaturesLink = () => {
           {t('allFeatures.subtitle')}
         </span>
       </span>
-      <Icon icon="forward" className="shrink-0 text-ink-3 group-hover:text-ink" />
+      <Icon icon={ArrowRightIcon} className="shrink-0 text-ink-3 group-hover:text-ink" />
     </Link>
   );
 };

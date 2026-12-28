@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
-import { cn } from '@dopamindlabs/writer-ui/cn';
+import { StatusBadge, Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui';
 import { useSyncFolder } from '@/core/sync/folder-sync/useSyncFolder';
 
 /**
@@ -16,18 +15,15 @@ export const SyncStatusChip = () => {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <span
+        <StatusBadge
+          kind={enabled ? 'success' : 'warning'}
+          glyph={false}
           tabIndex={0}
           data-testid="home-sync-chip"
-          className={cn(
-            'cursor-help border px-1.5 py-0.5 font-sans text-[12px]',
-            enabled
-              ? 'border-success-base bg-success-bg text-success'
-              : 'border-warning-base bg-warning-bg text-warning',
-          )}
+          className="cursor-help py-0.5"
         >
           {enabled ? t('home.syncOnChip') : t('home.syncOffChip')}
-        </span>
+        </StatusBadge>
       </TooltipTrigger>
       <TooltipContent side="top" className="max-w-[220px]">
         <div className="font-medium">

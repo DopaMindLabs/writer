@@ -201,6 +201,7 @@
       "subtitle": "Litur, letur, þéttleiki. Stemmningin sem þú vilt að þetta setti.",
       "comingSoonBody": "Sérstakar þemapallettur, áherslulitur og þéttleiki. Þemaskiptirinn í dag er í skynda stillingum heimsreinunnar.",
       "themeLabel": "Þema",
+      "themeActive": "Kveikt",
       "themeHint": "Þrjár sérstakar pallettur. Þær stilla allt — blokkalitur, hárþunnar línur, jafnvel kornið.",
       "themes": {
         "linen": "Lín",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Prósaletur",
       "uiFontLabel": "Viðmótsletur",
       "proseSizeLabel": "Prósastærð",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Sjálfgefið fyrir nýja heima.",
       "lineHeightLabel": "Línuhæð",
       "measureLabel": "Mál",

@@ -1,18 +1,19 @@
-import { SidebarCount } from '@dopamindlabs/writer-ui';
-import { useTranslation } from 'react-i18next';
-import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
-import { Link } from '@dopamindlabs/writer-ui/Link';
-import { InlineRenameField } from '@dopamindlabs/writer-ui/InlineRenameField';
 import {
+  cn,
+  ConfirmDialog,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@dopamindlabs/writer-ui/dropdown-menu';
+  EllipsisVerticalIcon,
+  IconButton,
+  InlineRenameField,
+  SidebarCount,
+} from '@dopamindlabs/writer-ui';
+import { useTranslation } from 'react-i18next';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 import type { WriterNotebook } from '@/core/database/schema';
 import { routes } from '@/app/routes/routes';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 import { renameFieldProps } from './useInlineRename';
 import { useNotebookRow } from './useNotebookRow';
 
@@ -56,7 +57,7 @@ export const WriterNotebookLink = ({ notebook, pageCount, active }: WriterNotebo
         <DropdownMenu {...menu}>
           <DropdownMenuTrigger asChild>
             <IconButton
-              icon="options"
+              icon={EllipsisVerticalIcon}
               iconSize="xs"
               strokeWidth={1.25}
               label={t('sidebar.notebookMenuAria', { name: notebook.title })}
@@ -70,6 +71,7 @@ export const WriterNotebookLink = ({ notebook, pageCount, active }: WriterNotebo
         </DropdownMenu>
       </div>
       <ConfirmDialog
+        closeLabel={t('common:close')}
         {...deleteDialog}
         title={t('sidebar.deleteNotebookDialog.title')}
         description={t('sidebar.deleteNotebookDialog.description', { name: notebook.title })}

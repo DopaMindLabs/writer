@@ -14,7 +14,7 @@ export const MobileTabs = ({ spaceId, docId }: MobileTabsProps) => {
       label={t('mobileTabs.write')}
       items={items.map((item) => ({
         key: item.key,
-        icon: item.key,
+        icon: item.icon,
         label: t(`mobileTabs.${item.key}`),
         active: item.match?.(location.pathname) ?? false,
         href: item.href,

@@ -6,7 +6,8 @@ exports[`ModeTabs > hides per-doc tabs when docId is null 1`] = `
     class="inline-flex items-center font-sans text-[12px] gap-4"
   >
     <a
-      class="pb-0.5 transition-colors border-b border-ink font-medium text-ink"
+      aria-current="page"
+      class="writer-tab pb-0.5"
       data-discover="true"
       href="/s/s1/brain-space"
     >
@@ -24,7 +25,7 @@ exports[`ModeTabs > renders icon-only tabs with tooltips in focus mode 1`] = `
     <a
       aria-current="page"
       aria-label="Write"
-      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink"
+      class="writer-icon-button writer-focus-ring"
       data-discover="true"
       data-state="closed"
       href="/s/s1/d/d1?focus=1"
@@ -45,7 +46,7 @@ exports[`ModeTabs > renders icon-only tabs with tooltips in focus mode 1`] = `
     </a>
     <a
       aria-label="Read"
-      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink"
+      class="writer-icon-button writer-focus-ring"
       data-discover="true"
       data-state="closed"
       href="/s/s1/d/d1/read?focus=1"
@@ -66,7 +67,7 @@ exports[`ModeTabs > renders icon-only tabs with tooltips in focus mode 1`] = `
     </a>
     <a
       aria-label="Split"
-      class="h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink hidden md:inline-flex"
+      class="writer-icon-button writer-focus-ring hidden md:inline-flex"
       data-discover="true"
       data-state="closed"
       href="/s/s1/d/d1/split?focus=1"
@@ -87,7 +88,7 @@ exports[`ModeTabs > renders icon-only tabs with tooltips in focus mode 1`] = `
     </a>
     <a
       aria-label="Space"
-      class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink"
+      class="writer-icon-button writer-focus-ring"
       data-discover="true"
       data-state="closed"
       href="/s/s1/brain-space?focus=1"
@@ -116,28 +117,29 @@ exports[`ModeTabs > renders write/read/split/space tabs with active state 1`] = 
     class="inline-flex items-center font-sans text-[12px] gap-4"
   >
     <a
-      class="pb-0.5 transition-colors border-b border-ink font-medium text-ink"
+      aria-current="page"
+      class="writer-tab pb-0.5"
       data-discover="true"
       href="/s/s1/d/d1"
     >
       Write
     </a>
     <a
-      class="pb-0.5 transition-colors text-ink-3 hover:text-ink"
+      class="writer-tab pb-0.5"
       data-discover="true"
       href="/s/s1/d/d1/read"
     >
       Read
     </a>
     <a
-      class="pb-0.5 transition-colors text-ink-3 hover:text-ink hidden md:inline"
+      class="writer-tab pb-0.5 hidden md:inline"
       data-discover="true"
       href="/s/s1/d/d1/split"
     >
       Split
     </a>
     <a
-      class="pb-0.5 transition-colors text-ink-3 hover:text-ink"
+      class="writer-tab pb-0.5"
       data-discover="true"
       href="/s/s1/brain-space"
     >

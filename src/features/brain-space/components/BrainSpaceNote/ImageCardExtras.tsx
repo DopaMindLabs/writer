@@ -1,3 +1,4 @@
+import { useImageLabels } from '@/features/brain-space/components/useImageLabels';
 import type { Note, NoteAttachment } from '@/core/database/schema';
 import { ImageThumb } from '@dopamindlabs/writer-ui/ImageThumb';
 import { NoteAddImageButton } from './NoteAddImageButton';
@@ -17,6 +18,7 @@ export const ImageCardExtras = ({
   onRemove: (id: string) => void;
   onOpenImage: (index: number) => void;
 }) => {
+  const { openLabel, removeLabel } = useImageLabels();
   if (extras.length === 0 && !canAddImage) return null;
   return (
     <div className="flex flex-wrap items-center gap-1">
@@ -25,6 +27,8 @@ export const ImageCardExtras = ({
           key={att.id}
           blob={att.blob}
           name={att.name}
+          openLabel={openLabel(att.name)}
+          removeLabel={removeLabel(att.name)}
           size="sm"
           onOpen={() => { onOpenImage(i + 1); }}
           openTestId={`brain-note-${note.id}-image-${att.id}-open`}

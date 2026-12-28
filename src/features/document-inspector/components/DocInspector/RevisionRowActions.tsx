@@ -5,9 +5,7 @@ import { updateReplicatedRow } from '@/core/sync/metadata/updateReplicatedRow';
 import type { Revision } from '@/core/database/schema';
 import { restoreRevision } from '@/features/revisions/services';
 import { appLogger } from '@/core/logging/appLogger';
-import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
-import { cn } from '@dopamindlabs/writer-ui/cn';
+import { cn, ConfirmDialog, IconButton, PinIcon, RestoreIcon } from '@dopamindlabs/writer-ui';
 
 export const RevisionRowActions = ({ revision }: { revision: Revision }) => {
   const { t } = useTranslation('chrome');
@@ -23,18 +21,19 @@ export const RevisionRowActions = ({ revision }: { revision: Revision }) => {
   return (
     <>
       <IconButton
-        icon="pin"
+        icon={PinIcon}
         label={t(revision.pinned ? 'inspector.history.unpin' : 'inspector.history.pin')}
         onClick={togglePin}
         className={cn('h-5 w-5', revision.pinned ? 'text-ink' : 'text-ink-3')}
       />
       <IconButton
-        icon="restore"
+        icon={RestoreIcon}
         label={t('inspector.history.restore')}
         onClick={() => { setConfirmOpen(true); }}
         className="h-5 w-5 text-ink-3"
       />
       <ConfirmDialog
+        closeLabel={t('common:close')}
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title={t('versionModal.restoreTitle')}

@@ -1,4 +1,17 @@
 {
+  "close": "Bezárás",
+  "dismiss": "Elrejtés",
+  "skipToContent": "Ugrás a tartalomra",
+  "settingsSections": "A beállítások szakaszai",
+  "clearSearch": "Keresés törlése",
+  "image": {
+    "open": "{{name}} megtekintése",
+    "remove": "{{name}} eltávolítása",
+    "close": "Kép bezárása",
+    "next": "Következő kép",
+    "previous": "Előző kép",
+    "description": "Teljes méretű képelőnézet."
+  },
   "untitled": "Névtelen",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "Hamarosan",
     "defaultHint": "Még nem érhető el — hamarosan."
-  },
-  "controls": {
-    "close": "Bezárás",
-    "dismiss": "Elrejtés",
-    "clearSearch": "Keresés törlése",
-    "skipToContent": "Ugrás a tartalomra",
-    "imagePreview": "Teljes méretű képelőnézet.",
-    "closeImage": "Kép bezárása",
-    "previousImage": "Előző kép",
-    "nextImage": "Következő kép",
-    "settingsSections": "A beállítások szakaszai"
   }
 }

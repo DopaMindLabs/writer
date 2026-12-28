@@ -36,6 +36,7 @@ export const BootErrorScreen = ({ error, onReset }: BootErrorScreenProps) => {
           {t('bootErrorResetAction')}
         </Button>
         <ConfirmDialog
+          closeLabel={t('common:close')}
           open={confirmOpen}
           onOpenChange={setConfirmOpen}
           title={t('bootErrorResetTitle')}

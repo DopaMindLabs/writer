@@ -2,10 +2,9 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useUI } from '@/core/state/ui';
 import { useSpace } from '@/features/spaces';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { CloseIcon, Eyebrow, IconButton, Maximize2Icon } from '@dopamindlabs/writer-ui';
 import { CitationsPane } from './CitationsPane';
 import { routes } from '@/app/routes/routes';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 interface CitationsSidePanelProps {
   spaceId: string;
@@ -36,13 +35,13 @@ export const CitationsSidePanel = ({ spaceId }: CitationsSidePanelProps) => {
         </Eyebrow>
         <div className="flex items-center">
           <IconButton
-            icon="expand"
+            icon={Maximize2Icon}
             iconSize="md"
             label={t('citationsDrawer.expand')}
             onClick={openCitationsScreen}
           />
           <IconButton
-            icon="close"
+            icon={CloseIcon}
             iconSize="md"
             label={t('citationsDrawer.close')}
             onClick={close}

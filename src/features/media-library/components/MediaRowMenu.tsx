@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import {
+  ConfirmDialog,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@dopamindlabs/writer-ui/dropdown-menu';
-import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
+  EllipsisVerticalIcon,
+  IconButton,
+} from '@dopamindlabs/writer-ui';
 import { deleteMediaCascade } from '@/features/media-library/utils/media';
 import type { MediaItem } from '@/core/database/schema';
 
@@ -32,7 +33,7 @@ export const MediaRowMenu = ({ item, onOpen }: MediaRowMenuProps) => {
         <DropdownMenuTrigger asChild>
           <IconButton
             data-testid={`media-row-${item.id}-menu`}
-            icon="options"
+            icon={EllipsisVerticalIcon}
             iconSize="xs"
             strokeWidth={1.25}
             label={t('mediaLibrary.row.menuAria', { name: item.name })}
@@ -59,6 +60,7 @@ export const MediaRowMenu = ({ item, onOpen }: MediaRowMenuProps) => {
         </DropdownMenuContent>
       </DropdownMenu>
       <ConfirmDialog
+        closeLabel={t('common:close')}
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title={t('mediaLibrary.card.deleteTitle')}

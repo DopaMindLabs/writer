@@ -54,6 +54,7 @@ export const CloudDeviceList = ({ onSignOut }: CloudDeviceListProps) => {
         </>
       )}
       <ConfirmDialog
+        closeLabel={t('common:close')}
         open={removal.pending !== null}
         onOpenChange={(open) => {
           if (!open) removal.cancel();

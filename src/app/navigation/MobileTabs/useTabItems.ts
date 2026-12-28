@@ -1,3 +1,11 @@
+import {
+  BookOpenIcon,
+  BrainIcon,
+  EllipsisIcon,
+  type IconSource,
+  PencilIcon,
+  QuoteIcon,
+} from '@dopamindlabs/writer-ui';
 import { useUI } from '@/core/state/ui';
 import { routes } from '@/app/routes/routes';
 
@@ -10,6 +18,7 @@ export type TabKey = 'write' | 'read' | 'brain' | 'cite' | 'more';
 
 export interface TabItem {
   key: TabKey;
+  icon: IconSource;
   href?: string;
   onClick?: () => void;
   match?: (pathname: string) => boolean;
@@ -31,6 +40,7 @@ export const useTabItems = ({ spaceId, docId }: MobileTabsProps): TabItem[] => {
   return [
     {
       key: 'write',
+      icon: PencilIcon,
       href: writeHref,
       match: (p) =>
         !p.endsWith('/read') &&
@@ -41,11 +51,13 @@ export const useTabItems = ({ spaceId, docId }: MobileTabsProps): TabItem[] => {
     },
     {
       key: 'read',
+      icon: BookOpenIcon,
       href: readHref ?? undefined,
       match: (p) => p.endsWith('/read'),
     },
     {
       key: 'brain',
+      icon: BrainIcon,
       href: brainHref ?? undefined,
       match: (p) => p.endsWith('/brain-space'),
     },
@@ -54,11 +66,13 @@ export const useTabItems = ({ spaceId, docId }: MobileTabsProps): TabItem[] => {
     // split UX lands in its own PR. The /split route itself still stacks.
     {
       key: 'cite',
+      icon: QuoteIcon,
       onClick: () => { openCitationsDrawer(); },
       match: (p) => p.endsWith('/citations'),
     },
     {
       key: 'more',
+      icon: EllipsisIcon,
       onClick: () => { setMobileMoreOpen(true); },
     },
   ];

@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { db } from '@/core/database/db';
-import { BlockQuote } from '@dopamindlabs/writer-ui/block-quote';
-import { TypographyH1, TypographyP } from '@dopamindlabs/writer-ui/typography';
+import { BlockQuote, Eyebrow, TypographyH1, TypographyP } from '@dopamindlabs/writer-ui';
 import { PageNav } from '@/app/navigation/PageNav';
 import { usePeerCatchUp } from '@/core/sync/coordination/peerCatchUpContext';
 import { HomeDeviceSyncLink } from '@/app/navigation/HomeDeviceSyncLink';
 import { ReleaseNoticeBanner } from '@/shared/components/ReleaseNoticeBanner';
 import { useAutoTour } from '@/features/onboarding';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { HomeActions } from './Home/HomeActions';
 import { HomeStatus } from './Home/HomeStatus';
 

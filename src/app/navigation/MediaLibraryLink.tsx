@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from '@dopamindlabs/writer-ui/Link';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { cn, Icon, LibraryIcon } from '@dopamindlabs/writer-ui';
 import { routes } from '@/app/routes/routes';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface MediaLibraryLinkProps {
   spaceId: string;
@@ -30,7 +29,7 @@ export const MediaLibraryLink = ({ spaceId, active }: MediaLibraryLinkProps) => 
       >
         {t('sidebar.mediaLibrary')}
       </span>
-      <Icon icon="library" size="xs" className="text-ink-3" />
+      <Icon icon={LibraryIcon} size="xs" className="text-ink-3" />
     </Link>
   );
 };

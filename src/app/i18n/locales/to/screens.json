@@ -201,6 +201,7 @@
       "subtitle": "Kulaa, momotuhi, maʻumalo. Ko e ʻaho ʻoku ke fie fokotuʻu.",
       "comingSoonBody": "Ko e ngaahi ʻuluaki kulaa ʻoku fakaʻaongaʻi, kulaa fakaʻuluaki, mo e maʻumalo. Ko e fetongi ʻuluaki ʻo e ʻaho ni ʻoku ʻi he ngaahi sētingi vave ʻo e lāini ʻao.",
       "themeLabel": "ʻUluaki",
+      "themeActive": "ʻai",
       "themeHint": "Ko e ngaahi ʻuluaki ʻe tolu ʻoku fakaʻaongaʻi. ʻOku nau fakatonutonu ʻa e meʻa kotoa — ngaahi kulaa poloka, ngaahi lāini nounou, ʻio pē ko e hoʻata.",
       "themes": {
         "linen": "Fanifo",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Momotuhi tohi",
       "uiFontLabel": "Momotuhi fakaʻatamai",
       "proseSizeLabel": "Siʻi tohi",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Tuʻunga totonu maʻá e ngaahi māmani foʻou.",
       "lineHeightLabel": "Mālohi lāini",
       "measureLabel": "Fua",

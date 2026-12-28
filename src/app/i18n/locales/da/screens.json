@@ -201,6 +201,7 @@
       "subtitle": "Farve, type, tæthed. Den stemning du vil sætte.",
       "comingSoonBody": "Kuratorede temapaletter, accentfarve og tæthed. Nutidens temaknap findes i verdensrailens hurtige indstillinger.",
       "themeLabel": "Tema",
+      "themeActive": "Til",
       "themeHint": "Tre kuratorede paletter. De justerer alt — blokfarver, hårlinjer, endda kornet.",
       "themes": {
         "linen": "Linen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Prosaeskrifttype",
       "uiFontLabel": "UI-skrifttype",
       "proseSizeLabel": "Prosastørrelse",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Standard for nye verdener.",
       "lineHeightLabel": "Linjehøjde",
       "measureLabel": "Mål",

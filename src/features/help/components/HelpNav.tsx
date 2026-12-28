@@ -1,7 +1,6 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { cn, Icon, SectionLabel } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { Link } from '@dopamindlabs/writer-ui/Link';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 import { routes } from '@/app/routes/routes';
 import {
   getArticlesByCategory,
@@ -9,7 +8,6 @@ import {
   type HelpCategory,
 } from '@/features/help/registry';
 import { getHelpDoc } from '@/features/help/content';
-import { SectionLabel } from '@dopamindlabs/writer-ui/SectionLabel';
 
 interface CategorySectionProps {
   readonly category: HelpCategory;
@@ -22,7 +20,7 @@ const CategorySection = ({ category, locale }: CategorySectionProps) => {
   return (
     <div className="mb-5">
       <SectionLabel className="flex items-center gap-2 px-3">
-        <Icon icon={category.id} size="xs" />
+        <Icon icon={category.icon} size="xs" />
         {t(`categories.${category.id}`)}
       </SectionLabel>
       <ul className="mt-1.5">

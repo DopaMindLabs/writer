@@ -202,6 +202,7 @@
       "subtitle": "Culoare, font, densitate. Atmosfera pe care vrei să o creeze.",
       "comingSoonBody": "Palete de teme selectate, culoare accent și densitate. Schimbătorul de temă actual se află în setările rapide ale șinei world.",
       "themeLabel": "Temă",
+      "themeActive": "Activat",
       "themeHint": "Trei palete selectate. Ajustează totul — culorile blocurilor, liniile, chiar și graunțul.",
       "themes": {
         "linen": "Linen",
@@ -342,6 +343,8 @@
       "proseFontLabel": "Font proză",
       "uiFontLabel": "Font UI",
       "proseSizeLabel": "Dimensiune proză",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Implicit pentru lumile noi.",
       "lineHeightLabel": "Înălțime rând",
       "measureLabel": "Măsură",

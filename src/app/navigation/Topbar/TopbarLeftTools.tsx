@@ -1,4 +1,4 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { Icon, SearchIcon } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { ComingSoon } from '@/features/settings';
 import { ModeTabs } from '@/app/navigation/ModeToggle/ModeTabs';
@@ -37,7 +37,7 @@ export const TopbarLeftTools = ({
             aria-label={t('topbar.findInDoc')}
             className="inline-flex h-7 w-7 items-center justify-center text-ink-3"
           >
-            <Icon icon="search" />
+            <Icon icon={SearchIcon} />
           </span>
         </ComingSoon>
       )}

@@ -201,6 +201,7 @@
       "subtitle": "Farge, type, tetthet. Stemningen du vil sette.",
       "comingSoonBody": "Kuratorerte temapaletter, aksentfarge og tetthet. Dagens temaknapp finnes i verdensrailens hurtiginnstillinger.",
       "themeLabel": "Tema",
+      "themeActive": "På",
       "themeHint": "Tre kuratorerte paletter. De justerer alt — blokkarger, hårlinjer, til og med kornet.",
       "themes": {
         "linen": "Linen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Prosasskrifttype",
       "uiFontLabel": "UI-skrifttype",
       "proseSizeLabel": "Prosastørrelse",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Standard for nye verdener.",
       "lineHeightLabel": "Linjehøyde",
       "measureLabel": "Mål",

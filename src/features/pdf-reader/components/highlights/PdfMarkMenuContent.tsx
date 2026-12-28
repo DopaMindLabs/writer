@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { ContextMenuRadioGroup } from '@dopamindlabs/writer-ui/context-menu';
 import {
+  CloseIcon,
   ContextMenuItem,
+  ContextMenuRadioGroup,
   ContextMenuRadioItem,
   ContextMenuSeparator,
-} from '@dopamindlabs/writer-ui/context-menu';
+  Icon,
+} from '@dopamindlabs/writer-ui';
 import type { PdfAnnotation } from '@/core/database/schema';
 import type { HighlightColor } from '@/app/theme/tokens';
 import type { StripColor } from '@dopamindlabs/writer-pdf/annotations';
@@ -63,7 +64,7 @@ export const PdfMarkMenuContent = ({
           void annotator.remove(mark.id);
         }}
       >
-        <Icon icon="remove" size="xs" />
+        <Icon icon={CloseIcon} size="xs" />
         {t('pdfMarkMenu.remove', { kind })}
       </ContextMenuItem>
     </>

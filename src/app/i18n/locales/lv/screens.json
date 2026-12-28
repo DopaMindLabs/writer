@@ -202,6 +202,7 @@
       "subtitle": "Krāsa, veids, blīvums. Noskaņa, kādu vēlaties radīt.",
       "comingSoonBody": "Kurētās tēmu paletes, akcenta krāsa un blīvums. Šodienas tēmas pārslēgs ir pasaules sliedes ātrās iestatīšanas sadaļā.",
       "themeLabel": "Tēma",
+      "themeActive": "Ieslēgts",
       "themeHint": "Trīs kurētās paletes. Tās regulē visu — bloku krāsas, matiņus, pat graudainību.",
       "themes": {
         "linen": "Lins",
@@ -342,6 +343,8 @@
       "proseFontLabel": "Prozas fonts",
       "uiFontLabel": "UI fonts",
       "proseSizeLabel": "Prozas izmērs",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Noklusētais jaunām pasaulēm.",
       "lineHeightLabel": "Rindas augstums",
       "measureLabel": "Mērs",

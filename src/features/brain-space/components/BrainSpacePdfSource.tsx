@@ -1,8 +1,7 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
-import { TypographyP } from '@dopamindlabs/writer-ui/typography';
+import { ExternalLinkIcon, IconButton, TypographyP } from '@dopamindlabs/writer-ui';
 import { useMediaItem } from '@/features/media-library/items';
 import { routes } from '@/app/routes/routes';
 
@@ -32,7 +31,7 @@ export const BrainSpacePdfSource = ({ spaceId, mediaId }: BrainSpacePdfSourcePro
       </TypographyP>
       <IconButton
         data-no-drag
-        icon="openExternal"
+        icon={ExternalLinkIcon}
         label={t('brainSpace.note.openLinkedPdf')}
         aria-describedby={nameId}
         title={t('brainSpace.note.openLinkedPdf')}

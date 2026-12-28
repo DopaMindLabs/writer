@@ -201,6 +201,7 @@
       "subtitle": "Szín, betűtípus, sűrűség. A hangulat, amelyet az alkalmazásnak meg kell teremtenie.",
       "comingSoonBody": "Válogatott témapalettákat, kiemelési színt és sűrűséget. A jelenlegi témaváltó a world sín gyorsbeállításaiban van.",
       "themeLabel": "Téma",
+      "themeActive": "Be",
       "themeHint": "Három válogatott paletta. Mindent hangolnak — a blokk-színeket, a vonalakat, még a szemcsézettséget is.",
       "themes": {
         "linen": "Linen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Próza betűtípus",
       "uiFontLabel": "Felület betűtípus",
       "proseSizeLabel": "Próza mérete",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Alapértelmezett az új világokhoz.",
       "lineHeightLabel": "Sormagasság",
       "measureLabel": "Mérték",

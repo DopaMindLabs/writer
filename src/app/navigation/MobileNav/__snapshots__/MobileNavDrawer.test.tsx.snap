@@ -30,13 +30,15 @@ exports[`snapshot > matches the open drawer with the seeded space contents 1`] =
     </a>
     <span
       aria-describedby="radix-_r_*_"
-      class="mb-2.5 max-w-full cursor-help border border-info-base bg-info-bg px-1 py-0.5 text-center font-sans text-[12px] leading-tight text-info"
+      class="writer-badge writer-status-info mb-2.5 max-w-full cursor-help px-1 py-0.5 text-center leading-tight"
       data-radix-popper-align="center"
       data-radix-popper-side="right"
       data-state="instant-open"
       tabindex="0"
     >
-      0.0.0-test
+      <span>
+        0.0.0-test
+      </span>
     </span>
     <a
       class="relative flex h-9 w-9 items-center justify-center rounded-md font-sans text-[12px] font-medium transition-colors bg-ink text-paper"
@@ -107,7 +109,7 @@ exports[`snapshot > matches the open drawer with the seeded space contents 1`] =
         data-tour="tour-sidebar-space-title"
       >
         <button
-          class="items-center justify-center gap-2 rounded-none transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 block min-w-0 flex-1 cursor-text truncate text-left font-serif text-lg font-normal leading-tight tracking-tight text-ink"
+          class="writer-focus-ring writer-button block min-w-0 flex-1 cursor-text truncate text-left font-serif text-lg font-normal leading-tight tracking-tight text-ink"
           data-testid="sidebar-space-title"
           title="Rename space"
           type="button"
@@ -140,7 +142,7 @@ exports[`snapshot > matches the open drawer with the seeded space contents 1`] =
         </button>
       </div>
       <div
-        class="font-sans text-[12px] leading-none text-ink-3 mt-1"
+        class="text-caption leading-none text-ink-3 mt-1"
         data-testid="sidebar-space-subtitle"
       >
         Private · Local · new
@@ -168,12 +170,12 @@ exports[`snapshot > matches the open drawer with the seeded space contents 1`] =
             aria-describedby="sidebar-dnd"
             aria-disabled="false"
             aria-roledescription="sortable"
-            class="font-sans text-[12px] leading-none text-ink-3 group flex items-center gap-1 pb-1 pt-2 pl-5 cursor-grab focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink active:cursor-grabbing"
+            class="text-caption leading-none text-ink-3 group flex items-center gap-1 pb-1 pt-2 pl-5 cursor-grab focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink active:cursor-grabbing"
             data-testid="sidebar-section-sec1-header"
             tabindex="0"
           >
             <button
-              class="items-center justify-center gap-2 rounded-none tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 font-sans text-[12px] leading-none block flex-1 truncate text-left font-normal cursor-text"
+              class="writer-focus-ring writer-button text-caption leading-none block flex-1 truncate text-left font-normal cursor-text"
               data-drag-through=""
               data-testid="sidebar-section-sec1-label"
               title="Rename (double-click)"
@@ -185,7 +187,7 @@ exports[`snapshot > matches the open drawer with the seeded space contents 1`] =
               aria-expanded="false"
               aria-haspopup="menu"
               aria-label="Options for Drafts section"
-              class="inline-flex items-center justify-center h-7 w-7 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:text-ink text-ink-3 transition-opacity hover:bg-transparent data-[state=open]:bg-transparent md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100"
+              class="writer-focus-ring writer-icon-button text-ink-3 transition-opacity hover:bg-transparent data-[state=open]:bg-transparent md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100"
               data-state="closed"
               data-testid="sidebar-section-sec1-menu"
               id="radix-_r_*_"
@@ -232,7 +234,7 @@ exports[`snapshot > matches the open drawer with the seeded space contents 1`] =
                   Sample Doc
                 </span>
                 <span
-                  class="inline-flex h-3 min-w-3 items-center justify-center font-sans text-[12px] text-ink-3"
+                  class="inline-flex h-3 min-w-3 items-center justify-center writer-caption"
                   data-testid="sidebar-doc-d1-count"
                 >
                   ◌
@@ -242,7 +244,7 @@ exports[`snapshot > matches the open drawer with the seeded space contents 1`] =
                 aria-expanded="false"
                 aria-haspopup="menu"
                 aria-label="Options for Sample Doc"
-                class="inline-flex items-center justify-center h-7 w-7 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:text-ink text-ink-3 transition-opacity hover:bg-transparent data-[state=open]:bg-transparent md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100"
+                class="writer-focus-ring writer-icon-button text-ink-3 transition-opacity hover:bg-transparent data-[state=open]:bg-transparent md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100"
                 data-state="closed"
                 data-testid="sidebar-doc-d1-menu"
                 id="radix-_r_*_"
@@ -272,7 +274,7 @@ exports[`snapshot > matches the open drawer with the seeded space contents 1`] =
       >
         <button
           aria-label="Add section to this space"
-          class="whitespace-nowrap rounded-none tracking-[0.01em] focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 flex w-full items-center justify-start gap-1 font-sans text-[12px] font-normal text-ink-3 opacity-0 transition-opacity hover:text-ink focus-visible:text-ink focus-visible:opacity-100 focus-visible:outline-none group-hover:opacity-100"
+          class="writer-focus-ring writer-button flex w-full items-center justify-start gap-1 text-caption font-normal text-ink-3 opacity-0 transition-opacity hover:text-ink focus-visible:text-ink focus-visible:opacity-100 focus-visible:outline-none group-hover:opacity-100"
           data-testid="sidebar-add-section-trigger"
           type="button"
         >
@@ -299,7 +301,7 @@ exports[`snapshot > matches the open drawer with the seeded space contents 1`] =
         data-testid="sidebar-workshop-fallback"
       >
         <div
-          class="font-sans text-[12px] leading-none text-ink-3 px-5 pb-1 pt-2"
+          class="text-caption leading-none text-ink-3 px-5 pb-1 pt-2"
           data-testid="sidebar-workshop-fallback-label"
         >
           Workshop
@@ -317,7 +319,7 @@ exports[`snapshot > matches the open drawer with the seeded space contents 1`] =
             Brain space
           </span>
           <span
-            class="inline-flex h-3 min-w-3 items-center justify-center font-sans text-[12px] text-ink-3"
+            class="inline-flex h-3 min-w-3 items-center justify-center writer-caption"
             data-testid="sidebar-brain-space-link-count"
           >
             1◦

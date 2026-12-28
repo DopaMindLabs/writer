@@ -1115,7 +1115,7 @@ language. So do the brain-space note kinds and the dates in the media library an
 `catalogues.test.ts` checks every language directly, so an English fallback cannot hide an omitted
 translation: each one has every English label and no leftover ones, the same placeholders, and the
 plural forms its grammar needs. A new English label therefore needs its 35 translations in the same
-change. `common:controls` holds the labels Writer passes to shared `writer-ui` controls.
+change. The top of `common` holds the labels Writer passes to shared `writer-ui` controls.
 
 *Covered by* `i18n.test.ts`, `catalogues.test.ts`, `SplitScreen.test.tsx`, `CitationsPane.test.tsx` and `BrainSpaceDetailDrawer.test.tsx`.
 

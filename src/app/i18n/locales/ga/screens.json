@@ -204,6 +204,7 @@
       "subtitle": "Dath, cló, dlús. An giúmar atá uait a shocrú.",
       "comingSoonBody": "Pailéid téama curtha, dath aicme, agus dlús. Tá an lasc téama inniu i socruithe tapa ráille an domhain.",
       "themeLabel": "Téama",
+      "themeActive": "Air",
       "themeHint": "Trí phailéad curtha. Tiúnaíonn siad gach rud — dathanna bloc, sreangáin gruaige, fiú an ghráin.",
       "themes": {
         "linen": "Línéadach",
@@ -344,6 +345,8 @@
       "proseFontLabel": "Cló próis",
       "uiFontLabel": "Cló UI",
       "proseSizeLabel": "Méid próis",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Réamhshocrú do dhomhain nua.",
       "lineHeightLabel": "Airde líne",
       "measureLabel": "Tomhas",

@@ -1,5 +1,13 @@
+import { EllipsisIcon, HistoryIcon, InfoIcon, ListIcon } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { INSPECTOR_SECTIONS, useUI } from '@/core/state/ui';
+
+const sectionIcons = {
+  outline: ListIcon,
+  info: InfoIcon,
+  history: HistoryIcon,
+  actions: EllipsisIcon,
+};
 
 export const useInspectorSections = (hideHistory: boolean) => {
   const { t } = useTranslation('chrome');
@@ -11,7 +19,7 @@ export const useInspectorSections = (hideHistory: boolean) => {
     : INSPECTOR_SECTIONS;
 
   return {
-    items: visible.map((id) => ({ id, label: t(`inspector.tabs.${id}`) })),
+    items: visible.map((id) => ({ id, icon: sectionIcons[id], label: t(`inspector.tabs.${id}`) })),
     active: hideHistory && section === 'history' ? 'outline' : section,
     setSection,
     setMode,

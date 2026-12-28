@@ -37,7 +37,7 @@ export const PdfReaderSurface = ({ spaceId, item, view, focused = false }: PdfRe
   return (
     <div className="relative flex min-h-0 flex-1 bg-paper">
       {filing.failed && (
-        <InlineBanner className="absolute inset-x-0 top-0 z-20" role="alert" kind="error" dismissible onDismiss={filing.dismiss}>
+        <InlineBanner className="absolute inset-x-0 top-0 z-20" role="alert" kind="error" dismissible dismissLabel={t('common:dismiss')} onDismiss={filing.dismiss}>
           {t('brainSpace.canvas.pdfFailed')}
         </InlineBanner>
       )}

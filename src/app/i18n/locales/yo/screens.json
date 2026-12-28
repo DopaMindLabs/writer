@@ -201,6 +201,7 @@
       "subtitle": "Àwọ̀, àkọwé, ìdìdí. Ìmọ̀lára tí o fẹ́ kí ohun yìí ṣe.",
       "comingSoonBody": "Àwọn àwọ̀ àwọ̀ tó ti mú ṣe, àwọ̀ ìfojúsọ́nà, àti ìdìdí. Ìyípadà àwọ̀ lónìí wà nínú ètò ìyára ti kẹ̀lẹ̀ àgbáyé.",
       "themeLabel": "Àwọ̀",
+      "themeActive": "Ṣí",
       "themeHint": "Àwọn àwọ̀ mẹ́ta tó ti mú ṣe. Wọ́n ṣe ìdíwọ̀n ohun gbogbo — àwọ̀ àwọn àkọsílẹ̀, àwọn ìlà dára, àti àpẹrẹ pàápàá.",
       "themes": {
         "linen": "Linen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Ìkọ̀wé ìtàn",
       "uiFontLabel": "Ìkọ̀wé UI",
       "proseSizeLabel": "Ìwọ̀n ìtàn",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Ìpìlẹ̀ fún àwọn àgbáyé tuntun.",
       "lineHeightLabel": "Gígùn ìlà",
       "measureLabel": "Ìwọ̀n",

@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Button,
   Dialog,
   DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@dopamindlabs/writer-ui/dialog';
-import { TextField } from '@dopamindlabs/writer-ui/TextField';
-import { Button } from '@dopamindlabs/writer-ui/Button';
+  TextField,
+} from '@dopamindlabs/writer-ui';
 import { useUI } from '@/core/state/ui';
 import { db } from '@/core/database/db';
 import { createRevision } from '@/features/revisions/services';
@@ -84,7 +84,7 @@ export const SaveVersionDialog = ({ docId }: SaveVersionDialogProps) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent data-testid="save-version-dialog" className="max-w-sm">
+      <DialogContent closeLabel={t('common:close')} data-testid="save-version-dialog" className="max-w-sm">
         <DialogHeader>
           <DialogTitle>{t('saveVersion.title')}</DialogTitle>
           <DialogDescription>{t('saveVersion.description')}</DialogDescription>

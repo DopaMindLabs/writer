@@ -1,12 +1,13 @@
 import { type SyntheticEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Button,
+  ButtonBase,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-} from '@dopamindlabs/writer-ui/dialog';
-import { Button, ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { SecretField } from '@dopamindlabs/writer-ui/SecretField';
+  SecretField,
+} from '@dopamindlabs/writer-ui';
 
 export interface CloudKeyConflictUnlockStepProps {
   value: string;

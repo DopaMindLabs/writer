@@ -1,11 +1,7 @@
 import { vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '@dopamindlabs/writer-ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@dopamindlabs/writer-ui';
 import { SectionMenuItems } from './SectionMenuItems';
 
 const setup = (

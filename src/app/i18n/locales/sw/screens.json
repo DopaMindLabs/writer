@@ -201,6 +201,7 @@
       "subtitle": "Rangi, fonti, msongamano. Hisia unayotaka kitu hiki kiweke.",
       "comingSoonBody": "Paleti za mandhari zilizopangwa, rangi ya msisitizo, na msongamano. Kubadilisha mandhari kwa leo kuko katika mipangilio ya haraka ya reli ya ulimwengu.",
       "themeLabel": "Mandhari",
+      "themeActive": "Imewezeshwa",
       "themeHint": "Paleti tatu zilizopangwa. Zinarekebisha kila kitu — rangi za vizuizi, mistari myembamba, hata nafaka.",
       "themes": {
         "linen": "Linen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Fonti ya nathari",
       "uiFontLabel": "Fonti ya UI",
       "proseSizeLabel": "Ukubwa wa nathari",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Chaguo-msingi kwa ulimwengu mpya.",
       "lineHeightLabel": "Urefu wa mstari",
       "measureLabel": "Kipimo",

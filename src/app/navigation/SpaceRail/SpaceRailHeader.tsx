@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { routes } from '@/app/routes/routes';
 import { APP_VERSION_LABEL } from '@/core/config/version';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
+import { Eyebrow, StatusBadge, Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui';
 import { Link } from '@dopamindlabs/writer-ui/Link';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export const SpaceRailHeader = () => {
   const { t } = useTranslation('screens');
@@ -19,12 +18,14 @@ export const SpaceRailHeader = () => {
       </Link>
       <Tooltip>
         <TooltipTrigger asChild>
-          <span
+          <StatusBadge
+            kind="info"
+            glyph={false}
             tabIndex={0}
-            className="mb-2.5 max-w-full cursor-help border border-info-base bg-info-bg px-1 py-0.5 text-center font-sans text-[12px] leading-tight text-info"
+            className="mb-2.5 max-w-full cursor-help px-1 py-0.5 text-center leading-tight"
           >
             {APP_VERSION_LABEL}
-          </span>
+          </StatusBadge>
         </TooltipTrigger>
         <TooltipContent side="right" className="max-w-[220px]">
           <div className="font-medium">{t('home.warningTitle')}</div>

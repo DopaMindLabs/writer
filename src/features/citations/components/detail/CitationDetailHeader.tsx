@@ -1,7 +1,4 @@
-import { Checkbox } from '@dopamindlabs/writer-ui/Checkbox';
-import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
-import { Label } from '@dopamindlabs/writer-ui/Label';
+import { Checkbox, CloseIcon, cn, IconButton, Label } from '@dopamindlabs/writer-ui';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 import { useTranslation } from 'react-i18next';
 import type { Citation } from '@/core/database/schema';
@@ -38,7 +35,7 @@ export const CitationDetailHeader = ({
         {c.key}
       </Label>
       <IconButton
-        icon="close"
+        icon={CloseIcon}
         label={t('citations.row.collapseCitationAria', { key: c.key })}
         onClick={onClose}
         iconSize="xs"

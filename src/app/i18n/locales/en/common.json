@@ -1,4 +1,17 @@
 {
+  "close": "Close",
+  "dismiss": "Dismiss",
+  "skipToContent": "Skip to content",
+  "settingsSections": "Settings sections",
+  "clearSearch": "Clear search",
+  "image": {
+    "open": "View {{name}}",
+    "remove": "Remove {{name}}",
+    "close": "Close image",
+    "next": "Next image",
+    "previous": "Previous image",
+    "description": "Full-size image preview."
+  },
   "untitled": "Untitled",
   "brainSpace": "Brain space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "Coming soon",
     "defaultHint": "Not available yet — coming soon."
-  },
-  "controls": {
-    "close": "Close",
-    "dismiss": "Dismiss",
-    "clearSearch": "Clear search",
-    "skipToContent": "Skip to content",
-    "imagePreview": "Full-size image preview.",
-    "closeImage": "Close image",
-    "previousImage": "Previous image",
-    "nextImage": "Next image",
-    "settingsSections": "Settings sections"
   }
 }

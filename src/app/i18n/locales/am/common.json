@@ -1,4 +1,17 @@
 {
+  "close": "ዝጋ",
+  "dismiss": "አሰናብት",
+  "skipToContent": "ወደ ይዘቱ ዝለል",
+  "settingsSections": "የቅንብሮች ክፍሎች",
+  "clearSearch": "ፍለጋውን አጽዳ",
+  "image": {
+    "open": "{{name}} ይዩ",
+    "remove": "{{name}} አስወግዱ",
+    "close": "ምስሉን ዝጋ",
+    "next": "ቀጣይ ምስል",
+    "previous": "ቀዳሚ ምስል",
+    "description": "በሙሉ መጠን የምስል ቅድመ-ዕይታ።"
+  },
   "untitled": "ርዕስ የለሽ",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "በቅርቡ ይመጣል",
     "defaultHint": "ገና አይገኝም — በቅርቡ ይመጣል።"
-  },
-  "controls": {
-    "close": "ዝጋ",
-    "dismiss": "አሰናብት",
-    "clearSearch": "ፍለጋውን አጽዳ",
-    "skipToContent": "ወደ ይዘቱ ዝለል",
-    "imagePreview": "በሙሉ መጠን የምስል ቅድመ-ዕይታ።",
-    "closeImage": "ምስሉን ዝጋ",
-    "previousImage": "ቀዳሚ ምስል",
-    "nextImage": "ቀጣይ ምስል",
-    "settingsSections": "የቅንብሮች ክፍሎች"
   }
 }

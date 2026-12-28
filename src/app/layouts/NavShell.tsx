@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { ReactNode } from 'react';
 import type { Space } from '@/core/database/schema';
 import { SpaceRail } from '@/app/navigation/SpaceRail';
@@ -27,6 +28,7 @@ export const NavShell = ({
   subtitle,
   navLabel,
 }: NavShellProps) => {
+  const { t } = useTranslation('common');
   return (
     <div className="flex h-full w-full bg-paper text-ink">
       <div className="hidden md:flex">
@@ -43,7 +45,7 @@ export const NavShell = ({
             groups={groups}
             active={active}
             onSelect={onSelect}
-            label={navLabel}
+            label={navLabel ?? t('settingsSections')}
           />
         </div>
         <main

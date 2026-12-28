@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
+import { PlaceholderChips, PlaceholderInput, SettingRow } from '@dopamindlabs/writer-ui';
 import { TabHeader } from '@/features/settings/components/TabHeader';
-import { PlaceholderChips, PlaceholderInput } from '@dopamindlabs/writer-ui/PlaceholderPrimitives';
 
 export const SpaceSharingPlaceholder = () => {
   const { t } = useTranslation('screens');

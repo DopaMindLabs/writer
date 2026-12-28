@@ -24,7 +24,10 @@ const contrast = (foreground: string, background: string): number => {
 };
 
 const readBlock = (selector: string): Record<string, string> => {
-  const rule = stylesheet.nodes.find((node) => node.type === 'rule' && node.selector === selector);
+  // Sass may omit quotes around theme names in the distributed stylesheet.
+  const rule = stylesheet.nodes.find(
+    (node) => node.type === 'rule' && node.selector.replace(/["']/g, '') === selector,
+  );
   if (rule?.type !== 'rule') throw new Error(`contrast.test: block "${selector}" not found`);
   const vars: Record<string, string> = {};
   for (const node of rule.nodes) {
@@ -45,9 +48,9 @@ interface ThemeCase {
 
 const THEMES: readonly ThemeCase[] = [
   { selector: ':root', minNonTextContrast: 3, minTextContrast: 4.5 },
-  { selector: "[data-theme='dark']", minNonTextContrast: 3, minTextContrast: 4.5 },
-  { selector: "[data-theme='hc-light']", minNonTextContrast: 7, minTextContrast: 7 },
-  { selector: "[data-theme='hc-dark']", minNonTextContrast: 7, minTextContrast: 7 },
+  { selector: '[data-theme=dark]', minNonTextContrast: 3, minTextContrast: 4.5 },
+  { selector: '[data-theme=hc-light]', minNonTextContrast: 7, minTextContrast: 7 },
+  { selector: '[data-theme=hc-dark]', minNonTextContrast: 7, minTextContrast: 7 },
 ];
 
 const paperFor = (vars: Record<string, string>): string =>
@@ -61,21 +64,21 @@ describe('status palette contrast policy', () => {
       const textColour = vars[`--${role}`];
       const iconColour = vars[`--${role}-base`];
       const tint = vars[`--${role}-bg`];
+      const textOnTint = vars[`--${role}-bg-ink`];
+      const iconOnTint = vars[`--${role}-bg-icon`];
 
       it(`${theme.selector} ${role} text meets ${theme.minTextContrast}:1 on paper`, () => {
         expect(contrast(textColour, paper)).toBeGreaterThanOrEqual(theme.minTextContrast);
       });
 
-      it(`${theme.selector} ${role} icon meets ${theme.minNonTextContrast}:1 on paper and tint`, () => {
-        expect(contrast(iconColour, paper)).toBeGreaterThanOrEqual(theme.minNonTextContrast);
-        expect(contrast(iconColour, tint)).toBeGreaterThanOrEqual(theme.minNonTextContrast);
+      it(`${theme.selector} ${role} text meets ${theme.minTextContrast}:1 on its tint`, () => {
+        expect(contrast(textOnTint, tint)).toBeGreaterThanOrEqual(theme.minTextContrast);
       });
 
-      if (tint) {
-        it(`${theme.selector} ${role} text meets ${theme.minTextContrast}:1 on its tint`, () => {
-          expect(contrast(textColour, tint)).toBeGreaterThanOrEqual(theme.minTextContrast);
-        });
-      }
+      it(`${theme.selector} ${role} icon meets ${theme.minNonTextContrast}:1 on paper and tint`, () => {
+        expect(contrast(iconColour, paper)).toBeGreaterThanOrEqual(theme.minNonTextContrast);
+        expect(contrast(iconOnTint, tint)).toBeGreaterThanOrEqual(theme.minNonTextContrast);
+      });
     }
   }
 });

@@ -201,6 +201,7 @@
       "subtitle": "ቀለም፣ ፊደል፣ ጥግ። ለዚህ ቦታ የሚፈልጉት ስሜት።",
       "comingSoonBody": "የተዘጋጁ ገጽታ ቀለሞች፣ አክሰንት ቀለም፣ እና ጥግ። አሁን ያለው ገጽታ ቀያሪ በዓለሙ ምሰሶ ፈጣን ቅንብሮች ውስጥ ነው።",
       "themeLabel": "ገጽታ",
+      "themeActive": "ነቅቷል",
       "themeHint": "ሦስት የተዘጋጁ ቀለሞች። ሁሉ ነገር ይቀይራሉ — ቁናዎቹ ቀለሞች፣ ፀጉሮቹ መስመሮች፣ ቅርጸቱ ጭምር።",
       "themes": {
         "linen": "Linen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "የፕሮዝ ፊደል",
       "uiFontLabel": "የUI ፊደል",
       "proseSizeLabel": "የፕሮዝ መጠን",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "ለአዲስ ዓለሞች ነባሪ።",
       "lineHeightLabel": "የመስመር ቁመት",
       "measureLabel": "ልኬት",

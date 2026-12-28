@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
+import { PlaceholderChips, SettingRow } from '@dopamindlabs/writer-ui';
 import { TabHeader } from '@/features/settings/components/TabHeader';
-import { PlaceholderChips } from '@dopamindlabs/writer-ui/PlaceholderPrimitives';
 
 export const CitationsPlaceholder = () => {
   const { t } = useTranslation('screens');

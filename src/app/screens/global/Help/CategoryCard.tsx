@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Card } from '@dopamindlabs/writer-ui/card';
+import { Card, SectionLabel } from '@dopamindlabs/writer-ui';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/app/routes/routes';
 import { getArticlesByCategory, getHelpDoc, type HelpCategory } from '@/features/help';
-import { SectionLabel } from '@dopamindlabs/writer-ui/SectionLabel';
 
 interface CategoryCardProps {
   readonly category: HelpCategory;

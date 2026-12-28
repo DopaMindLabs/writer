@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
-import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
 import {
+  ConfirmDialog,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@dopamindlabs/writer-ui/dropdown-menu';
+  EllipsisIcon,
+  IconButton,
+} from '@dopamindlabs/writer-ui';
 
 interface NotebookPageMenuProps {
   readonly canMoveEarlier: boolean;
@@ -30,7 +31,7 @@ export const NotebookPageMenu = (props: NotebookPageMenuProps) => {
   return (
     <>
       <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
-        <DropdownMenuTrigger asChild><IconButton icon="more" label={t('notebook.pageActions')} /></DropdownMenuTrigger>
+        <DropdownMenuTrigger asChild><IconButton icon={EllipsisIcon} label={t('notebook.pageActions')} /></DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={select(props.onRotate)}>{t('notebook.rotateClockwise')}</DropdownMenuItem>
           <DropdownMenuItem disabled={!props.canMoveEarlier} onSelect={select(props.onMoveEarlier)}>{t('notebook.moveEarlier')}</DropdownMenuItem>
@@ -38,7 +39,7 @@ export const NotebookPageMenu = (props: NotebookPageMenuProps) => {
           <DropdownMenuItem onSelect={select(() => { setDeleteOpen(true); })}>{t('notebook.deletePage')}</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <ConfirmDialog open={deleteOpen} onOpenChange={setDeleteOpen} title={t('notebook.deletePageTitle')} description={t('notebook.deletePageDescription')} confirmLabel={t('notebook.deletePage')} cancelLabel={t('notebook.cancel')} confirmKind="dangerous" onConfirm={props.onDelete} />
+      <ConfirmDialog closeLabel={t('common:close')} open={deleteOpen} onOpenChange={setDeleteOpen} title={t('notebook.deletePageTitle')} description={t('notebook.deletePageDescription')} confirmLabel={t('notebook.deletePage')} cancelLabel={t('notebook.cancel')} confirmKind="dangerous" onConfirm={props.onDelete} />
     </>
   );
 };

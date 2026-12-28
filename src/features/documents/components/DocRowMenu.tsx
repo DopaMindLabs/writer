@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@dopamindlabs/writer-ui/dropdown-menu';
+  EllipsisVerticalIcon,
+  IconButton,
+} from '@dopamindlabs/writer-ui';
 import type { Doc } from '@/core/database/schema';
 import { useDeferredMenuAction } from '@/app/navigation/useDeferredMenuAction';
 import { DeleteDocDialog } from './DeleteDocDialog';
@@ -44,7 +45,7 @@ export const DocRowMenu = ({ doc, active, onRename, canManage }: DocRowMenuProps
         <DropdownMenuTrigger asChild>
           <IconButton
             data-testid={`sidebar-doc-${doc.id}-menu`}
-            icon="options"
+            icon={EllipsisVerticalIcon}
             iconSize="xs"
             strokeWidth={1.25}
             label={t('sidebar.docMenuAria', { name: doc.name })}

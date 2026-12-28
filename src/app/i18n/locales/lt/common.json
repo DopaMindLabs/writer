@@ -1,4 +1,17 @@
 {
+  "close": "Uždaryti",
+  "dismiss": "Slėpti",
+  "skipToContent": "Pereiti prie turinio",
+  "settingsSections": "Nustatymų skyriai",
+  "clearSearch": "Išvalyti paiešką",
+  "image": {
+    "open": "Peržiūrėti {{name}}",
+    "remove": "Pašalinti {{name}}",
+    "close": "Uždaryti vaizdą",
+    "next": "Kitas vaizdas",
+    "previous": "Ankstesnis vaizdas",
+    "description": "Viso dydžio vaizdo peržiūra."
+  },
   "untitled": "Be pavadinimo",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "Netrukus",
     "defaultHint": "Dar neprieinama — netrukus."
-  },
-  "controls": {
-    "close": "Uždaryti",
-    "dismiss": "Slėpti",
-    "clearSearch": "Išvalyti paiešką",
-    "skipToContent": "Pereiti prie turinio",
-    "imagePreview": "Viso dydžio vaizdo peržiūra.",
-    "closeImage": "Uždaryti vaizdą",
-    "previousImage": "Ankstesnis vaizdas",
-    "nextImage": "Kitas vaizdas",
-    "settingsSections": "Nustatymų skyriai"
   }
 }

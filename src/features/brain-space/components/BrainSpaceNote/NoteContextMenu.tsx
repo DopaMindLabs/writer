@@ -1,5 +1,4 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ButtonBase, DeleteIcon, Icon } from '@dopamindlabs/writer-ui';
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
@@ -44,7 +43,7 @@ export const NoteContextMenu = ({ x, y, onDelete, onClose }: NoteContextMenuProp
         data-testid="brain-note-context-menu-delete"
         className="flex w-full items-center gap-2 px-3 py-1.5 text-left font-sans text-[12px] text-[color:var(--danger)] transition-colors hover:bg-[color:var(--danger-bg)]"
       >
-        <Icon icon="delete" className="text-[color:var(--danger)]" />
+        <Icon icon={DeleteIcon} className="text-[color:var(--danger)]" />
         {t('brainSpace.note.deleteNote')}
       </ButtonBase>
     </div>,

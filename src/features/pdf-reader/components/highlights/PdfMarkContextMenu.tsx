@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { ContextMenu, ContextMenuTrigger, ContextMenuContent } from '@dopamindlabs/writer-ui/context-menu';
+import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@dopamindlabs/writer-ui';
 import { useDeferredMenuAction } from '@/app/navigation/useDeferredMenuAction';
 import { PdfMarkMenuContent } from './PdfMarkMenuContent';
 import { PdfMarkNoteEditor } from './PdfMarkNoteEditor';

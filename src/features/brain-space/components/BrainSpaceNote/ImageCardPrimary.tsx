@@ -1,8 +1,6 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase, CloseIcon, IconButton, useObjectUrl } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import type { Note, NoteAttachment } from '@/core/database/schema';
-import { useObjectUrl } from '@dopamindlabs/writer-ui/useObjectUrl';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
 
 export const ImageCardPrimary = ({
   note,
@@ -34,7 +32,7 @@ export const ImageCardPrimary = ({
         </ButtonBase>
       ) : null}
       <IconButton
-        icon="remove"
+        icon={CloseIcon}
         label={t('brainSpace.note.removeImage', { name: attachment.name })}
         buttonSize="sm"
         iconSize="xs"

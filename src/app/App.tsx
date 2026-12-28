@@ -6,10 +6,9 @@ import {
   createHashRouter,
   RouterProvider,
 } from 'react-router-dom';
-import { TooltipProvider } from '@dopamindlabs/writer-ui/tooltip';
+import { TooltipProvider, TypographyMuted } from '@dopamindlabs/writer-ui';
 import { BootErrorScreen } from '@/app/bootstrap/BootErrorScreen';
 import { RootLayout } from '@/app/layouts/RootLayout';
-import { TypographyMuted } from '@dopamindlabs/writer-ui/typography';
 import { ThemeProvider } from '@/app/providers/ThemeProvider';
 import { A11yPreferenceProvider } from '@/app/providers/A11yPreferenceProvider';
 import { SyncScheduler } from '@/core/sync/scheduling/SyncScheduler';

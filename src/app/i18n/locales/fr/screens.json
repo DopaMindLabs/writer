@@ -201,6 +201,7 @@
       "subtitle": "Couleur, typo, densité. L'ambiance que tu veux donner.",
       "comingSoonBody": "Palettes de thème, couleur d'accent et densité. Le sélecteur de thème vit aujourd'hui dans les paramètres rapides du rail.",
       "themeLabel": "Thème",
+      "themeActive": "Activé",
       "themeHint": "Trois palettes. Elles ajustent tout — couleurs de blocs, hairlines, et même le grain.",
       "themes": {
         "linen": "Lin",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Police de prose",
       "uiFontLabel": "Police d'interface",
       "proseSizeLabel": "Taille de prose",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Valeur par défaut pour les nouveaux mondes.",
       "lineHeightLabel": "Hauteur de ligne",
       "measureLabel": "Mesure",

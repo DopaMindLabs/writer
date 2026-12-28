@@ -1,15 +1,14 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { useTranslation } from 'react-i18next';
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@dopamindlabs/writer-ui/tooltip';
-import {
+  Icon,
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@dopamindlabs/writer-ui/popover';
+  SettingsIcon,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@dopamindlabs/writer-ui';
+import { useTranslation } from 'react-i18next';
 import type { Space } from '@/core/database/schema';
 import { SpaceMenuPopover } from '@/app/navigation/SpaceMenuPopover';
 
@@ -31,7 +30,7 @@ export const SpaceMenu = ({
             aria-label={t('chrome:sidebar.openSpaceMenu')}
             className="inline-flex h-5 w-5 shrink-0 items-center justify-center text-ink-3 opacity-0 transition-opacity hover:bg-paper hover:text-ink focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink group-hover:opacity-100 data-[state=open]:bg-ink data-[state=open]:text-paper data-[state=open]:opacity-100"
           >
-            <Icon icon="settings" />
+            <Icon icon={SettingsIcon} />
           </PopoverTrigger>
         </TooltipTrigger>
         <TooltipContent side="right">

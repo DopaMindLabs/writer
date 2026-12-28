@@ -1,7 +1,6 @@
 import { useSpaces } from '@/features/spaces';
 import { routes } from '@/app/routes/routes';
-import { cn } from '@dopamindlabs/writer-ui/cn';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
+import { cn, Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 
 interface SpaceRailTileProps {

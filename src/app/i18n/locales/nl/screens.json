@@ -201,6 +201,7 @@
       "subtitle": "Kleur, typografie, dichtheid. De sfeer die je wilt creëren.",
       "comingSoonBody": "Themapaletten, accentkleur en dichtheid. De huidige themaschakelaar leeft in de snelle instellingen van de rail.",
       "themeLabel": "Thema",
+      "themeActive": "Aan",
       "themeHint": "Drie paletten. Ze stemmen alles af — blokkleuren, hairlines en zelfs de korrel.",
       "themes": {
         "linen": "Linnen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Prozalettertype",
       "uiFontLabel": "UI-lettertype",
       "proseSizeLabel": "Prozagrootte",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Standaard voor nieuwe werelden.",
       "lineHeightLabel": "Regelhoogte",
       "measureLabel": "Maat",

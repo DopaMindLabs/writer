@@ -1,6 +1,5 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase, cn } from '@dopamindlabs/writer-ui';
 import type { Template } from '@/features/templates/data';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 import { TemplateCardTitle } from './TemplateCardTitle';
 
 export interface TemplateCardProps {

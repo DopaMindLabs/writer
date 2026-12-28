@@ -202,6 +202,7 @@
       "subtitle": "Spalva, tipas, tankis. Nuotaika, kurią norite sukurti.",
       "comingSoonBody": "Kuruotos temų paletės, akcento spalva ir tankis. Šiandieninis temos keitimas yra pasaulinio bėgelio greituosiuose nustatymuose.",
       "themeLabel": "Tema",
+      "themeActive": "Įjungta",
       "themeHint": "Trys kuruotos paletės. Jos visko derini — blokų spalvos, ploni spygliukai, net grūdai.",
       "themes": {
         "linen": "Drobė",
@@ -342,6 +343,8 @@
       "proseFontLabel": "Prozos šriftas",
       "uiFontLabel": "UI šriftas",
       "proseSizeLabel": "Prozos dydis",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Numatytasis naujiems pasauliams.",
       "lineHeightLabel": "Eilučių aukštis",
       "measureLabel": "Matas",

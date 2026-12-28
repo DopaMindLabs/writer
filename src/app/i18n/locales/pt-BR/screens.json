@@ -201,6 +201,7 @@
       "subtitle": "Cor, tipo, densidade. O clima que você quer definir.",
       "comingSoonBody": "Paletas de tema, cor de destaque e densidade. O seletor de tema atual vive nas configurações rápidas.",
       "themeLabel": "Tema",
+      "themeActive": "Ligado",
       "themeHint": "Três paletas. Elas afinam tudo — cores de blocos, hairlines, até o grão.",
       "themes": {
         "linen": "Linho",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Fonte de prosa",
       "uiFontLabel": "Fonte de UI",
       "proseSizeLabel": "Tamanho da prosa",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Padrão para novos mundos.",
       "lineHeightLabel": "Altura de linha",
       "measureLabel": "Medida",

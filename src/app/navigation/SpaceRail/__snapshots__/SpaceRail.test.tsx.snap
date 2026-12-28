@@ -15,11 +15,13 @@ exports[`SpaceRail > renders rail with seeded spaces and active highlight 1`] = 
       L
     </a>
     <span
-      class="mb-2.5 max-w-full cursor-help border border-info-base bg-info-bg px-1 py-0.5 text-center font-sans text-[12px] leading-tight text-info"
+      class="writer-badge writer-status-info mb-2.5 max-w-full cursor-help px-1 py-0.5 text-center leading-tight"
       data-state="closed"
       tabindex="0"
     >
-      0.0.0-test
+      <span>
+        0.0.0-test
+      </span>
     </span>
     <a
       class="relative flex h-9 w-9 items-center justify-center rounded-md font-sans text-[12px] font-medium transition-colors bg-transparent text-ink-2 hover:bg-paper hover:text-ink"

@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { Note } from '@/core/database/schema';
 import { IMAGE_ACCEPT_ATTR } from '@/features/brain-space/data/note-attachments';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
-import { FileInputTrigger } from '@dopamindlabs/writer-ui/FileInputTrigger';
+import { FileInputTrigger, IconButton, ImagePlusIcon } from '@dopamindlabs/writer-ui';
 
 interface NoteAddImageButtonProps {
   note: Note;
@@ -20,7 +19,7 @@ export const NoteAddImageButton = ({ note, onAddImages }: NoteAddImageButtonProp
     >
       {(open) => (
         <IconButton
-          icon="addImage"
+          icon={ImagePlusIcon}
           label={t('brainSpace.note.addPicture')}
           onPointerDown={(e) => { e.stopPropagation(); }}
           onClick={(e) => {

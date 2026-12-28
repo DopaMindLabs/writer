@@ -201,6 +201,7 @@
       "subtitle": "Imibala, uhlobo lwamagama, densiti. Imizwa ofuna lolu hlelo ilubekele.",
       "comingSoonBody": "Amapaleti ezifanekiso eziqoqiwe, umbala wesikhombisi, nedensiti. Ukushintsha isifanekiso sanamuhla kusekulawuleni okusheshayo kwengwe yomhlaba.",
       "themeLabel": "Isifanekiso",
+      "themeActive": "Ivulekile",
       "themeHint": "Amapaleti amathathu aqulunqiwe. Alungisa konke — imibala yamabhlogo, imigqa yezinwele, neyombhlaba.",
       "themes": {
         "linen": "Linen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Uhlobo lwamagama lwendaba",
       "uiFontLabel": "Uhlobo lwamagama le-UI",
       "proseSizeLabel": "Ubukhulu bendaba",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Okuzenzakalelayo komhlaba omusha.",
       "lineHeightLabel": "Ubude bemigqa",
       "measureLabel": "Isilinganiso",

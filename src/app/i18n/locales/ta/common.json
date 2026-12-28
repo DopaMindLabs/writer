@@ -1,4 +1,17 @@
 {
+  "close": "மூடு",
+  "dismiss": "மறை",
+  "skipToContent": "உள்ளடக்கத்துக்குச் செல்",
+  "settingsSections": "அமைப்புகளின் பிரிவுகள்",
+  "clearSearch": "தேடலை அழி",
+  "image": {
+    "open": "{{name}} பார்க்கவும்",
+    "remove": "{{name}} நீக்கவும்",
+    "close": "படத்தை மூடு",
+    "next": "அடுத்த படம்",
+    "previous": "முந்தைய படம்",
+    "description": "முழு அளவுப் பட முன்னோட்டம்."
+  },
   "untitled": "தலைப்பில்லாதது",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "விரைவில் வருகிறது",
     "defaultHint": "இன்னும் கிடைக்கவில்லை — விரைவில் வருகிறது."
-  },
-  "controls": {
-    "close": "மூடு",
-    "dismiss": "மறை",
-    "clearSearch": "தேடலை அழி",
-    "skipToContent": "உள்ளடக்கத்துக்குச் செல்",
-    "imagePreview": "முழு அளவுப் பட முன்னோட்டம்.",
-    "closeImage": "படத்தை மூடு",
-    "previousImage": "முந்தைய படம்",
-    "nextImage": "அடுத்த படம்",
-    "settingsSections": "அமைப்புகளின் பிரிவுகள்"
   }
 }

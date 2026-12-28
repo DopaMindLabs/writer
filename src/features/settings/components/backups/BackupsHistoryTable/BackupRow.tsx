@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Button, ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
+import { Button, ButtonBase, Eyebrow } from '@dopamindlabs/writer-ui';
 import type { BackupRowProps } from './BackupsHistoryTable.types';
 import { RestoreButton } from './RestoreButton';
 

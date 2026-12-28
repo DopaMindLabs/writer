@@ -1,4 +1,17 @@
 {
+  "close": "Luk",
+  "dismiss": "Skjul",
+  "skipToContent": "Gå til indhold",
+  "settingsSections": "Afsnit i indstillinger",
+  "clearSearch": "Ryd søgning",
+  "image": {
+    "open": "Vis {{name}}",
+    "remove": "Fjern {{name}}",
+    "close": "Luk billedet",
+    "next": "Næste billede",
+    "previous": "Forrige billede",
+    "description": "Forhåndsvisning af billedet i fuld størrelse."
+  },
   "untitled": "Uden navn",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "Kommer snart",
     "defaultHint": "Endnu ikke tilgængelig — kommer snart."
-  },
-  "controls": {
-    "close": "Luk",
-    "dismiss": "Skjul",
-    "clearSearch": "Ryd søgning",
-    "skipToContent": "Gå til indhold",
-    "imagePreview": "Forhåndsvisning af billedet i fuld størrelse.",
-    "closeImage": "Luk billedet",
-    "previousImage": "Forrige billede",
-    "nextImage": "Næste billede",
-    "settingsSections": "Afsnit i indstillinger"
   }
 }

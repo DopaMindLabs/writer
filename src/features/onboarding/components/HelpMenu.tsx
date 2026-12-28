@@ -1,15 +1,18 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import {
+  BookOpenIcon,
+  CheckIcon,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@dopamindlabs/writer-ui/dropdown-menu';
+  HelpIcon,
+  Icon,
+} from '@dopamindlabs/writer-ui';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { routes } from '@/app/routes/routes';
 import { TOUR_IDS, TOURS, type TourId } from '@/features/onboarding/tours/tours';
 import { useTour } from '@/features/onboarding/hooks/useTour';
@@ -44,14 +47,14 @@ export const HelpMenu = () => {
         title={t('menu.help')}
         data-tour="tour-help-menu"
       >
-        <Icon icon="help" />
+        <Icon icon={HelpIcon} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-[14rem]">
         <DropdownMenuItem
           onSelect={() => navigate(routes.help())}
           data-tour-id="help-center"
         >
-          <Icon icon="read" />
+          <Icon icon={BookOpenIcon} />
           <span className="flex-1">{tHelp('title')}</span>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
@@ -65,7 +68,7 @@ export const HelpMenu = () => {
               onSelect={() => handleSelect(id)}
               data-tour-id={id}
             >
-              <Icon icon="complete" className={done ? 'opacity-100' : 'opacity-0'} />
+              <Icon icon={CheckIcon} className={done ? 'opacity-100' : 'opacity-0'} />
               <span className="flex-1">{t(TOURS[id].titleKey)}</span>
             </DropdownMenuItem>
           );

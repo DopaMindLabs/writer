@@ -5,31 +5,31 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
   <div>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Universal settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         General
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         How LIpsum Writer shows up by default. None of this is destructive.
       </p>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Compact density
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Tighter rows in lists, tighter padding everywhere.
           </div>
@@ -37,25 +37,25 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         <div>
           <span
             aria-hidden="true"
-            class="relative inline-block h-4 w-7 rounded-full border border-rule bg-paper-2"
+            class="writer-toggle"
           >
             <span
-              class="absolute top-[1px] h-3 w-3 rounded-full bg-paper transition-transform left-[1px] translate-x-0"
+              class="writer-toggle-thumb"
             />
           </span>
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Reduce motion
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Skip animated transitions between views.
           </div>
@@ -63,25 +63,25 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         <div>
           <span
             aria-hidden="true"
-            class="relative inline-block h-4 w-7 rounded-full border border-rule bg-paper-2"
+            class="writer-toggle"
           >
             <span
-              class="absolute top-[1px] h-3 w-3 rounded-full bg-paper transition-transform left-[1px] translate-x-0"
+              class="writer-toggle-thumb"
             />
           </span>
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Show keyboard hints
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Display Ctrl-key shortcuts in tooltips and the corner of buttons.
           </div>
@@ -89,25 +89,26 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         <div>
           <span
             aria-hidden="true"
-            class="relative inline-block h-4 w-7 rounded-full border border-ink bg-ink"
+            class="writer-toggle"
+            data-checked="true"
           >
             <span
-              class="absolute top-[1px] h-3 w-3 rounded-full bg-paper transition-transform left-[1px] translate-x-3"
+              class="writer-toggle-thumb"
             />
           </span>
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Open at startup
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             What you see when you launch the app.
           </div>
@@ -117,17 +118,18 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="flex flex-wrap gap-1.5"
           >
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+              class="writer-chip"
+              data-active="true"
             >
               Last view
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Home
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Brain space
             </span>
@@ -137,17 +139,17 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Universal settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Appearance
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Colour, type, density. The mood you want this thing to set.
       </p>
@@ -188,7 +190,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               class="flex items-baseline gap-2"
             >
               <span
-                class="font-serif text-[15px] tracking-tight"
+                class="text-description tracking-tight"
               >
                 Linen
               </span>
@@ -196,13 +198,13 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
                 class="flex-1"
               />
               <span
-                class="font-sans text-[12px] leading-none opacity-60"
+                class="text-caption leading-none opacity-60"
               >
-                default
+                Default
               </span>
             </div>
             <span
-              class="absolute right-2.5 top-2.5 px-1.5 font-sans text-[12px]"
+              class="absolute right-2.5 top-2.5 px-1.5 text-caption"
               style="background: rgb(17, 17, 17); color: rgb(255, 255, 255);"
             >
               On
@@ -229,7 +231,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               class="flex items-baseline gap-2"
             >
               <span
-                class="font-serif text-[15px] tracking-tight"
+                class="text-description tracking-tight"
               >
                 Studio
               </span>
@@ -237,9 +239,9 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
                 class="flex-1"
               />
               <span
-                class="font-sans text-[12px] leading-none opacity-60"
+                class="text-caption leading-none opacity-60"
               >
-                neutral
+                Neutral
               </span>
             </div>
           </div>
@@ -264,7 +266,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               class="flex items-baseline gap-2"
             >
               <span
-                class="font-serif text-[15px] tracking-tight"
+                class="text-description tracking-tight"
               >
                 Midnight
               </span>
@@ -272,25 +274,25 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
                 class="flex-1"
               />
               <span
-                class="font-sans text-[12px] leading-none opacity-60"
+                class="text-caption leading-none opacity-60"
               >
-                dark
+                Dark
               </span>
             </div>
           </div>
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Accent
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Used for hover, focus, active editing ring.
           </div>
@@ -302,7 +304,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             <span
               aria-hidden="true"
               class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
-              style="background: rgb(17, 17, 17);"
+              style="background: var(--ink);"
             >
               <svg
                 aria-hidden="true"
@@ -321,32 +323,32 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             <span
               aria-hidden="true"
               class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
-              style="background: rgb(122, 106, 85);"
+              style="background: rgb(230, 92, 0);"
             />
             <span
               aria-hidden="true"
               class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
-              style="background: rgb(90, 111, 85);"
+              style="background: rgb(23, 105, 90);"
             />
             <span
               aria-hidden="true"
               class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
-              style="background: rgb(106, 90, 122);"
+              style="background: rgb(20, 86, 143);"
             />
             <span
               aria-hidden="true"
               class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
-              style="background: rgb(122, 90, 90);"
+              style="background: rgb(166, 3, 33);"
             />
           </div>
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Density
           </div>
@@ -356,17 +358,18 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="flex flex-wrap gap-1.5"
           >
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Cozy
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+              class="writer-chip"
+              data-active="true"
             >
               Default
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Compact
             </span>
@@ -376,26 +379,26 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Universal settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Typography
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Defaults for the editor body across all documents. Individual documents can override these from the document inspector.
       </p>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Prose font
           </div>
@@ -405,22 +408,23 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="flex flex-wrap gap-1.5"
           >
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+              class="writer-chip"
+              data-active="true"
             >
               Source Serif 4
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               EB Garamond
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Lora
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Iowan
             </span>
@@ -428,11 +432,11 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             UI font
           </div>
@@ -442,22 +446,23 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="flex flex-wrap gap-1.5"
           >
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+              class="writer-chip"
+              data-active="true"
             >
               Geist
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Inter
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               IBM Plex
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               System
             </span>
@@ -465,16 +470,16 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Prose size
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Default for new worlds.
           </div>
@@ -484,7 +489,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="flex items-center gap-3"
           >
             <span
-              class="font-serif text-[12px] text-ink-3"
+              class="text-body-xs text-ink-3"
             >
               S
             </span>
@@ -501,12 +506,12 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
               />
             </div>
             <span
-              class="font-serif text-[16px] text-ink"
+              class="text-description text-ink"
             >
               L
             </span>
             <span
-              class="ml-1 font-sans text-[12px] text-ink-3"
+              class="ml-1 writer-caption"
             >
               17 px
             </span>
@@ -514,11 +519,11 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Line height
           </div>
@@ -528,22 +533,23 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="flex flex-wrap gap-1.5"
           >
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               1.4
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               1.55
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+              class="writer-chip"
+              data-active="true"
             >
               1.65
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               1.8
             </span>
@@ -551,16 +557,16 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Measure
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Maximum line width.
           </div>
@@ -576,17 +582,17 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Universal settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Shortcuts
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Keyboard bindings for navigation, formatting, and modes.
       </p>
@@ -594,7 +600,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         class="mb-8"
       >
         <h3
-          class="font-sans text-[12px] text-ink-3 mb-2"
+          class="writer-caption mb-2"
         >
           Navigation
         </h3>
@@ -607,7 +613,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Open settings
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             Ctrl+,
           </kbd>
@@ -621,7 +627,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Quick settings
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             Ctrl+K
           </kbd>
@@ -635,7 +641,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Find in doc
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             Ctrl+F
           </kbd>
@@ -649,7 +655,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Toggle focus
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             Ctrl+.
           </kbd>
@@ -663,7 +669,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Toggle inspector
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             Ctrl+I
           </kbd>
@@ -673,7 +679,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         class="mb-8"
       >
         <h3
-          class="font-sans text-[12px] text-ink-3 mb-2"
+          class="writer-caption mb-2"
         >
           Formatting
         </h3>
@@ -686,7 +692,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Bold
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             Ctrl+B
           </kbd>
@@ -700,7 +706,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Italic
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             Ctrl+I
           </kbd>
@@ -714,7 +720,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Underline
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             Ctrl+U
           </kbd>
@@ -728,7 +734,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Heading 1
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             # →
           </kbd>
@@ -742,7 +748,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Heading 2
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             ## →
           </kbd>
@@ -752,7 +758,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         class="mb-8"
       >
         <h3
-          class="font-sans text-[12px] text-ink-3 mb-2"
+          class="writer-caption mb-2"
         >
           Modes
         </h3>
@@ -765,7 +771,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Write mode
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             Ctrl+1
           </kbd>
@@ -779,7 +785,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Read mode
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             Ctrl+2
           </kbd>
@@ -793,7 +799,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Split mode
           </span>
           <kbd
-            class="font-sans text-[12px] text-ink"
+            class="writer-caption text-ink"
           >
             Ctrl+3
           </kbd>
@@ -802,17 +808,17 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Universal settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Templates
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Reusable scaffolds for new spaces and docs.
       </p>
@@ -828,7 +834,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Fiction
           </div>
           <div
-            class="font-sans text-[12px] leading-none text-ink-3 mt-1"
+            class="text-caption leading-none text-ink-3 mt-1"
           >
             Manuscript · World · Workshop
           </div>
@@ -842,7 +848,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Research
           </div>
           <div
-            class="font-sans text-[12px] leading-none text-ink-3 mt-1"
+            class="text-caption leading-none text-ink-3 mt-1"
           >
             Sources · Notes · Drafts
           </div>
@@ -856,7 +862,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Journal
           </div>
           <div
-            class="font-sans text-[12px] leading-none text-ink-3 mt-1"
+            class="text-caption leading-none text-ink-3 mt-1"
           >
             Daily · Weekly · Reflections
           </div>
@@ -870,7 +876,7 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             Essay
           </div>
           <div
-            class="font-sans text-[12px] leading-none text-ink-3 mt-1"
+            class="text-caption leading-none text-ink-3 mt-1"
           >
             Outline · Drafts · Final
           </div>
@@ -879,17 +885,17 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Universal settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Highlight palettes
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Five-slot palettes per space — name and tune each colour.
       </p>
@@ -908,23 +914,23 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="min-w-0 flex-1"
           >
             <div
-              class="font-serif text-[14px] font-medium text-ink"
+              class="text-body font-medium text-ink"
             >
               Evidence
             </div>
             <div
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               #FFF3A8
             </div>
           </div>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Rename
           </span>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Tune
           </span>
@@ -941,23 +947,23 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="min-w-0 flex-1"
           >
             <div
-              class="font-serif text-[14px] font-medium text-ink"
+              class="text-body font-medium text-ink"
             >
               To revise
             </div>
             <div
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               #FFD6E0
             </div>
           </div>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Rename
           </span>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Tune
           </span>
@@ -974,23 +980,23 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="min-w-0 flex-1"
           >
             <div
-              class="font-serif text-[14px] font-medium text-ink"
+              class="text-body font-medium text-ink"
             >
               Reference
             </div>
             <div
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               #CFE3FA
             </div>
           </div>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Rename
           </span>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Tune
           </span>
@@ -1007,23 +1013,23 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="min-w-0 flex-1"
           >
             <div
-              class="font-serif text-[14px] font-medium text-ink"
+              class="text-body font-medium text-ink"
             >
               Quote
             </div>
             <div
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               #D6EBCF
             </div>
           </div>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Rename
           </span>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Tune
           </span>
@@ -1040,23 +1046,23 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="min-w-0 flex-1"
           >
             <div
-              class="font-serif text-[14px] font-medium text-ink"
+              class="text-body font-medium text-ink"
             >
               Loose end
             </div>
             <div
-              class="font-sans text-[12px] leading-none text-ink-3"
+              class="text-caption leading-none text-ink-3"
             >
               #E8E8E8
             </div>
           </div>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Rename
           </span>
           <span
-            class="font-sans text-[12px] text-ink-3"
+            class="writer-caption"
           >
             Tune
           </span>
@@ -1065,31 +1071,31 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Universal settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Citation style
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Default citation style across spaces.
       </p>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Default style
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Used when inserting a new citation. Per-space overrides land later.
           </div>
@@ -1099,22 +1105,23 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="flex flex-wrap gap-1.5"
           >
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+              class="writer-chip"
+              data-active="true"
             >
               Chicago
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               APA
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               MLA
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               IEEE
             </span>
@@ -1124,31 +1131,31 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Universal settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Annotations
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Margin notes and inline annotations.
       </p>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Show margin notes
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Annotations float in the right gutter when there's room.
           </div>
@@ -1156,25 +1163,26 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         <div>
           <span
             aria-hidden="true"
-            class="relative inline-block h-4 w-7 rounded-full border border-ink bg-ink"
+            class="writer-toggle"
+            data-checked="true"
           >
             <span
-              class="absolute top-[1px] h-3 w-3 rounded-full bg-paper transition-transform left-[1px] translate-x-3"
+              class="writer-toggle-thumb"
             />
           </span>
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Show inline highlights
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Annotation colour bleeds onto the underlying prose.
           </div>
@@ -1182,25 +1190,26 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         <div>
           <span
             aria-hidden="true"
-            class="relative inline-block h-4 w-7 rounded-full border border-ink bg-ink"
+            class="writer-toggle"
+            data-checked="true"
           >
             <span
-              class="absolute top-[1px] h-3 w-3 rounded-full bg-paper transition-transform left-[1px] translate-x-3"
+              class="writer-toggle-thumb"
             />
           </span>
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Include in exports
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Annotations are written out alongside the document body.
           </div>
@@ -1208,10 +1217,10 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         <div>
           <span
             aria-hidden="true"
-            class="relative inline-block h-4 w-7 rounded-full border border-rule bg-paper-2"
+            class="writer-toggle"
           >
             <span
-              class="absolute top-[1px] h-3 w-3 rounded-full bg-paper transition-transform left-[1px] translate-x-0"
+              class="writer-toggle-thumb"
             />
           </span>
         </div>
@@ -1219,31 +1228,31 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Universal settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Export / import
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Move data in and out of LIpsum Writer.
       </p>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Export format
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Per-doc and per-space exports use the same default.
           </div>
@@ -1253,27 +1262,28 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="flex flex-wrap gap-1.5"
           >
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+              class="writer-chip"
+              data-active="true"
             >
               Markdown
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               HTML
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               PDF
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               .docx
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               LaTeX
             </span>
@@ -1281,16 +1291,16 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Import from
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Bring in another LIpsum bundle or a directory of Markdown files.
           </div>
@@ -1300,17 +1310,18 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="flex flex-wrap gap-1.5"
           >
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+              class="writer-chip"
+              data-active="true"
             >
               LIpsum bundle (.zip)
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Markdown folder
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Obsidian vault
             </span>
@@ -1320,26 +1331,26 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Universal settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Your data
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Where your work lives and how much room it takes.
       </p>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Storage used
           </div>
@@ -1353,11 +1364,11 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Storage engine
           </div>
@@ -1371,16 +1382,16 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Wipe everything
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Removes every space, doc, and snapshot from this browser. There is no undo.
           </div>
@@ -1396,26 +1407,26 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
     </section>
     <section>
       <p
-        class="font-sans text-[12px] text-ink-3 mb-1"
+        class="writer-caption mb-1"
       >
         Universal settings
       </p>
       <h1
-        class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+        class="text-ink text-section-title mb-2"
       >
         Backups
       </h1>
       <p
-        class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+        class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
       >
         Export, restore, and snapshot your local data.
       </p>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Auto-snapshot interval
           </div>
@@ -1425,22 +1436,23 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="flex flex-wrap gap-1.5"
           >
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               5 min
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+              class="writer-chip"
+              data-active="true"
             >
               10 min
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               30 min
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Off
             </span>
@@ -1448,16 +1460,16 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Keep
           </div>
           <div
-            class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            class="mt-1 max-w-[520px] text-note text-ink-3"
           >
             Older snapshots roll off automatically.
           </div>
@@ -1467,17 +1479,18 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
             class="flex flex-wrap gap-1.5"
           >
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               Last 50
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+              class="writer-chip"
+              data-active="true"
             >
               7 days
             </span>
             <span
-              class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] border-rule bg-paper text-ink"
+              class="writer-chip"
             >
               30 days
             </span>
@@ -1485,11 +1498,11 @@ exports[`GlobalSettingsPlaceholders > snapshot > should match the snapshot of ev
         </div>
       </div>
       <div
-        class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+        class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
       >
         <div>
           <div
-            class="text-[14px] font-medium text-ink"
+            class="text-field font-medium text-ink"
           >
             Latest
           </div>

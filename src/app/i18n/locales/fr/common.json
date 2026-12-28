@@ -1,4 +1,17 @@
 {
+  "close": "Fermer",
+  "dismiss": "Masquer",
+  "skipToContent": "Aller au contenu",
+  "settingsSections": "Sections des paramètres",
+  "clearSearch": "Effacer la recherche",
+  "image": {
+    "open": "Voir {{name}}",
+    "remove": "Supprimer {{name}}",
+    "close": "Fermer l'image",
+    "next": "Image suivante",
+    "previous": "Image précédente",
+    "description": "Aperçu de l'image en taille réelle."
+  },
   "untitled": "Sans titre",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -10,16 +23,5 @@
   "comingSoon": {
     "tooltip": "Bientôt disponible",
     "defaultHint": "Pas encore disponible — bientôt."
-  },
-  "controls": {
-    "close": "Fermer",
-    "dismiss": "Masquer",
-    "clearSearch": "Effacer la recherche",
-    "skipToContent": "Aller au contenu",
-    "imagePreview": "Aperçu de l'image en taille réelle.",
-    "closeImage": "Fermer l'image",
-    "previousImage": "Image précédente",
-    "nextImage": "Image suivante",
-    "settingsSections": "Sections des paramètres"
   }
 }

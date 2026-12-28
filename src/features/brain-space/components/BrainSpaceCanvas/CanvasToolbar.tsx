@@ -1,5 +1,4 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase, Icon, PlusIcon } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { NoteKind } from '@/core/database/schema';
 
@@ -26,7 +25,7 @@ export const CanvasToolbar = ({ toolbarKinds, onAddNote }: CanvasToolbarProps) =
             (i < toolbarKinds.length - 1 ? ' border-r border-rule' : '')
           }
         >
-          <Icon icon="add" size="xs" />
+          <Icon icon={PlusIcon} size="xs" />
           {t(`brainSpace.kinds.${kind}`)}
         </ButtonBase>
       ))}

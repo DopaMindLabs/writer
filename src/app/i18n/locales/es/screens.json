@@ -201,6 +201,7 @@
       "subtitle": "Color, tipografía, densidad. El ambiente que quieres que tenga.",
       "comingSoonBody": "Paletas de tema, color de acento y densidad. El conmutador de tema vive hoy en la configuración rápida del rail.",
       "themeLabel": "Tema",
+      "themeActive": "Activado",
       "themeHint": "Tres paletas. Ajustan todo — colores de bloques, líneas finas y hasta el grano.",
       "themes": {
         "linen": "Lino",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Fuente de prosa",
       "uiFontLabel": "Fuente de interfaz",
       "proseSizeLabel": "Tamaño de prosa",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Valor por defecto para los nuevos mundos.",
       "lineHeightLabel": "Altura de línea",
       "measureLabel": "Medida",

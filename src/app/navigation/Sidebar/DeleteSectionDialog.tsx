@@ -52,6 +52,7 @@ export const DeleteSectionDialog = ({
 
   return (
     <ConfirmDialog
+      closeLabel={t('common:close')}
       open={open}
       onOpenChange={onOpenChange}
       title={t('sidebar.deleteSectionDialog.title')}

@@ -201,6 +201,7 @@
       "subtitle": "Färg, typsnitt, densitet. Den stämning du vill skapa.",
       "comingSoonBody": "Kurerade temapaletter, accentfärg och densitet. Nutidens temaknapp finns i världsrailens snabbinställningar.",
       "themeLabel": "Tema",
+      "themeActive": "På",
       "themeHint": "Tre kurerade paletter. De ställer in allt — blockfärger, hårlinjer, till och med kornet.",
       "themes": {
         "linen": "Linen",
@@ -341,6 +342,8 @@
       "proseFontLabel": "Prosatypsnittet",
       "uiFontLabel": "UI-typsnitt",
       "proseSizeLabel": "Prosastorlek",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Standard för nya världar.",
       "lineHeightLabel": "Radhöjd",
       "measureLabel": "Mått",

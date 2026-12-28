@@ -201,6 +201,7 @@
       "subtitle": "色、フォント、密度。このツールに設定したい雰囲気。",
       "comingSoonBody": "厳選されたテーマパレット、アクセントカラー、密度。現在のテーマ切り替えはワールドレールのクイック設定にあります。",
       "themeLabel": "テーマ",
+      "themeActive": "オン",
       "themeHint": "3つの厳選パレット。ブロックカラー、ヘアライン、グレインまですべてを調整します。",
       "themes": {
         "linen": "リネン",
@@ -341,6 +342,8 @@
       "proseFontLabel": "文章フォント",
       "uiFontLabel": "UI フォント",
       "proseSizeLabel": "文章サイズ",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "新しいワールドのデフォルト。",
       "lineHeightLabel": "行の高さ",
       "measureLabel": "文字数",
