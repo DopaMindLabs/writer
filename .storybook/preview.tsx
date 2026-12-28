@@ -4,8 +4,10 @@ import { MemoryRouter } from 'react-router-dom';
 import { sb } from 'storybook/test';
 import { TooltipProvider } from '@dopamindlabs/writer-ui';
 import { db } from '@/core/database/db';
+import { useA11y } from '@/core/state/useA11y';
 import { useUI, type Theme } from '@/core/state/ui';
 import { TOURS_STORAGE_KEY } from '@/features/onboarding';
+import { A11yPreferenceProvider } from '@/app/providers/A11yPreferenceProvider';
 import type { RouteName } from '@/app/routes/routes';
 import {
   seedBasicSpace,
@@ -89,6 +91,12 @@ const withTheme: Decorator = (Story, context) => (
   </ThemeFrame>
 );
 
+const withA11yPreferences: Decorator = (Story) => (
+  <A11yPreferenceProvider>
+    <Story />
+  </A11yPreferenceProvider>
+);
+
 const withTooltip: Decorator = (Story) => (
   <TooltipProvider delayDuration={0}>
     <Story />
@@ -117,7 +125,7 @@ const seedLoader: Loader = async (context) => {
 
 type UIValues = Partial<ReturnType<typeof useUI.getState>>;
 
-/** Resets the store, which outlives a story and would carry its open panels to the next. */
+/** The stores outlive a story, so each story starts from these values instead of the last one's. */
 const freshUI: UIValues = {
   ...useUI.getInitialState(),
   currentSpaceId: null,
@@ -130,9 +138,10 @@ const freshUI: UIValues = {
   pdfReaderPrefs: {},
 };
 
-const uiLoader: Loader = (context) => {
+const storeLoader: Loader = (context) => {
   const theme = (context.globals.theme as Theme | undefined) ?? 'light';
   useUI.setState({ ...freshUI, ...(context.parameters.ui as UIValues | undefined), theme });
+  useA11y.getState().reset();
   return {};
 };
 
@@ -166,8 +175,8 @@ const preview: Preview = {
       },
     },
   },
-  decorators: [withAppRoutes, withTheme, withRouter, withTooltip],
-  loaders: [seedLoader, uiLoader],
+  decorators: [withAppRoutes, withTheme, withRouter, withTooltip, withA11yPreferences],
+  loaders: [seedLoader, storeLoader],
 };
 
 export default preview;
