@@ -1,8 +1,7 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase, TextField } from '@dopamindlabs/writer-ui';
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { renameDoc } from '@/features/documents/services';
-import { TextField } from '@dopamindlabs/writer-ui/TextField';
 
 interface EditableDocNameProps {
   docId: string | null;

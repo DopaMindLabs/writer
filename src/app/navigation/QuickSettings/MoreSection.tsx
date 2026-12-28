@@ -1,9 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ComingSoon } from '@/features/settings';
-import { MenuItem } from '@dopamindlabs/writer-ui/MenuItem';
-import { PopoverClose } from '@dopamindlabs/writer-ui/popover';
+import { MenuItem, PopoverClose, QuickSettingsLabel } from '@dopamindlabs/writer-ui';
 import { Link } from '@dopamindlabs/writer-ui/Link';
-import { QuickSettingsLabel } from '@dopamindlabs/writer-ui/QuickSettingsLabel';
 import { popoverAppMenuLink } from './appMenuLinks';
 
 const PopoverMoreLink = ({ id }: { id: string }) => {

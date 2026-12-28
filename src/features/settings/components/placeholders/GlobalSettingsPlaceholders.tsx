@@ -9,4 +9,4 @@ export { AnnotationPlaceholder } from './global/AnnotationPlaceholder';
 export { ExportPlaceholder } from './global/ExportPlaceholder';
 export { DataPlaceholder } from './global/DataPlaceholder';
 export { BackupsPlaceholder } from './global/BackupsPlaceholder';
-export { PlaceholderInput } from '@dopamindlabs/writer-ui/PlaceholderPrimitives';
+export { PlaceholderInput } from '@dopamindlabs/writer-ui';

@@ -1,9 +1,7 @@
 import { isValidElement, type ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { TypographyH1, TypographyH2, TypographyP } from '@dopamindlabs/writer-ui/typography';
-import { BlockQuote } from '@dopamindlabs/writer-ui/block-quote';
-import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
+import { BlockQuote, Kbd, TypographyH1, TypographyH2, TypographyP } from '@dopamindlabs/writer-ui';
 import { chordOf } from '@/features/help/chordMarkup';
 import { slugify } from '@/features/help/content';
 import { MarkdownLink } from './Markdown/MarkdownLink';

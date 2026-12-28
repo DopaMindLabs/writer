@@ -1,8 +1,6 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { Button, ConfirmDialog, Icon, RestoreIcon } from '@dopamindlabs/writer-ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ConfirmDialog } from '@dopamindlabs/writer-ui/ConfirmDialog';
-import { Button } from '@dopamindlabs/writer-ui/Button';
 import { useUI } from '@/core/state/ui';
 import type { Doc, Revision } from '@/core/database/schema';
 import { lexicalJsonToPlainText, restoreRevision } from '@/features/revisions/services';
@@ -60,11 +58,12 @@ export const DiffPanel = ({ doc, selected }: DiffPanelProps) => {
           data-testid="modal-restore"
           onClick={() => { setConfirmOpen(true); }}
         >
-          <Icon icon="restore" />
+          <Icon icon={RestoreIcon} />
           {t('versionModal.restore')}
         </Button>
       </div>
       <ConfirmDialog
+        closeLabel={t('common:close')}
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title={t('versionModal.restoreTitle')}

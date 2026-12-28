@@ -1,4 +1,5 @@
-import { Dialog, DialogContent } from '@dopamindlabs/writer-ui/dialog';
+import { useTranslation } from 'react-i18next';
+import { Dialog, DialogContent } from '@dopamindlabs/writer-ui';
 import { adoptAccountKey, eraseSyncedContent } from '@/core/cloud/cloudClient';
 import { CloudKeyConflictUnlockStep } from './CloudKeyConflictUnlockStep';
 import { CloudKeyConflictEraseStep } from './CloudKeyConflictEraseStep';
@@ -26,20 +27,8 @@ export const CloudKeyConflictDialog = ({
   onAdopt = (passphrase) => adoptAccountKey(passphrase, passphrase),
   onErase = eraseSyncedContent,
 }: CloudKeyConflictDialogProps) => {
-  const {
-    step,
-    value,
-    eraseConfirm,
-    eraseWord,
-    canErase,
-    error,
-    busy,
-    setValue,
-    setEraseConfirm,
-    submitUnlock,
-    confirmErase,
-    showStep,
-  } = useKeyConflictResolution({
+  const { t } = useTranslation('common');
+  const resolution = useKeyConflictResolution({
     onAdopt,
     onErase,
     onResolved,
@@ -50,30 +39,34 @@ export const CloudKeyConflictDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent data-testid="cloud-conflict-dialog" className="max-w-md">
-        {step === 'unlock' ? (
+      <DialogContent
+        closeLabel={t('close')}
+        data-testid="cloud-conflict-dialog"
+        className="max-w-md"
+      >
+        {resolution.step === 'unlock' ? (
           <CloudKeyConflictUnlockStep
-            value={value}
-            error={error}
-            busy={busy}
-            onValue={setValue}
-            onSubmit={submitUnlock}
+            value={resolution.value}
+            error={resolution.error}
+            busy={resolution.busy}
+            onValue={resolution.setValue}
+            onSubmit={resolution.submitUnlock}
             onNoPassphrase={() => {
-              showStep('erase');
+              resolution.showStep('erase');
             }}
           />
         ) : (
           <CloudKeyConflictEraseStep
-            error={error}
-            busy={busy}
-            eraseWord={eraseWord}
-            confirmValue={eraseConfirm}
-            canErase={canErase}
-            onConfirmValue={setEraseConfirm}
+            error={resolution.error}
+            busy={resolution.busy}
+            eraseWord={resolution.eraseWord}
+            confirmValue={resolution.eraseConfirm}
+            canErase={resolution.canErase}
+            onConfirmValue={resolution.setEraseConfirm}
             onBack={() => {
-              showStep('unlock');
+              resolution.showStep('unlock');
             }}
-            onErase={confirmErase}
+            onErase={resolution.confirmErase}
           />
         )}
       </DialogContent>

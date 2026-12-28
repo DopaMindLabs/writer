@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-} from '@dopamindlabs/writer-ui/dialog';
+} from '@dopamindlabs/writer-ui';
 import { useUI } from '@/core/state/ui';
 import { useRevisions } from '@/features/revisions/hooks/useRevisions';
 import type { Doc } from '@/core/database/schema';
@@ -38,6 +38,7 @@ export const VersionHistoryModal = ({ doc }: VersionHistoryModalProps) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent
+        closeLabel={t('common:close')}
         data-testid="version-history-modal"
         className="flex h-[70vh] max-w-3xl flex-col gap-0 p-0"
       >

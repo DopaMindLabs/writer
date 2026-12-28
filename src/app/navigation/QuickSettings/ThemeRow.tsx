@@ -1,8 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useUI, type Theme } from '@/core/state/ui';
-import { Chip } from '@dopamindlabs/writer-ui/Chip';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
-import { QuickSettingRow } from '@dopamindlabs/writer-ui/QuickSettingRow';
+import { Chip, QuickSettingRow, Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui';
 
 const THEMES: { id: Theme; labelKey: string; titleKey: string }[] = [
   { id: 'light', labelKey: 'quickSettings.themes.light', titleKey: 'topbar.themes.light' },

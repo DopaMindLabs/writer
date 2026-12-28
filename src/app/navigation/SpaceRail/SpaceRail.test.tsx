@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event';
-import { act, renderWithProviders, screen } from '@/shared/testing/test-utils';
+import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { seedMultipleSpaces } from '@/shared/testing/fixtures/fixtures';
 import { APP_VERSION_LABEL } from '@/core/config/version';
 import { SpaceRail } from './SpaceRail';
@@ -35,8 +35,11 @@ describe('SpaceRail', () => {
 
   it('shows the version label in the alpha chip and its tooltip on focus', async () => {
     renderWithProviders(<SpaceRail activeSpaceId="s1" />);
-    const chip = await screen.findByText(APP_VERSION_LABEL);
-    act(() => { chip.focus(); });
+    const user = userEvent.setup();
+    await user.tab();
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveFocus();
+    await user.tab();
+    expect(document.activeElement).toHaveTextContent(APP_VERSION_LABEL);
     const tooltip = await screen.findByRole('tooltip');
     expect(tooltip).toHaveTextContent(/pre-release build/i);
     expect(tooltip).toHaveTextContent(`Version ${APP_VERSION_LABEL}`);

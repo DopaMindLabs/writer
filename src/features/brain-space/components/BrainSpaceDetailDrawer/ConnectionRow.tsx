@@ -1,9 +1,15 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ButtonBase,
+  CloseIcon,
+  Eyebrow,
+  Icon,
+  IconButton,
+} from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
 import type { Note } from '@/core/database/schema';
-import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 interface ConnectionRowProps {
   readonly direction: 'in' | 'out';
@@ -40,7 +46,7 @@ export const ConnectionRow = ({
         disabled={!note}
         className="flex min-w-0 flex-1 items-center gap-2 text-left font-serif text-[13px] text-ink hover:underline disabled:cursor-not-allowed disabled:text-ink-4"
       >
-        <Icon icon={direction} className="shrink-0 text-ink-3" />
+        <Icon icon={direction === 'in' ? ArrowLeftIcon : ArrowRightIcon} className="shrink-0 text-ink-3" />
         <span className="sr-only">
           {direction === 'out'
             ? t('brainSpace.drawer.outgoingConnection')
@@ -55,7 +61,7 @@ export const ConnectionRow = ({
       </ButtonBase>
       <IconButton
         data-testid={`${testIdBase}-remove`}
-        icon="remove"
+        icon={CloseIcon}
         label={t('brainSpace.drawer.removeConnection')}
         buttonSize="sm"
         iconSize="xs"

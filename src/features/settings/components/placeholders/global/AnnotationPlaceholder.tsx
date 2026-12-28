@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
+import { PlaceholderToggle, SettingRow } from '@dopamindlabs/writer-ui';
 import { TabHeader } from '@/features/settings/components/TabHeader';
-import { PlaceholderToggle } from '@dopamindlabs/writer-ui/PlaceholderPrimitives';
 
 export const AnnotationPlaceholder = () => {
   const { t } = useTranslation('screens');

@@ -1,3 +1,4 @@
+import { useImageLabels } from './useImageLabels';
 import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import type { Note, NoteAttachment } from '@/core/database/schema';
 import { addNoteImages } from '@/features/brain-space/services/note-attachments';
@@ -25,6 +26,7 @@ export const BrainSpaceNote = ({
   attachments,
   onPick,
 }: BrainSpaceNoteProps) => {
+  const { preview } = useImageLabels();
   const ref = useRef<HTMLDivElement>(null);
   const editing = useNoteEditing(note);
   const dragState = useNoteDrag(note, editing.editing, onPick);
@@ -53,6 +55,7 @@ export const BrainSpaceNote = ({
         onOpenImage={setLightboxIndex}
       />
       <ImageLightbox
+        {...preview}
         images={lightboxImages}
         index={lightboxIndex ?? 0}
         open={lightboxIndex !== null}

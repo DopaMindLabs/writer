@@ -51,6 +51,7 @@ export const CloudDeviceResetControl = ({
         {t('cloudKeyErrorResetAction')}
       </Button>
       <ConfirmDialog
+        closeLabel={t('common:close')}
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title={t('cloudKeyErrorResetTitle')}

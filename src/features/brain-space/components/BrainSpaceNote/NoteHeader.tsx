@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { Note } from '@/core/database/schema';
 import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
-import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
-import { cn } from '@dopamindlabs/writer-ui/cn';
+import { cn, ExternalLinkIcon, GlobeIcon, Icon, IconButton, Maximize2Icon } from '@dopamindlabs/writer-ui';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 import { NoteAddImageButton } from './NoteAddImageButton';
 
@@ -40,7 +39,7 @@ export const NoteHeader = ({
       {canAddImage && <NoteAddImageButton note={note} onAddImages={onAddImages} />}
       {note.linkedDocId && (
         <IconButton
-          icon="openExternal"
+          icon={ExternalLinkIcon}
           label={t('brainSpace.note.openLinkedDoc')}
           title={t('brainSpace.note.openLinkedDoc')}
           onPointerDown={(e) => { e.stopPropagation(); }}
@@ -53,7 +52,7 @@ export const NoteHeader = ({
       )}
       {isSeedFetched && (
         <Icon
-          icon="web"
+          icon={GlobeIcon}
           size="xs"
           className="text-ink-3"
           aria-label={t('brainSpace.note.fetchedContent')}
@@ -62,7 +61,7 @@ export const NoteHeader = ({
       )}
       <span data-testid={`brain-note-${note.id}-day-chip`}>{dayChip}</span>
       <IconButton
-        icon="expand"
+        icon={Maximize2Icon}
         label={t('brainSpace.note.openDetailsLabel')}
         title={t('brainSpace.note.openDetailsTitle')}
         onPointerDown={(e) => { e.stopPropagation(); }}

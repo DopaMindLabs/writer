@@ -1,13 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import {
+  Button,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-} from '@dopamindlabs/writer-ui/dialog';
-import { Button } from '@dopamindlabs/writer-ui/Button';
-import { TextField } from '@dopamindlabs/writer-ui/TextField';
-import { Label } from '@dopamindlabs/writer-ui/Label';
-import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
+  InlineBanner,
+  Label,
+  TextField,
+} from '@dopamindlabs/writer-ui';
 
 export interface CloudKeyConflictEraseStepProps {
   error: string | null;

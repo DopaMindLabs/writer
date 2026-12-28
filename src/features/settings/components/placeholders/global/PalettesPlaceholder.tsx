@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { TabHeader } from '@/features/settings/components/TabHeader';
-import { PlaceholderSwatchRow } from '@dopamindlabs/writer-ui/PlaceholderPrimitives';
+import { PlaceholderSwatchRow } from '@dopamindlabs/writer-ui';
 
 const PALETTE_ITEMS: [string, string][] = [
   ['evidence', '#fff3a8'],

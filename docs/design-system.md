@@ -19,8 +19,8 @@ Writer UI. Writer supplies the label, asks for confirmation and restores the sel
   cross-reference the original prototypes.
 - **Props are documented as `name: type — description`.** Defaults are noted where they exist.
 - **States** (rest / hover / active / dark) appear under each component below.
-- **Shared controls and layouts** live in [`@dopamindlabs/writer-ui`](https://github.com/DopaMindLabs/writer-ui). Import the
-  public subpath for the component, such as `@dopamindlabs/writer-ui/Button` or `@dopamindlabs/writer-ui/dialog`.
+- **Shared controls and layouts** live in [`@dopamindlabs/writer-ui`](https://github.com/DopaMindLabs/writer-ui). Import controls and their icons together from the package root.
+  Individual public entries such as `@dopamindlabs/writer-ui/Button` are also available.
 - Run `npm run storybook` in Writer UI for component states, themes and accessibility checks.
   Run the same command in Writer for app screens. To use both at once,
   start the second catalogue with `-- --port 6007`.
@@ -134,10 +134,10 @@ sans UI, and sans captions.
 | `Color.ink` | `#111111` | Headlines, primary text, inverted fills (chip-on). |
 | `Color.black` | `#000000` | Reserved for the device chassis only. |
 
-> **Writer UI** · These map to CSS custom properties in [`tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css)
+> **Writer UI** · These map to CSS custom properties in [`tokens.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.scss)
 > (`--paper` = white, `--paper-2` = off, `--ink`/`--ink-2`/`--ink-3`/`--ink-4`, `--rule`,
 > `--rule-s`, `--accent`) and to Tailwind colour utilities in
-> [`theme.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.css) (`bg-paper`, `text-ink-2`, `border-rule`, …).
+> [`theme.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.scss) (`bg-paper`, `text-ink-2`, `border-rule`, …).
 > Four themes are defined: `light`, `dark`, `hc-light`, `hc-dark` (via `data-theme`). Always
 > use the token-backed classes; never hard-code a hex value.
 
@@ -159,9 +159,9 @@ sans UI, and sans captions.
 - **Italic-serif** is the "voice" treatment — used for blurbs, hints, pull-quotes.
 - **Mono italics don't exist.** Mono is always upright.
 
-> **Writer UI** · Font families are wired in [`theme.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.css)
+> **Writer UI** · Font families are wired in [`theme.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.scss)
 > (`font-sans` = Geist, `font-serif` = Source Serif 4, `font-mono` = Geist Mono). Heading and
-> body presets live in [`src/typography/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src/typography). The user-preference exception (editor
+> body presets live in [`src/elements/typography/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src/elements/typography). The user-preference exception (editor
 > body typeface and size) is plumbed through `src/editor/theme/editorTypography.ts` and applied via the
 > `--editor-font-family` and `--editor-size-scale` CSS custom properties on the editor surface
 > in `src/editor/LexicalEditor.tsx`; defaults resolve via `useEffectiveEditorTypography`.
@@ -186,10 +186,10 @@ labels, data and callbacks. The library handles artwork, keyboard and pointer ac
 and accessible states.
 
 ```tsx
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton, RestoreIcon } from '@dopamindlabs/writer-ui';
 
 <IconButton
-  icon="restore"
+  icon={RestoreIcon}
   label={t('inspector.history.restore')}
   onClick={() => setConfirmOpen(true)}
 />
@@ -197,9 +197,9 @@ import { IconButton } from '@dopamindlabs/writer-ui/icon';
 
 - Use `Button` for standard actions and `ButtonBase` from the same entry for a card or canvas control
   with a custom layout. Both default to `type="button"`. Set `type="submit"` explicitly in forms.
-- Use `EditTextField` for labelled inline fields, `NativeSelect` from `/Select` for compact or edit pickers,
+- Use `EditTextField` for labelled inline fields, `NativeSelect` for compact or edit pickers,
   and `FileInputTrigger` for file selection. Their callbacks supply the text, value or files to the app.
-- Use `InspectorRail` and `InspectorPanel` from `/InspectorRail` with the same section IDs and labels.
+- Use `InspectorRail` and `InspectorPanel` with the same section IDs, labels and icons.
   Writer chooses the visible sections, supplies their contents and persists the selection.
 
 ### 3.1 `Eyebrow`
@@ -218,7 +218,7 @@ Small caption label. Sits above every titled block.
 - Pair with a serif title — never with another caption line.
 - Length: short.
 
-> **Writer UI** · [`src/Eyebrow.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Eyebrow.tsx).
+> **Writer UI** · [`src/elements/Eyebrow.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/elements/Eyebrow.tsx).
 
 ---
 
@@ -240,8 +240,9 @@ Borderless icon in a 28 px hit-zone.
 | `title` | string | — |
 | `italic` | boolean | `false` |
 
-> Import `Icon` and `IconButton` from [`@dopamindlabs/writer-ui/icon`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/icon.tsx).
-> Pass a shared [action name](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/iconNames.ts).
+> Pass the icon component to `Icon` or `IconButton` via the `icon` prop.
+> Choose an existing [named export](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/elements/icons/index.ts)
+> or [add a drawing in Writer UI](https://github.com/DopaMindLabs/writer-ui/blob/develop/docs/design-system.md#interface-icons).
 > Decorative icons are hidden from assistive technology. Label standalone icons that convey information.
 
 ---
@@ -257,7 +258,7 @@ default would be an undersized tap target.
 | `on` | boolean | `false` |
 | `size` | `'sm' \| 'md'` | `'sm'` |
 
-> **Writer UI** · [`src/PillToggle.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/PillToggle.tsx).
+> **Writer UI** · [`src/components/PillToggle.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/PillToggle.tsx).
 
 ---
 
@@ -278,7 +279,7 @@ A row of small hairline-bordered options. Active fills ink.
 Also supports a **value-based** mode (`options: { label: string; value: number }[]` + `value`
 + `onChange(value)`) for non-positional choices such as the sync-interval picker.
 
-> **Writer UI** · [`src/Chip.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Chip.tsx) + [`src/ChipGroup.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/ChipGroup.tsx).
+> **Writer UI** · [`src/components/Chip.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/Chip.tsx) + [`src/components/ChipGroup.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/ChipGroup.tsx).
 
 ---
 
@@ -291,7 +292,7 @@ Horizontal or vertical hairline.
 | `v` | boolean | `false` | If true, vertical (1 px wide, stretches via `alignSelf: stretch`). |
 | `light` | boolean | `false` | If true, uses `Color.ruleS` instead of `Color.rule`. |
 
-> **Writer UI** · [`src/separator.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/separator.tsx) (Radix Separator wrapper).
+> **Writer UI** · [`src/elements/Separator.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/elements/Separator.tsx) (Radix Separator wrapper).
 
 ---
 
@@ -306,7 +307,7 @@ variant="empty"`) — this is the small inline card used in Settings.
 | `title` | string | — | Optional eyebrow-style heading (via `TypographyLabel`). |
 | `caption` | string | — | Body caption (via `TypographyP variant="caption"`). |
 
-> **Writer UI** · [`src/EmptyState.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/EmptyState.tsx).
+> **Writer UI** · [`src/components/EmptyState.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/EmptyState.tsx).
 
 ---
 
@@ -329,7 +330,7 @@ Square image tile rendered from a `Blob`. Frames the image with a hairline `rule
 | `size` | `"sm" \| "md"` | `"md"` | `sm` ≈ 48 px (card strip), `md` ≈ 80 px (drawer grid). |
 | `onRemove` | `() => void` | — | When set, shows the hover-revealed remove control. |
 
-> **Writer UI** · [`src/ImageThumb.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/ImageThumb.tsx).
+> **Writer UI** · [`src/components/ImageThumb.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/ImageThumb.tsx).
 
 #### `FileInputTrigger`
 
@@ -348,7 +349,7 @@ the hover-revealed `IconButton`).
 | `onPick` | `(files: File[]) => void` | — | Called with chosen files; the input resets after. |
 | `children` | `(open) => ReactNode` | — | Render prop wiring `open()` to a DS button. |
 
-> **Writer UI** · [`src/FileInputTrigger.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/FileInputTrigger.tsx). Rejected files (wrong type, over
+> **Writer UI** · [`src/components/FileInputTrigger.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/FileInputTrigger.tsx). Rejected files (wrong type, over
 > size) surface through the existing `InlineBanner kind="warning"` — the status palette is the
 > only colour exception, per §1.2.
 
@@ -371,7 +372,7 @@ the `ConfirmDialog` footer alone (§4.5, §5a).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `label` | `ReactNode` | — | Row label (omitted in `asChild` mode). |
-| `icon` | `IconName` | — | Leading icon. A destructive action supplies its own icon. |
+| `icon` | `IconSource` | — | Leading icon. A destructive action supplies its own icon. |
 | `shortcut` | `ReactNode` | — | Trailing hint (compose a `Kbd`); hidden when `checked` under the default trailing tick. |
 | `danger` | boolean | `false` | Destructive row: shows the `X` icon. |
 | `checked` | boolean | `false` | Shows a `Check` and reflects on the row as `data-checked`. |
@@ -384,7 +385,7 @@ semantics — `<DropdownMenuItem asChild>` gives it `role="menuitem"` and arrow-
 `<PopoverClose asChild>` makes it dismiss the panel — so every menu shares one row grammar
 instead of hand-rolling its own.
 
-> **Writer UI** · [`src/MenuItem.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/MenuItem.tsx) (+ `MenuItem.recipe.ts`).
+> **Writer UI** · [`src/components/MenuItem.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/MenuItem.tsx) (+ `MenuItem.recipe.ts`).
 
 ---
 
@@ -403,7 +404,7 @@ default.
 - When that list is long enough to need filtering, put a **`SearchableMenuList` (§3.8b)** inside
   the `DropdownMenuSubContent` rather than a bare stack of rows.
 
-> **Writer UI** · [`src/dropdown-menu.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/dropdown-menu.tsx) re-exports `DropdownMenuSub` /
+> **Writer UI** · [`src/elements/DropdownMenu/index.ts`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/elements/DropdownMenu/index.ts) re-exports `DropdownMenuSub` /
 > `DropdownMenuSubTrigger` / `DropdownMenuSubContent` (Radix `DropdownMenu.Sub*`, styled in
 > `dropdown-menu.components.tsx`).
 
@@ -436,7 +437,7 @@ or render it standalone.
 | `emptyLabel` | `string` | — | Shown when the filter matches nothing. |
 | `autoFocus` | boolean | `true` | Focus the search input on mount. |
 
-> **Writer UI** · [`src/SearchableMenuList/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src/SearchableMenuList) (`SearchableMenuList.tsx` +
+> **Writer UI** · [`src/components/SearchableMenuList/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src/components/SearchableMenuList) (`SearchableMenuList.tsx` +
 > `SearchableMenuOptions.tsx` / `SearchableMenuOption.tsx` rows + `useSearchableMenu.ts`).
 
 ---
@@ -460,8 +461,8 @@ or stored.
 Renders a semantic `<kbd>`. The handler side stays on `event.metaKey || event.ctrlKey`
 (§11); `Kbd` is its display companion.
 
-> **Writer UI** · [`src/Kbd.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Kbd.tsx), backed by
-> [`src/platform.ts`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/platform.ts) (`isApplePlatform` / `getModifierLabel`, injectable for
+> **Writer UI** · [`src/elements/Kbd.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/elements/Kbd.tsx), backed by
+> [`src/utils/platform.ts`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/utils/platform.ts) (`isApplePlatform` / `getModifierLabel`, injectable for
 > tests).
 
 ---
@@ -480,7 +481,7 @@ onto the same recipe.
 | `tone` | `"ink3" \| "ink4"` | `"ink3"` | Label colour. Use `ink3`; `ink4` is too faint for a caption. |
 | `asChild` | boolean | `false` | Render as the provided element (e.g. an `<h2>` for a labelled landmark). |
 
-> **Writer UI** · [`src/SectionLabel.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/SectionLabel.tsx) (over `Eyebrow` /
+> **Writer UI** · [`src/components/SectionLabel.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/SectionLabel.tsx) (over `Eyebrow` /
 > `Eyebrow.recipe.ts`).
 
 ---
@@ -504,8 +505,8 @@ from `Color.rule` to `Color.ink`; no thickening, no glow.
 | `disabled` | boolean | `false` | Off-tint background, `Color.ink4` text. |
 | `error` | boolean | `false` | Baseline takes the error base colour, still 1 px. Pair with a `FormRow` error. |
 
-> **Writer UI** · [`src/TextField.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/TextField.tsx) (and the lower-level
-> [`src/input.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/input.tsx)).
+> **Writer UI** · [`src/components/TextField.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/TextField.tsx) (and the lower-level
+> [`src/components/Input.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/Input.tsx)).
 
 ---
 
@@ -523,7 +524,7 @@ Serif body, line-height 1.55. `resize: vertical`.
 | `placeholder` | string | `""` |
 | `disabled` | boolean | `false` |
 
-> **Writer UI** · [`src/TextArea.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/TextArea.tsx).
+> **Writer UI** · [`src/elements/TextArea.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/elements/TextArea.tsx).
 
 ---
 
@@ -537,7 +538,7 @@ value.
 | `value` | string | `""` |
 | `placeholder` | string | `"title, writer, or call number…"` |
 
-> **Writer UI** · [`src/SearchField.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/SearchField.tsx).
+> **Writer UI** · [`src/components/SearchField.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/SearchField.tsx).
 
 ---
 
@@ -551,7 +552,7 @@ fit one line.
 | `options` | `string[]` | `[]` |
 | `value` | string | `options[0]` |
 
-> **Writer UI** · [`src/Select.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Select.tsx).
+> **Writer UI** · [`src/components/Select.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/Select.tsx).
 
 ---
 
@@ -576,7 +577,7 @@ Four styled kinds, plus a `bare` escape hatch. Square corners always.
 | `size` | `"sm" \| "md" \| "lg" \| "none"` | `"md"` |
 | `disabled` | boolean | `false` |
 
-> **Writer UI** · [`src/Button.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Button.tsx) — implemented with `cva`
+> **Writer UI** · [`src/components/Button.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/Button.tsx) — implemented with `cva`
 > (`buttonRecipe`) over the exact `kind` × `size` matrix above, `rounded-none`, token-backed
 > classes (`bg-ink text-paper`, `border-ink`, …). Supports `asChild` (Radix `Slot`).
 
@@ -593,7 +594,7 @@ with a small inset tick. Always pair with a sans-13 label to its right (no orpha
 | `label` | string | — | Sans-13 label, ink2. |
 | `disabled` | boolean | `false` | 50% opacity, not-allowed cursor. |
 
-> **Writer UI** · [`src/Checkbox.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Checkbox.tsx).
+> **Writer UI** · [`src/components/Checkbox.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/Checkbox.tsx).
 
 ---
 
@@ -610,7 +611,7 @@ when active.
 | `options` | `string[]` | `[]` |
 | `active` | number | `0` |
 
-> **Writer UI** · [`src/RadioRow.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/RadioRow.tsx).
+> **Writer UI** · [`src/components/RadioRow.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/RadioRow.tsx).
 
 ---
 
@@ -628,7 +629,7 @@ column + optional caption error below the control. Bottom hairline divider (`Col
 | `error` | string | A `StatusGlyph` of kind `error` (§5), announced as an alert. Sits under the control. |
 | `children` | node | The control (TextField / Select / RadioRow / Checkbox / etc). |
 
-> **Writer UI** · [`src/FormRow.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/FormRow.tsx).
+> **Writer UI** · [`src/components/FormRow.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/FormRow.tsx).
 
 ---
 
@@ -641,7 +642,7 @@ a 1-px-ink underline; rows inside.
 |---|---|---|
 | `label` | string | Eyebrow text, e.g. `"Account · 03"`. |
 
-> **Writer UI** · [`src/Fieldset.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/Fieldset.tsx).
+> **Writer UI** · [`src/elements/Fieldset.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/elements/Fieldset.tsx).
 
 ---
 
@@ -658,7 +659,7 @@ styling). Speaks epoch milliseconds at its boundary while the native control sho
 | `min` / `max` | `number` (epoch ms) | Optional selectable bounds. |
 | `error` | boolean | Hairline error tone. |
 
-> **Writer UI** · [`src/DateField.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/DateField.tsx).
+> **Writer UI** · [`src/components/DateField.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/DateField.tsx).
 
 ---
 
@@ -694,9 +695,9 @@ colour gradient.
 Pair either form with a live preview of the result (e.g. a sample stroke) so the choice can be
 judged without leaving the panel.
 
-> **Gap → DS update.** Add `Slider` under [`src/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src), built on Radix Slider through
-> `@/components/libs/primitives`, with a `.test.tsx` and a `.stories.tsx`. Radix Slider is not
-> a dependency yet.
+> **Gap → DS update.** Add `Slider` in Writer UI under `src/elements` and re-export the Radix parts
+> from `src/libs/radix/Slider.ts`. Include a test and a Storybook example. The library still needs
+> the Radix Slider dependency.
 >
 > **First use:** the paper-page tool settings (width for pen, pencil, and highlighter).
 
@@ -758,20 +759,20 @@ colour for legibility on tint, and hover/active states).
 
 ### 5.2 Implementation status in this repo
 
-Each role ships as three tokens: text, base (icons and borders) and tint. The `light` theme uses
-the §5.1 values. `dark` and `hc-*` have no agreed palette yet, so there base repeats the text
-colour. Tokens are defined in [`tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css) across all four themes and
-mapped in [`theme.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.css):
+Writer UI defines the four themes in [`palettes.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/palettes.scss).
+Use `StatusGlyph` for text on the page and `StatusBadge` or `InlineBanner` for a coloured surface.
+These components choose the right foreground for each background. When a custom layout needs the
+same colours, use the corresponding pair below. The error role uses the danger palette.
 
-| Role | Text | Base (icons, borders) | Tint | Tailwind classes |
-|---|---|---|---|---|
-| Error / danger | `--danger` | `--danger-base` | `--danger-bg` | `text-danger`, `border-danger-base`, `bg-danger-bg` |
-| Warning | `--warning` | `--warning-base` | `--warning-bg` | `text-warning`, `border-warning-base`, `bg-warning-bg` |
-| Success | `--success` | `--success-base` | `--success-bg` | `text-success`, `border-success-base`, `bg-success-bg` |
-| Info | `--info` | `--info-base` | `--info-bg` | `text-info`, `border-info-base`, `bg-info-bg` |
+| Surface | Background | Text | Icon |
+|---|---|---|---|
+| Page | `paper` | `text-danger` | `text-danger-base` |
+| Error | `bg-danger-bg` | `text-danger-bg-ink` | `text-danger-bg-icon` |
+| Warning | `bg-warning-bg` | `text-warning-bg-ink` | `text-warning-bg-icon` |
+| Success | `bg-success-bg` | `text-success-bg-ink` | `text-success-bg-icon` |
+| Info | `bg-info-bg` | `text-info-bg-ink` | `text-info-bg-icon` |
 
-In `light`, `--warning` is ink and `--warning-base` is the orange `#E65C00`, following the warning
-exception in §5.1. The saffron base has no token because nothing uses it.
+Both high-contrast themes require 7:1 for text and icons against their respective backgrounds.
 
 **Implemented feedback components** ([`src/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src), built on these tokens):
 
@@ -816,10 +817,10 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 
 | Primitive | Source | Use it for |
 |---|---|---|
-| **Dialog** | [`src/dialog.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/dialog.tsx) | A centred modal task (compose `DialogContent` + `DialogHeader`/`DialogTitle`/`DialogDescription`). Default `max-w-lg`; override the `className` width as needed (e.g. `HelpPalette`, `VersionHistoryModal`). |
-| **ConfirmDialog** | [`src/ConfirmDialog.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/ConfirmDialog.tsx) | A yes/no confirm for an irreversible or destructive action. Two `Button`s: `secondary` cancel + a confirm whose `confirmKind` is `dangerous` for destructive verbs. Autofocuses confirm; wires `aria-describedby`. |
-| **Popover** | [`src/popover.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/popover.tsx) | A small panel anchored to a trigger (Quick Settings, Space menu). Not modal. |
-| **ContextMenu** | [`src/context-menu.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/context-menu.tsx) | Right-click / long-press actions on a specific object (e.g. remove / recolour / annotate a highlight). Opens at the pointer; a `ContextMenuRadioGroup` holds mutually-exclusive choices. **Never the only path to an action** — always provide a visible affordance too. |
+| **Dialog** | [`src/components/Dialog/index.ts`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/Dialog/index.ts) | A centred modal task (compose `DialogContent` + `DialogHeader`/`DialogTitle`/`DialogDescription`). Default `max-w-lg`; override the `className` width as needed (e.g. `HelpPalette`, `VersionHistoryModal`). |
+| **ConfirmDialog** | [`src/components/ConfirmDialog.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/ConfirmDialog.tsx) | A yes/no confirm for an irreversible or destructive action. Two `Button`s: `secondary` cancel + a confirm whose `confirmKind` is `dangerous` for destructive verbs. Autofocuses confirm; wires `aria-describedby`. |
+| **Popover** | [`src/elements/Popover/index.ts`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/elements/Popover/index.ts) | A small panel anchored to a trigger (Quick Settings, Space menu). Not modal. |
+| **ContextMenu** | [`src/elements/ContextMenu/index.ts`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/elements/ContextMenu/index.ts) | Right-click / long-press actions on a specific object (e.g. remove / recolour / annotate a highlight). Opens at the pointer; a `ContextMenuRadioGroup` holds mutually-exclusive choices. **Never the only path to an action** — always provide a visible affordance too. |
 | **Bottom sheet** | `src/app/navigation/MobileMore/MobileMoreSheet.tsx` | The mobile-only slide-up menu. The one place radius is allowed (16 px scrim corners, per §1/§2.3). |
 
 **Rules**
@@ -968,7 +969,7 @@ See the Read inspector in [light](images/inspector/after-light.png) and
 
 > **In this repo:** `src/features/document-inspector/components/DocInspector.tsx` +
 > `src/features/document-inspector/components/DocInspectorIcons.tsx`. Writer supplies the available sections
-> and stores the selection. [InspectorRail](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/InspectorRail.tsx)
+> and stores the selection. [InspectorRail](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/InspectorRail.tsx)
 > renders the icon buttons and expand and collapse controls.
 
 ---
@@ -1075,7 +1076,7 @@ Named tonal palette, not semantic. Readers attach their own meaning.
 | `green` | `#d6ebcf` |
 | `ash` | `#e0cff0` (pale violet) |
 
-> **Writer UI** · These are the shipped values in [`tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css) as
+> **Writer UI** · These are the shipped values in [`tokens.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.scss) as
 > `--hl-yellow`, `--hl-pink`, `--hl-blue`, `--hl-green` and `--hl-ash` (mapped to `hl-*`
 > Tailwind colours). High-contrast themes override these for accessibility.
 
@@ -1085,7 +1086,7 @@ or handwriting, a pastel tint makes the words hard to read, and it glares on the
 highlighter tool on paper pages (§7.7) shows the problem most clearly, because it draws the tint
 under light handwriting.
 
-> **Gap → DS update (proposed, not yet in [`styles/tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css)).** Add `hl-*` overrides to the
+> **Gap → DS update (proposed, not yet in [`styles/tokens.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.scss)).** Add `hl-*` overrides to the
 > `dark` block: deep, low-lightness tints that keep `--ink` text readable on top. Proposed
 > values, with the contrast of dark-theme `--ink` (`#f5f5f5`) on each:
 >
@@ -1122,7 +1123,7 @@ SettingRows for choice fields.
 > border at rest and inverts on `active`.
 >
 > **In this repo:** `NavTabs`, `SettingRow`, `Chip`, `ChipGroup`, `ComingSoonRow` and
-> `PlaceholderPrimitives` live in [`src/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src). Writer supplies translated labels.
+> Placeholder controls live in [`src/components/placeholders/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src/components/placeholders). Writer supplies translated labels.
 
 ---
 
@@ -1148,15 +1149,15 @@ selections, and name flags. Not semantic, and never used for hierarchy, branding
 - **Motion.** Caret and name-flag transitions are gated by `data-motion` /
   `prefers-reduced-motion`.
 
-> **Writer UI** · Defined in [`tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css) as `--presence-1 …
+> **Writer UI** · Defined in [`tokens.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.scss) as `--presence-1 …
 > --presence-5` across `:root`, `[data-theme='dark']`, and both `hc-*` blocks, mapped to the
-> `presence-1 … presence-5` Tailwind colours in [`theme.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.css).
+> `presence-1 … presence-5` Tailwind colours in [`theme.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.scss).
 
 ---
 
 ### 7.7 Pen colours (`--pen-1 … --pen-4`, proposed)
 
-> **Status: proposed, not yet in [`styles/tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css).** Raised by the paper-page designs (a blank
+> **Status: proposed, not yet in [`styles/tokens.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.scss).** Raised by the paper-page designs (a blank
 > handwriting page beside photo import in a notebook). Until these tokens land, paper pages
 > offer the default pen and pencil only.
 
@@ -1194,7 +1195,7 @@ Contrast against `--paper`, by theme: light 4.9 / 5.5 / 5.2 / 6.2 : 1; dark 7.6 
 - **Swatches.** Pick from a square swatch row built on `ChipGroup` (one active, keyboard
   from the primitive), each swatch labelled with its hue name for assistive technology.
 
-> **Gap → DS update.** Add `--pen-1 … --pen-4` to [`styles/tokens.css`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.css) across `:root`,
+> **Gap → DS update.** Add `--pen-1 … --pen-4` to [`styles/tokens.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.scss) across `:root`,
 > `[data-theme='dark']`, and both `hc-*` blocks, map them to `pen-1 … pen-4` Tailwind
 > colours in `tailwind.config.ts`, and extend `contrast.test.ts`.
 
@@ -1298,9 +1299,9 @@ animations are near-instant under reduced motion (`src/app/styles/index.css`), a
 
 ### 11.5 Primitives & rules
 
-- **`SkipLink`** ([`src/SkipLink.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/SkipLink.tsx)) — "skip to content" bypass link, hidden
+- **`SkipLink`** ([`src/components/SkipLink.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/components/SkipLink.tsx)) — "skip to content" bypass link, hidden
   until focused. Render first in the app shell, pointing at the main landmark `id`.
-- **`VisuallyHidden`** ([`src/VisuallyHidden.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/VisuallyHidden.tsx)) — named primitive for
+- **`VisuallyHidden`** ([`src/elements/VisuallyHidden.tsx`](https://github.com/DopaMindLabs/writer-ui/blob/develop/src/elements/VisuallyHidden.tsx)) — named primitive for
   screen-reader-only text, composed from the Radix VisuallyHidden primitive. Use it instead of
   hand-rolling `sr-only`.
 - Every interactive element must be keyboard operable with a visible focus indicator, carry an
@@ -1313,9 +1314,9 @@ animations are near-instant under reduced motion (`src/app/styles/index.css`), a
 
 [Writer UI](https://github.com/DopaMindLabs/writer-ui/blob/develop/docs/design-system.md#app-icons)
 owns the launcher artwork, variants and drawing conventions. Check the marks in its Storybook under
-**Foundations → AppIcons**. For toolbars and menus, pass action names to Writer UI.
+**Foundations → AppIcons**. For toolbars and menus, pass the imported icon component to Writer UI.
 See **Foundations → InterfaceIcons** for examples.
 
-Writer uses the monogram. Vite selects the `monogram-` files from [the web catalogue](https://github.com/DopaMindLabs/writer-ui/tree/develop/icons/web)
+Writer uses the monogram. Vite selects the `monogram-` files from [the web catalogue](https://github.com/DopaMindLabs/writer-ui/tree/develop/src/icons/web)
 and serves them without the prefix so existing PWA, favicon and Apple touch icon URLs stay valid.
-Tauri reads `monogram.icns` and `monogram.png` from [the desktop catalogue](https://github.com/DopaMindLabs/writer-ui/tree/develop/icons/desktop).
+Tauri reads `monogram.icns` and `monogram.png` from [the desktop catalogue](https://github.com/DopaMindLabs/writer-ui/tree/develop/src/icons/desktop).

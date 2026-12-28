@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { InspectorPanel } from '@dopamindlabs/writer-ui/InspectorRail';
+import { InspectorPanel } from '@dopamindlabs/writer-ui';
 import { useInspectorSections } from './useInspectorSections';
 import { OutlinePane } from './DocInspector/OutlinePane';
 import { InfoPane } from './DocInspector/InfoPane';

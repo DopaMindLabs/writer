@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import { useImageLabels } from '@/features/brain-space/components/useImageLabels';
 import { useMemo, useState } from 'react';
 import { MAX_NOTE_IMAGES } from '@/features/brain-space/data/note-attachments';
 import { addNoteImages } from '@/features/brain-space/services/note-attachments';
@@ -14,6 +16,8 @@ interface AttachmentsSectionProps {
 }
 
 export const AttachmentsSection = ({ note, attachments }: AttachmentsSectionProps) => {
+  const { t } = useTranslation('common');
+  const { preview } = useImageLabels();
   const [rejected, setRejected] = useState<string[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const atLimit = attachments.length >= MAX_NOTE_IMAGES;
@@ -35,6 +39,7 @@ export const AttachmentsSection = ({ note, attachments }: AttachmentsSectionProp
         <InlineBanner
           kind="warning"
           dismissible
+          dismissLabel={t('dismiss')}
           onDismiss={() => { setRejected([]); }}
           className="mb-2"
           data-testid="brain-detail-drawer-attachments-reject-banner"
@@ -48,6 +53,7 @@ export const AttachmentsSection = ({ note, attachments }: AttachmentsSectionProp
         onPick={(files) => { void handlePick(files); }}
       />
       <ImageLightbox
+        {...preview}
         images={lightboxImages}
         index={lightboxIndex ?? 0}
         open={lightboxIndex !== null}

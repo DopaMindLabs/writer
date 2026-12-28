@@ -38,6 +38,7 @@ export const PeerLinkNotice = () => {
         data-testid="peer-link-notice"
         title={t('peerLink.droppedTitle')}
         dismissible
+        dismissLabel={t('common:dismiss')}
         onDismiss={dismissPeerLinkNotice}
         action={t('peerLink.droppedAction')}
         onAction={() => {

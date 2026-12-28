@@ -8,7 +8,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > cit
   >
     <button
       aria-label="Open navigation"
-      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink md:hidden"
+      class="writer-focus-ring writer-icon-button md:hidden"
       data-testid="topbar-open-nav"
       type="button"
     >
@@ -93,7 +93,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
   >
     <button
       aria-label="Open navigation"
-      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink md:hidden"
+      class="writer-focus-ring writer-icon-button md:hidden"
       data-testid="topbar-open-nav"
       type="button"
     >
@@ -115,7 +115,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
       class="flex min-w-0 items-center gap-1.5 font-serif text-[14px] text-ink-3"
     >
       <button
-        class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink min-w-0 cursor-text truncate text-left font-medium text-ink hover:text-ink"
+        class="writer-focus-ring min-w-0 cursor-text truncate text-left font-medium text-ink hover:text-ink"
         data-testid="topbar-doc-name"
         title="Rename doc (double-click)"
         type="button"
@@ -136,7 +136,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
         <a
           aria-current="page"
           aria-label="Write"
-          class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink"
+          class="writer-icon-button writer-focus-ring"
           data-discover="true"
           data-state="closed"
           href="/s/s1/d/d1?focus=1"
@@ -157,7 +157,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
         </a>
         <a
           aria-label="Read"
-          class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink"
+          class="writer-icon-button writer-focus-ring"
           data-discover="true"
           data-state="closed"
           href="/s/s1/d/d1/read?focus=1"
@@ -178,7 +178,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
         </a>
         <a
           aria-label="Split"
-          class="h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink hidden md:inline-flex"
+          class="writer-icon-button writer-focus-ring hidden md:inline-flex"
           data-discover="true"
           data-state="closed"
           href="/s/s1/d/d1/split?focus=1"
@@ -199,7 +199,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
         </a>
         <a
           aria-label="Space"
-          class="inline-flex h-7 w-7 items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink"
+          class="writer-icon-button writer-focus-ring"
           data-discover="true"
           data-state="closed"
           href="/s/s1/brain-space?focus=1"
@@ -222,7 +222,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
     </div>
     <button
       aria-label="Citations"
-      class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink hidden h-7 w-7 items-center justify-center transition-colors md:inline-flex text-ink-3 hover:bg-paper-2 hover:text-ink"
+      class="writer-focus-ring hidden h-7 w-7 items-center justify-center transition-colors md:inline-flex text-ink-3 hover:bg-paper-2 hover:text-ink"
       data-state="closed"
       data-testid="topbar-citations"
       data-tour="tour-topbar-citations"
@@ -244,7 +244,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > foc
     </button>
     <a
       aria-label="Exit focus mode"
-      class="inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+      class="writer-icon-button writer-focus-ring"
       data-discover="true"
       data-state="closed"
       data-testid="focus-toggle"
@@ -276,7 +276,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
   >
     <button
       aria-label="Open navigation"
-      class="inline-flex items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink md:hidden"
+      class="writer-focus-ring writer-icon-button md:hidden"
       data-testid="topbar-open-nav"
       type="button"
     >
@@ -308,7 +308,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
         /
       </span>
       <button
-        class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink min-w-0 cursor-text truncate text-left font-medium text-ink hover:text-ink"
+        class="writer-focus-ring min-w-0 cursor-text truncate text-left font-medium text-ink hover:text-ink"
         data-testid="topbar-doc-name"
         title="Rename doc (double-click)"
         type="button"
@@ -327,28 +327,29 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
         class="inline-flex items-center font-sans text-[12px] gap-4"
       >
         <a
-          class="pb-0.5 transition-colors border-b border-ink font-medium text-ink"
+          aria-current="page"
+          class="writer-tab pb-0.5"
           data-discover="true"
           href="/s/s1/d/d1"
         >
           Write
         </a>
         <a
-          class="pb-0.5 transition-colors text-ink-3 hover:text-ink"
+          class="writer-tab pb-0.5"
           data-discover="true"
           href="/s/s1/d/d1/read"
         >
           Read
         </a>
         <a
-          class="pb-0.5 transition-colors text-ink-3 hover:text-ink hidden md:inline"
+          class="writer-tab pb-0.5 hidden md:inline"
           data-discover="true"
           href="/s/s1/d/d1/split"
         >
           Split
         </a>
         <a
-          class="pb-0.5 transition-colors text-ink-3 hover:text-ink"
+          class="writer-tab pb-0.5"
           data-discover="true"
           href="/s/s1/brain-space"
         >
@@ -393,7 +394,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
     </span>
     <button
       aria-label="Citations"
-      class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink hidden items-center px-2 py-1 font-sans text-[12px] transition-colors md:inline-flex text-ink-3 hover:bg-paper-2 hover:text-ink"
+      class="writer-focus-ring hidden items-center px-2 py-1 font-sans text-[12px] transition-colors md:inline-flex text-ink-3 hover:bg-paper-2 hover:text-ink"
       data-testid="topbar-citations"
       data-tour="tour-topbar-citations"
       type="button"
@@ -404,7 +405,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
     </button>
     <a
       aria-label="Enter focus mode"
-      class="inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+      class="writer-icon-button writer-focus-ring"
       data-discover="true"
       data-state="closed"
       data-testid="focus-toggle"
@@ -428,7 +429,7 @@ exports[`Topbar > snapshot > should match the snapshot across all variants > wri
     <button
       aria-label="Doc inspector"
       aria-pressed="false"
-      class="items-center justify-center transition-colors h-7 w-7 text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink hidden md:inline-flex"
+      class="writer-focus-ring writer-icon-button hidden md:inline-flex"
       data-state="closed"
       data-testid="topbar-inspector-toggle"
       type="button"

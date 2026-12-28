@@ -1,8 +1,7 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { Icon, PlusIcon, Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { useSpaces } from '@/features/spaces';
 import { routes } from '@/app/routes/routes';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { SpaceRailHeader } from './SpaceRailHeader';
 import { SpaceRailTile } from './SpaceRailTile';
@@ -36,7 +35,7 @@ export const SpaceRail = ({ activeSpaceId }: SpaceRailProps) => {
             className="flex h-9 w-9 items-center justify-center rounded-md text-ink-3 hover:bg-paper hover:text-ink-2"
             aria-label="Create new space"
           >
-            <Icon icon="add" size="md" />
+            <Icon icon={PlusIcon} size="md" />
           </Link>
         </TooltipTrigger>
         <TooltipContent side="right">Create new space</TooltipContent>

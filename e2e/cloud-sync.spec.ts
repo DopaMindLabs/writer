@@ -101,6 +101,16 @@ test.describe('cloud sync beta gating', () => {
     await page.getByTestId('cloud-sign-in').click();
     const dialog = page.getByTestId('cloud-signin-ack-dialog');
     await expect(dialog).toBeVisible();
+    const warning = dialog.getByTestId('cloud-signin-ack-warning');
+    const danger = await warning.evaluate((element) =>
+      getComputedStyle(element).getPropertyValue('--danger-base').trim(),
+    );
+    expect(danger).toBeTruthy();
+    await expect(warning).toHaveCSS('--writer-status-edge', danger);
+    await expect(warning).toHaveCSS('border-left-style', 'solid');
+    const ink = await warning.evaluate((element) => getComputedStyle(element).color);
+    await expect(warning.getByText(/no server of its own/i)).toHaveCSS('color', ink);
+    await expect(warning.getByText(/valid for 3 days/i)).toHaveCSS('color', ink);
     // The demo/evaluation terms are stated and must be acknowledged.
     await expect(dialog).toContainText(/no server of its own/i);
     await expect(dialog).toContainText(/valid for 3 days/i);

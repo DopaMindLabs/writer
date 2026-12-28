@@ -1,13 +1,14 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { useTranslation } from 'react-i18next';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import {
+  ButtonBase,
+  ChevronDownIcon,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@dopamindlabs/writer-ui/dropdown-menu';
+  Eyebrow,
+  Icon,
+} from '@dopamindlabs/writer-ui';
+import { useTranslation } from 'react-i18next';
 import type { MediaSort } from '@/features/media-library/utils/libraryView';
 
 interface MediaSortMenuProps {
@@ -34,7 +35,7 @@ export const MediaSortMenu = ({ value, onChange }: MediaSortMenuProps) => {
           className="flex items-center gap-1 text-ink-3 transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
         >
           <Eyebrow>{t('mediaLibrary.list.sortValue', { value: t(current.labelKey) })}</Eyebrow>
-          <Icon icon="sort" size="xs" />
+          <Icon icon={ChevronDownIcon} size="xs" />
         </ButtonBase>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

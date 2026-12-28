@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-} from '@dopamindlabs/writer-ui/dialog';
+} from '@dopamindlabs/writer-ui';
 import { CloudSignInAckFields } from './CloudSignInAckFields';
 
 export interface CloudSignInAckDialogProps {
@@ -51,7 +51,7 @@ export const CloudSignInAckDialog = ({
         if (!next) close();
       }}
     >
-      <DialogContent data-testid="cloud-signin-ack-dialog" className="max-w-md">
+      <DialogContent closeLabel={t('common:close')} data-testid="cloud-signin-ack-dialog" className="max-w-md">
         <DialogHeader>
           <DialogTitle>{k('title')}</DialogTitle>
           <DialogDescription>{k('description')}</DialogDescription>

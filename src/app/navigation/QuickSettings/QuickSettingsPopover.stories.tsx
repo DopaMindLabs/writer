@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Popover } from '@dopamindlabs/writer-ui/popover';
+import { Popover } from '@dopamindlabs/writer-ui';
 import { QuickSettingsPopover } from './QuickSettingsPopover';
 
 const meta = {

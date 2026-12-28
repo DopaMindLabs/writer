@@ -26,8 +26,8 @@ export const CloudSignInAckFields = ({
   return (
     <>
       <InlineBanner kind="error" data-testid="cloud-signin-ack-warning">
-        <p className="text-danger">{k('noServer')}</p>
-        <p className="mt-2 text-danger">{k('evaluation')}</p>
+        <p>{k('noServer')}</p>
+        <p className="mt-2">{k('evaluation')}</p>
       </InlineBanner>
       <Checkbox
         data-testid="cloud-signin-ack-checkbox"

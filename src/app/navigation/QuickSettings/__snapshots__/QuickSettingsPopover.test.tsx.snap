@@ -15,7 +15,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </div>
   </div>
   <div
-    class="font-sans text-[12px] leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
+    class="text-caption leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
     data-testid="quick-settings-section-writing"
   >
     Writing
@@ -24,18 +24,18 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     class="grid grid-cols-[1fr_auto] items-start gap-3 px-4 py-2.5"
   >
     <div
-      class="min-w-0 pt-px"
+      class="pt-px"
     >
       <div
-        class="text-[12px] font-medium text-ink"
+        class="text-caption font-medium text-ink"
       >
         Focus mode
       </div>
       <div
-        class="font-sans text-[12px] leading-none text-ink-3 mt-0.5"
+        class="text-caption leading-none text-ink-3 mt-0.5"
       >
         <kbd
-          class="font-sans text-[12px] text-ink-3"
+          class="writer-caption"
         >
           Ctrl+\\
         </kbd>
@@ -47,26 +47,26 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
       <button
         aria-checked="false"
         aria-label="Focus mode"
-        class="relative inline-flex h-4 w-7 shrink-0 items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink border-rule bg-paper-2"
+        class="writer-focus-ring writer-toggle"
         data-testid="quick-settings-focus-toggle"
         role="switch"
         type="button"
       >
         <span
           aria-hidden="true"
-          class="absolute top-[1px] left-[1px] h-3 w-3 rounded-full bg-paper transition-transform translate-x-0"
+          class="writer-toggle-thumb"
         />
       </button>
     </div>
   </div>
   <div
-    class="grid grid-cols-[1fr_auto] items-start gap-3 px-4 py-2.5 border-b border-rule/60"
+    class="grid grid-cols-[1fr_auto] items-start gap-3 px-4 py-2.5 border-b border-rule-s"
   >
     <div
-      class="min-w-0 pt-px"
+      class="pt-px"
     >
       <div
-        class="text-[12px] font-medium text-ink"
+        class="text-caption font-medium text-ink"
       >
         Floating toolbar
       </div>
@@ -77,20 +77,20 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
       <button
         aria-checked="false"
         aria-label="Floating toolbar"
-        class="relative inline-flex h-4 w-7 shrink-0 items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink border-rule bg-paper-2"
+        class="writer-focus-ring writer-toggle"
         data-testid="quick-settings-floating-toolbar-toggle"
         role="switch"
         type="button"
       >
         <span
           aria-hidden="true"
-          class="absolute top-[1px] left-[1px] h-3 w-3 rounded-full bg-paper transition-transform translate-x-0"
+          class="writer-toggle-thumb"
         />
       </button>
     </div>
   </div>
   <div
-    class="font-sans text-[12px] leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
+    class="text-caption leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
     data-testid="quick-settings-section-settings"
   >
     Settings
@@ -99,7 +99,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     class="flex items-center gap-3 px-4 py-2.5"
   >
     <a
-      class="inline-flex items-center gap-1 border-b border-ink pb-px text-[12px] font-medium text-ink"
+      class="inline-flex items-center gap-1 border-b border-ink pb-px text-caption font-medium text-ink"
       data-discover="true"
       data-testid="quick-settings-full-settings"
       href="/settings"
@@ -111,7 +111,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
       class="flex-1"
     />
     <kbd
-      class="font-sans text-[12px] text-ink-3"
+      class="writer-caption"
     >
       Ctrl+,
     </kbd>
@@ -120,7 +120,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     class="flex items-center gap-3 px-4 py-2.5"
   >
     <a
-      class="inline-flex items-center gap-1 border-b border-ink pb-px text-[12px] font-medium text-ink"
+      class="inline-flex items-center gap-1 border-b border-ink pb-px text-caption font-medium text-ink"
       data-discover="true"
       data-testid="quick-settings-profile"
       href="/settings?tab=profile"
@@ -133,19 +133,19 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     />
   </div>
   <div
-    class="font-sans text-[12px] leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
+    class="text-caption leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
     data-testid="quick-settings-section-appearance"
   >
     Appearance
   </div>
   <div
-    class="grid grid-cols-[1fr_auto] items-start gap-3 px-4 py-2.5 border-b border-rule/60"
+    class="grid grid-cols-[1fr_auto] items-start gap-3 px-4 py-2.5 border-b border-rule-s"
   >
     <div
-      class="min-w-0 pt-px"
+      class="pt-px"
     >
       <div
-        class="text-[12px] font-medium text-ink"
+        class="text-caption font-medium text-ink"
       >
         Theme
       </div>
@@ -159,7 +159,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         <button
           aria-label="Light"
           aria-pressed="true"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper px-2 py-0.5 text-[12px]"
+          class="writer-focus-ring writer-chip px-2 py-0.5 text-[12px]"
           data-state="closed"
           data-testid="quick-settings-theme-light"
           type="button"
@@ -169,7 +169,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         <button
           aria-label="Dark"
           aria-pressed="false"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[12px]"
+          class="writer-focus-ring writer-chip px-2 py-0.5 text-[12px]"
           data-state="closed"
           data-testid="quick-settings-theme-dark"
           type="button"
@@ -179,7 +179,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         <button
           aria-label="High contrast (light)"
           aria-pressed="false"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[12px]"
+          class="writer-focus-ring writer-chip px-2 py-0.5 text-[12px]"
           data-state="closed"
           data-testid="quick-settings-theme-hc-light"
           type="button"
@@ -189,7 +189,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         <button
           aria-label="High contrast (dark)"
           aria-pressed="false"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[12px]"
+          class="writer-focus-ring writer-chip px-2 py-0.5 text-[12px]"
           data-state="closed"
           data-testid="quick-settings-theme-hc-dark"
           type="button"
@@ -200,18 +200,18 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </div>
   </div>
   <div
-    class="grid grid-cols-[1fr_auto] items-start gap-3 px-4 py-2.5 border-b border-rule/60"
+    class="grid grid-cols-[1fr_auto] items-start gap-3 px-4 py-2.5 border-b border-rule-s"
   >
     <div
-      class="min-w-0 pt-px"
+      class="pt-px"
     >
       <div
-        class="text-[12px] font-medium text-ink"
+        class="text-caption font-medium text-ink"
       >
         Reading width
       </div>
       <div
-        class="font-sans text-[12px] leading-none text-ink-3 mt-0.5"
+        class="text-caption leading-none text-ink-3 mt-0.5"
       >
         Per-doc measure
       </div>
@@ -224,7 +224,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
       >
         <button
           aria-pressed="false"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[12px]"
+          class="writer-focus-ring writer-chip px-2 py-0.5 text-[12px]"
           data-testid="quick-settings-width-s"
           type="button"
         >
@@ -232,7 +232,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         </button>
         <button
           aria-pressed="true"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper px-2 py-0.5 text-[12px]"
+          class="writer-focus-ring writer-chip px-2 py-0.5 text-[12px]"
           data-testid="quick-settings-width-m"
           type="button"
         >
@@ -240,7 +240,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
         </button>
         <button
           aria-pressed="false"
-          class="inline-flex items-center justify-center border tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink px-2 py-0.5 text-[12px]"
+          class="writer-focus-ring writer-chip px-2 py-0.5 text-[12px]"
           data-testid="quick-settings-width-l"
           type="button"
         >
@@ -250,23 +250,23 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </div>
   </div>
   <div
-    class="font-sans text-[12px] leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
+    class="text-caption leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
     data-testid="quick-settings-section-help-tours"
   >
     Help tour
   </div>
   <button
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="writer-focus-ring group writer-menu-item"
     data-checked="true"
     data-testid="quick-settings-tour-welcome"
     type="button"
   >
     <span
-      class="flex w-3.5 shrink-0 items-center justify-center"
+      class="flex w-3.5 shrink-0 justify-center"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-check h-3 w-3 text-ink opacity-100"
+        class="lucide lucide-check h-3 w-3 text-ink"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -284,13 +284,13 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
       Welcome to LIpsum Writer
     </span>
     <span
-      class="shrink-0 font-sans text-[12px] text-ink-3"
+      class="writer-caption shrink-0"
     >
       <span
         data-testid="quick-settings-tour-welcome-kbd"
       >
         <kbd
-          class="font-sans text-[12px] text-ink-3"
+          class="writer-caption"
         >
           Ctrl+?
         </kbd>
@@ -298,12 +298,12 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </span>
   </button>
   <button
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="writer-focus-ring group writer-menu-item"
     data-testid="quick-settings-tour-writer"
     type="button"
   >
     <span
-      class="flex w-3.5 shrink-0 items-center justify-center"
+      class="flex w-3.5 shrink-0 justify-center"
     >
       <svg
         aria-hidden="true"
@@ -326,12 +326,12 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </span>
   </button>
   <button
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="writer-focus-ring group writer-menu-item"
     data-testid="quick-settings-tour-citations"
     type="button"
   >
     <span
-      class="flex w-3.5 shrink-0 items-center justify-center"
+      class="flex w-3.5 shrink-0 justify-center"
     >
       <svg
         aria-hidden="true"
@@ -354,12 +354,12 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </span>
   </button>
   <button
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="writer-focus-ring group writer-menu-item"
     data-testid="quick-settings-tour-brainspace"
     type="button"
   >
     <span
-      class="flex w-3.5 shrink-0 items-center justify-center"
+      class="flex w-3.5 shrink-0 justify-center"
     >
       <svg
         aria-hidden="true"
@@ -385,7 +385,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     class="flex items-center gap-3 px-4 py-2.5"
   >
     <a
-      class="inline-flex items-center gap-1 border-b border-ink pb-px text-[12px] font-medium text-ink"
+      class="inline-flex items-center gap-1 border-b border-ink pb-px text-caption font-medium text-ink"
       data-discover="true"
       data-testid="quick-settings-help"
       href="/help"
@@ -397,19 +397,19 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
       class="flex-1"
     />
     <kbd
-      class="font-sans text-[12px] text-ink-3"
+      class="writer-caption"
     >
       Ctrl+?
     </kbd>
   </div>
   <div
-    class="font-sans text-[12px] leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
+    class="text-caption leading-none text-ink-3 px-4 pb-1.5 pt-2.5"
     data-testid="quick-settings-section-more"
   >
     More
   </div>
   <a
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="writer-focus-ring group writer-menu-item"
     data-discover="true"
     data-testid="quick-settings-whats-new"
     href="/help/whats-new"
@@ -435,7 +435,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     </span>
   </span>
   <a
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="writer-focus-ring group writer-menu-item"
     data-discover="true"
     data-testid="quick-settings-accessibility"
     href="/settings?tab=accessibility"
@@ -443,7 +443,7 @@ exports[`QuickSettingsPopover > rendering > should render the popover surface 1`
     Accessibility
   </a>
   <a
-    class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
+    class="writer-focus-ring group writer-menu-item"
     data-discover="true"
     data-testid="quick-settings-about"
     href="/about"

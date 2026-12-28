@@ -1,10 +1,8 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { Button, DeleteIcon, Icon, TypographyH2, TypographyP } from '@dopamindlabs/writer-ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Space } from '@/core/database/schema';
 import { TabHeader } from '@/features/settings';
-import { TypographyH2, TypographyP } from '@dopamindlabs/writer-ui/typography';
-import { Button } from '@dopamindlabs/writer-ui/Button';
 import { DeleteSpaceDialog } from './DeleteSpaceDialog';
 
 export const DangerTab = ({ space }: { space: Space }) => {
@@ -31,7 +29,7 @@ export const DangerTab = ({ space }: { space: Space }) => {
           onClick={() => { setOpen(true); }}
           className="mt-5"
         >
-          <Icon icon="delete" />
+          <Icon icon={DeleteIcon} />
           {t('settings.space.danger.deleteButton')}
         </Button>
       </div>

@@ -79,7 +79,9 @@ test.describe('Accessibility settings panel', () => {
 
   test('changing the theme applies and persists', async ({ page }) => {
     await gotoAccessibilityTab(page);
-    await page.getByText('Dark', { exact: true }).click();
+    const themes = page.getByRole('radiogroup', { name: 'Theme & contrast' });
+    await themes.getByText('Dark', { exact: true }).click();
+    await expect(themes.getByRole('radio', { name: 'Dark', exact: true })).toBeChecked();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     const persisted = await page.evaluate(() =>
       localStorage.getItem('lorem-ui'),

@@ -1,18 +1,17 @@
 import { useTranslation } from 'react-i18next';
 import { useSpaces } from '@/features/spaces';
 import { routes } from '@/app/routes/routes';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@dopamindlabs/writer-ui/tooltip';
-import {
+  cn,
+  EllipsisVerticalIcon,
+  IconButton,
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@dopamindlabs/writer-ui/popover';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@dopamindlabs/writer-ui';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { QuickSettingsPopover } from './QuickSettings';
 
@@ -45,7 +44,7 @@ export const FocusRail = ({ activeSpaceId }: FocusRailProps) => {
           <TooltipTrigger asChild>
             <PopoverTrigger asChild>
               <IconButton
-                icon="options"
+                icon={EllipsisVerticalIcon}
                 label={t('quickSettings.trigger')}
               />
             </PopoverTrigger>

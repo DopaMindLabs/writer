@@ -78,15 +78,10 @@ const TextSizeRow = () => {
   const { t } = useTranslation('screens');
   const textScale = useA11y((s) => s.textScale);
   const setTextScale = useA11y((s) => s.setTextScale);
-  const options = [
-    t('settings.accessibility.textSize.sm'),
-    t('settings.accessibility.textSize.base'),
-    t('settings.accessibility.textSize.lg'),
-    t('settings.accessibility.textSize.xl'),
-  ];
-  const onChange = (index: number) => {
-    setTextScale(TEXT_SCALES[index]);
-  };
+  const options = TEXT_SCALES.map((value) => ({
+    value,
+    label: t(`settings.accessibility.textSize.${value}`),
+  }));
   return (
     <SettingRow
       label={t('settings.accessibility.textSize.label')}
@@ -94,8 +89,8 @@ const TextSizeRow = () => {
     >
       <ChipGroup
         options={options}
-        active={Math.max(0, TEXT_SCALES.indexOf(textScale))}
-        onChange={onChange}
+        value={textScale}
+        onChange={setTextScale}
         label={t('settings.accessibility.textSize.label')}
       />
     </SettingRow>
@@ -106,14 +101,10 @@ const LineSpacingRow = () => {
   const { t } = useTranslation('screens');
   const lineSpacing = useA11y((s) => s.lineSpacing);
   const setLineSpacing = useA11y((s) => s.setLineSpacing);
-  const options = [
-    t('settings.accessibility.lineSpacing.normal'),
-    t('settings.accessibility.lineSpacing.relaxed'),
-    t('settings.accessibility.lineSpacing.loose'),
-  ];
-  const onChange = (index: number) => {
-    setLineSpacing(LINE_SPACINGS[index]);
-  };
+  const options = LINE_SPACINGS.map((value) => ({
+    value,
+    label: t(`settings.accessibility.lineSpacing.${value}`),
+  }));
   return (
     <SettingRow
       label={t('settings.accessibility.lineSpacing.label')}
@@ -121,8 +112,8 @@ const LineSpacingRow = () => {
     >
       <ChipGroup
         options={options}
-        active={Math.max(0, LINE_SPACINGS.indexOf(lineSpacing))}
-        onChange={onChange}
+        value={lineSpacing}
+        onChange={setLineSpacing}
         label={t('settings.accessibility.lineSpacing.label')}
       />
     </SettingRow>

@@ -7,7 +7,7 @@ exports[`BackupsToolbar > snapshot > should match the snapshot for idle and busy
       class="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4"
     >
       <p
-        class="font-serif text-[13px] italic text-ink-3"
+        class="text-note text-ink-3"
       >
         Keeping the 3 most recent snapshots — older ones are removed automatically.
       </p>
@@ -15,7 +15,7 @@ exports[`BackupsToolbar > snapshot > should match the snapshot for idle and busy
         class="flex items-center gap-4 text-[12px]"
       >
         <button
-          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-7 px-3 text-xs"
+          class="writer-focus-ring writer-button writer-button-filled h-(--writer-control-sm) px-3 text-caption"
           data-testid="space-settings-backups-snapshot"
           type="button"
         >
@@ -27,7 +27,7 @@ exports[`BackupsToolbar > snapshot > should match the snapshot for idle and busy
       class="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4"
     >
       <p
-        class="font-serif text-[13px] italic text-ink-3"
+        class="text-note text-ink-3"
       >
         Keeping the 3 most recent snapshots — older ones are removed automatically.
       </p>
@@ -35,7 +35,7 @@ exports[`BackupsToolbar > snapshot > should match the snapshot for idle and busy
         class="flex items-center gap-4 text-[12px]"
       >
         <button
-          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-7 px-3 text-xs"
+          class="writer-focus-ring writer-button writer-button-filled h-(--writer-control-sm) px-3 text-caption"
           data-testid="space-settings-backups-snapshot"
           disabled=""
           type="button"

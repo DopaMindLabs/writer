@@ -1,7 +1,6 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { cn, HelpIcon, Icon } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { Link } from '@dopamindlabs/writer-ui/Link';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 import { routes } from '@/app/routes/routes';
 
 export interface LearnMoreProps {
@@ -22,7 +21,7 @@ export const LearnMore = ({ slug, anchor, label, className }: LearnMoreProps) =>
         className,
       )}
     >
-      <Icon icon="help" size="xs" />
+      <Icon icon={HelpIcon} size="xs" />
       {label ?? t('help')}
     </Link>
   );

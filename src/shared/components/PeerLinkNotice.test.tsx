@@ -77,7 +77,9 @@ describe('PeerLinkNotice', () => {
     // No dialog, so nothing is trapped and nothing has to be dismissed before
     // the user can carry on writing.
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByTestId('notice-dock')).toHaveClass('pointer-events-none');
+    const dock = screen.getByTestId('notice-dock');
+    expect(dock).toHaveClass('writer-notice-dock');
+    expect(dock).toContainElement(screen.getByRole('status'));
   });
 
   it('leads to the device list rather than reconnecting on the spot', async () => {

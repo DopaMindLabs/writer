@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/app/routes/routes';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ArrowRightIcon, Icon } from '@dopamindlabs/writer-ui';
 
 export const HomeActions = ({
   firstSpaceId,
@@ -22,7 +22,7 @@ export const HomeActions = ({
           <span className="font-serif text-[18px] text-ink md:text-[22px]">
             {t('home.continueWriting')}
           </span>
-          <Icon icon="forward" className="shrink-0 self-center text-ink-3" />
+          <Icon icon={ArrowRightIcon} className="shrink-0 self-center text-ink-3" />
         </Link>
       )}
       <Link
@@ -40,7 +40,7 @@ export const HomeActions = ({
         >
           {t('home.startNewSpace')}
         </span>
-        <Icon icon="forward" className="shrink-0 self-center text-ink-3" />
+        <Icon icon={ArrowRightIcon} className="shrink-0 self-center text-ink-3" />
       </Link>
     </div>
   );

@@ -9,28 +9,28 @@ exports[`IntervalSelector > snapshot > should match the snapshot with and withou
     >
       <button
         aria-pressed="false"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         Off
       </button>
       <button
         aria-pressed="false"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         5 min
       </button>
       <button
         aria-pressed="true"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         10 min
       </button>
       <button
         aria-pressed="false"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         30 min
@@ -42,35 +42,35 @@ exports[`IntervalSelector > snapshot > should match the snapshot with and withou
     >
       <button
         aria-pressed="true"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         Default (10 min)
       </button>
       <button
         aria-pressed="false"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         Off
       </button>
       <button
         aria-pressed="false"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         5 min
       </button>
       <button
         aria-pressed="false"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         10 min
       </button>
       <button
         aria-pressed="false"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         30 min

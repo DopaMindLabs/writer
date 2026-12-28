@@ -1,6 +1,6 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
-import { DialogPrimitiveClose } from '@dopamindlabs/writer-ui/dialog-parts';
+import { DialogPrimitiveClose } from '@dopamindlabs/writer-ui/Dialog.primitives';
 import { useUI } from '@/core/state/ui';
 
 export const InspectorItem = () => {

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { NativeSelect } from '@dopamindlabs/writer-ui/Select';
+import { NativeSelect } from '@dopamindlabs/writer-ui';
 import type { Citation } from '@/core/database/schema';
 import { CITATION_TYPES, isCitationType } from './citationTypes';
 

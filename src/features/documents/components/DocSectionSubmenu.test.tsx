@@ -4,11 +4,7 @@ import { renderWithProviders, screen, waitFor } from '@/shared/testing/test-util
 import { sampleDoc, sampleMetadata, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
 import { db } from '@/core/database/db';
 import type { Section } from '@/core/database/schema';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '@dopamindlabs/writer-ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@dopamindlabs/writer-ui';
 import { DocSectionSubmenu } from './DocSectionSubmenu';
 
 const NOTES_SECTION: Section = {

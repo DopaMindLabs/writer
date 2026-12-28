@@ -1,7 +1,4 @@
-import { Button, ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { cn } from '@dopamindlabs/writer-ui/cn';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
-import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
+import { Button, ButtonBase, cn, Eyebrow, TextArea } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { useManualAdd, type ManualAddOptions } from '@/features/citations/hooks/useManualAdd';
 

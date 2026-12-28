@@ -127,6 +127,8 @@ test('a drop while writing is shown without interrupting the writing', async ({
   await expect(notice).toBeVisible();
   // Announced politely and never modal: nothing to dismiss before carrying on.
   await expect(notice).toHaveRole('status');
+  await expect(page.getByTestId('notice-dock')).toHaveCSS('pointer-events', 'none');
+  await expect(notice).toHaveCSS('pointer-events', 'auto');
   await expect(page.getByRole('dialog')).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Open device sync' }).click();

@@ -1,11 +1,8 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase, cn, Eyebrow, IconButton, PinIcon } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
 import { db } from '@/core/database/db';
 import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
 import type { Revision } from '@/core/database/schema';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 import {
   formatRevisionAge,
   formatRevisionSubtitle,
@@ -56,7 +53,7 @@ export const RevisionListItem = ({
         </div>
       </ButtonBase>
       <IconButton
-        icon="pin"
+        icon={PinIcon}
         label={t(revision.pinned ? 'versionModal.unpin' : 'versionModal.pin')}
         onClick={togglePin}
         className={cn('h-5 w-5', revision.pinned ? 'text-ink' : 'text-ink-3')}

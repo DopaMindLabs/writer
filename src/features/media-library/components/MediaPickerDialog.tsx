@@ -6,8 +6,8 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@dopamindlabs/writer-ui/dialog';
-import { TypographyP } from '@dopamindlabs/writer-ui/typography';
+  TypographyP,
+} from '@dopamindlabs/writer-ui';
 import { useMediaItems } from '@/features/media-library/hooks/useMediaItems';
 import { MediaUploadButton } from './MediaUploadButton';
 import { MediaPickerRow } from './MediaPickerRow';
@@ -51,7 +51,7 @@ export const MediaPickerDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent data-testid="media-picker" className="max-w-lg">
+      <DialogContent closeLabel={t('common:close')} data-testid="media-picker" className="max-w-lg">
         <DialogHeader>
           <DialogTitle>{t('mediaPicker.title')}</DialogTitle>
           <DialogDescription>{t('mediaPicker.description')}</DialogDescription>

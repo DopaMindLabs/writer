@@ -4,31 +4,31 @@ exports[`SyncTab > snapshot > should match the snapshot of the connected global 
 <div>
   <section>
     <p
-      class="font-sans text-[12px] text-ink-3 mb-1"
+      class="writer-caption mb-1"
     >
       Universal settings
     </p>
     <h1
-      class="font-serif tracking-tight text-ink text-[32px] font-normal leading-tight mb-2"
+      class="text-ink text-section-title mb-2"
     >
       Local Sync
     </h1>
     <p
-      class="font-serif italic text-ink-3 mb-6 max-w-[540px] text-[14px]"
+      class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
     >
       Push your spaces to a folder you choose. Point it at a Google Drive, Dropbox, or iCloud folder to sync across devices.
     </p>
     <div
-      class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+      class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-field font-medium text-ink"
         >
           Synced folder
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] text-note text-ink-3"
         >
           Each sync writes a Markdown .zip per space here, keeping the last 5 plus a latest.zip. Sync is separate from Backups.
         </div>
@@ -43,13 +43,13 @@ exports[`SyncTab > snapshot > should match the snapshot of the connected global 
             Drafts
           </span>
           <button
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 border border-ink bg-transparent text-ink hover:bg-paper-2 h-7 px-3 text-xs"
+            class="writer-focus-ring writer-button writer-button-outline h-(--writer-control-sm) px-3 text-caption"
             type="button"
           >
             Change…
           </button>
           <button
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 border-b border-ink bg-transparent text-ink hover:text-ink-2 h-auto px-0 pb-[2px] text-xs"
+            class="writer-focus-ring writer-button writer-button-ghost text-caption h-auto px-0 pb-0.5"
             type="button"
           >
             Disconnect
@@ -58,16 +58,16 @@ exports[`SyncTab > snapshot > should match the snapshot of the connected global 
       </div>
     </div>
     <div
-      class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+      class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-field font-medium text-ink"
         >
           Auto-sync
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] text-note text-ink-3"
         >
           How often spaces sync automatically while the app is open and the folder is connected. Each space can override this default.
         </div>
@@ -80,28 +80,28 @@ exports[`SyncTab > snapshot > should match the snapshot of the connected global 
         >
           <button
             aria-pressed="false"
-            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+            class="writer-focus-ring writer-chip"
             type="button"
           >
             Off
           </button>
           <button
             aria-pressed="false"
-            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+            class="writer-focus-ring writer-chip"
             type="button"
           >
             5 min
           </button>
           <button
             aria-pressed="true"
-            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper"
+            class="writer-focus-ring writer-chip"
             type="button"
           >
             10 min
           </button>
           <button
             aria-pressed="false"
-            class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+            class="writer-focus-ring writer-chip"
             type="button"
           >
             30 min
@@ -110,16 +110,16 @@ exports[`SyncTab > snapshot > should match the snapshot of the connected global 
       </div>
     </div>
     <div
-      class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+      class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-field font-medium text-ink"
         >
           Manual sync
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] text-note text-ink-3"
         >
           Push-only for now — this writes your local data to the folder. Pulling changes back lands later.
         </div>
@@ -129,13 +129,13 @@ exports[`SyncTab > snapshot > should match the snapshot of the connected global 
           class="flex flex-col items-end gap-1"
         >
           <button
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 bg-ink text-paper hover:bg-ink-2 h-9 px-4 text-[13px]"
+            class="writer-focus-ring writer-button writer-button-filled h-(--writer-control-md) px-4 text-control"
             type="button"
           >
             Sync all spaces
           </button>
           <p
-            class="font-serif italic text-[12px] text-ink-3"
+            class="text-note text-[12px] text-ink-3"
           >
             Never synced
           </p>
@@ -146,7 +146,7 @@ exports[`SyncTab > snapshot > should match the snapshot of the connected global 
       class="mt-6"
     >
       <h3
-        class="font-sans text-[12px] text-ink-3"
+        class="writer-caption"
       >
         Recent syncs
       </h3>
@@ -154,7 +154,7 @@ exports[`SyncTab > snapshot > should match the snapshot of the connected global 
         class="mx-auto mt-6 max-w-md border border-dashed border-rule bg-paper-2/40 p-6 text-center"
       >
         <p
-          class="font-serif italic text-[14px] text-ink-2"
+          class="text-note-lg text-ink-2"
         >
           No syncs yet.
         </p>

@@ -1,6 +1,5 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase, Eyebrow } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 export interface TemplatesFooterActionsProps {
   submitting: boolean;

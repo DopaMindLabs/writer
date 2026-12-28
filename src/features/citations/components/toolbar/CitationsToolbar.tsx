@@ -1,7 +1,4 @@
-import { Button, ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { cn } from '@dopamindlabs/writer-ui/cn';
-import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
-import { FileInputTrigger } from '@dopamindlabs/writer-ui/FileInputTrigger';
+import { Button, ButtonBase, cn, FileInputTrigger, SearchField } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 
 interface CitationsToolbarProps {
@@ -32,9 +29,9 @@ export const CitationsToolbar = ({
     >
       <div className="w-full md:w-[360px] md:max-w-[40%]">
         <SearchField
+          clearLabel={t('common:clearSearch')}
           value={query}
-          onChange={(e) => { onQueryChange(e.target.value); }}
-          onClear={() => { onQueryChange(''); }}
+          onValueChange={onQueryChange}
           placeholder={t('citations.searchPlaceholder')}
           className="text-[12px]"
           data-testid="citations-search"

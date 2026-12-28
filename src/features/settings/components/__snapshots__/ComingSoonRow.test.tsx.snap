@@ -3,18 +3,18 @@
 exports[`ComingSoonRow > snapshot > should match the snapshot across all variants > with hint 1`] = `
 <div>
   <div
-    class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8 cursor-not-allowed opacity-60"
+    class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8 cursor-not-allowed opacity-60"
     data-testid="coming-soon-row"
   >
     <div>
       <div
-        class="text-[14px] font-medium text-ink"
+        class="text-field font-medium text-ink"
         data-testid="coming-soon-row-label"
       >
         Sync
       </div>
       <div
-        class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+        class="mt-1 max-w-[520px] text-note text-ink-3"
         data-testid="coming-soon-row-hint"
       >
         cloud sync
@@ -25,22 +25,22 @@ exports[`ComingSoonRow > snapshot > should match the snapshot across all variant
         class="flex items-center gap-3"
       >
         <span
-          class="inline-flex items-center gap-2 font-sans opacity-50"
+          class="inline-flex items-center gap-2 opacity-50"
         >
           <span
-            class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center"
+            class="relative inline-flex size-3.5 shrink-0 items-center justify-center"
           >
             <input
               aria-disabled="true"
               aria-label="Sync"
-              class="peer h-[14px] w-[14px] cursor-pointer appearance-none border border-ink-3 bg-paper transition-colors checked:border-ink checked:bg-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed"
+              class="peer writer-checkbox writer-focus-ring"
               data-testid="coming-soon-row-checkbox"
               disabled=""
               type="checkbox"
             />
             <svg
               aria-hidden="true"
-              class="lucide lucide-check pointer-events-none absolute h-[10px] w-[10px] text-paper opacity-0 peer-checked:opacity-100"
+              class="lucide lucide-check size-2.5 writer-checkmark"
               data-testid="coming-soon-row-checkbox-box"
               fill="none"
               height="24"
@@ -56,7 +56,7 @@ exports[`ComingSoonRow > snapshot > should match the snapshot across all variant
         </span>
         <button
           aria-label="What is this?"
-          class="inline-flex items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink h-5 w-5"
+          class="writer-focus-ring writer-icon-button writer-icon-inline"
           data-state="closed"
           data-testid="coming-soon-row-help"
           type="button"
@@ -76,7 +76,7 @@ exports[`ComingSoonRow > snapshot > should match the snapshot across all variant
           />
         </button>
         <span
-          class="inline-block bg-paper-2 px-1.5 py-0.5 font-sans text-[12px] text-ink-3"
+          class="inline-block bg-paper-2 px-1.5 py-0.5 writer-caption"
           data-testid="coming-soon-badge"
         >
           Coming soon
@@ -90,12 +90,12 @@ exports[`ComingSoonRow > snapshot > should match the snapshot across all variant
 exports[`ComingSoonRow > snapshot > should match the snapshot across all variants > without hint 1`] = `
 <div>
   <div
-    class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8 cursor-not-allowed opacity-60"
+    class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8 cursor-not-allowed opacity-60"
     data-testid="coming-soon-row"
   >
     <div>
       <div
-        class="text-[14px] font-medium text-ink"
+        class="text-field font-medium text-ink"
         data-testid="coming-soon-row-label"
       >
         Sync
@@ -106,22 +106,22 @@ exports[`ComingSoonRow > snapshot > should match the snapshot across all variant
         class="flex items-center gap-3"
       >
         <span
-          class="inline-flex items-center gap-2 font-sans opacity-50"
+          class="inline-flex items-center gap-2 opacity-50"
         >
           <span
-            class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center"
+            class="relative inline-flex size-3.5 shrink-0 items-center justify-center"
           >
             <input
               aria-disabled="true"
               aria-label="Sync"
-              class="peer h-[14px] w-[14px] cursor-pointer appearance-none border border-ink-3 bg-paper transition-colors checked:border-ink checked:bg-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed"
+              class="peer writer-checkbox writer-focus-ring"
               data-testid="coming-soon-row-checkbox"
               disabled=""
               type="checkbox"
             />
             <svg
               aria-hidden="true"
-              class="lucide lucide-check pointer-events-none absolute h-[10px] w-[10px] text-paper opacity-0 peer-checked:opacity-100"
+              class="lucide lucide-check size-2.5 writer-checkmark"
               data-testid="coming-soon-row-checkbox-box"
               fill="none"
               height="24"
@@ -137,7 +137,7 @@ exports[`ComingSoonRow > snapshot > should match the snapshot across all variant
         </span>
         <button
           aria-label="What is this?"
-          class="inline-flex items-center justify-center transition-colors text-ink-3 hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink data-[state=open]:bg-paper-2 data-[state=open]:text-ink h-5 w-5"
+          class="writer-focus-ring writer-icon-button writer-icon-inline"
           data-state="closed"
           data-testid="coming-soon-row-help"
           type="button"
@@ -157,7 +157,7 @@ exports[`ComingSoonRow > snapshot > should match the snapshot across all variant
           />
         </button>
         <span
-          class="inline-block bg-paper-2 px-1.5 py-0.5 font-sans text-[12px] text-ink-3"
+          class="inline-block bg-paper-2 px-1.5 py-0.5 writer-caption"
           data-testid="coming-soon-badge"
         >
           Coming soon

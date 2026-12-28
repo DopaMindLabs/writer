@@ -6,8 +6,9 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@dopamindlabs/writer-ui/dropdown-menu';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+  EllipsisIcon,
+  IconButton,
+} from '@dopamindlabs/writer-ui';
 import { routes } from '@/app/routes/routes';
 
 interface PdfReaderOverflowMenuProps {
@@ -39,7 +40,7 @@ export const PdfReaderOverflowMenu = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <IconButton
-          icon="more"
+          icon={EllipsisIcon}
           label={t('pdfReader.overflow')}
           data-testid="pdf-rail-overflow"
           className="h-8 w-8"

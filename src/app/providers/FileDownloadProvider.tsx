@@ -30,6 +30,7 @@ export const FileDownloadProvider = ({ save, children }: PropsWithChildren<FileD
             role="alert"
             kind="error"
             dismissible
+            dismissLabel={t('common:dismiss')}
             onDismiss={() => { setFailed(false); }}
           >
             {t('exportError')}

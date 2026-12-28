@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from '@dopamindlabs/writer-ui/Link';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ArrowLeftIcon, Icon } from '@dopamindlabs/writer-ui';
 import { routes } from '@/app/routes/routes';
 
 interface ReaderBackLinkProps {
@@ -35,7 +35,7 @@ export const ReaderBackLink = ({ spaceId, onBack }: ReaderBackLinkProps) => {
       }
       className="inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
     >
-      <Icon icon="back" size="xs" />
+      <Icon icon={ArrowLeftIcon} size="xs" />
     </Link>
   );
 };

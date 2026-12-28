@@ -1,10 +1,8 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ArrowLeftIcon, cn, Eyebrow, Icon } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/app/routes/routes';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 
 /** The New-space screen header: a back link home and the screen label. */
 export const TemplatesHeader = () => {
@@ -19,7 +17,7 @@ export const TemplatesHeader = () => {
           'inline-flex items-center gap-1.5 hover:text-ink',
         )}
       >
-        <Icon icon="back" size="xs" />
+        <Icon icon={ArrowLeftIcon} size="xs" />
         {t('templates.back')}
       </Link>
       <Eyebrow>{t('templates.newSpace')}</Eyebrow>

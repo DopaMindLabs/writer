@@ -1,12 +1,27 @@
 import { globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { describe, expect, it } from 'vitest';
+import { createElement } from 'react';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import { Button as DirectButton } from '@dopamindlabs/writer-ui/Button';
-import { Button, QrScanInput, SearchableMenuList } from '@dopamindlabs/writer-ui';
+import { Button, IconButton, RestoreIcon, QrScanInput, SearchableMenuList } from '@dopamindlabs/writer-ui';
 import { QrScanInput as Scanner } from '@dopamindlabs/writer-ui/QrScanInput';
 import { SearchableMenuList as Menu } from '@dopamindlabs/writer-ui/SearchableMenuList';
 
 describe('Writer UI package', () => {
+  it('lets a keyboard user activate the labelled restore action', async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(createElement(IconButton, { icon: RestoreIcon, label: 'Restore revision', onClick }));
+    const restore = screen.getByRole('button', { name: 'Restore revision' });
+    expect(restore.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    await user.tab();
+    expect(restore).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
   it('keeps icon artwork out of Writer snapshots', () => {
     const files = globSync('src/**/*.snap');
     expect(files.length).toBeGreaterThan(0);

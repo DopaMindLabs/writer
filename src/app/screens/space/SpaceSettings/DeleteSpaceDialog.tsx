@@ -1,16 +1,17 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { useTranslation } from 'react-i18next';
-import { useDeleteSpace } from '@/features/spaces';
-import type { Space } from '@/core/database/schema';
-import { DeleteConfirmField } from '@dopamindlabs/writer-ui/DeleteConfirmField';
 import {
+  Button,
+  DeleteConfirmField,
+  DeleteIcon,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@dopamindlabs/writer-ui/dialog';
-import { Button } from '@dopamindlabs/writer-ui/Button';
+  Icon,
+} from '@dopamindlabs/writer-ui';
+import { useTranslation } from 'react-i18next';
+import { useDeleteSpace } from '@/features/spaces';
+import type { Space } from '@/core/database/schema';
 
 interface DeleteSpaceDialogProps {
   space: Space;
@@ -29,7 +30,7 @@ export const DeleteSpaceDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent>
+      <DialogContent closeLabel={t('common:close')}>
         <DialogHeader>
           <DialogTitle className="font-serif">
             {t('settings.space.danger.dialogTitle', { name: space.name })}
@@ -62,7 +63,7 @@ export const DeleteSpaceDialog = ({
             onClick={() => void handleConfirm()}
             disabled={!canDelete}
           >
-            <Icon icon="delete" />
+            <Icon icon={DeleteIcon} />
             {t('settings.space.danger.confirm')}
           </Button>
         </div>

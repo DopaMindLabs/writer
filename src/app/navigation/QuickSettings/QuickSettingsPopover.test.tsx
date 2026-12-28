@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import { useUI, type Theme, type ReadingWidth } from '@/core/state/ui';
-import { Popover, PopoverContent, PopoverTrigger } from '@dopamindlabs/writer-ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@dopamindlabs/writer-ui';
 import { QuickSettingsPopover } from './QuickSettingsPopover';
 
 const replayMock = vi.fn();

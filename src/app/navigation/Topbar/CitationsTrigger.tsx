@@ -1,11 +1,16 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import {
+  ButtonBase,
+  cn,
+  Icon,
+  QuoteIcon,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { useUI } from '@/core/state/ui';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/app/routes/routes';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface CitationsTriggerProps {
   spaceId: string;
@@ -22,7 +27,7 @@ export const CitationsTrigger = ({
   const openCitationsDrawer = useUI((s) => s.openCitationsDrawer);
 
   const citeContent = focus ? (
-    <Icon icon="cite" />
+    <Icon icon={QuoteIcon} />
   ) : (
     <span>{t('topbar.citations')}</span>
   );

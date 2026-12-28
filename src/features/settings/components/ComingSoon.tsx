@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui/tooltip';
+import { cn, Tooltip, TooltipContent, TooltipTrigger } from '@dopamindlabs/writer-ui';
 import { ComingSoonBadge } from './ComingSoonBadge';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 import { ComingSoonOverlay } from './ComingSoon/ComingSoonOverlay';
 
 export interface ComingSoonProps {

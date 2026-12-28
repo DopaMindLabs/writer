@@ -1,3 +1,15 @@
+import {
+  BrainIcon,
+  Columns2Icon,
+  DatabaseIcon,
+  HighlighterIcon,
+  ListIcon,
+  PencilIcon,
+  QuoteIcon,
+  SettingsIcon,
+  SmartphoneIcon,
+  SparklesIcon,
+} from '@dopamindlabs/writer-ui';
 import type { TourId } from '@/features/onboarding';
 
 export const FEATURE_AREAS = [
@@ -32,16 +44,16 @@ export interface HelpArticle {
 }
 
 export const HELP_CATEGORIES = [
-  { id: 'getting-started' },
-  { id: 'writing' },
-  { id: 'organizing' },
-  { id: 'views' },
-  { id: 'research' },
-  { id: 'brainspace' },
-  { id: 'annotations' },
-  { id: 'customization' },
-  { id: 'data' },
-  { id: 'mobile' },
+  { id: 'getting-started', icon: SparklesIcon },
+  { id: 'writing', icon: PencilIcon },
+  { id: 'organizing', icon: ListIcon },
+  { id: 'views', icon: Columns2Icon },
+  { id: 'research', icon: QuoteIcon },
+  { id: 'brainspace', icon: BrainIcon },
+  { id: 'annotations', icon: HighlighterIcon },
+  { id: 'customization', icon: SettingsIcon },
+  { id: 'data', icon: DatabaseIcon },
+  { id: 'mobile', icon: SmartphoneIcon },
 ] as const;
 
 export const HELP_ARTICLES: readonly HelpArticle[] = [

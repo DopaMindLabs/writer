@@ -15,7 +15,7 @@ export const JournalRetentionSelector = ({
   ariaLabel,
 }: JournalRetentionSelectorProps) => {
   const { t } = useTranslation('screens');
-  const options: ChipGroupOption[] = RETENTION_OPTIONS.map((days) => ({
+  const options: ChipGroupOption<number>[] = RETENTION_OPTIONS.map((days) => ({
     label:
       days === 365
         ? t('settings.pairing.retention.oneYear')

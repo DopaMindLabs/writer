@@ -1,10 +1,9 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ArrowLeftIcon, cn, Icon } from '@dopamindlabs/writer-ui';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { PRIMARY_NAV, routes } from '@/app/routes/routes';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface PageNavProps {
   showBack?: boolean;
@@ -32,7 +31,7 @@ export const PageNav = ({ showBack = true, backTo, actions }: PageNavProps) => {
               'inline-flex items-center gap-1.5 hover:text-ink',
             )}
           >
-            <Icon icon="back" size="xs" />
+            <Icon icon={ArrowLeftIcon} size="xs" />
             {t('back')}
           </Link>
         ) : null}

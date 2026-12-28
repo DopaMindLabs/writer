@@ -28,14 +28,14 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         Write
       </span>
     </a>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="writer-focus-ring flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-read"
       type="button"
     >
@@ -53,14 +53,14 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         Read
       </span>
     </button>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="writer-focus-ring flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-brain"
       type="button"
     >
@@ -78,14 +78,14 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         Brain
       </span>
     </button>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="writer-focus-ring flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-cite"
       type="button"
     >
@@ -103,14 +103,14 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         Cite
       </span>
     </button>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="writer-focus-ring flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-more"
       type="button"
     >
@@ -128,7 +128,7 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         More
       </span>
@@ -165,14 +165,14 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         Write
       </span>
     </a>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="writer-focus-ring flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-read"
       type="button"
     >
@@ -190,7 +190,7 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         Read
       </span>
@@ -215,14 +215,14 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         Brain
       </span>
     </a>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="writer-focus-ring flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-cite"
       type="button"
     >
@@ -240,14 +240,14 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         Cite
       </span>
     </button>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="writer-focus-ring flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-more"
       type="button"
     >
@@ -265,7 +265,7 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         More
       </span>
@@ -302,7 +302,7 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         Write
       </span>
@@ -327,7 +327,7 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         Read
       </span>
@@ -352,14 +352,14 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         Brain
       </span>
     </a>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="writer-focus-ring flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-cite"
       type="button"
     >
@@ -377,14 +377,14 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         Cite
       </span>
     </button>
     <button
       aria-pressed="false"
-      class="flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
+      class="writer-focus-ring flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink text-ink-3 hover:text-ink"
       data-testid="mobile-tabs-more"
       type="button"
     >
@@ -402,7 +402,7 @@ exports[`MobileTabs > snapshot > should match the snapshot across all variants >
         xmlns="http://www.w3.org/2000/svg"
       />
       <span
-        class="font-sans text-[12px] leading-none"
+        class="text-caption leading-none"
       >
         More
       </span>

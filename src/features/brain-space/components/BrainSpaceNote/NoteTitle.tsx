@@ -1,7 +1,6 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase, TextField } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import type { Note } from '@/core/database/schema';
-import { TextField } from '@dopamindlabs/writer-ui/TextField';
 
 interface NoteTitleProps {
   note: Note;

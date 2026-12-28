@@ -4,16 +4,16 @@ exports[`SyncFolderRow > snapshot > should match the snapshot across connect, co
 <div>
   <div>
     <div
-      class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+      class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-field font-medium text-ink"
         >
           Synced folder
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] text-note text-ink-3"
         >
           Choose a folder to sync to.
         </div>
@@ -28,7 +28,7 @@ exports[`SyncFolderRow > snapshot > should match the snapshot across connect, co
             No folder connected
           </span>
           <button
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 border border-ink bg-transparent text-ink hover:bg-paper-2 h-7 px-3 text-xs"
+            class="writer-focus-ring writer-button writer-button-outline h-(--writer-control-sm) px-3 text-caption"
             type="button"
           >
             Choose folder…
@@ -37,16 +37,16 @@ exports[`SyncFolderRow > snapshot > should match the snapshot across connect, co
       </div>
     </div>
     <div
-      class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+      class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-field font-medium text-ink"
         >
           Synced folder
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] text-note text-ink-3"
         >
           Connected.
         </div>
@@ -64,16 +64,16 @@ exports[`SyncFolderRow > snapshot > should match the snapshot across connect, co
       </div>
     </div>
     <div
-      class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+      class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
     >
       <div>
         <div
-          class="text-[14px] font-medium text-ink"
+          class="text-field font-medium text-ink"
         >
           Synced folder
         </div>
         <div
-          class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+          class="mt-1 max-w-[520px] text-note text-ink-3"
         >
           Connected.
         </div>
@@ -88,13 +88,13 @@ exports[`SyncFolderRow > snapshot > should match the snapshot across connect, co
             Drafts
           </span>
           <button
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 border border-ink bg-transparent text-ink hover:bg-paper-2 h-7 px-3 text-xs"
+            class="writer-focus-ring writer-button writer-button-outline h-(--writer-control-sm) px-3 text-caption"
             type="button"
           >
             Change…
           </button>
           <button
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 border-b border-ink bg-transparent text-ink hover:text-ink-2 h-auto px-0 pb-[2px] text-xs"
+            class="writer-focus-ring writer-button writer-button-ghost text-caption h-auto px-0 pb-0.5"
             type="button"
           >
             Disconnect

@@ -27,9 +27,9 @@ describe('CloudSignInAckDialog', () => {
   it('carries the terms in a red warning banner', async () => {
     renderDialog();
     const banner = await screen.findByTestId('cloud-signin-ack-warning');
-    expect(banner).toHaveClass('border-danger-base');
-    expect(screen.getByText(/no server of its own/i)).toHaveClass('text-danger');
-    expect(screen.getByText(/valid for 3 days/i)).toHaveClass('text-danger');
+    expect(banner).toHaveClass('writer-banner', 'writer-status-error');
+    expect(banner).toContainElement(screen.getByText(/no server of its own/i));
+    expect(banner).toContainElement(screen.getByText(/valid for 3 days/i));
   });
 
   it('enables continue once the acknowledgement is ticked and confirms', async () => {

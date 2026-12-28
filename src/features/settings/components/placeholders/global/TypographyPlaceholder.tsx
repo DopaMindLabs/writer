@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
+import { PlaceholderChips, PlaceholderSlider, SettingRow } from '@dopamindlabs/writer-ui';
 import { TabHeader } from '@/features/settings/components/TabHeader';
-import { PlaceholderChips, PlaceholderSlider } from '@dopamindlabs/writer-ui/PlaceholderPrimitives';
 
 export const TypographyPlaceholder = () => {
   const { t } = useTranslation('screens');
@@ -27,7 +26,12 @@ export const TypographyPlaceholder = () => {
         label={t('settings.typography.proseSizeLabel')}
         hint={t('settings.typography.proseSizeHint')}
       >
-        <PlaceholderSlider pct={60} v="17 px" />
+        <PlaceholderSlider
+          percentage={60}
+          startLabel={t('settings.typography.sizeSmall')}
+          endLabel={t('settings.typography.sizeLarge')}
+          valueLabel="17 px"
+        />
       </SettingRow>
       <SettingRow label={t('settings.typography.lineHeightLabel')}>
         <PlaceholderChips options={['1.4', '1.55', '1.65', '1.8']} active={2} />

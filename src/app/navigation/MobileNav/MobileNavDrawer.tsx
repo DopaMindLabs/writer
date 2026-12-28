@@ -7,7 +7,7 @@ import {
   DialogPrimitivePortal,
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
-} from '@dopamindlabs/writer-ui/dialog-parts';
+} from '@dopamindlabs/writer-ui/Dialog.primitives';
 import { useUI } from '@/core/state/ui';
 import { routes } from '@/app/routes/routes';
 import { SpaceRail } from '@/app/navigation/SpaceRail';

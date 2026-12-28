@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@dopamindlabs/writer-ui/dialog';
-import { Button } from '@dopamindlabs/writer-ui/Button';
+} from '@dopamindlabs/writer-ui';
 
 interface RestoreBackupDialogProps {
   open: boolean;
@@ -24,7 +24,7 @@ export const RestoreBackupDialog = ({
   const { t } = useTranslation('screens');
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent closeLabel={t('common:close')}>
         <DialogHeader>
           <DialogTitle className="font-serif">
             {t('settings.space.backups.restoreDialogTitle')}

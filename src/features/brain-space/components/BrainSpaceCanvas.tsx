@@ -96,7 +96,7 @@ export const BrainSpaceCanvas = ({ spaceId }: BrainSpaceCanvasProps) => {
 
       {pendingFrom && <CanvasPendingHint />}
       {pdfDrop.failed && (
-        <InlineBanner className="relative z-10" role="alert" kind="error" dismissible onDismiss={pdfDrop.dismiss}>
+        <InlineBanner className="relative z-10" role="alert" kind="error" dismissible dismissLabel={t('common:dismiss')} onDismiss={pdfDrop.dismiss}>
           {t('brainSpace.canvas.pdfFailed')}
         </InlineBanner>
       )}

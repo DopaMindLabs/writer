@@ -4,13 +4,13 @@ exports[`ComingSoonBadge > snapshot > should match the snapshot for default and 
 <div>
   <div>
     <span
-      class="inline-block bg-paper-2 px-1.5 py-0.5 font-sans text-[12px] text-ink-3"
+      class="inline-block bg-paper-2 px-1.5 py-0.5 writer-caption"
       data-testid="coming-soon-badge"
     >
       Coming soon
     </span>
     <span
-      class="inline-block bg-paper-2 font-sans text-[12px] text-ink-3 px-2 py-1"
+      class="inline-block bg-paper-2 writer-caption px-2 py-1"
       data-testid="coming-soon-badge"
     >
       Coming soon

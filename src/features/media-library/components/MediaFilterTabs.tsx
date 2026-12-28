@@ -1,12 +1,12 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { useTranslation } from 'react-i18next';
 import {
+  ButtonBase,
+  cn,
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from '@dopamindlabs/writer-ui/tooltip';
-import { cn } from '@dopamindlabs/writer-ui/cn';
+} from '@dopamindlabs/writer-ui';
+import { useTranslation } from 'react-i18next';
 import type { MediaFilter } from '@/features/media-library/utils/libraryView';
 
 interface MediaFilterTabsProps {

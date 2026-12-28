@@ -2,7 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useUI } from '@/core/state/ui';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton, MenuIcon } from '@dopamindlabs/writer-ui';
 import type { Mode } from './ModeToggle';
 import { MobileNavDrawer } from './MobileNav';
 import { DocBreadcrumb } from './Topbar/DocBreadcrumb';
@@ -49,7 +49,7 @@ export const Topbar = (props: TopbarProps) => {
     >
       <IconButton
         data-testid="topbar-open-nav"
-        icon="menu"
+        icon={MenuIcon}
         iconSize="md"
         label={t('topbar.openNav')}
         onClick={() => { setMobileNavOpen(true); }}

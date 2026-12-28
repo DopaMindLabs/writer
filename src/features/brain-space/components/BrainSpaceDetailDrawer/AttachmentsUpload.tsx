@@ -1,8 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { IMAGE_ACCEPT_ATTR, MAX_NOTE_IMAGES } from '@/features/brain-space/data/note-attachments';
-import { Button } from '@dopamindlabs/writer-ui/Button';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { FileInputTrigger } from '@dopamindlabs/writer-ui/FileInputTrigger';
+import { Button, FileInputTrigger, Icon, ImagePlusIcon } from '@dopamindlabs/writer-ui';
 
 interface AttachmentsUploadProps {
   atLimit: boolean;
@@ -29,7 +27,7 @@ export const AttachmentsUpload = ({ atLimit, onPick }: AttachmentsUploadProps) =
             data-testid="brain-detail-drawer-attachments-upload"
             className="gap-1.5 px-3 py-1.5 font-sans text-[12px]"
           >
-            <Icon icon="addImage" size="xs" />
+            <Icon icon={ImagePlusIcon} size="xs" />
             {t('brainSpace.drawer.addPicture')}
           </Button>
         )}

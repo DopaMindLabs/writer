@@ -1,8 +1,7 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase, cn } from '@dopamindlabs/writer-ui';
 import { useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@dopamindlabs/writer-ui/cn';
 import { PRESENCE_HUES, type PresenceHue } from '@/core/profile/profile';
 import { nextHueIndexForKey } from './presenceHueKeyboard';
 

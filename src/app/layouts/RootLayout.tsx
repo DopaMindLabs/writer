@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router-dom';
 import { SkipLink } from '@dopamindlabs/writer-ui/SkipLink';
 import { HelpPalette } from '@/features/help';
@@ -18,11 +19,12 @@ import { useGlobalShortcuts } from '@/app/shortcuts/useGlobalShortcuts';
  * renders nothing at all.
  */
 export const RootLayout = () => {
+  const { t } = useTranslation('common');
   useGlobalShortcuts();
   const peerCatchUp = usePeerCatchUp();
   return (
     <>
-      <SkipLink />
+      <SkipLink>{t('skipToContent')}</SkipLink>
       <PwaUpdateBanner />
       <Outlet />
       {peerCatchUp && <PeerLinkNotice />}

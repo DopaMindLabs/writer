@@ -1,9 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from '@dopamindlabs/writer-ui/Button';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { FileInputTrigger } from '@dopamindlabs/writer-ui/FileInputTrigger';
-import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';
-import { TypographyP } from '@dopamindlabs/writer-ui/typography';
+import {
+  Button,
+  FileInputTrigger,
+  FileTextIcon,
+  Icon,
+  InlineBanner,
+  TypographyP,
+} from '@dopamindlabs/writer-ui';
 import { PDF_ACCEPT_ATTR } from '@/features/media-library/data/media';
 import { useMediaUpload, type MediaUpload } from '@/features/media-library/hooks/useMediaUpload';
 import type { MediaItem } from '@/core/database/schema';
@@ -32,6 +35,7 @@ export const MediaUploadButton = ({
         <InlineBanner
           kind="warning"
           dismissible
+          dismissLabel={t('common:dismiss')}
           onDismiss={dismissRejected}
           className="w-full"
           data-testid="media-upload-reject-banner"
@@ -54,7 +58,7 @@ export const MediaUploadButton = ({
             onClick={open}
             data-testid="media-upload-button"
           >
-            <Icon icon="uploadDocument" size="xs" />
+            <Icon icon={FileTextIcon} size="xs" />
             {t('mediaLibrary.upload.action')}
           </Button>
         )}

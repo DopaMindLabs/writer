@@ -1,13 +1,14 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { useTranslation } from 'react-i18next';
-import { BlockQuote } from '@dopamindlabs/writer-ui/block-quote';
-import { Link } from '@dopamindlabs/writer-ui/Link';
 import {
+  BlockQuote,
+  FaceSlightlySmilingIcon,
+  Icon,
   TypographyH1,
   TypographyLabel,
   TypographyLead,
   TypographyP,
-} from '@dopamindlabs/writer-ui/typography';
+} from '@dopamindlabs/writer-ui';
+import { useTranslation } from 'react-i18next';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 import { PageNav } from '@/app/navigation/PageNav';
 import { EXTERNAL_LINKS } from '@/app/routes/routes';
 import { AboutStatusSection } from './About/AboutStatusSection';
@@ -28,7 +29,7 @@ export const AboutScreen = () => {
           <TypographyP>{t('about.paragraph1')}</TypographyP>
           <TypographyP>
             {t('about.paragraph2Before')}
-            <Icon icon="about" size="md" className="inline-block" />
+            <Icon icon={FaceSlightlySmilingIcon} size="md" className="inline-block" />
             {t('about.paragraph2After')}
           </TypographyP>
           <TypographyP>{t('about.paragraph3')}</TypographyP>

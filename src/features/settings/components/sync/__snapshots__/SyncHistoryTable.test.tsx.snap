@@ -7,7 +7,7 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
       class="mt-6"
     >
       <h3
-        class="font-sans text-[12px] text-ink-3"
+        class="writer-caption"
       >
         Recent syncs
       </h3>
@@ -15,7 +15,7 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
         class="mx-auto mt-6 max-w-md border border-dashed border-rule bg-paper-2/40 p-6 text-center"
       >
         <p
-          class="font-serif italic text-[14px] text-ink-2"
+          class="text-note-lg text-ink-2"
         >
           No syncs yet.
         </p>
@@ -25,7 +25,7 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
       class="mt-6"
     >
       <h3
-        class="font-sans text-[12px] text-ink-3"
+        class="writer-caption"
       >
         Recent syncs
       </h3>
@@ -35,7 +35,7 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
       >
         <thead>
           <tr
-            class="font-sans text-[12px] leading-none text-ink-3 border-b border-rule"
+            class="text-caption leading-none text-ink-3 border-b border-rule"
           >
             <th
               class="py-2 text-left font-normal"
@@ -80,7 +80,7 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
               Novel
             </td>
             <td
-              class="font-sans text-[12px] leading-none text-ink-2 py-2.5"
+              class="text-caption leading-none text-ink-2 py-2.5"
             >
               Manual
             </td>
@@ -93,11 +93,11 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
               class="py-2.5 text-right"
             >
               <span
-                class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-success-base/26 bg-success-bg text-success px-1.5 py-1"
+                class="writer-badge writer-status-success px-1.5 py-1"
               >
                 <svg
                   aria-hidden="true"
-                  class="lucide lucide-check h-3 w-3 text-success-base"
+                  class="lucide lucide-check h-3 w-3 text-success-bg-icon"
                   fill="none"
                   height="24"
                   stroke="currentColor"
@@ -129,7 +129,7 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
               Essays
             </td>
             <td
-              class="font-sans text-[12px] leading-none text-ink-2 py-2.5"
+              class="text-caption leading-none text-ink-2 py-2.5"
             >
               Auto
             </td>
@@ -142,11 +142,11 @@ exports[`SyncHistoryTable > snapshot > should match the snapshot for empty and p
               class="py-2.5 text-right"
             >
               <span
-                class="inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none border-danger-base/26 bg-danger-bg text-danger px-1.5 py-1"
+                class="writer-badge writer-status-error px-1.5 py-1"
               >
                 <svg
                   aria-hidden="true"
-                  class="lucide lucide-x h-3 w-3 text-danger-base"
+                  class="lucide lucide-x h-3 w-3 text-danger-bg-icon"
                   fill="none"
                   height="24"
                   stroke="currentColor"

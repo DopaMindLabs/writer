@@ -1,4 +1,4 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { CloseIcon, Icon } from '@dopamindlabs/writer-ui';
 import { db } from '@/core/database/db';
 import type { Connection, Note } from '@/core/database/schema';
 
@@ -48,7 +48,7 @@ export const BrainSpaceConnection = ({
         pointerEvents="none"
       >
         <circle cx={mx} cy={my} r={8} fill="var(--paper)" stroke="var(--ink)" />
-        <Icon icon="remove" x={mx - 5} y={my - 5} size={10} color="var(--ink)" />
+        <Icon icon={CloseIcon} x={mx - 5} y={my - 5} size={10} color="var(--ink)" />
       </g>
     </g>
   );

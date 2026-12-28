@@ -4,9 +4,7 @@ import { db } from '@/core/database/db';
 import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
 import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
 import { NoteState, type Note } from '@/core/database/schema';
-import { TextField } from '@dopamindlabs/writer-ui/TextField';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
+import { CloseIcon, Eyebrow, IconButton, TextField } from '@dopamindlabs/writer-ui';
 
 export const DrawerHeader = ({
   note,
@@ -54,7 +52,7 @@ export const DrawerHeader = ({
       </div>
       <IconButton
         data-testid="brain-detail-drawer-close"
-        icon="close"
+        icon={CloseIcon}
         label={t('brainSpace.drawer.closeAriaLabel')}
         buttonSize="sm"
         iconSize="sm"

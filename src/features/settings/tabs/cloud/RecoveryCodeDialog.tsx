@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Button,
+  Checkbox,
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-} from '@dopamindlabs/writer-ui/dialog';
-import { Button } from '@dopamindlabs/writer-ui/Button';
-import { Checkbox } from '@dopamindlabs/writer-ui/Checkbox';
+} from '@dopamindlabs/writer-ui';
 
 export interface RecoveryCodeDialogProps {
   code: string;
@@ -31,7 +31,7 @@ export const RecoveryCodeDialog = ({ code, open, onDone }: RecoveryCodeDialogPro
         if (!next && confirmed) onDone();
       }}
     >
-      <DialogContent data-testid="recovery-code-dialog" className="max-w-md">
+      <DialogContent closeLabel={t('common:close')} data-testid="recovery-code-dialog" className="max-w-md">
         <DialogHeader>
           <DialogTitle>{k('title')}</DialogTitle>
           <DialogDescription>{k('description')}</DialogDescription>
