@@ -11,6 +11,8 @@ const config: StorybookConfig = {
   },
   viteFinal: (viteConfig) =>
     mergeConfig(viteConfig, {
+      // Writer PDF stays unbundled for its worker URL, but react-pdf imports CommonJS modules.
+      optimizeDeps: { include: ['@dopamindlabs/writer-pdf > react-pdf'] },
       resolve: {
         alias: { '@': fileURLToPath(new URL('../src', import.meta.url)) },
       },
