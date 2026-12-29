@@ -102,14 +102,14 @@ separate troubleshooting, and list only verified UI labels and behaviour.
 
 ## Hard stops
 
-- Never plan to add legacy support without explicit user approval.
+- Follow the [legacy support policy](../../../AGENTS.md#legacy-support) when planning changes to formats or behaviour.
 - Never plan a workaround, hack or symptom-masking fallback in place of a root-cause fix. If
   the root cause is not yet known, plan the diagnostic work needed to establish it first.
 - Never plan to weaken a lint rule, coverage floor, or type safety boundary.
 - If a schema change is needed, include the schema-change checklist from
   `change-writer-persistence` in the plan.
-- Never plan a new Dexie `version(n)`, an `upgrade()` callback, or a migration: Writer has
-  no users and keeps no backward compatibility.
+- Follow the [database schema rules](../../../AGENTS.md#database-schema-versions-read-before-touching-stores)
+  for changes to Dexie tables and indexes.
 
 ## Track this work as a todo list
 

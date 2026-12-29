@@ -62,11 +62,15 @@ this standard rather than redefine it.
   stop and report the blocker.
 - Follow the separate compliance-refactor step in the task order below when a touched file must
   first be brought up to standard.
-- **Legacy support requires explicit permission.** Do not add new code paths, fallbacks,
-  fixtures, or migrations whose purpose is to support legacy formats or behaviour (e.g.
-  pre-Lexical plain-text bodies) without asking the user first and getting an explicit yes.
-  Existing legacy handling stays as-is until its removal is explicitly agreed — don't extend
-  it, and don't silently remove it either.
+
+## Legacy support
+
+Until Writer's first production release, support only the current formats and behaviour.
+Do not add, preserve or request the restoration of fallbacks, migrations or fixtures that
+exist solely for earlier pre-release versions. Removing that code is intentional.
+
+Keep validation and error handling for current data. In review, identify a failure that
+can occur with the current version before reporting a compatibility regression.
 
 ## Security (read before changing a trust boundary)
 
@@ -186,9 +190,8 @@ same applies to the other device-local databases (`lipsum-cloud-keystore`,
 `lipsum-device-vault`). This is enforced: `src/core/database/db.test.ts` and `src/core/database/buildDb.test.ts`
 assert `verno === 1`.
 
-Writer has no users. There is no installed data to preserve and no backward compatibility
-to keep — if a local database goes stale, wipe and reseed it (`?reseed=1`) rather than
-writing a migration.
+Under the [pre-release policy](#legacy-support), use `?reseed=1` to recreate a stale
+development database. This erases its local data.
 
 Every table in `STORES` must also be classified in
 `src/core/sync/metadata/writerTablePolicy.ts` — an unclassified table fails
