@@ -192,7 +192,7 @@ LYJS=r'''state = @INIT@;
     v.sav = () => set({ save: 1, menu: 0, sn: one ? L.n : 'Pyramidal cell' }); v.unsav = () => set({ save: 0 }); v.savd = s.save ? 'flex' : 'none';
     v.keep = s.kp ? 'sw on' : 'sw'; v.keepa = s.kp ? 'true' : 'false'; v.keepf = () => set({ kp: s.kp ? 0 : 1 }); v.fav = s.fv ? 'sw on' : 'sw'; v.fava = s.fv ? 'true' : 'false'; v.favf = () => set({ fv: s.fv ? 0 : 1 });
     v.undo = () => this.step('un', 're'); v.redo = () => this.step('re', 'un'); v.undoo = s.un.length ? '1' : '.35'; v.redoo = s.re.length ? '1' : '.35';
-    v.sayd = s.say ? 'flex' : 'none'; v.sayt = s.say;
+    v.sayd = s.say ? 'flex' : 'none'; v.sayt = s.say; v.hush = () => set({ say: '' });
     return v;
   }'''
 def ly_thumb(a):
@@ -268,14 +268,14 @@ def ly_js(mode,**st):
     assert r.returncode==0,r.stderr
     return dict(script=j,live=json.loads(r.stdout),css=SWO+LYCSS)
 def ly_bar(b):return ly_fn(ly_fn(b,'Undo','undo','undoo'),'Redo','redo','redoo')
-def ly_say(lg=False):
-    s=say(H_('sayt'),'Undo',lg,False);return s.replace('class="r" style="',f'class="r" style="display:{H_("sayd")};').replace('<button class="lnk',f'<button onClick="{H_("undo")}" class="lnk')
+def ly_say(at,**k):
+    return notice(H_('sayt'),act='Undo',at=at,on=H_('undo'),shut=H_('hush'),show=H_('sayd'),**k)
 def ly_wrap(b,h='100%'):return f'<div onKeyDown="{H_("esc")}" style="height:{h}">{b}</div>'
 def ly_desk(path,title,**st):
     pn=f'<aside aria-label="Layers" style="width:288px;flex-shrink:0;border-left:1px solid var(--rule);background:var(--paper);box-sizing:border-box;height:836px">{ly_panel("d","Elements","Main.dc.html","ExportLayers")}</aside>'
     sh=f'<div style="position:absolute;left:96px;top:40px;width:960px;height:646px;outline:1px solid var(--rule)">{ly_art(960)}</div><div onClick="{H_("shut")}" style="position:absolute;inset:0"></div>'
     mn=f'<div role="menu" aria-label="Layer options" class="pop lm t" style="display:{H_("menu")};position:absolute;right:292px;top:{H_("mt")}px;width:212px;padding:6px 0;z-index:6">{ly_menu("d","","ExportLayers")}</div>'
-    board(path,title,1440,880,ly_wrap(top(active='Layers',say=ly_say())+dockmain(pn,sh).replace(toolbar('Brush'),ly_bar(toolbar('Brush')))+mn),inter=True,**ly_js('d',**st))
+    board(path,title,1440,880,ly_wrap(top(active='Layers',say=ly_say('right:304px;top:60px'))+dockmain(pn,sh).replace(toolbar('Brush'),ly_bar(toolbar('Brush')))+mn),inter=True,**ly_js('d',**st))
 THREE=['in','ti','wa']
 ly_desk('Layers','G · Layers',menu=1)
 ly_desk('LayersDrag','G2 · Layers, dragging one into a group',sel=['la'],drag=dict(id='la',y=116,t='in',side=1))
@@ -285,11 +285,11 @@ ly_desk('SaveElement','Y1 · Save layers as an element',sel=THREE,save=1)
 _tp=f'<aside aria-label="Layers" class="lg" style="width:328px;flex-shrink:0;border-left:1px solid var(--rule);background:var(--paper);box-sizing:border-box;height:782px">{ly_panel("t","Elements","Main.dc.html","ExportLayers")}</aside>'
 _tm=f'<div role="menu" aria-label="Layer options" class="pop lm t" style="display:{H_("menu")};position:absolute;right:332px;top:{H_("mt")}px;width:248px;padding:6px 0;z-index:6">{ly_menu("t","","ExportLayers")}</div>'
 _ts=f'<div style="position:absolute;left:90px;top:138px;width:752px;height:506px;outline:1px solid var(--rule)">{ly_art(752)}</div><div onClick="{H_("shut")}" style="position:absolute;inset:0"></div>'
-def ly_tab(path,title,**st):tboard(path,title,ly_wrap(tt(on='Layers',say=ly_say(True))+f'<div class="lg" style="display:flex;height:782px"><main style="position:relative;flex:1;background:var(--desk);overflow:hidden">{_ts}{ly_bar(tleft())}</main>{_tp}</div>'+_tm),**ly_js('t',**st))
+def ly_tab(path,title,**st):tboard(path,title,ly_wrap(tt(on='Layers',say=ly_say('right:344px;top:68px',touch=True))+f'<div class="lg" style="display:flex;height:782px"><main style="position:relative;flex:1;background:var(--desk);overflow:hidden">{_ts}{ly_bar(tleft())}</main>{_tp}</div>'+_tm),**ly_js('t',**st))
 ly_tab('TabletLayers','R3 · Tablet, layers',menu=1)
 # phone: above the tools and without dimming, so the drawing stays in view
 _pd=f'<main style="position:relative;height:720px;background:var(--desk);overflow:hidden"><div style="position:absolute;left:15px;top:14px;width:360px;height:242px;outline:1px solid var(--rule)">{ly_art(360)}</div></main>'
-_ps=f'<div class="r" style="display:{H_("sayd")};position:absolute;left:0;right:0;top:52px;height:44px;justify-content:center;background:var(--paper);border-bottom:1px solid var(--rule);z-index:3">{ly_say(True).replace("position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)","")}</div>'
+_ps=ly_say('left:12px;right:12px;bottom:531px',phone=True)
 def ly_phone(path,title,**st):
     p=f'<section role="dialog" aria-label="Layers" class="lg" style="position:absolute;left:0;right:0;bottom:71px;height:448px;background:var(--paper);border-top:1px solid var(--rule)">{ly_panel("p","PhoneElements","PhoneDraw.dc.html","ExportLayers")}</section>'
     board(path,title,390,844,ly_wrap(ph.replace(g('layers','Layers',False,'PhoneLayers.dc.html'),g('layers','Layers',True,'PhoneDraw.dc.html'))+_pd+_ps+ly_bar(pbar())+p),inter=True,**ly_js('p',**st))

@@ -4,7 +4,7 @@ def mrow(i,n,on=False,lg=False,to=None):
     s=f'width:100%;box-sizing:border-box;height:{44 if lg else 32}px;gap:12px;padding:0 16px;font-size:{16 if lg else 14}px;color:var(--ink);text-align:left;'+('font-weight:500;background:#f3f3f3;box-shadow:inset 1px 0 var(--ink)' if on else '')
     c=f'{i if i[0]=="<" else ic(i,20 if lg else 16)}<span style="white-space:nowrap">{n}</span>'
     return f'<a href="{to}" class="r" style="{s}">{c}</a>' if to else f'<button role="menuitemradio" aria-checked="{"true" if on else "false"}" class="r" style="{s}">{c}</button>'
-def szon(b):return _re.sub(r'<a class="g" (href="\w*SizePanel[^>]*?aria-expanded=)"false" style="color:var\(--ink\)"',r'<a class="g on" \1"true" style=""',b)
+def szon(b):return _re.sub(r'<a class="g" (href="\w*SizePanel[^>]*?aria-expanded=)"false" style=""',r'<a class="g on" \1"true" style=""',b)
 def m_size(w,lg=False):
     p=_re.search(r'<svg.*?</svg>',sizepanel(w,'12 px',46,80,'#a85c44',lg),_re.S)[0]
     return mhd('Size and opacity',lg)+f'<div style="padding:4px 16px 0">{p}</div>'+msl(w,'12 px',46,80,'#a85c44',lg)

@@ -2,7 +2,7 @@
 VEIL='<div style="position:absolute;inset:0;background:rgb(255 255 255/.72)"></div>'
 def hl(t,q):
     i=t.lower().find(q.lower())
-    return t if i<0 else f'{t[:i]}<b style="font-weight:600;color:var(--ink)">{t[i:i+len(q)]}</b>{t[i+len(q):]}'
+    return t if i<0 else f'{t[:i]}<b style="font-weight:500;color:var(--ink)">{t[i:i+len(q)]}</b>{t[i+len(q):]}'
 def spop(w,q,body,st,lg=False,close='Gallery.dc.html'):
     h=60 if lg else 56
     return f'<section role="dialog" aria-label="Search" class="pop c" style="position:absolute;{st};width:{w}px"><div class="r{" lg" if lg else ""}" style="height:{h}px;padding:0 {8 if lg else 14}px 0 18px;gap:12px;border-bottom:1px solid var(--rule);flex-shrink:0;color:var(--ink-3)">{ic("search",18)}<input aria-label="Search" placeholder="Search canvases, words, tools" value="{q}" style="flex:1;min-width:0;font-size:17px;color:var(--ink)">{g("x","Clear" if q else "Close",False,close)}</div>{body}</section>'

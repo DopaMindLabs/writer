@@ -40,8 +40,8 @@ mmm=tmm.replace(sep,sep+hidg+sep,1)
 tboard('TabletMinimalMore','R22 · Tablet, Minimal, More menu',minpage(1194,834,f'<div style="position:absolute;left:0;top:60px;width:1194px;height:834px;transform:scale(.72);transform-origin:0 0">{TN}</div>',ll_(mintools(True,True,'TabletMinimalPen.dc.html')),True,'TabletMinimal.dc.html',mo=True,extra=dk(mmm,328,'position:absolute;right:0;top:52px;bottom:0;border-top:1px solid var(--rule);')))
 PN=[('Pyramidal cells',44,62),('one long dendrite up,',28,34),('many short ones round the base',28,34)]
 board('PhoneMinimal','S21 · Phone, Minimal layout',390,844,minpage(390,844,note(28,84,1,PN)+f'<div style="position:absolute;left:-116px;top:236px;width:640px;height:431px">{img("neuron-clear","width:100%;height:100%","Drawing of a nerve cell")}</div>'+note(248,262,1,[('apical tuft',26,0)])+note(216,640,1,[('axon',26,0)]),bl_(mintools(True),24),True,'PhoneMore.dc.html','PhoneGallery.dc.html'),inter=True)
-# ---- the only notices: something failed (stays) or something was deleted (goes by itself). Top row, plain words, one button
+# ---- the only notices: something failed (stays) or something was deleted (goes by itself). The DS toast at the top right, above the bottom bar on phones
 FAIL="Couldn't save your last changes"
-board('SaveFailed','A3 · A change could not be saved',1440,880,top(say=say(FAIL,'Try again'))+desk(sheet(200,28,1040)+toolbar()+zoom('100%')),inter=True)
-tboard('TabletSaveFailed','R23 · Tablet, a change could not be saved',tt(say=say(FAIL,'Try again',True))+tdesk(base+tleft()))
-board('PhoneSaveFailed','S22 · Phone, a change could not be saved',390,844,ph+pd+'</main>'+'<div class="r" style="position:absolute;left:0;right:0;top:52px;height:52px;box-sizing:border-box;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--rule)">'+say(FAIL,'Try again',True,st='flex:1').replace('<button','<span style="flex:1"></span><button')+'</div>'+pbar(),inter=True)
+board('SaveFailed','A3 · A change could not be saved',1440,880,top(say=notice(FAIL,act='Try again',kind='error',close='Main'))+desk(sheet(200,28,1040)+toolbar()+zoom('100%')),inter=True)
+tboard('TabletSaveFailed','R23 · Tablet, a change could not be saved',tt(say=notice(FAIL,act='Try again',kind='error',close='Tablet',at='right:16px;top:68px',touch=True))+tdesk(base+tleft()))
+board('PhoneSaveFailed','S22 · Phone, a change could not be saved',390,844,ph+pd+'</main>'+notice(FAIL,act='Try again',kind='error',close='PhoneDraw',phone=True,at='left:12px;right:12px;bottom:83px')+pbar(),inter=True)
