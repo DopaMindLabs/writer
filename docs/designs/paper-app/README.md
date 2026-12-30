@@ -32,6 +32,8 @@ original design, not in these copies.
 - Blank, dots, grid and ruled are a paper setting that can change at any time, not templates.
   Line spacing scales with zoom and canvas size. New canvases start blank.
 - Search starts in the box on the left and shows its results in the gallery.
+- Dragging a layer opens a gap where it will land. Move, in the layer menu, does the same without dragging.
+- Save as element opens inside the Layers panel, not in a window. On phones Layers sits above the tools and the drawing stays in view.
 - One click in the gallery opens details beside the list, the eye or Space opens quick view, and Open opens the canvas.
 - Deleting moves canvases and elements to a bin. It clears after 30 days, and the number of days is a setting.
 - Buttons follow the Lorem ipsum design system: one black button, an outline for an icon with words, an
@@ -142,6 +144,8 @@ original design, not in these copies.
 | Board | Open | Picture | Size |
 |---|---|---|---|
 | G · Layers | [HTML](./boards/g-layers.html) | [PNG](./previews/g-layers.png) | 1440 × 880 |
+| G2 · Layers, dragging one into a group | [HTML](./boards/g2-layers-dragging-one-into-a-group.html) | [PNG](./previews/g2-layers-dragging-one-into-a-group.png) | 1440 × 880 |
+| G3 · Layers, several chosen | [HTML](./boards/g3-layers-several-chosen.html) | [PNG](./previews/g3-layers-several-chosen.png) | 1440 × 880 |
 | Y1 · Save layers as an element | [HTML](./boards/y1-save-layers-as-an-element.html) | [PNG](./previews/y1-save-layers-as-an-element.png) | 1440 × 880 |
 | Y2 · Elements beside the canvas | [HTML](./boards/y2-elements-beside-the-canvas.html) | [PNG](./previews/y2-elements-beside-the-canvas.png) | 1440 × 880 |
 | Y3 · Elements library | [HTML](./boards/y3-elements-library.html) | [PNG](./previews/y3-elements-library.png) | 1440 × 880 |
@@ -149,6 +153,9 @@ original design, not in these copies.
 | Y4 · Export chosen layers | [HTML](./boards/y4-export-chosen-layers.html) | [PNG](./previews/y4-export-chosen-layers.png) | 760 × 552 |
 | N · Export | [HTML](./boards/n-export.html) | [PNG](./previews/n-export.png) | 760 × 552 |
 | N2 · Export, not enough space | [HTML](./boards/n2-export-not-enough-space.html) | [PNG](./previews/n2-export-not-enough-space.png) | 760 × 552 |
+| S43 · Phone, layers | [HTML](./boards/s43-phone-layers.html) | [PNG](./previews/s43-phone-layers.png) | 390 × 844 |
+| S44 · Phone, menu of a layer | [HTML](./boards/s44-phone-menu-of-a-layer.html) | [PNG](./previews/s44-phone-menu-of-a-layer.png) | 390 × 844 |
+| S45 · Phone, save as element | [HTML](./boards/s45-phone-save-as-element.html) | [PNG](./previews/s45-phone-save-as-element.png) | 390 × 844 |
 
 ### Trace and annotate
 

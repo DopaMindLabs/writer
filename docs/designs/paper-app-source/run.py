@@ -9,7 +9,7 @@ layout([('draw','Canvas and tools',['Main','SizePanel','SaveFailed',N,'Selection
 ('gallery','Gallery and search',['Gallery','GalleryTag','GallerySelect',N,'GalleryDeleted','Tags','SearchTools',N,'SearchOpen','SearchResults','SearchLook',N,'SearchClose']),
 ('start','Starting and paper',['FirstOpen','BlankCanvas','SquiggleDone',N,'WarmUp','NewCanvas','Templates',N,'PaperSwitch','PaperZoom','PaperPref']),
 ('brushes','Brushes and colour',['Brushes','BrushEditor','BrushTexture',N,'BrushPen','BrushVariation','Colour','ColourSliders','ColourHarmony','ColourPalettes',N,'PaletteLibrary','SavePalette']),
-('layers','Layers and elements',['Layers','SaveElement','Elements',N,'ElementsLibrary','Adjust',N,'ExportLayers','Export','ExportFailed']),
+('layers','Layers and elements',['Layers','LayersDrag','LayersSeveral',N,'SaveElement','Elements','ElementsLibrary',N,'Adjust',N,'ExportLayers','Export','ExportFailed',N,'PhoneLayers','PhoneLayerMenu','PhoneSaveElement']),
 ('pictures','Trace and annotate',['AddPicture','Trace',N,'Annotate','AnnotateHand']),
 ('stack','Flipbook, 3D stack (later)',['Flipbook',N,'Stack','StackTilt','StackCut',N,'StackExport']),
 ('focus','Focus',['FocusStart','FocusOn','FocusEnd']),

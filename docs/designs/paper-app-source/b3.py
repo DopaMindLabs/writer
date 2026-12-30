@@ -13,7 +13,7 @@ def ptabs(on,r,lg=False):
 LTOOLS=g("plus","New layer")+g("folder-plus","New group")+g("image-plus","Picture as layer",False,"AddPicture.dc.html")+g("x","Close",False,"Main.dc.html")
 P=f'''<aside aria-label="Layers" style="width:288px;border-left:1px solid var(--rule);background:var(--paper);display:flex;flex-direction:column;box-sizing:border-box">
 <div style="padding:8px 8px 8px 16px;border-bottom:1px solid var(--rule)">{ptabs("Layers",LTOOLS)}</div>
-<div style="padding:14px 12px 14px 16px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:14px"><div class="r" style="gap:8px"><div style="flex:1">{select("Blend mode","Multiply")}</div>{g("grid-2x2-check","Lock transparency",True)}{g("eclipse","Mask")}{g("lock","Lock layer")}</div>{taper("Opacity","80%",80,256,kind="line")}</div>
+<div style="padding:14px 12px 14px 16px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:14px"><div class="r" style="gap:8px"><div style="flex:1">{select("Blend mode","Multiply")}</div>{g("grid-2x2-check","Lock transparency",True)}{g("eclipse","Mask")}{g("lock","Lock layer")}</div>{opac("#111",80,256)}</div>
 <div style="padding:6px 0">{lay("Labels","T")}{lay("Cell","G",grp=True)}{lay("Ink","n-ink",ind=20)}{lay("Tint","n-wash",ind=20,clip=True)}{lay("Wash","n-wash",on=True,ind=20,extra=g("ellipsis-vertical","Wash options",True))}{lay("Pencil guides","n-pencil",extra=lk)}{lay("Photo reference","hills",vis=False)}{lay("Background","bg",extra=swatch("#ffffff",18,label="Background colour"))}</div></aside>'''
 LAYP=P
 def mi(i,t,k=''):return f'<button role="menuitem" class="r t" style="width:100%;gap:10px;padding:7px 14px;text-align:left">{ic(i,14)}<span style="flex:1">{t}</span><span class="cap">{k}</span></button>'
@@ -74,6 +74,7 @@ board('Flipbook','L · Flipbook',1440,880,top('Bird in flight')+desk(sheet(345,2
 # tool options
 swg=f'<button aria-label="Gradient" style="width:120px;height:20px;border:1px solid var(--rule);background:linear-gradient(to right,#566a8c,#e8e2d6 55%,#a85c44);position:relative;margin:0 6px">'+''.join(f'<span style="position:absolute;left:{p}%;top:-3px;width:8px;height:24px;margin-left:-4px;border:1px solid #111;background:#fff;box-sizing:border-box"></span>' for p in(0,55,100))+'</button>'
 sl=lambda l,v,p,wd=96,lg=False:f'<span style="padding:0 8px">{taper(l,v,p,wd,False,"line",lg=lg)}</span>'
+slo=lambda l,p,wd=96,lg=False:f'<span style="padding:0 8px">{opac("#111",p,wd,lg,l,False)}</span>'
 grp=[('Eraser',g('circle','Hard edge',True)+g('circle-dashed','Soft edge')+g('pen-line','Whole strokes')+VR+sl('Strength','100%',100)),
 ('Shapes',g('slash','Line')+g('square','Rectangle',True)+g('ellipse','Ellipse')+g('waypoints','Line by points')+VR+g('proportions','Keep square')+g('brush','Draw with current brush',True)+g('paint-bucket','Fill inside')),
 ('Fill',g('paint-bucket','Flat colour')+g('move-right','Straight gradient',True)+g('circle-dot','Round gradient')+g('lasso','Fill a drawn area')+VR+swg+g('layers','Look at all layers')),

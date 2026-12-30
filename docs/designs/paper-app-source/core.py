@@ -103,10 +103,11 @@ def szi(px=20,pct=46):
 def sizebtn(pct=46,on=False,href='SizePanel.dc.html',lg=False):
     c='g on' if on else 'g'
     return f'<a class="{c}" href="{href}" aria-label="Size and opacity" title="Size and opacity" aria-expanded="{"true" if on else "false"}" style="{"" if on else "color:var(--ink)"}">{szi(24 if lg else 18,pct)}</a>'
-def opac(c,op,w,lg=False):
-    """opacity, from see-through to the colour in use"""
+def opac(c,op,w,lg=False,label='Opacity',show=True):
+    """opacity, from see-through to the colour in use. The one look for it, everywhere (SP, 30 Dec 2026). Black where there is no single colour: a layer, a picture"""
     H,t,k=(44,20,14) if lg else (24,14,10);x=min(max(w*op/100-k/2,0),w-k)
-    return f'<div style="width:{w}px"><div class="r" style="justify-content:space-between;margin-bottom:{0 if lg else 4}px"><span class="cap" style="color:var(--ink-2)">Opacity</span><span class="cap" style="color:var(--ink)">{op}%</span></div><div role="slider" tabindex="0" aria-label="Opacity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{op}" aria-valuetext="{op}%" style="position:relative;height:{H}px"><span style="position:absolute;left:0;right:0;top:{(H-t)//2}px;height:{t}px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.25);background:linear-gradient(90deg,transparent,{c}),repeating-conic-gradient(#d9d9d9 0 25%,#fff 0 50%) 0 0/8px 8px"></span><span style="position:absolute;left:{x:.0f}px;top:{(H-t)//2-3}px;width:{k}px;height:{t+6}px;box-sizing:border-box;background:var(--paper);border:1px solid var(--ink)"></span></div></div>'
+    t_=f'<div class="r" style="justify-content:space-between;margin-bottom:{0 if lg else 4}px"><span class="cap" style="color:var(--ink-2)">{label}</span><span class="cap" style="color:var(--ink)">{op}%</span></div>' if show else ''
+    return f'<div style="width:{w}px">{t_}<div role="slider" tabindex="0" aria-label="{label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{op}" aria-valuetext="{op}%" style="position:relative;height:{H}px"><span style="position:absolute;left:0;right:0;top:{(H-t)//2}px;height:{t}px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.25);background:linear-gradient(90deg,transparent,{c}),repeating-conic-gradient(#d9d9d9 0 25%,#fff 0 50%) 0 0/8px 8px"></span><span style="position:absolute;left:{x:.0f}px;top:{(H-t)//2-3}px;width:{k}px;height:{t+6}px;box-sizing:border-box;background:var(--paper);border:1px solid var(--ink)"></span></div></div>'
 def sizepanel(w=288,size='12 px',pct=46,op=80,colour='#a85c44',lg=False,head='',st='',px=12):
     """real stroke on top, then two sliders with their values"""
     p=16;iw=w-2*p-2;h=72 if lg else 60
