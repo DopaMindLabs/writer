@@ -3,7 +3,7 @@ PAPERS=['Blank','Dots','Grid','Ruled']
 def pcss(k,s=26,c='#b4bcc6'):
     """background for one kind of paper, s = spacing in px"""
     return {'Blank':'','Dots':f'background-image:radial-gradient(circle at {s/2}px {s/2}px,{c} {max(.9,s*.055):.2f}px,transparent {max(1.3,s*.055+.5):.2f}px);background-size:{s}px {s}px','Grid':f'background-image:linear-gradient({c}88 1px,transparent 1px),linear-gradient(90deg,{c}88 1px,transparent 1px);background-size:{s}px {s}px;background-position:-1px -1px','Ruled':f'background-image:linear-gradient({c} 1px,transparent 1px);background-size:100% {s}px;background-position:0 {s-1}px'}[k]
-PKCSS='.pk{display:block;text-align:left}.pk .th{display:block;outline:1px solid var(--rule);background-color:#fff;margin-bottom:6px}.pk.on .th{outline:2px solid var(--ink)}.pk.on .cap{color:var(--ink);font-weight:500}'
+PKCSS='.pk{display:block;text-align:left}.pk .th{display:block;outline:1px solid var(--rule);background-color:#fff;margin-bottom:6px}.pk.on .th{outline:1px solid var(--ink)}.pk.on .cap{color:var(--ink);font-weight:500}'
 PK0=dict(p0='pk',p1='pk on',p2='pk',p3='pk',s0='none',s1='block',s2='none',s3='none',dl='block',dm='1')
 def pk(w,h,s,gap=8,live=True,on=1,fs=''):
     """four little sheets to pick from"""

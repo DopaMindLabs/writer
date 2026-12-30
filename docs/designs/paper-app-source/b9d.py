@@ -68,7 +68,7 @@ def starters(cls='',w=92,h=60,few=False):
     a=''.join(f'<button class="{{{{ k_{k} }}}}" onClick="{{{{ pick_{k} }}}}" style="width:{w}px">{p}<span class="cap">{n}</span></button>' for n,k,p in I)
     b=''.join(f'<a class="st" href="{l}" style="width:{w}px">{p}<span class="cap">{n}</span></a>' for n,l,p in L)
     return f'<div role="group" aria-label="Start with" class="r" style="gap:10px">{a}{b}</div>'
-STCSS='.st{display:block;text-align:left;flex-shrink:0}.st .th{display:block;overflow:hidden;background:#fff;outline:1px solid var(--rule);margin-bottom:6px}.st.on .th{outline:2px solid var(--ink)}.st.on .cap{color:var(--ink);font-weight:500}'
+STCSS='.st{display:block;text-align:left;flex-shrink:0}.st .th{display:block;overflow:hidden;background:#fff;outline:1px solid var(--rule);margin-bottom:6px}.st.on .th{outline:1px solid var(--ink)}.st.on .cap{color:var(--ink);font-weight:500}'
 def onpaper(box='0 0 1040 700',mw='100%'):
     f='position:absolute;inset:0'
     return f'<div style="{f};display:{{{{ s_squiggle }}}}">{sqv(True,box)}</div><div style="{f};display:{{{{ s_blot }}}}"><img src="@@blot@@" alt="A blot of colour" style="display:block;width:100%;height:100%;object-fit:cover;transform:{{{{ turn }}}}"></div><div style="{f};display:{{{{ s_half }}}}"><img src="@@butterfly-half@@" alt="A butterfly, left half painted" style="display:block;width:100%;height:100%;object-fit:contain"></div>'
@@ -99,7 +99,7 @@ def tpl(k,w=240,h=150):
     elif k=='comic':o=f'<path d="M14.5 12.5H140L126 68.5H14.5ZM150 12.5H225.5V68.5H136ZM14.5 78.5H74.5V137.5H14.5ZM84.5 78.5H225.5V137.5H84.5Z" {L}></path>'
     else:return _t0(k,w,h)
     return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true" style="display:block;background:#fff">{o}</svg>'
-def tcell(k,n,on=False):return f'<button role="radio" aria-checked="{"true" if on else "false"}" style="width:240px;text-align:left"><span style="display:block;outline:{"2px solid var(--ink)" if on else "1px solid var(--rule)"}">{tpl(k)}</span><span class="r t" style="height:36px;{"font-weight:500;color:var(--ink)" if on else ""}">{n}</span></button>'
+def tcell(k,n,on=False):return f'<button role="radio" aria-checked="{"true" if on else "false"}" style="width:240px;text-align:left"><span style="display:block;outline:{"1px solid var(--ink)" if on else "1px solid var(--rule)"}">{tpl(k)}</span><span class="r t" style="height:36px;{"font-weight:500;color:var(--ink)" if on else ""}">{n}</span></button>'
 g4=lambda x:f'<div style="display:grid;grid-template-columns:repeat(4,240px);justify-content:space-between;row-gap:8px">{x}</div>'
 TPL=[('panels','Figure, four panels'),('wide','Figure, one wide'),('axes','Graph axes'),('time','Timeline'),('cornell','Lecture notes'),('map','Concept map'),('story','Storyboard'),('comic','Comic page')]
 tnew4=f'<button style="width:240px;text-align:left"><span style="display:flex;align-items:center;justify-content:center;height:150px;border:1px dashed var(--ink-3);box-sizing:border-box;color:var(--ink)">{ic("bookmark-plus",20)}</span><span class="r t" style="height:36px;color:var(--ink)">Save this canvas</span></button>'

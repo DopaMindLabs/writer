@@ -29,7 +29,7 @@ GCSS='''.lr{display:grid;align-items:center;column-gap:16px;margin:0 -16px;paddi
 .lr.on{background:var(--rule-s);box-shadow:inset 1px 0 var(--ink)}.lr .n{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lr.on .n{font-weight:500}
 .lr .q,.tl .q{opacity:0}.lr:hover .q,.lr.hov .q,.tl:hover .q,.lr:focus-within .q,.tl:focus-within .q{opacity:1}.lr .q .g{color:var(--ink)}
 .lr:focus,.tl:focus,.gdk:focus{outline:none}.lr:focus-visible,.tl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.tl{display:block;cursor:default;position:relative}.tl.on .p{outline:2px solid var(--ink)}.tl.on .nm{font-weight:500}
+.tl{display:block;cursor:default;position:relative}.tl.on .p{outline:1px solid var(--ink)}.tl.on .nm{font-weight:500}
 .tl.gone,.lr.gone{display:none}.sc{overflow:auto;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
 .mt{display:grid;grid-template-columns:96px 1fr;row-gap:8px;font-size:13px;line-height:18px;margin:0}.mt dt{color:var(--ink-3)}.mt dd{margin:0;color:var(--ink)}
 .touch .mt,.touch .lr{font-size:14px;line-height:20px}.phone .mt{font-size:16px;line-height:22px;grid-template-columns:120px 1fr}.phone .lr{font-size:16px;line-height:22px}
