@@ -16229,6 +16229,8 @@ function InlineBanner(_ref4) {
     _ref4$dismissible = _ref4.dismissible,
     dismissible = _ref4$dismissible === void 0 ? true : _ref4$dismissible,
     action = _ref4.action;
+  var arrow = _ref4.arrow === void 0 ? true : _ref4.arrow;
+  var edge = _ref4.edge;
   var s = statusTone(kind);
   return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -16237,9 +16239,8 @@ function InlineBanner(_ref4) {
       gap: 12,
       padding: '12px 16px',
       background: s.tint,
-      borderLeft: "3px solid ".concat(s.base),
-      border: "1px solid ".concat(s.base, "26"),
-      borderLeftWidth: 3
+      border: "1px solid ".concat(edge || s.base + "26"),
+      borderLeft: "3px solid ".concat(s.base)
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
@@ -16281,7 +16282,7 @@ function InlineBanner(_ref4) {
       borderBottom: "1px solid ".concat(s.base),
       cursor: 'pointer'
     }
-  }, action, " \u2192"))), dismissible && /*#__PURE__*/React.createElement("span", {
+  }, action, arrow && " \u2192"))), dismissible && /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: ST_SS,
       fontSize: 14,
@@ -16293,79 +16294,18 @@ function InlineBanner(_ref4) {
   }, "\xD7"));
 }
 
-// Toast — transient bottom-left card. Same chrome as InlineBanner but
-// fixed-width (320 px) and a hairline shadow that ONLY appears on toasts
-// (the single exception to the no-shadow rule, since toasts float).
-function Toast(_ref5) {
-  var _ref5$kind = _ref5.kind,
-    kind = _ref5$kind === void 0 ? 'info' : _ref5$kind,
-    title = _ref5.title,
-    children = _ref5.children,
-    action = _ref5.action,
-    _ref5$dismissible = _ref5.dismissible,
-    dismissible = _ref5$dismissible === void 0 ? true : _ref5$dismissible;
-  var s = statusTone(kind);
+// Toast — InlineBanner, floating. Same tint, coloured edge, title, words,
+// action under the words and close. It has a fixed width (320 px)
+// and the 1 px grey border every pop-up has. No shadow.
+function Toast(props) {
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      width: 320,
-      display: 'grid',
-      gridTemplateColumns: '24px 1fr auto',
-      gap: 10,
-      padding: '12px 14px',
-      background: ST_C.white,
-      border: "1px solid ".concat(s.base),
-      borderLeft: "3px solid ".concat(s.base),
-      boxShadow: '0 12px 28px -10px rgba(0,0,0,0.18)'
+      width: 320
     }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: s.base,
-      fontSize: 16,
-      lineHeight: '18px',
-      fontFamily: ST_SS,
-      fontWeight: 500,
-      marginTop: 1
-    }
-  }, s.glyph), /*#__PURE__*/React.createElement("div", null, title && /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: ST_SS,
-      fontSize: 13,
-      fontWeight: 500,
-      color: ST_C.ink,
-      letterSpacing: -0.1
-    }
-  }, title), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: ST_SF,
-      fontSize: 13,
-      color: ST_C.ink2,
-      lineHeight: 1.45,
-      marginTop: title ? 2 : 0,
-      textWrap: 'pretty'
-    }
-  }, children), action && /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: 6
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: ST_SS,
-      fontSize: 12,
-      fontWeight: 500,
-      color: ST_C.ink,
-      paddingBottom: 1,
-      borderBottom: "1px solid ".concat(ST_C.ink),
-      cursor: 'pointer'
-    }
-  }, action))), dismissible && /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontFamily: ST_SS,
-      fontSize: 14,
-      color: ST_C.ink3,
-      cursor: 'pointer',
-      lineHeight: '18px'
-    }
-  }, "\xD7"));
+  }, /*#__PURE__*/React.createElement(InlineBanner, Object.assign({
+    arrow: false,
+    edge: ST_C.rule
+  }, props)));
 }
 
 // ─── showcases ────────────────────────────────────────────────────
@@ -16600,7 +16540,7 @@ function StatusToastCard() {
   return /*#__PURE__*/React.createElement(DSCard, {
     name: "Toast",
     source: "ds-status \xB7 Toast",
-    desc: "Transient bottom-left card. Same icon/title/body/action vocabulary as InlineBanner, but white ground with a hairline shadow (the single exception to the no-shadow rule, since toasts float).",
+    desc: "InlineBanner, floating: the same tint, coloured edge, title, words, action under the words and close. 320 px wide, with the 1 px grey border of a pop-up and no shadow. Top right on desktop and tablet, above the bottom bar on phones.",
     full: true,
     pad: 32,
     bg: ST_C.off
