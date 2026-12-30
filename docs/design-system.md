@@ -99,7 +99,7 @@ them.
 - **Captions** (eyebrows, section labels, dates, counts, shortcuts) are 12 px, `ink3`, with no
   added letter-spacing, in sentence case. Casing comes from the string, not from
   `text-transform`.
-- Weight 400 at rest, 500 when active or interactive.
+- Two weights only, 400 and 500. See [Font weights](#font-weights).
 - Primary CTA: ink fill + white text. Secondary: 1 px underline.
 
 **`Type.mono` · Geist Mono** — code and file names.
@@ -149,8 +149,8 @@ sans UI, and sans captions.
 
 | Family | Weights | Italics | Used for |
 |---|---|---|---|
-| `Type.serif` — Source Serif 4 | 300 · 400 · 500 · 600 · 700 | yes | Headlines, prose, blurbs. |
-| `Type.sans` — Geist | 300 · 400 · 500 · 600 · 700 | — | Buttons, nav labels, mode tabs, all captions. |
+| `Type.serif` — Source Serif 4 | 400 | yes | Headlines, prose, blurbs. |
+| `Type.sans` — Geist | 400 · 500 | — | Buttons, nav labels, mode tabs, all captions. |
 | `Type.mono` — Geist Mono | 400 · 500 | — | Code and file names. |
 
 **Type rules**
@@ -162,6 +162,21 @@ sans UI, and sans captions.
 - **Body prose** is serif, 14–18 px, `Color.ink2`, line-height 1.5–1.65, `text-wrap: pretty`.
 - **Italic-serif** is the "voice" treatment — used for blurbs, hints, pull-quotes.
 - **Mono italics don't exist.** Mono is always upright.
+
+#### Font weights
+
+Two weights, in every app.
+
+| Weight | Use for |
+|---|---|
+| **400, regular** | All titles, at every size. Body text, captions, menu rows and links in grey. Any row, tab or tile that isn't chosen. |
+| **500, medium** | Buttons, both the black one and the outlined or underlined ones. The chosen row, tab or tile. Names of fields and settings. |
+
+- **Don't use** 300, 600 or 700 anywhere in the app itself.
+- **To make something stand out,** make it larger, set it in the serif, or make the text around it
+  greyer. Medium marks a button, a choice or a name, never importance.
+- **Not covered:** what people make themselves, such as bold text they add in a document, and
+  handwriting and number marks on a Paper canvas.
 
 > **In this repo:** font families are wired in [`tailwind.config.ts`](../tailwind.config.ts)
 > (`font-sans` = Geist, `font-serif` = Source Serif 4, `font-mono` = Geist Mono). Heading and
