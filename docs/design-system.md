@@ -811,6 +811,10 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 | **Bottom sheet** | `src/components/chrome/MobileMore/MobileMoreSheet.tsx` | The mobile-only slide-up menu. The one place radius is allowed (16 px scrim corners, per §1/§2.3). |
 
 **Rules**
+- **Every pop-up has a 1 px `rule` border, never `ink`.** This covers menus, popovers, dialogs, the
+  command palette and floating toolbars. An `ink` line marks a choice or focus, not a container.
+- **One exception, in the Paper app:** a second-level menu (the panel a tool opens) has a soft
+  shadow and no border.
 - **Never** use `window.alert` / `window.confirm` / `window.prompt`. For a confirm, use
   `ConfirmDialog`; for text entry, compose a `Dialog` with the `TextField` primitive (see
   `SaveVersionDialog`).
