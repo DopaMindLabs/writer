@@ -9,6 +9,7 @@ sample photos load from the internet; the sample photos are grey boxes in the pi
 | Page | Open |
 |---|---|
 | Design system, components | [HTML](./design-system.html) |
+| Design system, buttons | [HTML](./design-system-buttons.html) |
 | Design system, rules | [HTML](./design-system-rules.html) |
 | Main layout | [HTML](./main-layout.html) |
 | Document and PDF reader | [HTML](./document-and-pdf-reader.html) |
@@ -31,6 +32,10 @@ sample photos load from the internet; the sample photos are grey boxes in the pi
 - [Part 4](./previews/design-system-4.png)
 - [Part 5](./previews/design-system-5.png)
 - [App icons](./previews/design-system-app-icons.png), SVG files in [`icons/`](./icons/)
+
+### Design system, buttons
+
+- [Whole page](./previews/design-system-buttons.png)
 
 ### Design system, rules
 
