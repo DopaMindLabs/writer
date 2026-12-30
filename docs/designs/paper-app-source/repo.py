@@ -59,7 +59,8 @@ original design, not in these copies.
 - Every layout has the same three levels: buttons on screen, the panel a button opens, and the More menu. A layout only chooses
   which buttons are on screen and where a tool's menu opens. The rest wait at the top of More, as
   icons with names.
-- The menu of a tool joins the tools as one box and opens towards the drawing. It has no borders.
+- The menu of a tool joins the tools as one box and opens towards the drawing. It has a soft shadow and no
+  border. Bars and every other pop-up keep a thin grey border.
   Minimal shows only size and opacity for its pen.
 - A tool picked from More joins the bar until another tool is chosen.
 - Paper pages inside Writer can use the same Minimal layout. Page buttons wait in the page menu.

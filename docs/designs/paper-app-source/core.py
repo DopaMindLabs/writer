@@ -1,8 +1,8 @@
 import re,json,os,glob
-ROOT='/tmp/paper-app/out/project';LOC='/tmp/paper-app/out/local'
+ROOT='/home/claude/paper/out/project';LOC='/home/claude/paper/out/local'
 for d in(ROOT,LOC):os.makedirs(d,exist_ok=True)
-IDS=dict(l.split() for l in open('/tmp/paper-app/gen/ids.txt'))
-LU='/tmp/paper-app/npm/x_lucide-static-1.94.0/package/icons/'
+IDS=dict(l.split() for l in open('/home/claude/paper/gen/ids.txt'))
+LU='/home/claude/paper/npm/x_lucide-static-1.94.0/package/icons/'
 CSS='''body{margin:0}
 .tk{--paper:#fff;--paper-2:#fafafa;--ink:#111;--ink-2:#404040;--ink-3:#737373;--rule:#e5e5e5;--rule-s:#f0f0f0;--desk:#f4f4f4;--warn:#e65c00;--success:#1b9a52;--success-deep:#17695a;font-family:'Geist',system-ui,sans-serif;color:var(--ink);position:relative;overflow:hidden;background:var(--paper);box-sizing:border-box}
 .tk.dark{--paper:#111;--paper-2:#1a1a1a;--ink:#f5f5f5;--ink-2:#c8c8c8;--ink-3:#9a9a9a;--rule:#2c2c2c;--rule-s:#1f1f1f;--desk:#0a0a0a}
@@ -13,9 +13,10 @@ a:hover{color:var(--ink)}
 .g svg{width:16px;height:16px}.lg .g{width:44px;height:44px}.lg .g svg{width:20px;height:20px}
 .g.on,.tk a.g.on{background:var(--ink);color:var(--paper)}
 .vr{width:1px;height:16px;background:var(--rule);margin:0 6px;flex-shrink:0}
-.bar{position:absolute;display:flex;align-items:center;gap:2px;padding:4px;background:var(--paper);border:1px solid transparent;box-shadow:0 2px 14px rgb(17 17 17/.13)}
-.tm{position:absolute;display:flex;background:var(--paper);box-shadow:0 2px 14px rgb(17 17 17/.13)}.tm .bar{position:static;transform:none;box-shadow:none;justify-content:flex-start}
-.pop{background:var(--paper);border:1px solid transparent;box-shadow:0 8px 28px rgb(17 17 17/.09),0 1px 3px rgb(17 17 17/.05);box-sizing:border-box}
+.bar{position:absolute;display:flex;align-items:center;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--rule)}
+.tm{position:absolute;display:flex;background:var(--paper);box-shadow:0 2px 14px rgb(17 17 17/.13)}.tm .bar{position:static;transform:none;border-color:transparent;justify-content:flex-start}
+.pop{background:var(--paper);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(17 17 17/.09),0 1px 3px rgb(17 17 17/.05);box-sizing:border-box}
+.pop.tp{border-color:transparent;box-shadow:0 2px 14px rgb(17 17 17/.13)}
 .cap{font-size:12px;line-height:16px;color:var(--ink-3)}
 .t{font-size:13px;line-height:18px;color:var(--ink-2)}.t.b{font-weight:500;color:var(--ink)}
 .ttl{font-family:'Source Serif 4',serif;font-weight:400;letter-spacing:-.2px;margin:0}
@@ -185,9 +186,9 @@ class Component extends DCLogic {{
 '''
     miss=[n for n in re.findall(r'@@([\w-]+)@@',src) if n not in IDS]; assert not miss,miss
     open(f'{ROOT}/{path}.dc.html','w').write(re.sub(r'@@([\w-]+)@@',lambda m:'/_blob/'+IDS[m[1]],src))
-    F='file:///tmp/paper-app/npm/'
+    F='file:///home/claude/paper/npm/'
     ff=''.join(f"@font-face{{font-family:'{n}';font-weight:{wt};src:url({F}{p}-{wt}-normal.woff2)}}" for n,p,ws in(('Geist','x_fontsource-geist-5.3.1/package/files/geist-latin',(400,500,600)),('Source Serif 4','x_fontsource-source-serif-4-5.3.2/package/files/source-serif-4-latin',(400,500)),('Caveat','x_fontsource-caveat-5.3.1/package/files/caveat-latin',(400,600))) for wt in ws)
-    loc=re.sub(r'@@([\w-]+)@@',lambda m:f'file:///tmp/paper-app/art/{m[1]}.{"jpg" if m[1]=="micro" else "svg"}',src).replace('<script src="./support.js"></script>',f'<style>{ff}</style>')
+    loc=re.sub(r'@@([\w-]+)@@',lambda m:f'file:///home/claude/paper/art/{m[1]}.{"jpg" if m[1]=="micro" else "svg"}',src).replace('<script src="./support.js"></script>',f'<style>{ff}</style>')
     loc=re.sub(r'<link href="https://fonts[^>]*>','',loc)
     loc=re.sub(r' (?:on[A-Z]\w+|ref)="\{\{[^}]*\}\}"','',loc);loc=re.sub(r'\{\{\s*(\w+)\s*\}\}',lambda m:str((live or {})[m[1]]),loc)
     open(f'{LOC}/{path}.html','w').write(loc)
