@@ -18,7 +18,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="w-80 rounded-sm border border-rule bg-paper shadow-md">
+      <div className="w-80 border border-rule bg-paper">
         <Story />
       </div>
     ),
