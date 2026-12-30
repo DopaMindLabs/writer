@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Okungenalutho",
+    "tag": "OK",
+    "description": "Qala phansi"
+  },
+  "fiction": {
+    "label": "Ukubhala ngokuqambayo",
+    "tag": "FI",
+    "description": "Inoveli · indaba emfushane · iskripthi"
+  },
+  "humanities": {
+    "label": "Indlela yokufunda · ucwaningo",
+    "tag": "TH",
+    "description": "Umsebenzi omude wezemfundo"
+  },
+  "journal": {
+    "label": "Idayari",
+    "tag": "ID",
+    "description": "Nsuku zonke, ngaphandle kwengcindezi"
+  },
+  "serial": {
+    "label": "Uchungechunge",
+    "tag": "SE",
+    "description": "Ama-eseyi aphindaphindwayo · iphephandaba"
+  },
+  "six": {
+    "label": "Iminyango Eyisithupha · okuhambisanayo",
+    "tag": "SD",
+    "description": "Umhlaba ohlanganyelwe · ababhali abaningi"
+  },
+  "technical": {
+    "label": "Ezobuchwepheshe · Umbiko wesayensi",
+    "tag": "TX",
+    "description": "Sayensi · izindlela · izibalo"
+  },
+  "bioinformatics": {
+    "label": "I-Bioinformatics",
+    "tag": "BX",
+    "description": "Amapayipi · izindlela · incwadi yelabhorethri"
+  }
+}

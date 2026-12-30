@@ -20,8 +20,9 @@ callers and dependencies when needed to assess impact, but do not report unrelat
 pre-existing findings — only problems introduced or exposed by the diff.
 
 ### 2. Map changed symbols to their dependants
-For each changed exported symbol, trace its callers and check whether the change
-is backward-compatible with each call site.
+For each changed exported symbol, trace its callers and check that each current call site
+still works. Apply the [legacy support policy](../../../AGENTS.md#legacy-support) when
+assessing older data and behaviour.
 
 ### 3. Check execution flows
 Identify which user-facing flows the changed code participates in. Trace from
@@ -84,8 +85,8 @@ the screen or hook that owns the flow down to the changed symbol and back up.
   index) do **not** require a Dexie version bump — the store spec in `STORES` is
   unchanged and Dexie's schema validation is index-based, not field-based.
 - **Store or index changes** (new table, new index, renamed primary key) stay under the
-  single declared `version(1)` and require a schema test. Do not add an upgrade/migration
-  path unless the user explicitly changes Writer's no-legacy-support policy.
+  single declared `version(1)` and require a schema test. Check changes against the
+  [database schema rules](../../../AGENTS.md#database-schema-versions-read-before-touching-stores).
 - CRDT-seeded tables: any new row creation must call `seedDocCrdt` after the
   Dexie transaction commits (never inside it).
 - Replication: classify a new table in `writerTablePolicy.ts` when that integration exists;

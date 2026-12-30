@@ -1,0 +1,81 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`IntervalSelector > snapshot > should match the snapshot with and without the inherit chip 1`] = `
+<div>
+  <div>
+    <div
+      class="flex flex-wrap gap-1.5"
+      role="group"
+    >
+      <button
+        aria-pressed="false"
+        class="writer-focus-ring writer-chip"
+        type="button"
+      >
+        Off
+      </button>
+      <button
+        aria-pressed="false"
+        class="writer-focus-ring writer-chip"
+        type="button"
+      >
+        5 min
+      </button>
+      <button
+        aria-pressed="true"
+        class="writer-focus-ring writer-chip"
+        type="button"
+      >
+        10 min
+      </button>
+      <button
+        aria-pressed="false"
+        class="writer-focus-ring writer-chip"
+        type="button"
+      >
+        30 min
+      </button>
+    </div>
+    <div
+      class="flex flex-wrap gap-1.5"
+      role="group"
+    >
+      <button
+        aria-pressed="true"
+        class="writer-focus-ring writer-chip"
+        type="button"
+      >
+        Default (10 min)
+      </button>
+      <button
+        aria-pressed="false"
+        class="writer-focus-ring writer-chip"
+        type="button"
+      >
+        Off
+      </button>
+      <button
+        aria-pressed="false"
+        class="writer-focus-ring writer-chip"
+        type="button"
+      >
+        5 min
+      </button>
+      <button
+        aria-pressed="false"
+        class="writer-focus-ring writer-chip"
+        type="button"
+      >
+        10 min
+      </button>
+      <button
+        aria-pressed="false"
+        class="writer-focus-ring writer-chip"
+        type="button"
+      >
+        30 min
+      </button>
+    </div>
+  </div>
+</div>
+`;

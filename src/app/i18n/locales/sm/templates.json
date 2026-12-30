@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Avanoa",
+    "tag": "AV",
+    "description": "Amata mai le leai"
+  },
+  "fiction": {
+    "label": "Tusitusiga faatusatusa",
+    "tag": "FI",
+    "description": "Tusi tala · tala puupuu · vaega tusi"
+  },
+  "humanities": {
+    "label": "Tusiga · suesuega",
+    "tag": "TH",
+    "description": "Galuega faaaoaoga umi"
+  },
+  "journal": {
+    "label": "Api o talafaasolopito",
+    "tag": "JO",
+    "description": "I aso uma, e leai se mamafa"
+  },
+  "serial": {
+    "label": "Faasologa",
+    "tag": "SE",
+    "description": "Tusiga toe fai · pepa fou"
+  },
+  "six": {
+    "label": "Faitotoa e Ono · faatasi",
+    "tag": "SD",
+    "description": "Lalolagi faasoa · tusitala e to'atele"
+  },
+  "technical": {
+    "label": "Tekinisi · Lipoti faasaienisi",
+    "tag": "TX",
+    "description": "Faasaienisi · auala · faatusatusaga"
+  },
+  "bioinformatics": {
+    "label": "Bioinformatics",
+    "tag": "BX",
+    "description": "Paipa · auala · tusi falesuesue"
+  }
+}

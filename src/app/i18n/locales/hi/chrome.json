@@ -1,0 +1,325 @@
+{
+  "formatting": {
+    "label": "फ़ॉर्मेटिंग",
+    "heading": "शीर्षक {{level}}",
+    "bullets": "बुलेट सूची",
+    "numbers": "क्रमांकित सूची",
+    "quote": "उद्धरण खंड",
+    "bold": "बोल्ड",
+    "italic": "इटैलिक"
+  },
+  "navShell": {
+    "home": "मुखपृष्ठ",
+    "openSpace": "{{tag}} खोलें — {{name}}"
+  },
+  "spaceRail": {
+    "landmarkLabel": "स्पेस",
+    "createSpace": "नया स्पेस बनाएँ"
+  },
+  "sidebar": {
+    "landmarkLabel": "स्पेस",
+    "navLabel": "दस्तावेज़",
+    "shared": "साझा",
+    "private": "निजी · स्थानीय",
+    "subtitleWithAge": "{{base}} · {{age}}",
+    "ageNew": "नया",
+    "ageDays": "{{count}}दि",
+    "ageMonths": "{{count}}म",
+    "ageYears": "{{count}}व",
+    "workshop": "कार्यशाला",
+    "mediaLibrary": "पुस्तकालय",
+    "mediaLibraryHint": "PDF लाइब्रेरी",
+    "empty": "(खाली)",
+    "addDocAria": "{{label}} में दस्तावेज़ जोड़ें",
+    "addDocInputAria": "नए दस्तावेज़ का नाम",
+    "docNamePlaceholder": "दस्तावेज़ का नाम (बनाने के लिए Enter)",
+    "addSection": "खंड जोड़ें",
+    "addSectionAria": "इस स्पेस में खंड जोड़ें",
+    "sectionNamePlaceholder": "खंड का नाम (बनाने के लिए Enter)",
+    "renameSpace": "स्पेस का नाम बदलें",
+    "openSpaceSettings": "स्पेस सेटिंग्स",
+    "openSpaceMenu": "स्पेस मेनू खोलें",
+    "docMenuAria": "{{name}} के लिए विकल्प",
+    "renameDoc": "नाम बदलें",
+    "renameDocHint": "नाम बदलें (डबल-क्लिक)",
+    "renameDocAria": "दस्तावेज़ {{name}} का नाम बदलें",
+    "moveDocToSection": "खंड में ले जाएँ",
+    "moveDocSearch": "खंड खोजें…",
+    "moveDocSearchAria": "खंड खोजें",
+    "moveDocNoSections": "कोई खंड नहीं मिला",
+    "renameSection": "नाम बदलें (डबल-क्लिक)",
+    "renameSectionAria": "खंड {{label}} का नाम बदलें",
+    "renameSectionReserved": "“कार्यशाला” एक आरक्षित खंड नाम है",
+    "sectionMenuAria": "खंड {{label}} के विकल्प",
+    "sectionAddDoc": "दस्तावेज़ जोड़ें",
+    "sectionAddWorkspace": "कार्यस्थान जोड़ें",
+    "sectionAddNotebook": "नई नोटबुक",
+    "notebookUntitled": "बिना शीर्षक की नोटबुक",
+    "notebookMenuAria": "{{name}} के लिए विकल्प",
+    "notebookRenameAria": "{{name}} का नाम बदलें",
+    "notebookPageCount": "{{count}} पृष्ठ",
+    "notebookPageCount_other": "{{count}} पृष्ठ",
+    "notebookCreateError": "नोटबुक नहीं बन सकी",
+    "notebookDelete": "हटाएँ",
+    "deleteNotebookDialog": {
+      "title": "नोटबुक मिटाएँ",
+      "description": "“{{name}}” और उसके सभी पृष्ठ हमेशा के लिए मिट जाएँगे। इसे वापस नहीं लाया जा सकता।",
+      "cancel": "रद्द करें",
+      "confirm": "नोटबुक मिटाएँ"
+    },
+    "sectionRename": "नाम बदलें",
+    "sectionDelete": "हटाएँ",
+    "dragAnnouncePickedUp": "{{label}} उठाया गया।",
+    "dragAnnounceReordered": "{{label}} खिसकाया गया।",
+    "dragAnnounceMovedToSection": "{{label}} को {{section}} में ले जाया गया।",
+    "dragAnnounceDropped": "{{label}} रखा गया।",
+    "dragAnnounceCancelled": "{{label}} को ले जाना रद्द किया गया।",
+    "dragInstructions": "खंड या दस्तावेज़ उठाने के लिए स्पेस या Enter दबाएँ। खींचते समय तीर कुंजियों से खिसकाएँ, रखने के लिए फिर स्पेस या Enter दबाएँ, या रद्द करने के लिए Escape दबाएँ।",
+    "deleteSectionDialog": {
+      "title": "खंड मिटाएँ",
+      "descriptionEmpty": "“{{label}}” हमेशा के लिए मिट जाएगा। इसे वापस नहीं लाया जा सकता।",
+      "description": "“{{label}}” और उसमें मौजूद {{count}} दस्तावेज़, सामग्री और इतिहास सहित, हमेशा के लिए मिट जाएँगे। इसे वापस नहीं लाया जा सकता।",
+      "description_other": "“{{label}}” और उसमें मौजूद {{count}} दस्तावेज़, सामग्री और इतिहास सहित, हमेशा के लिए मिट जाएँगे। इसे वापस नहीं लाया जा सकता।",
+      "cancel": "रद्द करें",
+      "confirm": "खंड मिटाएँ"
+    },
+    "deleteDoc": "हटाएँ",
+    "deleteDialog": {
+      "title": "दस्तावेज़ मिटाएँ",
+      "description": "“{{name}}” और उसका संस्करण इतिहास हमेशा के लिए मिट जाएगा। इसे वापस नहीं लाया जा सकता।",
+      "cancel": "रद्द करें",
+      "confirm": "हटाएँ"
+    }
+  },
+  "topbar": {
+    "openNav": "नेविगेशन खोलें",
+    "citations": "उद्धरण",
+    "cite": "उद्धरण",
+    "renameDoc": "दस्तावेज़ का नाम बदलें (डबल-क्लिक)",
+    "theme": "थीम",
+    "exitFocus": "फ़ोकस मोड से बाहर निकलें",
+    "enterFocus": "फ़ोकस मोड में प्रवेश करें",
+    "normal": "सामान्य",
+    "focus": "फ़ोकस",
+    "focusTitleNormal": "सामान्य ({{shortcut}})",
+    "focusTitleFocus": "फ़ोकस ({{shortcut}})",
+    "findInDoc": "दस्तावेज़ में खोजें",
+    "inspector": "दस्तावेज़ निरीक्षक",
+    "themes": {
+      "light": "हल्का",
+      "dark": "गहरा",
+      "hcLight": "उच्च कंट्रास्ट (हल्का)",
+      "hcDark": "उच्च कंट्रास्ट (गहरा)"
+    }
+  },
+  "modeToggle": {
+    "write": "लिखें",
+    "read": "पढ़ें",
+    "split": "बाँटें",
+    "space": "स्पेस"
+  },
+  "mobileNav": {
+    "title": "नेविगेशन",
+    "close": "नेविगेशन बंद करें"
+  },
+  "mobileTabs": {
+    "write": "लिखें",
+    "read": "पढ़ें",
+    "split": "विभाजन",
+    "brain": "Brain",
+    "cite": "उद्धरण",
+    "more": "अधिक"
+  },
+  "mobileMore": {
+    "title": "अधिक",
+    "close": "अधिक बंद करें",
+    "groupDoc": "यह दस्तावेज़",
+    "groupSpace": "यह स्थान",
+    "groupApp": "ऐप",
+    "settings": "यूनिवर्सल सेटिंग्स",
+    "spaceSettings": "स्पेस सेटिंग्स",
+    "about": "के बारे में",
+    "help": "सहायता और शॉर्टकट",
+    "whatsNew": "नया क्या है",
+    "accessibility": "सुगम्यता",
+    "profile": "प्रोफ़ाइल",
+    "contact": "संपर्क"
+  },
+  "quickSettings": {
+    "trigger": "LIpsum Writer",
+    "title": "त्वरित सेटिंग्स",
+    "appearanceLabel": "दिखावट",
+    "writingLabel": "लेखन",
+    "settingsLabel": "सेटिंग्स",
+    "themeLabel": "थीम",
+    "focusLabel": "फ़ोकस मोड",
+    "floatingToolbarLabel": "तैरता टूलबार",
+    "readingWidthLabel": "पठन चौड़ाई",
+    "readingWidthHint": "प्रति-दस्तावेज़ माप",
+    "readingWidth": {
+      "s": "S",
+      "m": "M",
+      "l": "L"
+    },
+    "moreLabel": "अधिक",
+    "helpToursLabel": "सहायता दौरा",
+    "helpItem": "सहायता और शॉर्टकट",
+    "themes": {
+      "light": "हल्का",
+      "dark": "गहरा",
+      "hcLight": "Hc हल्का",
+      "hcDark": "Hc गहरा"
+    },
+    "whatsNew": "नया क्या है",
+    "feedback": "फीडबैक भेजें…",
+    "profile": "प्रोफ़ाइल",
+    "accessibility": "सुगम्यता",
+    "about": "के बारे में",
+    "helpLink": "सहायता केंद्र",
+    "fullSettings": "यूनिवर्सल सेटिंग्स",
+    "off": "बंद",
+    "on": "चालू",
+    "tourCheckmark": "पूर्ण"
+  },
+  "spaceMenu": {
+    "thisSpace": "यह स्पेस",
+    "rename": "नाम बदलें",
+    "settings": "सेटिंग्स",
+    "backups": "बैकअप और इतिहास",
+    "members": "सदस्य और साझाकरण",
+    "export": "निर्यात…",
+    "exporting": "निर्यात हो रहा है…",
+    "duplicate": "डुप्लीकेट · संग्रहीत",
+    "delete": "स्पेस हटाएँ…"
+  },
+  "inspector": {
+    "expand": "निरीक्षक का विस्तार करें",
+    "collapse": "निरीक्षक को संक्षिप्त करें",
+    "tabs": {
+      "outline": "रूपरेखा",
+      "info": "जानकारी",
+      "history": "इतिहास",
+      "actions": "क्रियाएँ"
+    },
+    "outline": {
+      "title": "रूपरेखा",
+      "sectionSummary": "{{count}} खंड",
+      "empty": "अभी तक कोई शीर्षक नहीं। दस्तावेज़ की रूपरेखा बनाने के लिए शीर्षक जोड़ें।"
+    },
+    "info": {
+      "title": "जानकारी",
+      "words": "शब्द",
+      "characters": "वर्ण",
+      "updated": "अपडेट किया गया",
+      "section": "खंड",
+      "status": "स्थिति",
+      "wordLimit": "शब्द सीमा",
+      "charLimit": "वर्ण सीमा",
+      "dueDate": "समाप्ति तिथि",
+      "noLimit": "कोई सीमा नहीं",
+      "noDueDate": "कोई तिथि नहीं"
+    },
+    "status": {
+      "draft": "मसौदा",
+      "in-progress": "प्रगति में",
+      "in-review": "समीक्षाधीन",
+      "complete": "पूर्ण",
+      "published": "प्रकाशित"
+    },
+    "lock": {
+      "title": "संपादन के लिए लॉक",
+      "body": "इस दस्तावेज़ की स्थिति इसे संरक्षित करने के लिए लॉक करती है। बदलाव करने के लिए अनलॉक करें।",
+      "unlock": "संपादन के लिए अनलॉक करें"
+    },
+    "history": {
+      "title": "संस्करण",
+      "now": "अभी",
+      "full": "पूर्ण संस्करण इतिहास",
+      "empty": "अभी तक कोई संस्करण नहीं। लिखते समय संस्करण अपने आप सहेजे जाते हैं।",
+      "summary": "{{count}} संस्करण",
+      "summary_other": "{{count}} संस्करण",
+      "saveVersion": "संस्करण सहेजें",
+      "pin": "संस्करण पिन करें",
+      "unpin": "अनपिन करें",
+      "restore": "पुनर्स्थापित करें",
+      "kind": {
+        "auto": "स्वतः",
+        "manual": "मैनुअल",
+        "baseline": "मूल"
+      },
+      "ageNow": "अभी-अभी",
+      "ageMinutes": "{{count}}मि पहले",
+      "ageHours": "{{count}}घ पहले",
+      "ageDays": "{{count}}दि पहले"
+    },
+    "actions": {
+      "label": "दस्तावेज़ क्रियाएँ",
+      "rename": "नाम बदलें",
+      "move": "खंड में ले जाएँ…",
+      "export": "यह दस्तावेज़ निर्यात करें…",
+      "print": "प्रिंट करें…",
+      "wordCount": "शब्द गणना आँकड़े",
+      "trash": "ट्रैश में ले जाएँ"
+    },
+    "typography": {
+      "title": "एडिटर की टाइपोग्राफ़ी",
+      "fontLabel": "फ़ॉन्ट",
+      "sizeLabel": "टेक्स्ट का आकार",
+      "useDefault": "डिफ़ॉल्ट इस्तेमाल करें",
+      "fontOptions": {
+        "serif": "सेरिफ़",
+        "sans": "सैन्स-सेरिफ़",
+        "mono": "मोनो"
+      },
+      "sizeOptions": {
+        "sm": "छोटा",
+        "base": "डिफ़ॉल्ट",
+        "lg": "बड़ा",
+        "xl": "अतिरिक्त बड़ा"
+      }
+    }
+  },
+  "versionModal": {
+    "title": "संस्करण इतिहास",
+    "description": "इस दस्तावेज़ के पिछले संस्करणों की तुलना करें और पुनर्स्थापित करें।",
+    "close": "बंद करें",
+    "listLabel": "संस्करण",
+    "empty": "अभी तक कोई संस्करण नहीं। लिखते रहें और वे यहाँ दिखाई देंगे।",
+    "current": "वर्तमान",
+    "compareWith": "वर्तमान से तुलना",
+    "selectBase": "तुलना के लिए संस्करण चुनें",
+    "diffModeLabel": "अंतर दृश्य",
+    "inline": "इनलाइन",
+    "sideBySide": "साथ-साथ",
+    "oldLabel": "चयनित संस्करण",
+    "newLabel": "वर्तमान",
+    "identical": "इन संस्करणों के बीच कोई बदलाव नहीं।",
+    "restore": "इस संस्करण को पुनर्स्थापित करें",
+    "restoreTitle": "इस संस्करण को पुनर्स्थापित करें?",
+    "restoreConfirm": "आपका वर्तमान पाठ पहले एक संस्करण के रूप में सहेजा जाता है, इसलिए आप पूर्ववत कर सकते हैं।",
+    "cancel": "रद्द करें",
+    "pin": "पिन करें",
+    "unpin": "अनपिन करें"
+  },
+  "saveVersion": {
+    "title": "संस्करण सहेजें",
+    "description": "एक नामित स्नैपशॉट सहेजें जिस पर आप वापस लौट सकते हैं।",
+    "label": "संस्करण का नाम",
+    "placeholder": "इस संस्करण का नाम रखें (वैकल्पिक)",
+    "save": "संस्करण सहेजें",
+    "cancel": "रद्द करें"
+  },
+  "pwaUpdate": {
+    "title": "नया संस्करण उपलब्ध है",
+    "body": "नवीनतम संस्करण पाने के लिए दोबारा लोड करें। आपका लेखन इसी डिवाइस पर रहेगा और उस पर कोई असर नहीं पड़ेगा।",
+    "action": "दोबारा लोड करें"
+  },
+  "peerLink": {
+    "droppedTitle": "एक जोड़ा गया डिवाइस अब कनेक्टेड नहीं है",
+    "droppedBody": "आपका लेखन इस डिवाइस पर सुरक्षित है। डिवाइस सीधे जुड़ते हैं, इसलिए उसे वापस जोड़ने के लिए दोनों स्क्रीन पर फिर से कोड चाहिए — कुंजियाँ दूसरी बार नहीं बदली जातीं।",
+    "droppedAction": "डिवाइस सिंक खोलें"
+  },
+  "pageNav": {
+    "landmarkLabel": "मुख्य नेविगेशन"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "close": "Loka",
+  "dismiss": "Fela",
+  "skipToContent": "Fara að efni",
+  "settingsSections": "Hlutar stillinga",
+  "clearSearch": "Hreinsa leit",
+  "image": {
+    "open": "Skoða {{name}}",
+    "remove": "Fjarlægja {{name}}",
+    "close": "Loka mynd",
+    "next": "Næsta mynd",
+    "previous": "Fyrri mynd",
+    "description": "Forskoðun myndar í fullri stærð."
+  },
+  "untitled": "Án titils",
+  "brainSpace": "Brain Space",
+  "github": "GitHub",
+  "home": "Heim",
+  "about": "Um",
+  "settings": "Stillingar",
+  "help": "Hjálp",
+  "back": "Til baka",
+  "comingSoon": {
+    "tooltip": "Væntanlegt",
+    "defaultHint": "Ekki tiltækt enn — væntanlegt."
+  }
+}

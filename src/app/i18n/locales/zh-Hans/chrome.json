@@ -1,0 +1,325 @@
+{
+  "formatting": {
+    "label": "格式",
+    "heading": "标题 {{level}}",
+    "bullets": "项目符号列表",
+    "numbers": "编号列表",
+    "quote": "引用块",
+    "bold": "粗体",
+    "italic": "斜体"
+  },
+  "navShell": {
+    "home": "首页",
+    "openSpace": "打开 {{tag}} — {{name}}"
+  },
+  "spaceRail": {
+    "landmarkLabel": "空间",
+    "createSpace": "新建空间"
+  },
+  "sidebar": {
+    "landmarkLabel": "空间",
+    "navLabel": "文档",
+    "shared": "已共享",
+    "private": "私密 · 本地",
+    "subtitleWithAge": "{{base}} · {{age}}",
+    "ageNew": "新建",
+    "ageDays": "{{count}}天",
+    "ageMonths": "{{count}}月",
+    "ageYears": "{{count}}年",
+    "workshop": "工作坊",
+    "mediaLibrary": "资料库",
+    "mediaLibraryHint": "PDF 库",
+    "empty": "(空)",
+    "addDocAria": "向 {{label}} 添加文档",
+    "addDocInputAria": "新文档名称",
+    "docNamePlaceholder": "文档名称(回车创建)",
+    "addSection": "添加章节",
+    "addSectionAria": "在此空间中添加章节",
+    "sectionNamePlaceholder": "章节名称（按 Enter 创建）",
+    "renameSpace": "重命名空间",
+    "openSpaceSettings": "空间设置",
+    "openSpaceMenu": "打开空间菜单",
+    "docMenuAria": "{{name}} 的选项",
+    "renameDoc": "重命名",
+    "renameDocHint": "重命名（双击）",
+    "renameDocAria": "重命名文档 {{name}}",
+    "moveDocToSection": "移到章节",
+    "moveDocSearch": "搜索章节…",
+    "moveDocSearchAria": "搜索章节",
+    "moveDocNoSections": "未找到章节",
+    "renameSection": "重命名（双击）",
+    "renameSectionAria": "重命名章节 {{label}}",
+    "renameSectionReserved": "“工作坊”是保留的章节名称",
+    "sectionMenuAria": "章节 {{label}} 的选项",
+    "sectionAddDoc": "添加文档",
+    "sectionAddWorkspace": "添加工作区",
+    "sectionAddNotebook": "新建笔记本",
+    "notebookUntitled": "未命名笔记本",
+    "notebookMenuAria": "{{name}} 的选项",
+    "notebookRenameAria": "重命名 {{name}}",
+    "notebookPageCount": "{{count}} 页",
+    "notebookPageCount_other": "{{count}} 页",
+    "notebookCreateError": "无法创建笔记本",
+    "notebookDelete": "删除",
+    "deleteNotebookDialog": {
+      "title": "删除笔记本",
+      "description": "“{{name}}”及其所有页面将被永久删除。此操作无法撤销。",
+      "cancel": "取消",
+      "confirm": "删除笔记本"
+    },
+    "sectionRename": "重命名",
+    "sectionDelete": "删除",
+    "dragAnnouncePickedUp": "已拿起 {{label}}。",
+    "dragAnnounceReordered": "已移动 {{label}}。",
+    "dragAnnounceMovedToSection": "已将 {{label}} 移到 {{section}}。",
+    "dragAnnounceDropped": "已放下 {{label}}。",
+    "dragAnnounceCancelled": "已取消移动 {{label}}。",
+    "dragInstructions": "要拿起章节或文档，请按空格键或 Enter 键。拖动时用方向键移动，再按一次空格键或 Enter 键放下，或按 Escape 键取消。",
+    "deleteSectionDialog": {
+      "title": "删除章节",
+      "descriptionEmpty": "“{{label}}”将被永久删除。此操作无法撤销。",
+      "description": "“{{label}}”及其中的 {{count}} 个文档将连同内容和历史记录一起被永久删除。此操作无法撤销。",
+      "description_other": "“{{label}}”及其中的 {{count}} 个文档将连同内容和历史记录一起被永久删除。此操作无法撤销。",
+      "cancel": "取消",
+      "confirm": "删除章节"
+    },
+    "deleteDoc": "删除",
+    "deleteDialog": {
+      "title": "删除文档",
+      "description": "“{{name}}”及其版本历史将被永久删除。此操作无法撤销。",
+      "cancel": "取消",
+      "confirm": "删除"
+    }
+  },
+  "topbar": {
+    "openNav": "打开导航",
+    "citations": "引用",
+    "cite": "引用",
+    "renameDoc": "重命名文档(双击)",
+    "theme": "主题",
+    "exitFocus": "退出专注模式",
+    "enterFocus": "进入专注模式",
+    "normal": "正常",
+    "focus": "专注",
+    "focusTitleNormal": "正常 ({{shortcut}})",
+    "focusTitleFocus": "专注 ({{shortcut}})",
+    "findInDoc": "在文档中查找",
+    "inspector": "文档检查器",
+    "themes": {
+      "light": "浅色",
+      "dark": "深色",
+      "hcLight": "高对比度(浅色)",
+      "hcDark": "高对比度(深色)"
+    }
+  },
+  "modeToggle": {
+    "write": "写作",
+    "read": "阅读",
+    "split": "分屏",
+    "space": "空间"
+  },
+  "mobileNav": {
+    "title": "导航",
+    "close": "关闭导航"
+  },
+  "mobileTabs": {
+    "write": "写作",
+    "read": "阅读",
+    "split": "分屏",
+    "brain": "Brain",
+    "cite": "引用",
+    "more": "更多"
+  },
+  "mobileMore": {
+    "title": "更多",
+    "close": "关闭更多",
+    "groupDoc": "此文档",
+    "groupSpace": "此空间",
+    "groupApp": "应用",
+    "settings": "通用设置",
+    "spaceSettings": "空间设置",
+    "about": "关于",
+    "help": "帮助和快捷键",
+    "whatsNew": "新功能",
+    "accessibility": "辅助功能",
+    "profile": "个人资料",
+    "contact": "联系我们"
+  },
+  "quickSettings": {
+    "trigger": "LIpsum Writer",
+    "title": "快速设置",
+    "appearanceLabel": "外观",
+    "writingLabel": "写作",
+    "settingsLabel": "设置",
+    "themeLabel": "主题",
+    "focusLabel": "专注模式",
+    "floatingToolbarLabel": "浮动工具栏",
+    "readingWidthLabel": "阅读宽度",
+    "readingWidthHint": "按文档度量",
+    "readingWidth": {
+      "s": "S",
+      "m": "M",
+      "l": "L"
+    },
+    "moreLabel": "更多",
+    "helpToursLabel": "帮助导览",
+    "helpItem": "帮助和快捷键",
+    "themes": {
+      "light": "浅色",
+      "dark": "深色",
+      "hcLight": "Hc 浅色",
+      "hcDark": "Hc 深色"
+    },
+    "whatsNew": "新功能",
+    "feedback": "发送反馈…",
+    "profile": "个人资料",
+    "accessibility": "辅助功能",
+    "about": "关于",
+    "helpLink": "帮助中心",
+    "fullSettings": "通用设置",
+    "off": "关",
+    "on": "开",
+    "tourCheckmark": "已完成"
+  },
+  "spaceMenu": {
+    "thisSpace": "此空间",
+    "rename": "重命名",
+    "settings": "设置",
+    "backups": "备份与历史",
+    "members": "成员与共享",
+    "export": "导出…",
+    "exporting": "导出中…",
+    "duplicate": "复制 · 归档",
+    "delete": "删除空间…"
+  },
+  "inspector": {
+    "expand": "展开检查器",
+    "collapse": "折叠检查器",
+    "tabs": {
+      "outline": "大纲",
+      "info": "信息",
+      "history": "历史",
+      "actions": "操作"
+    },
+    "outline": {
+      "title": "大纲",
+      "sectionSummary": "{{count}} 个章节",
+      "empty": "暂无标题。在文档中添加标题以构建大纲。"
+    },
+    "info": {
+      "title": "信息",
+      "words": "字数",
+      "characters": "字符",
+      "updated": "更新于",
+      "section": "章节",
+      "status": "状态",
+      "wordLimit": "字数限制",
+      "charLimit": "字符限制",
+      "dueDate": "截止日期",
+      "noLimit": "无限制",
+      "noDueDate": "无截止日期"
+    },
+    "status": {
+      "draft": "草稿",
+      "in-progress": "进行中",
+      "in-review": "审阅中",
+      "complete": "完成",
+      "published": "已发布"
+    },
+    "lock": {
+      "title": "已锁定编辑",
+      "body": "此文档的状态将其锁定以保留。解锁以进行更改。",
+      "unlock": "解锁编辑"
+    },
+    "history": {
+      "title": "版本",
+      "now": "现在",
+      "full": "完整版本历史",
+      "empty": "尚无版本。版本会在您写作时自动保存。",
+      "summary": "{{count}} 个版本",
+      "summary_other": "{{count}} 个版本",
+      "saveVersion": "保存版本",
+      "pin": "固定版本",
+      "unpin": "取消固定",
+      "restore": "恢复",
+      "kind": {
+        "auto": "自动",
+        "manual": "手动",
+        "baseline": "基线"
+      },
+      "ageNow": "刚刚",
+      "ageMinutes": "{{count}}分钟前",
+      "ageHours": "{{count}}小时前",
+      "ageDays": "{{count}}天前"
+    },
+    "actions": {
+      "label": "文档操作",
+      "rename": "重命名",
+      "move": "移至章节…",
+      "export": "导出此文档…",
+      "print": "打印…",
+      "wordCount": "字数统计",
+      "trash": "移至回收站"
+    },
+    "typography": {
+      "title": "编辑器排版",
+      "fontLabel": "字体",
+      "sizeLabel": "文字大小",
+      "useDefault": "使用默认值",
+      "fontOptions": {
+        "serif": "衬线",
+        "sans": "无衬线",
+        "mono": "等宽"
+      },
+      "sizeOptions": {
+        "sm": "小",
+        "base": "默认",
+        "lg": "大",
+        "xl": "超大"
+      }
+    }
+  },
+  "versionModal": {
+    "title": "版本历史",
+    "description": "比较和恢复此文档的早期版本。",
+    "close": "关闭",
+    "listLabel": "版本",
+    "empty": "尚无版本。继续写作,它们将出现在这里。",
+    "current": "当前",
+    "compareWith": "与当前比较",
+    "selectBase": "选择要比较的版本",
+    "diffModeLabel": "差异视图",
+    "inline": "行内",
+    "sideBySide": "并排",
+    "oldLabel": "所选版本",
+    "newLabel": "当前",
+    "identical": "这些版本之间没有更改。",
+    "restore": "恢复此版本",
+    "restoreTitle": "恢复此版本?",
+    "restoreConfirm": "您当前的文本会先保存为一个版本,因此您可以撤销。",
+    "cancel": "取消",
+    "pin": "固定",
+    "unpin": "取消固定"
+  },
+  "saveVersion": {
+    "title": "保存版本",
+    "description": "保存一个命名的快照,您可以回到该快照。",
+    "label": "版本名称",
+    "placeholder": "命名此版本(可选)",
+    "save": "保存版本",
+    "cancel": "取消"
+  },
+  "pwaUpdate": {
+    "title": "有新版本可用",
+    "body": "重新加载即可使用最新版本。你的文字保留在此设备上，不受影响。",
+    "action": "重新加载"
+  },
+  "peerLink": {
+    "droppedTitle": "一台已配对的设备不再连接",
+    "droppedBody": "你的文字在此设备上是安全的。设备之间直接连接，因此要重新连接，需要再次在两个屏幕上使用代码 — 密钥不会再次交换。",
+    "droppedAction": "打开设备同步"
+  },
+  "pageNav": {
+    "landmarkLabel": "主导航"
+  }
+}

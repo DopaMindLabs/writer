@@ -1,0 +1,1329 @@
+{
+  "editor": {
+    "crdtErrorTitle": "Níorbh fhéidir an doiciméad seo a oscailt",
+    "crdtErrorBody": "Tharla fadhb agus an doiciméad á ullmhú le haghaidh eagarthóireachta. Tá do chuid oibre sábháilte slán.",
+    "crdtErrorRetry": "Bain triail eile as",
+    "bodyLabel": "Téacs an doiciméid",
+    "emptyTitle": "Spás folamh",
+    "emptyBody": "Roghnaigh doiciméad ón mbarra taoibh chun tosú ag scríobh.",
+    "placeholder": "Tosaigh ag scríobh…"
+  },
+  "home": {
+    "subtitle": "Ilchruinne shaor an scríbhneora",
+    "titleMain": "LIpsum",
+    "titleAccent": "Writer",
+    "emptyTagline": "Is spás bán é do chéad spás. Roghnaigh teimpléad le tosú, nó tosaigh ó thús.",
+    "tagline": "Spás saor ó chur isteach d'fhoirmeacha fada scríbhneoireachta — ficsean, taighde, aistí, dialanna.",
+    "continueWriting": "Lean ar aghaidh ag scríobh",
+    "startNewSpace": "Tosaigh spás nua",
+    "deviceSync": "Sioncronú gléasanna",
+    "releaseTitle": "An chéad eisiúint eile: {{date}}",
+    "releaseBody": "Socraigh fillteán sioncronaithe áitiúil nó cúltaca roimh an gcéad eisiúint eile — d’fhéadfaí sonraí nach bhfuil ach sa bhrabhsálaí seo a chailleadh.",
+    "releaseCountdown_one": "{{count}} lá fágtha",
+    "releaseCountdown_other": "{{count}} lá fágtha",
+    "releaseCountdown_two": "{{count}} lá fágtha",
+    "releaseCountdown_few": "{{count}} lá fágtha",
+    "releaseCountdown_many": "{{count}} lá fágtha",
+    "syncOffChip": "Sionc/cúltacaí gan chumasú · féadfar sonraí a chailleadh",
+    "syncOnChip": "Sionc fillteáin ar siúl",
+    "syncOnTitle": "Sionc fillteáin cumasaithe",
+    "syncOnBody": "Déantar do chuid oibre a shioncrónú leis an bhfillteán „{{folder}}” ar an bhfeiste seo.",
+    "warningTitle": "Tógáil réamheisiúna",
+    "warningBody": "Gan sioncronú sonraí. Tá gach rud i do bhrabhsálaí agus glanfar do chuid oibre má ghlanann tú an taisce. Is féidir leat sioncronú le fillteán áitiúil a chur ar siúl in Socruithe Uilíocha → Sioncronú áitiúil.",
+    "versionLine": "Leagan {{version}}"
+  },
+  "about": {
+    "back": "Ar ais",
+    "title": "Faoi",
+    "greeting": "Dia dhuit,",
+    "paragraph1": "Tá sé seo don scríbhneoir a thosaíonn ar ais i gcónaí. An duine a osclaíonn doiciméad nua, a chlóscríobhann trí abairt (nó ceann ar bith), ansin a chaitheann 40 nóiméad ag coigeartú an chló. An duine a dtagann a smaointe is fearr chuige ag 2am agus a dhéantar orthu a sheachaint. An duine a bhfuil ceithre chlár déag, sé cóipleabhar, agus dréacht nach bhfuil bogtha le mí aige.",
+    "paragraph2Before": "Tá a fhios agam, mar is mise é sin ",
+    "paragraph2After": ". Tá ADHD agam, Uathachas, agus -izm eile nach bhfuil diagnóisithe fós. Tá gá agam le rud éigin a thuigeann m'inchinn chaotach ach iontach. Áit le gach rud a chaitheamh amach sula n-imíonn sé (nó scríbhneoireacht a thosú). Na blúiríní, na leathsmaointe, na naisc ag 3am. Gach rud, in aon áit amháin.",
+    "paragraph3": "Mar sin thóg mé an spás seo dúinn. Tá súil agam go dtabharfaidh sé rith dópaimín duit díreach mar a thugann sé dom é a thógáil.",
+    "paragraph4Before": "Rud amháin eile... Creidim i dteicneolaíocht ar mhaithe le maitheas agus fuath orm fógraíocht. Mar sin, beidh sé seo saor ó fhógraí agus IN AISCE do úsáid neamhthráchtála i gcónaí. Is féidir leat é a phriocadh agus a mhodhnú mar is maith leat faoi ",
+    "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
+    "statusLabel": "Stádas",
+    "statusValueStrong": "{{version}}",
+    "statusValueRest": " — tá do chuid oibre stóráilte in IndexedDB i do bhrabhsálaí áitiúil. Sioncronaíonn péireáil go díreach í idir do ghléasanna, agus tá sioncronú néil criptithe i mbéite. Má ghlanann tú sonraí an bhrabhsálaí, cailltear aon rud nach bhfuil sioncronaithe in áit eile.",
+    "feedbackBefore": "Táim fós ag tógáil seo agus tá go leor smaointe agam ",
+    "feedbackAfter": ". Ba bhreá liom a chloisteáil cad a oibríonn, cad nach n-oibríonn, agus cad ba mhaith leat a bheith ann. Tá fáilte roimh aiseolas.",
+    "sourceLabel": "Foinse"
+  },
+  "settings": {
+    "back": "Ar ais",
+    "windowTitle": "lotem · socruithe",
+    "breadcrumb": "Socruithe Uilíocha",
+    "shellSubtitle": "Socruithe Uilíocha",
+    "comingSoonBadge": "Ag teacht go luath",
+    "helpAria": "Cad é seo?",
+    "groups": {
+      "preferences": "Roghanna",
+      "writing": "Scríbhneoireacht",
+      "data": "Sonraí",
+      "profile": "Cuntas"
+    },
+    "tabs": {
+      "general": "Ginearálta",
+      "appearance": "Cuma",
+      "editor": "Eagarthóir",
+      "docInspector": "Cigire doic.",
+      "accessibility": "Inrochtaineacht",
+      "typography": "Cló",
+      "shortcuts": "Méarchlár",
+      "templates": "Teimpléid",
+      "palettes": "Pailéid aibhsithe",
+      "citations": "Stíl luaite",
+      "annotation": "Nótaí mínithe",
+      "backups": "Cúltacaí",
+      "sync": "Sioncronú fillteáin",
+      "deviceSync": "Sioncronú gléasanna",
+      "export": "Onnmhairiú / iompórtáil",
+      "data": "Do chuid sonraí",
+      "profile": "Próifíl",
+      "about": "Faoi",
+      "language": "Teanga",
+      "cloudSync": "Sioncronú néil"
+    },
+    "language": {
+      "title": "Teanga",
+      "subtitle": "Roghnaigh an teanga don chomhéadan agus d'ailt an Ionaid Chabhrach. Titfidh aistriúcháin in easnamh ar ais go Béarla.",
+      "label": "Teanga an chomhéadain",
+      "hint": "Cuirtear athruithe i bhfeidhm láithreach agus sábháiltear sa bhrabhsálaí seo iad.",
+      "machineTranslationNotice": "Déantar aistriúcháin seachas Béarla go huathoibríoch. Leithscéal as aon earráidí — seol aiseolas le do thoil ionas gur féidir linn iad a cheartú.",
+      "feedbackLinkLabel": "seol aiseolas"
+    },
+    "editor": {
+      "title": "Eagarthóir",
+      "subtitle": "Barra uirlisí agus áiseanna scríbhneoireachta. Leanann aicearra Markdown (#, >, -, **) ag obair beag beann ar na socruithe seo.",
+      "floatingToolbarLabel": "Barra uirlisí snámhach",
+      "floatingToolbarHint": "Léiríonn ar aibhsiú nó ar chliceáil deas i mód scríbhneoireachta.",
+      "floatingToolbarOff": "As",
+      "floatingToolbarOn": "Air",
+      "rightClickLabel": "Roghchlár cliceáil deis",
+      "rightClickHint": "Aistrigh idir an barra uirlisí snámhach agus roghchlár comhthéacs dúchasach an bhrabhsálaí.",
+      "rightClickTooltip": "Úsáid roghchlár comhthéacs dúchasach ar chliceáil deas in ionad an bharra uirlisí snámhaigh. Leanfaidh an barra uirlisí le léiriú ar aibhsiú-roghnú.",
+      "inlineTogglesLabel": "Lasc-cnaipí línte inmheánacha",
+      "inlineTogglesHint": "Cnaipí trom agus iodálach sa bharra uirlisí snámhach.",
+      "inlineTogglesTooltip": "Folaigh na cnaipí B agus I ón mbarra uirlisí snámhach. Leanann aicearra Markdown (**, _) ag obair.",
+      "listDepthLabel": "Doimhneacht neadaithe liosta",
+      "listDepthHint": "Cé chomh domhain is féidir le liostaí bulleted agus uimhrithe neadú.",
+      "listDepthTooltip": "Ardaigh nó ísligh an uasteorainn ar neadú liosta. Seasta faoi láthair ag 2 leibhéal.",
+      "templateDefaultsLabel": "Réamhshocruithe in aghaidh an teimpléid",
+      "templateDefaultsHint": "Fo-thacar formáidithe difriúil in aghaidh an teimpléid.",
+      "templateDefaultsTooltip": "Lig do gach teimpléad (ficsean, dialann, teicniúil…) a fho-thacar formáidithe féin a roghnú."
+    },
+    "docInspector": {
+      "title": "Cigire doiciméad",
+      "subtitle": "Roghnaigh na réimsí a léirítear sa chigire doiciméad. Is féidir gach ceann a mhúchadh go huilíoch agus a shárú in aghaidh an spáis.",
+      "statusLabel": "Stádas",
+      "statusHint": "Taispeáin stádas an doiciméid agus glasáil doiciméid chríochnaithe ón gceartú.",
+      "wordLimitLabel": "Teorainn focal",
+      "wordLimitHint": "Taispeáin teorainn chomhaireamh focal is féidir a shocrú in aghaidh an doiciméid.",
+      "charLimitLabel": "Teorainn carachtair",
+      "charLimitHint": "Taispeáin teorainn chomhaireamh carachtair is féidir a shocrú in aghaidh an doiciméid.",
+      "dueDateLabel": "Spriocdháta",
+      "dueDateHint": "Taispeáin spriocdháta is féidir a shocrú in aghaidh an doiciméid.",
+      "highlightLabel": "Aibhsigh téacs thar an teorainn",
+      "highlightHint": "Marcáil aon téacs thar an teorainn san eagarthóir.",
+      "statusStagesLabel": "Céimeanna stádais",
+      "statusStagesHint": "Roghnaigh na céimeanna a léirítear sa roghnóir stádais.",
+      "on": "Air",
+      "off": "As",
+      "inherit": "Réamhshocrú ({{state}})",
+      "inheritTooltip": "Oidhreacht ó shocruithe uilíocha",
+      "stateOn": "Air",
+      "stateOff": "As"
+    },
+    "accessibility": {
+      "title": "Inrochtaineacht",
+      "subtitle": "Coigeartaigh an comhéadan le haghaidh compord agus teicneolaíocht chúnta. Tosaíonn gach rogha ag an taithí reatha — ní athraíonn aon rud go dtí go roghnaíonn tú é.",
+      "theme": {
+        "label": "Téama agus codarsnacht",
+        "hint": "Comhlíonann téamaí ardcodarsnachta caighdeán codarsnachta WCAG AAA.",
+        "light": "Éadrom",
+        "dark": "Dorcha",
+        "hcLight": "Ardcodarsnacht (éadrom)",
+        "hcDark": "Ardcodarsnacht (dorcha)"
+      },
+      "motion": {
+        "label": "Gluaiseacht",
+        "hint": "Laghdaigh nó díchumasaigh beochana comhéadain.",
+        "auto": "Meaitseáil córas",
+        "reduced": "Laghdaithe",
+        "full": "Iomlán"
+      },
+      "textSize": {
+        "label": "Méid téacs",
+        "hint": "Scálaigh an dromchla léitheoireachta agus scríbhneoireachta.",
+        "sm": "Beag",
+        "base": "Réamhshocrú",
+        "lg": "Mór",
+        "xl": "An-mhór"
+      },
+      "lineSpacing": {
+        "label": "Spásáil líne",
+        "hint": "Cuir spás anála idir línte próis.",
+        "normal": "Gnáth",
+        "relaxed": "Scaoilte",
+        "loose": "Lúfar"
+      },
+      "linkUnderline": {
+        "label": "Naisc a fholíniú i gcónaí",
+        "hint": "Taispeáin fo-línte ionas nach mbíonn naisc ag brath ar dath amháin."
+      },
+      "focus": {
+        "label": "Táscaire fócais feabhsaithe",
+        "hint": "Úsáid imlíne níos tiubha, ardcodarsnachta ar fhócas."
+      },
+      "reset": {
+        "label": "Athshocraigh go réamhshocruithe",
+        "hint": "Athchóirigh gluaiseacht, méid téacs, spásáil líne, naisc, agus fócas go dtí a réamhshocruithe. Fanann do théama gan athrú.",
+        "action": "Athshocraigh"
+      }
+    },
+    "general": {
+      "title": "Ginearálta",
+      "subtitle": "Conas a léirítear LIpsum Writer de réir réamhshocraithe. Ní scriosta aon rud anseo.",
+      "comingSoonBody": "Dlús compord, laghdú gluaiseachta, infheictheacht leideanna méarchláir, agus cén radharc a osclaíonn ag tosú.",
+      "compactDensityLabel": "Dlús compord",
+      "compactDensityHint": "Sraitheanna níos dlúithe i liostaí, stuáil níos dlúithe ar gach taobh.",
+      "reduceMotionLabel": "Laghdaigh gluaiseacht",
+      "reduceMotionHint": "Ná taispeáin aistrithe beoite idir radhairc.",
+      "keyboardHintsLabel": "Taispeáin leideanna méarchláir",
+      "keyboardHintsHint": "Taispeáin aicearraí {{modifier}}-eochair i mboscaí leide agus i gcúinne na gcnaipí.",
+      "startupLabel": "Oscail ag tosú",
+      "startupHint": "An méid a fheiceann tú nuair a sheolann tú an aip.",
+      "startupOptions": {
+        "lastView": "An radharc deireanach",
+        "home": "Baile",
+        "brainSpace": "Brain space"
+      }
+    },
+    "appearance": {
+      "title": "Cuma",
+      "subtitle": "Dath, cló, dlús. An giúmar atá uait a shocrú.",
+      "comingSoonBody": "Pailéid téama curtha, dath aicme, agus dlús. Tá an lasc téama inniu i socruithe tapa ráille an domhain.",
+      "themeLabel": "Téama",
+      "themeActive": "Air",
+      "themeHint": "Trí phailéad curtha. Tiúnaíonn siad gach rud — dathanna bloc, sreangáin gruaige, fiú an ghráin.",
+      "themes": {
+        "linen": "Línéadach",
+        "linenSub": "Réamhshocrú",
+        "studio": "Stiúideo",
+        "studioSub": "Neodrach",
+        "midnight": "Meán oíche",
+        "midnightSub": "Dorcha"
+      },
+      "accentLabel": "Aicme",
+      "accentHint": "Úsáidtear do hover, fócas, fáinne eagarthóireachta gníomhach.",
+      "densityLabel": "Dlús",
+      "densityOptions": {
+        "cozy": "Cluthar",
+        "default": "Réamhshocrú",
+        "compact": "Compord"
+      }
+    },
+    "templates": {
+      "title": "Teimpléid",
+      "subtitle": "Scafall in-atháite le haghaidh spásanna agus doiciméid nua.",
+      "comingSoonBody": "Údar do theimpléid féin le codanna, ainmneacha doiciméid réamhshocraithe, agus stubaí próis.",
+      "items": {
+        "fiction": "Ficsean",
+        "fictionSub": "Lámhscríbhinn · Domhan · Ceardlann",
+        "research": "Taighde",
+        "researchSub": "Foinsí · Nótaí · Dréachtaí",
+        "journal": "Dialann",
+        "journalSub": "Laethúil · Seachtainiúil · Machnamh",
+        "essay": "Aiste",
+        "essaySub": "Imlíne · Dréachtaí · Críochnaitheach"
+      }
+    },
+    "palettes": {
+      "title": "Pailéid aibhsithe",
+      "subtitle": "Pailéid cúig sliotán in aghaidh an spáis — ainmnigh agus tiúnaigh gach dath.",
+      "comingSoonBody": "Cuir in eagar, sábháil, agus athraigh pailéid aibhsithe ainmnithe (Fianaise, Le hathbhreithniú, Tagairt…) thar spásanna.",
+      "items": {
+        "evidence": "Fianaise",
+        "revise": "Le hathbhreithniú",
+        "reference": "Tagairt",
+        "quote": "Luachan",
+        "loose": "Ceann scaoilte"
+      },
+      "rename": "Athainmnigh",
+      "tune": "Tiúnaigh"
+    },
+    "citations": {
+      "title": "Stíl luaite",
+      "subtitle": "Stíl luaite réamhshocraithe thar spásanna.",
+      "comingSoonBody": "Roghnaigh stíl uilíoch (Chicago, APA, MLA…) le sáruithe in aghaidh an spáis.",
+      "styleLabel": "Stíl réamhshocraithe",
+      "styleHint": "Úsáidtear agus lua nua á chur isteach. Tagann sáruithe in aghaidh an spáis níos déanaí.",
+      "options": {
+        "chicago": "Chicago",
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE"
+      }
+    },
+    "annotation": {
+      "title": "Nótaí mínithe",
+      "subtitle": "Nótaí imeallacha agus nótaí mínithe línte inmheánacha.",
+      "comingSoonBody": "Cineálacha nótaí mínithe, réamhshocruithe infheictheachta, agus iompar onnmhairiúcháin.",
+      "showMarginLabel": "Taispeáin nótaí imeallacha",
+      "showMarginHint": "Snámhann nótaí mínithe sa ghráta ar dheis nuair atá áit ann.",
+      "showInlineLabel": "Taispeáin aibhsithe línte inmheánacha",
+      "showInlineHint": "Sileann dath an nóta mhínithe isteach sa phróis bhunúsach.",
+      "exportLabel": "Cuir san áireamh in onnmhairiúcháin",
+      "exportHint": "Scríobhtar nótaí mínithe amach in éineacht le corp an doiciméid."
+    },
+    "export": {
+      "title": "Onnmhairiú / iompórtáil",
+      "subtitle": "Bog sonraí isteach agus amach as LIpsum Writer.",
+      "comingSoonBody": "Onnmhairiú ollmhór go .zip, iompórtáil ó bhunsraith LIpsum eile nó ó eolaire Markdown.",
+      "formatLabel": "Formáid onnmhairiúcháin",
+      "formatHint": "Úsáideann onnmhairiúcháin in aghaidh an doiciméid agus in aghaidh an spáis an réamhshocrú céanna.",
+      "formats": {
+        "markdown": "Markdown",
+        "html": "HTML",
+        "pdf": "PDF",
+        "docx": ".docx",
+        "latex": "LaTeX"
+      },
+      "importLabel": "Iompórtáil ó",
+      "importHint": "Tabhair isteach bunsraith LIpsum eile nó eolaire comhad Markdown.",
+      "importOptions": {
+        "bundle": "Bunsraith LIpsum (.zip)",
+        "markdown": "Fillteán Markdown",
+        "obsidian": "Obsidian vault"
+      },
+      "importSpaceLabel": "Iompórtáil spás",
+      "importSpaceHint": "Tabhair spás isteach sa bhrabhsálaí seo ó chartlann Writer (.zip) — íoslódáil pictiúir-ghrianghraf nó onnmhairiú sionc-fillteáin ó ghléas eile.",
+      "importChooseFile": "Roghnaigh cartlann…",
+      "importing": "Ag iompórtáil…",
+      "importFailed": "Theip ar an iompórtáil: {{message}}",
+      "comingSoonLabel": "Níos mó formáidí",
+      "comingSoonHint": "Onnmhairiú agus iompórtáil ollmhór ó fhillteáin Markdown nó ó vault Obsidian.",
+      "comingSoonTooltip": "Beartaithe — níl sé ar fáil fós.",
+      "storageLabel": "Cosaint stórála",
+      "storageHint": "Ar aontaigh an brabhsálaí sonraí na haipe seo a chosaint ar ghlanadh uathoibríoch. Iarrtar é go huathoibríoch; má shuiteálann tú an aip, is mó seans go n-aontóidh brabhsálaithe.",
+      "storagePersistent": "Cosanta",
+      "storageBestEffort": "Gan ráthaíocht",
+      "storageUnsupported": "Ní thacaítear leis sa bhrabhsálaí seo"
+    },
+    "data": {
+      "title": "Do chuid sonraí",
+      "subtitle": "Cá maireann do chuid oibre agus cé mhéad spáis a ghlacann sé.",
+      "comingSoonBody": "Úsáid IndexedDB, meastachán stórála, agus scriosadh iomlán aon-chliceáil.",
+      "storageLabel": "Stóráil á húsáid",
+      "storageValue": "≈ 12.4 MB · 4 spás, 38 doic.",
+      "engineLabel": "Inneall stórála",
+      "engineValue": "IndexedDB (brabhsálaí áitiúil)",
+      "wipeLabel": "Glan gach rud",
+      "wipeHint": "Baineann gach spás, doiciméad, agus pictiúr-ghrianghraf ón mbrabhsálaí seo. Ní féidir seo a chúlghairm.",
+      "wipeButton": "Glan sonraí áitiúla…"
+    },
+    "about": {
+      "title": "Faoi",
+      "subtitle": "Eolas tógála agus naisc.",
+      "versionLabel": "Leagan",
+      "versionValue": "{{version}}",
+      "commitLabel": "Tiomantas",
+      "builtLabel": "Tógtha",
+      "licenseLabel": "Ceadúnas",
+      "licenseValue": "PolyForm Noncommercial 1.0.0",
+      "linksLabel": "Naisc",
+      "links": {
+        "source": "Foinse",
+        "changelog": "Loga athruithe",
+        "feedback": "Seol aiseolas"
+      }
+    },
+    "typography": {
+      "title": "Cló",
+      "subtitle": "Réamhshocruithe do théacs an eagarthóra i ngach doiciméad. Is féidir le doiciméid ar leith iad a shárú i gcigire an doiciméid.",
+      "comingSoonBody": "Roghnaigh cló próis, cló UI, méid léitheoireachta réamhshocraithe, airde líne, agus tomhas do dhomhain nua.",
+      "proseFontLabel": "Cló próis",
+      "uiFontLabel": "Cló UI",
+      "proseSizeLabel": "Méid próis",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
+      "proseSizeHint": "Réamhshocrú do dhomhain nua.",
+      "lineHeightLabel": "Airde líne",
+      "measureLabel": "Tomhas",
+      "measureHint": "Leithead líne uasta.",
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Cló an eagarthóra",
+      "editorFontHint": "An cló a úsáidtear do théacs an eagarthóra. Ní athraíonn ceannteidil ná an chuid eile den chomhéadan.",
+      "editorFontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Aonleithid"
+      },
+      "editorSizeLabel": "Méid téacs an eagarthóra",
+      "editorSizeHint": "Méid téacs an eagarthóra. Ní bhaineann sé ach leis an eagarthóir.",
+      "editorSizeOptions": {
+        "sm": "Beag",
+        "base": "Réamhshocrú",
+        "lg": "Mór",
+        "xl": "An-mhór"
+      },
+      "previewLabel": "Réamhamharc",
+      "previewBody": "D’fhuascail Íosa Úrmhac na hÓighe Beannaithe pór Éava agus Ádhaimh.",
+      "perDocLabel": "Clóghrafaíocht an eagarthóra",
+      "perDocHint": "Sáraigh an réamhshocrú uilíoch don doiciméad seo.",
+      "perDocFontLabel": "Cló",
+      "perDocSizeLabel": "Méid an téacs",
+      "perDocUseDefault": "Úsáid an réamhshocrú",
+      "perDocInheritedSuffix": "(réamhshocrú)",
+      "followA11yLabel": "Lean méid téacs na hInrochtaineachta",
+      "followA11yHint": "Nuair atá sé ar siúl, athraíonn téacs an eagarthóra de réir mhéid an téacs sa chluaisín Inrochtaineacht freisin. Múch é chun méid téacs an eagarthóra a choinneáil neamhspleách air."
+    },
+    "shortcuts": {
+      "title": "Aicearraí",
+      "subtitle": "Ceangail méarchláir do nascleanúint, formáidiú, agus modhanna.",
+      "comingSoonBody": "Aicearraí in-athcheangail do scríobh/léamh/roinnt, mód fócais, agus barra uirlisí formáidithe.",
+      "navHeader": "Nascleanúint",
+      "formatHeader": "Formáidiú",
+      "modeHeader": "Modhanna",
+      "items": {
+        "openSettings": "Oscail socruithe",
+        "quickSettings": "Socruithe tapa",
+        "findInDoc": "Aimsigh sa doiciméad",
+        "toggleFocus": "Scoránaigh fócas",
+        "toggleInspector": "Scoránaigh cigire",
+        "bold": "Trom",
+        "italic": "Iodálach",
+        "underline": "Folínithe",
+        "heading1": "Ceannteideal 1",
+        "heading2": "Ceannteideal 2",
+        "write": "Mód scríbhneoireachta",
+        "read": "Mód léitheoireachta",
+        "split": "Mód roinnte"
+      }
+    },
+    "backups": {
+      "title": "Cúltacaí",
+      "subtitle": "Onnmhairigh, athchóirigh, agus déan pictiúir-ghrianghraf de do shonraí áitiúla.",
+      "comingSoonBody": "Pictiúir-ghrianghraif áitiúla sceidealaithe, onnmhairiú láimhe go .zip, agus athchóiriú ó chúltaca roimhe.",
+      "intervalLabel": "Eatramh uath-phictiúr-ghrianghraf",
+      "intervalOptions": {
+        "5min": "5 nóim",
+        "10min": "10 nóim",
+        "30min": "30 nóim",
+        "off": "As"
+      },
+      "keepLabel": "Coimeád",
+      "keepHint": "Titeann pictiúir-ghrianghraif níos sine as go huathoibríoch.",
+      "keepOptions": {
+        "last50": "Na 50 deireanach",
+        "days7": "7 lá",
+        "days30": "30 lá"
+      },
+      "latestLabel": "Is déanaí",
+      "latestValue": "12 nóim ó shin · 1,190 focal"
+    },
+    "sync": {
+      "title": "Sioncronú áitiúil",
+      "subtitle": "Brúigh do spásanna chuig fillteán dá rogha féin. Dírígh é ar fhillteán Google Drive, Dropbox, nó iCloud le sioncrónú thar ghléasanna.",
+      "unsupportedTitle": "Níl sé ar fáil sa bhrabhsálaí seo",
+      "unsupportedBody": "Teastaíonn File System Access API ó shionc fillteáin, atá ar fáil in Chrome, Edge, agus brabhsálaithe Chromium eile ar an deisce. Athraigh go brabhsálaí tacaithe lena úsáid.",
+      "folderLabel": "Fillteán sioncrónaithe",
+      "folderHint": "Scríobhann gach sionc Markdown .zip in aghaidh an spáis anseo, ag coinneáil na 5 deiridh móide latest.zip. Tá sionc ar leithligh ó Chúltacaí.",
+      "noFolder": "Gan fillteán nasctha",
+      "chooseFolder": "Roghnaigh fillteán…",
+      "changeFolder": "Athraigh…",
+      "disconnect": "Dínasctar",
+      "intervalLabel": "Uath-shionc",
+      "intervalHint": "Cé chomh minic is a shioncrónítear spásanna go huathoibríoch agus an aip oscailte agus an fillteán nasctha. Is féidir le gach spás an réamhshocrú seo a shárú.",
+      "intervalOff": "As",
+      "intervalMinutes": "{{count}} nóim",
+      "intervalDefault": "Réamhshocrú ({{label}})",
+      "syncLabel": "Sionc láimhe",
+      "pushOnlyHint": "Brú amháin faoi láthair — scríobhann sé seo do chuid sonraí áitiúla chuig an bhfillteán. Tagann athruithe a tharraingt ar ais níos déanaí.",
+      "syncNow": "Sionc anois",
+      "syncNowAll": "Sionc gach spás",
+      "reconnectHint": "Tá sionc ar sos — tá cead fillteáin de dhíth ar an mbrabhsálaí arís don seisiún seo. Nasc arís le sionc láimhe agus uathoibríoch a atosú.",
+      "reconnectButton": "Nasc arís",
+      "reconnecting": "Ag nascadh arís…",
+      "syncing": "Ag sioncrónú…",
+      "syncFailed": "Theip ar shionc: {{message}}",
+      "lastSynced": "Sioncrónaithe go deireanach {{when}}",
+      "neverSynced": "Gan sioncrónú riamh",
+      "justNow": "díreach anois",
+      "resultsTitle": "An reáchtáil deireanach",
+      "spaceOk": "Sioncrónaithe",
+      "spaceFailed": "Theip",
+      "historyTitle": "Sioncanna le déanaí",
+      "historyEmpty": "Gan sioncanna fós.",
+      "columns": {
+        "when": "Cathain",
+        "space": "Spás",
+        "kind": "Cineál",
+        "size": "Méid",
+        "status": "Stádas"
+      },
+      "kind": {
+        "auto": "Uathoibríoch",
+        "manual": "Láimhe"
+      },
+      "status": {
+        "ok": "Ceart go leor",
+        "error": "Earráid"
+      }
+    },
+    "space": {
+      "breadcrumb": "Spás · Socruithe",
+      "shellSubtitle": "Socruithe Spáis",
+      "loading": "Spás á luchtú…",
+      "groups": {
+        "thisSpace": "An spás seo",
+        "sharingMembers": "Roinnt agus comhaltaí",
+        "data": "Sonraí",
+        "dangerZone": "Contúirt"
+      },
+      "tabs": {
+        "general": "Ginearálta",
+        "docInspector": "Cigire doic.",
+        "template": "Teimpléad",
+        "palette": "Pailéad aibhsithe",
+        "sharing": "Roinnt",
+        "members": "Comhaltaí",
+        "backups": "Cúltacaí",
+        "sync": "Sionc",
+        "export": "Onnmhairiú",
+        "danger": "Crios contúirte"
+      },
+      "docInspector": {
+        "title": "Cigire doiciméad",
+        "subtitle": "Sáraigh socruithe uilíocha an chigire don spás seo."
+      },
+      "palette": {
+        "title": "Pailéad aibhsithe",
+        "subtitle": "Cúig dhath aibhsithe ainmnithe, so-thiúnaithe don spás seo.",
+        "comingSoonBody": "Athainmnigh, athdhathigh, agus athordaigh sliotáin aibhsithe an spáis seo.",
+        "items": {
+          "evidence": "Fianaise",
+          "revise": "Le hathbhreithniú",
+          "reference": "Tagairt",
+          "quote": "Luachan",
+          "loose": "Ceann scaoilte"
+        },
+        "rename": "Athainmnigh",
+        "tune": "Tiúnaigh"
+      },
+      "export": {
+        "title": "Onnmhairiú",
+        "subtitle": "Bog ábhar an spáis seo isteach in uirlis eile.",
+        "comingSoonBody": "Onnmhairigh go Markdown .zip (inniu tríd na Cúltacaí), LaTeX, HTML, nó PDF — gach rud in aon áit amháin.",
+        "formatLabel": "Formáid",
+        "formatHint": "Tagann Markdown ar dtús; leanann an chuid eile.",
+        "formats": {
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF",
+          "latex": "LaTeX"
+        },
+        "lastLabel": "Onnmhairiú deireanach",
+        "lastValue": "Riamh"
+      },
+      "general": {
+        "title": "Ginearálta",
+        "subtitle": "Sonraí aitheantais don spás seo. Cuirtear athruithe i bhfeidhm láithreach agus déantar iad a shioncrónú thar radhairc.",
+        "nameLabel": "Ainm spáis",
+        "nameHint": "Léirítear i gceanntásc an tscreathail taoibh agus i mbosca leide tíl ráille an spáis.",
+        "tagLabel": "Clib",
+        "tagHint": "Cód gearr (2–4 carachtar) léirithe ar thíl ráille an spáis."
+      },
+      "sharing": {
+        "title": "Roinnt",
+        "subtitle": "Rialú conas a roinntear an spás seo.",
+        "comingSoonBody": "Infheictheacht in aghaidh an spáis agus naisc inroinnte. Tagann le sioncrónú scamaill.",
+        "visibilityLabel": "Infheictheacht",
+        "visibilityOptions": {
+          "private": "Príobháideach",
+          "link": "Aon duine le nasc",
+          "members": "Comhaltaí amháin"
+        },
+        "linkLabel": "Nasc inroinnte",
+        "linkHint": "Léamh amháin de réir réamhshocraithe. Leanann pribhléidí eagarthóireachta Comhaltaí.",
+        "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
+        "copy": "Cóipeáil"
+      },
+      "template": {
+        "title": "Teimpléad",
+        "subtitle": "An teimpléad struchtúrach a cruthaíodh an spás seo leis.",
+        "comingSoonBody": "Níl athrú teimpléid spáis tar éis a chruthaithe tacaithe fós. Tagann nuair is féidir linn codanna agus doiciméid a imirce go sábháilte.",
+        "currentLabel": "Teimpléad reatha",
+        "currentValue": "Ficsean",
+        "currentSub": "Lámhscríbhinn · Domhan · Ceardlann",
+        "changeLabel": "Athraigh teimpléad",
+        "changeHint": "Athdhealbhaíonn codanna agus doiciméid reatha don teimpléad nua.",
+        "changeButton": "Athraigh teimpléad…"
+      },
+      "members": {
+        "title": "Comhaltaí",
+        "subtitle": "Comh-scríbhneoirí agus léirmheastóirí le rochtain ar an spás seo.",
+        "comingSoonBody": "Tabhair cuireadh do chomhoibrithe, bainistigh róil, agus déan athbhreithniú ar athruithe. Tagann le sioncrónú scamaill.",
+        "inviteLabel": "Tabhair cuireadh de réir ríomhphoist",
+        "inviteHint": "Seolfaimid nasc chucu le hdul isteach sa spás seo.",
+        "invitePlaceholder": "ainm@sampla.ie",
+        "inviteButton": "Seol cuireadh",
+        "membersLabel": "Comhaltaí",
+        "roles": {
+          "owner": "Úinéir",
+          "editor": "Eagarthóir",
+          "viewer": "Féachadóir"
+        },
+        "you": "Tú féin"
+      },
+      "backups": {
+        "title": "Cúltacaí",
+        "subtitle": "Tóg cóip den spás seo mar .zip is féidir leat a íoslódáil, a choinneáil agus a athbhunú.",
+        "retentionHint": "Ag coinneáil na {{count}} pictiúr-ghrianghraf is déanaí — baintear cinn níos sine go huathoibríoch.",
+        "snapshotNow": "Pictiúr-ghrianghraf anois",
+        "snapshotting": "Pictiúr-ghrianghraf á dhéanamh…",
+        "snapshotFailed": "Theip ar phictiúr-ghrianghraf: {{message}}",
+        "historyTitle": "Stair",
+        "empty": "Gan pictiúir-ghrianghraif fós — cruthaigh ceann le „pictiúr-ghrianghraf anois”.",
+        "columns": {
+          "when": "Cathain",
+          "kind": "Cineál",
+          "size": "Méid",
+          "actions": ""
+        },
+        "kind": {
+          "manual": "Láimhe",
+          "auto": "Uathoibríoch",
+          "snapshot": "Pictiúr-ghrianghraf"
+        },
+        "download": "Íoslódáil",
+        "delete": "Scrios",
+        "deleteConfirm": "An bhfuil tú ag iarraidh an pictiúr-ghrianghraf seo a scriosadh? Ní féidir seo a chúlghairm.",
+        "deleted": "Pictiúr-ghrianghraf scriosta.",
+        "justNow": "Díreach anois",
+        "restore": "Athchóirigh",
+        "restoreDialogTitle": "An bhfuil tú ag iarraidh an pictiúr-ghrianghraf seo a athchóiriú?",
+        "restoreDialogBody": "Cuirfear ábhar reatha an spáis seo in ionad an phictiúir-ghrianghraif. Sábháiltear pictiúr-ghrianghraf den staid reatha ar dtús, ionas gur féidir leat an t-athchóiriú seo a chúlghairm.",
+        "restoreConfirm": "Athchóirigh",
+        "restoreCancel": "Cealaigh",
+        "restoring": "Ag athchóiriú…",
+        "restored": "Pictiúr-ghrianghraf athchóirithe.",
+        "restoreFailed": "Theip ar athchóiriú: {{message}}",
+        "fileRestoreTitle": "Ag athchóiriú ó .zip íoslódáilte?",
+        "fileRestoreBody": "Iompórtáil é tríd na Socruithe Uilíocha → Onnmhairiú / iompórtáil — tagann sé ar ais mar spás nua, ag fágáil an ceann seo gan athrú."
+      },
+      "sync": {
+        "title": "Sionc",
+        "subtitle": "Brúigh an spás seo chuig an bhfillteán nasctha, de láimh nó de réir sceidil. Tá sionc ar leithligh ó Chúltacaí.",
+        "folderHint": "Ceangail fillteán in Socruithe Uilíocha → Sioncronú áitiúil. Úsáidtear an fillteán céanna do gach spás.",
+        "intervalHint": "Cé chomh minic is a shioncrónítear an spás seo go huathoibríoch. Roghnaigh Réamhshocrú le leanúint de shocrú uilíoch uath-shionc.",
+        "syncNow": "Sionc an spás seo"
+      },
+      "danger": {
+        "title": "Crios contúirte",
+        "subtitle": "Gníomhartha dochúlghairthe. Léigh go cúramach roimh leanúint ar aghaidh.",
+        "deleteCardTitle": "Scrios an spás seo",
+        "deleteCardBody": "Baineann an spás seo in éineacht le gach doiciméad, cuid, nóta Brain space, nóta mínithe, lua, agus nasc go buan. Ní féidir seo a chúlghairm.",
+        "deleteButton": "Scrios an spás seo",
+        "dialogTitle": "Scrios „{{name}}”?",
+        "dialogBody": "Baineann sé seo an spás agus a ábhar ar fad go buan. Ní féidir seo a chúlghairm.",
+        "typeToConfirm": "Clóscríobh {{name}} le deimhniú",
+        "cancel": "Cealaigh",
+        "confirm": "Scrios spás"
+      }
+    },
+    "pairing": {
+      "title": "Péireáil gléas eile",
+      "subtitle": "Taispeánann gléas amháin cód agus scanann an ceann eile é. Tosaigh ar cheann ar bith.",
+      "qrLabel": {
+        "offer": "Cód péireála ón ngléas seo",
+        "answer": "Cód freagra ón ngléas seo"
+      },
+      "payloadLabel": "Nó cóipeáil an téacs seo chuig an ngléas eile",
+      "tooLarge": "Tá an cód péireála seo rómhór le taispeáint. Cealaigh agus bain triail eile as.",
+      "symbolPosition": "Siombail {{index}} as {{total}}",
+      "previousSymbol": "Roimhe seo",
+      "nextSymbol": "Ar aghaidh",
+      "creating": "Cód an ghléis seo á ullmhú…",
+      "failed": "Níorbh fhéidir leis an ngléas seo cód péireála a ullmhú. Dún agus bain triail eile as.",
+      "expired": "Tá an cód seo as feidhm. Dún é seo ar an dá ghléas agus tosaigh as an nua — ní thógann cód nua ach nóiméad.",
+      "keyConfirmationFailed": "Stop an phéireáil toisc nárbh fhéidir leis na gléasanna an eochair chriptithe chéanna a dhearbhú. Choinnigh gach gléas a chuid scríbhneoireachta. Seiceáil an ceangal agus bain triail eile as. Déan cúltaca den dá ghléas sula n-athraíonn tú socruithe criptithe.",
+      "keyMismatch": "Níorbh fhéidir leis an ngléas seo an ceann eile a dheimhniú: phéireáil tú cheana é, ach thaispeáin sé aitheantas eile. Ná péireáil arís é — bain de liosta na ngléasanna é agus, mura raibh tú ag súil leis seo, bí airdeallach faoin líonra a bhfuil tú air.",
+      "openLabel": "Péireáil gléas eile",
+      "openHint": "Taispeáin cód is féidir leis an ngléas eile a scanadh, ionas go sioncronóidh an dá cheann go díreach.",
+      "retention": {
+        "label": "Coinnigh stair sioncronaithe ar feadh",
+        "hint": "Atógtar gléasanna a bhíonn as láthair níos faide ón ábhar reatha seachas an stair a athsheinm.",
+        "days": "{{count}} lá",
+        "oneYear": "1 bhliain"
+      },
+      "scan": {
+        "title": "Léigh an cód ón ngléas eile",
+        "cameraLabel": "Dírigh an ceamara ar an gcód",
+        "cameraStartLabel": "Úsáid an ceamara",
+        "cameraStopLabel": "Stop an ceamara",
+        "cameraScanningLabel": "Cód á lorg…",
+        "cameraDeniedLabel": "Diúltaíodh cead don cheamara. Is féidir leat grianghraf a uaslódáil nó an cód a ghreamú thíos fós.",
+        "cameraUnavailableLabel": "Níl aon cheamara ar fáil ar an ngléas seo. Is féidir leat grianghraf a uaslódáil nó an cód a ghreamú thíos fós.",
+        "fileLabel": "Uaslódáil grianghraf den chód",
+        "pasteLabel": "Nó greamaigh téacs an chóid",
+        "submitLabel": "Úsáid an cód seo",
+        "unreadableLabel": "Níorbh fhéidir cód péireála a léamh ón íomhá sin.",
+        "unrecognised": "Ní cosúil gur cód péireála ón ngléas eile é sin.",
+        "wrongSession": "Baineann an cód sin le hiarracht péireála eile. Tosaigh as an nua chun é a úsáid.",
+        "progress_one": "Léadh {{received}} as {{total}} siombail. Le scanadh fós: siombail {{missing}}.",
+        "progress_other": "Léadh {{received}} as {{total}} siombail. Le scanadh fós: siombailí {{missing}}.",
+        "progress_two": "Léadh {{received}} as {{total}} siombail. Le scanadh fós: siombailí {{missing}}.",
+        "progress_few": "Léadh {{received}} as {{total}} siombail. Le scanadh fós: siombailí {{missing}}.",
+        "progress_many": "Léadh {{received}} as {{total}} siombail. Le scanadh fós: siombailí {{missing}}.",
+        "complete": "Léadh gach siombail."
+      },
+      "authenticating": "An cód ón ngléas eile á sheiceáil…",
+      "confirm": {
+        "title": "Seiceáil go bhfuil na cóid mar an gcéanna",
+        "body": "Ba chóir go dtaispeánfadh an dá ghléas na sé dhigit chéanna. Ná lean ar aghaidh ach más amhlaidh atá.",
+        "codeLabel": "Cód deimhnithe",
+        "action": "Tá na cóid mar an gcéanna",
+        "mismatch": "Má tá siad difriúil, dún é seo agus tosaigh as an nua."
+      },
+      "complete": {
+        "title": "Gléasanna péireáilte",
+        "body": "Tá muinín ag an ngléas seo agus ag do ghléas eile as a chéile anois."
+      },
+      "startStep": {
+        "body": "Taispeánann gléas amháin cód agus scanann an ceann eile é. Roghnaigh cad a dhéanann an gléas seo ar dtús.",
+        "showAction": "Taispeáin cód chun péireáil a thosú",
+        "scanAction": "Scan an cód ar an ngléas eile"
+      },
+      "offerStep": {
+        "body": "Ar an ngléas eile, oscail “Péireáil gléas eile”, ansin scan an cód seo.",
+        "scanAction": "Tá sé scanta — scan a fhreagra",
+        "showAction": "Taispeáin mo chód arís",
+        "ownCode": "Sin cód an ghléis seo féin. Scan an ceann atá ar an ngléas eile."
+      },
+      "replyStep": {
+        "body": "Beagnach réidh. Scan an freagra seo leis an ngléas ar thosaigh tú air.",
+        "revealAction": "Taispeáin an cód don ghléas eile",
+        "done": "Tá an cód scanta",
+        "showAction": "Taispeáin an cód arís"
+      }
+    },
+    "devices": {
+      "title": "Sioncronú gléasanna",
+      "subtitle": "Coinnigh do chuid scríbhneoireachta mar an gcéanna ar do ghléasanna go léir. Ceanglaíonn gléasanna go díreach lena chéile — ní théann aon rud trí fhreastalaí.",
+      "list": {
+        "empty": "Níl aon ghléas eile ann fós. Péireáil ceann chun do chuid scríbhneoireachta a choinneáil mar an gcéanna ar an dá cheann.",
+        "thisDevice": "An gléas seo",
+        "removed": "Bainte",
+        "added": "Péireáilte {{date}}",
+        "lastConnected": "Ceangailte go deireanach {{when}}",
+        "neverConnected": "Gan cheangal ó péireáladh é",
+        "remove": "Bain",
+        "linkConnected": "Ceangailte",
+        "linkConnecting": "Ag ceangal",
+        "linkDropped": "Dícheangailte",
+        "linkIdle": "Gan cheangal",
+        "reconnect": "Nasc arís",
+        "reconnectLabel": "Athcheangail {{name}}",
+        "reconnectUnnamed": "Athcheangail an gléas péireáilte seo",
+        "removalLimitation": "Má bhaintear gléas, dícheanglaítear láithreach é agus ní féidir leis athcheangal, ach ní féidir an scríbhneoireacht atá air cheana a scriosadh. Glac leis go bhfuil gach rud fós ar ghléas caillte. Ní buan é an baint: má phéireálann tú arís é — agus na digití dearbhaithe arís ar an dá thaobh — tosóidh an sioncronú arís."
+      }
+    },
+    "profile": {
+      "title": "Próifíl",
+      "subtitle": "Conas a fheictear tú agus tú ag comhoibriú. Stóráilte ar an ngléas seo amháin.",
+      "nameLabel": "Ainm taispeána",
+      "nameHint": "Le feiceáil in aice le do chúrsóir agus tú ag comhoibriú. Roghnach.",
+      "namePlaceholder": "Gan ainm",
+      "hueLabel": "Dath láithreachta",
+      "hueHint": "An dath a thaispeánann do chúrsóir agus do rogha do dhaoine eile.",
+      "hues": {
+        "presence-1": "Terracotta",
+        "presence-2": "Gorm slinne",
+        "presence-3": "Caonach",
+        "presence-4": "Pluma",
+        "presence-5": "Ócar"
+      },
+      "privacyNotice": "Ní fhágann do phróifíl an gléas seo choíche. Marcálann sí do chuid scríbhneoireachta agus do chúrsóir nuair a oibríonn tú i níos mó ná cluaisín amháin."
+    },
+    "cloud": {
+      "title": "Sioncronú néil (béite)",
+      "subtitle": "Sioncronaigh an spás seo idir do ghléasanna. Criptítear an scríbhneoireacht ar an ngléas seo sula n-uaslódáiltear í — ní féidir linn í a léamh choíche.",
+      "signIn": "Sínigh isteach",
+      "signOut": "Sínigh amach",
+      "signInHint": "Socraigh do fhrása faire ar dtús — ní féidir leis an sioncronú tosú go dtí gur féidir do chuid scríbhneoireachta a chriptiú.",
+      "signInBlocked": "Tá scríbhneoireacht neamhchriptithe ar an ngléas seo. Socraigh do fhrása faire ar dtús, ionas go gcripteofar í roimh an sioncronú.",
+      "signInFailed": "Níor éirigh leis an síniú isteach. Bain triail eile as.",
+      "ack": {
+        "title": "Sula síníonn tú isteach",
+        "description": "Níl an sioncronú néil anseo ach chun a thaispeáint conas a oibríonn sioncronú.",
+        "noServer": "Níl a freastalaí féin ag an aip — is aip áitiúil í a ritheann ar do ghléas, agus is ann atá do chuid scríbhneoireachta. Cuirtear sioncronú ar fáil trí Dexie Cloud le triail a bhaint as.",
+        "evaluation": "Cruthaítear cuntas trialach go huathoibríoch nuair a shíníonn tú isteach, mura bhfuil ceann agat cheana. Ní mhaireann cuntais trialach ach 3 lá — ina dhiaidh sin, d’fhéadfaí an cuntas agus na sonraí sioncronaithe a chailleadh.",
+        "confirmLabel": "Tuigim gur cuntas trialach sealadach é seo agus go bhféadfaí na sonraí sioncronaithe a chailleadh tar éis 3 lá",
+        "backupLabel": "Chuir mé sioncronú áitiúil gléasanna agus/nó cúltaca ar siúl (roghnach)",
+        "continue": "Lean ar aghaidh",
+        "cancel": "Cealaigh"
+      },
+      "keyless": {
+        "checkingTitle": "Do chuntas á fháil…",
+        "checkingBody": "Á sheiceáil an bhfuil eochair chriptithe ag do chuntas cheana. Ní thógann sé seo ach nóiméad.",
+        "fetchFailedTitle": "Níorbh fhéidir do chuntas a fháil",
+        "fetchFailedBody": "Níorbh fhéidir linn an tseirbhís sioncronaithe a bhaint amach chun do chuntas a sheiceáil. Tá do chuid scríbhneoireachta ar an ngléas seo slán.",
+        "fetchRetry": "Bain triail eile as",
+        "offlineTitle": "Tá tú as líne",
+        "offlineBody": "Críochnóimid ag fáil do chuntais chomh luath agus a bheidh tú ar líne arís.",
+        "lockedTitle": "Tá do chuid scríbhneoireachta faoi ghlas ar an ngléas seo",
+        "lockedBody": "Tá eochair chriptithe ag an gcuntas seo cheana. Cuir isteach an frása faire a chruthaigh tú ar ghléas eile chun é a dhíghlasáil anseo.",
+        "lockedAction": "Díghlasáil anois",
+        "noKeyTitle": "Níl eochair chriptithe ag an gcuntas seo fós",
+        "noKeyBody": "Socraigh frása faire chun do chuid scríbhneoireachta a chriptiú roimh an sioncronú. Úsáidfidh tú é chun do ghléasanna eile a dhíghlasáil freisin.",
+        "noKeyAction": "Socraigh criptiú"
+      },
+      "forgetDevice": "Déan dearmad ar chriptiú ar an ngléas seo",
+      "forgetDeviceHint": "Baineann sé seo an eochair den bhrabhsálaí seo. Ní dhéantar difear do shonraí sioncronaithe ná do ghléasanna eile.",
+      "setUp": "Socraigh criptiú",
+      "unlock": "Díghlasáil ar an ngléas seo",
+      "email": {
+        "label": "Ríomhphost",
+        "placeholder": "tusa@example.com",
+        "submit": "Lean ar aghaidh",
+        "cancel": "Cealaigh"
+      },
+      "otp": {
+        "label": "Cód aonuaire",
+        "submit": "Deimhnigh",
+        "cancel": "Cealaigh"
+      },
+      "passphrase": {
+        "title": "Cruthaigh do fhrása faire",
+        "description": "Criptíonn an frása faire do chuid scríbhneoireachta sula n-uaslódáiltear í. Roghnaigh rud fada a mbeidh cuimhne agat air — 12 charachtar ar a laghad.",
+        "label": "Frása faire",
+        "confirmLabel": "Dearbhaigh an frása faire",
+        "placeholder": "12 Charachtar ar a laghad",
+        "tooShort": "Úsáid 12 charachtar ar a laghad.",
+        "mismatch": "Níl na frásaí faire mar an gcéanna.",
+        "strength": "Neart",
+        "hintWeak": "Lag",
+        "hintFair": "Measartha",
+        "hintStrong": "Láidir",
+        "submit": "Cruthaigh",
+        "cancel": "Cealaigh"
+      },
+      "unlockDialog": {
+        "title": "Díghlasáil an gléas seo",
+        "description": "Cuir isteach do fhrása faire chun do chuid scríbhneoireachta a dhíchriptiú ar an ngléas seo.",
+        "label": "Frása faire",
+        "submit": "Díghlasáil",
+        "cancel": "Cealaigh",
+        "wrong": "Níl an frása faire sin ceart. Bain triail eile as, nó úsáid do chód athshlánaithe.",
+        "useRecovery": "Úsáid cód athshlánaithe ina ionad",
+        "recoveryLabel": "Cód athshlánaithe",
+        "recoverySubmit": "Athshlánaigh",
+        "recoveryWrong": "Ní oireann an cód athshlánaithe sin don chuntas seo.",
+        "noEscrow": "Níl eochair le díghlasáil ar an ngléas seo fós. Sínigh isteach ar dtús — tagann an eochair chriptithe le sonraí do chuntais.",
+        "failed": "Tharla fadhb leis an díghlasáil. Bain triail eile as."
+      },
+      "recovery": {
+        "title": "Sábháil do chód athshlánaithe",
+        "description": "Is é seo an t-aon bhealach ar ais chuig do chuid scríbhneoireachta criptithe má dhéanann gach gléas dearmad ar an bhfrása faire. Coinnigh in áit shábháilte é — ní féidir linn é a thaispeáint arís.",
+        "passphraseNote": "Tá sé áisiúil an frása faire a choinneáil ar an ngléas seo, agus cosnaíonn sé an chóip ar ár bhfreastalaithe — ach ní chabhraíonn sé má chailltear nó má ghoidtear an gléas.",
+        "codeNote": "Is é an cód athshlánaithe an t-aon bhealach ar ais má dhéanann gach gléas dearmad ar an bhfrása faire. Má chailleann tú an frása faire agus an cód seo araon, ní féidir do chuid scríbhneoireachta a athshlánú.",
+        "confirmStored": "Tá mo chód athshlánaithe curtha in áit shábháilte agam",
+        "done": "Déanta"
+      },
+      "status": {
+        "label": "Sionc",
+        "initial": "Ag tosú",
+        "notInSync": "Ag fanacht le sioncronú",
+        "pushing": "Athruithe á n-uaslódáil",
+        "pulling": "Athruithe á n-íoslódáil",
+        "inSync": "Cothrom le dáta",
+        "offline": "As líne",
+        "error": "Fadhb sioncronaithe"
+      },
+      "reconcile": {
+        "failedTitle": "Níorbh fhéidir an sioncronú a chríochnú",
+        "failedBody": "Tá roinnt athruithe ó do ghléasanna eile fós le cur i bhfeidhm. Tá do chuid scríbhneoireachta slán — níor cailleadh aon rud.",
+        "retry": "Bain triail eile as"
+      },
+      "disclosure": {
+        "title": "Cad a fheiceann an freastalaí agus cad nach bhfeiceann",
+        "hiddenTitle": "Cad nach bhfeiceann sé choíche",
+        "visibleTitle": "Cad a fheiceann sé",
+        "encrypted": "Do chuid scríbhneoireachta. Criptítear ábhar doiciméad agus nótaí, teidil, anótálacha agus sonraí luachana ar an ngléas seo sula n-uaslódáiltear iad, mar sin ní stórálann an freastalaí ach téacs criptithe.",
+        "ids": "Aitheantóirí taifead agus conas a nasctar taifid lena chéile",
+        "timestamps": "Cathain a cruthaíodh agus a athraíodh taifid",
+        "kinds": "Na cineálacha nótaí, mar aon le heochracha agus blianta luachana",
+        "email": "An seoladh ríomhphoist lena síníonn tú isteach",
+        "network": "Amanna sioncronaithe agus do sheoladh IP"
+      },
+      "conflict": {
+        "bannerTitle": "Cuireadh na nótaí seo faoi ghlas ar ghléas eile",
+        "bannerBody": "Cuir isteach an frása faire a chruthaigh tú ansin chun iad a dhíghlasáil.",
+        "bannerAction": "Díghlasáil anois",
+        "unlockTitle": "Díghlasáil do nótaí",
+        "unlockDescription": "Cuir isteach an frása faire a chruthaigh tú ar do ghléas eile. Úsáidfidh tú an ceann sin as seo amach.",
+        "unlockLabel": "Frása faire",
+        "unlockSubmit": "Díghlasáil",
+        "unlockWrong": "Níl an frása faire sin ceart. Bain triail eile as.",
+        "noPassphrase": "Níl an frása faire sin agam",
+        "eraseTitle": "Scrios cóip an chuntais?",
+        "eraseBody": "Nuair a shioncronóidh an gléas seo, scriosfaidh Writer nótaí agus ceangaltáin chriptithe an chuntais. Coinnítear scríbhneoireacht is féidir leat a oscailt ar an ngléas seo.",
+        "eraseWarningTitle": "Ní féidir é seo a chealú",
+        "eraseWarningBody": "Ní féidir leat an chóip scriosta a athshlánú ó do chuntas. D’fhéadfadh cóipeanna áitiúla agus cúltacaí a bheith ar ghléasanna eile fós.",
+        "eraseFailed": "Níorbh fhéidir le Writer cóip an chuntais a scriosadh. Seiceáil go bhfuil tú sínithe isteach sa chuntas ceart agus bain triail eile as, nó téigh siar chun do nótaí a dhíghlasáil.",
+        "eraseWord": "SCRIOS",
+        "eraseConfirmLabel": "Clóscríobh {{word}} chun dearbhú",
+        "eraseConfirm": "Scrios cóip an chuntais",
+        "eraseBack": "Ar ais"
+      },
+      "deviceLimit": {
+        "title": "Tá ceithre ghléas ag an gcuntas seo cheana",
+        "body": "Tá an sioncronú néil i mbéite agus tacaíonn sé le ceithre ghléas faoi láthair. Saor áit gléis nach n-úsáideann tú a thuilleadh, nó sínigh amach ar cheann díobh, ansin bain triail eile as anseo.",
+        "betaNotice": "Tá an sioncronú néil i mbéite: ceithre ghléas in aghaidh an chuntais faoi láthair, agus tuilleadh níos déanaí. Coinnigh cúltacaí áitiúla de scríbhneoireacht thábhachtach ar ghléas amháin ar a laghad."
+      },
+      "devices": {
+        "title": "Do ghléasanna",
+        "count": "{{used}} as {{limit}} gléas in úsáid",
+        "thisDevice": "An gléas seo",
+        "deviceLabel": "Gléas {{number}}",
+        "thisDeviceBadge": "An gléas seo",
+        "inactiveBadge": "Neamhghníomhach",
+        "joined": "Curtha leis {{date}}",
+        "lastSeen": "Feicthe go deireanach {{when}}",
+        "empty": "Níl aon ghléas ann fós. Beidh an ceann seo ar an liosta nuair a bheidh do chuid scríbhneoireachta criptithe.",
+        "signOut": "Sínigh amach",
+        "signOutAria": "Sínigh amach ar an ngléas seo",
+        "revoke": "Saor áit",
+        "revokeAria": "Saor áit {{name}}",
+        "revokeTitle": "Saor áit an ghléis seo?",
+        "revokeBody": "Bíonn an áit saor láithreach, mar sin is féidir le gléas eile í a thógáil. Iarrtar ar an ngléas síniú amach, ach leanann sé ag sioncronú go dtí sin.",
+        "revokeConfirm": "Saor áit",
+        "revokeCancel": "Cealaigh"
+      },
+      "revoked": {
+        "title": "Saoradh áit an ghléis seo ar do chuntas",
+        "body": "Níl áit aige a thuilleadh. Sínigh amach chun críochnú — fanann do chuid scríbhneoireachta ar an ngléas seo."
+      },
+      "backupNudge": {
+        "title": "Níl na nótaí seo ach ar an ngléas seo",
+        "body": "Sínigh isteach chun cúltaca a dhéanamh díobh. Go dtí sin, cailltear iad má ghlanann tú an brabhsálaí."
+      },
+      "tabTitle": "Sioncronú néil",
+      "tabSubtitle": "Sínigh isteach chun do chuid scríbhneoireachta a shioncronú idir gléasanna tríd an néal, criptithe ionas nach féidir leis an bhfreastalaí í a léamh."
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Caillte sna himill",
+    "body": "Níl an leathanach sin ann (fós).",
+    "goHome": "Téigh abhaile"
+  },
+  "templates": {
+    "crumb": "01 — Cineál Seomra",
+    "headingMain": "Cén cineál spáis",
+    "headingAccent": "atá tú ag tosú?",
+    "chooseLegend": "Roghnaigh teimpléad",
+    "stage": {
+      "pre-alpha": "Turgnamhach",
+      "alpha": "Luath",
+      "beta": "Béite"
+    },
+    "nameLabel": "Ainm",
+    "tagLabel": "Clib",
+    "syncLabel": "Sioncrónú scamaill —",
+    "syncValue": "As, áitiúil",
+    "syncTooltip": "Níl sioncrónú scamaill ar fáil — tá an aip seo áitiúil amháin faoi láthair.",
+    "creating": "Ag cruthú…",
+    "submitLabel": "Iontráil {{name}}",
+    "newSpace": "Spás nua",
+    "back": "Ar ais",
+    "lock": {
+      "mismatchTitle": "Athraíodh eochair chriptithe do chuntais",
+      "mismatchBody": "Tá eochair eile ag an ngléas seo, mar sin tá cruthú spásanna ar sos. Réitigh coimhlint na n-eochracha i socruithe an chuntais.",
+      "keylessTitle": "Tá do chuid scríbhneoireachta faoi ghlas ar an ngléas seo",
+      "keylessBody": "Tá tú sínithe isteach gan eochair chriptithe, mar sin tá cruthú spásanna ar sos. Díghlasáil nó socraigh criptiú i socruithe an chuntais.",
+      "lockedTitle": "Tá do chuid scríbhneoireachta faoi ghlas",
+      "lockedBody": "Níorbh fhéidir an spás a chruthú toisc go bhfuil an criptiú faoi ghlas ar an ngléas seo. Réitigh é i socruithe an chuntais, ansin bain triail eile as.",
+      "failedTitle": "Tharla fadhb",
+      "failedBody": "Níorbh fhéidir an spás a chruthú. Bain triail eile as.",
+      "action": "Oscail socruithe an tsioncronaithe néil"
+    }
+  },
+  "dump": {
+    "headerCount": "Brain space · {{count}} gan sórtáil"
+  },
+  "notebook": {
+    "choosePhotos": "Roghnaigh grianghraif",
+    "takePhoto": "Tóg grianghraf",
+    "emptyTitle": "Níl aon leathanach ann fós",
+    "emptyBody": "Cuir grianghraf leis nó roghnaigh roinnt íomhánna chun tús a chur leis an leabhar nótaí seo.",
+    "processing": "Leathanaigh an leabhair nótaí á n-ullmhú…",
+    "importError": "Níorbh fhéidir an grianghraf roghnaithe a chur leis",
+    "remainingPhotos_zero": "Tá an leabhar nótaí seo lán. Scrios leathanach nó roghnaigh leabhar nótaí eile.",
+    "remainingPhotos_one": "Is féidir leat 1 ghrianghraf eile a chur leis an leabhar nótaí seo. Roghnaigh grianghraf amháin chun triail eile a bhaint as.",
+    "remainingPhotos_other": "Is féidir leat suas le {{count}} grianghraf eile a chur leis an leabhar nótaí seo. Roghnaigh níos lú grianghraf chun triail eile a bhaint as.",
+    "remainingPhotos_two": "Is féidir leat suas le {{count}} ghrianghraf eile a chur leis an leabhar nótaí seo. Roghnaigh níos lú grianghraf chun triail eile a bhaint as.",
+    "remainingPhotos_few": "Is féidir leat suas le {{count}} ghrianghraf eile a chur leis an leabhar nótaí seo. Roghnaigh níos lú grianghraf chun triail eile a bhaint as.",
+    "remainingPhotos_many": "Is féidir leat suas le {{count}} ngrianghraf eile a chur leis an leabhar nótaí seo. Roghnaigh níos lú grianghraf chun triail eile a bhaint as.",
+    "pageUnavailable": "Níl íomhá an leathanaigh seo ar fáil.",
+    "loading": "Leabhar nótaí á lódáil…",
+    "pageRail": "Leathanaigh an leabhair nótaí",
+    "pageLabel": "Leathanach {{page}}",
+    "pagePosition": "Leathanach {{current}} as {{total}}",
+    "previousPage": "Leathanach roimhe",
+    "nextPage": "An chéad leathanach eile",
+    "pageActions": "Gníomhartha leathanaigh",
+    "rotateClockwise": "Rothlaigh ar deiseal",
+    "moveEarlier": "Bog níos luaithe",
+    "moveLater": "Bog níos déanaí",
+    "deletePage": "Scrios an leathanach",
+    "deletePageTitle": "Scrios an leathanach?",
+    "deletePageDescription": "Scriosfar an leathanach agus a íomhánna stóráilte go buan.",
+    "cancel": "Cealaigh",
+    "originalView": "Bunleagan",
+    "vectorView": "Veicteoir",
+    "vectorPage": "Leathanach {{page}} mar veicteoir",
+    "vectorInvalid": "Níorbh fhéidir an leathanach veicteora stóráilte a bhailíochtú. Tá an bhuníomhá ar fáil fós.",
+    "pageActionError": "Níorbh fhéidir an leathanach seo a nuashonrú"
+  },
+  "brainSpace": {
+    "canvas": {
+      "pdfFailed": "Níorbh fhéidir an PDF seo a chur le BrainSpace. Seiceáil go bhfuil an comhad i leabharlann an spáis seo agus bain triail eile as.",
+      "emptyTitle": "Tosaigh ag caitheamh amach",
+      "emptyHint": "Roghnaigh cineál cárta thíos",
+      "pendingHint": "Shift-cliceáil nóta eile le nascadh · esc le cealú"
+    },
+    "note": {
+      "deleteNote": "Scrios nóta",
+      "addPicture": "Cuir pictiúr leis",
+      "addPictureCta": "Cuir pictiúr leis",
+      "openLinkedDoc": "Oscail doiciméad nasctha",
+      "openLinkedPdf": "Oscail an PDF nasctha",
+      "pdfUnavailable": "Níl an PDF ar fáil",
+      "fetchedContent": "Ábhar faighte",
+      "openDetailsLabel": "Oscail sonraí",
+      "openDetailsTitle": "Oscail painéal sonraí",
+      "titlePlaceholder": "Teideal",
+      "addTitleCta": "Teideal",
+      "bodyEmpty": "(Cliceáil le scríobh)",
+      "viewImage": "Féach ar {{name}}",
+      "removeImage": "Bain {{name}}",
+      "resize": "Athraigh méid nóta",
+      "days": {
+        "sun": "Dom",
+        "mon": "Luan",
+        "tue": "Máirt",
+        "wed": "Céad",
+        "thu": "Déar",
+        "fri": "Aoine",
+        "sat": "Sath"
+      }
+    },
+    "drawer": {
+      "title": "Sonraí nóta",
+      "description": "Cuir in eagar an nóta roghnaithe agus bainistigh a chuid naisc.",
+      "untitledPlaceholder": "Gan teideal",
+      "titleAriaLabel": "Teideal nóta",
+      "closeAriaLabel": "Dún tarraiceán",
+      "bodyLabel": "Corp",
+      "bodyPlaceholder": "Scríobh rud éigin…",
+      "picturesLabel": "Pictiúir",
+      "addPicture": "Cuir pictiúr leis",
+      "pictureLimitHint": "Teorainn {{count}} bainte amach — bain ceann le ceann eile a chur leis.",
+      "linkedDocLabel": "Doiciméad Nasctha",
+      "noLinkedDoc": "— Gan doic. nasctha —",
+      "untitledDoc": "Gan teideal",
+      "openDoc": "Oscail",
+      "incomingConnection": "Nasc isteach",
+      "outgoingConnection": "Nasc amach",
+      "connectionsHeading": "Naisc ({{count}})",
+      "connectionsEmpty": "Shift-cliceáil nóta eile ar an gcanabhas le nascadh.",
+      "untitledNote": "(gan teideal)",
+      "removeConnection": "Bain nasc",
+      "deleteNote": "Scrios nóta"
+    },
+    "kinds": {
+      "note": "Smaoineamh",
+      "char": "Duine",
+      "place": "Áit",
+      "lore": "Seanchas",
+      "question": "Ceist",
+      "source": "Foinse",
+      "claim": "Maíomh",
+      "figure": "Fíor",
+      "todo": "Le déanamh",
+      "loose-end": "Ceann scaoilte",
+      "blank": "Bán",
+      "image": "Íomhá",
+      "pdf": "PDF"
+    }
+  },
+  "split": {
+    "title": "Radharc roinnte",
+    "mobileWarning": "Teastaíonn scáileán níos mó ón radharc roinnte.",
+    "mobileNote": "Oscail an doiciméad seo i mód scríbhneoireachta ina ionad sin.",
+    "openInWrite": "Oscail in Write →",
+    "leftPrefix": "Clié —",
+    "rightPrefix": "Deas —",
+    "rightPaneAria": "Doiciméad phána deis",
+    "noOtherDocs": "(gan doiciméid eile)",
+    "brainSpaceOption": "Brain space",
+    "libraryOption": "Leabharlann",
+    "citationsOption": "Luachana",
+    "pickDoc": "Roghnaigh doiciméad ón roghchlár anuas thuas.",
+    "dividerAria": "Athraigh méid phánna roinnte"
+  },
+  "citationsDrawer": {
+    "title": "Luachana",
+    "description": "Cuardaigh, iompórtáil, agus onnmhairigh luachana don spás seo.",
+    "close": "Dún luachana",
+    "expand": "Oscail luachana i radharc iomlán"
+  },
+  "citations": {
+    "types": {
+      "book": "Leabhar",
+      "article": "Alt",
+      "chapter": "Caibidil",
+      "misc": "Eile"
+    },
+    "title": "Luachana",
+    "breadcrumb": "Foinsí / ",
+    "entries": "{{count}} iontrálacha",
+    "searchPlaceholder": "Údair, clibeanna, bliain…",
+    "upload": "Uaslódáil .bib / .ris",
+    "add": "Cuir leis",
+    "cancel": "Cealaigh",
+    "columns": {
+      "tag": "Clib",
+      "authors": "Údair",
+      "title": "Teideal",
+      "year": "Bliain",
+      "type": "Cineál",
+      "used": "Úsáidte"
+    },
+    "style": "Stíl — Chicago (Údar-dáta)",
+    "exportBib": "Onnmhairigh Mar .bib",
+    "summary": "{{filtered}} á taispeáint · {{shown}} ar an leathanach seo",
+    "prevPage": "Leathanach roimhe",
+    "nextPage": "An chéad leathanach eile",
+    "empty": "Gan luachana fós",
+    "noMatch": "Ní meaitseálann aon sraith do chuardach.",
+    "importHint": "Iompórtáil .bib nó cuir ceann leis de láimh.",
+    "pasteHeader": "Greamaigh BibTeX nó teideal",
+    "addCitation": "Cuir lua leis",
+    "manualCancel": "Cealaigh",
+    "adding": "Ag cur leis…",
+    "parsing": "Ag parsáil {{name}}…",
+    "imported": "Iompórtáladh {{added}} lua{{addedPlural}}{{skippedSuffix}}.",
+    "skippedSuffix": ", léimadh thar {{skipped}} dúblach{{skippedPlural}}",
+    "skippedSuffixShort": ", léimadh thar {{skipped}}",
+    "failed": "Theip ar pharsáil: {{message}}",
+    "failedManual": "Theip: {{message}}",
+    "addedOne": "Cuireadh 1 lua leis.",
+    "unknownAuthor": "(anaithnid)",
+    "unknownError": "earráid anaithnid",
+    "edit": {
+      "save": "Sábháil",
+      "saving": "Ag sábháil…",
+      "cancel": "Cealaigh",
+      "delete": "Scrios",
+      "edit": "Cuir in eagar",
+      "tagLabel": "Clib",
+      "authorsLabel": "Údair",
+      "titleLabel": "Teideal",
+      "yearLabel": "Bliain",
+      "typeLabel": "Cineál",
+      "duplicateKey": "Tá an chlib „{{key}}” á húsáid cheana féin sa spás seo.",
+      "updated": "Nuashonraíodh 1 lua.",
+      "deleteOne": "Scriosadh 1 lua.",
+      "confirmDeleteUsed": "Úsáidtear an lua seo {{count}}× i do chuid doiciméad. Scrios ar aon nós?",
+      "confirmDeleteSingle": "Scrios lua „{{key}}”? Ní féidir seo a chúlghairm.",
+      "untitled": "(gan teideal)"
+    },
+    "bulk": {
+      "selectedSummary": "{{count}} roghnaithe",
+      "deleteSelected": "Scrios",
+      "setTypePrompt": "Socraigh cineál",
+      "setTypeAria": "Socraigh cineál do luachana roghnaithe",
+      "chooseOption": "Roghnaigh…",
+      "ariaLabel": "Gníomhartha ollmhóra",
+      "clearSelection": "Glan",
+      "deleted": "Scriosadh {{count}} lua.",
+      "typeApplied": "Socraíodh cineál go {{type}} ar {{count}} lua.",
+      "confirmDelete": "Scrios {{count}} lua(chana)? Ní féidir seo a chúlghairm."
+    },
+    "row": {
+      "selectAllAria": "Roghnaigh gach lua ar an leathanach seo",
+      "viewCitationAria": "Féach ar lua {{key}}",
+      "selectCitationAria": "Roghnaigh lua {{key}}",
+      "collapseCitationAria": "Crap lua {{key}}",
+      "usedCount": "{{count}}× úsáidte",
+      "unused": "Gan úsáid",
+      "copyTag": "Cóipeáil clib",
+      "copyTagAria": "Cóipeáil clib {{value}}",
+      "copiedTitle": "Cóipeáilte",
+      "copiedTagAria": "Cóipeáladh clib {{value}}"
+    },
+    "manualAdd": {
+      "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Leabharlann",
+    "heading": "Leabharlann",
+    "emptyCaption": "Uaslódáil PDF chun é a léamh agus a aibhsiú in aice le do chuid scríbhneoireachta.",
+    "upload": {
+      "action": "Cuir PDF leis",
+      "busy": "PDF á chur leis…",
+      "reason": {
+        "failed": "Níorbh fhéidir {{name}} a uaslódáil.",
+        "mime": "Ní PDF é {{name}}.",
+        "size": "Tá {{name}} os cionn na teorann 50 MB.",
+        "not-pdf": "Ní PDF bailí é {{name}}.",
+        "corrupt": "Níorbh fhéidir {{name}} a léamh — d’fhéadfadh sé a bheith truaillithe."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} leathanach",
+      "pages_other": "{{count}} leathanach",
+      "pages_two": "{{count}} leathanach",
+      "pages_few": "{{count}} leathanach",
+      "pages_many": "{{count}} leathanach",
+      "openAria": "Oscail {{name}}",
+      "deleteAria": "Scrios {{name}}",
+      "deleteTitle": "Scrios an PDF seo?",
+      "deleteDescription": "Scriosfar a aibhsithe. Coinneoidh nótaí a dtéacs ach caillfidh siad a bhfoinse.",
+      "deleteConfirm": "Scrios",
+      "deleteCancel": "Cealaigh"
+    },
+    "row": {
+      "highlights_one": "{{count}} aibhsiú",
+      "highlights_other": "{{count}} aibhsiú",
+      "highlights_two": "{{count}} aibhsiú",
+      "highlights_few": "{{count}} aibhsiú",
+      "highlights_many": "{{count}} n-aibhsiú",
+      "noHighlights": "—",
+      "menuAria": "Gníomhartha do {{name}}",
+      "menuOpen": "Oscail",
+      "menuDelete": "Scrios…"
+    },
+    "list": {
+      "counts": "{{pdfs}} PDF · {{annotations}} anótáil",
+      "searchPlaceholder": "Cuardaigh teideal, údar, clib…",
+      "searchLabel": "Cuardaigh sa leabharlann",
+      "filtersLabel": "Scag an leabharlann",
+      "filterAll": "Gach ceann",
+      "filterUnread": "Gan léamh",
+      "filterAnnotated": "Anótáilte",
+      "filterCited": "Luaite",
+      "citedUnavailable": "Teastaíonn naisc luachana — níl siad ar fáil fós.",
+      "sortValue": "Sórtáil: {{value}}",
+      "sortRecent": "Le déanaí",
+      "sortName": "Ainm",
+      "sortPages": "Leathanaigh",
+      "groupToday": "Curtha leis inniu",
+      "groupThisWeek": "Níos luaithe an tseachtain seo",
+      "empty": "Níl aon PDF ag teacht leis.",
+      "footerShowing": "{{shown}} as {{total}} á dtaispeáint · Scaoil comhaid áit ar bith ar an leathanach seo",
+      "footerBrainSpace": "Is roghnach é a chur le <strong>brain space</strong> — ón léitheoir, nó tarraing ró chuig an gcanbhás",
+      "dropHint": "Scaoil PDFanna anseo chun iad a chur leis"
+    },
+    "viewer": {
+      "prevPage": "Leathanach roimhe",
+      "nextPage": "An chéad leathanach eile",
+      "pageReadout": "Leathanach {{page}} / {{total}}",
+      "pageLabel": "Leathanach {{page}} as {{total}}",
+      "loading": "Leathanach á thaispeáint…",
+      "errorTitle": "Níorbh fhéidir an PDF seo a thaispeáint.",
+      "errorBody": "D’fhéadfadh an comhad a bheith truaillithe, nó níorbh fhéidir leis an léitheoir tosú.",
+      "retry": "Bain triail eile as"
+    }
+  },
+  "mediaViewer": {
+    "back": "Ar ais chuig an leabharlann",
+    "missingTitle": "Níor aimsíodh an PDF",
+    "missingCaption": "Níl an PDF seo sa leabharlann a thuilleadh."
+  },
+  "mediaPicker": {
+    "title": "Roghnaigh PDF",
+    "description": "Ceangail PDF ó do leabharlann, nó uaslódáil ceann nua.",
+    "empty": "Níl aon PDF ann fós — uaslódáil ceann chun é a cheangal.",
+    "choose": "Roghnaigh"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Buí",
+      "pink": "Bándearg",
+      "blue": "Gorm",
+      "green": "Glas",
+      "ash": "Labhandar"
+    },
+    "markAria": "Aibhsiú, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Anótáil an rogha",
+    "underline": "Folínithe",
+    "strikethrough": "Líne tríd",
+    "note": "Nóta",
+    "cite": "Luaigh",
+    "noteEyebrow": "Lch {{page}} · Aibhsiú + nóta",
+    "noteCancelHint": "Esc le cealú",
+    "noteSaveHint": "↵ Sábháil",
+    "noteSaving": "Ag sábháil…",
+    "noteSaveFailed": "Níorbh fhéidir an nóta a shábháil. Brúigh Enter chun triail eile a bhaint as.",
+    "notePlaceholder": "Scríobh nóta…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Cuir nóta leis…",
+    "editNote": "Cuir an nóta in eagar…",
+    "remove": "Bain: {{kind}}",
+    "kinds": {
+      "highlight": "aibhsiú",
+      "underline": "líne faoi",
+      "strikethrough": "líne tríd"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Aibhsithe agus nótaí",
+    "pageLabel": "Lch {{page}}",
+    "emptyCaption": "Roghnaigh téacs sa PDF chun é a aibhsiú.",
+    "timestampWithNote": "{{time}} · nóta"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Mionsamhlacha na leathanach",
+    "railToggle": "Painéil an léitheora",
+    "info": "Eolas faoin doiciméad",
+    "overflow": "Tuilleadh",
+    "focus": {
+      "enter": "Mód fócais",
+      "exit": "Fág mód fócais"
+    },
+    "tick": "Aibhsiú ar leathanach {{page}}",
+    "crumbSuffix": " · leathanach {{page}} as {{total}}",
+    "thumbs": {
+      "region": "Mionsamhlacha na leathanach",
+      "page": "Leathanach {{page}}"
+    },
+    "rows": {
+      "name": "Ainm",
+      "pages": "Leathanaigh",
+      "size": "Méid",
+      "added": "Curtha leis",
+      "highlights": "Aibhsithe"
+    },
+    "menu": {
+      "zoomIn": "Zúmáil isteach",
+      "zoomOut": "Zúmáil amach",
+      "resetZoom": "Athshocraigh an zúmáil",
+      "addToBrainSpace": "Cuir le BrainSpace",
+      "openLibrary": "Oscail an leabharlann"
+    },
+    "zoom": {
+      "zoomIn": "Zúmáil isteach",
+      "zoomOut": "Zúmáil amach",
+      "reset": "Athshocraigh an zúmáil, {{pct}}% faoi láthair"
+    }
+  }
+}

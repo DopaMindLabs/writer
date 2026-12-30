@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Leer",
+    "tag": "LE",
+    "description": "Von Grund auf beginnen"
+  },
+  "fiction": {
+    "label": "Belletristik",
+    "tag": "FI",
+    "description": "Roman · Kurzgeschichte · Drehbuch"
+  },
+  "humanities": {
+    "label": "These · Forschung",
+    "tag": "TH",
+    "description": "Lange akademische Arbeit"
+  },
+  "journal": {
+    "label": "Tagebuch",
+    "tag": "JO",
+    "description": "Täglich, ohne Druck"
+  },
+  "serial": {
+    "label": "Serie",
+    "tag": "SE",
+    "description": "Wiederkehrende Essays · Newsletter"
+  },
+  "six": {
+    "label": "Sechs Türen · kollaborativ",
+    "tag": "SD",
+    "description": "Geteilte Welt · mehrere Autoren"
+  },
+  "technical": {
+    "label": "Technisch · Wissenschaftlicher Bericht",
+    "tag": "TX",
+    "description": "Wissenschaftlich · Methoden · Gleichungen"
+  },
+  "bioinformatics": {
+    "label": "Bioinformatik",
+    "tag": "BX",
+    "description": "Pipelines · Methoden · Laborbuch"
+  }
+}

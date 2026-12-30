@@ -1,0 +1,1314 @@
+{
+  "editor": {
+    "crdtErrorTitle": "Kāore i taea te huaki i tēnei tuhinga",
+    "crdtErrorBody": "I hē tētahi mea i te whakaritenga o te tuhinga mō te whakatika. Kei te haumaru ngā mahi kua tiakina.",
+    "crdtErrorRetry": "Whakamātau anō",
+    "bodyLabel": "Tinana o te tuhinga",
+    "emptyTitle": "Wāhi kau",
+    "emptyBody": "Kōwhiria he tuhinga i te pae taha hei tīmata i te tuhituhi.",
+    "placeholder": "Tīmata ki te tuhituhi…"
+  },
+  "home": {
+    "subtitle": "Te ao tuhituhi kore-mutunga",
+    "titleMain": "LIpsum",
+    "titleAccent": "Writer",
+    "emptyTagline": "Ko tō wāhi tuatahi he wāhi kau. Tīpakohia he tauira hei tīmata, rānei tīmata noa mai.",
+    "tagline": "He wāhi māmā mō te tuhituhi roa — kōrero pūrākau, rangahau, tuhinga whakaaro, tuhinga rā.",
+    "continueWriting": "Tāria tonu te tuhituhi",
+    "startNewSpace": "Tīmata i tētahi wāhi hou",
+    "deviceSync": "Tūhono pūrere",
+    "releaseTitle": "Putanga e whai ake nei: {{date}}",
+    "releaseBody": "I mua i te putanga e whai ake nei, whakaritea he kōpaki tūhono ā-rohe, he taurua rānei — ka ngaro pea ngā raraunga kei tēnei pūtirotiro anake.",
+    "releaseCountdown_one": "E {{count}} te rā e toe ana",
+    "releaseCountdown_other": "E {{count}} ngā rā e toe ana",
+    "syncOffChip": "Kāore i whakahohea te tūhono/taurua · ka ngaro ngā raraunga",
+    "syncOnChip": "E tūhono ana ki te kōpaki",
+    "syncOnTitle": "Kua whakahohea te tūhono kōpaki",
+    "syncOnBody": "Ka tūhono tō mahi ki te kōpaki \"{{folder}}\" i tēnei pūrere.",
+    "warningTitle": "Hanganga i mua i te whakaputanga",
+    "warningBody": "Kāore he tūhono raraunga. Kei tō pūtirotiro ngā mea katoa, ā, ki te ūkuia te keteroki ka mukua ō mahi. Ka taea te whakahohe i te tūhono ki tētahi kōpaki ā-rohe i Ngā Tautuhinga Whānui → Tūhono ā-rohe.",
+    "versionLine": "Putanga {{version}}"
+  },
+  "about": {
+    "back": "Hoki",
+    "title": "Mō mātou",
+    "greeting": "Tēnā koe,",
+    "paragraph1": "Mō te kaituhi e tīmata ana anō, anō. Te tangata e huaki ana i tētahi tuhinga hou, e tuhituhi ana i ngā rerenga toru (rānei kore), ka noho rawa atu e 40 mīniti ana e āta whakatikatika ana i te momotuhi. Te tangata e tae ana ōna whakaaro pai ki te horo o te pō, ka ngaro. Te tangata whai ana i ngā tapanga tekau mā whā, ngā pukapuka e ono, me tētahi ipu tuhituhi kāore i neke i tētahi marama.",
+    "paragraph2Before": "E mārama ana ahau, nō reira ko ahau tērā ",
+    "paragraph2After": ". He ADHD tōku, he Otakiakia, ētahi atu āhua kāore anō kia kitea. Me matua kimi i tētahi mea e mārama ana ki tōku hinengaro pakiaka engari miharo. Tētahi wāhi hei tūkino i ngā mea katoa i mua i tana ngaro (rānei tīmata te tuhituhi). Ngā iti iti, ngā whakaaro haurua, ngā hononga o te horo pō. Katoa, ki tētahi wāhi.",
+    "paragraph3": "Nō reira i hanga ai ahau i tēnei wāhi mō tāua. E tūmanako ana ka riro māu he hari pērā i tāku i hari ai i te hanga.",
+    "paragraph4Before": "Tētahi atu mea... E whakapono ana ahau ki te hangarau hei painga, ā, e kino ana ahau ki te pānui hoko. Nō reira, ka noho tonu tēnei hei wāhi kore-pānui-hoko, KORE UTUNGA mō ngā mahi ā-moni-kore. Ka taea e koe te kopuku, whakarereke rānei i ōu hiahia i raro i te ",
+    "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
+    "statusLabel": "Āhua",
+    "statusValueStrong": "{{version}}",
+    "statusValueRest": " — ka tiakina ō mahi ki te IndexedDB o tō pūtirotiro ā-rohe. Mā te takirua ka tūhono tika i waenga i ō pūrere, ā, kei te beta te tūhono kapua whakamuna. Ki te ūkuia ngā raraunga pūtirotiro, ka ngaro ngā mea katoa kāore i tūhonohia ki wāhi kē.",
+    "feedbackBefore": "Kei te hanga tonu ahau i tēnei, ā, he nui ōku whakaaro ",
+    "feedbackAfter": ". E hiahia ana ahau ki te rongo he aha ngā mea pai, he aha ngā kino, me he aha ōu hiahia. E harikoa ana ki ngā kōrero whakahoki.",
+    "sourceLabel": "Puna"
+  },
+  "settings": {
+    "back": "Hoki",
+    "windowTitle": "lotem · ngā tautuhinga",
+    "breadcrumb": "Ngā Tautuhinga Whānui",
+    "shellSubtitle": "Ngā Tautuhinga Whānui",
+    "comingSoonBadge": "Ka heke mai",
+    "helpAria": "He aha tēnei?",
+    "groups": {
+      "preferences": "Ngā Hiahia",
+      "writing": "Tuhituhi",
+      "data": "Raraunga",
+      "profile": "Pūkete"
+    },
+    "tabs": {
+      "general": "Whānui",
+      "appearance": "Āhua",
+      "editor": "Ētita",
+      "docInspector": "Tirotiro tuhinga",
+      "accessibility": "Āheinga",
+      "typography": "Momotuhi",
+      "shortcuts": "Papapātuhi",
+      "templates": "Tauira",
+      "palettes": "Ngā tae tōpuni",
+      "citations": "Āhua tohu",
+      "annotation": "Ngā tāpirihanga",
+      "backups": "Taurua",
+      "sync": "Tūhono kōpaki",
+      "deviceSync": "Tūhono pūrere",
+      "export": "Kaweake / Kawemai",
+      "data": "Ō raraunga",
+      "profile": "Kōtaha",
+      "about": "Mō mātou",
+      "language": "Reo",
+      "cloudSync": "Tūhono kapua"
+    },
+    "language": {
+      "title": "Reo",
+      "subtitle": "Tīpakohia te reo mō te kanohi-mata me ngā tuhinga o te Pokapū Āwhina. Ka huri ngā whakamāoritanga ngaro ki te reo Ingarihi.",
+      "label": "Reo kanohi-mata",
+      "hint": "Ka tūāpōngia ngā hurihanga ā-ohorere, ka tiakina ki tēnei pūtirotiro.",
+      "machineTranslationNotice": "Ko ngā whakamāoritanga, ko te reo Ingarihi anake kāore i hangaia aunoa. Aroha mai mō ngā hapa — tukua mai ōu kōrero whakahoki kia taea ai e mātou te whakatika.",
+      "feedbackLinkLabel": "tukua kōrero whakahoki"
+    },
+    "editor": {
+      "title": "Ētita",
+      "subtitle": "Parekura me ngā āhua tuhituhi. Ka mahi tonu ngā ara Markdown (#, >, -, **) ahakoa ēnei tautuhinga.",
+      "floatingToolbarLabel": "Parekura rewa",
+      "floatingToolbarHint": "Ka puta i te tōpuni mai rānei i te pāwhiri-matau i te āhua tuhituhi.",
+      "floatingToolbarOff": "Kāti",
+      "floatingToolbarOn": "Tuwhera",
+      "rightClickLabel": "Tahua pāwhiri-matau",
+      "rightClickHint": "Huri i waenga i te parekura rewa me te tahua horopaki ā-pūtirotiro.",
+      "rightClickTooltip": "Whakamahia te tahua horopaki ā-pūtirotiro i te pāwhiri-matau engā parekura rewa. Ka tonatona tonu te parekura i te tōpuni-tīpako.",
+      "inlineTogglesLabel": "Ngā pātiti ā-roto",
+      "inlineTogglesHint": "Ngā pātene Taumaha me Auahi kei roto i te parekura rewa.",
+      "inlineTogglesTooltip": "Huna i ngā pātene T me A mai i te parekura rewa. Ka mahi tonu ngā ara Markdown (**, _).",
+      "listDepthLabel": "Hōhonu kōpae rārangi",
+      "listDepthHint": "Tōhia te hōhonu e taea ai e ngā rārangi poka me ngā nama te noho.",
+      "listDepthTooltip": "Whakatauria te pae o te noho kōpae rārangi. Kei te tūtohu ana ki ngā taumata 2 inaianei.",
+      "templateDefaultsLabel": "Ngā taunoa ā-tauira",
+      "templateDefaultsHint": "Ngā huinga āhua rōpū rerekē mō ia tauira.",
+      "templateDefaultsTooltip": "Tukua ia tauira (kōrero pūrākau, tuhinga rā, hangarau…) ki te tīpako i tōna ake huinga āhua rōpū."
+    },
+    "docInspector": {
+      "title": "Tirotiro tuhinga",
+      "subtitle": "Tīpakohia ngā āpure ka puta ki te tirotiro tuhinga. Ka taea ia mea te whakakāti whānuitia, ka taea te huri mō ia wāhi.",
+      "statusLabel": "Āhua",
+      "statusHint": "Whakaatu i te āhua o te tuhinga, ārai i ngā tuhinga oti mai i te ētita.",
+      "wordLimitLabel": "Tepe kupu",
+      "wordLimitHint": "Whakaatu i te tepe tatau kupu ka taea te tautuhia mō ia tuhinga.",
+      "charLimitLabel": "Tepe pūāhua",
+      "charLimitHint": "Whakaatu i te tepe tatau pūāhua ka taea te tautuhia mō ia tuhinga.",
+      "dueDateLabel": "Rā mutunga",
+      "dueDateHint": "Whakaatu i te rā mutunga ka taea te tautuhia mō ia tuhinga.",
+      "highlightLabel": "Tōpuni i ngā kupu raka tepe",
+      "highlightHint": "Tohua ngā kupu i tua atu o te tepe i roto i te ētita.",
+      "statusStagesLabel": "Ngā wāhanga āhua",
+      "statusStagesHint": "Tīpakohia ngā wāhanga ka puta ki te kōwhiri āhua.",
+      "on": "Tuwhera",
+      "off": "Kāti",
+      "inherit": "Taunoa ({{state}})",
+      "inheritTooltip": "I tīkina mai i ngā tautuhinga whānui",
+      "stateOn": "Tuwhera",
+      "stateOff": "Kāti"
+    },
+    "accessibility": {
+      "title": "Āheinga",
+      "subtitle": "Whakaritea te kanohi-mata mō te āhuru me ngā hangarau āwhina. Ka tīmata ia kōwhiri i te wheako o nāianei — kāore he hurihanga tae noa ki tō tīpakohia.",
+      "theme": {
+        "label": "Kaupeka me te ātea",
+        "hint": "Ko ngā kaupeka ātea-nui e tutuki ana ki te paerewa ātea WCAG AAA.",
+        "light": "Mārama",
+        "dark": "Pōuri",
+        "hcLight": "Ātea nui (mārama)",
+        "hcDark": "Ātea nui (pōuri)"
+      },
+      "motion": {
+        "label": "Neke",
+        "hint": "Whakaitia, whakamutu rānei ngā nekehanga kanohi-mata.",
+        "auto": "Hāngai ki te pūnaha",
+        "reduced": "Iti",
+        "full": "Katoa"
+      },
+      "textSize": {
+        "label": "Rahi kuputuhi",
+        "hint": "Whakarereke i te mata pānui me tuhituhi.",
+        "sm": "Iti",
+        "base": "Taunoa",
+        "lg": "Nui",
+        "xl": "Nui rawa"
+      },
+      "lineSpacing": {
+        "label": "Wātea rārangi",
+        "hint": "Tāpiria he manawa i waenga i ngā rārangi kupu.",
+        "normal": "Tikanga",
+        "relaxed": "Māmā",
+        "loose": "Wātea"
+      },
+      "linkUnderline": {
+        "label": "Taurite i ngā hononga tonu",
+        "hint": "Whakaatuhia ngā taurite kia kaua ngā hononga e tūwhiwhia ki tae anake."
+      },
+      "focus": {
+        "label": "Tōpuni arotahi kaha ake",
+        "hint": "Whakamahia he tōwaha matotoru, ātea-nui ake i te arotahi."
+      },
+      "reset": {
+        "label": "Whakahoki ki ngā taunoa",
+        "hint": "Whakahokia te neke, rahi kuputuhi, wātea rārangi, hononga, me te arotahi ki ō taunoa. Kāore e hurihia tō kaupeka.",
+        "action": "Whakahoki"
+      }
+    },
+    "general": {
+      "title": "Whānui",
+      "subtitle": "Pēhea te puta o LIpsum Writer hei taunoa. Kāore he kino i ēnei.",
+      "comingSoonBody": "Pāpātanga āputa, whakaitia neke, kitea tohu papapātuhi, me te tirohanga e tuwhera ana i te tīmatanga.",
+      "compactDensityLabel": "Pāpātanga āputa",
+      "compactDensityHint": "Ngā rārangi piri ake i ngā rārangi, wātea piri ake i ia wāhi.",
+      "reduceMotionLabel": "Whakaitia neke",
+      "reduceMotionHint": "Huri noa i ngā nekehanga i waenga i ngā tirohanga.",
+      "keyboardHintsLabel": "Whakaatu tohu papapātuhi",
+      "keyboardHintsHint": "Whakaatu i ngā ara {{modifier}}-kī i roto i ngā tūāhoa me ngā kokonga pātene.",
+      "startupLabel": "Tuwhera i te tīmatanga",
+      "startupHint": "He aha tāu e kite ana i tō whakarite i te tono.",
+      "startupOptions": {
+        "lastView": "Tirohanga mutunga",
+        "home": "Kāinga",
+        "brainSpace": "Brain space"
+      }
+    },
+    "appearance": {
+      "title": "Āhua",
+      "subtitle": "Tae, momotuhi, pāpātanga. Te āhua e hiahia ana koe.",
+      "comingSoonBody": "Ngā kaupeka tae āhuatia, tae ā-ira, me te pāpātanga. Ko te hurihanga kaupeka o nāianei kei roto i ngā tautuhinga tere o te rēlia ao.",
+      "themeLabel": "Kaupeka",
+      "themeActive": "Tuwhera",
+      "themeHint": "Ngā kaupeka e toru i āhuatia. Ka whakatikatika katoa — ngā tae poraka, ngā aho māuiui, tae noa ki te kiri.",
+      "themes": {
+        "linen": "Aho",
+        "linenSub": "Taunoa",
+        "studio": "Tari",
+        "studioSub": "Māori",
+        "midnight": "Waenganui pō",
+        "midnightSub": "Pōuri"
+      },
+      "accentLabel": "Ira",
+      "accentHint": "Whakamahia mō te haupū, arotahi, here ētita hohe.",
+      "densityLabel": "Pāpātanga",
+      "densityOptions": {
+        "cozy": "Āhuru",
+        "default": "Taunoa",
+        "compact": "Āputa"
+      }
+    },
+    "templates": {
+      "title": "Tauira",
+      "subtitle": "Ngā hanganga ka taea te whakamahi anō mō ngā wāhi me ngā tuhinga hou.",
+      "comingSoonBody": "Hangaia ōu ake tauira me ngā wāhanga, ngā ingoa tuhinga taunoa, me ngā purapura kupu.",
+      "items": {
+        "fiction": "Kōrero Pūrākau",
+        "fictionSub": "Tuhinga · Ao · Tari",
+        "research": "Rangahau",
+        "researchSub": "Puna · Menemene · Ipu",
+        "journal": "Tuhinga Rā",
+        "journalSub": "Rā · Wiki · Whakaaro",
+        "essay": "Tuhinga Whakaaro",
+        "essaySub": "Raupapa · Ipu · Mutunga"
+      }
+    },
+    "palettes": {
+      "title": "Ngā tae tōpuni",
+      "subtitle": "Ngā kaupeka rima-wāhi mō ia wāhi — ingoa me te āta whakarite ia tae.",
+      "comingSoonBody": "Whakatikahia, tiakina, me te huri i ngā kaupeka tōpuni ingoa (Taunakitanga, Huri anō, Tohutoro…) i ngā wāhi.",
+      "items": {
+        "evidence": "Taunakitanga",
+        "revise": "Huri anō",
+        "reference": "Tohutoro",
+        "quote": "Kōrero kōpē",
+        "loose": "Mutunga ngaro"
+      },
+      "rename": "Ingoa hou",
+      "tune": "Whakarite"
+    },
+    "citations": {
+      "title": "Āhua tohu",
+      "subtitle": "Āhua tohu taunoa i ngā wāhi.",
+      "comingSoonBody": "Tīpakohia he āhua whānui (Chicago, APA, MLA…) me ngā huri mō ia wāhi.",
+      "styleLabel": "Āhua taunoa",
+      "styleHint": "Whakamahia i te tāpiritanga o tētahi tohu hou. Ko ngā huri ā-wāhi ka heke mai.",
+      "options": {
+        "chicago": "Chicago",
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE"
+      }
+    },
+    "annotation": {
+      "title": "Ngā tāpirihanga",
+      "subtitle": "Ngā menemene tapa me ngā tāpirihanga ā-roto.",
+      "comingSoonBody": "Ngā momo tāpirihanga, ngā taunoa kitea, me te āhua kaweake.",
+      "showMarginLabel": "Whakaatu menemene tapa",
+      "showMarginHint": "Ka rewa ngā tāpirihanga ki te taha matau ina rite te wāhi.",
+      "showInlineLabel": "Whakaatu tōpuni ā-roto",
+      "showInlineHint": "Ka tatū te tae tāpirihanga ki runga i ngā kupu.",
+      "exportLabel": "Tāpirihia ki ngā kaweake",
+      "exportHint": "Ka tuhia ngā tāpirihanga tahi me te tinana o te tuhinga."
+    },
+    "export": {
+      "title": "Kaweake / Kawemai",
+      "subtitle": "Neke raraunga ki raro me ki runga i LIpsum Writer.",
+      "comingSoonBody": "Kaweake nui ki .zip, kawemai mai i tētahi pōkai LIpsum rānei kōpaki Markdown.",
+      "formatLabel": "Āhua kaweake",
+      "formatHint": "Ko ngā kaweake ā-tuhinga me ā-wāhi e whakamahi ana i te taunoa kotahi.",
+      "formats": {
+        "markdown": "Markdown",
+        "html": "HTML",
+        "pdf": "PDF",
+        "docx": ".docx",
+        "latex": "LaTeX"
+      },
+      "importLabel": "Kawemai mai i",
+      "importHint": "Kawemai i tētahi pōkai LIpsum rānei kōpaki kōnae Markdown.",
+      "importOptions": {
+        "bundle": "Pōkai LIpsum (.zip)",
+        "markdown": "Kōpaki Markdown",
+        "obsidian": "Vōti Obsidian"
+      },
+      "importSpaceLabel": "Kawemai he wāhi",
+      "importSpaceHint": "Kawea mai tētahi wāhi ki tēnei pūtirotiro mai i tētahi pūtea Writer (.zip) — he tikiake tirohanga rānei he kaweake tūhono-kōpaki mai i tētahi atu pūrere.",
+      "importChooseFile": "Tīpakohia te pūtea…",
+      "importing": "E kawemai ana…",
+      "importFailed": "I hinga te kawemai: {{message}}",
+      "comingSoonLabel": "Ētahi atu āhua",
+      "comingSoonHint": "Kaweake nui me te kawemai mai i ngā kōpaki Markdown rānei ngā vōti Obsidian.",
+      "comingSoonTooltip": "Kua whakaarohia — kāore anō i rite.",
+      "storageLabel": "Whakamarutanga rokiroki",
+      "storageHint": "Mēnā kua whakaae te pūtirotiro ki te tiaki i ngā raraunga o tēnei taupānga i te whakapai aunoa. Ka tonoa aunoatia; ki te tāutaina te taupānga, ka nui ake te tūpono ka whakaae ngā pūtirotiro.",
+      "storagePersistent": "Kua whakamarutia",
+      "storageBestEffort": "Kāore he kī taurangi",
+      "storageUnsupported": "Kāore e tautokona i tēnei pūtirotiro"
+    },
+    "data": {
+      "title": "Ō raraunga",
+      "subtitle": "Kei hea tō mahi e noho ana me tōna rahi.",
+      "comingSoonBody": "Whakamahinga IndexedDB, aromatawai rokiroki, me te mūkahi kotahi.",
+      "storageLabel": "Rokiroki whakamahia",
+      "storageValue": "≈ 12.4 MB · 4 wāhi, 38 tuhinga",
+      "engineLabel": "Ūkui rokiroki",
+      "engineValue": "IndexedDB (pūtirotiro ā-rohe)",
+      "wipeLabel": "Mukua katoa",
+      "wipeHint": "Ka tangohia ngā wāhi, tuhinga, me ngā tirohanga katoa mai i tēnei pūtirotiro. Kāore he whakahoki.",
+      "wipeButton": "Mukua raraunga ā-rohe…"
+    },
+    "about": {
+      "title": "Mō mātou",
+      "subtitle": "Mōhiohio hanganga me ngā hononga.",
+      "versionLabel": "Putanga",
+      "versionValue": "{{version}}",
+      "commitLabel": "Commit",
+      "builtLabel": "I hangaia",
+      "licenseLabel": "Raihana",
+      "licenseValue": "PolyForm Noncommercial 1.0.0",
+      "linksLabel": "Hononga",
+      "links": {
+        "source": "Puna",
+        "changelog": "Rārangi Hurihanga",
+        "feedback": "Tukua kōrero whakahoki"
+      }
+    },
+    "typography": {
+      "title": "Momotuhi",
+      "subtitle": "Ngā taunoa mō ngā kupu o te ētita i ngā tuhinga katoa. Ka taea e ia tuhinga te whakarerekē i te tirotiro tuhinga.",
+      "comingSoonBody": "Tīpakohia te momotuhi kupu, momotuhi kanohi-mata, rahi pānui taunoa, teitei rārangi, me te ine mō ngā ao hou.",
+      "proseFontLabel": "Momotuhi kupu",
+      "uiFontLabel": "Momotuhi kanohi-mata",
+      "proseSizeLabel": "Rahi kupu",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
+      "proseSizeHint": "Taunoa mō ngā ao hou.",
+      "lineHeightLabel": "Teitei rārangi",
+      "measureLabel": "Ine",
+      "measureHint": "Whānui rārangi nui rawa.",
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Momotuhi o te ētita",
+      "editorFontHint": "Te momotuhi mō ngā kupu o te ētita. Kāore ngā upoko me te toenga o te atanga e huri.",
+      "editorFontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Whānui ōrite"
+      },
+      "editorSizeLabel": "Rahi kupu o te ētita",
+      "editorSizeHint": "Te rahi o ngā kupu o te ētita. Ka pā ki te ētita anake.",
+      "editorSizeOptions": {
+        "sm": "Iti",
+        "base": "Taunoa",
+        "lg": "Nui",
+        "xl": "Nui rawa"
+      },
+      "previewLabel": "Arokite",
+      "previewBody": "Nāu te rourou, nāku te rourou, ka ora ai te iwi. He aha te mea nui o te ao? He tangata, he tangata, he tangata.",
+      "perDocLabel": "Momotuhi ētita",
+      "perDocHint": "Whakarerekētia te taunoa whānui mō tēnei tuhinga.",
+      "perDocFontLabel": "Momotuhi",
+      "perDocSizeLabel": "Rahi kupu",
+      "perDocUseDefault": "Whakamahia te taunoa",
+      "perDocInheritedSuffix": "(taunoa)",
+      "followA11yLabel": "Whāia te rahi kupu o Āheinga",
+      "followA11yHint": "Ina kā, ka whai hoki ngā kupu o te ētita i te rahi kupu o te ripa Āheinga. Whakawetohia kia motuhake ai te rahi o te ētita."
+    },
+    "shortcuts": {
+      "title": "Ara Poto",
+      "subtitle": "Ngā hononga papapātuhi mō te whakahaere, āhua rōpū, me ngā āhua.",
+      "comingSoonBody": "Ngā ara poto ka taea te huri mō te tuhituhi/pānui/wehewehe, āhua arotahi, me te parekura āhua rōpū.",
+      "navHeader": "Whakahaere",
+      "formatHeader": "Āhua Rōpū",
+      "modeHeader": "Ngā Āhua",
+      "items": {
+        "openSettings": "Tuwhera tautuhinga",
+        "quickSettings": "Tautuhinga tere",
+        "findInDoc": "Rapua i te tuhinga",
+        "toggleFocus": "Huri arotahi",
+        "toggleInspector": "Huri tirotiro",
+        "bold": "Taumaha",
+        "italic": "Auahi",
+        "underline": "Taurite",
+        "heading1": "Upoko 1",
+        "heading2": "Upoko 2",
+        "write": "Āhua tuhituhi",
+        "read": "Āhua pānui",
+        "split": "Āhua wehewehe"
+      }
+    },
+    "backups": {
+      "title": "Taurua",
+      "subtitle": "Kaweakehia, whakahokia, me te tirohanga ō raraunga ā-rohe.",
+      "comingSoonBody": "Ngā tirohanga ā-rohe ōkawa, kaweake ā-ringaringa ki .zip, me te whakahoki mai i tētahi taurua o mua.",
+      "intervalLabel": "Wā-o-wā tirohanga aunoa",
+      "intervalOptions": {
+        "5min": "5 mīniti",
+        "10min": "10 mīniti",
+        "30min": "30 mīniti",
+        "off": "Kāti"
+      },
+      "keepLabel": "Puritia",
+      "keepHint": "Ka tanumia aunoa ngā tirohanga tawhito.",
+      "keepOptions": {
+        "last50": "50 Mutunga",
+        "days7": "7 rā",
+        "days30": "30 rā"
+      },
+      "latestLabel": "Hou rawa",
+      "latestValue": "12 mīniti ki mua · 1,190 kupu"
+    },
+    "sync": {
+      "title": "Tūhono ā-rohe",
+      "subtitle": "Tukuna ō wāhi ki tētahi kōpaki e tīpakohia ana e koe. Tohua ki tētahi kōpaki Google Drive, Dropbox, rānei iCloud hei tūhono i ngā pūrere.",
+      "unsupportedTitle": "Kāore i rite ki tēnei pūtirotiro",
+      "unsupportedBody": "Me matua whai te tūhono kōpaki i te API Uru Pūnaha Kōnae, e rite ana ki Chrome, Edge, me ētahi atu pūtirotiro Chromium i runga i te papakuoro. Huri ki tētahi pūtirotiro e tautokohia ana hei whakamahi.",
+      "folderLabel": "Kōpaki tūhona",
+      "folderHint": "Ka tuhia ia tūhono i tētahi Markdown .zip mō ia wāhi ki konei, me te mau ana i ngā 5 mutunga me tētahi latest.zip. Ko te Tūhono he mea motuhake i ngā Taurua.",
+      "noFolder": "Kāore he kōpaki i tūhona",
+      "chooseFolder": "Tīpakohia kōpaki…",
+      "changeFolder": "Huri…",
+      "disconnect": "Wehe",
+      "intervalLabel": "Tūhono aunoa",
+      "intervalHint": "Tōhia te pēhea te auautia o te tūhono aunoa o ngā wāhi i a tuwhera ana te tono me te kōpaki kua hono. Ka taea e ia wāhi te huri i tēnei taunoa.",
+      "intervalOff": "Kāti",
+      "intervalMinutes": "{{count}} mīniti",
+      "intervalDefault": "Taunoa ({{label}})",
+      "syncLabel": "Tūhono ā-ringaringa",
+      "pushOnlyHint": "Ko te tuku anake i nāianei — ka tuhia ō raraunga ā-rohe ki te kōpaki. Ko te tango whakaaro hoki ka heke mai.",
+      "syncNow": "Tūhono ināianei",
+      "syncNowAll": "Tūhono ngā wāhi katoa",
+      "reconnectHint": "Kua tūāhuke te tūhono — me hiahia anō te pūtirotiro ki te whakaaetanga kōpaki mō tēnei taupānga. Hono anō hei whakahoki i te tūhono ā-ringaringa me te aunoa.",
+      "reconnectButton": "Hono anō",
+      "reconnecting": "E hono ana anō…",
+      "syncing": "E tūhono ana…",
+      "syncFailed": "I hinga te tūhono: {{message}}",
+      "lastSynced": "I tūhono mutunga {{when}}",
+      "neverSynced": "Kāore anō i tūhono",
+      "justNow": "ināianei tonu",
+      "resultsTitle": "Whakahaerenga mutunga",
+      "spaceOk": "I tūhono",
+      "spaceFailed": "I hinga",
+      "historyTitle": "Ngā tūhono tata",
+      "historyEmpty": "Kāore anō he tūhono.",
+      "columns": {
+        "when": "Āhea",
+        "space": "Wāhi",
+        "kind": "Momo",
+        "size": "Rahi",
+        "status": "Āhua"
+      },
+      "kind": {
+        "auto": "Aunoa",
+        "manual": "Ā-ringaringa"
+      },
+      "status": {
+        "ok": "Pai",
+        "error": "Hapa"
+      }
+    },
+    "space": {
+      "breadcrumb": "Wāhi · Tautuhinga",
+      "shellSubtitle": "Ngā Tautuhinga Wāhi",
+      "loading": "E uta ana te wāhi…",
+      "groups": {
+        "thisSpace": "Tēnei wāhi",
+        "sharingMembers": "Toha & ngā mema",
+        "data": "Raraunga",
+        "dangerZone": "Wāhi Kino"
+      },
+      "tabs": {
+        "general": "Whānui",
+        "docInspector": "Tirotiro tuhinga",
+        "template": "Tauira",
+        "palette": "Kaupeka tōpuni",
+        "sharing": "Toha",
+        "members": "Ngā mema",
+        "backups": "Taurua",
+        "sync": "Tūhono",
+        "export": "Kaweake",
+        "danger": "Wāhi kino"
+      },
+      "docInspector": {
+        "title": "Tirotiro tuhinga",
+        "subtitle": "Hurihia ngā tautuhinga tirotiro whānui mō tēnei wāhi."
+      },
+      "palette": {
+        "title": "Kaupeka tōpuni",
+        "subtitle": "Ngā tae tōpuni e rima, he ingoa, ka taea te whakarite mō tēnei wāhi.",
+        "comingSoonBody": "Ingoa hou, tae hou, me te raupapa hou i ngā wāhi tōpuni o tēnei wāhi.",
+        "items": {
+          "evidence": "Taunakitanga",
+          "revise": "Huri anō",
+          "reference": "Tohutoro",
+          "quote": "Kōrero kōpē",
+          "loose": "Mutunga ngaro"
+        },
+        "rename": "Ingoa hou",
+        "tune": "Whakarite"
+      },
+      "export": {
+        "title": "Kaweake",
+        "subtitle": "Nekehia ngā ihirangi o tēnei wāhi ki tētahi atu tono.",
+        "comingSoonBody": "Kaweake ki Markdown .zip (inaianei mā Taurua), LaTeX, HTML, rānei PDF — katoa ki tētahi wāhi.",
+        "formatLabel": "Āhua",
+        "formatHint": "Ko Markdown ka tukuna tuatahi; ko ērā atu ka whai.",
+        "formats": {
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF",
+          "latex": "LaTeX"
+        },
+        "lastLabel": "Kaweake mutunga",
+        "lastValue": "Kāore anō"
+      },
+      "general": {
+        "title": "Whānui",
+        "subtitle": "Ngā taipitopito mō tēnei wāhi. Ka tūāpōngia ngā hurihanga ā-ohorere, ka tūhonohia i ngā tirohanga.",
+        "nameLabel": "Ingoa wāhi",
+        "nameHint": "Ka kitea i te upoko taha me te tūāhoa ara wāhi.",
+        "tagLabel": "Tohu",
+        "tagHint": "He waehere poto (pūāhua 2–4) ka kitea i runga i te poraka ara wāhi."
+      },
+      "sharing": {
+        "title": "Toha",
+        "subtitle": "Whakahaere i te pēhea o te toha o tēnei wāhi.",
+        "comingSoonBody": "Kitea ā-wāhi me ngā hononga toha. Ka heke mai ina tukuna te tūhono kapua.",
+        "visibilityLabel": "Kitea",
+        "visibilityOptions": {
+          "private": "Tūmataiti",
+          "link": "Ko ia tangata whai hononga",
+          "members": "Ngā mema anake"
+        },
+        "linkLabel": "Hononga toha",
+        "linkHint": "Ko te pānui anake hei taunoa. Ka whai ngā tūāhu ētita i ngā Mema.",
+        "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
+        "copy": "Kape"
+      },
+      "template": {
+        "title": "Tauira",
+        "subtitle": "Ko te tauira hanga i hangaia ai tēnei wāhi.",
+        "comingSoonBody": "Kāore anō i tautokohia te huri i te tauira wāhi i muri i te hanga. Ka heke mai ina taea te nekeneke i ngā wāhanga me ngā tuhinga.",
+        "currentLabel": "Tauira o nāianei",
+        "currentValue": "Kōrero Pūrākau",
+        "currentSub": "Tuhinga · Ao · Tari",
+        "changeLabel": "Hurihia te tauira",
+        "changeHint": "Ka whakahōua ngā wāhanga me ngā tuhinga ki te tauira hou.",
+        "changeButton": "Hurihia te tauira…"
+      },
+      "members": {
+        "title": "Ngā mema",
+        "subtitle": "Ngā kaituhi tahi me ngā kaitirotiro whai uru ki tēnei wāhi.",
+        "comingSoonBody": "Tono kaiwhakamahi, whakahaere mahi, me te arotake hurihanga. Ka heke mai me te tūhono kapua.",
+        "inviteLabel": "Tono mā te īmēra",
+        "inviteHint": "Ka tukuna e mātou he hononga hei uru ki tēnei wāhi.",
+        "invitePlaceholder": "ingoa@tauira.com",
+        "inviteButton": "Tukua tono",
+        "membersLabel": "Ngā mema",
+        "roles": {
+          "owner": "Rangatira",
+          "editor": "Ētita",
+          "viewer": "Kaitiro"
+        },
+        "you": "Koe"
+      },
+      "backups": {
+        "title": "Taurua",
+        "subtitle": "Tangohia he tārua o tēnei wāhi hei .zip ka taea e koe te tikiake, te pupuri me te whakaora.",
+        "retentionHint": "E mau ana i ngā tirohanga {{count}} hou rawa — ka tangohia aunoa ngā mea tawhito.",
+        "snapshotNow": "Tirohanga ināianei",
+        "snapshotting": "E tirohanga ana…",
+        "snapshotFailed": "I hinga te tirohanga: {{message}}",
+        "historyTitle": "Hītori",
+        "empty": "Kāore anō he tirohanga — hangaia tētahi mā te “tirohanga ināianei”.",
+        "columns": {
+          "when": "Āhea",
+          "kind": "Momo",
+          "size": "Rahi",
+          "actions": ""
+        },
+        "kind": {
+          "manual": "Ā-ringaringa",
+          "auto": "Aunoa",
+          "snapshot": "Tirohanga"
+        },
+        "download": "Tikiake",
+        "delete": "Mukua",
+        "deleteConfirm": "Mukua tēnei tirohanga? Kāore e taea te whakahoki.",
+        "deleted": "Kua mukua te tirohanga.",
+        "justNow": "Ināianei tonu",
+        "restore": "Whakahoki",
+        "restoreDialogTitle": "Whakahoki tēnei tirohanga?",
+        "restoreDialogBody": "Ka whakakapia ngā ihirangi o nāianei o tēnei wāhi ki te tirohanga. Ka tiakina tētahi tirohanga o te āhua o nāianei i mua, ā, ka taea ai te whakakore i tēnei whakahoki.",
+        "restoreConfirm": "Whakahoki",
+        "restoreCancel": "Whakakore",
+        "restoring": "E whakahoki ana…",
+        "restored": "Kua whakahokia te tirohanga.",
+        "restoreFailed": "I hinga te whakahoki: {{message}}",
+        "fileRestoreTitle": "E whakahoki ana mai i tētahi .zip i tikiakehia?",
+        "fileRestoreBody": "Kawemaia mā ngā Tautuhinga Whānui → Kaweake / Kawemai — ka hoki mai hei wāhi hou, me tēnei wāhi kāore i huri."
+      },
+      "sync": {
+        "title": "Tūhono",
+        "subtitle": "Tukuna tēnei wāhi ki te kōpaki i hono, ā-ringaringa rānei ki tētahi ōkawa. Ko te Tūhono he mea motuhake i ngā Taurua.",
+        "folderHint": "Honoa he kōpaki i Ngā Tautuhinga Whānui → Tūhono ā-rohe. Ko te kōpaki kotahi ka whakamahia mō ngā wāhi katoa.",
+        "intervalHint": "Tōhia te pēhea te auautia o te tūhono aunoa o tēnei wāhi. Tīpakohia Taunoa hei whai i te tautuhinga tūhono aunoa whānui.",
+        "syncNow": "Tūhono tēnei wāhi"
+      },
+      "danger": {
+        "title": "Wāhi kino",
+        "subtitle": "Ngā mahi kāore e huri. Pānuihia āta i mua i te haere tonu.",
+        "deleteCardTitle": "Mukua tēnei wāhi",
+        "deleteCardBody": "Ka mukua tonu tēnei wāhi me ngā tuhinga katoa, wāhanga, menemene Brain space, tāpirihanga, tohu, me ngā hononga. Kāore e taea te whakahoki.",
+        "deleteButton": "Mukua tēnei wāhi",
+        "dialogTitle": "Mukua \"{{name}}\"?",
+        "dialogBody": "Ka mukua tonu te wāhi me ōna ihirangi katoa. Kāore e taea te whakahoki.",
+        "typeToConfirm": "Tāuruhia {{name}} hei whakaū",
+        "cancel": "Whakakore",
+        "confirm": "Mukua wāhi"
+      }
+    },
+    "pairing": {
+      "title": "Takiruatia tētahi atu pūrere",
+      "subtitle": "Ka whakaatu tētahi pūrere i te waehere, ka matawai tētahi atu. Tīmata i tētahi, i tētahi.",
+      "qrLabel": {
+        "offer": "Waehere takirua mai i tēnei pūrere",
+        "answer": "Waehere whakautu mai i tēnei pūrere"
+      },
+      "payloadLabel": "Tāruatia rānei tēnei kupu ki tētahi atu pūrere",
+      "tooLarge": "He nui rawa tēnei waehere takirua hei whakaatu. Whakakorea, ka whakamātau anō ai.",
+      "symbolPosition": "Tohu {{index}} o te {{total}}",
+      "previousSymbol": "O mua",
+      "nextSymbol": "Panuku",
+      "creating": "E whakarite ana i te waehere o tēnei pūrere…",
+      "failed": "Kāore i taea e tēnei pūrere te whakarite waehere takirua. Katia, ka whakamātau anō ai.",
+      "expired": "Kua pau te wā o tēnei waehere. Katia i ngā pūrere e rua, ka tīmata anō ai — he poto noa te wā mō te waehere hou.",
+      "keyConfirmationFailed": "I mutu te takirua nā te mea kāore i taea e ngā pūrere te whakaū i te kī whakamuna kotahi. Kei ia pūrere tonu ōna tuhituhi. Tirohia te hononga, ka whakamātau anō ai. Taurua i ngā pūrere e rua i mua i te huri i ngā tautuhinga whakamuna.",
+      "keyMismatch": "Kāore i taea e tēnei pūrere te manatoko i tērā atu: kua takiruatia kē e koe, engari he tuakiri rerekē i whakaaturia. Kaua e takirua anō — tangohia i te rārangi pūrere, ā, mēnā kāore koe i whakaaro ka pēnei, kia tūpato ki te whatunga e whakamahia ana e koe.",
+      "openLabel": "Takiruatia tētahi atu pūrere",
+      "openHint": "Whakaaturia he waehere ka taea e tērā atu pūrere te matawai, kia tūhono tika ai ngā mea e rua.",
+      "retention": {
+        "label": "Pupuritia te hītori tūhono mō te",
+        "hint": "Ko ngā pūrere kua roa ake te ngaro ka hangaia anō i ngā ihirangi o nāianei, kaua i te whakahoki i te hītori.",
+        "days": "{{count}} rā",
+        "oneYear": "1 tau"
+      },
+      "scan": {
+        "title": "Pānuitia te waehere mai i tērā atu pūrere",
+        "cameraLabel": "Whakatikaina te kāmera ki te waehere",
+        "cameraStartLabel": "Whakamahia te kāmera",
+        "cameraStopLabel": "Whakamutua te kāmera",
+        "cameraScanningLabel": "E rapu waehere ana…",
+        "cameraDeniedLabel": "I whakakāhoretia te whakaaetanga kāmera. Ka taea tonu te tuku whakaahua, te whakapiri rānei i te waehere i raro.",
+        "cameraUnavailableLabel": "Kāore he kāmera i tēnei pūrere. Ka taea tonu te tuku whakaahua, te whakapiri rānei i te waehere i raro.",
+        "fileLabel": "Tukuna he whakaahua o te waehere",
+        "pasteLabel": "Whakapiria rānei ngā kupu o te waehere",
+        "submitLabel": "Whakamahia tēnei waehere",
+        "unreadableLabel": "Kāore i taea te pānui waehere takirua i taua whakaahua.",
+        "unrecognised": "Kāore tērā e rite ki te waehere takirua mai i tērā atu pūrere.",
+        "wrongSession": "Nō tētahi atu whakamātau takirua taua waehere. Tīmata anō hei whakamahi.",
+        "progress_one": "Kua pānuitia ngā tohu {{received}} o te {{total}}. Hei matawai tonu: tohu {{missing}}.",
+        "progress_other": "Kua pānuitia ngā tohu {{received}} o te {{total}}. Hei matawai tonu: ngā tohu {{missing}}.",
+        "complete": "Kua pānuitia ngā tohu katoa."
+      },
+      "authenticating": "E tirohia ana te waehere mai i tērā atu pūrere…",
+      "confirm": {
+        "title": "Tirohia mēnā e ōrite ana ngā waehere",
+        "body": "Me whakaatu ngā pūrere e rua i ngā mati e ono ōrite. Haere tonu mēnā e pēnā ana anake.",
+        "codeLabel": "Waehere manatoko",
+        "action": "E ōrite ana ngā waehere",
+        "mismatch": "Mēnā he rerekē, katia tēnei, ka tīmata anō ai."
+      },
+      "complete": {
+        "title": "Kua takiruatia ngā pūrere",
+        "body": "E whakapono ana tēnei pūrere me tō atu pūrere ki a rāua anō ināianei."
+      },
+      "startStep": {
+        "body": "Ka whakaatu tētahi pūrere i te waehere, ka matawai tētahi atu. Kōwhiria te mahi tuatahi a tēnei pūrere.",
+        "showAction": "Whakaaturia he waehere hei tīmata i te takirua",
+        "scanAction": "Matawaihia te waehere kei tērā atu pūrere"
+      },
+      "offerStep": {
+        "body": "I tērā atu pūrere, huakina “Takiruatia tētahi atu pūrere”, kātahi ka matawai i tēnei waehere.",
+        "scanAction": "Kua matawaihia — matawaihia tana whakautu",
+        "showAction": "Whakaaturia anō taku waehere",
+        "ownCode": "Ko te waehere tonu tērā o tēnei pūrere. Matawaihia tērā kei tērā atu."
+      },
+      "replyStep": {
+        "body": "Kua tata oti. Matawaihia tēnei whakautu ki te pūrere i tīmata ai koe.",
+        "revealAction": "Whakaaturia te waehere mō tērā atu pūrere",
+        "done": "Kua matawaihia te waehere",
+        "showAction": "Whakaaturia anō te waehere"
+      }
+    },
+    "devices": {
+      "title": "Tūhono pūrere",
+      "subtitle": "Kia ōrite ō tuhituhi i ō pūrere katoa. Ka hono tika ngā pūrere ki a rātou anō — kāore he mea e haere mā te tūmau.",
+      "list": {
+        "empty": "Kāore anō he atu pūrere. Takiruatia tētahi kia ōrite ai ō tuhituhi i ngā mea e rua.",
+        "thisDevice": "Tēnei pūrere",
+        "removed": "Kua tangohia",
+        "added": "I takiruatia i te {{date}}",
+        "lastConnected": "I hono whakamutunga {{when}}",
+        "neverConnected": "Kāore anō kia hono mai i te takiruatanga",
+        "remove": "Tangohia",
+        "linkConnected": "Kua hono",
+        "linkConnecting": "E hono ana",
+        "linkDropped": "Kua motu",
+        "linkIdle": "Kāore i te hono",
+        "reconnect": "Hono anō",
+        "reconnectLabel": "Hono anō i a {{name}}",
+        "reconnectUnnamed": "Hono anō i tēnei pūrere takirua",
+        "removalLimitation": "Mā te tango i tētahi pūrere ka motu tonu atu, ā, ka kore e hono anō, engari kāore e taea te muku i ngā tuhituhi kei reira kē. Whakaarohia kei te pūrere ngaro tonu ngā mea katoa. Ehara te tango i te mea pūmau: ki te takiruatia anō te pūrere — me te whakaū anō i ngā mati i ngā taha e rua — ka hoki mai te tūhono."
+      }
+    },
+    "profile": {
+      "title": "Kōtaha",
+      "subtitle": "Tō āhua i a koutou e mahi tahi ana. Ka tiakina ki tēnei pūrere anake.",
+      "nameLabel": "Ingoa whakaatu",
+      "nameHint": "Ka kitea i te taha o tō pehu i a koutou e mahi tahi ana. He kōwhiringa.",
+      "namePlaceholder": "Muna",
+      "hueLabel": "Tae aroaro",
+      "hueHint": "Te tae e whakaatu ana i tō pehu me tāu i tīpako ai ki ētahi atu.",
+      "hues": {
+        "presence-1": "Tae uku",
+        "presence-2": "Kikorangi pōhatu",
+        "presence-3": "Kākāriki pūkohu",
+        "presence-4": "Tae paramu",
+        "presence-5": "Tae kōkōwai"
+      },
+      "privacyNotice": "Kāore tō kōtaha e wehe i tēnei pūrere. Ka tohua ō tuhituhi me tō pehu ina mahi koe i ngā ripa maha."
+    },
+    "cloud": {
+      "title": "Tūhono kapua (beta)",
+      "subtitle": "Tūhonohia tēnei wāhi i waenga i ō pūrere. Ka whakamunatia ngā tuhituhi ki tēnei pūrere i mua i te tukunga — e kore rawa e taea e mātou te pānui.",
+      "signIn": "Takiuru",
+      "signOut": "Takiputa",
+      "signInHint": "Whakaritea tō kīanga huna i te tuatahi — kāore te tūhono e tīmata kia taea rā anō ō tuhituhi te whakamuna.",
+      "signInBlocked": "He tuhituhi kāore anō kia whakamunatia kei tēnei pūrere. Whakaritea tō kīanga huna i te tuatahi, kia whakamunatia i mua i te tūhono.",
+      "signInFailed": "Kāore i oti te takiuru. Whakamātau anō.",
+      "ack": {
+        "title": "I mua i tō takiuru",
+        "description": "Ko te tūhono kapua i konei hei whakaatu noa i te āhua o te mahi a te tūhono.",
+        "noServer": "Kāore he tūmau ake o te taupānga — he taupānga ā-rohe e rere ana i tō pūrere, kei reira hoki ō tuhituhi. Ka tukuna te tūhono mā Dexie Cloud hei whakamātau māu.",
+        "evaluation": "Mā te takiuru ka hangaia aunoatia he pūkete whakamātau, mēnā kāore anō he mea māu. E 3 noa iho ngā rā o ngā pūkete whakamātau — i muri i tērā, ka ngaro pea te pūkete me ngā raraunga kua tūhonohia.",
+        "confirmLabel": "E mārama ana ahau he pūkete whakamātau taupua tēnei, ā, ka ngaro pea ngā raraunga kua tūhonohia i muri i ngā rā e 3",
+        "backupLabel": "Kua whakahohea e au te tūhono pūrere ā-rohe me/rānei te taurua (he kōwhiringa)",
+        "continue": "Haere tonu",
+        "cancel": "Whakakore"
+      },
+      "keyless": {
+        "checkingTitle": "E tiki ana i tō pūkete…",
+        "checkingBody": "E tirohia ana mēnā kei tō pūkete kē he kī whakamuna. He poto noa te wā.",
+        "fetchFailedTitle": "Kāore i taea te tiki i tō pūkete",
+        "fetchFailedBody": "Kāore i taea e mātou te toro ki te ratonga tūhono hei tirotiro i tō pūkete. Kei te haumaru ō tuhituhi ki tēnei pūrere.",
+        "fetchRetry": "Whakamātau anō",
+        "offlineTitle": "Kei te tuimotu koe",
+        "offlineBody": "Ka oti i a mātou te tiki i tō pūkete ina hoki mai koe ki te ipurangi.",
+        "lockedTitle": "Kua maukatihia ō tuhituhi ki tēnei pūrere",
+        "lockedBody": "He kī whakamuna kē kei tēnei pūkete. Tāurutia te kīanga huna i hangaia e koe i tētahi atu pūrere hei wetewete i konei.",
+        "lockedAction": "Wetekina ināianei",
+        "noKeyTitle": "Kāore anō he kī whakamuna o tēnei pūkete",
+        "noKeyBody": "Whakaritea he kīanga huna hei whakamuna i ō tuhituhi i mua i te tūhono. Ka whakamahia hoki hei wetewete i ō atu pūrere.",
+        "noKeyAction": "Whakaritea te whakamuna"
+      },
+      "forgetDevice": "Warewaretia te whakamuna i tēnei pūrere",
+      "forgetDeviceHint": "Ka tangohia te kī i tēnei pūtirotiro. Kāore e pāngia ngā raraunga kua tūhonohia me ō atu pūrere.",
+      "setUp": "Whakaritea te whakamuna",
+      "unlock": "Wetekina i tēnei pūrere",
+      "email": {
+        "label": "Īmēra",
+        "placeholder": "koe@example.com",
+        "submit": "Haere tonu",
+        "cancel": "Whakakore"
+      },
+      "otp": {
+        "label": "Waehere wā-kotahi",
+        "submit": "Manatokona",
+        "cancel": "Whakakore"
+      },
+      "passphrase": {
+        "title": "Hangaia tō kīanga huna",
+        "description": "Ka whakamuna te kīanga huna i ō tuhituhi i mua i te tukunga. Kōwhiria he mea roa ka maumahara koe — kia 12 pūāhua neke atu.",
+        "label": "Kīanga huna",
+        "confirmLabel": "Whakaūngia te kīanga huna",
+        "placeholder": "Kia 12 pūāhua neke atu",
+        "tooShort": "Whakamahia kia 12 pūāhua neke atu.",
+        "mismatch": "Kāore ngā kīanga huna e ōrite.",
+        "strength": "Kaha",
+        "hintWeak": "Ngoikore",
+        "hintFair": "Āhua pai",
+        "hintStrong": "Kaha rawa",
+        "submit": "Hangaia",
+        "cancel": "Whakakore"
+      },
+      "unlockDialog": {
+        "title": "Wetekina tēnei pūrere",
+        "description": "Tāurutia tō kīanga huna hei wetemuna i ō tuhituhi ki tēnei pūrere.",
+        "label": "Kīanga huna",
+        "submit": "Wetekina",
+        "cancel": "Whakakore",
+        "wrong": "Kāore taua kīanga huna e ōrite. Whakamātau anō, whakamahia rānei tō waehere whakaora.",
+        "useRecovery": "Whakamahia kētia he waehere whakaora",
+        "recoveryLabel": "Waehere whakaora",
+        "recoverySubmit": "Whakaorangia",
+        "recoveryWrong": "Kāore taua waehere whakaora e ōrite ki tēnei pūkete.",
+        "noEscrow": "Kāore anō he kī hei wetewete i tēnei pūrere. Takiuru i te tuatahi — ka tae mai te kī whakamuna me ngā raraunga o tō pūkete.",
+        "failed": "I hē tētahi mea i te wetewetenga. Whakamātau anō."
+      },
+      "recovery": {
+        "title": "Tiakina tō waehere whakaora",
+        "description": "Koinei anake te ara hoki ki ō tuhituhi whakamuna mēnā ka wareware ngā pūrere katoa i te kīanga huna. Kia noho ki tētahi wāhi haumaru — kāore e taea e mātou te whakaatu anō.",
+        "passphraseNote": "He māmā te maumahara i te kīanga huna i tēnei pūrere, ā, ka tiakina te tārua kei ā mātou tūmau — engari kāore e āwhina mēnā ka ngaro, ka tāhaetia rānei te pūrere.",
+        "codeNote": "Ko te waehere whakaora anake te ara hoki mēnā ka wareware ngā pūrere katoa i te kīanga huna. Ki te ngaro te kīanga huna me tēnei waehere, kāore e taea ō tuhituhi te whakaora.",
+        "confirmStored": "Kua tiakina taku waehere whakaora ki tētahi wāhi haumaru",
+        "done": "Kua oti"
+      },
+      "status": {
+        "label": "Tūhono",
+        "initial": "E tīmata ana",
+        "notInSync": "E tatari ana ki te tūhono",
+        "pushing": "E tuku panonitanga ana",
+        "pulling": "E tiki panonitanga ana",
+        "inSync": "Kua hou",
+        "offline": "Tuimotu",
+        "error": "Raruraru tūhono"
+      },
+      "reconcile": {
+        "failedTitle": "Kāore i taea te whakaoti i te tūhono",
+        "failedBody": "Kāore anō ētahi panonitanga mai i ō atu pūrere kia tae mai. Kei te haumaru ō tuhituhi — kāore he mea i ngaro.",
+        "retry": "Whakamātau anō"
+      },
+      "disclosure": {
+        "title": "He aha ka kitea e te tūmau, he aha kāore",
+        "hiddenTitle": "Kāore rawa e kitea",
+        "visibleTitle": "Ka kitea",
+        "encrypted": "Ō tuhituhi. Ka whakamunatia ngā ihirangi o ngā tuhinga me ngā tuhipoka, ngā taitara, ngā tuhinga tāpiri me ngā taipitopito tohutoro ki tēnei pūrere i mua i te tukunga, nō reira ko ngā kupu whakamuna anake ka rokirokia e te tūmau.",
+        "ids": "Ngā tohu o ngā pūkete me te āhua o te hono i waenga i a rātou",
+        "timestamps": "Te wā i hangaia, i hurihia ai ngā pūkete",
+        "kinds": "Ngā momo tuhipoka, me ngā kī me ngā tau tohutoro",
+        "email": "Te wāhitau īmēra e takiuru ai koe",
+        "network": "Ngā wā tūhono me tō wāhitau IP"
+      },
+      "conflict": {
+        "bannerTitle": "I maukatihia ēnei tuhipoka i tētahi atu pūrere",
+        "bannerBody": "Tāurutia te kīanga huna i hangaia e koe i reira kia wetekina.",
+        "bannerAction": "Wetekina ināianei",
+        "unlockTitle": "Wetekina ō tuhipoka",
+        "unlockDescription": "Tāurutia te kīanga huna i hangaia e koe i tō atu pūrere. Ko tērā tāu e whakamahi ai mai i tēnei wā.",
+        "unlockLabel": "Kīanga huna",
+        "unlockSubmit": "Wetekina",
+        "unlockWrong": "Kāore taua kīanga huna e ōrite. Whakamātau anō.",
+        "noPassphrase": "Kāore taua kīanga huna i a au",
+        "eraseTitle": "Mukua te tārua o te pūkete?",
+        "eraseBody": "Ina tūhono tēnei pūrere, ka mukua e Writer ngā tuhipoka whakamuna me ngā tāpirihanga o te pūkete. Ka mau tonu ngā tuhituhi ka taea e koe te huaki i tēnei pūrere.",
+        "eraseWarningTitle": "Kāore e taea te whakakore i tēnei",
+        "eraseWarningBody": "Kāore e taea te whakahoki mai i te tārua kua mukua i tō pūkete. Tērā pea kei ētahi atu pūrere tonu he tārua ā-rohe, he taurua hoki.",
+        "eraseFailed": "Kāore i taea e Writer te muku i te tārua o te pūkete. Tirohia kua takiuru koe ki te pūkete tika, ka whakamātau anō, hoki atu rānei hei wetewete i ō tuhipoka.",
+        "eraseWord": "MUKU",
+        "eraseConfirmLabel": "Patohia {{word}} hei whakaū",
+        "eraseConfirm": "Mukua te tārua o te pūkete",
+        "eraseBack": "Hoki"
+      },
+      "deviceLimit": {
+        "title": "Kua whā kē ngā pūrere o tēnei pūkete",
+        "body": "Kei te beta te tūhono kapua, ā, e whā ngā pūrere e tautokona ana i tēnei wā. Tukua te tūranga o tētahi kāore e whakamahia ana e koe, takiputa rānei i tētahi, kātahi ka whakamātau anō i konei.",
+        "betaNotice": "Kei te beta te tūhono kapua: e whā ngā pūrere mō ia pūkete i tēnei wā, ka nui ake ā muri ake. Tiakina he taurua ā-rohe o ngā tuhituhi nui ki tētahi pūrere i te iti rawa."
+      },
+      "devices": {
+        "title": "Ō pūrere",
+        "count": "{{used}} o te {{limit}} pūrere e whakamahia ana",
+        "thisDevice": "Tēnei pūrere",
+        "deviceLabel": "Pūrere {{number}}",
+        "thisDeviceBadge": "Tēnei pūrere",
+        "inactiveBadge": "Hāngū",
+        "joined": "I hono mai i te {{date}}",
+        "lastSeen": "I kitea whakamutunga {{when}}",
+        "empty": "Kāore anō he pūrere. Ka tāpirihia tēnei ki te rārangi ina whakamunatia ō tuhituhi.",
+        "signOut": "Takiputa",
+        "signOutAria": "Takiputa i tēnei pūrere",
+        "revoke": "Tukua te tūranga",
+        "revokeAria": "Tukua te tūranga o {{name}}",
+        "revokeTitle": "Tukua te tūranga o tēnei pūrere?",
+        "revokeBody": "Ka wātea tonu te tūranga, nō reira ka taea e tētahi atu pūrere te tango. Ka tonoa te pūrere kia takiputa, engari ka tūhono tonu kia tae rā anō ki taua wā.",
+        "revokeConfirm": "Tukua te tūranga",
+        "revokeCancel": "Whakakore"
+      },
+      "revoked": {
+        "title": "Kua tukua te tūranga o tēnei pūrere i tō pūkete",
+        "body": "Kua kore ōna tūranga. Takiputa hei whakaoti — ka noho tonu ō tuhituhi ki tēnei pūrere."
+      },
+      "backupNudge": {
+        "title": "Kei tēnei pūrere anake ēnei tuhipoka",
+        "body": "Takiuru hei taurua. I mua i tērā, ki te ūkuia te pūtirotiro ka ngaro."
+      },
+      "tabTitle": "Tūhono kapua",
+      "tabSubtitle": "Takiuru hei tūhono i ō tuhituhi i waenga i ngā pūrere mā te kapua, he mea whakamuna kia kore ai e taea e te tūmau te pānui."
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Ngaro i ngā tapa",
+    "body": "Kāore tērā whārangi (ināianei).",
+    "goHome": "Hoki ki te kāinga"
+  },
+  "templates": {
+    "crumb": "01 — He Momo Rūm",
+    "headingMain": "He aha te momo wāhi",
+    "headingAccent": "e tīmata ana koe?",
+    "chooseLegend": "Tīpakohia he tauira",
+    "stage": {
+      "pre-alpha": "Whakamātautau",
+      "alpha": "Tīmatanga",
+      "beta": "Beta"
+    },
+    "nameLabel": "Ingoa",
+    "tagLabel": "Tohu",
+    "syncLabel": "Tūhono kapua —",
+    "syncValue": "Kāti, ā-rohe",
+    "syncTooltip": "Kāore i rite te tūhono kapua — ko tēnei tono he ā-rohe anake i nāianei.",
+    "creating": "E hanga ana…",
+    "submitLabel": "Tomo ki {{name}}",
+    "newSpace": "Wāhi hou",
+    "back": "Hoki",
+    "lock": {
+      "mismatchTitle": "Kua huri te kī whakamuna o tō pūkete",
+      "mismatchBody": "He kī rerekē tō tēnei pūrere, nō reira kua tārewa te hanga wāhi. Whakatikaina te taupatupatu kī i ngā tautuhinga pūkete.",
+      "keylessTitle": "Kua maukatihia ō tuhituhi ki tēnei pūrere",
+      "keylessBody": "Kua takiuru koe me te kore kī whakamuna, nō reira kua tārewa te hanga wāhi. Wetekina, whakaritea rānei te whakamuna i ngā tautuhinga pūkete.",
+      "lockedTitle": "Kua maukatihia ō tuhituhi",
+      "lockedBody": "Kāore i taea te hanga i te wāhi nā te mea kua maukatihia te whakamuna i tēnei pūrere. Whakatikaina i ngā tautuhinga pūkete, ka whakamātau anō ai.",
+      "failedTitle": "I hē tētahi mea",
+      "failedBody": "Kāore i taea te hanga i te wāhi. Whakamātau anō.",
+      "action": "Huakina ngā tautuhinga tūhono kapua"
+    }
+  },
+  "dump": {
+    "headerCount": "Brain space · {{count}} kāore i raupapahia"
+  },
+  "notebook": {
+    "choosePhotos": "Kōwhiria he whakaahua",
+    "takePhoto": "Tangohia he whakaahua",
+    "emptyTitle": "Kāore anō he whārangi",
+    "emptyBody": "Tāpiritia he whakaahua, kōwhiria rānei ētahi whakaahua maha hei tīmata i tēnei pukatuhi.",
+    "processing": "E whakarite ana i ngā whārangi pukatuhi…",
+    "importError": "Kāore i taea te tāpiri i te whakaahua i kōwhiria",
+    "remainingPhotos_zero": "Kua kī tēnei pukatuhi. Mukua tētahi whārangi, kōwhiria rānei tētahi atu pukatuhi.",
+    "remainingPhotos_one": "Ka taea te tāpiri kia 1 anō te whakaahua ki tēnei pukatuhi. Kōwhiria kia kotahi noa te whakaahua hei whakamātau anō.",
+    "remainingPhotos_other": "Ka taea te tāpiri kia {{count}} anō ngā whakaahua ki tēnei pukatuhi. Whakaitia te maha o ngā whakaahua hei whakamātau anō.",
+    "pageUnavailable": "Kāore i te wātea te whakaahua o tēnei whārangi.",
+    "loading": "E uta ana i te pukatuhi…",
+    "pageRail": "Ngā whārangi pukatuhi",
+    "pageLabel": "Whārangi {{page}}",
+    "pagePosition": "Whārangi {{current}} o te {{total}}",
+    "previousPage": "Whārangi o mua",
+    "nextPage": "Whārangi e whai ake",
+    "pageActions": "Ngā mahi whārangi",
+    "rotateClockwise": "Hurihia ki te matau",
+    "moveEarlier": "Nekehia ki mua",
+    "moveLater": "Nekehia ki muri",
+    "deletePage": "Mukua te whārangi",
+    "deletePageTitle": "Mukua te whārangi?",
+    "deletePageDescription": "Ka mukua pūmautia te whārangi me ōna whakaahua kua tiakina.",
+    "cancel": "Whakakore",
+    "originalView": "Taketake",
+    "vectorView": "Vector",
+    "vectorPage": "Whārangi {{page}} vector",
+    "vectorInvalid": "Kāore i taea te manatoko i te whārangi vector kua tiakina. Kei te wātea tonu te whakaahua taketake.",
+    "pageActionError": "Kāore i taea te whakahou i tēnei whārangi pukatuhi"
+  },
+  "brainSpace": {
+    "canvas": {
+      "pdfFailed": "Kāore i taea te tāpiri i tēnei PDF ki BrainSpace. Tirohia kei te whare pukapuka o tēnei wāhi te kōnae, ka whakamātau anō ai.",
+      "emptyTitle": "Tīmata te tukino",
+      "emptyHint": "Tīpakohia he momo kāri i raro",
+      "pendingHint": "Pāwhiri-shift ki tētahi atu menemene hei hono · esc hei whakakore"
+    },
+    "note": {
+      "deleteNote": "Mukua menemene",
+      "addPicture": "Tāpirihia atahanga",
+      "addPictureCta": "Tāpirihia he atahanga",
+      "openLinkedDoc": "Tuwhera tuhinga i hono",
+      "openLinkedPdf": "Huakina te PDF kua honoa",
+      "pdfUnavailable": "Kāore i te wātea te PDF",
+      "fetchedContent": "Ihirangi i tikina",
+      "openDetailsLabel": "Tuwhera taipitopito",
+      "openDetailsTitle": "Tuwhera kūiti taipitopito",
+      "titlePlaceholder": "Taitara",
+      "addTitleCta": "Taitara",
+      "bodyEmpty": "(Pāwhiria hei tuhituhi)",
+      "viewImage": "Tirohia {{name}}",
+      "removeImage": "Tangohia {{name}}",
+      "resize": "Whakarerekē rahi menemene",
+      "days": {
+        "sun": "Rāt",
+        "mon": "Rāh",
+        "tue": "Rāt",
+        "wed": "Rāā",
+        "thu": "Rāp",
+        "fri": "Rām",
+        "sat": "Rāh"
+      }
+    },
+    "drawer": {
+      "title": "Taipitopito menemene",
+      "description": "Whakatikahia te menemene kua tīpakohia me te whakahaere i ōna hononga.",
+      "untitledPlaceholder": "Kāore he taitara",
+      "titleAriaLabel": "Taitara menemene",
+      "closeAriaLabel": "Katia te toroa",
+      "bodyLabel": "Tinana",
+      "bodyPlaceholder": "Tuhia he mea…",
+      "picturesLabel": "Ngā atahanga",
+      "addPicture": "Tāpirihia atahanga",
+      "pictureLimitHint": "Kua tae ki te tepe {{count}} — tangohia tētahi hei tāpiri i tētahi atu.",
+      "linkedDocLabel": "Tuhinga i Hono",
+      "noLinkedDoc": "— Kāore he tuhinga i hono —",
+      "untitledDoc": "Kāore he taitara",
+      "openDoc": "Tuwhera",
+      "incomingConnection": "Hononga mai",
+      "outgoingConnection": "Hononga atu",
+      "connectionsHeading": "Ngā hononga ({{count}})",
+      "connectionsEmpty": "Pāwhiri-shift ki tētahi atu menemene i runga i te kānava hei hono.",
+      "untitledNote": "(kāore he taitara)",
+      "removeConnection": "Tangohia hononga",
+      "deleteNote": "Mukua menemene"
+    },
+    "kinds": {
+      "note": "Whakaaro",
+      "char": "Tangata",
+      "place": "Wāhi",
+      "lore": "Kōrero tuku iho",
+      "question": "Pātai",
+      "source": "Puna",
+      "claim": "Kerēme",
+      "figure": "Hoahoa",
+      "todo": "Hei mahi",
+      "loose-end": "Mea kāore anō kia oti",
+      "blank": "Wātea",
+      "image": "Whakaahua",
+      "pdf": "PDF"
+    }
+  },
+  "split": {
+    "title": "Tirohanga wehewehe",
+    "mobileWarning": "Me matua whai te tirohanga wehewehe i tētahi mata nui ake.",
+    "mobileNote": "Tuwhera tēnei tuhinga ki te Āhua Tuhituhi.",
+    "openInWrite": "Tuwhera ki te Tuhituhi →",
+    "leftPrefix": "Mauī —",
+    "rightPrefix": "Matau —",
+    "rightPaneAria": "Tuhinga kūiti matau",
+    "noOtherDocs": "(kāore ērā atu tuhinga)",
+    "brainSpaceOption": "Brain space",
+    "libraryOption": "Whare pukapuka",
+    "citationsOption": "Ngā tohu",
+    "pickDoc": "Tīpakohia he tuhinga mai i te tāroaroa i runga ake.",
+    "dividerAria": "Whakarerekē rahi ngā kūiti wehewehe"
+  },
+  "citationsDrawer": {
+    "title": "Ngā tohu",
+    "description": "Rapua, kawemai, me te kaweake ngā tohu mō tēnei wāhi.",
+    "close": "Katia ngā tohu",
+    "expand": "Tuwhera ngā tohu ki te tirohanga katoa"
+  },
+  "citations": {
+    "types": {
+      "book": "Pukapuka",
+      "article": "Tuhinga",
+      "chapter": "Upoko",
+      "misc": "Ētahi atu"
+    },
+    "title": "Ngā tohu",
+    "breadcrumb": "Ngā Puna / ",
+    "entries": "{{count}} urunga",
+    "searchPlaceholder": "Ngā kaituhi, ngā tohu, te tau…",
+    "upload": "Tukiake .bib / .ris",
+    "add": "Tāpiri",
+    "cancel": "Whakakore",
+    "columns": {
+      "tag": "Tohu",
+      "authors": "Ngā Kaituhi",
+      "title": "Taitara",
+      "year": "Tau",
+      "type": "Momo",
+      "used": "Whakamahia"
+    },
+    "style": "Āhua — Chicago (Kaituhi-rā)",
+    "exportBib": "Kaweakehia Hei .bib",
+    "summary": "{{filtered}} whakaatuhia · {{shown}} i tēnei whārangi",
+    "prevPage": "Whārangi o mua",
+    "nextPage": "Whārangi e whai ake",
+    "empty": "Kāore anō he tohu",
+    "noMatch": "Kāore he rārangi e hāngai ana ki tō rapu.",
+    "importHint": "Kawemaia tētahi .bib, tāpiritia rānei tētahi ā-ringaringa.",
+    "pasteHeader": "Peita BibTeX rānei he taitara",
+    "addCitation": "Tāpiri tohu",
+    "manualCancel": "Whakakore",
+    "adding": "E tāpiri ana…",
+    "parsing": "E wetewete ana {{name}}…",
+    "imported": "I kawemaia {{added}} tohu{{addedPlural}}{{skippedSuffix}}.",
+    "skippedSuffix": ", prukana {{skipped}} tātūtanga{{skippedPlural}}",
+    "skippedSuffixShort": ", prukana {{skipped}}",
+    "failed": "I hinga te wetewete: {{message}}",
+    "failedManual": "I hinga: {{message}}",
+    "addedOne": "Kua tāpiria 1 tohu.",
+    "unknownAuthor": "(unknown)",
+    "unknownError": "hapa unknown",
+    "edit": {
+      "save": "Tiaki",
+      "saving": "E tiaki ana…",
+      "cancel": "Whakakore",
+      "delete": "Mukua",
+      "edit": "Whakatika",
+      "tagLabel": "Tohu",
+      "authorsLabel": "Ngā Kaituhi",
+      "titleLabel": "Taitara",
+      "yearLabel": "Tau",
+      "typeLabel": "Momo",
+      "duplicateKey": "Kua whakamahia kē te tohu \"{{key}}\" i tēnei wāhi.",
+      "updated": "Kua hōuatia 1 tohu.",
+      "deleteOne": "Kua mukua 1 tohu.",
+      "confirmDeleteUsed": "Ka whakamahia tēnei tohu {{count}}× i ō tuhinga. Mukua tonu?",
+      "confirmDeleteSingle": "Mukua te tohu \"{{key}}\"? Kāore e taea te whakahoki.",
+      "untitled": "(kāore he taitara)"
+    },
+    "bulk": {
+      "selectedSummary": "{{count}} i tīpakohia",
+      "deleteSelected": "Mukua",
+      "setTypePrompt": "Tautuhia momo",
+      "setTypeAria": "Tautuhia momo mō ngā tohu i tīpakohia",
+      "chooseOption": "Tīpakohia…",
+      "ariaLabel": "Ngā mahi nui",
+      "clearSelection": "Ūkui",
+      "deleted": "Kua mukua {{count}} tohu.",
+      "typeApplied": "Kua tautuhia te momo {{type}} ki runga i {{count}} tohu.",
+      "confirmDelete": "Mukua {{count}} tohu? Kāore e taea te whakahoki."
+    },
+    "row": {
+      "selectAllAria": "Tīpakohia ngā tohu katoa i tēnei whārangi",
+      "viewCitationAria": "Tirohia te tohu {{key}}",
+      "selectCitationAria": "Tīpakohia te tohu {{key}}",
+      "collapseCitationAria": "Whakakōpikopiko te tohu {{key}}",
+      "usedCount": "{{count}}× whakamahia",
+      "unused": "Kāore i whakamahia",
+      "copyTag": "Kapehia tohu",
+      "copyTagAria": "Kapehia tohu {{value}}",
+      "copiedTitle": "Kua kapehia",
+      "copiedTagAria": "Kua kapehia tohu {{value}}"
+    },
+    "manualAdd": {
+      "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Whare pukapuka",
+    "heading": "Whare pukapuka",
+    "emptyCaption": "Tukuna he PDF hei pānui, hei miramira i te taha o ō tuhituhi.",
+    "upload": {
+      "action": "Tāpiri PDF",
+      "busy": "E tāpiri PDF ana…",
+      "reason": {
+        "failed": "Kāore i taea te tuku i a {{name}}.",
+        "mime": "Ehara a {{name}} i te PDF.",
+        "size": "Kua hipa a {{name}} i te tepe 50 MB.",
+        "not-pdf": "Ehara a {{name}} i te PDF tika.",
+        "corrupt": "Kāore i taea te pānui i a {{name}} — kua hē pea te kōnae."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} whārangi",
+      "pages_other": "{{count}} whārangi",
+      "openAria": "Huakina a {{name}}",
+      "deleteAria": "Mukua a {{name}}",
+      "deleteTitle": "Mukua tēnei PDF?",
+      "deleteDescription": "Ka mukua ōna miramira. Ka mau ngā tuhipoka i ā rātou kupu, engari ka ngaro te puna.",
+      "deleteConfirm": "Mukua",
+      "deleteCancel": "Whakakore"
+    },
+    "row": {
+      "highlights_one": "{{count}} miramira",
+      "highlights_other": "{{count}} miramira",
+      "noHighlights": "—",
+      "menuAria": "Ngā mahi mō {{name}}",
+      "menuOpen": "Tuwhera",
+      "menuDelete": "Mukua…"
+    },
+    "list": {
+      "counts": "{{pdfs}} PDF · {{annotations}} tuhinga tāpiri",
+      "searchPlaceholder": "Rapu taitara, kaituhi, tohu…",
+      "searchLabel": "Rapu i te whare pukapuka",
+      "filtersLabel": "Tātarihia te whare pukapuka",
+      "filterAll": "Katoa",
+      "filterUnread": "Kāore anō kia pānuitia",
+      "filterAnnotated": "Whai tuhinga tāpiri",
+      "filterCited": "Kua tohutorohia",
+      "citedUnavailable": "Me whai hononga tohutoro — kāore anō kia wātea.",
+      "sortValue": "Kōmaka: {{value}}",
+      "sortRecent": "Nō nā tata nei",
+      "sortName": "Ingoa",
+      "sortPages": "Ngā whārangi",
+      "groupToday": "I tāpirihia i tēnei rā",
+      "groupThisWeek": "I te tīmatanga o te wiki",
+      "empty": "Kāore he PDF e ōrite ana.",
+      "footerShowing": "E whakaatu ana i te {{shown}} o te {{total}} · Tukua he kōnae ki hea, ki hea i tēnei whārangi",
+      "footerBrainSpace": "He kōwhiringa te tāpiri ki <strong>brain space</strong> — i te kaipānui, tōia rānei he rārangi ki te papa",
+      "dropHint": "Tukua ngā PDF ki konei hei tāpiri"
+    },
+    "viewer": {
+      "prevPage": "Whārangi o mua",
+      "nextPage": "Whārangi e whai ake",
+      "pageReadout": "Whārangi {{page}} / {{total}}",
+      "pageLabel": "Whārangi {{page}} o te {{total}}",
+      "loading": "E whakaatu ana i te whārangi…",
+      "errorTitle": "Kāore i taea te whakaatu i tēnei PDF.",
+      "errorBody": "Kua hē pea te kōnae, kāore rānei te kaipānui i tīmata.",
+      "retry": "Whakamātau anō"
+    }
+  },
+  "mediaViewer": {
+    "back": "Hoki ki te whare pukapuka",
+    "missingTitle": "Kāore te PDF i kitea",
+    "missingCaption": "Kua kore tēnei PDF i te whare pukapuka."
+  },
+  "mediaPicker": {
+    "title": "Kōwhiria he PDF",
+    "description": "Āpitihia he PDF mai i tō whare pukapuka, tukuna rānei he mea hou.",
+    "empty": "Kāore anō he PDF — tukuna tētahi hei āpiti.",
+    "choose": "Kōwhiria"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Kōwhai",
+      "pink": "Māwhero",
+      "blue": "Kikorangi",
+      "green": "Kākāriki",
+      "ash": "Rāwena"
+    },
+    "markAria": "Miramira, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Tuhia he tāpiri ki te tīpakonga",
+    "underline": "Taurite",
+    "strikethrough": "Rārangi whakakore",
+    "note": "Tuhipoka",
+    "cite": "Tohutoro",
+    "noteEyebrow": "Wh. {{page}} · Miramira + tuhipoka",
+    "noteCancelHint": "Esc hei whakakore",
+    "noteSaveHint": "↵ Tiakina",
+    "noteSaving": "E tiaki ana…",
+    "noteSaveFailed": "Kāore i taea te tiaki i te tuhipoka. Pēhia a Enter hei whakamātau anō.",
+    "notePlaceholder": "Tuhia he tuhipoka…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Tāpiri tuhipoka…",
+    "editNote": "Whakatikaina te tuhipoka…",
+    "remove": "Tangohia te {{kind}}",
+    "kinds": {
+      "highlight": "miramira",
+      "underline": "rārangi i raro",
+      "strikethrough": "rārangi whakakore"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Ngā miramira me ngā tuhipoka",
+    "pageLabel": "Wh. {{page}}",
+    "emptyCaption": "Tīpakohia ngā kupu i te PDF hei miramira.",
+    "timestampWithNote": "{{time}} · tuhipoka"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Ngā whakaahua iti o ngā whārangi",
+    "railToggle": "Ngā pae kaipānui",
+    "info": "Kōrero mō te tuhinga",
+    "overflow": "Atu",
+    "focus": {
+      "enter": "Aratau arotahi",
+      "exit": "Puta i te aratau arotahi"
+    },
+    "tick": "Miramira i te whārangi {{page}}",
+    "crumbSuffix": " · whārangi {{page}} o te {{total}}",
+    "thumbs": {
+      "region": "Ngā whakaahua iti o ngā whārangi",
+      "page": "Whārangi {{page}}"
+    },
+    "rows": {
+      "name": "Ingoa",
+      "pages": "Ngā whārangi",
+      "size": "Rahi",
+      "added": "I tāpirihia",
+      "highlights": "Ngā miramira"
+    },
+    "menu": {
+      "zoomIn": "Topa mai",
+      "zoomOut": "Topa atu",
+      "resetZoom": "Tautuhi anō i te topa",
+      "addToBrainSpace": "Tāpiri ki BrainSpace",
+      "openLibrary": "Huakina te whare pukapuka"
+    },
+    "zoom": {
+      "zoomIn": "Topa mai",
+      "zoomOut": "Topa atu",
+      "reset": "Tautuhi anō i te topa, {{pct}}% ināianei"
+    }
+  }
+}

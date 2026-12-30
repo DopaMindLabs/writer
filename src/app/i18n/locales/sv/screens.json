@@ -1,0 +1,1314 @@
+{
+  "editor": {
+    "crdtErrorTitle": "Dokumentet kunde inte öppnas",
+    "crdtErrorBody": "Något gick fel när dokumentet skulle förberedas för redigering. Ditt sparade arbete är säkert.",
+    "crdtErrorRetry": "Försök igen",
+    "bodyLabel": "Dokumentets text",
+    "emptyTitle": "Tomt utrymme",
+    "emptyBody": "Välj ett dokument i sidofältet för att börja skriva.",
+    "placeholder": "Börja skriva…"
+  },
+  "home": {
+    "subtitle": "Fritt skrivande multiversum",
+    "titleMain": "LIpsum",
+    "titleAccent": "Writer",
+    "emptyTagline": "Ditt första utrymme är tomt. Välj en mall för att komma igång, eller börja från ingenting.",
+    "tagline": "Ett lugnt utrymme för långformat skrivande — fiktion, forskning, essäer, dagböcker.",
+    "continueWriting": "Fortsätt skriva",
+    "startNewSpace": "Starta ett nytt utrymme",
+    "deviceSync": "Enhetssynk",
+    "releaseTitle": "Nästa version: {{date}}",
+    "releaseBody": "Se till att en lokal synkmapp eller säkerhetskopia är inställd före nästa version — data som bara finns i den här webbläsaren kan gå förlorad.",
+    "releaseCountdown_one": "{{count}} dag kvar",
+    "releaseCountdown_other": "{{count}} dagar kvar",
+    "syncOffChip": "Synkronisering/säkerhetskopior inte aktiverat · data kan gå förlorad",
+    "syncOnChip": "Mappsynkronisering på",
+    "syncOnTitle": "Mappsynkronisering aktiverad",
+    "syncOnBody": "Ditt arbete synkroniseras till mappen “{{folder}}” på den här enheten.",
+    "warningTitle": "Förhandsversion",
+    "warningBody": "Ingen datasynkning. Allt finns i din webbläsare, och om du rensar cachen förlorar du ditt arbete. Du kan slå på synk till en lokal mapp i Universella Inställningar → Lokal synk.",
+    "versionLine": "Version {{version}}"
+  },
+  "about": {
+    "back": "Tillbaka",
+    "title": "Om",
+    "greeting": "Hej,",
+    "paragraph1": "Det här är för skribenten som hela tiden börjar om. Den som öppnar ett nytt dokument, skriver tre meningar (eller inga) och sedan spenderar 40 minuter på att justera teckensnittet. Den vars bästa idéer dyker upp klockan 2 på natten och genast tappas bort. Den med fjorton flikar, sex anteckningsböcker och ett utkast som inte rört sig på en månad.",
+    "paragraph2Before": "Jag vet det, för det är jag ",
+    "paragraph2After": ". Jag har ADHD, autism och förmodligen andra -ismer som ännu inte diagnostiserats. Jag behöver något som förstår min kaotiska men underbara hjärna. Någonstans att dumpa allt innan det försvinner (eller börja skriva). Fragmenten, halvtankarna, kopplingarna klockan 3 på natten. Allt, på ett ställe.",
+    "paragraph3": "Så jag byggde det här utrymmet för oss. Jag hoppas att det ger dig samma dopaminkick som det ger mig att bygga det.",
+    "paragraph4Before": "En sak till... Jag tror på teknik för det goda och hatar reklam. Så det här kommer alltid vara reklamfritt och GRATIS för icke-kommersiellt bruk. Du kan forka det och ändra det som du vill under ",
+    "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
+    "statusLabel": "Status",
+    "statusValueStrong": "{{version}}",
+    "statusValueRest": " — ditt arbete sparas i IndexedDB i din lokala webbläsare. Parkoppling synkar det direkt mellan dina enheter, och krypterad molnsynk är i beta. Om du rensar webbläsardata förlorar du allt som inte är synkat någon annanstans.",
+    "feedbackBefore": "Jag bygger fortfarande det här och har massor av idéer ",
+    "feedbackAfter": ". Jag vill gärna höra vad som fungerar, vad som inte gör det, och vad du önskar fanns. Feedback är välkommen.",
+    "sourceLabel": "Källkod"
+  },
+  "settings": {
+    "back": "Tillbaka",
+    "windowTitle": "lotem · inställningar",
+    "breadcrumb": "Universella Inställningar",
+    "shellSubtitle": "Universella Inställningar",
+    "comingSoonBadge": "Kommer snart",
+    "helpAria": "Vad är det här?",
+    "groups": {
+      "preferences": "Inställningar",
+      "writing": "Skrivande",
+      "data": "Data",
+      "profile": "Konto"
+    },
+    "tabs": {
+      "general": "Allmänt",
+      "appearance": "Utseende",
+      "editor": "Redigerare",
+      "docInspector": "Dokumentinspektor",
+      "accessibility": "Tillgänglighet",
+      "typography": "Typografi",
+      "shortcuts": "Tangentbord",
+      "templates": "Mallar",
+      "palettes": "Markeringspaletter",
+      "citations": "Citationsstil",
+      "annotation": "Kommentarer",
+      "backups": "Säkerhetskopior",
+      "sync": "Mappsynk",
+      "deviceSync": "Enhetssynk",
+      "export": "Exportera / importera",
+      "data": "Dina data",
+      "profile": "Profil",
+      "about": "Om",
+      "language": "Språk",
+      "cloudSync": "Molnsynk"
+    },
+    "language": {
+      "title": "Språk",
+      "subtitle": "Välj språk för gränssnittet och Hjälpcenter-artiklar. Saknade översättningar faller tillbaka på engelska.",
+      "label": "Gränssnittsspråk",
+      "hint": "Ändringar träder i kraft omedelbart och sparas i den här webbläsaren.",
+      "machineTranslationNotice": "Översättningar utöver engelska produceras automatiskt. Vi ber om ursäkt för eventuella fel — skicka gärna feedback så vi kan rätta till dem.",
+      "feedbackLinkLabel": "skicka feedback"
+    },
+    "editor": {
+      "title": "Redigerare",
+      "subtitle": "Verktygsfält och skrivhjälpmedel. Markdown-genvägar (#, >, -, **) fungerar oavsett dessa inställningar.",
+      "floatingToolbarLabel": "Flytande verktygsfält",
+      "floatingToolbarHint": "Visas vid markering eller högerklick i skrivläge.",
+      "floatingToolbarOff": "Av",
+      "floatingToolbarOn": "På",
+      "rightClickLabel": "Högerklicksmeny",
+      "rightClickHint": "Växla mellan det flytande verktygsfältet och webbläsarens inbyggda snabbmeny.",
+      "rightClickTooltip": "Använd den inbyggda snabbmenyn vid högerklick istället för det flytande verktygsfältet. Verktygsfältet visas fortfarande vid textmarkering.",
+      "inlineTogglesLabel": "Inline-knappar",
+      "inlineTogglesHint": "Fet och kursiv-knappar i det flytande verktygsfältet.",
+      "inlineTogglesTooltip": "Dölj F- och K-knapparna från det flytande verktygsfältet. Markdown-genvägar (**, _) fungerar fortfarande.",
+      "listDepthLabel": "Listindragningsdjup",
+      "listDepthHint": "Hur djupt punkt- och numrerade listor kan dras in.",
+      "listDepthTooltip": "Höj eller sänk taket för listindragning. För tillfället fast på 2 nivåer.",
+      "templateDefaultsLabel": "Standardinställningar per mall",
+      "templateDefaultsHint": "Olika formateringsunderuppsättningar per mall.",
+      "templateDefaultsTooltip": "Låt varje mall (fiktion, dagbok, teknisk…) välja sin egen formateringsunderuppsättning."
+    },
+    "docInspector": {
+      "title": "Dokumentinspektor",
+      "subtitle": "Välj vilka fält som visas i dokumentinspektorn. Varje fält kan inaktiveras universellt och åsidosättas per utrymme.",
+      "statusLabel": "Status",
+      "statusHint": "Visa dokumentstatus och lås färdiga dokument från redigering.",
+      "wordLimitLabel": "Ordgräns",
+      "wordLimitHint": "Visa en ordräkningsgräns som du kan ange per dokument.",
+      "charLimitLabel": "Teckengräns",
+      "charLimitHint": "Visa en teckenräkningsgräns som du kan ange per dokument.",
+      "dueDateLabel": "Förfallodatum",
+      "dueDateHint": "Visa en deadline som du kan ange per dokument.",
+      "highlightLabel": "Markera text som överskrider gränsen",
+      "highlightHint": "Markera all text bortom gränsen i redigeraren.",
+      "statusStagesLabel": "Statusfaser",
+      "statusStagesHint": "Välj vilka faser som visas i statusväljaren.",
+      "on": "På",
+      "off": "Av",
+      "inherit": "Standard ({{state}})",
+      "inheritTooltip": "Ärvt från universella inställningar",
+      "stateOn": "På",
+      "stateOff": "Av"
+    },
+    "accessibility": {
+      "title": "Tillgänglighet",
+      "subtitle": "Anpassa gränssnittet för komfort och hjälpmedel. Varje alternativ börjar vid den nuvarande upplevelsen — inget förändras förrän du väljer det.",
+      "theme": {
+        "label": "Tema och kontrast",
+        "hint": "Teman med hög kontrast uppfyller WCAG AAA-kontraststandarden.",
+        "light": "Ljust",
+        "dark": "Mörkt",
+        "hcLight": "Hög kontrast (ljust)",
+        "hcDark": "Hög kontrast (mörkt)"
+      },
+      "motion": {
+        "label": "Rörelse",
+        "hint": "Minska eller inaktivera gränssnittsanimationer.",
+        "auto": "Följ system",
+        "reduced": "Reducerad",
+        "full": "Full"
+      },
+      "textSize": {
+        "label": "Textstorlek",
+        "hint": "Skala läs- och skrivytan.",
+        "sm": "Liten",
+        "base": "Standard",
+        "lg": "Stor",
+        "xl": "Extra stor"
+      },
+      "lineSpacing": {
+        "label": "Radavstånd",
+        "hint": "Lägg till andrum mellan textrader.",
+        "normal": "Normal",
+        "relaxed": "Avslappnat",
+        "loose": "Löst"
+      },
+      "linkUnderline": {
+        "label": "Understryk alltid länkar",
+        "hint": "Visa understrykningar så att länkar inte bara förlitar sig på färg."
+      },
+      "focus": {
+        "label": "Förbättrad fokusindikator",
+        "hint": "Använd en tjockare, mer kontrastrik kontur vid fokus."
+      },
+      "reset": {
+        "label": "Återställ till standardvärden",
+        "hint": "Återställ rörelse, textstorlek, radavstånd, länkar och fokus till standardvärden. Ditt tema ändras inte.",
+        "action": "Återställ"
+      }
+    },
+    "general": {
+      "title": "Allmänt",
+      "subtitle": "Hur LIpsum Writer visas som standard. Inget av detta är destruktivt.",
+      "comingSoonBody": "Kompakt densitet, minska rörelse, synlighet för tangentbordstips och vilken vy som öppnas vid start.",
+      "compactDensityLabel": "Kompakt densitet",
+      "compactDensityHint": "Tätare rader i listor, tätare utfyllnad överallt.",
+      "reduceMotionLabel": "Minska rörelse",
+      "reduceMotionHint": "Hoppa över animerade övergångar mellan vyer.",
+      "keyboardHintsLabel": "Visa tangentbordstips",
+      "keyboardHintsHint": "Visa {{modifier}}-tangentbordsgenvägar i verktygstips och i hörnen av knappar.",
+      "startupLabel": "Öppna vid start",
+      "startupHint": "Vad du ser när du startar appen.",
+      "startupOptions": {
+        "lastView": "Senaste vy",
+        "home": "Hem",
+        "brainSpace": "Brain space"
+      }
+    },
+    "appearance": {
+      "title": "Utseende",
+      "subtitle": "Färg, typsnitt, densitet. Den stämning du vill skapa.",
+      "comingSoonBody": "Kurerade temapaletter, accentfärg och densitet. Nutidens temaknapp finns i världsrailens snabbinställningar.",
+      "themeLabel": "Tema",
+      "themeActive": "På",
+      "themeHint": "Tre kurerade paletter. De ställer in allt — blockfärger, hårlinjer, till och med kornet.",
+      "themes": {
+        "linen": "Linen",
+        "linenSub": "Standard",
+        "studio": "Studio",
+        "studioSub": "Neutral",
+        "midnight": "Midnight",
+        "midnightSub": "Mörkt"
+      },
+      "accentLabel": "Accent",
+      "accentHint": "Används för hover, fokus, aktiv redigeringsring.",
+      "densityLabel": "Densitet",
+      "densityOptions": {
+        "cozy": "Mysigt",
+        "default": "Standard",
+        "compact": "Kompakt"
+      }
+    },
+    "templates": {
+      "title": "Mallar",
+      "subtitle": "Återanvändbara strukturer för nya utrymmen och dokument.",
+      "comingSoonBody": "Skapa egna mallar med sektioner, standarddokumentnamn och textexempel.",
+      "items": {
+        "fiction": "Fiktion",
+        "fictionSub": "Manuskript · Värld · Verkstad",
+        "research": "Forskning",
+        "researchSub": "Källor · Anteckningar · Utkast",
+        "journal": "Dagbok",
+        "journalSub": "Daglig · Veckovis · Reflektioner",
+        "essay": "Essä",
+        "essaySub": "Disposition · Utkast · Slutversion"
+      }
+    },
+    "palettes": {
+      "title": "Markeringspaletter",
+      "subtitle": "Paletter med fem platser per utrymme — ge namn åt och justera varje färg.",
+      "comingSoonBody": "Redigera, spara och byt namngivna markeringspaletter (Bevis, Att revidera, Referens…) mellan utrymmen.",
+      "items": {
+        "evidence": "Bevis",
+        "revise": "Att revidera",
+        "reference": "Referens",
+        "quote": "Citat",
+        "loose": "Lös tråd"
+      },
+      "rename": "Byt namn",
+      "tune": "Justera"
+    },
+    "citations": {
+      "title": "Citationsstil",
+      "subtitle": "Standard citationsstil för alla utrymmen.",
+      "comingSoonBody": "Välj en universell stil (Chicago, APA, MLA…) med åsidosättning per utrymme.",
+      "styleLabel": "Standardstil",
+      "styleHint": "Används vid infogning av en ny citation. Åsidosättningar per utrymme kommer senare.",
+      "options": {
+        "chicago": "Chicago",
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE"
+      }
+    },
+    "annotation": {
+      "title": "Kommentarer",
+      "subtitle": "Marginalanteckningar och inline-kommentarer.",
+      "comingSoonBody": "Kommentarstyper, standardsynlighet och exportbeteende.",
+      "showMarginLabel": "Visa marginalanteckningar",
+      "showMarginHint": "Kommentarer flödar i höger marginal när det finns utrymme.",
+      "showInlineLabel": "Visa inline-markeringar",
+      "showInlineHint": "Kommentarsfärgen flödar in i den underliggande texten.",
+      "exportLabel": "Inkludera i exporter",
+      "exportHint": "Kommentarer skrivs ut bredvid dokumenttexten."
+    },
+    "export": {
+      "title": "Exportera / importera",
+      "subtitle": "Flytta data in och ut ur LIpsum Writer.",
+      "comingSoonBody": "Massexport till .zip, import från ett annat LIpsum-paket eller Markdown-katalog.",
+      "formatLabel": "Exportformat",
+      "formatHint": "Exporter per dokument och per utrymme använder samma standard.",
+      "formats": {
+        "markdown": "Markdown",
+        "html": "HTML",
+        "pdf": "PDF",
+        "docx": ".docx",
+        "latex": "LaTeX"
+      },
+      "importLabel": "Importera från",
+      "importHint": "Hämta in ett annat LIpsum-paket eller en katalog med Markdown-filer.",
+      "importOptions": {
+        "bundle": "LIpsum-paket (.zip)",
+        "markdown": "Markdown-mapp",
+        "obsidian": "Obsidian-vault"
+      },
+      "importSpaceLabel": "Importera ett utrymme",
+      "importSpaceHint": "Hämta ett utrymme till den här webbläsaren från ett Writer-arkiv (.zip) — ett nedladdat ögonblicksbild eller en mappsynkroniseringsexport från en annan enhet.",
+      "importChooseFile": "Välj arkiv…",
+      "importing": "Importerar…",
+      "importFailed": "Importen misslyckades: {{message}}",
+      "comingSoonLabel": "Fler format",
+      "comingSoonHint": "Massexport och -import från Markdown-mappar eller Obsidian-vaults.",
+      "comingSoonTooltip": "Planerat — inte tillgängligt ännu.",
+      "storageLabel": "Lagringsskydd",
+      "storageHint": "Om webbläsaren har gått med på att skydda appens data från automatisk rensning. Det efterfrågas automatiskt; om du installerar appen är det mycket troligare att webbläsaren säger ja.",
+      "storagePersistent": "Skyddad",
+      "storageBestEffort": "Ingen garanti",
+      "storageUnsupported": "Stöds inte i den här webbläsaren"
+    },
+    "data": {
+      "title": "Dina data",
+      "subtitle": "Var ditt arbete bor och hur mycket utrymme det tar.",
+      "comingSoonBody": "IndexedDB-användning, lagringsuppskattning och ett-klicks fullständig rensning.",
+      "storageLabel": "Lagring använt",
+      "storageValue": "≈ 12,4 MB · 4 utrymmen, 38 dokument",
+      "engineLabel": "Lagringsmotor",
+      "engineValue": "IndexedDB (lokal webbläsare)",
+      "wipeLabel": "Radera allt",
+      "wipeHint": "Tar bort varje utrymme, dokument och ögonblicksbild från den här webbläsaren. Det kan inte ångras.",
+      "wipeButton": "Radera lokal data…"
+    },
+    "about": {
+      "title": "Om",
+      "subtitle": "Bygginformation och länkar.",
+      "versionLabel": "Version",
+      "versionValue": "{{version}}",
+      "commitLabel": "Commit",
+      "builtLabel": "Byggd",
+      "licenseLabel": "Licens",
+      "licenseValue": "PolyForm Noncommercial 1.0.0",
+      "linksLabel": "Länkar",
+      "links": {
+        "source": "Källkod",
+        "changelog": "Ändringslogg",
+        "feedback": "Skicka feedback"
+      }
+    },
+    "typography": {
+      "title": "Typografi",
+      "subtitle": "Standardvärden för redigerarens text i alla dokument. Enskilda dokument kan åsidosätta dem i dokumentinspektören.",
+      "comingSoonBody": "Välj prosatypsnittet, UI-typsnittet, standard lässtorlek, radhöjd och mått för nya världar.",
+      "proseFontLabel": "Prosatypsnittet",
+      "uiFontLabel": "UI-typsnitt",
+      "proseSizeLabel": "Prosastorlek",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
+      "proseSizeHint": "Standard för nya världar.",
+      "lineHeightLabel": "Radhöjd",
+      "measureLabel": "Mått",
+      "measureHint": "Maximal radbredd.",
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Redigerarens typsnitt",
+      "editorFontHint": "Typsnittet för texten i redigeraren. Rubriker och resten av gränssnittet påverkas inte.",
+      "editorFontOptions": {
+        "serif": "Serif",
+        "sans": "Sans",
+        "mono": "Fast bredd"
+      },
+      "editorSizeLabel": "Textstorlek i redigeraren",
+      "editorSizeHint": "Storleken på texten i redigeraren. Påverkar bara redigeraren.",
+      "editorSizeOptions": {
+        "sm": "Liten",
+        "base": "Standard",
+        "lg": "Stor",
+        "xl": "Extra stor"
+      },
+      "previewLabel": "Förhandsvisning",
+      "previewBody": "Flygande bäckasiner söka hwila på mjuka tuvor. Yxskaftbud, ge vår WC-zonmö IQ-hjälp.",
+      "perDocLabel": "Redigerarens typografi",
+      "perDocHint": "Åsidosätt den universella standarden för det här dokumentet.",
+      "perDocFontLabel": "Typsnitt",
+      "perDocSizeLabel": "Textstorlek",
+      "perDocUseDefault": "Använd standard",
+      "perDocInheritedSuffix": "(standard)",
+      "followA11yLabel": "Följ textstorleken i Tillgänglighet",
+      "followA11yHint": "När det är på följer texten i redigeraren även textstorleken på fliken Tillgänglighet. Stäng av för att göra redigerarens textstorlek oberoende av den."
+    },
+    "shortcuts": {
+      "title": "Genvägar",
+      "subtitle": "Tangentbordsbindningar för navigering, formatering och lägen.",
+      "comingSoonBody": "Omkonfigurerbara genvägar för skriva/läsa/delad, fokusläge och formateringsverktygsfältet.",
+      "navHeader": "Navigering",
+      "formatHeader": "Formatering",
+      "modeHeader": "Lägen",
+      "items": {
+        "openSettings": "Öppna inställningar",
+        "quickSettings": "Snabbinställningar",
+        "findInDoc": "Hitta i dokument",
+        "toggleFocus": "Växla fokus",
+        "toggleInspector": "Växla inspektor",
+        "bold": "Fet",
+        "italic": "Kursiv",
+        "underline": "Understrykning",
+        "heading1": "Rubrik 1",
+        "heading2": "Rubrik 2",
+        "write": "Skrivläge",
+        "read": "Läsläge",
+        "split": "Delat läge"
+      }
+    },
+    "backups": {
+      "title": "Säkerhetskopior",
+      "subtitle": "Exportera, återställ och ta ögonblicksbilder av dina lokala data.",
+      "comingSoonBody": "Schemalagda lokala ögonblicksbilder, manuell export till .zip och återställning från en tidigare säkerhetskopia.",
+      "intervalLabel": "Intervall för automatisk ögonblicksbild",
+      "intervalOptions": {
+        "5min": "5 min",
+        "10min": "10 min",
+        "30min": "30 min",
+        "off": "Av"
+      },
+      "keepLabel": "Behåll",
+      "keepHint": "Äldre ögonblicksbilder rullar bort automatiskt.",
+      "keepOptions": {
+        "last50": "Senaste 50",
+        "days7": "7 dagar",
+        "days30": "30 dagar"
+      },
+      "latestLabel": "Senaste",
+      "latestValue": "för 12 min sedan · 1 190 ord"
+    },
+    "sync": {
+      "title": "Lokal synk",
+      "subtitle": "Skicka dina utrymmen till en mapp du väljer. Peka den mot en Google Drive-, Dropbox- eller iCloud-mapp för att synkronisera mellan enheter.",
+      "unsupportedTitle": "Inte tillgängligt i den här webbläsaren",
+      "unsupportedBody": "Mappsynkronisering kräver File System Access API, tillgängligt i Chrome, Edge och andra Chromium-webbläsare på skrivbordet. Byt till en webbläsare som stöds för att använda det.",
+      "folderLabel": "Synkroniserad mapp",
+      "folderHint": "Varje synkronisering skriver en Markdown .zip per utrymme här och behåller de senaste 5 plus en latest.zip. Synkronisering är separat från säkerhetskopior.",
+      "noFolder": "Ingen mapp ansluten",
+      "chooseFolder": "Välj mapp…",
+      "changeFolder": "Ändra…",
+      "disconnect": "Koppla från",
+      "intervalLabel": "Automatisk synkronisering",
+      "intervalHint": "Hur ofta utrymmen synkroniseras automatiskt medan appen är öppen och mappen är ansluten. Varje utrymme kan åsidosätta denna standard.",
+      "intervalOff": "Av",
+      "intervalMinutes": "{{count}} min",
+      "intervalDefault": "Standard ({{label}})",
+      "syncLabel": "Manuell synkronisering",
+      "pushOnlyHint": "Bara push för nu — detta skriver dina lokala data till mappen. Hämtning av ändringar kommer senare.",
+      "syncNow": "Synkronisera nu",
+      "syncNowAll": "Synkronisera alla utrymmen",
+      "reconnectHint": "Synkroniseringen är pausad — webbläsaren behöver mappbehörighet igen för den här sessionen. Återanslut för att återuppta manuell och automatisk synkronisering.",
+      "reconnectButton": "Återanslut",
+      "reconnecting": "Återansluter…",
+      "syncing": "Synkroniserar…",
+      "syncFailed": "Synkroniseringen misslyckades: {{message}}",
+      "lastSynced": "Senast synkroniserat {{when}}",
+      "neverSynced": "Aldrig synkroniserat",
+      "justNow": "precis nu",
+      "resultsTitle": "Senaste körning",
+      "spaceOk": "Synkroniserat",
+      "spaceFailed": "Misslyckades",
+      "historyTitle": "Nyliga synkroniseringar",
+      "historyEmpty": "Inga synkroniseringar ännu.",
+      "columns": {
+        "when": "När",
+        "space": "Utrymme",
+        "kind": "Typ",
+        "size": "Storlek",
+        "status": "Status"
+      },
+      "kind": {
+        "auto": "Auto",
+        "manual": "Manuell"
+      },
+      "status": {
+        "ok": "Ok",
+        "error": "Fel"
+      }
+    },
+    "space": {
+      "breadcrumb": "Utrymme · Inställningar",
+      "shellSubtitle": "Utrymmeinställningar",
+      "loading": "Laddar utrymme…",
+      "groups": {
+        "thisSpace": "Det här utrymmet",
+        "sharingMembers": "Delning och medlemmar",
+        "data": "Data",
+        "dangerZone": "Fara"
+      },
+      "tabs": {
+        "general": "Allmänt",
+        "docInspector": "Dokumentinspektor",
+        "template": "Mall",
+        "palette": "Markeringspalett",
+        "sharing": "Delning",
+        "members": "Medlemmar",
+        "backups": "Säkerhetskopior",
+        "sync": "Synkronisering",
+        "export": "Exportera",
+        "danger": "Farozon"
+      },
+      "docInspector": {
+        "title": "Dokumentinspektor",
+        "subtitle": "Åsidosätt de universella inspektorinställningarna för det här utrymmet."
+      },
+      "palette": {
+        "title": "Markeringspalett",
+        "subtitle": "Fem namngivna, justerbara markeringsfärger för det här utrymmet.",
+        "comingSoonBody": "Byt namn på, ändra nyans på och ordna om det här utrymmets markeringsplatser.",
+        "items": {
+          "evidence": "Bevis",
+          "revise": "Att revidera",
+          "reference": "Referens",
+          "quote": "Citat",
+          "loose": "Lös tråd"
+        },
+        "rename": "Byt namn",
+        "tune": "Justera"
+      },
+      "export": {
+        "title": "Exportera",
+        "subtitle": "Flytta det här utrymmets innehåll till ett annat verktyg.",
+        "comingSoonBody": "Exportera till Markdown .zip (idag via Säkerhetskopior), LaTeX, HTML eller PDF — allt på ett ställe.",
+        "formatLabel": "Format",
+        "formatHint": "Markdown kommer först; resten följer.",
+        "formats": {
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF",
+          "latex": "LaTeX"
+        },
+        "lastLabel": "Senaste export",
+        "lastValue": "Aldrig"
+      },
+      "general": {
+        "title": "Allmänt",
+        "subtitle": "Identifieringsuppgifter för det här utrymmet. Ändringar träder i kraft omedelbart och synkroniseras mellan vyer.",
+        "nameLabel": "Utrymmesnamn",
+        "nameHint": "Visas i sidofältets rubrik och i utrymmets rail-verktygstips.",
+        "tagLabel": "Kod",
+        "tagHint": "En kort kod (2–4 tecken) visad på utrymmets rail-bricka."
+      },
+      "sharing": {
+        "title": "Delning",
+        "subtitle": "Kontrollera hur det här utrymmet delas.",
+        "comingSoonBody": "Synlighet per utrymme och delbara länkar. Kommer när molnsynkronisering lanseras.",
+        "visibilityLabel": "Synlighet",
+        "visibilityOptions": {
+          "private": "Privat",
+          "link": "Alla med länk",
+          "members": "Bara medlemmar"
+        },
+        "linkLabel": "Delbar länk",
+        "linkHint": "Skrivskyddad som standard. Redigeringsbehörighet följer Medlemmar.",
+        "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
+        "copy": "Kopiera"
+      },
+      "template": {
+        "title": "Mall",
+        "subtitle": "Den strukturella mallen som det här utrymmet skapades med.",
+        "comingSoonBody": "Att byta ett utrymmets mall efter skapande stöds inte ännu. Kommer när vi kan migrera sektioner och dokument på ett säkert sätt.",
+        "currentLabel": "Nuvarande mall",
+        "currentValue": "Fiktion",
+        "currentSub": "Manuskript · Värld · Verkstad",
+        "changeLabel": "Byt mall",
+        "changeHint": "Omstrukturerar befintliga sektioner och dokument till den nya mallen.",
+        "changeButton": "Byt mall…"
+      },
+      "members": {
+        "title": "Medlemmar",
+        "subtitle": "Medförfattare och granskare med åtkomst till det här utrymmet.",
+        "comingSoonBody": "Bjud in samarbetspartners, hantera roller och granska ändringar. Kommer med molnsynkronisering.",
+        "inviteLabel": "Bjud in via e-post",
+        "inviteHint": "Vi skickar dem en länk för att gå med i det här utrymmet.",
+        "invitePlaceholder": "namn@exempel.se",
+        "inviteButton": "Skicka inbjudan",
+        "membersLabel": "Medlemmar",
+        "roles": {
+          "owner": "Ägare",
+          "editor": "Redaktör",
+          "viewer": "Läsare"
+        },
+        "you": "Dig"
+      },
+      "backups": {
+        "title": "Säkerhetskopior",
+        "subtitle": "Ta en ögonblicksbild av utrymmet som .zip som du kan ladda ner, behålla och återställa från.",
+        "retentionHint": "Behåller de {{count}} senaste ögonblicksbilderna — äldre tas bort automatiskt.",
+        "snapshotNow": "Ögonblicksbild nu",
+        "snapshotting": "Tar ögonblicksbild…",
+        "snapshotFailed": "Ögonblicksbilden misslyckades: {{message}}",
+        "historyTitle": "Historik",
+        "empty": "Inga ögonblicksbilder ännu — skapa en med “ögonblicksbild nu”.",
+        "columns": {
+          "when": "När",
+          "kind": "Typ",
+          "size": "Storlek",
+          "actions": ""
+        },
+        "kind": {
+          "manual": "Manuell",
+          "auto": "Auto",
+          "snapshot": "Ögonblicksbild"
+        },
+        "download": "Ladda ned",
+        "delete": "Ta bort",
+        "deleteConfirm": "Ta bort den här ögonblicksbilden? Det kan inte ångras.",
+        "deleted": "Ögonblicksbild borttagen.",
+        "justNow": "Precis nu",
+        "restore": "Återställ",
+        "restoreDialogTitle": "Återställa den här ögonblicksbilden?",
+        "restoreDialogBody": "Det aktuella innehållet i det här utrymmet ersätts med ögonblicksbilden. En ögonblicksbild av det aktuella tillståndet sparas först så att du kan ångra den här återställningen.",
+        "restoreConfirm": "Återställ",
+        "restoreCancel": "Avbryt",
+        "restoring": "Återställer…",
+        "restored": "Ögonblicksbild återställd.",
+        "restoreFailed": "Återställningen misslyckades: {{message}}",
+        "fileRestoreTitle": "Återställer från en nedladdad .zip?",
+        "fileRestoreBody": "Importera den via Universella inställningar → Exportera / importera — den kommer tillbaka som ett nytt utrymme och lämnar det här orört."
+      },
+      "sync": {
+        "title": "Synkronisering",
+        "subtitle": "Skicka det här utrymmet till den anslutna mappen, manuellt eller enligt ett schema. Synkronisering är separat från säkerhetskopior.",
+        "folderHint": "Anslut en mapp i Universella Inställningar → Lokal synk. Samma mapp används för alla utrymmen.",
+        "intervalHint": "Hur ofta det här utrymmet synkroniseras automatiskt. Välj Standard för att följa den universella inställningen för automatisk synkronisering.",
+        "syncNow": "Synkronisera det här utrymmet"
+      },
+      "danger": {
+        "title": "Farozon",
+        "subtitle": "Oåterkalleliga åtgärder. Läs noggrant innan du fortsätter.",
+        "deleteCardTitle": "Ta bort det här utrymmet",
+        "deleteCardBody": "Tar permanent bort det här utrymmet tillsammans med varje dokument, sektion, Brain space-anteckning, kommentar, citation och anslutning. Det kan inte ångras.",
+        "deleteButton": "Ta bort det här utrymmet",
+        "dialogTitle": "Ta bort \"{{name}}\"?",
+        "dialogBody": "Detta tar permanent bort utrymmet och allt dess innehåll. Det kan inte ångras.",
+        "typeToConfirm": "Skriv {{name}} för att bekräfta",
+        "cancel": "Avbryt",
+        "confirm": "Ta bort utrymme"
+      }
+    },
+    "pairing": {
+      "title": "Parkoppla en annan enhet",
+      "subtitle": "En enhet visar en kod och den andra skannar den. Börja på vilken du vill.",
+      "qrLabel": {
+        "offer": "Parkopplingskod från den här enheten",
+        "answer": "Svarskod från den här enheten"
+      },
+      "payloadLabel": "Eller kopiera den här texten till den andra enheten",
+      "tooLarge": "Parkopplingskoden är för stor för att visas. Avbryt och försök igen.",
+      "symbolPosition": "Symbol {{index}} av {{total}}",
+      "previousSymbol": "Föregående",
+      "nextSymbol": "Nästa",
+      "creating": "Förbereder enhetens kod…",
+      "failed": "Enheten kunde inte förbereda en parkopplingskod. Stäng och försök igen.",
+      "expired": "Koden har gått ut. Stäng på båda enheterna och börja om — en ny kod tar bara ett ögonblick.",
+      "keyConfirmationFailed": "Parkopplingen avbröts eftersom enheterna inte kunde bekräfta samma krypteringsnyckel. Varje enhet har kvar sina texter. Kontrollera anslutningen och försök igen. Säkerhetskopiera båda enheterna innan du ändrar krypteringsinställningarna.",
+      "keyMismatch": "Enheten kunde inte verifiera den andra: du har parkopplat den förut, men den visade en annan identitet. Parkoppla den inte igen — ta bort den från enhetslistan, och om du inte väntade dig detta, var försiktig med vilket nätverk du är på.",
+      "openLabel": "Parkoppla en annan enhet",
+      "openHint": "Visa en kod som din andra enhet kan skanna, så att de två kan synka direkt.",
+      "retention": {
+        "label": "Behåll synkhistorik i",
+        "hint": "Enheter som är borta längre byggs upp från det aktuella innehållet i stället för att spela upp historiken.",
+        "days": "{{count}} dagar",
+        "oneYear": "1 år"
+      },
+      "scan": {
+        "title": "Läs koden från din andra enhet",
+        "cameraLabel": "Rikta kameran mot koden",
+        "cameraStartLabel": "Använd kameran",
+        "cameraStopLabel": "Stoppa kameran",
+        "cameraScanningLabel": "Letar efter en kod…",
+        "cameraDeniedLabel": "Kameraåtkomst nekades. Du kan ändå ladda upp ett foto eller klistra in koden nedan.",
+        "cameraUnavailableLabel": "Det finns ingen kamera på den här enheten. Du kan ändå ladda upp ett foto eller klistra in koden nedan.",
+        "fileLabel": "Ladda upp ett foto av koden",
+        "pasteLabel": "Eller klistra in kodens text",
+        "submitLabel": "Använd den här koden",
+        "unreadableLabel": "Ingen parkopplingskod kunde läsas från bilden.",
+        "unrecognised": "Det ser inte ut som en parkopplingskod från enhetens partner.",
+        "wrongSession": "Koden hör till ett annat parkopplingsförsök. Börja om för att använda den.",
+        "progress_one": "Läste {{received}} av {{total}} symboler. Kvar att skanna: symbol {{missing}}.",
+        "progress_other": "Läste {{received}} av {{total}} symboler. Kvar att skanna: symbolerna {{missing}}.",
+        "complete": "Alla symboler är lästa."
+      },
+      "authenticating": "Kontrollerar koden från din andra enhet…",
+      "confirm": {
+        "title": "Kontrollera att koderna stämmer",
+        "body": "Båda enheterna ska visa samma sex siffror. Fortsätt bara om de gör det.",
+        "codeLabel": "Verifieringskod",
+        "action": "Koderna stämmer",
+        "mismatch": "Om de skiljer sig åt, stäng och börja om."
+      },
+      "complete": {
+        "title": "Enheterna är parkopplade",
+        "body": "Den här enheten och din andra enhet litar nu på varandra."
+      },
+      "startStep": {
+        "body": "En enhet visar en kod och den andra skannar den. Välj vad den här enheten gör först.",
+        "showAction": "Visa en kod för att börja parkoppla",
+        "scanAction": "Skanna koden på din andra enhet"
+      },
+      "offerStep": {
+        "body": "Öppna Parkoppla en annan enhet på din andra enhet och skanna sedan den här koden.",
+        "scanAction": "Den är skannad — skanna svaret",
+        "showAction": "Visa min kod igen",
+        "ownCode": "Det är den här enhetens egen kod. Skanna den som visas på din andra enhet."
+      },
+      "replyStep": {
+        "body": "Nästan klart. Skanna det här svaret med enheten du började på.",
+        "revealAction": "Visa koden för din andra enhet",
+        "done": "Den är skannad",
+        "showAction": "Visa koden igen"
+      }
+    },
+    "devices": {
+      "title": "Enhetssynk",
+      "subtitle": "Håll dina texter lika på alla dina enheter. Enheterna ansluter direkt till varandra — inget går via en server.",
+      "list": {
+        "empty": "Inga andra enheter än. Parkoppla en för att hålla dina texter lika på båda.",
+        "thisDevice": "Den här enheten",
+        "removed": "Borttagen",
+        "added": "Parkopplad {{date}}",
+        "lastConnected": "Senast ansluten {{when}}",
+        "neverConnected": "Inte ansluten sedan parkopplingen",
+        "remove": "Ta bort",
+        "linkConnected": "Ansluten",
+        "linkConnecting": "Ansluter",
+        "linkDropped": "Frånkopplad",
+        "linkIdle": "Inte ansluten",
+        "reconnect": "Återanslut",
+        "reconnectLabel": "Återanslut {{name}}",
+        "reconnectUnnamed": "Återanslut den här parkopplade enheten",
+        "removalLimitation": "När du tar bort en enhet kopplas den från direkt och kan inte ansluta igen, men texterna som redan finns på den kan inte raderas. Utgå från att en borttappad enhet har kvar allt den hade. Borttagningen är inte slutgiltig: om du parkopplar enheten på nytt — och ni båda bekräftar siffrorna igen — fungerar synken igen."
+      }
+    },
+    "profile": {
+      "title": "Profil",
+      "subtitle": "Hur du visas när du samarbetar. Sparas bara på den här enheten.",
+      "nameLabel": "Visningsnamn",
+      "nameHint": "Visas bredvid din markör när du samarbetar. Valfritt.",
+      "namePlaceholder": "Anonym",
+      "hueLabel": "Närvarofärg",
+      "hueHint": "Färgen som visar din markör och markering för andra.",
+      "hues": {
+        "presence-1": "Terrakotta",
+        "presence-2": "Skifferblå",
+        "presence-3": "Mossa",
+        "presence-4": "Plommon",
+        "presence-5": "Ockra"
+      },
+      "privacyNotice": "Din profil lämnar aldrig den här enheten. Den märker dina texter och din markör när du arbetar i mer än en flik."
+    },
+    "cloud": {
+      "title": "Molnsynk (beta)",
+      "subtitle": "Synka utrymmet mellan dina enheter. Dina texter krypteras på den här enheten innan de laddas upp — vi kan aldrig läsa dem.",
+      "signIn": "Logga in",
+      "signOut": "Logga ut",
+      "signInHint": "Ställ in din lösenfras först — synken kan inte starta förrän dina texter kan krypteras.",
+      "signInBlocked": "Det finns okrypterade texter på den här enheten. Ställ in din lösenfras först så att de krypteras innan de synkas.",
+      "signInFailed": "Det gick inte att logga in. Försök igen.",
+      "ack": {
+        "title": "Innan du loggar in",
+        "description": "Molnsynken här visar bara hur synkningen fungerar.",
+        "noServer": "Appen har ingen egen server — den är en lokal app som körs på din enhet, och där finns dina texter. Synken erbjuds på prov via Dexie Cloud.",
+        "evaluation": "När du loggar in skapas ett provkonto automatiskt om du inte redan har ett. Provkonton gäller bara i 3 dagar — därefter kan kontot och synkade data gå förlorade.",
+        "confirmLabel": "Jag förstår att detta är ett tillfälligt provkonto och att synkade data kan gå förlorade efter 3 dagar",
+        "backupLabel": "Jag har slagit på lokal enhetssynk och/eller säkerhetskopiering (valfritt)",
+        "continue": "Fortsätt",
+        "cancel": "Avbryt"
+      },
+      "keyless": {
+        "checkingTitle": "Hämtar ditt konto…",
+        "checkingBody": "Kontrollerar om ditt konto redan har en krypteringsnyckel. Det tar bara ett ögonblick.",
+        "fetchFailedTitle": "Vi kunde inte hämta ditt konto",
+        "fetchFailedBody": "Vi kunde inte nå synktjänsten för att kontrollera ditt konto. Dina texter på den här enheten är säkra.",
+        "fetchRetry": "Försök igen",
+        "offlineTitle": "Du är offline",
+        "offlineBody": "Vi hämtar klart ditt konto så snart du är online igen.",
+        "lockedTitle": "Dina texter är låsta på den här enheten",
+        "lockedBody": "Kontot har redan en krypteringsnyckel. Ange lösenfrasen du skapade på en annan enhet för att låsa upp det här.",
+        "lockedAction": "Lås upp nu",
+        "noKeyTitle": "Kontot har ingen krypteringsnyckel än",
+        "noKeyBody": "Ställ in en lösenfras för att kryptera dina texter innan de synkas. Du använder den för att låsa upp dina andra enheter.",
+        "noKeyAction": "Ställ in kryptering"
+      },
+      "forgetDevice": "Glöm krypteringen på den här enheten",
+      "forgetDeviceHint": "Tar bort nyckeln från den här webbläsaren. Dina synkade data och andra enheter påverkas inte.",
+      "setUp": "Ställ in kryptering",
+      "unlock": "Lås upp på den här enheten",
+      "email": {
+        "label": "E-post",
+        "placeholder": "du@example.com",
+        "submit": "Fortsätt",
+        "cancel": "Avbryt"
+      },
+      "otp": {
+        "label": "Engångskod",
+        "submit": "Verifiera",
+        "cancel": "Avbryt"
+      },
+      "passphrase": {
+        "title": "Skapa din lösenfras",
+        "description": "Din lösenfras krypterar dina texter innan de laddas upp. Välj något långt som du kommer ihåg — minst 12 tecken.",
+        "label": "Lösenfras",
+        "confirmLabel": "Bekräfta lösenfrasen",
+        "placeholder": "Minst 12 tecken",
+        "tooShort": "Använd minst 12 tecken.",
+        "mismatch": "Lösenfraserna stämmer inte överens.",
+        "strength": "Styrka",
+        "hintWeak": "Svag",
+        "hintFair": "Godkänd",
+        "hintStrong": "Stark",
+        "submit": "Skapa",
+        "cancel": "Avbryt"
+      },
+      "unlockDialog": {
+        "title": "Lås upp den här enheten",
+        "description": "Ange din lösenfras för att dekryptera dina texter på den här enheten.",
+        "label": "Lösenfras",
+        "submit": "Lås upp",
+        "cancel": "Avbryt",
+        "wrong": "Lösenfrasen stämmer inte. Försök igen eller använd din återställningskod.",
+        "useRecovery": "Använd en återställningskod i stället",
+        "recoveryLabel": "Återställningskod",
+        "recoverySubmit": "Återställ",
+        "recoveryWrong": "Återställningskoden stämmer inte med det här kontot.",
+        "noEscrow": "Det finns ingen nyckel att låsa upp på den här enheten än. Logga in först — din krypterade nyckel kommer med kontots data.",
+        "failed": "Något gick fel vid upplåsningen. Försök igen."
+      },
+      "recovery": {
+        "title": "Spara din återställningskod",
+        "description": "Det här är enda vägen tillbaka till dina krypterade texter om alla enheter glömmer lösenfrasen. Förvara den säkert — vi kan inte visa den igen.",
+        "passphraseNote": "Att komma ihåg lösenfrasen på den här enheten är smidigt och skyddar kopian på våra servrar — men det hjälper inte om enheten tappas bort eller blir stulen.",
+        "codeNote": "Återställningskoden är enda vägen tillbaka om alla enheter glömmer lösenfrasen. Om du förlorar både lösenfrasen och koden går dina texter inte att återställa.",
+        "confirmStored": "Jag har sparat min återställningskod på ett säkert ställe",
+        "done": "Klart"
+      },
+      "status": {
+        "label": "Synkronisering",
+        "initial": "Startar",
+        "notInSync": "Väntar på synk",
+        "pushing": "Laddar upp ändringar",
+        "pulling": "Laddar ner ändringar",
+        "inSync": "Uppdaterad",
+        "offline": "Offline",
+        "error": "Synkproblem"
+      },
+      "reconcile": {
+        "failedTitle": "Synken kunde inte slutföras",
+        "failedBody": "Vissa ändringar från dina andra enheter har inte tillämpats än. Dina texter är säkra — inget har gått förlorat.",
+        "retry": "Försök igen"
+      },
+      "disclosure": {
+        "title": "Vad servern kan och inte kan se",
+        "hiddenTitle": "Vad den aldrig ser",
+        "visibleTitle": "Vad den ser",
+        "encrypted": "Dina texter. Innehåll i dokument och anteckningar, titlar, kommentarer och citatuppgifter krypteras på den här enheten innan de laddas upp, så servern lagrar bara krypterad text.",
+        "ids": "Posternas id och hur de hör ihop",
+        "timestamps": "När poster skapades och ändrades",
+        "kinds": "Typer av anteckningar samt citatnycklar och årtal",
+        "email": "E-postadressen du loggar in med",
+        "network": "Synktider och din IP-adress"
+      },
+      "conflict": {
+        "bannerTitle": "De här anteckningarna låstes på en annan enhet",
+        "bannerBody": "Ange lösenfrasen du skapade där för att låsa upp dem.",
+        "bannerAction": "Lås upp nu",
+        "unlockTitle": "Lås upp dina anteckningar",
+        "unlockDescription": "Ange lösenfrasen du skapade på din andra enhet. Det är den du använder från och med nu.",
+        "unlockLabel": "Lösenfras",
+        "unlockSubmit": "Lås upp",
+        "unlockWrong": "Lösenfrasen stämmer inte. Försök igen.",
+        "noPassphrase": "Jag har inte den lösenfrasen",
+        "eraseTitle": "Radera kontots kopia?",
+        "eraseBody": "När den här enheten synkar raderar Writer kontots krypterade anteckningar och bilagor. Texterna du kan öppna på den här enheten finns kvar.",
+        "eraseWarningTitle": "Det kan inte ångras",
+        "eraseWarningBody": "Du kan inte få tillbaka den raderade kopian från ditt konto. Andra enheter kan fortfarande ha lokala kopior och säkerhetskopior.",
+        "eraseFailed": "Writer kunde inte radera kontots kopia. Kontrollera att du är inloggad på rätt konto och försök igen, eller gå tillbaka för att låsa upp dina anteckningar.",
+        "eraseWord": "RADERA",
+        "eraseConfirmLabel": "Skriv {{word}} för att bekräfta",
+        "eraseConfirm": "Radera kontots kopia",
+        "eraseBack": "Tillbaka"
+      },
+      "deviceLimit": {
+        "title": "Kontot har redan fyra enheter",
+        "body": "Molnsynken är i beta och stöder fyra enheter just nu. Frigör platsen för en enhet du inte längre använder, eller logga ut på en av dem, och försök igen här.",
+        "betaNotice": "Molnsynken är i beta: fyra enheter per konto just nu, fler kommer. Behåll lokala säkerhetskopior av viktiga texter på minst en enhet."
+      },
+      "devices": {
+        "title": "Dina enheter",
+        "count": "{{used}} av {{limit}} enheter används",
+        "thisDevice": "Den här enheten",
+        "deviceLabel": "Enhet {{number}}",
+        "thisDeviceBadge": "Den här enheten",
+        "inactiveBadge": "Inaktiv",
+        "joined": "Gick med {{date}}",
+        "lastSeen": "Sågs senast {{when}}",
+        "empty": "Inga enheter än. Den här hamnar i listan när dina texter är krypterade.",
+        "signOut": "Logga ut",
+        "signOutAria": "Logga ut från den här enheten",
+        "revoke": "Frigör plats",
+        "revokeAria": "Frigör platsen för {{name}}",
+        "revokeTitle": "Frigöra enhetens plats?",
+        "revokeBody": "Platsen blir ledig direkt, så en annan enhet kan ta den. Enheten ombeds logga ut men fortsätter synka tills den gör det.",
+        "revokeConfirm": "Frigör plats",
+        "revokeCancel": "Avbryt"
+      },
+      "revoked": {
+        "title": "Den här enhetens plats på ditt konto har frigjorts",
+        "body": "Den har ingen plats längre. Logga ut för att avsluta — dina texter finns kvar på enheten."
+      },
+      "backupNudge": {
+        "title": "De här anteckningarna finns bara på den här enheten",
+        "body": "Logga in för att säkerhetskopiera dem. Tills dess försvinner de om du rensar webbläsaren."
+      },
+      "tabTitle": "Molnsynk",
+      "tabSubtitle": "Logga in för att synka dina texter mellan enheter via molnet, krypterade så att servern inte kan läsa dem."
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Vilsen i marginalen",
+    "body": "Den sidan finns inte (ännu).",
+    "goHome": "Gå hem"
+  },
+  "templates": {
+    "crumb": "01 — En Slags Rum",
+    "headingMain": "Vad för slags utrymme",
+    "headingAccent": "startar du?",
+    "chooseLegend": "Välj en mall",
+    "stage": {
+      "pre-alpha": "Experimentell",
+      "alpha": "Tidig",
+      "beta": "Beta"
+    },
+    "nameLabel": "Namn",
+    "tagLabel": "Kod",
+    "syncLabel": "Molnsynkronisering —",
+    "syncValue": "Av, lokal",
+    "syncTooltip": "Molnsynkronisering är inte tillgängligt — den här appen är bara lokal för nu.",
+    "creating": "Skapar…",
+    "submitLabel": "Gå in i {{name}}",
+    "newSpace": "Nytt utrymme",
+    "back": "Tillbaka",
+    "lock": {
+      "mismatchTitle": "Ditt kontos krypteringsnyckel har ändrats",
+      "mismatchBody": "Enheten har en annan nyckel, så det går inte att skapa utrymmen just nu. Lös nyckelkonflikten i kontoinställningarna.",
+      "keylessTitle": "Dina texter är låsta på den här enheten",
+      "keylessBody": "Du är inloggad utan krypteringsnyckel, så det går inte att skapa utrymmen just nu. Lås upp eller ställ in kryptering i kontoinställningarna.",
+      "lockedTitle": "Dina texter är låsta",
+      "lockedBody": "Utrymmet kunde inte skapas eftersom krypteringen är låst på den här enheten. Lös det i kontoinställningarna och försök igen.",
+      "failedTitle": "Något gick fel",
+      "failedBody": "Utrymmet kunde inte skapas. Försök igen.",
+      "action": "Öppna inställningar för molnsynk"
+    }
+  },
+  "dump": {
+    "headerCount": "Brain space · {{count}} osorterade"
+  },
+  "notebook": {
+    "choosePhotos": "Välj foton",
+    "takePhoto": "Ta foto",
+    "emptyTitle": "Inga sidor än",
+    "emptyBody": "Lägg till ett foto eller välj flera bilder för att börja på anteckningsboken.",
+    "processing": "Förbereder anteckningsbokens sidor…",
+    "importError": "Det valda fotot kunde inte läggas till",
+    "remainingPhotos_zero": "Anteckningsboken är full. Ta bort en sida eller välj en annan anteckningsbok.",
+    "remainingPhotos_one": "Du kan lägga till 1 foto till i anteckningsboken. Välj ett enda foto för att försöka igen.",
+    "remainingPhotos_other": "Du kan lägga till upp till {{count}} foton till i anteckningsboken. Välj färre foton för att försöka igen.",
+    "pageUnavailable": "Bilden för den här sidan är inte tillgänglig.",
+    "loading": "Läser in anteckningsboken…",
+    "pageRail": "Anteckningsbokens sidor",
+    "pageLabel": "Sida {{page}}",
+    "pagePosition": "Sida {{current}} av {{total}}",
+    "previousPage": "Föregående sida",
+    "nextPage": "Nästa sida",
+    "pageActions": "Sidåtgärder",
+    "rotateClockwise": "Rotera medurs",
+    "moveEarlier": "Flytta tidigare",
+    "moveLater": "Flytta senare",
+    "deletePage": "Ta bort sida",
+    "deletePageTitle": "Ta bort sidan?",
+    "deletePageDescription": "Sidan och dess sparade bilder tas bort permanent.",
+    "cancel": "Avbryt",
+    "originalView": "Original",
+    "vectorView": "Vektor",
+    "vectorPage": "Sida {{page}} som vektor",
+    "vectorInvalid": "Den sparade vektorsidan kunde inte kontrolleras. Originalbilden finns fortfarande.",
+    "pageActionError": "Sidan i anteckningsboken kunde inte uppdateras"
+  },
+  "brainSpace": {
+    "canvas": {
+      "pdfFailed": "PDF-filen kunde inte läggas till i BrainSpace. Kontrollera att filen finns i utrymmets bibliotek och försök igen.",
+      "emptyTitle": "Börja dumpa",
+      "emptyHint": "Välj en korttyp nedan",
+      "pendingHint": "Shift-klicka en annan anteckning för att ansluta · esc för att avbryta"
+    },
+    "note": {
+      "deleteNote": "Ta bort anteckning",
+      "addPicture": "Lägg till bild",
+      "addPictureCta": "Lägg till en bild",
+      "openLinkedDoc": "Öppna länkat dokument",
+      "openLinkedPdf": "Öppna länkad PDF",
+      "pdfUnavailable": "PDF inte tillgänglig",
+      "fetchedContent": "Hämtat innehåll",
+      "openDetailsLabel": "Öppna detaljer",
+      "openDetailsTitle": "Öppna detaljpanel",
+      "titlePlaceholder": "Titel",
+      "addTitleCta": "Titel",
+      "bodyEmpty": "(Klicka för att skriva)",
+      "viewImage": "Visa {{name}}",
+      "removeImage": "Ta bort {{name}}",
+      "resize": "Ändra storlek på anteckning",
+      "days": {
+        "sun": "Sön",
+        "mon": "Mån",
+        "tue": "Tis",
+        "wed": "Ons",
+        "thu": "Tor",
+        "fri": "Fre",
+        "sat": "Lör"
+      }
+    },
+    "drawer": {
+      "title": "Anteckningsdetaljer",
+      "description": "Redigera den valda anteckningen och hantera dess anslutningar.",
+      "untitledPlaceholder": "Utan titel",
+      "titleAriaLabel": "Anteckningstitel",
+      "closeAriaLabel": "Stäng panel",
+      "bodyLabel": "Brödtext",
+      "bodyPlaceholder": "Skriv något…",
+      "picturesLabel": "Bilder",
+      "addPicture": "Lägg till bild",
+      "pictureLimitHint": "Gränsen på {{count}} nådd — ta bort en för att lägga till en annan.",
+      "linkedDocLabel": "Länkat dokument",
+      "noLinkedDoc": "— Inget länkat dokument —",
+      "untitledDoc": "Utan titel",
+      "openDoc": "Öppna",
+      "incomingConnection": "Inkommande koppling",
+      "outgoingConnection": "Utgående koppling",
+      "connectionsHeading": "Anslutningar ({{count}})",
+      "connectionsEmpty": "Shift-klicka en annan anteckning på arbetsytan för att ansluta.",
+      "untitledNote": "(utan titel)",
+      "removeConnection": "Ta bort anslutning",
+      "deleteNote": "Ta bort anteckning"
+    },
+    "kinds": {
+      "note": "Tanke",
+      "char": "Person",
+      "place": "Plats",
+      "lore": "Bakgrund",
+      "question": "Fråga",
+      "source": "Källa",
+      "claim": "Påstående",
+      "figure": "Figur",
+      "todo": "Att göra",
+      "loose-end": "Lös tråd",
+      "blank": "Tom",
+      "image": "Bild",
+      "pdf": "PDF"
+    }
+  },
+  "split": {
+    "title": "Delad vy",
+    "mobileWarning": "Delad vy kräver en större skärm.",
+    "mobileNote": "Öppna det här dokumentet i Skrivläge istället.",
+    "openInWrite": "Öppna i Skrivläge →",
+    "leftPrefix": "Vänster —",
+    "rightPrefix": "Höger —",
+    "rightPaneAria": "Dokument i höger ruta",
+    "noOtherDocs": "(inga andra dokument)",
+    "brainSpaceOption": "Brain space",
+    "libraryOption": "Bibliotek",
+    "citationsOption": "Citat",
+    "pickDoc": "Välj ett dokument från rullgardinsmenyn ovan.",
+    "dividerAria": "Ändra storlek på delade rutor"
+  },
+  "citationsDrawer": {
+    "title": "Citat",
+    "description": "Sök, importera och exportera citat för det här utrymmet.",
+    "close": "Stäng citat",
+    "expand": "Öppna citat i helskärmsvy"
+  },
+  "citations": {
+    "types": {
+      "book": "Bok",
+      "article": "Artikel",
+      "chapter": "Kapitel",
+      "misc": "Övrigt"
+    },
+    "title": "Citat",
+    "breadcrumb": "Källor / ",
+    "entries": "{{count}} poster",
+    "searchPlaceholder": "Författare, koder, år…",
+    "upload": "Ladda upp .bib / .ris",
+    "add": "Lägg till",
+    "cancel": "Avbryt",
+    "columns": {
+      "tag": "Kod",
+      "authors": "Författare",
+      "title": "Titel",
+      "year": "År",
+      "type": "Typ",
+      "used": "Använd"
+    },
+    "style": "Stil — Chicago (Författare-datum)",
+    "exportBib": "Exportera Som .bib",
+    "summary": "{{filtered}} visade · {{shown}} på den här sidan",
+    "prevPage": "Föregående sida",
+    "nextPage": "Nästa sida",
+    "empty": "Inga citat ännu",
+    "noMatch": "Inga rader matchar din sökning.",
+    "importHint": "Importera en .bib eller lägg till en manuellt.",
+    "pasteHeader": "Klistra in BibTeX eller en titel",
+    "addCitation": "Lägg till citat",
+    "manualCancel": "Avbryt",
+    "adding": "Lägger till…",
+    "parsing": "Analyserar {{name}}…",
+    "imported": "Importerade {{added}} citat{{addedPlural}}{{skippedSuffix}}.",
+    "skippedSuffix": ", hoppade över {{skipped}} duplikat{{skippedPlural}}",
+    "skippedSuffixShort": ", hoppade över {{skipped}}",
+    "failed": "Parsning misslyckades: {{message}}",
+    "failedManual": "Misslyckades: {{message}}",
+    "addedOne": "Lade till 1 citat.",
+    "unknownAuthor": "(okänd)",
+    "unknownError": "okänt fel",
+    "edit": {
+      "save": "Spara",
+      "saving": "Sparar…",
+      "cancel": "Avbryt",
+      "delete": "Ta bort",
+      "edit": "Redigera",
+      "tagLabel": "Kod",
+      "authorsLabel": "Författare",
+      "titleLabel": "Titel",
+      "yearLabel": "År",
+      "typeLabel": "Typ",
+      "duplicateKey": "Koden \"{{key}}\" används redan i det här utrymmet.",
+      "updated": "Uppdaterade 1 citat.",
+      "deleteOne": "Tog bort 1 citat.",
+      "confirmDeleteUsed": "Det här citatet används {{count}}× i dina dokument. Ta bort ändå?",
+      "confirmDeleteSingle": "Ta bort citatet \"{{key}}\"? Det kan inte ångras.",
+      "untitled": "(utan titel)"
+    },
+    "bulk": {
+      "selectedSummary": "{{count}} valda",
+      "deleteSelected": "Ta bort",
+      "setTypePrompt": "Ange typ",
+      "setTypeAria": "Ange typ för valda citat",
+      "chooseOption": "Välj…",
+      "ariaLabel": "Massåtgärder",
+      "clearSelection": "Rensa",
+      "deleted": "Tog bort {{count}} citat.",
+      "typeApplied": "Angav typ som {{type}} för {{count}} citat.",
+      "confirmDelete": "Ta bort {{count}} citat? Det kan inte ångras."
+    },
+    "row": {
+      "selectAllAria": "Välj alla citat på den här sidan",
+      "viewCitationAria": "Visa citat {{key}}",
+      "selectCitationAria": "Välj citat {{key}}",
+      "collapseCitationAria": "Dölj citat {{key}}",
+      "usedCount": "{{count}}× använt",
+      "unused": "Oanvänt",
+      "copyTag": "Kopiera kod",
+      "copyTagAria": "Kopiera kod {{value}}",
+      "copiedTitle": "Kopierat",
+      "copiedTagAria": "Kopierade kod {{value}}"
+    },
+    "manualAdd": {
+      "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Bibliotek",
+    "heading": "Bibliotek",
+    "emptyCaption": "Ladda upp en PDF för att läsa och markera den bredvid din text.",
+    "upload": {
+      "action": "Lägg till PDF",
+      "busy": "Lägger till PDF…",
+      "reason": {
+        "failed": "{{name}} kunde inte laddas upp.",
+        "mime": "{{name}} är inte en PDF.",
+        "size": "{{name}} är större än gränsen på 50 MB.",
+        "not-pdf": "{{name}} är inte en giltig PDF.",
+        "corrupt": "{{name}} kunde inte läsas — filen kan vara skadad."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} sida",
+      "pages_other": "{{count}} sidor",
+      "openAria": "Öppna {{name}}",
+      "deleteAria": "Ta bort {{name}}",
+      "deleteTitle": "Ta bort den här PDF-filen?",
+      "deleteDescription": "Markeringarna tas bort. Anteckningar behåller sin text men förlorar källan.",
+      "deleteConfirm": "Ta bort",
+      "deleteCancel": "Avbryt"
+    },
+    "row": {
+      "highlights_one": "{{count}} markering",
+      "highlights_other": "{{count}} markeringar",
+      "noHighlights": "—",
+      "menuAria": "Åtgärder för {{name}}",
+      "menuOpen": "Öppna",
+      "menuDelete": "Ta bort…"
+    },
+    "list": {
+      "counts": "{{pdfs}} PDF:er · {{annotations}} kommentarer",
+      "searchPlaceholder": "Sök titel, författare, tagg…",
+      "searchLabel": "Sök i biblioteket",
+      "filtersLabel": "Filtrera biblioteket",
+      "filterAll": "Alla",
+      "filterUnread": "Olästa",
+      "filterAnnotated": "Kommenterade",
+      "filterCited": "Citerade",
+      "citedUnavailable": "Kräver citatlänkar — inte tillgängligt än.",
+      "sortValue": "Sortera: {{value}}",
+      "sortRecent": "Senaste",
+      "sortName": "Namn",
+      "sortPages": "Sidor",
+      "groupToday": "Tillagda i dag",
+      "groupThisWeek": "Tidigare den här veckan",
+      "empty": "Inga PDF:er matchar.",
+      "footerShowing": "Visar {{shown}} av {{total}} · Släpp filer var som helst på sidan",
+      "footerBrainSpace": "Att lägga till i <strong>brain space</strong> är valfritt — från läsaren, eller dra en rad till arbetsytan",
+      "dropHint": "Släpp PDF:er för att lägga till dem"
+    },
+    "viewer": {
+      "prevPage": "Föregående sida",
+      "nextPage": "Nästa sida",
+      "pageReadout": "Sida {{page}} / {{total}}",
+      "pageLabel": "Sida {{page}} av {{total}}",
+      "loading": "Visar sidan…",
+      "errorTitle": "PDF-filen kunde inte visas.",
+      "errorBody": "Filen kan vara skadad, eller så kunde läsaren inte starta.",
+      "retry": "Försök igen"
+    }
+  },
+  "mediaViewer": {
+    "back": "Tillbaka till biblioteket",
+    "missingTitle": "PDF hittades inte",
+    "missingCaption": "PDF-filen finns inte längre i biblioteket."
+  },
+  "mediaPicker": {
+    "title": "Välj en PDF",
+    "description": "Bifoga en PDF från ditt bibliotek eller ladda upp en ny.",
+    "empty": "Inga PDF:er än — ladda upp en för att bifoga den.",
+    "choose": "Välj"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Gul",
+      "pink": "Rosa",
+      "blue": "Blå",
+      "green": "Grön",
+      "ash": "Lavendel"
+    },
+    "markAria": "Markering, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Kommentera markeringen",
+    "underline": "Understrykning",
+    "strikethrough": "Genomstruken",
+    "note": "Anteckning",
+    "cite": "Citera",
+    "noteEyebrow": "S. {{page}} · Markering + anteckning",
+    "noteCancelHint": "Esc avbryter",
+    "noteSaveHint": "↵ Spara",
+    "noteSaving": "Sparar…",
+    "noteSaveFailed": "Anteckningen kunde inte sparas. Tryck på Enter för att försöka igen.",
+    "notePlaceholder": "Lägg till en anteckning…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Lägg till anteckning…",
+    "editNote": "Redigera anteckning…",
+    "remove": "Ta bort {{kind}}",
+    "kinds": {
+      "highlight": "markering",
+      "underline": "understrykning",
+      "strikethrough": "genomstrykning"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Markeringar och anteckningar",
+    "pageLabel": "S. {{page}}",
+    "emptyCaption": "Markera text i PDF-filen för att framhäva den.",
+    "timestampWithNote": "{{time}} · anteckning"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Sidminiatyrer",
+    "railToggle": "Läsarpaneler",
+    "info": "Dokumentinfo",
+    "overflow": "Mer",
+    "focus": {
+      "enter": "Fokusläge",
+      "exit": "Avsluta fokusläge"
+    },
+    "tick": "Markering på sida {{page}}",
+    "crumbSuffix": " · sida {{page}} av {{total}}",
+    "thumbs": {
+      "region": "Sidminiatyrer",
+      "page": "Sida {{page}}"
+    },
+    "rows": {
+      "name": "Namn",
+      "pages": "Sidor",
+      "size": "Storlek",
+      "added": "Tillagd",
+      "highlights": "Markeringar"
+    },
+    "menu": {
+      "zoomIn": "Zooma in",
+      "zoomOut": "Zooma ut",
+      "resetZoom": "Återställ zoom",
+      "addToBrainSpace": "Lägg till i BrainSpace",
+      "openLibrary": "Öppna biblioteket"
+    },
+    "zoom": {
+      "zoomIn": "Zooma in",
+      "zoomOut": "Zooma ut",
+      "reset": "Återställ zoom, nu {{pct}} %"
+    }
+  }
+}

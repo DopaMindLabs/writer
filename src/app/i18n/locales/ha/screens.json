@@ -1,0 +1,1314 @@
+{
+  "editor": {
+    "crdtErrorTitle": "Ba a iya buɗe wannan takarda ba",
+    "crdtErrorBody": "Wani abu ya faru yayin shirya takardar don gyara. Aikinku da aka adana yana lafiya.",
+    "crdtErrorRetry": "Sake gwadawa",
+    "bodyLabel": "Rubutun takarda",
+    "emptyTitle": "Wuri mara komai",
+    "emptyBody": "Zaɓi takarda daga gefen allo don fara rubutu.",
+    "placeholder": "Fara rubutu…"
+  },
+  "home": {
+    "subtitle": "Duniyar rubutu ta kyauta",
+    "titleMain": "LIpsum",
+    "titleAccent": "Writer",
+    "emptyTagline": "Farkon sararin ku babu komai. Zaɓi samfuri don farawa, ko fara daga komai.",
+    "tagline": "Wuri mai tsabta don rubutu mai tsawo — labari, bincike, rubutu, mujallar yau da kullum.",
+    "continueWriting": "Ci gaba da rubutu",
+    "startNewSpace": "Fara sabon sarari",
+    "deviceSync": "Aikon na'urori",
+    "releaseTitle": "Fitarwa ta gaba: {{date}}",
+    "releaseBody": "Kafin fitarwa ta gaba, saita babbar fayil ta aiko a gida ko ajiyar waje — bayanan da ke cikin wannan burauza kaɗai na iya ɓacewa.",
+    "releaseCountdown_one": "Saura kwana {{count}}",
+    "releaseCountdown_other": "Saura kwanaki {{count}}",
+    "syncOffChip": "Aiko/adana bayanan aiki ba a kunna ba · bayanan na iya ɓacewa",
+    "syncOnChip": "Aiko zuwa babban fayil an kunna",
+    "syncOnTitle": "An kunna aiko zuwa fayil",
+    "syncOnBody": "Aikinku yana aiko zuwa fayil «{{folder}}» a wannan na'urar.",
+    "warningTitle": "Ginin kafin saki",
+    "warningBody": "Babu aikon bayanai. Komai yana burauzarku, kuma share ma'ajin wucin gadi zai share aikinku. Za ku iya kunna aiko zuwa babbar fayil ta gida a Saitunan Duniya → Aikon gida.",
+    "versionLine": "Sigar {{version}}"
+  },
+  "about": {
+    "back": "Koma baya",
+    "title": "Game da",
+    "greeting": "Sannu,",
+    "paragraph1": "Wannan don marubuci wanda ke farawa daga sifili kullum. Wanda ke buɗe sabon takarda, ya rubuta jimloli uku (ko babu), sannan ya ɓata mintuna 40 yana gyara rubutun. Wanda mafi kyawun ra'ayoyinsa suna zuwa da dare a ƙarshen dare sai damuwa ta kama shi. Wanda ke da tabs goma sha huɗu, littattafai masu rubutu shida, da tashar da bai motsa ba tun wata.",
+    "paragraph2Before": "Na san, saboda wannan ni ne ",
+    "paragraph2After": ". Ina da ADHD, Autism, mai yiwuwa akwai wasu cututtukan da ba a gano ba tukuna. Ina buƙatar wani abu da ya fahimci kwakwalwata mai hayaniya amma mai kayatarwa. Wuri don zubar da komai kafin ya ɓace (ko fara rubutu). Gutsutsuren ra'ayi, tunanin da ba a cika ba, dangantakar dare. Komai, a wuri ɗaya.",
+    "paragraph3": "Don haka na gina wannan sarari don mu. Ina fata ya ba ku jin daɗin dopamine kamar yadda ya ba ni lokacin da na gina shi.",
+    "paragraph4Before": "Ƙari ɗaya... Na yi imani da fasaha don alheri kuma ina ƙin talla. Don haka, wannan zai kasance mai 'yanci daga talla kuma na kyauta don amfani da ba na kasuwanci. Kuna iya yin canjin ku yadda kuka ga dama a ƙarƙashin ",
+    "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
+    "statusLabel": "Matsayi",
+    "statusValueStrong": "{{version}}",
+    "statusValueRest": " — ana adana aikinku a IndexedDB na burauzarku. Haɗawa tana yin aikonsa kai tsaye tsakanin na'urorinku, kuma aikon gajimare a ɓoye yana beta. Share bayanan burauza zai sa ku rasa duk abin da ba a yi aikonsa wani wuri ba.",
+    "feedbackBefore": "Har yanzu ina gina wannan kuma ina da ra'ayoyi da yawa ",
+    "feedbackAfter": ". Ina son jin abin da ke aiki, abin da bai yi aiki ba, da abin da kuke fatan ya kasance. Maraba da ra'ayi.",
+    "sourceLabel": "Tushe"
+  },
+  "settings": {
+    "back": "Koma baya",
+    "windowTitle": "lotem · saitunan",
+    "breadcrumb": "Saitunan Duniya",
+    "shellSubtitle": "Saitunan Duniya",
+    "comingSoonBadge": "Yana zuwa soon",
+    "helpAria": "Mene ne wannan?",
+    "groups": {
+      "preferences": "Zaɓuɓɓuka",
+      "writing": "Rubutu",
+      "data": "Bayanan",
+      "profile": "Asusu"
+    },
+    "tabs": {
+      "general": "Gaba ɗaya",
+      "appearance": "Bayyanar",
+      "editor": "Mai gyara",
+      "docInspector": "Mai duba takarda",
+      "accessibility": "Samun dama",
+      "typography": "Rubutun haruffa",
+      "shortcuts": "Gajeren hanya",
+      "templates": "Samfurori",
+      "palettes": "Launi don haskaka",
+      "citations": "Salon ambato",
+      "annotation": "Bayanan kula",
+      "backups": "Adana bayanan",
+      "sync": "Aikon babbar fayil",
+      "deviceSync": "Aikon na'urori",
+      "export": "Fitar / Shigar",
+      "data": "Bayananku",
+      "profile": "Bayanan kai",
+      "about": "Game da",
+      "language": "Harshe",
+      "cloudSync": "Aikon gajimare"
+    },
+    "language": {
+      "title": "Harshe",
+      "subtitle": "Zaɓi harshen don fuska da labaran Help Center. Fassarorin da suka ɓace suna komawa Turanci.",
+      "label": "Harshen fuska",
+      "hint": "Canje-canje ana amfani da su nan take ana adana su a wannan burauzar.",
+      "machineTranslationNotice": "Ana samar da fassarorin ban da Turanci ta atomatik. Yi hakuri saboda kowane kuskure — don Allah aika ra'ayi don mu gyara su.",
+      "feedbackLinkLabel": "aika ra'ayi"
+    },
+    "editor": {
+      "title": "Mai gyara",
+      "subtitle": "Toolbar da kayan aiki na rubutu. Gajeren hanyar Markdown (#, >, -, **) suna ci gaba da aiki ba tare da la'akari da waɗannan saitunan ba.",
+      "floatingToolbarLabel": "Toolbar mai iyo",
+      "floatingToolbarHint": "Yana bayyana akan haskakawa ko danna dama a yanayin rubutu.",
+      "floatingToolbarOff": "A kashe",
+      "floatingToolbarOn": "A kunna",
+      "rightClickLabel": "Menu na danna dama",
+      "rightClickHint": "Canja tsakanin toolbar mai iyo da menu na asali na burauzar.",
+      "rightClickTooltip": "Yi amfani da menu na asali akan danna dama maimakon toolbar mai iyo. Toolbar zai ci gaba da bayyana akan haskaka-zaɓi.",
+      "inlineTogglesLabel": "Buttons na canza yanayi",
+      "inlineTogglesHint": "Buttons na Bold da italic a cikin toolbar mai iyo.",
+      "inlineTogglesTooltip": "Ɓoye buttons B da I daga toolbar mai iyo. Gajeren hanyar Markdown (**, _) suna ci gaba da aiki.",
+      "listDepthLabel": "Zurfi na lissafin",
+      "listDepthHint": "Nawa zurfi zazzafai da lissafin da aka lissafta za su iya saukowa.",
+      "listDepthTooltip": "Ƙara ko rage iyakar zurfi na lissafi. Yanzu an gyara shi a matakai 2.",
+      "templateDefaultsLabel": "Ƙayyadaddun samfurin",
+      "templateDefaultsHint": "Ƙayyadaddun ɗaukar hoton da ke bambanta kowane samfuri.",
+      "templateDefaultsTooltip": "Bari kowane samfuri (labari, mujallar yau da kullum, fasaha…) ya zaɓi nasa ɗaukar hoton."
+    },
+    "docInspector": {
+      "title": "Mai duba takarda",
+      "subtitle": "Zaɓi waɗanne filayen ke bayyana a cikin mai duba takardu. Ana iya kashe kowannen su a duniya kuma a sauya ta sarari.",
+      "statusLabel": "Matsayi",
+      "statusHint": "Nuna matsayin takarda da kulle takardu da aka kammala daga gyarawa.",
+      "wordLimitLabel": "Iyakar kalmar",
+      "wordLimitHint": "Nuna iyakar ƙidayar kalmomi da za ku iya saita kowane takarda.",
+      "charLimitLabel": "Iyakar harafi",
+      "charLimitHint": "Nuna iyakar ƙidayar harafi da za ku iya saita kowane takarda.",
+      "dueDateLabel": "Kwanan ƙarshe",
+      "dueDateHint": "Nuna ranar ƙarshe da za ku iya saita kowane takarda.",
+      "highlightLabel": "Haskaka rubutu da ya wuce iyaka",
+      "highlightHint": "Alamar duk rubutu da ya wuce iyaka a cikin mai gyara.",
+      "statusStagesLabel": "Matakai na matsayi",
+      "statusStagesHint": "Zaɓi waɗanne matakai ke bayyana a cikin zaɓin matsayi.",
+      "on": "A kunna",
+      "off": "A kashe",
+      "inherit": "Ƙayyadaddun ({{state}})",
+      "inheritTooltip": "An gada daga saitunan duniya",
+      "stateOn": "A kunna",
+      "stateOff": "A kashe"
+    },
+    "accessibility": {
+      "title": "Samun dama",
+      "subtitle": "Daidaita fuska don jin daɗi da fasahar taimako. Kowace zaɓi tana farawa daga abin da ake yi yanzu — babu abin da zai canza har sai kun zaɓe shi.",
+      "theme": {
+        "label": "Jigo da bambancin launin",
+        "hint": "Jigogi masu bambancin launi mai ƙarfi suna cika ƙa'idar bambancin WCAG AAA.",
+        "light": "Haske",
+        "dark": "Duhu",
+        "hcLight": "Bambancin launi mai ƙarfi (haske)",
+        "hcDark": "Bambancin launi mai ƙarfi (duhu)"
+      },
+      "motion": {
+        "label": "Motsi",
+        "hint": "Rage ko kashe animations na fuska.",
+        "auto": "Daidai da tsarin",
+        "reduced": "Ƙananan",
+        "full": "Cikakke"
+      },
+      "textSize": {
+        "label": "Girman rubutu",
+        "hint": "Ma'aunin farfajiyar karatu da rubutu.",
+        "sm": "Ƙarami",
+        "base": "Ƙayyadaddun",
+        "lg": "Babba",
+        "xl": "Babba ƙwarai"
+      },
+      "lineSpacing": {
+        "label": "Tazarar layi",
+        "hint": "Ƙara sarari tsakanin layuka na rubutu.",
+        "normal": "Na yau da kullum",
+        "relaxed": "Mai sassauƙa",
+        "loose": "Mai yawa"
+      },
+      "linkUnderline": {
+        "label": "Koyaushe yi wa hanyoyin haɗi layi ƙasa",
+        "hint": "Nuna layukan ƙasa don hanyoyin haɗi ba su dogara ga launi kaɗai ba."
+      },
+      "focus": {
+        "label": "Ƙarin mai nuna sanya hankali",
+        "hint": "Yi amfani da abin zane mai kauri da ƙarfi mafi girma akan sanya hankali."
+      },
+      "reset": {
+        "label": "Dawo zuwa ƙayyadaddun",
+        "hint": "Dawo da motsi, girman rubutu, tazarar layi, hanyoyin haɗi, da sanya hankali zuwa ƙayyadaddun su. Jigunka bai canza ba.",
+        "action": "Sake saita"
+      }
+    },
+    "general": {
+      "title": "Gaba ɗaya",
+      "subtitle": "Yadda LIpsum Writer ke bayyana a ƙayyadaddun. Babu abin da ke lalata bayanan.",
+      "comingSoonBody": "Yawan ɗaukar ɗimbin kaya, rage motsi, ganin alamomin maɓallin, da abin da ke buɗewa a farawa.",
+      "compactDensityLabel": "Yawan ɗaukar ɗimbin kaya",
+      "compactDensityHint": "Layuka masu kuncin a cikin jerin, ɗaukar kaya na kuncin ko'ina.",
+      "reduceMotionLabel": "Rage motsi",
+      "reduceMotionHint": "Tsallake animations na canjin tsakanin ra'ayoyi.",
+      "keyboardHintsLabel": "Nuna alamu na maɓallin",
+      "keyboardHintsHint": "Nuna gajeren hanyar {{modifier}}-key a cikin tooltips da kusurwa na buttons.",
+      "startupLabel": "Buɗewa a farawa",
+      "startupHint": "Abin da kake gani yayin da ka kaddamar da app.",
+      "startupOptions": {
+        "lastView": "Ra'ayi na ƙarshe",
+        "home": "Gida",
+        "brainSpace": "Brain space"
+      }
+    },
+    "appearance": {
+      "title": "Bayyanar",
+      "subtitle": "Launi, nau'in haruffa, yawan ɗaukar kaya. Yanayin da kake so wannan abin ya saita.",
+      "comingSoonBody": "Tarin jigogi masu kyau, launi na ƙawa, da yawan ɗaukar kaya. Canjin jigo na yau yana a cikin saitunan sauri na karkace duniya.",
+      "themeLabel": "Jigo",
+      "themeActive": "A kunna",
+      "themeHint": "Tarukan jigogi uku masu kyau. Suna daidaita komai — launin tubalan, layukan gashi, ko da ƙira.",
+      "themes": {
+        "linen": "Linen",
+        "linenSub": "Ƙayyadaddun",
+        "studio": "Studio",
+        "studioSub": "Tsaka-tsaki",
+        "midnight": "Midnight",
+        "midnightSub": "Duhu"
+      },
+      "accentLabel": "Ƙawa",
+      "accentHint": "Ana amfani da shi don hover, sanya hankali, zoben gyarawa mai aiki.",
+      "densityLabel": "Yawan ɗaukar kaya",
+      "densityOptions": {
+        "cozy": "Mai jin daɗi",
+        "default": "Ƙayyadaddun",
+        "compact": "Mai kunci"
+      }
+    },
+    "templates": {
+      "title": "Samfurori",
+      "subtitle": "Tsararrakin da za a iya sake amfani da su don sababbin sarari da takardu.",
+      "comingSoonBody": "Rubuta naku samfurori tare da sassa, sunayen takardu na ƙayyadaddun, da stubs na rubutu.",
+      "items": {
+        "fiction": "Labari",
+        "fictionSub": "Rubutun · Duniya · Workshop",
+        "research": "Bincike",
+        "researchSub": "Tushe · Bayanan kula · Daftarori",
+        "journal": "Mujallar yau da kullum",
+        "journalSub": "Na yau da kullum · Na mako · Tunani",
+        "essay": "Rubutu",
+        "essaySub": "Bayani · Daftarori · Ƙarshe"
+      }
+    },
+    "palettes": {
+      "title": "Launi don haskaka",
+      "subtitle": "Tarukan slotoci biyar a kowane sarari — ba su suna kuma daidaita kowane launi.",
+      "comingSoonBody": "Gyara, adana, kuma canza tarin launi na haskaka masu suna (Shaida, Don sake gyarawa, Ambato…) a duk sarari.",
+      "items": {
+        "evidence": "Shaida",
+        "revise": "Don sake gyarawa",
+        "reference": "Ambato",
+        "quote": "Yabo",
+        "loose": "Ƙarshen da ba a cika ba"
+      },
+      "rename": "Sake suna",
+      "tune": "Daidaita"
+    },
+    "citations": {
+      "title": "Salon ambato",
+      "subtitle": "Ƙayyadaddun salon ambato a duk sarari.",
+      "comingSoonBody": "Zaɓi salon duniya (Chicago, APA, MLA…) tare da canje-canje na sarari.",
+      "styleLabel": "Ƙayyadaddun salo",
+      "styleHint": "Ana amfani da shi yayin shigar da sabon ambato. Canje-canje na sarari za su zo daga baya.",
+      "options": {
+        "chicago": "Chicago",
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE"
+      }
+    },
+    "annotation": {
+      "title": "Bayanan kula",
+      "subtitle": "Bayanan kula na gefen shafi da na cikin rubutu.",
+      "comingSoonBody": "Nau'ukan bayanan kula, ƙayyadaddun ganin su, da ɗabi'ar fitar.",
+      "showMarginLabel": "Nuna bayanan kula na gefen shafi",
+      "showMarginHint": "Bayanan kula suna iyo a gefen dama idan akwai sarari.",
+      "showInlineLabel": "Nuna haskakan rubutu na cikin layi",
+      "showInlineHint": "Launin bayanan kula yana zubo kan rubutu da ke ƙasa.",
+      "exportLabel": "Haɗa a cikin fitar",
+      "exportHint": "Ana rubuta bayanan kula tare da jikin takardu."
+    },
+    "export": {
+      "title": "Fitar / Shigar",
+      "subtitle": "Motsa bayanan cikin da wajen LIpsum Writer.",
+      "comingSoonBody": "Fitar tare da .zip, shigar daga wani kunshin LIpsum ko jakar Markdown.",
+      "formatLabel": "Tsarin fitar",
+      "formatHint": "Fitar kowane-takarda da kowane-sarari suna amfani da ƙayyadaddun ɗaya.",
+      "formats": {
+        "markdown": "Markdown",
+        "html": "HTML",
+        "pdf": "PDF",
+        "docx": ".docx",
+        "latex": "LaTeX"
+      },
+      "importLabel": "Shigar daga",
+      "importHint": "Kawo wani kunshin LIpsum ko jakar fayilolin Markdown.",
+      "importOptions": {
+        "bundle": "Kunshin LIpsum (.zip)",
+        "markdown": "Jakar Markdown",
+        "obsidian": "Obsidian vault"
+      },
+      "importSpaceLabel": "Shigar sarari",
+      "importSpaceHint": "Kawo sarari cikin wannan burauzar daga taskar Writer (.zip) — zazzagewar snapshot ko fitar aiko-zuwa-fayil daga wata na'ura.",
+      "importChooseFile": "Zaɓi taskar…",
+      "importing": "Yana shigarwa…",
+      "importFailed": "Shigarwa ta kasa: {{message}}",
+      "comingSoonLabel": "Ƙarin tsarori",
+      "comingSoonHint": "Fitar tare da kuma shigar daga jakunan Markdown ko vaults na Obsidian.",
+      "comingSoonTooltip": "An tsara — ba a samu tukuna.",
+      "storageLabel": "Kariyar ma'aji",
+      "storageHint": "Ko burauza ta yarda ta kare bayanan wannan manhaja daga sharewa ta atomatik. Ana neman hakan ta atomatik; idan kun saka manhajar, burauzoci sun fi yarda.",
+      "storagePersistent": "An kare",
+      "storageBestEffort": "Babu tabbaci",
+      "storageUnsupported": "Wannan burauza ba ta goyon baya"
+    },
+    "data": {
+      "title": "Bayananku",
+      "subtitle": "Inda aikinku ke zaune da kuma nawa sarari take.",
+      "comingSoonBody": "Amfani da IndexedDB, ƙiyasin ajiya, da share komai da danna ɗaya.",
+      "storageLabel": "Ajiya da aka yi amfani da ita",
+      "storageValue": "≈ 12.4 MB · sarari 4, takardu 38",
+      "engineLabel": "Injin ajiya",
+      "engineValue": "IndexedDB (burauzar gida)",
+      "wipeLabel": "Share komai",
+      "wipeHint": "Yana cire kowane sarari, takarda, da snapshot daga wannan burauzar. Babu dawo da shi.",
+      "wipeButton": "Share bayanan gida…"
+    },
+    "about": {
+      "title": "Game da",
+      "subtitle": "Bayanan ginin da hanyoyin haɗi.",
+      "versionLabel": "Sigar",
+      "versionValue": "{{version}}",
+      "commitLabel": "Commit",
+      "builtLabel": "An gina",
+      "licenseLabel": "Lasisi",
+      "licenseValue": "PolyForm Noncommercial 1.0.0",
+      "linksLabel": "Hanyoyin haɗi",
+      "links": {
+        "source": "Tushe",
+        "changelog": "Jerin canje-canje",
+        "feedback": "Aika ra'ayi"
+      }
+    },
+    "typography": {
+      "title": "Rubutun haruffa",
+      "subtitle": "Saitunan asali na rubutun edita a duk takardu. Kowace takarda za ta iya sauya su a mai duba takarda.",
+      "comingSoonBody": "Zaɓi rubutun rubutu, rubutun UI, ƙayyadaddun girman karatu, tsayin layi, da ma'aunin duniyoyi sababbi.",
+      "proseFontLabel": "Rubutun rubutu",
+      "uiFontLabel": "Rubutun UI",
+      "proseSizeLabel": "Girman rubutu",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
+      "proseSizeHint": "Ƙayyadaddun don duniyoyi sababbi.",
+      "lineHeightLabel": "Tsayin layi",
+      "measureLabel": "Ma'auni",
+      "measureHint": "Mafi tsayin layin.",
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Nau'in rubutun edita",
+      "editorFontHint": "Nau'in rubutun da ake amfani da shi a edita. Kanun rubutu da sauran fuskar ba sa canzawa.",
+      "editorFontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Faɗi ɗaya"
+      },
+      "editorSizeLabel": "Girman rubutun edita",
+      "editorSizeHint": "Girman rubutun edita. Yana shafar edita kaɗai.",
+      "editorSizeOptions": {
+        "sm": "Ƙarami",
+        "base": "Ƙayyadaddun",
+        "lg": "Babba",
+        "xl": "Babba ƙwarai"
+      },
+      "previewLabel": "Dubawa",
+      "previewBody": "Ruwa baya tsami banza. Tsuntsaye suna waƙa a ƙarƙashin bishiya yayin da ɗalibai ke karatu.",
+      "perDocLabel": "Tsarin rubutun edita",
+      "perDocHint": "Sauya na asali na gama-gari don wannan takarda.",
+      "perDocFontLabel": "Nau'in rubutu",
+      "perDocSizeLabel": "Girman rubutu",
+      "perDocUseDefault": "Yi amfani da na asali",
+      "perDocInheritedSuffix": "(na asali)",
+      "followA11yLabel": "Bi girman rubutun Sauƙin Amfani",
+      "followA11yHint": "Idan yana kunne, rubutun edita ma yana bin girman rubutu na shafin Sauƙin Amfani. Kashe shi don girman edita ya zauna da kansa."
+    },
+    "shortcuts": {
+      "title": "Gajeren hanya",
+      "subtitle": "Ɗaurawa na maɓallin don tafiya, tsari, da yanayi.",
+      "comingSoonBody": "Gajeren hanyar da za a iya sake ɗaurawa don rubutu/karatu/rarrabuwa, yanayin mai da hankali, da toolbar na tsari.",
+      "navHeader": "Tafiya",
+      "formatHeader": "Tsari",
+      "modeHeader": "Yanayi",
+      "items": {
+        "openSettings": "Buɗe saitunan",
+        "quickSettings": "Saitunan sauri",
+        "findInDoc": "Nema a cikin takarda",
+        "toggleFocus": "Canza yanayin mai da hankali",
+        "toggleInspector": "Canza mai duba",
+        "bold": "Maci",
+        "italic": "Mai karkata",
+        "underline": "Layi ƙasa",
+        "heading1": "Taken 1",
+        "heading2": "Taken 2",
+        "write": "Yanayin rubutu",
+        "read": "Yanayin karatu",
+        "split": "Yanayin rarrabuwa"
+      }
+    },
+    "backups": {
+      "title": "Adana bayanan",
+      "subtitle": "Fitar, dawo da, da kama hotuna na bayanan gida.",
+      "comingSoonBody": "Hotuna na gida masu jadawal, fitar ta hannu zuwa .zip, da dawo daga ajiyar da ta gabata.",
+      "intervalLabel": "Tsawon lokaci na auto-snapshot",
+      "intervalOptions": {
+        "5min": "minti 5",
+        "10min": "minti 10",
+        "30min": "minti 30",
+        "off": "A kashe"
+      },
+      "keepLabel": "Kiyaye",
+      "keepHint": "Hotuna na tsufa suna fita ta atomatik.",
+      "keepOptions": {
+        "last50": "Ƙarshe 50",
+        "days7": "Kwanaki 7",
+        "days30": "Kwanaki 30"
+      },
+      "latestLabel": "Ƙarshe",
+      "latestValue": "minti 12 da suka wuce · kalmomi 1,190"
+    },
+    "sync": {
+      "title": "Aikon gida",
+      "subtitle": "Tura sararin ku zuwa fayil da kuka zaɓa. Nuna shi a fayil ɗin Google Drive, Dropbox, ko iCloud don aiko tsakanin na'urori.",
+      "unsupportedTitle": "Ba a samu a wannan burauzar ba",
+      "unsupportedBody": "Aiko zuwa fayil na buƙatar File System Access API, wanda ake samu a Chrome, Edge, da sauran burauzar Chromium a kwamfuta. Canza zuwa burauzar da ake tallafawa don amfani da shi.",
+      "folderLabel": "Fayil da aka haɗa don aiko",
+      "folderHint": "Kowane aiko yana rubuta Markdown .zip kowanne sarari a nan, yana kiyaye ƙarshe 5 tare da latest.zip. Aiko yana rabe daga Adana bayanan.",
+      "noFolder": "Babu fayil da aka haɗa",
+      "chooseFolder": "Zaɓi fayil…",
+      "changeFolder": "Canza…",
+      "disconnect": "Yanke haɗi",
+      "intervalLabel": "Auto-aiko",
+      "intervalHint": "Nawa sau sarari suna aiko ta atomatik yayin da app yana buɗe kuma fayil yana haɗe. Kowane sarari na iya canza wannan ƙayyadaddun.",
+      "intervalOff": "A kashe",
+      "intervalMinutes": "minti {{count}}",
+      "intervalDefault": "Ƙayyadaddun ({{label}})",
+      "syncLabel": "Aiko ta hannu",
+      "pushOnlyHint": "Tura kawai a yanzu — wannan yana rubuta bayananku na gida zuwa fayil. Ja canje-canje ya dawo za su zo daga baya.",
+      "syncNow": "Aiko yanzu",
+      "syncNowAll": "Aiko duk sarari",
+      "reconnectHint": "Aiko ya tsaya — burauzar na buƙatar izinin fayil sake don wannan zaman. Haɗa sake don ci gaba da aiko ta hannu da ta atomatik.",
+      "reconnectButton": "Haɗa sake",
+      "reconnecting": "Ana haɗawa sake…",
+      "syncing": "Ana aikawa…",
+      "syncFailed": "Aiko ya kasa: {{message}}",
+      "lastSynced": "An aika ƙarshe {{when}}",
+      "neverSynced": "Ba a taɓa aika ba",
+      "justNow": "yanzu yanzu",
+      "resultsTitle": "Gudu na ƙarshe",
+      "spaceOk": "An aika",
+      "spaceFailed": "Ya kasa",
+      "historyTitle": "Aiko na kwanan nan",
+      "historyEmpty": "Babu aiko tukuna.",
+      "columns": {
+        "when": "Lokaci",
+        "space": "Sarari",
+        "kind": "Noma",
+        "size": "Girma",
+        "status": "Matsayi"
+      },
+      "kind": {
+        "auto": "Ta atomatik",
+        "manual": "Ta hannu"
+      },
+      "status": {
+        "ok": "Yayi",
+        "error": "Kuskure"
+      }
+    },
+    "space": {
+      "breadcrumb": "Sarari · Saitunan",
+      "shellSubtitle": "Saitunan Sarari",
+      "loading": "Ana ɗaukar sarari…",
+      "groups": {
+        "thisSpace": "Wannan sarari",
+        "sharingMembers": "Raba & Membobi",
+        "data": "Bayanan",
+        "dangerZone": "Haɗari"
+      },
+      "tabs": {
+        "general": "Gaba ɗaya",
+        "docInspector": "Mai duba takarda",
+        "template": "Samfuri",
+        "palette": "Launi don haskaka",
+        "sharing": "Rabawa",
+        "members": "Membobi",
+        "backups": "Adana bayanan",
+        "sync": "Aiko",
+        "export": "Fitar",
+        "danger": "Yankin haɗari"
+      },
+      "docInspector": {
+        "title": "Mai duba takarda",
+        "subtitle": "Sauya saitunan mai duba na duniya don wannan sarari."
+      },
+      "palette": {
+        "title": "Launi don haskaka",
+        "subtitle": "Launi biyar masu suna waɗanda za a iya daidaita don wannan sarari.",
+        "comingSoonBody": "Sake suna, sake launi, da sake tsarawa slotocin haskaka wannan sarari.",
+        "items": {
+          "evidence": "Shaida",
+          "revise": "Don sake gyarawa",
+          "reference": "Ambato",
+          "quote": "Yabo",
+          "loose": "Ƙarshen da ba a cika ba"
+        },
+        "rename": "Sake suna",
+        "tune": "Daidaita"
+      },
+      "export": {
+        "title": "Fitar",
+        "subtitle": "Motsa abun cikin wannan sarari zuwa wani kayan aiki.",
+        "comingSoonBody": "Fitar zuwa Markdown .zip (yau ta Adana bayanan), LaTeX, HTML, ko PDF — komai a wuri ɗaya.",
+        "formatLabel": "Tsari",
+        "formatHint": "Markdown yana fara farko; sauran za su biyo baya.",
+        "formats": {
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF",
+          "latex": "LaTeX"
+        },
+        "lastLabel": "Fitar na ƙarshe",
+        "lastValue": "Ba a taɓa yi ba"
+      },
+      "general": {
+        "title": "Gaba ɗaya",
+        "subtitle": "Cikakkun bayanai masu bambantawa don wannan sarari. Canje-canje suna aiki nan take kuma suna aiko a duk ra'ayoyi.",
+        "nameLabel": "Sunan sarari",
+        "nameHint": "Ana nuna shi a cikin taken gefe da tooltip na tile na sarari.",
+        "tagLabel": "Tag",
+        "tagHint": "Lambar gajere (haruffa 2–4) da aka nuna a kan tile na sarari."
+      },
+      "sharing": {
+        "title": "Rabawa",
+        "subtitle": "Sarrafa yadda ake raba wannan sarari.",
+        "comingSoonBody": "Ganin sarari da hanyoyin haɗi na raba. Za su zo lokacin da aiko zuwa girgije ya zo.",
+        "visibilityLabel": "Ganin",
+        "visibilityOptions": {
+          "private": "Na sirri",
+          "link": "Kowa da hanyar haɗi",
+          "members": "Membobi kawai"
+        },
+        "linkLabel": "Hanyar haɗi da za a iya raba",
+        "linkHint": "Karatu kawai a ƙayyadaddun. Izinin gyarawa yana bin Membobi.",
+        "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
+        "copy": "Kwafi"
+      },
+      "template": {
+        "title": "Samfuri",
+        "subtitle": "Samfurin tsari da aka ƙirƙiri wannan sarari da shi.",
+        "comingSoonBody": "Canza samfurin sarari bayan ƙirƙira ba a tallafawa tukuna. Za ya zo da zarar za mu iya cire sassa da takardu lafiya.",
+        "currentLabel": "Samfurin yanzu",
+        "currentValue": "Labari",
+        "currentSub": "Rubutun · Duniya · Workshop",
+        "changeLabel": "Canza samfuri",
+        "changeHint": "Yana sake tsara sassa da takardu masu wanzuwa zuwa sabon samfuri.",
+        "changeButton": "Canza samfuri…"
+      },
+      "members": {
+        "title": "Membobi",
+        "subtitle": "Mawallafa masu haɗin gwiwa da masu duba tare da damar shiga wannan sarari.",
+        "comingSoonBody": "Gayyata masu haɗin gwiwa, sarrafa matsayi, da duba canje-canje. Za su zo tare da aiko zuwa girgije.",
+        "inviteLabel": "Gayyata ta imel",
+        "inviteHint": "Za mu aiko musu hanyar haɗi don shiga wannan sarari.",
+        "invitePlaceholder": "suna@misali.com",
+        "inviteButton": "Aika gayyata",
+        "membersLabel": "Membobi",
+        "roles": {
+          "owner": "Mai sarari",
+          "editor": "Mai gyara",
+          "viewer": "Mai kallo"
+        },
+        "you": "Kai"
+      },
+      "backups": {
+        "title": "Adana bayanan",
+        "subtitle": "Ɗauki kwafin wannan wuri a matsayin .zip da za ku iya saukewa, riƙewa da maidowa.",
+        "retentionHint": "Ana kiyaye hotuna {{count}} mafi kwanan nan — tsofaffi ana cire su ta atomatik.",
+        "snapshotNow": "Kama hoto yanzu",
+        "snapshotting": "Ana kama hoto…",
+        "snapshotFailed": "Kama hoto ya kasa: {{message}}",
+        "historyTitle": "Tarihi",
+        "empty": "Babu hotuna tukuna — ƙirƙira ɗaya da «kama hoto yanzu».",
+        "columns": {
+          "when": "Lokaci",
+          "kind": "Noma",
+          "size": "Girma",
+          "actions": ""
+        },
+        "kind": {
+          "manual": "Ta hannu",
+          "auto": "Ta atomatik",
+          "snapshot": "Hoto"
+        },
+        "download": "Zazzage",
+        "delete": "Share",
+        "deleteConfirm": "Share wannan hoto? Ba za a iya dawo da shi ba.",
+        "deleted": "An share hoto.",
+        "justNow": "Yanzu yanzu",
+        "restore": "Dawo da",
+        "restoreDialogTitle": "Dawo da wannan hoto?",
+        "restoreDialogBody": "Abun cikin wannan sarari na yanzu zai maye gurbin hoto. An fara ajiye hoton yanayin yanzu, don haka kana iya yin watsi da wannan dawo da.",
+        "restoreConfirm": "Dawo da",
+        "restoreCancel": "Soke",
+        "restoring": "Ana dawo da…",
+        "restored": "An dawo da hoto.",
+        "restoreFailed": "Dawo da ya kasa: {{message}}",
+        "fileRestoreTitle": "Dawo da daga zazzagewar .zip?",
+        "fileRestoreBody": "Shiga ta Saitunan Duniya → Fitar / Shigar — yana dawo a matsayin sabon sarari, barin wannan ba tare da shafawa ba."
+      },
+      "sync": {
+        "title": "Aiko",
+        "subtitle": "Tura wannan sarari zuwa fayil da aka haɗa, ta hannu ko akan jadawal. Aiko yana rabe daga Adana bayanan.",
+        "folderHint": "Haɗa babbar fayil a Saitunan Duniya → Aikon gida. Ana amfani da babbar fayil ɗaya don kowane wuri.",
+        "intervalHint": "Nawa sau wannan sarari yana aiko ta atomatik. Zaɓi Ƙayyadaddun don bi saitunan auto-aiko na duniya.",
+        "syncNow": "Aiko wannan sarari"
+      },
+      "danger": {
+        "title": "Yankin haɗari",
+        "subtitle": "Ayyuka marasa juyawa. Karanta a hankali kafin ci gaba.",
+        "deleteCardTitle": "Share wannan sarari",
+        "deleteCardBody": "Yana cire wannan sarari tare da kowanne takarda, sashi, bayanan kula na brain-space, bayanan kula, ambato, da haɗin gwiwa har abada. Ba za a iya dawo da shi ba.",
+        "deleteButton": "Share wannan sarari",
+        "dialogTitle": "Share «{{name}}»?",
+        "dialogBody": "Wannan yana cire sarari da duk abun ciki har abada. Ba za a iya dawo da shi ba.",
+        "typeToConfirm": "Rubuta {{name}} don tabbatarwa",
+        "cancel": "Soke",
+        "confirm": "Share sarari"
+      }
+    },
+    "pairing": {
+      "title": "Haɗa wata na'ura",
+      "subtitle": "Na'ura ɗaya tana nuna lamba, ɗayar tana duba ta. Fara daga kowace.",
+      "qrLabel": {
+        "offer": "Lambar haɗawa daga wannan na'urar",
+        "answer": "Lambar amsa daga wannan na'urar"
+      },
+      "payloadLabel": "Ko kwafi wannan rubutun zuwa ɗayar na'urar",
+      "tooLarge": "Wannan lambar haɗawa ta yi girma da yawa don nunawa. Soke sannan ku sake gwadawa.",
+      "symbolPosition": "Alama {{index}} cikin {{total}}",
+      "previousSymbol": "Na baya",
+      "nextSymbol": "Na gaba",
+      "creating": "Ana shirya lambar wannan na'urar…",
+      "failed": "Wannan na'urar ba ta iya shirya lambar haɗawa ba. Rufe sannan ku sake gwadawa.",
+      "expired": "Wannan lambar ta ƙare. Rufe ta a na'urorin biyu ku fara daga farko — sabuwar lamba tana ɗaukar ɗan lokaci kaɗan.",
+      "keyConfirmationFailed": "Haɗawa ta tsaya saboda na'urorin ba su iya tabbatar da maɓallin ɓoyewa iri ɗaya ba. Kowace na'ura ta riƙe rubutunta. Duba haɗin sannan ku sake gwadawa. Yi ajiyar waje na na'urorin biyu kafin ku canza saitunan ɓoyewa.",
+      "keyMismatch": "Wannan na'urar ba ta iya tantance ɗayar ba: kun taɓa haɗa ta, amma ta nuna wata shaida daban. Kada ku sake haɗa ta — cire ta daga jerin na'urori, kuma idan ba ku yi tsammanin haka ba, ku kula da cibiyar sadarwar da kuke kai.",
+      "openLabel": "Haɗa wata na'ura",
+      "openHint": "Nuna lambar da ɗayar na'urar za ta iya dubawa, domin su biyun su yi aiko kai tsaye.",
+      "retention": {
+        "label": "Riƙe tarihin aiko na tsawon",
+        "hint": "Na'urorin da suka daɗe fiye da haka ana sake gina su daga abun ciki na yanzu maimakon maimaita tarihi.",
+        "days": "Kwanaki {{count}}",
+        "oneYear": "Shekara 1"
+      },
+      "scan": {
+        "title": "Karanta lambar daga ɗayar na'urar",
+        "cameraLabel": "Nuna kyamara ga lambar",
+        "cameraStartLabel": "Yi amfani da kyamara",
+        "cameraStopLabel": "Dakatar da kyamara",
+        "cameraScanningLabel": "Ana neman lamba…",
+        "cameraDeniedLabel": "An hana izinin kyamara. Har yanzu za ku iya loda hoto, ko ku liƙa lambar a ƙasa.",
+        "cameraUnavailableLabel": "Babu kyamara a wannan na'urar. Har yanzu za ku iya loda hoto, ko ku liƙa lambar a ƙasa.",
+        "fileLabel": "Loda hoton lambar",
+        "pasteLabel": "Ko liƙa rubutun lambar",
+        "submitLabel": "Yi amfani da wannan lambar",
+        "unreadableLabel": "Ba a iya karanta lambar haɗawa daga wannan hoton ba.",
+        "unrecognised": "Wannan bai yi kama da lambar haɗawa daga ɗayar na'urar ba.",
+        "wrongSession": "Wannan lambar ta wani yunƙurin haɗawa ce. Fara daga farko don amfani da ita.",
+        "progress_one": "An karanta alamomi {{received}} cikin {{total}}. Abin da ya rage a duba: alama {{missing}}.",
+        "progress_other": "An karanta alamomi {{received}} cikin {{total}}. Abin da ya rage a duba: alamomi {{missing}}.",
+        "complete": "An karanta duk alamomin."
+      },
+      "authenticating": "Ana duba lambar daga ɗayar na'urar…",
+      "confirm": {
+        "title": "Duba ko lambobin sun dace",
+        "body": "Ya kamata na'urorin biyu su nuna lambobi shida iri ɗaya. Ci gaba ne kawai idan haka ne.",
+        "codeLabel": "Lambar tabbatarwa",
+        "action": "Lambobin sun dace",
+        "mismatch": "Idan sun bambanta, rufe wannan ku fara daga farko."
+      },
+      "complete": {
+        "title": "An haɗa na'urorin",
+        "body": "Wannan na'urar da ɗayar na'urarku yanzu sun amince da juna."
+      },
+      "startStep": {
+        "body": "Na'ura ɗaya tana nuna lamba, ɗayar tana duba ta. Zaɓi abin da wannan na'urar za ta fara yi.",
+        "showAction": "Nuna lamba don fara haɗawa",
+        "scanAction": "Duba lambar da ke ɗayar na'urar"
+      },
+      "offerStep": {
+        "body": "A ɗayar na'urar, buɗe “Haɗa wata na'ura”, sannan ku duba wannan lambar.",
+        "scanAction": "Ta duba ta — duba amsarta",
+        "showAction": "Sake nuna lambata",
+        "ownCode": "Wannan lambar wannan na'urar ce. Duba wadda ke nunawa a ɗayar."
+      },
+      "replyStep": {
+        "body": "Saura kaɗan. Duba wannan amsar da na'urar da kuka fara da ita.",
+        "revealAction": "Nuna lambar don ɗayar na'urar",
+        "done": "An duba lambar",
+        "showAction": "Sake nuna lambar"
+      }
+    },
+    "devices": {
+      "title": "Aikon na'urori",
+      "subtitle": "Ku sa rubutunku ya zama iri ɗaya a duk na'urorinku. Na'urori suna haɗuwa kai tsaye da juna — babu abin da ke bi ta sabar.",
+      "list": {
+        "empty": "Babu sauran na'urori tukuna. Haɗa ɗaya don rubutunku ya zama iri ɗaya a duka biyun.",
+        "thisDevice": "Wannan na'urar",
+        "removed": "An cire",
+        "added": "An haɗa {{date}}",
+        "lastConnected": "Haɗuwa ta ƙarshe {{when}}",
+        "neverConnected": "Ba ta haɗu ba tun da aka haɗa ta",
+        "remove": "Cire",
+        "linkConnected": "Ta haɗe",
+        "linkConnecting": "Tana haɗuwa",
+        "linkDropped": "Ta yanke",
+        "linkIdle": "Ba ta haɗe ba",
+        "reconnect": "Haɗa sake",
+        "reconnectLabel": "Sake haɗa {{name}}",
+        "reconnectUnnamed": "Sake haɗa wannan na'urar da aka haɗa",
+        "removalLimitation": "Cire na'ura yana yanke ta nan take kuma yana hana ta sake haɗuwa, amma ba zai iya share rubutun da ke kanta ba. Ɗauka cewa na'urar da ta ɓace har yanzu tana da duk abin da take da shi. Cirewa ba na dindindin ba ne: sake haɗa na'urar — tare da sake tabbatar da lambobin a ɓangarorin biyu — yana maido da aiko."
+      }
+    },
+    "profile": {
+      "title": "Bayanan kai",
+      "subtitle": "Yadda kuke bayyana yayin aiki tare. Ana adanawa a wannan na'urar kaɗai.",
+      "nameLabel": "Sunan nunawa",
+      "nameHint": "Ana nuna shi kusa da siginarku yayin aiki tare. Na zaɓi ne.",
+      "namePlaceholder": "Mara suna",
+      "hueLabel": "Launin kasancewa",
+      "hueHint": "Launin da ke nuna wa wasu siginarku da abin da kuka zaɓa.",
+      "hues": {
+        "presence-1": "Launin tukunya",
+        "presence-2": "Shuɗin dutse",
+        "presence-3": "Koren gansakuka",
+        "presence-4": "Launin plum",
+        "presence-5": "Launin jar ƙasa"
+      },
+      "privacyNotice": "Bayanan kanku ba sa taɓa barin wannan na'urar. Suna nuna rubutunku da siginarku idan kuna aiki a shafuka fiye da ɗaya."
+    },
+    "cloud": {
+      "title": "Aikon gajimare (beta)",
+      "subtitle": "Yi aikon wannan wuri tsakanin na'urorinku. Ana ɓoye rubutu a wannan na'urar kafin a loda shi — ba za mu taɓa iya karanta shi ba.",
+      "signIn": "Shiga",
+      "signOut": "Fita",
+      "signInHint": "Saita jimlar sirrinku tukuna — aiko ba zai fara ba sai an iya ɓoye rubutunku.",
+      "signInBlocked": "Akwai rubutun da ba a ɓoye ba a wannan na'urar. Saita jimlar sirrinku tukuna, domin a ɓoye shi kafin aiko.",
+      "signInFailed": "Shiga bai yi nasara ba. Sake gwadawa.",
+      "ack": {
+        "title": "Kafin ku shiga",
+        "description": "Aikon gajimare a nan don nuna yadda aiko ke aiki ne kawai.",
+        "noServer": "Wannan manhaja ba ta da sabar kanta — manhaja ce ta gida da ke gudana a na'urarku, kuma rubutunku yana can. Ana ba da aiko ta Dexie Cloud don ku gwada.",
+        "evaluation": "Shiga yana ƙirƙirar asusun gwaji ta atomatik, idan ba ku da ɗaya tukuna. Asusun gwaji yana ɗaukar kwanaki 3 kaɗai — bayan haka, asusun da bayanan da aka yi aiko na iya ɓacewa.",
+        "confirmLabel": "Na fahimci cewa wannan asusun gwaji ne na ɗan lokaci kuma bayanan da aka yi aiko na iya ɓacewa bayan kwanaki 3",
+        "backupLabel": "Na kunna aikon na'urori na gida da/ko ajiyar waje (na zaɓi)",
+        "continue": "Ci gaba",
+        "cancel": "Soke"
+      },
+      "keyless": {
+        "checkingTitle": "Ana ɗauko asusunku…",
+        "checkingBody": "Ana duba ko asusunku yana da maɓallin ɓoyewa. Wannan yana ɗaukar ɗan lokaci kaɗan.",
+        "fetchFailedTitle": "Ba a iya ɗauko asusunku ba",
+        "fetchFailedBody": "Ba mu iya isa ga sabis ɗin aiko don duba asusunku ba. Rubutunku a wannan na'urar yana lafiya.",
+        "fetchRetry": "Sake gwadawa",
+        "offlineTitle": "Ba ku kan layi",
+        "offlineBody": "Za mu gama ɗauko asusunku da zarar ku dawo kan layi.",
+        "lockedTitle": "An kulle rubutunku a wannan na'urar",
+        "lockedBody": "Wannan asusun yana da maɓallin ɓoyewa. Shigar da jimlar sirri da kuka ƙirƙira a wata na'ura don buɗe shi a nan.",
+        "lockedAction": "Buɗe yanzu",
+        "noKeyTitle": "Wannan asusun ba shi da maɓallin ɓoyewa tukuna",
+        "noKeyBody": "Saita jimlar sirri don ɓoye rubutunku kafin aiko. Za ku yi amfani da ita ma don buɗe sauran na'urorinku.",
+        "noKeyAction": "Saita ɓoyewa"
+      },
+      "forgetDevice": "Manta da ɓoyewa a wannan na'urar",
+      "forgetDeviceHint": "Wannan yana cire maɓallin daga wannan burauza. Bayanan da aka yi aiko da sauran na'urorinku ba sa canzawa.",
+      "setUp": "Saita ɓoyewa",
+      "unlock": "Buɗe a wannan na'urar",
+      "email": {
+        "label": "Imel",
+        "placeholder": "ku@example.com",
+        "submit": "Ci gaba",
+        "cancel": "Soke"
+      },
+      "otp": {
+        "label": "Lambar amfani ɗaya",
+        "submit": "Tabbatar",
+        "cancel": "Soke"
+      },
+      "passphrase": {
+        "title": "Ƙirƙiri jimlar sirrinku",
+        "description": "Jimlar sirri tana ɓoye rubutunku kafin a loda shi. Zaɓi abu mai tsawo da za ku tuna — aƙalla haruffa 12.",
+        "label": "Jimlar sirri",
+        "confirmLabel": "Tabbatar da jimlar sirri",
+        "placeholder": "Aƙalla haruffa 12",
+        "tooShort": "Yi amfani da aƙalla haruffa 12.",
+        "mismatch": "Jimlolin sirri ba su dace ba.",
+        "strength": "Ƙarfi",
+        "hintWeak": "Rauni",
+        "hintFair": "Matsakaici",
+        "hintStrong": "Ƙarfi sosai",
+        "submit": "Ƙirƙira",
+        "cancel": "Soke"
+      },
+      "unlockDialog": {
+        "title": "Buɗe wannan na'urar",
+        "description": "Shigar da jimlar sirrinku don buɗe rubutunku a wannan na'urar.",
+        "label": "Jimlar sirri",
+        "submit": "Buɗe",
+        "cancel": "Soke",
+        "wrong": "Wannan jimlar sirri ba ta dace ba. Sake gwadawa, ko ku yi amfani da lambar maidowa.",
+        "useRecovery": "Yi amfani da lambar maidowa maimakon haka",
+        "recoveryLabel": "Lambar maidowa",
+        "recoverySubmit": "Maido",
+        "recoveryWrong": "Wannan lambar maidowa ba ta dace da wannan asusun ba.",
+        "noEscrow": "Babu maɓallin da za a buɗe a wannan na'urar tukuna. Fara shiga — maɓallin da aka ɓoye yana zuwa tare da bayanan asusunku.",
+        "failed": "Wani abu ya faru yayin buɗewa. Sake gwadawa."
+      },
+      "recovery": {
+        "title": "Adana lambar maidowarku",
+        "description": "Wannan ita ce hanya ɗaya tak ta komawa ga rubutunku da aka ɓoye idan kowace na'ura ta manta da jimlar sirri. Ajiye ta a wuri mai aminci — ba za mu iya sake nuna ta ba.",
+        "passphraseNote": "Tuna jimlar sirri a wannan na'urar yana da sauƙi, kuma yana kare kwafin da ke sabobinmu — amma ba zai taimaka ba idan na'urar ta ɓace ko an sace ta.",
+        "codeNote": "Lambar maidowa ita ce hanya ɗaya tak idan kowace na'ura ta manta da jimlar sirri. Idan kun rasa jimlar sirri da wannan lambar duka, ba za a iya maido da rubutunku ba.",
+        "confirmStored": "Na ajiye lambar maidowata a wuri mai aminci",
+        "done": "An kammala"
+      },
+      "status": {
+        "label": "Aiko",
+        "initial": "Ana farawa",
+        "notInSync": "Ana jiran aiko",
+        "pushing": "Ana loda canje-canje",
+        "pulling": "Ana sauke canje-canje",
+        "inSync": "Komai sabo ne",
+        "offline": "Ba a kan layi",
+        "error": "Matsalar aiko"
+      },
+      "reconcile": {
+        "failedTitle": "Aiko bai iya kammaluwa ba",
+        "failedBody": "Wasu canje-canje daga sauran na'urorinku ba su shigo ba tukuna. Rubutunku yana lafiya — babu abin da ya ɓace.",
+        "retry": "Sake gwadawa"
+      },
+      "disclosure": {
+        "title": "Abin da sabar za ta iya gani da wanda ba za ta iya ba",
+        "hiddenTitle": "Abin da ba ta taɓa gani",
+        "visibleTitle": "Abin da take gani",
+        "encrypted": "Rubutunku. Ana ɓoye abun cikin takardu da bayanai, kanun rubutu, sharhi da bayanan ambato a wannan na'urar kafin a loda su, saboda haka sabar tana adana ɓoyayyen rubutu kaɗai.",
+        "ids": "Alamomin bayanai da yadda suke haɗe da juna",
+        "timestamps": "Lokacin da aka ƙirƙira da canza bayanai",
+        "kinds": "Nau'o'in bayanai, da maɓallai da shekarun ambato",
+        "email": "Adireshin imel ɗin da kuke shiga da shi",
+        "network": "Lokutan aiko da adireshin IP ɗinku"
+      },
+      "conflict": {
+        "bannerTitle": "An kulle waɗannan bayanan a wata na'ura",
+        "bannerBody": "Shigar da jimlar sirri da kuka ƙirƙira a can don buɗe su.",
+        "bannerAction": "Buɗe yanzu",
+        "unlockTitle": "Buɗe bayananku",
+        "unlockDescription": "Shigar da jimlar sirri da kuka ƙirƙira a ɗayar na'urarku. Ita za ku yi amfani da ita daga yanzu.",
+        "unlockLabel": "Jimlar sirri",
+        "unlockSubmit": "Buɗe",
+        "unlockWrong": "Wannan jimlar sirri ba ta dace ba. Sake gwadawa.",
+        "noPassphrase": "Ba ni da wannan jimlar sirri",
+        "eraseTitle": "A share kwafin asusun?",
+        "eraseBody": "Idan wannan na'urar ta yi aiko, Writer zai share ɓoyayyun bayanai da haɗe-haɗen asusun. Rubutun da za ku iya buɗewa a wannan na'urar zai kasance.",
+        "eraseWarningTitle": "Ba za a iya mayar da wannan ba",
+        "eraseWarningBody": "Ba za ku iya maido da kwafin da aka share daga asusunku ba. Wasu na'urori na iya kasancewa da kwafin gida da ajiyar waje.",
+        "eraseFailed": "Writer bai iya share kwafin asusun ba. Duba ko kun shiga asusun da ya dace sannan ku sake gwadawa, ko ku koma don buɗe bayananku.",
+        "eraseWord": "SHARE",
+        "eraseConfirmLabel": "Rubuta {{word}} don tabbatarwa",
+        "eraseConfirm": "Share kwafin asusun",
+        "eraseBack": "Baya"
+      },
+      "deviceLimit": {
+        "title": "Wannan asusun yana da na'urori huɗu",
+        "body": "Aikon gajimare yana beta kuma yana goyon bayan na'urori huɗu a yanzu. Saki gurbin na'urar da ba ku amfani da ita, ko ku fita daga ɗaya, sannan ku sake gwadawa a nan.",
+        "betaNotice": "Aikon gajimare yana beta: na'urori huɗu a kowane asusu a yanzu, ƙari daga baya. Riƙe ajiyar gida ta muhimmin rubutu a aƙalla na'ura ɗaya."
+      },
+      "devices": {
+        "title": "Na'urorinku",
+        "count": "Ana amfani da na'urori {{used}} cikin {{limit}}",
+        "thisDevice": "Wannan na'urar",
+        "deviceLabel": "Na'ura {{number}}",
+        "thisDeviceBadge": "Wannan na'urar",
+        "inactiveBadge": "Ba ta aiki",
+        "joined": "Ta shiga {{date}}",
+        "lastSeen": "An gan ta ƙarshe {{when}}",
+        "empty": "Babu na'urori tukuna. Wannan za ta shiga jerin da zarar an ɓoye rubutunku.",
+        "signOut": "Fita",
+        "signOutAria": "Fita daga wannan na'urar",
+        "revoke": "Saki gurbi",
+        "revokeAria": "Saki gurbin {{name}}",
+        "revokeTitle": "A saki gurbin wannan na'urar?",
+        "revokeBody": "Gurbin yana samuwa nan take, saboda haka wata na'ura za ta iya ɗauka. Ana neman na'urar ta fita, amma tana ci gaba da aiko har sai lokacin.",
+        "revokeConfirm": "Saki gurbi",
+        "revokeCancel": "Soke"
+      },
+      "revoked": {
+        "title": "An saki gurbin wannan na'urar a asusunku",
+        "body": "Ba ta da gurbi yanzu. Fita don kammalawa — rubutunku zai kasance a wannan na'urar."
+      },
+      "backupNudge": {
+        "title": "Waɗannan bayanan suna wannan na'urar kaɗai",
+        "body": "Shiga don yin ajiyarsu. Kafin haka, share burauza zai sa su ɓace."
+      },
+      "tabTitle": "Aikon gajimare",
+      "tabSubtitle": "Shiga don yin aikon rubutunku tsakanin na'urori ta gajimare, a ɓoye yadda sabar ba za ta iya karantawa ba."
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "An ɓace a gefen rubutu",
+    "body": "Wannan shafi ba ya wanzuwa (tukuna).",
+    "goHome": "Koma gida"
+  },
+  "templates": {
+    "crumb": "01 — Wani Noma Na Daki",
+    "headingMain": "Wane irin sarari",
+    "headingAccent": "kana farawa?",
+    "chooseLegend": "Zaɓi samfuri",
+    "stage": {
+      "pre-alpha": "Gwaji",
+      "alpha": "Farko",
+      "beta": "Beta"
+    },
+    "nameLabel": "Suna",
+    "tagLabel": "Tag",
+    "syncLabel": "Aiko zuwa girgije —",
+    "syncValue": "A kashe, na gida",
+    "syncTooltip": "Aiko zuwa girgije ba a samu — wannan app na gida kawai a yanzu.",
+    "creating": "Ana ƙirƙira…",
+    "submitLabel": "Shiga {{name}}",
+    "newSpace": "Sabon sarari",
+    "back": "Koma baya",
+    "lock": {
+      "mismatchTitle": "Maɓallin ɓoyewa na asusunku ya canza",
+      "mismatchBody": "Wannan na'urar tana da maɓalli daban, saboda haka an dakatar da ƙirƙirar wurare. Warware saɓanin maɓalli a saitunan asusu.",
+      "keylessTitle": "An kulle rubutunku a wannan na'urar",
+      "keylessBody": "Kun shiga ba tare da maɓallin ɓoyewa ba, saboda haka an dakatar da ƙirƙirar wurare. Buɗe ko saita ɓoyewa a saitunan asusu.",
+      "lockedTitle": "An kulle rubutunku",
+      "lockedBody": "Ba a iya ƙirƙirar wurin ba saboda an kulle ɓoyewa a wannan na'urar. Warware shi a saitunan asusu, sannan ku sake gwadawa.",
+      "failedTitle": "Wani abu ya faru",
+      "failedBody": "Ba a iya ƙirƙirar wurin ba. Sake gwadawa.",
+      "action": "Buɗe saitunan aikon gajimare"
+    }
+  },
+  "dump": {
+    "headerCount": "Brain space · {{count}} da ba a tsara ba"
+  },
+  "notebook": {
+    "choosePhotos": "Zaɓi hotuna",
+    "takePhoto": "Ɗauki hoto",
+    "emptyTitle": "Babu shafuka tukuna",
+    "emptyBody": "Ƙara hoto ko zaɓi hotuna da dama don fara wannan littafin rubutu.",
+    "processing": "Ana shirya shafukan littafin rubutu…",
+    "importError": "Ba a iya ƙara hoton da aka zaɓa ba",
+    "remainingPhotos_zero": "Wannan littafin rubutu ya cika. Share shafi ko zaɓi wani littafin rubutu.",
+    "remainingPhotos_one": "Za ku iya ƙara hoto 1 a wannan littafin rubutu. Zaɓi hoto ɗaya kawai don sake gwadawa.",
+    "remainingPhotos_other": "Za ku iya ƙara hotuna har {{count}} a wannan littafin rubutu. Rage yawan hotuna don sake gwadawa.",
+    "pageUnavailable": "Babu hoton wannan shafin littafin rubutu.",
+    "loading": "Ana loda littafin rubutu…",
+    "pageRail": "Shafukan littafin rubutu",
+    "pageLabel": "Shafi {{page}}",
+    "pagePosition": "Shafi {{current}} cikin {{total}}",
+    "previousPage": "Shafi na baya",
+    "nextPage": "Shafi na gaba",
+    "pageActions": "Ayyukan shafi",
+    "rotateClockwise": "Juya zuwa dama",
+    "moveEarlier": "Matsar gaba",
+    "moveLater": "Matsar baya",
+    "deletePage": "Share shafi",
+    "deletePageTitle": "A share shafi?",
+    "deletePageDescription": "Za a share wannan shafin da hotunansa da aka adana har abada.",
+    "cancel": "Soke",
+    "originalView": "Na asali",
+    "vectorView": "Vector",
+    "vectorPage": "Shafi {{page}} na vector",
+    "vectorInvalid": "Ba a iya tabbatar da shafin vector da aka adana ba. Hoton asali yana nan har yanzu.",
+    "pageActionError": "Ba a iya sabunta wannan shafin ba"
+  },
+  "brainSpace": {
+    "canvas": {
+      "pdfFailed": "Ba a iya ƙara wannan PDF a BrainSpace ba. Duba ko fayil ɗin yana ɗakin karatun wannan wuri sannan ku sake gwadawa.",
+      "emptyTitle": "Fara zubar da ra'ayoyi",
+      "emptyHint": "Zaɓi noma katin a ƙasa",
+      "pendingHint": "Shift-danna wata bayanin kula don haɗawa · esc don soke"
+    },
+    "note": {
+      "deleteNote": "Share bayanin kula",
+      "addPicture": "Ƙara hoto",
+      "addPictureCta": "Ƙara hoto",
+      "openLinkedDoc": "Buɗe takarda da aka haɗa",
+      "openLinkedPdf": "Buɗe PDF da aka haɗa",
+      "pdfUnavailable": "Babu PDF",
+      "fetchedContent": "Abun cikin da aka samu",
+      "openDetailsLabel": "Buɗe cikakkun bayanai",
+      "openDetailsTitle": "Buɗe falon cikakkun bayanai",
+      "titlePlaceholder": "Taken",
+      "addTitleCta": "Taken",
+      "bodyEmpty": "(Danna don rubutu)",
+      "viewImage": "Duba {{name}}",
+      "removeImage": "Cire {{name}}",
+      "resize": "Canza girman bayanin kula",
+      "days": {
+        "sun": "Lah",
+        "mon": "Lin",
+        "tue": "Tal",
+        "wed": "Lar",
+        "thu": "Alh",
+        "fri": "Jum",
+        "sat": "Asa"
+      }
+    },
+    "drawer": {
+      "title": "Cikakkun bayanai na bayanin kula",
+      "description": "Gyara bayanin kula da aka zaɓa kuma sarrafa haɗin gwiwar sa.",
+      "untitledPlaceholder": "Ba tare da taken ba",
+      "titleAriaLabel": "Taken bayanin kula",
+      "closeAriaLabel": "Rufe jirgin ruwa",
+      "bodyLabel": "Jiki",
+      "bodyPlaceholder": "Rubuta wani abu…",
+      "picturesLabel": "Hotuna",
+      "addPicture": "Ƙara hoto",
+      "pictureLimitHint": "An kai iyakar {{count}} — cire ɗaya don ƙara wani.",
+      "linkedDocLabel": "Takarda da aka haɗa",
+      "noLinkedDoc": "— Babu takarda da aka haɗa —",
+      "untitledDoc": "Ba tare da taken ba",
+      "openDoc": "Buɗe",
+      "incomingConnection": "Haɗi mai shigowa",
+      "outgoingConnection": "Haɗi mai fita",
+      "connectionsHeading": "Haɗin gwiwa ({{count}})",
+      "connectionsEmpty": "Shift-danna wata bayanin kula a kan canvas don haɗawa.",
+      "untitledNote": "(ba tare da taken ba)",
+      "removeConnection": "Cire haɗin gwiwa",
+      "deleteNote": "Share bayanin kula"
+    },
+    "kinds": {
+      "note": "Tunani",
+      "char": "Mutum",
+      "place": "Wuri",
+      "lore": "Tarihin labari",
+      "question": "Tambaya",
+      "source": "Tushe",
+      "claim": "Da'awa",
+      "figure": "Zane",
+      "todo": "Abin yi",
+      "loose-end": "Abin da bai kammala ba",
+      "blank": "Babu komai",
+      "image": "Hoto",
+      "pdf": "PDF"
+    }
+  },
+  "split": {
+    "title": "Ra'ayin rarrabuwa",
+    "mobileWarning": "Ra'ayin rarrabuwa yana buƙatar allon mafi girma.",
+    "mobileNote": "Buɗe wannan takarda a yanayin Write maimakon.",
+    "openInWrite": "Buɗe a Write →",
+    "leftPrefix": "Hagu —",
+    "rightPrefix": "Dama —",
+    "rightPaneAria": "Takarda na falo na dama",
+    "noOtherDocs": "(babu wasu takardu)",
+    "brainSpaceOption": "Brain space",
+    "libraryOption": "Ɗakin karatu",
+    "citationsOption": "Ambato",
+    "pickDoc": "Zaɓi takarda daga dropdown da ke sama.",
+    "dividerAria": "Canza girman falolin rarrabuwa"
+  },
+  "citationsDrawer": {
+    "title": "Ambato",
+    "description": "Nema, shigar, da fitar ambato don wannan sarari.",
+    "close": "Rufe ambato",
+    "expand": "Buɗe ambato a cikakken ra'ayi"
+  },
+  "citations": {
+    "types": {
+      "book": "Littafi",
+      "article": "Maƙala",
+      "chapter": "Babi",
+      "misc": "Sauran"
+    },
+    "title": "Ambato",
+    "breadcrumb": "Tushe / ",
+    "entries": "{{count}} bayanan",
+    "searchPlaceholder": "Marubuta, tags, shekara…",
+    "upload": "Ɗora .bib / .ris",
+    "add": "Ƙara",
+    "cancel": "Soke",
+    "columns": {
+      "tag": "Tag",
+      "authors": "Marubuta",
+      "title": "Taken",
+      "year": "Shekara",
+      "type": "Noma",
+      "used": "Amfani"
+    },
+    "style": "Salo — Chicago (Marubuta-kwanan Wata)",
+    "exportBib": "Fitar A Matsayin .bib",
+    "summary": "{{filtered}} ana nuna · {{shown}} a wannan shafi",
+    "prevPage": "Shafi na baya",
+    "nextPage": "Shafi na gaba",
+    "empty": "Babu ambato tukuna",
+    "noMatch": "Babu layuka da suka dace da binciken ku.",
+    "importHint": "Shigar .bib ko ƙara ɗaya ta hannu.",
+    "pasteHeader": "Liƙa BibTeX ko taken",
+    "addCitation": "Ƙara ambato",
+    "manualCancel": "Soke",
+    "adding": "Ana ƙarawa…",
+    "parsing": "Ana bincike {{name}}…",
+    "imported": "An shigar ambato {{added}}{{addedPlural}}{{skippedSuffix}}.",
+    "skippedSuffix": ", an tsallake {{skipped}} kwafi{{skippedPlural}}",
+    "skippedSuffixShort": ", an tsallake {{skipped}}",
+    "failed": "Bincike ya kasa: {{message}}",
+    "failedManual": "Ya kasa: {{message}}",
+    "addedOne": "An ƙara ambato 1.",
+    "unknownAuthor": "(ba a sani ba)",
+    "unknownError": "kuskure da ba a sani ba",
+    "edit": {
+      "save": "Adana",
+      "saving": "Ana adanawa…",
+      "cancel": "Soke",
+      "delete": "Share",
+      "edit": "Gyara",
+      "tagLabel": "Tag",
+      "authorsLabel": "Marubuta",
+      "titleLabel": "Taken",
+      "yearLabel": "Shekara",
+      "typeLabel": "Noma",
+      "duplicateKey": "Tag «{{key}}» an riga an yi amfani da shi a wannan sarari.",
+      "updated": "An sabunta ambato 1.",
+      "deleteOne": "An share ambato 1.",
+      "confirmDeleteUsed": "Ana amfani da wannan ambato {{count}}× a cikin takardu. Share duk da haka?",
+      "confirmDeleteSingle": "Share ambato «{{key}}»? Ba za a iya dawo da shi ba.",
+      "untitled": "(ba tare da taken ba)"
+    },
+    "bulk": {
+      "selectedSummary": "{{count}} da aka zaɓa",
+      "deleteSelected": "Share",
+      "setTypePrompt": "Saita noma",
+      "setTypeAria": "Saita noma don ambato da aka zaɓa",
+      "chooseOption": "Zaɓi…",
+      "ariaLabel": "Ayyukan taro",
+      "clearSelection": "Share zaɓi",
+      "deleted": "An share ambato {{count}}.",
+      "typeApplied": "An saita noma zuwa {{type}} a kan ambato {{count}}.",
+      "confirmDelete": "Share ambato {{count}}? Ba za a iya dawo da su ba."
+    },
+    "row": {
+      "selectAllAria": "Zaɓi duk ambato a wannan shafi",
+      "viewCitationAria": "Duba ambato {{key}}",
+      "selectCitationAria": "Zaɓi ambato {{key}}",
+      "collapseCitationAria": "Rufe ambato {{key}}",
+      "usedCount": "an yi amfani {{count}}×",
+      "unused": "Ba a yi amfani ba",
+      "copyTag": "Kwafi tag",
+      "copyTagAria": "Kwafi tag {{value}}",
+      "copiedTitle": "An kwafi",
+      "copiedTagAria": "An kwafi tag {{value}}"
+    },
+    "manualAdd": {
+      "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Ɗakin karatu",
+    "heading": "Ɗakin karatu",
+    "emptyCaption": "Loda PDF don karantawa da haskakawa kusa da rubutunku.",
+    "upload": {
+      "action": "Ƙara PDF",
+      "busy": "Ana ƙara PDF…",
+      "reason": {
+        "failed": "Ba a iya loda {{name}} ba.",
+        "mime": "{{name}} ba PDF ba ne.",
+        "size": "{{name}} ya wuce iyakar 50 MB.",
+        "not-pdf": "{{name}} ba ingantaccen PDF ba ne.",
+        "corrupt": "Ba a iya karanta {{name}} ba — watakila ya lalace."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "Shafi {{count}}",
+      "pages_other": "Shafuka {{count}}",
+      "openAria": "Buɗe {{name}}",
+      "deleteAria": "Share {{name}}",
+      "deleteTitle": "A share wannan PDF?",
+      "deleteDescription": "Za a share haskakawarsa. Bayanai za su riƙe rubutunsu amma za su rasa tushe.",
+      "deleteConfirm": "Share",
+      "deleteCancel": "Soke"
+    },
+    "row": {
+      "highlights_one": "Haskakawa {{count}}",
+      "highlights_other": "Haskakawa {{count}}",
+      "noHighlights": "—",
+      "menuAria": "Ayyukan {{name}}",
+      "menuOpen": "Buɗe",
+      "menuDelete": "Share…"
+    },
+    "list": {
+      "counts": "PDF {{pdfs}} · sharhi {{annotations}}",
+      "searchPlaceholder": "Nemi take, marubuci, tag…",
+      "searchLabel": "Nemi a ɗakin karatu",
+      "filtersLabel": "Tace ɗakin karatu",
+      "filterAll": "Duka",
+      "filterUnread": "Ba a karanta ba",
+      "filterAnnotated": "Masu sharhi",
+      "filterCited": "An ambata",
+      "citedUnavailable": "Yana buƙatar haɗin ambato — bai samu ba tukuna.",
+      "sortValue": "Jera: {{value}}",
+      "sortRecent": "Na baya-bayan nan",
+      "sortName": "Suna",
+      "sortPages": "Shafuka",
+      "groupToday": "An ƙara yau",
+      "groupThisWeek": "Farkon wannan makon",
+      "empty": "Babu PDF da ya dace.",
+      "footerShowing": "Ana nuna {{shown}} cikin {{total}} · Ajiye fayiloli ko'ina a wannan shafin",
+      "footerBrainSpace": "Ƙarawa a <strong>brain space</strong> na zaɓi ne — daga mai karatu, ko ja layi zuwa allo",
+      "dropHint": "Ajiye PDF a nan don ƙarawa"
+    },
+    "viewer": {
+      "prevPage": "Shafi na baya",
+      "nextPage": "Shafi na gaba",
+      "pageReadout": "Shafi {{page}} / {{total}}",
+      "pageLabel": "Shafi {{page}} cikin {{total}}",
+      "loading": "Ana nuna shafi…",
+      "errorTitle": "Ba a iya nuna wannan PDF ba.",
+      "errorBody": "Watakila fayil ɗin ya lalace, ko mai karatu bai iya farawa ba.",
+      "retry": "Sake gwadawa"
+    }
+  },
+  "mediaViewer": {
+    "back": "Koma ɗakin karatu",
+    "missingTitle": "Ba a sami PDF ba",
+    "missingCaption": "Wannan PDF ba ya cikin ɗakin karatu yanzu."
+  },
+  "mediaPicker": {
+    "title": "Zaɓi PDF",
+    "description": "Haɗa PDF daga ɗakin karatunku, ko loda sabo.",
+    "empty": "Babu PDF tukuna — loda ɗaya don haɗawa.",
+    "choose": "Zaɓi"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Rawaya",
+      "pink": "Ruwan hoda",
+      "blue": "Shuɗi",
+      "green": "Kore",
+      "ash": "Lavender"
+    },
+    "markAria": "Haskakawa, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Yi sharhi kan abin da aka zaɓa",
+    "underline": "Layi ƙasa",
+    "strikethrough": "Layin sokewa",
+    "note": "Bayani",
+    "cite": "Ambato",
+    "noteEyebrow": "Shafi {{page}} · Haskakawa + bayani",
+    "noteCancelHint": "Esc don sokewa",
+    "noteSaveHint": "↵ Adana",
+    "noteSaving": "Ana adanawa…",
+    "noteSaveFailed": "Ba a iya adana bayanin ba. Danna Enter don sake gwadawa.",
+    "notePlaceholder": "Rubuta bayani…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Ƙara bayani…",
+    "editNote": "Gyara bayani…",
+    "remove": "Cire {{kind}}",
+    "kinds": {
+      "highlight": "haskakawa",
+      "underline": "layin ƙasa",
+      "strikethrough": "layin sokewa"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Haskakawa da bayanai",
+    "pageLabel": "Shafi {{page}}",
+    "emptyCaption": "Zaɓi rubutu a PDF don haskaka shi.",
+    "timestampWithNote": "{{time}} · bayani"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Ƙananan hotunan shafuka",
+    "railToggle": "Allunan mai karatu",
+    "info": "Bayanin takarda",
+    "overflow": "Ƙari",
+    "focus": {
+      "enter": "Yanayin mai da hankali",
+      "exit": "Fita daga yanayin mai da hankali"
+    },
+    "tick": "Haskakawa a shafi {{page}}",
+    "crumbSuffix": " · shafi {{page}} cikin {{total}}",
+    "thumbs": {
+      "region": "Ƙananan hotunan shafuka",
+      "page": "Shafi {{page}}"
+    },
+    "rows": {
+      "name": "Suna",
+      "pages": "Shafuka",
+      "size": "Girma",
+      "added": "An ƙara",
+      "highlights": "Haskakawa"
+    },
+    "menu": {
+      "zoomIn": "Ƙara girma",
+      "zoomOut": "Rage girma",
+      "resetZoom": "Sake saita girma",
+      "addToBrainSpace": "Ƙara a BrainSpace",
+      "openLibrary": "Buɗe ɗakin karatu"
+    },
+    "zoom": {
+      "zoomIn": "Ƙara girma",
+      "zoomOut": "Rage girma",
+      "reset": "Sake saita girma, yanzu {{pct}}%"
+    }
+  }
+}

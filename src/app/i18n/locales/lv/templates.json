@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Tukšs",
+    "tag": "TU",
+    "description": "Sākt no nulles"
+  },
+  "fiction": {
+    "label": "Daiļliteratūra",
+    "tag": "FI",
+    "description": "Romāns · stāsts · scenārijs"
+  },
+  "humanities": {
+    "label": "Disertācija · pētniecība",
+    "tag": "TH",
+    "description": "Garš akadēmisks darbs"
+  },
+  "journal": {
+    "label": "Dienasgrāmata",
+    "tag": "DI",
+    "description": "Ikdienas, bez spiediena"
+  },
+  "serial": {
+    "label": "Sērija",
+    "tag": "SE",
+    "description": "Atkārtoti esejas · biļetens"
+  },
+  "six": {
+    "label": "Sešas Durvis · sadarbība",
+    "tag": "SD",
+    "description": "Kopīga pasaule · vairāki autori"
+  },
+  "technical": {
+    "label": "Tehnisks · Zinātnisks ziņojums",
+    "tag": "TX",
+    "description": "Zinātnisks · metodes · vienādojumi"
+  },
+  "bioinformatics": {
+    "label": "Bioinformātika",
+    "tag": "BX",
+    "description": "Cauruļvadi · metodes · laboratorijas žurnāls"
+  }
+}

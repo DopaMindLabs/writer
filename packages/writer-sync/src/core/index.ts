@@ -36,8 +36,8 @@ export type {
   SyncSubscription,
 } from './providers.types';
 
-export { createSyncCoordinator } from './coordinator';
-export type { SyncCoordinator } from './coordinator';
+export { createSyncCoordinator } from './createSyncCoordinator';
+export type { SyncCoordinator } from './createSyncCoordinator';
 
 export {
   defaultProvider,

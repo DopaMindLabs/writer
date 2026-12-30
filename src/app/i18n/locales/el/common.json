@@ -1,0 +1,27 @@
+{
+  "close": "Κλείσιμο",
+  "dismiss": "Απόκρυψη",
+  "skipToContent": "Μετάβαση στο περιεχόμενο",
+  "settingsSections": "Ενότητες ρυθμίσεων",
+  "clearSearch": "Καθαρισμός αναζήτησης",
+  "image": {
+    "open": "Προβολή {{name}}",
+    "remove": "Αφαίρεση {{name}}",
+    "close": "Κλείσιμο εικόνας",
+    "next": "Επόμενη εικόνα",
+    "previous": "Προηγούμενη εικόνα",
+    "description": "Προεπισκόπηση εικόνας σε πλήρες μέγεθος."
+  },
+  "untitled": "Χωρίς τίτλο",
+  "brainSpace": "Brain Space",
+  "github": "GitHub",
+  "home": "Αρχική",
+  "about": "Σχετικά",
+  "settings": "Ρυθμίσεις",
+  "help": "Βοήθεια",
+  "back": "Πίσω",
+  "comingSoon": {
+    "tooltip": "Σύντομα",
+    "defaultHint": "Δεν είναι ακόμη διαθέσιμο — σύντομα."
+  }
+}

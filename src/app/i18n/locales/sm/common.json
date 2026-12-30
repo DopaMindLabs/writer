@@ -1,0 +1,27 @@
+{
+  "close": "Tapuni",
+  "dismiss": "Aveese",
+  "skipToContent": "Oso i mea o i totonu",
+  "settingsSections": "Vaega o fa'atulagaga",
+  "clearSearch": "Tape le su'ega",
+  "image": {
+    "open": "Va'ai {{name}}",
+    "remove": "Aveese {{name}}",
+    "close": "Tapuni le ata",
+    "next": "Isi ata",
+    "previous": "Ata muamua",
+    "description": "Va'aiga atoa o le ata."
+  },
+  "untitled": "E leai se ulutala",
+  "brainSpace": "Brain Space",
+  "github": "GitHub",
+  "home": "Aiga",
+  "about": "E uiga",
+  "settings": "Faatulagaga",
+  "help": "Fesoasoani",
+  "back": "Toe foi",
+  "comingSoon": {
+    "tooltip": "O loo sau lata mai",
+    "defaultHint": "E le o maua mai — o loo sau lata mai."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Tomt",
+    "tag": "TM",
+    "description": "Börja från noll"
+  },
+  "fiction": {
+    "label": "Skönlitterärt skrivande",
+    "tag": "FI",
+    "description": "Roman · novell · manus"
+  },
+  "humanities": {
+    "label": "Avhandling · forskning",
+    "tag": "TH",
+    "description": "Långt akademiskt arbete"
+  },
+  "journal": {
+    "label": "Dagbok",
+    "tag": "DA",
+    "description": "Dagligt, utan press"
+  },
+  "serial": {
+    "label": "Serie",
+    "tag": "SE",
+    "description": "Återkommande essäer · nyhetsbrev"
+  },
+  "six": {
+    "label": "Sex Dörrar · samarbete",
+    "tag": "SD",
+    "description": "Delad värld · flera författare"
+  },
+  "technical": {
+    "label": "Tekniskt · Vetenskaplig rapport",
+    "tag": "TX",
+    "description": "Vetenskapligt · metoder · ekvationer"
+  },
+  "bioinformatics": {
+    "label": "Bioinformatik",
+    "tag": "BX",
+    "description": "Pipelines · metoder · labbjournal"
+  }
+}

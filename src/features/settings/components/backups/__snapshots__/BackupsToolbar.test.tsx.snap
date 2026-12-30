@@ -1,0 +1,62 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BackupsToolbar > snapshot > should match the snapshot for idle and busy states 1`] = `
+<div>
+  <div>
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4"
+    >
+      <p
+        class="text-note text-ink-3"
+      >
+        Keeping the 3 most recent snapshots — older ones are removed automatically.
+      </p>
+      <div
+        class="flex items-center gap-4 text-[12px]"
+      >
+        <button
+          class="writer-focus-ring writer-button writer-button-filled h-(--writer-control-sm) px-3 text-caption"
+          data-testid="space-settings-backups-snapshot"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-plus h-3 w-3"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          />
+          Snapshot now
+        </button>
+      </div>
+    </div>
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4"
+    >
+      <p
+        class="text-note text-ink-3"
+      >
+        Keeping the 3 most recent snapshots — older ones are removed automatically.
+      </p>
+      <div
+        class="flex items-center gap-4 text-[12px]"
+      >
+        <button
+          class="writer-focus-ring writer-button writer-button-filled h-(--writer-control-sm) px-3 text-caption"
+          data-testid="space-settings-backups-snapshot"
+          disabled=""
+          type="button"
+        >
+          Snapshotting…
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+`;

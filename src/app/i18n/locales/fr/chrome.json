@@ -1,0 +1,325 @@
+{
+  "formatting": {
+    "label": "Formatage",
+    "heading": "Titre {{level}}",
+    "bullets": "Liste à puces",
+    "numbers": "Liste numérotée",
+    "quote": "Bloc de citation",
+    "bold": "Gras",
+    "italic": "Italique"
+  },
+  "navShell": {
+    "home": "Accueil",
+    "openSpace": "Ouvrir {{tag}} — {{name}}"
+  },
+  "spaceRail": {
+    "landmarkLabel": "Espaces",
+    "createSpace": "Créer un espace"
+  },
+  "sidebar": {
+    "landmarkLabel": "Espace",
+    "navLabel": "Documents",
+    "shared": "Partagé",
+    "private": "Privé · Local",
+    "subtitleWithAge": "{{base}} · {{age}}",
+    "ageNew": "nouveau",
+    "ageDays": "{{count}}j",
+    "ageMonths": "{{count}}mo",
+    "ageYears": "{{count}}a",
+    "workshop": "Atelier",
+    "mediaLibrary": "Bibliothèque",
+    "mediaLibraryHint": "Bibliothèque PDF",
+    "empty": "(vide)",
+    "addDocAria": "Ajouter un document à {{label}}",
+    "addDocInputAria": "Nom du nouveau document",
+    "docNamePlaceholder": "Nom du document (Entrée pour créer)",
+    "addSection": "Ajouter une section",
+    "addSectionAria": "Ajouter une section à cet espace",
+    "sectionNamePlaceholder": "Nom de la section (Entrée pour créer)",
+    "renameSpace": "Renommer l'espace",
+    "openSpaceSettings": "Paramètres de l'espace",
+    "openSpaceMenu": "Ouvrir le menu de l'espace",
+    "docMenuAria": "Options pour {{name}}",
+    "renameDoc": "Renommer",
+    "renameDocHint": "Renommer (double-clic)",
+    "renameDocAria": "Renommer le document {{name}}",
+    "moveDocToSection": "Déplacer vers une section",
+    "moveDocSearch": "Rechercher des sections…",
+    "moveDocSearchAria": "Rechercher des sections",
+    "moveDocNoSections": "Aucune section trouvée",
+    "renameSection": "Renommer (double-clic)",
+    "renameSectionAria": "Renommer la section {{label}}",
+    "renameSectionReserved": "« Atelier » est un nom de section réservé",
+    "sectionMenuAria": "Options de la section {{label}}",
+    "sectionAddDoc": "Ajouter un document",
+    "sectionAddWorkspace": "Ajouter un espace de travail",
+    "sectionAddNotebook": "Nouveau carnet",
+    "notebookUntitled": "Carnet sans titre",
+    "notebookMenuAria": "Options pour {{name}}",
+    "notebookRenameAria": "Renommer {{name}}",
+    "notebookPageCount": "{{count}} page",
+    "notebookPageCount_other": "{{count}} pages",
+    "notebookCreateError": "Impossible de créer le carnet",
+    "notebookDelete": "Supprimer",
+    "deleteNotebookDialog": {
+      "title": "Supprimer le carnet",
+      "description": "« {{name}} » et toutes ses pages seront supprimés définitivement. Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer le carnet"
+    },
+    "sectionRename": "Renommer",
+    "sectionDelete": "Supprimer",
+    "dragAnnouncePickedUp": "{{label}} saisi.",
+    "dragAnnounceReordered": "{{label}} déplacé.",
+    "dragAnnounceMovedToSection": "{{label}} déplacé vers {{section}}.",
+    "dragAnnounceDropped": "{{label}} déposé.",
+    "dragAnnounceCancelled": "Déplacement de {{label}} annulé.",
+    "dragInstructions": "Pour saisir une section ou un document, appuie sur Espace ou Entrée. Pendant le déplacement, utilise les flèches pour le bouger, appuie de nouveau sur Espace ou Entrée pour le déposer, ou sur Échap pour annuler.",
+    "deleteSectionDialog": {
+      "title": "Supprimer la section",
+      "descriptionEmpty": "« {{label}} » sera supprimée définitivement. Cette action est irréversible.",
+      "description": "« {{label}} » et son {{count}} document seront supprimés définitivement, avec leur contenu et leur historique. Cette action est irréversible.",
+      "description_other": "« {{label}} » et ses {{count}} documents seront supprimés définitivement, avec leur contenu et leur historique. Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer la section"
+    },
+    "deleteDoc": "Supprimer",
+    "deleteDialog": {
+      "title": "Supprimer le document",
+      "description": "« {{name}} » et son historique des versions seront supprimés définitivement. Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    }
+  },
+  "topbar": {
+    "openNav": "Ouvrir la navigation",
+    "citations": "Citations",
+    "cite": "Citer",
+    "renameDoc": "Renommer le document (double-clic)",
+    "theme": "Thème",
+    "exitFocus": "Quitter le mode focus",
+    "enterFocus": "Entrer en mode focus",
+    "normal": "Normal",
+    "focus": "Focus",
+    "focusTitleNormal": "Normal ({{shortcut}})",
+    "focusTitleFocus": "Focus ({{shortcut}})",
+    "findInDoc": "Rechercher dans le document",
+    "inspector": "Inspecteur de document",
+    "themes": {
+      "light": "Clair",
+      "dark": "Sombre",
+      "hcLight": "Contraste élevé (clair)",
+      "hcDark": "Contraste élevé (sombre)"
+    }
+  },
+  "modeToggle": {
+    "write": "Écrire",
+    "read": "Lire",
+    "split": "Fractionné",
+    "space": "Espace"
+  },
+  "mobileNav": {
+    "title": "Navigation",
+    "close": "Fermer la navigation"
+  },
+  "mobileTabs": {
+    "write": "Écrire",
+    "read": "Lire",
+    "split": "Diviser",
+    "brain": "Brain",
+    "cite": "Citer",
+    "more": "Plus"
+  },
+  "mobileMore": {
+    "title": "Plus",
+    "close": "Fermer plus",
+    "groupDoc": "Ce document",
+    "groupSpace": "Cet espace",
+    "groupApp": "App",
+    "settings": "Paramètres Globaux",
+    "spaceSettings": "Paramètres de l'espace",
+    "about": "À propos",
+    "help": "Aide et raccourcis",
+    "whatsNew": "Nouveautés",
+    "accessibility": "Accessibilité",
+    "profile": "Profil",
+    "contact": "Contact"
+  },
+  "quickSettings": {
+    "trigger": "LIpsum Writer",
+    "title": "Paramètres rapides",
+    "appearanceLabel": "Apparence",
+    "writingLabel": "Écriture",
+    "settingsLabel": "Paramètres",
+    "themeLabel": "Thème",
+    "focusLabel": "Mode focus",
+    "floatingToolbarLabel": "Barre d'outils flottante",
+    "readingWidthLabel": "Largeur de lecture",
+    "readingWidthHint": "Mesure par document",
+    "readingWidth": {
+      "s": "S",
+      "m": "M",
+      "l": "L"
+    },
+    "moreLabel": "Plus",
+    "helpToursLabel": "Visite d'aide",
+    "helpItem": "Aide et raccourcis",
+    "themes": {
+      "light": "Clair",
+      "dark": "Sombre",
+      "hcLight": "CE clair",
+      "hcDark": "CE sombre"
+    },
+    "whatsNew": "Nouveautés",
+    "feedback": "Envoyer un retour…",
+    "profile": "Profil",
+    "accessibility": "Accessibilité",
+    "about": "À propos",
+    "helpLink": "Centre d'aide",
+    "fullSettings": "Paramètres Globaux",
+    "off": "Désactivé",
+    "on": "Activé",
+    "tourCheckmark": "Terminé"
+  },
+  "spaceMenu": {
+    "thisSpace": "Cet Espace",
+    "rename": "Renommer",
+    "settings": "Paramètres",
+    "backups": "Sauvegardes et historique",
+    "members": "Membres et partage",
+    "export": "Exporter…",
+    "exporting": "Exportation…",
+    "duplicate": "Dupliquer · Archiver",
+    "delete": "Supprimer l'espace…"
+  },
+  "inspector": {
+    "expand": "Développer l'inspecteur",
+    "collapse": "Réduire l'inspecteur",
+    "tabs": {
+      "outline": "Plan",
+      "info": "Info",
+      "history": "Historique",
+      "actions": "Actions"
+    },
+    "outline": {
+      "title": "Plan",
+      "sectionSummary": "{{count}} sections",
+      "empty": "Pas encore de titres. Ajoutez des titres au document pour créer son plan."
+    },
+    "info": {
+      "title": "Info",
+      "words": "Mots",
+      "characters": "Caractères",
+      "updated": "Mis à jour",
+      "section": "Section",
+      "status": "Statut",
+      "wordLimit": "Limite de mots",
+      "charLimit": "Limite de caractères",
+      "dueDate": "Date d'échéance",
+      "noLimit": "Pas de limite",
+      "noDueDate": "Pas d'échéance"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "in-progress": "En cours",
+      "in-review": "En revue",
+      "complete": "Terminé",
+      "published": "Publié"
+    },
+    "lock": {
+      "title": "Verrouillé pour édition",
+      "body": "Le statut de ce document le verrouille pour le préserver. Déverrouille pour faire des modifications.",
+      "unlock": "Déverrouiller pour éditer"
+    },
+    "history": {
+      "title": "Versions",
+      "now": "Maintenant",
+      "full": "Historique complet des versions",
+      "empty": "Pas encore de versions. Les versions sont enregistrées automatiquement pendant que tu écris.",
+      "summary": "{{count}} version",
+      "summary_other": "{{count}} versions",
+      "saveVersion": "Enregistrer une version",
+      "pin": "Épingler la version",
+      "unpin": "Désépingler la version",
+      "restore": "Restaurer",
+      "kind": {
+        "auto": "Auto",
+        "manual": "Manuel",
+        "baseline": "Initial"
+      },
+      "ageNow": "À l'instant",
+      "ageMinutes": "il y a {{count}}m",
+      "ageHours": "il y a {{count}}h",
+      "ageDays": "il y a {{count}}j"
+    },
+    "actions": {
+      "label": "Actions Du Document",
+      "rename": "Renommer",
+      "move": "Déplacer vers une section…",
+      "export": "Exporter ce document…",
+      "print": "Imprimer…",
+      "wordCount": "Statistiques de comptage",
+      "trash": "Mettre à la corbeille"
+    },
+    "typography": {
+      "title": "Typographie de l'éditeur",
+      "fontLabel": "Police",
+      "sizeLabel": "Taille du corps",
+      "useDefault": "Utiliser la valeur par défaut",
+      "fontOptions": {
+        "serif": "Avec empattement",
+        "sans": "Sans empattement",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Petite",
+        "base": "Par défaut",
+        "lg": "Grande",
+        "xl": "Très grande"
+      }
+    }
+  },
+  "versionModal": {
+    "title": "Historique des versions",
+    "description": "Compare et restaure des versions antérieures de ce document.",
+    "close": "Fermer",
+    "listLabel": "Versions",
+    "empty": "Pas encore de versions. Continue à écrire et elles apparaîtront ici.",
+    "current": "Actuelle",
+    "compareWith": "Comparé à la version actuelle",
+    "selectBase": "Sélectionne une version à comparer",
+    "diffModeLabel": "Mode de comparaison",
+    "inline": "En ligne",
+    "sideBySide": "Côte à côte",
+    "oldLabel": "Version sélectionnée",
+    "newLabel": "Actuelle",
+    "identical": "Aucun changement entre ces versions.",
+    "restore": "Restaurer cette version",
+    "restoreTitle": "Restaurer cette version ?",
+    "restoreConfirm": "Ton texte actuel est enregistré comme nouvelle version avant, tu peux donc annuler.",
+    "cancel": "Annuler",
+    "pin": "Épingler",
+    "unpin": "Désépingler"
+  },
+  "saveVersion": {
+    "title": "Enregistrer une version",
+    "description": "Enregistre un instantané nommé auquel tu peux revenir plus tard.",
+    "label": "Nom de la version",
+    "placeholder": "Nomme cette version (optionnel)",
+    "save": "Enregistrer la version",
+    "cancel": "Annuler"
+  },
+  "pwaUpdate": {
+    "title": "Une nouvelle version est disponible",
+    "body": "Recharge pour passer à la dernière version. Tes textes restent sur cet appareil et ne sont pas touchés.",
+    "action": "Recharger"
+  },
+  "peerLink": {
+    "droppedTitle": "Un appareil associé n'est plus connecté",
+    "droppedBody": "Tes textes sont en sécurité sur cet appareil. Les appareils se connectent directement : pour le retrouver, il faut de nouveau un code sur les deux écrans — aucune clé n'est échangée une seconde fois.",
+    "droppedAction": "Ouvrir la sync des appareils"
+  },
+  "pageNav": {
+    "landmarkLabel": "Navigation principale"
+  }
+}

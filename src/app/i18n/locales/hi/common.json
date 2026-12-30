@@ -1,0 +1,27 @@
+{
+  "close": "बंद करें",
+  "dismiss": "छिपाएँ",
+  "skipToContent": "सीधे सामग्री पर जाएँ",
+  "settingsSections": "सेटिंग्स के खंड",
+  "clearSearch": "खोज साफ़ करें",
+  "image": {
+    "open": "{{name}} देखें",
+    "remove": "{{name}} हटाएँ",
+    "close": "चित्र बंद करें",
+    "next": "अगला चित्र",
+    "previous": "पिछला चित्र",
+    "description": "पूरे आकार में चित्र का पूर्वावलोकन।"
+  },
+  "untitled": "अनाम",
+  "brainSpace": "Brain Space",
+  "github": "GitHub",
+  "home": "मुखपृष्ठ",
+  "about": "के बारे में",
+  "settings": "सेटिंग्स",
+  "help": "सहायता",
+  "back": "वापस",
+  "comingSoon": {
+    "tooltip": "जल्द आ रहा है",
+    "defaultHint": "अभी उपलब्ध नहीं — जल्द आ रहा है।"
+  }
+}

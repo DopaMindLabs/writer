@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Leeg",
+    "tag": "LE",
+    "description": "Vanaf nul beginnen"
+  },
+  "fiction": {
+    "label": "Fictie schrijven",
+    "tag": "FI",
+    "description": "Roman · kort verhaal · scenario"
+  },
+  "humanities": {
+    "label": "Scriptie · onderzoek",
+    "tag": "TH",
+    "description": "Academisch lange tekst"
+  },
+  "journal": {
+    "label": "Dagboek",
+    "tag": "JO",
+    "description": "Dagelijks, zonder druk"
+  },
+  "serial": {
+    "label": "Serie",
+    "tag": "SE",
+    "description": "Terugkerende essays · nieuwsbrief"
+  },
+  "six": {
+    "label": "Zes Deuren · samenwerking",
+    "tag": "SD",
+    "description": "Gedeelde wereld · meerdere schrijvers"
+  },
+  "technical": {
+    "label": "Technisch · Wetenschappelijk rapport",
+    "tag": "TX",
+    "description": "Wetenschappelijk · methoden · vergelijkingen"
+  },
+  "bioinformatics": {
+    "label": "Bio-informatica",
+    "tag": "BX",
+    "description": "Pipelines · methoden · labjournaal"
+  }
+}

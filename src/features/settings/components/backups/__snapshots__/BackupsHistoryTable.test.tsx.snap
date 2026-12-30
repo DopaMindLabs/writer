@@ -1,0 +1,178 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BackupsHistoryTable > snapshot > should match the snapshot for the empty state and a populated table 1`] = `
+<div>
+  <div>
+    <div
+      class="mt-6"
+    >
+      <h3
+        class="writer-caption"
+      >
+        History
+      </h3>
+      <div
+        class="mx-auto mt-6 max-w-md border border-dashed border-rule bg-paper-2/40 p-6 text-center"
+      >
+        <p
+          class="text-note-lg text-ink-2"
+        >
+          No snapshots yet — create one with “Snapshot now”.
+        </p>
+      </div>
+    </div>
+    <div
+      class="mt-6"
+    >
+      <h3
+        class="writer-caption"
+      >
+        History
+      </h3>
+      <table
+        class="mt-3 w-full border-collapse text-[13px]"
+        data-testid="backups-history"
+      >
+        <thead>
+          <tr
+            class="text-caption leading-none text-ink-3 border-b border-rule"
+          >
+            <th
+              class="py-2 text-left font-normal"
+            >
+              When
+            </th>
+            <th
+              class="py-2 text-left font-normal"
+            >
+              Kind
+            </th>
+            <th
+              class="py-2 text-right font-normal"
+            >
+              Size
+            </th>
+            <th
+              class="py-2 text-right font-normal"
+            />
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            class="border-b border-rule"
+            data-testid="backup-row-b1"
+          >
+            <td
+              class="py-2.5 font-sans text-[12px] text-ink"
+            >
+              2024-01-01
+            </td>
+            <td
+              class="text-caption leading-none text-ink-2 py-2.5"
+            >
+              Manual
+            </td>
+            <td
+              class="py-2.5 text-right font-sans text-[12px] text-ink-2"
+            >
+              2.0 kB
+            </td>
+            <td
+              class="py-2.5 text-right"
+            >
+              <div
+                class="flex items-center justify-end gap-3 text-[12px]"
+              >
+                <button
+                  class="writer-focus-ring writer-button writer-button-ghost text-caption h-auto px-0 pb-0.5"
+                  data-testid="backup-row-b1-download"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-download h-3 w-3"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  />
+                  Download
+                </button>
+                <button
+                  aria-label="Delete"
+                  class="writer-focus-ring text-ink-3 hover:text-ink"
+                  data-testid="backup-row-b1-delete"
+                  type="button"
+                >
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr
+            class="border-b border-rule"
+            data-testid="backup-row-b2"
+          >
+            <td
+              class="py-2.5 font-sans text-[12px] text-ink"
+            >
+              2024-01-01
+            </td>
+            <td
+              class="text-caption leading-none text-ink-2 py-2.5"
+            >
+              Auto
+            </td>
+            <td
+              class="py-2.5 text-right font-sans text-[12px] text-ink-2"
+            >
+              512 B
+            </td>
+            <td
+              class="py-2.5 text-right"
+            >
+              <div
+                class="flex items-center justify-end gap-3 text-[12px]"
+              >
+                <button
+                  class="writer-focus-ring writer-button writer-button-ghost text-caption h-auto px-0 pb-0.5"
+                  data-testid="backup-row-b2-download"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-download h-3 w-3"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  />
+                  Download
+                </button>
+                <button
+                  aria-label="Delete"
+                  class="writer-focus-ring text-ink-3 hover:text-ink"
+                  data-testid="backup-row-b2-delete"
+                  type="button"
+                >
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+`;

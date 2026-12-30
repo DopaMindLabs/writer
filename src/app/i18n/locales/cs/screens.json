@@ -1,0 +1,1319 @@
+{
+  "editor": {
+    "crdtErrorTitle": "Dokument se nepodařilo otevřít",
+    "crdtErrorBody": "Při přípravě dokumentu k úpravám se něco pokazilo. Uložená práce je v bezpečí.",
+    "crdtErrorRetry": "Zkusit znovu",
+    "bodyLabel": "Text dokumentu",
+    "emptyTitle": "Prázdný prostor",
+    "emptyBody": "Vyber dokument v postranním panelu a začni psát.",
+    "placeholder": "Začni psát…"
+  },
+  "home": {
+    "subtitle": "Multivesmír volného psaní",
+    "titleMain": "LIpsum",
+    "titleAccent": "Writer",
+    "emptyTagline": "Tvůj první prostor je prázdný. Vyber šablonu pro začátek, nebo začni od nuly.",
+    "tagline": "Přehledný prostor pro dlouhá díla — beletrie, výzkum, eseje, deníky.",
+    "continueWriting": "Pokračovat v psaní",
+    "startNewSpace": "Začít nový prostor",
+    "deviceSync": "Synchronizace zařízení",
+    "releaseTitle": "Další verze: {{date}}",
+    "releaseBody": "Před další verzí si nastav místní složku pro synchronizaci nebo zálohu — data uložená jen v tomto prohlížeči se mohou ztratit.",
+    "releaseCountdown_one": "Zbývá {{count}} den",
+    "releaseCountdown_other": "Zbývá {{count}} dní",
+    "releaseCountdown_few": "Zbývají {{count}} dny",
+    "syncOffChip": "Synchronizace/zálohy nejsou aktivovány · data mohou být ztracena",
+    "syncOnChip": "Synchronizace složky zapnuta",
+    "syncOnTitle": "Synchronizace složky aktivována",
+    "syncOnBody": "Tvoje práce se synchronizuje do složky „{{folder}}” na tomto zařízení.",
+    "warningTitle": "Předprodejní sestavení",
+    "warningBody": "Žádná synchronizace dat. Všechno je v prohlížeči a vymazáním mezipaměti přijdeš o svou práci. Synchronizaci do místní složky zapneš v Univerzální Nastavení → Místní synchronizace.",
+    "versionLine": "Verze {{version}}"
+  },
+  "about": {
+    "back": "Zpět",
+    "title": "O aplikaci",
+    "greeting": "Ahoj,",
+    "paragraph1": "Tohle je pro spisovatele, který pořád začíná znovu. Pro toho, kdo otevře nový dokument, napíše tři věty (nebo žádnou) a pak stráví 40 minut úpravou písma. Pro toho, jehož nejlepší nápady přicházejí ve 2 ráno a hned se ztratí. Pro toho, kdo má čtrnáct záložek, šest zápisníků a rozepsaný text, který se od měsíce nepohnul.",
+    "paragraph2Before": "Vím to, protože to jsem já ",
+    "paragraph2After": ". Mám ADHD, autismus a pravděpodobně další -ismy, které ještě nebyly diagnostikovány. Potřebuji něco, co rozumí mému chaotickému, ale úžasnému mozku. Místo, kam mohu hodit všechno, než to zmizí (nebo začít psát). Fragmenty, nedokončené myšlenky, noční spojitosti. Všechno na jednom místě.",
+    "paragraph3": "Takže jsem vytvořil(a) tento prostor pro nás. Doufám, že ti přinese stejný příval dopaminu jako mně jeho tvorba.",
+    "paragraph4Before": "Ještě jedna věc... Věřím v technologie pro dobro a reklamu nesnáším. Proto to bude vždy bez reklam a ZDARMA pro nekomerční použití. Můžeš to forkovat a upravovat, jak chceš, pod licencí ",
+    "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
+    "statusLabel": "Stav",
+    "statusValueStrong": "{{version}}",
+    "statusValueRest": " — tvoje práce se ukládá do IndexedDB v místním prohlížeči. Párování ji synchronizuje přímo mezi tvými zařízeními a šifrovaná cloudová synchronizace je v betě. Vymazáním dat prohlížeče přijdeš o vše, co není synchronizované jinde.",
+    "feedbackBefore": "Stále to stavím a mám spoustu nápadů ",
+    "feedbackAfter": ". Rád(a) bych slyšel(a), co funguje, co ne a co ti chybí. Zpětná vazba je vítána.",
+    "sourceLabel": "Zdrojový kód"
+  },
+  "settings": {
+    "back": "Zpět",
+    "windowTitle": "lotem · nastavení",
+    "breadcrumb": "Univerzální Nastavení",
+    "shellSubtitle": "Univerzální Nastavení",
+    "comingSoonBadge": "Připravujeme",
+    "helpAria": "Co je toto?",
+    "groups": {
+      "preferences": "Předvolby",
+      "writing": "Psaní",
+      "data": "Data",
+      "profile": "Účet"
+    },
+    "tabs": {
+      "general": "Obecné",
+      "appearance": "Vzhled",
+      "editor": "Editor",
+      "docInspector": "Inspektor dok.",
+      "accessibility": "Přístupnost",
+      "typography": "Typografie",
+      "shortcuts": "Klávesnice",
+      "templates": "Šablony",
+      "palettes": "Palety zvýraznění",
+      "citations": "Styl citací",
+      "annotation": "Poznámky",
+      "backups": "Zálohy",
+      "sync": "Synchronizace složky",
+      "deviceSync": "Synchronizace zařízení",
+      "export": "Export / import",
+      "data": "Tvoje data",
+      "profile": "Profil",
+      "about": "O aplikaci",
+      "language": "Jazyk",
+      "cloudSync": "Cloudová synchronizace"
+    },
+    "language": {
+      "title": "Jazyk",
+      "subtitle": "Vyber jazyk pro rozhraní a články v Centru nápovědy. Chybějící překlady se zobrazí v angličtině.",
+      "label": "Jazyk rozhraní",
+      "hint": "Změny se projeví okamžitě a jsou uloženy v tomto prohlížeči.",
+      "machineTranslationNotice": "Překlady jiné než do angličtiny jsou vytvářeny automaticky. Omlouváme se za případné chyby — prosím pošli nám zpětnou vazbu, abychom je mohli opravit.",
+      "feedbackLinkLabel": "odeslat zpětnou vazbu"
+    },
+    "editor": {
+      "title": "Editor",
+      "subtitle": "Panel nástrojů a funkce psaní. Zkratky Markdown (#, >, -, **) fungují bez ohledu na tato nastavení.",
+      "floatingToolbarLabel": "Plovoucí panel nástrojů",
+      "floatingToolbarHint": "Zobrazí se při výběru textu nebo kliknutí pravým tlačítkem v režimu psaní.",
+      "floatingToolbarOff": "Vypnuto",
+      "floatingToolbarOn": "Zapnuto",
+      "rightClickLabel": "Nabídka pravého tlačítka",
+      "rightClickHint": "Přepíná mezi plovoucím panelem nástrojů a nativní kontextovou nabídkou prohlížeče.",
+      "rightClickTooltip": "Při kliknutí pravým tlačítkem použít nativní kontextovou nabídku místo plovoucího panelu nástrojů. Panel nástrojů se stále zobrazí při výběru textu.",
+      "inlineTogglesLabel": "Inline přepínače",
+      "inlineTogglesHint": "Tlačítka Tučně a Kurzívou v plovoucím panelu nástrojů.",
+      "inlineTogglesTooltip": "Skryj tlačítka T a K z plovoucího panelu nástrojů. Zkratky Markdown (**, _) fungují dál.",
+      "listDepthLabel": "Hloubka vnoření seznamů",
+      "listDepthHint": "Jak hluboko mohou být vnořeny odrážkové a číslované seznamy.",
+      "listDepthTooltip": "Zvyš nebo sniž limit vnoření seznamů. Aktuálně je pevně nastaveno na 2 úrovně.",
+      "templateDefaultsLabel": "Výchozí nastavení podle šablony",
+      "templateDefaultsHint": "Různé podmnožiny formátování pro každou šablonu.",
+      "templateDefaultsTooltip": "Umožní každé šabloně (beletrie, deník, technická…) zvolit vlastní podmnožinu formátování."
+    },
+    "docInspector": {
+      "title": "Inspektor dokumentu",
+      "subtitle": "Vyber, která pole se zobrazí v inspektoru dokumentu. Každé lze univerzálně vypnout a přepsat pro každý prostor.",
+      "statusLabel": "Stav",
+      "statusHint": "Zobrazí stav dokumentu a uzamkne dokončené dokumenty před úpravami.",
+      "wordLimitLabel": "Limit slov",
+      "wordLimitHint": "Zobrazí limit počtu slov, který lze nastavit pro každý dokument.",
+      "charLimitLabel": "Limit znaků",
+      "charLimitHint": "Zobrazí limit počtu znaků, který lze nastavit pro každý dokument.",
+      "dueDateLabel": "Termín odevzdání",
+      "dueDateHint": "Zobrazí termín, který lze nastavit pro každý dokument.",
+      "highlightLabel": "Zvýrazni text přes limit",
+      "highlightHint": "Označí v editoru veškerý text přesahující limit.",
+      "statusStagesLabel": "Fáze stavu",
+      "statusStagesHint": "Vyber, které fáze se zobrazí ve výběru stavu.",
+      "on": "Zapnuto",
+      "off": "Vypnuto",
+      "inherit": "Výchozí ({{state}})",
+      "inheritTooltip": "Zděděno z univerzálního nastavení",
+      "stateOn": "Zapnuto",
+      "stateOff": "Vypnuto"
+    },
+    "accessibility": {
+      "title": "Přístupnost",
+      "subtitle": "Přizpůsob rozhraní pro pohodlí a asistenční technologie. Každá volba začíná aktuálním stavem — nic se nezmění, dokud si to sám nezvolíš.",
+      "theme": {
+        "label": "Motiv a kontrast",
+        "hint": "Vysokofontrastní motivy splňují standard kontrastu WCAG AAA.",
+        "light": "Světlý",
+        "dark": "Tmavý",
+        "hcLight": "Vysoký kontrast (světlý)",
+        "hcDark": "Vysoký kontrast (tmavý)"
+      },
+      "motion": {
+        "label": "Pohyb",
+        "hint": "Sniž nebo zakáž animace rozhraní.",
+        "auto": "Sledovat systém",
+        "reduced": "Snížený",
+        "full": "Plný"
+      },
+      "textSize": {
+        "label": "Velikost textu",
+        "hint": "Změň velikost čtecí a písecké plochy.",
+        "sm": "Malá",
+        "base": "Výchozí",
+        "lg": "Velká",
+        "xl": "Extra velká"
+      },
+      "lineSpacing": {
+        "label": "Řádkování",
+        "hint": "Přidej prostor mezi řádky textu.",
+        "normal": "Normální",
+        "relaxed": "Uvolněné",
+        "loose": "Volné"
+      },
+      "linkUnderline": {
+        "label": "Vždy podtrhávat odkazy",
+        "hint": "Zobrazí podtržení, aby se odkazy nerozlišovaly pouze barvou."
+      },
+      "focus": {
+        "label": "Vylepšený indikátor fokusu",
+        "hint": "Použij silnější obrys s vyšším kontrastem při fokusu."
+      },
+      "reset": {
+        "label": "Obnovit výchozí nastavení",
+        "hint": "Obnoví pohyb, velikost textu, řádkování, odkazy a fokus na výchozí hodnoty. Motiv se nezmění.",
+        "action": "Obnovit"
+      }
+    },
+    "general": {
+      "title": "Obecné",
+      "subtitle": "Jak LIpsum Writer vypadá ve výchozím stavu. Nic z toho není destruktivní.",
+      "comingSoonBody": "Kompaktní hustota, omezení pohybu, viditelnost klávesových nápověd a zobrazení při spuštění.",
+      "compactDensityLabel": "Kompaktní hustota",
+      "compactDensityHint": "Užší řádky v seznamech, menší odsazení všude.",
+      "reduceMotionLabel": "Omezit pohyb",
+      "reduceMotionHint": "Přeskočit animované přechody mezi pohledy.",
+      "keyboardHintsLabel": "Zobrazit klávesové nápovědy",
+      "keyboardHintsHint": "Zobrazí zkratky s klávesou {{modifier}} v nápovědách a v rozích tlačítek.",
+      "startupLabel": "Otevřít při spuštění",
+      "startupHint": "Co se zobrazí při spuštění aplikace.",
+      "startupOptions": {
+        "lastView": "Poslední zobrazení",
+        "home": "Domovská stránka",
+        "brainSpace": "Brain space"
+      }
+    },
+    "appearance": {
+      "title": "Vzhled",
+      "subtitle": "Barva, písmo, hustota. Nálada, kterou chceš navodit.",
+      "comingSoonBody": "Kurátorské palety motivů, barva zvýraznění a hustota. Aktuální přepínač motivu se nachází v rychlém nastavení na postranním panelu.",
+      "themeLabel": "Motiv",
+      "themeActive": "Zapnuto",
+      "themeHint": "Tři kurátorské palety. Ladí vše — barvy bloků, tenké linky i strukturu.",
+      "themes": {
+        "linen": "Linen",
+        "linenSub": "Výchozí",
+        "studio": "Studio",
+        "studioSub": "Neutrální",
+        "midnight": "Midnight",
+        "midnightSub": "Tmavý"
+      },
+      "accentLabel": "Akcent",
+      "accentHint": "Používá se pro najetí, fokus a kroužek aktivní úpravy.",
+      "densityLabel": "Hustota",
+      "densityOptions": {
+        "cozy": "Útulná",
+        "default": "Výchozí",
+        "compact": "Kompaktní"
+      }
+    },
+    "templates": {
+      "title": "Šablony",
+      "subtitle": "Opakovaně použitelné struktury pro nové prostory a dokumenty.",
+      "comingSoonBody": "Vytvářej vlastní šablony s oddíly, výchozími názvy dokumentů a ukázkovými texty.",
+      "items": {
+        "fiction": "Beletrie",
+        "fictionSub": "Rukopis · Svět · Dílna",
+        "research": "Výzkum",
+        "researchSub": "Zdroje · Poznámky · Koncepty",
+        "journal": "Deník",
+        "journalSub": "Denní · Týdenní · Reflexe",
+        "essay": "Esej",
+        "essaySub": "Osnova · Koncepty · Finální"
+      }
+    },
+    "palettes": {
+      "title": "Palety zvýraznění",
+      "subtitle": "Palety s pěti místy pro každý prostor — pojmenuj a nastav každou barvu.",
+      "comingSoonBody": "Upravuj, ukládej a přepínej pojmenované palety zvýraznění (Důkazy, K revizi, Reference…) napříč prostory.",
+      "items": {
+        "evidence": "Důkazy",
+        "revise": "K revizi",
+        "reference": "Reference",
+        "quote": "Citát",
+        "loose": "Volný konec"
+      },
+      "rename": "Přejmenovat",
+      "tune": "Upravit"
+    },
+    "citations": {
+      "title": "Styl citací",
+      "subtitle": "Výchozí styl citací pro všechny prostory.",
+      "comingSoonBody": "Vyber univerzální styl (Chicago, APA, MLA…) s přepsáním pro každý prostor.",
+      "styleLabel": "Výchozí styl",
+      "styleHint": "Použije se při vkládání nové citace. Přepsání pro jednotlivé prostory přijde později.",
+      "options": {
+        "chicago": "Chicago",
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE"
+      }
+    },
+    "annotation": {
+      "title": "Poznámky",
+      "subtitle": "Marginální poznámky a inline anotace.",
+      "comingSoonBody": "Typy anotací, výchozí viditelnost a chování při exportu.",
+      "showMarginLabel": "Zobrazit marginální poznámky",
+      "showMarginHint": "Anotace se zobrazí v pravém okraji, pokud je dostatek místa.",
+      "showInlineLabel": "Zobrazit inline zvýraznění",
+      "showInlineHint": "Barva anotace se přelije na základní text.",
+      "exportLabel": "Zahrnout do exportů",
+      "exportHint": "Anotace se zapíší vedle těla dokumentu."
+    },
+    "export": {
+      "title": "Export / import",
+      "subtitle": "Přesuň data do a z LIpsum Writer.",
+      "comingSoonBody": "Hromadný export do .zip, import z jiného balíčku LIpsum nebo adresáře Markdown.",
+      "formatLabel": "Formát exportu",
+      "formatHint": "Export pro jednotlivé dokumenty a prostory používá stejné výchozí nastavení.",
+      "formats": {
+        "markdown": "Markdown",
+        "html": "HTML",
+        "pdf": "PDF",
+        "docx": ".docx",
+        "latex": "LaTeX"
+      },
+      "importLabel": "Importovat z",
+      "importHint": "Přenés jiný balíček LIpsum nebo adresář souborů Markdown.",
+      "importOptions": {
+        "bundle": "Balíček LIpsum (.zip)",
+        "markdown": "Složka Markdown",
+        "obsidian": "Trezor Obsidian"
+      },
+      "importSpaceLabel": "Importovat prostor",
+      "importSpaceHint": "Přenes prostor do tohoto prohlížeče z archivu Writer (.zip) — stažený snímek nebo export ze synchronizace složky z jiného zařízení.",
+      "importChooseFile": "Vybrat archiv…",
+      "importing": "Importování…",
+      "importFailed": "Import selhal: {{message}}",
+      "comingSoonLabel": "Další formáty",
+      "comingSoonHint": "Hromadný export a import ze složek Markdown nebo trezorů Obsidian.",
+      "comingSoonTooltip": "Plánováno — zatím není k dispozici.",
+      "storageLabel": "Ochrana úložiště",
+      "storageHint": "Zda prohlížeč souhlasil s ochranou dat této aplikace před automatickým čištěním. Žádá se o ni automaticky; po instalaci aplikace prohlížeče souhlasí mnohem častěji.",
+      "storagePersistent": "Chráněno",
+      "storageBestEffort": "Bez záruky",
+      "storageUnsupported": "V tomto prohlížeči není podporováno"
+    },
+    "data": {
+      "title": "Tvoje data",
+      "subtitle": "Kde tvoje práce žije a kolik místa zabírá.",
+      "comingSoonBody": "Využití IndexedDB, odhad úložiště a jednorázové úplné vymazání.",
+      "storageLabel": "Použité úložiště",
+      "storageValue": "≈ 12,4 MB · 4 prostory, 38 dokumentů",
+      "engineLabel": "Úložný systém",
+      "engineValue": "IndexedDB (místní prohlížeč)",
+      "wipeLabel": "Vymazat vše",
+      "wipeHint": "Odstraní každý prostor, dokument a snímek z tohoto prohlížeče. Tuto akci nelze vrátit.",
+      "wipeButton": "Vymazat místní data…"
+    },
+    "about": {
+      "title": "O aplikaci",
+      "subtitle": "Informace o sestavení a odkazy.",
+      "versionLabel": "Verze",
+      "versionValue": "{{version}}",
+      "commitLabel": "Commit",
+      "builtLabel": "Sestaveno",
+      "licenseLabel": "Licence",
+      "licenseValue": "PolyForm Noncommercial 1.0.0",
+      "linksLabel": "Odkazy",
+      "links": {
+        "source": "Zdrojový kód",
+        "changelog": "Changelog",
+        "feedback": "Odeslat zpětnou vazbu"
+      }
+    },
+    "typography": {
+      "title": "Typografie",
+      "subtitle": "Výchozí nastavení textu editoru pro všechny dokumenty. Jednotlivé dokumenty je mohou přepsat v inspektoru dokumentu.",
+      "comingSoonBody": "Vyber písmo textu, písmo rozhraní, výchozí velikost čtení, výšku řádku a míru pro nové světy.",
+      "proseFontLabel": "Písmo textu",
+      "uiFontLabel": "Písmo rozhraní",
+      "proseSizeLabel": "Velikost textu",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
+      "proseSizeHint": "Výchozí pro nové světy.",
+      "lineHeightLabel": "Výška řádku",
+      "measureLabel": "Míra",
+      "measureHint": "Maximální šířka řádku.",
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Písmo editoru",
+      "editorFontHint": "Písmo textu v editoru. Nadpisy a zbytek rozhraní se nemění.",
+      "editorFontOptions": {
+        "serif": "Patkové",
+        "sans": "Bezpatkové",
+        "mono": "Neproporcionální"
+      },
+      "editorSizeLabel": "Velikost textu v editoru",
+      "editorSizeHint": "Velikost textu v editoru. Týká se jen editoru.",
+      "editorSizeOptions": {
+        "sm": "Malá",
+        "base": "Výchozí",
+        "lg": "Velká",
+        "xl": "Extra velká"
+      },
+      "previewLabel": "Náhled",
+      "previewBody": "Příliš žluťoučký kůň úpěl ďábelské ódy. Nechť již hříšné saxofony ďáblů rozezvučí síň tóny waltzu, tanga a quickstepu.",
+      "perDocLabel": "Typografie editoru",
+      "perDocHint": "Přepsat univerzální výchozí nastavení pro tento dokument.",
+      "perDocFontLabel": "Písmo",
+      "perDocSizeLabel": "Velikost textu",
+      "perDocUseDefault": "Použít výchozí",
+      "perDocInheritedSuffix": "(výchozí)",
+      "followA11yLabel": "Řídit se velikostí textu z Přístupnosti",
+      "followA11yHint": "Když je zapnuto, text v editoru se mění i podle velikosti textu na kartě Přístupnost. Vypni to, aby na ní velikost v editoru nezávisela."
+    },
+    "shortcuts": {
+      "title": "Zkratky",
+      "subtitle": "Klávesové zkratky pro navigaci, formátování a režimy.",
+      "comingSoonBody": "Přenastavitelné zkratky pro psaní/čtení/rozdělení, režim soustředění a panel formátování.",
+      "navHeader": "Navigace",
+      "formatHeader": "Formátování",
+      "modeHeader": "Režimy",
+      "items": {
+        "openSettings": "Otevřít nastavení",
+        "quickSettings": "Rychlé nastavení",
+        "findInDoc": "Najít v dokumentu",
+        "toggleFocus": "Přepnout fokus",
+        "toggleInspector": "Přepnout inspektor",
+        "bold": "Tučné",
+        "italic": "Kurzíva",
+        "underline": "Podtržení",
+        "heading1": "Nadpis 1",
+        "heading2": "Nadpis 2",
+        "write": "Režim psaní",
+        "read": "Režim čtení",
+        "split": "Dělený režim"
+      }
+    },
+    "backups": {
+      "title": "Zálohy",
+      "subtitle": "Exportuj, obnoviš a pořídíš snímky svých místních dat.",
+      "comingSoonBody": "Naplánované místní snímky, ruční export do .zip a obnovení z předchozí zálohy.",
+      "intervalLabel": "Interval automatického snímkování",
+      "intervalOptions": {
+        "5min": "5 min",
+        "10min": "10 min",
+        "30min": "30 min",
+        "off": "Vypnuto"
+      },
+      "keepLabel": "Uchovávat",
+      "keepHint": "Starší snímky se odstraňují automaticky.",
+      "keepOptions": {
+        "last50": "Posledních 50",
+        "days7": "7 dní",
+        "days30": "30 dní"
+      },
+      "latestLabel": "Nejnovější",
+      "latestValue": "před 12 min · 1 190 slov"
+    },
+    "sync": {
+      "title": "Místní synchronizace",
+      "subtitle": "Odesílej prostory do vámi zvolené složky. Nasměruj ji na složku Google Drive, Dropbox nebo iCloud pro synchronizaci napříč zařízeními.",
+      "unsupportedTitle": "Není k dispozici v tomto prohlížeči",
+      "unsupportedBody": "Synchronizace složky vyžaduje rozhraní File System Access API, které je dostupné v prohlížečích Chrome, Edge a jiných Chromium na ploše. Pro použití přejdi na podporovaný prohlížeč.",
+      "folderLabel": "Synchronizovaná složka",
+      "folderHint": "Každá synchronizace zde zapíše Markdown .zip pro každý prostor a uchová posledních 5 plus latest.zip. Synchronizace je oddělena od záloh.",
+      "noFolder": "Žádná složka nepřipojena",
+      "chooseFolder": "Vybrat složku…",
+      "changeFolder": "Změnit…",
+      "disconnect": "Odpojit",
+      "intervalLabel": "Automatická synchronizace",
+      "intervalHint": "Jak často se prostory synchronizují automaticky, když je aplikace otevřená a složka připojena. Každý prostor může toto výchozí nastavení přepsat.",
+      "intervalOff": "Vypnuto",
+      "intervalMinutes": "{{count}} min",
+      "intervalDefault": "Výchozí ({{label}})",
+      "syncLabel": "Ruční synchronizace",
+      "pushOnlyHint": "Zatím pouze odesílání — zapisuje místní data do složky. Přijímání změn přijde později.",
+      "syncNow": "Synchronizovat nyní",
+      "syncNowAll": "Synchronizovat všechny prostory",
+      "reconnectHint": "Synchronizace je pozastavena — prohlížeč pro tuto relaci znovu potřebuje povolení ke složce. Znovu se připoj, aby se obnovila ruční a automatická synchronizace.",
+      "reconnectButton": "Znovu připojit",
+      "reconnecting": "Opětovné připojování…",
+      "syncing": "Synchronizování…",
+      "syncFailed": "Synchronizace selhala: {{message}}",
+      "lastSynced": "Naposledy synchronizováno {{when}}",
+      "neverSynced": "Nikdy nesynchronizováno",
+      "justNow": "právě teď",
+      "resultsTitle": "Poslední spuštění",
+      "spaceOk": "Synchronizováno",
+      "spaceFailed": "Selhalo",
+      "historyTitle": "Nedávné synchronizace",
+      "historyEmpty": "Zatím žádné synchronizace.",
+      "columns": {
+        "when": "Kdy",
+        "space": "Prostor",
+        "kind": "Typ",
+        "size": "Velikost",
+        "status": "Stav"
+      },
+      "kind": {
+        "auto": "Auto",
+        "manual": "Ruční"
+      },
+      "status": {
+        "ok": "Ok",
+        "error": "Chyba"
+      }
+    },
+    "space": {
+      "breadcrumb": "Prostor · Nastavení",
+      "shellSubtitle": "Nastavení Prostoru",
+      "loading": "Načítání prostoru…",
+      "groups": {
+        "thisSpace": "Tento prostor",
+        "sharingMembers": "Sdílení a členové",
+        "data": "Data",
+        "dangerZone": "Nebezpečí"
+      },
+      "tabs": {
+        "general": "Obecné",
+        "docInspector": "Inspektor dok.",
+        "template": "Šablona",
+        "palette": "Paleta zvýraznění",
+        "sharing": "Sdílení",
+        "members": "Členové",
+        "backups": "Zálohy",
+        "sync": "Synchronizace",
+        "export": "Export",
+        "danger": "Nebezpečná zóna"
+      },
+      "docInspector": {
+        "title": "Inspektor dokumentu",
+        "subtitle": "Přepiš univerzální nastavení inspektoru pro tento prostor."
+      },
+      "palette": {
+        "title": "Paleta zvýraznění",
+        "subtitle": "Pět pojmenovaných a nastavitelných barev zvýraznění pro tento prostor.",
+        "comingSoonBody": "Přejmenuj, změň odstín a přeuspořádej sloty zvýraznění tohoto prostoru.",
+        "items": {
+          "evidence": "Důkazy",
+          "revise": "K revizi",
+          "reference": "Reference",
+          "quote": "Citát",
+          "loose": "Volný konec"
+        },
+        "rename": "Přejmenovat",
+        "tune": "Upravit"
+      },
+      "export": {
+        "title": "Export",
+        "subtitle": "Přesuň obsah tohoto prostoru do jiného nástroje.",
+        "comingSoonBody": "Export do Markdown .zip (dnes přes Zálohy), LaTeX, HTML nebo PDF — vše na jednom místě.",
+        "formatLabel": "Formát",
+        "formatHint": "Jako první přichází Markdown; ostatní budou následovat.",
+        "formats": {
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF",
+          "latex": "LaTeX"
+        },
+        "lastLabel": "Poslední export",
+        "lastValue": "Nikdy"
+      },
+      "general": {
+        "title": "Obecné",
+        "subtitle": "Identifikační údaje pro tento prostor. Změny se projeví okamžitě a synchronizují se napříč zobrazeními.",
+        "nameLabel": "Název prostoru",
+        "nameHint": "Zobrazuje se v záhlaví postranního panelu a v nápovědě dlaždice prostoru.",
+        "tagLabel": "Zkratka",
+        "tagHint": "Krátký kód (2–4 znaky) zobrazený na dlaždici prostoru."
+      },
+      "sharing": {
+        "title": "Sdílení",
+        "subtitle": "Nastavení sdílení tohoto prostoru.",
+        "comingSoonBody": "Viditelnost pro každý prostor a sdílené odkazy. Přijde, až bude cloudová synchronizace k dispozici.",
+        "visibilityLabel": "Viditelnost",
+        "visibilityOptions": {
+          "private": "Soukromý",
+          "link": "Kdokoliv s odkazem",
+          "members": "Pouze členové"
+        },
+        "linkLabel": "Sdílený odkaz",
+        "linkHint": "Výchozí nastavení je pouze pro čtení. Oprávnění k úpravám se řídí podle Členů.",
+        "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
+        "copy": "Kopírovat"
+      },
+      "template": {
+        "title": "Šablona",
+        "subtitle": "Strukturální šablona, se kterou byl tento prostor vytvořen.",
+        "comingSoonBody": "Změna šablony prostoru po vytvoření zatím není podporována. Přijde, až budeme schopni bezpečně migrovat oddíly a dokumenty.",
+        "currentLabel": "Aktuální šablona",
+        "currentValue": "Beletrie",
+        "currentSub": "Rukopis · Svět · Dílna",
+        "changeLabel": "Změnit šablonu",
+        "changeHint": "Přeskládá stávající oddíly a dokumenty do nové šablony.",
+        "changeButton": "Změnit šablonu…"
+      },
+      "members": {
+        "title": "Členové",
+        "subtitle": "Spoluautoři a recenzenti s přístupem k tomuto prostoru.",
+        "comingSoonBody": "Zvi spolupracovníky, spravuj role a kontroluj změny. Přijde s cloudovou synchronizací.",
+        "inviteLabel": "Pozvat e-mailem",
+        "inviteHint": "Zašleme jim odkaz k připojení do tohoto prostoru.",
+        "invitePlaceholder": "jmeno@priklad.cz",
+        "inviteButton": "Odeslat pozvánku",
+        "membersLabel": "Členové",
+        "roles": {
+          "owner": "Vlastník",
+          "editor": "Editor",
+          "viewer": "Čtenář"
+        },
+        "you": "Ty"
+      },
+      "backups": {
+        "title": "Zálohy",
+        "subtitle": "Vytvoř snímek tohoto prostoru jako .zip, který si můžeš stáhnout, nechat a obnovit z něj.",
+        "retentionHint": "Uchovává se {{count}} nejnovějších snímků — starší jsou automaticky odstraňovány.",
+        "snapshotNow": "Snímek nyní",
+        "snapshotting": "Pořizování snímku…",
+        "snapshotFailed": "Snímek selhal: {{message}}",
+        "historyTitle": "Historie",
+        "empty": "Zatím žádné snímky — vytvoř jeden pomocí „snímek nyní“.",
+        "columns": {
+          "when": "Kdy",
+          "kind": "Typ",
+          "size": "Velikost",
+          "actions": ""
+        },
+        "kind": {
+          "manual": "Ruční",
+          "auto": "Auto",
+          "snapshot": "Snímek"
+        },
+        "download": "Stáhnout",
+        "delete": "Smazat",
+        "deleteConfirm": "Smazat tento snímek? Tuto akci nelze vrátit.",
+        "deleted": "Snímek smazán.",
+        "justNow": "Právě teď",
+        "restore": "Obnovit",
+        "restoreDialogTitle": "Obnovit tento snímek?",
+        "restoreDialogBody": "Aktuální obsah tohoto prostoru bude nahrazen snímkem. Nejdříve se uloží snímek aktuálního stavu, takže tuto obnovu lze vrátit.",
+        "restoreConfirm": "Obnovit",
+        "restoreCancel": "Zrušit",
+        "restoring": "Obnovování…",
+        "restored": "Snímek obnoven.",
+        "restoreFailed": "Obnova selhala: {{message}}",
+        "fileRestoreTitle": "Chceš obnovit ze staženého .zip?",
+        "fileRestoreBody": "Importuj jej přes Univerzální nastavení → Export / import — vrátí se jako nový prostor a tento zůstane nedotčen."
+      },
+      "sync": {
+        "title": "Synchronizace",
+        "subtitle": "Odesílej tento prostor do připojené složky, ručně nebo podle plánu. Synchronizace je oddělena od záloh.",
+        "folderHint": "Připoj složku v Univerzální Nastavení → Místní synchronizace. Stejná složka se používá pro každý prostor.",
+        "intervalHint": "Jak často se tento prostor synchronizuje automaticky. Zvol Výchozí, chceš-li sledovat univerzální nastavení automatické synchronizace.",
+        "syncNow": "Synchronizovat tento prostor"
+      },
+      "danger": {
+        "title": "Nebezpečná zóna",
+        "subtitle": "Nevratné akce. Před pokračováním si vše důkladně přečti.",
+        "deleteCardTitle": "Smazat tento prostor",
+        "deleteCardBody": "Trvale odstraní tento prostor spolu s každým dokumentem, oddílem, poznámkou Brain space, anotací, citací a propojením. Tuto akci nelze vrátit.",
+        "deleteButton": "Smazat tento prostor",
+        "dialogTitle": "Smazat „{{name}}”?",
+        "dialogBody": "Tato akce trvale odstraní prostor a veškerý jeho obsah. Tuto akci nelze vrátit.",
+        "typeToConfirm": "Pro potvrzení zadej {{name}}",
+        "cancel": "Zrušit",
+        "confirm": "Smazat prostor"
+      }
+    },
+    "pairing": {
+      "title": "Spárovat další zařízení",
+      "subtitle": "Jedno zařízení ukáže kód, druhé ho naskenuje. Začni na kterémkoli.",
+      "qrLabel": {
+        "offer": "Párovací kód z tohoto zařízení",
+        "answer": "Kód odpovědi z tohoto zařízení"
+      },
+      "payloadLabel": "Nebo zkopíruj tento text do druhého zařízení",
+      "tooLarge": "Tento párovací kód je příliš velký na zobrazení. Zruš to a zkus to znovu.",
+      "symbolPosition": "Symbol {{index}} z {{total}}",
+      "previousSymbol": "Předchozí",
+      "nextSymbol": "Další",
+      "creating": "Připravuje se kód tohoto zařízení…",
+      "failed": "Zařízení nedokázalo připravit párovací kód. Zavři okno a zkus to znovu.",
+      "expired": "Platnost kódu vypršela. Zavři okno na obou zařízeních a začni znovu — nový kód zabere jen chvilku.",
+      "keyConfirmationFailed": "Párování se zastavilo, protože zařízení nepotvrdila stejný šifrovací klíč. Každé zařízení si své texty ponechalo. Zkontroluj připojení a zkus to znovu. Než změníš nastavení šifrování, zálohuj obě zařízení.",
+      "keyMismatch": "Toto zařízení nedokázalo ověřit druhé: už bylo spárované, ale teď se prokázalo jinou identitou. Nepáruj ho znovu — odeber ho ze seznamu zařízení, a pokud tě to překvapilo, dej pozor, v jaké jsi síti.",
+      "openLabel": "Spárovat další zařízení",
+      "openHint": "Ukaž kód, který druhé zařízení naskenuje, aby se obě synchronizovala přímo.",
+      "retention": {
+        "label": "Uchovávat historii synchronizace",
+        "hint": "Zařízení, která jsou pryč déle, se obnoví z aktuálního obsahu místo přehrávání historie.",
+        "days": "{{count}} dní",
+        "oneYear": "1 rok"
+      },
+      "scan": {
+        "title": "Načíst kód z druhého zařízení",
+        "cameraLabel": "Namiř kameru na kód",
+        "cameraStartLabel": "Použít kameru",
+        "cameraStopLabel": "Zastavit kameru",
+        "cameraScanningLabel": "Hledá se kód…",
+        "cameraDeniedLabel": "Přístup ke kameře byl odmítnut. Pořád můžeš nahrát fotku nebo vložit kód níže.",
+        "cameraUnavailableLabel": "Na tomto zařízení není dostupná kamera. Pořád můžeš nahrát fotku nebo vložit kód níže.",
+        "fileLabel": "Nahrát fotku kódu",
+        "pasteLabel": "Nebo vlož text kódu",
+        "submitLabel": "Použít tento kód",
+        "unreadableLabel": "Z obrázku se nepodařilo přečíst párovací kód.",
+        "unrecognised": "Tohle nevypadá jako párovací kód z druhého zařízení.",
+        "wrongSession": "Kód patří k jinému pokusu o párování. Chceš-li ho použít, začni znovu.",
+        "progress_one": "Přečteno {{received}} z {{total}} symbolů. Zbývá naskenovat: symbol {{missing}}.",
+        "progress_other": "Přečteno {{received}} z {{total}} symbolů. Zbývá naskenovat: symboly {{missing}}.",
+        "progress_few": "Přečteno {{received}} z {{total}} symbolů. Zbývá naskenovat: symboly {{missing}}.",
+        "complete": "Všechny symboly přečteny."
+      },
+      "authenticating": "Kontroluje se kód z druhého zařízení…",
+      "confirm": {
+        "title": "Zkontroluj, že se kódy shodují",
+        "body": "Obě zařízení mají ukazovat stejných šest číslic. Pokračuj, jen pokud to tak je.",
+        "codeLabel": "Ověřovací kód",
+        "action": "Kódy se shodují",
+        "mismatch": "Pokud se liší, zavři okno a začni znovu."
+      },
+      "complete": {
+        "title": "Zařízení spárována",
+        "body": "Toto a druhé zařízení si teď navzájem důvěřují."
+      },
+      "startStep": {
+        "body": "Jedno zařízení ukáže kód a druhé ho naskenuje. Vyber, co toto zařízení udělá jako první.",
+        "showAction": "Zobrazit kód a začít párovat",
+        "scanAction": "Naskenovat kód na druhém zařízení"
+      },
+      "offerStep": {
+        "body": "Na druhém zařízení otevři „Spárovat další zařízení“ a naskenuj tento kód.",
+        "scanAction": "Kód je naskenovaný — naskenovat odpověď",
+        "showAction": "Zobrazit můj kód znovu",
+        "ownCode": "To je kód tohoto zařízení. Naskenuj ten, který ukazuje druhé zařízení."
+      },
+      "replyStep": {
+        "body": "Už to skoro je. Naskenuj tuto odpověď zařízením, na kterém se začínalo.",
+        "revealAction": "Zobrazit kód pro druhé zařízení",
+        "done": "Kód je naskenovaný",
+        "showAction": "Zobrazit kód znovu"
+      }
+    },
+    "devices": {
+      "title": "Synchronizace zařízení",
+      "subtitle": "Měj stejné texty na všech svých zařízeních. Zařízení se připojují přímo k sobě — nic nejde přes server.",
+      "list": {
+        "empty": "Zatím žádná další zařízení. Spáruj jedno a měj na obou stejné texty.",
+        "thisDevice": "Toto zařízení",
+        "removed": "Odebráno",
+        "added": "Spárováno {{date}}",
+        "lastConnected": "Naposledy připojeno {{when}}",
+        "neverConnected": "Od spárování nepřipojeno",
+        "remove": "Odebrat",
+        "linkConnected": "Připojeno",
+        "linkConnecting": "Připojování",
+        "linkDropped": "Odpojeno",
+        "linkIdle": "Nepřipojeno",
+        "reconnect": "Znovu připojit",
+        "reconnectLabel": "Znovu připojit {{name}}",
+        "reconnectUnnamed": "Znovu připojit toto spárované zařízení",
+        "removalLimitation": "Odebrané zařízení se hned odpojí a už se nepřipojí, ale texty, které na něm jsou, tím smazat nejde. Počítej s tím, že ztracené zařízení má pořád všechno, co mělo. Odebrání není konečné: novým spárováním — s opětovným potvrzením číslic na obou stranách — se synchronizace obnoví."
+      }
+    },
+    "profile": {
+      "title": "Profil",
+      "subtitle": "Jak tě při spolupráci uvidí ostatní. Uloženo jen na tomto zařízení.",
+      "nameLabel": "Zobrazované jméno",
+      "nameHint": "Zobrazuje se u tvého kurzoru při spolupráci. Nepovinné.",
+      "namePlaceholder": "Anonym",
+      "hueLabel": "Barva přítomnosti",
+      "hueHint": "Barva, která ostatním ukazuje tvůj kurzor a výběr.",
+      "hues": {
+        "presence-1": "Terakota",
+        "presence-2": "Břidlicová modř",
+        "presence-3": "Mech",
+        "presence-4": "Švestka",
+        "presence-5": "Okr"
+      },
+      "privacyNotice": "Tvůj profil nikdy neopustí toto zařízení. Označuje tvoje texty a kurzor, když pracuješ ve více kartách."
+    },
+    "cloud": {
+      "title": "Cloudová synchronizace (beta)",
+      "subtitle": "Synchronizuj tento prostor mezi svými zařízeními. Texty se šifrují na tomto zařízení, než se nahrají — nikdy je nemůžeme číst.",
+      "signIn": "Přihlásit se",
+      "signOut": "Odhlásit se",
+      "signInHint": "Nejdřív si nastav heslovou frázi — synchronizace nezačne, dokud tvoje texty nepůjde zašifrovat.",
+      "signInBlocked": "Na tomto zařízení jsou nezašifrované texty. Nejdřív si nastav heslovou frázi, ať se zašifrují ještě před synchronizací.",
+      "signInFailed": "Přihlášení se nezdařilo. Zkus to znovu.",
+      "ack": {
+        "title": "Než se přihlásíš",
+        "description": "Cloudová synchronizace tady jen ukazuje, jak synchronizace funguje.",
+        "noServer": "Aplikace nemá vlastní server — běží místně na tvém zařízení a tam jsou i tvoje texty. Synchronizace je nabízena na zkoušku přes Dexie Cloud.",
+        "evaluation": "Přihlášením se automaticky vytvoří zkušební účet, pokud ještě žádný nemáš. Zkušební účty platí jen 3 dny — potom se účet i synchronizovaná data mohou ztratit.",
+        "confirmLabel": "Rozumím, že jde o dočasný zkušební účet a že se synchronizovaná data mohou po 3 dnech ztratit",
+        "backupLabel": "Mám zapnutou místní synchronizaci zařízení a/nebo zálohu (nepovinné)",
+        "continue": "Pokračovat",
+        "cancel": "Zrušit"
+      },
+      "keyless": {
+        "checkingTitle": "Načítá se tvůj účet…",
+        "checkingBody": "Kontroluje se, jestli už tvůj účet má šifrovací klíč. Zabere to jen chvilku.",
+        "fetchFailedTitle": "Tvůj účet se nepodařilo načíst",
+        "fetchFailedBody": "Nepodařilo se spojit se synchronizační službou a zkontrolovat účet. Tvoje texty na tomto zařízení jsou v bezpečí.",
+        "fetchRetry": "Zkusit znovu",
+        "offlineTitle": "Jsi offline",
+        "offlineBody": "Načtení účtu dokončíme, jakmile budeš zase online.",
+        "lockedTitle": "Tvoje texty jsou na tomto zařízení uzamčené",
+        "lockedBody": "Tento účet už má šifrovací klíč. Zadej heslovou frázi vytvořenou na jiném zařízení a odemkni ho tady.",
+        "lockedAction": "Odemknout teď",
+        "noKeyTitle": "Tento účet zatím nemá šifrovací klíč",
+        "noKeyBody": "Nastav si heslovou frázi, ať se texty před synchronizací zašifrují. Odemkneš s ní i ostatní zařízení.",
+        "noKeyAction": "Nastavit šifrování"
+      },
+      "forgetDevice": "Zapomenout šifrování na tomto zařízení",
+      "forgetDeviceHint": "Odebere klíč z tohoto prohlížeče. Synchronizovaná data a ostatní zařízení se nezmění.",
+      "setUp": "Nastavit šifrování",
+      "unlock": "Odemknout na tomto zařízení",
+      "email": {
+        "label": "E-mail",
+        "placeholder": "ty@example.com",
+        "submit": "Pokračovat",
+        "cancel": "Zrušit"
+      },
+      "otp": {
+        "label": "Jednorázový kód",
+        "submit": "Ověřit",
+        "cancel": "Zrušit"
+      },
+      "passphrase": {
+        "title": "Vytvoř si heslovou frázi",
+        "description": "Heslová fráze zašifruje tvoje texty, než se nahrají. Vyber něco dlouhého, co si zapamatuješ — aspoň 12 znaků.",
+        "label": "Heslová fráze",
+        "confirmLabel": "Potvrdit heslovou frázi",
+        "placeholder": "Aspoň 12 znaků",
+        "tooShort": "Použij aspoň 12 znaků.",
+        "mismatch": "Heslové fráze se neshodují.",
+        "strength": "Síla",
+        "hintWeak": "Slabá",
+        "hintFair": "Ucházející",
+        "hintStrong": "Silná",
+        "submit": "Vytvořit",
+        "cancel": "Zrušit"
+      },
+      "unlockDialog": {
+        "title": "Odemknout toto zařízení",
+        "description": "Zadej heslovou frázi a dešifruj svoje texty na tomto zařízení.",
+        "label": "Heslová fráze",
+        "submit": "Odemknout",
+        "cancel": "Zrušit",
+        "wrong": "Heslová fráze nesouhlasí. Zkus to znovu nebo použij kód pro obnovení.",
+        "useRecovery": "Použít kód pro obnovení",
+        "recoveryLabel": "Kód pro obnovení",
+        "recoverySubmit": "Obnovit",
+        "recoveryWrong": "Kód pro obnovení nesouhlasí s tímto účtem.",
+        "noEscrow": "Na tomto zařízení zatím není klíč k odemčení. Nejdřív se přihlas — zašifrovaný klíč přijde s daty účtu.",
+        "failed": "Při odemykání se něco pokazilo. Zkus to znovu."
+      },
+      "recovery": {
+        "title": "Ulož si kód pro obnovení",
+        "description": "Je to jediná cesta zpět k zašifrovaným textům, pokud všechna zařízení heslovou frázi zapomenou. Ulož ho na bezpečné místo — znovu ho ukázat neumíme.",
+        "passphraseNote": "Zapamatovat heslovou frázi na tomto zařízení je pohodlné a chrání to kopii na našich serverech — ale nepomůže to, když se zařízení ztratí nebo ho někdo ukradne.",
+        "codeNote": "Kód pro obnovení je jediná cesta zpět, pokud všechna zařízení heslovou frázi zapomenou. Když ztratíš frázi i tento kód, texty už obnovit nepůjde.",
+        "confirmStored": "Kód pro obnovení mám uložený na bezpečném místě",
+        "done": "Hotovo"
+      },
+      "status": {
+        "label": "Synchronizace",
+        "initial": "Spouštění",
+        "notInSync": "Čeká se na synchronizaci",
+        "pushing": "Nahrávání změn",
+        "pulling": "Stahování změn",
+        "inSync": "Aktuální",
+        "offline": "Offline",
+        "error": "Potíž se synchronizací"
+      },
+      "reconcile": {
+        "failedTitle": "Synchronizaci se nepodařilo dokončit",
+        "failedBody": "Některé změny z ostatních zařízení se ještě neprojevily. Tvoje texty jsou v bezpečí — nic se neztratilo.",
+        "retry": "Zkusit znovu"
+      },
+      "disclosure": {
+        "title": "Co server vidí a co ne",
+        "hiddenTitle": "Co nikdy nevidí",
+        "visibleTitle": "Co vidí",
+        "encrypted": "Tvoje texty. Obsah dokumentů a poznámek, názvy, anotace a údaje citací se šifrují na tomto zařízení, než se nahrají, takže server ukládá jen zašifrovaný text.",
+        "ids": "Identifikátory záznamů a vazby mezi nimi",
+        "timestamps": "Kdy byly záznamy vytvořeny a změněny",
+        "kinds": "Druhy poznámek a klíče a roky citací",
+        "email": "E-mailová adresa, kterou se přihlašuješ",
+        "network": "Časy synchronizace a tvoje IP adresa"
+      },
+      "conflict": {
+        "bannerTitle": "Tyto poznámky byly uzamčeny na jiném zařízení",
+        "bannerBody": "Zadej heslovou frázi, která tam byla vytvořena, a odemkni je.",
+        "bannerAction": "Odemknout teď",
+        "unlockTitle": "Odemkni svoje poznámky",
+        "unlockDescription": "Zadej heslovou frázi vytvořenou na druhém zařízení. Od teď budeš používat ji.",
+        "unlockLabel": "Heslová fráze",
+        "unlockSubmit": "Odemknout",
+        "unlockWrong": "Heslová fráze nesouhlasí. Zkus to znovu.",
+        "noPassphrase": "Tuto heslovou frázi nemám",
+        "eraseTitle": "Smazat kopii v účtu?",
+        "eraseBody": "Až se toto zařízení synchronizuje, Writer smaže zašifrované poznámky a přílohy v účtu. Texty, které na tomto zařízení můžeš otevřít, zůstanou.",
+        "eraseWarningTitle": "Tuto akci nelze vrátit",
+        "eraseWarningBody": "Smazanou kopii z účtu už nezískáš zpět. Ostatní zařízení mohou mít místní kopie a zálohy.",
+        "eraseFailed": "Writer nedokázal smazat kopii v účtu. Zkontroluj, že jde o správný účet, a zkus to znovu, nebo se vrať a odemkni svoje poznámky.",
+        "eraseWord": "SMAZAT",
+        "eraseConfirmLabel": "Pro potvrzení napiš {{word}}",
+        "eraseConfirm": "Smazat kopii v účtu",
+        "eraseBack": "Zpět"
+      },
+      "deviceLimit": {
+        "title": "Tento účet už má čtyři zařízení",
+        "body": "Cloudová synchronizace je v betě a zatím podporuje čtyři zařízení. Uvolni místo zařízení, které už nepoužíváš, nebo se na jednom z nich odhlas, a pak to tu zkus znovu.",
+        "betaNotice": "Cloudová synchronizace je v betě: zatím čtyři zařízení na účet, později víc. Důležité texty si místně zálohuj aspoň na jednom zařízení."
+      },
+      "devices": {
+        "title": "Tvoje zařízení",
+        "count": "Používaná zařízení: {{used}} z {{limit}}",
+        "thisDevice": "Toto zařízení",
+        "deviceLabel": "Zařízení {{number}}",
+        "thisDeviceBadge": "Toto zařízení",
+        "inactiveBadge": "Neaktivní",
+        "joined": "Přidáno {{date}}",
+        "lastSeen": "Naposledy viděno {{when}}",
+        "empty": "Zatím žádná zařízení. Toto se do seznamu přidá, jakmile budou tvoje texty zašifrované.",
+        "signOut": "Odhlásit se",
+        "signOutAria": "Odhlásit se z tohoto zařízení",
+        "revoke": "Uvolnit místo",
+        "revokeAria": "Uvolnit místo zařízení {{name}}",
+        "revokeTitle": "Uvolnit místo tohoto zařízení?",
+        "revokeBody": "Místo je hned volné, takže ho může obsadit jiné zařízení. Zařízení dostane výzvu k odhlášení, ale do té doby se dál synchronizuje.",
+        "revokeConfirm": "Uvolnit místo",
+        "revokeCancel": "Zrušit"
+      },
+      "revoked": {
+        "title": "Místo tohoto zařízení v účtu bylo uvolněno",
+        "body": "Už nezabírá místo. Dokonči to odhlášením — tvoje texty na tomto zařízení zůstanou."
+      },
+      "backupNudge": {
+        "title": "Tyto poznámky jsou jen na tomto zařízení",
+        "body": "Přihlas se a zálohuj je. Do té doby o ně přijdeš, když prohlížeč vymažeš."
+      },
+      "tabTitle": "Cloudová synchronizace",
+      "tabSubtitle": "Přihlas se a synchronizuj texty mezi zařízeními přes cloud, zašifrované tak, aby je server nemohl číst."
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Ztracen v okrajích",
+    "body": "Tato stránka (zatím) neexistuje.",
+    "goHome": "Přejít domů"
+  },
+  "templates": {
+    "crumb": "01 — Druh Místnosti",
+    "headingMain": "Jaký prostor",
+    "headingAccent": "začínáš?",
+    "chooseLegend": "Vyber šablonu",
+    "stage": {
+      "pre-alpha": "Experimentální",
+      "alpha": "Rané",
+      "beta": "Beta"
+    },
+    "nameLabel": "Název",
+    "tagLabel": "Zkratka",
+    "syncLabel": "Cloudová synchronizace —",
+    "syncValue": "Vypnuta, místní",
+    "syncTooltip": "Cloudová synchronizace není k dispozici — tato aplikace je zatím pouze místní.",
+    "creating": "Vytváření…",
+    "submitLabel": "Vstoupit do {{name}}",
+    "newSpace": "Nový prostor",
+    "back": "Zpět",
+    "lock": {
+      "mismatchTitle": "Šifrovací klíč tvého účtu se změnil",
+      "mismatchBody": "Toto zařízení má jiný klíč, takže vytváření prostorů je pozastavené. Vyřeš konflikt klíčů v nastavení účtu.",
+      "keylessTitle": "Tvoje texty jsou na tomto zařízení uzamčené",
+      "keylessBody": "Přihlášení je bez šifrovacího klíče, takže vytváření prostorů je pozastavené. Odemkni nebo nastav šifrování v nastavení účtu.",
+      "lockedTitle": "Tvoje texty jsou uzamčené",
+      "lockedBody": "Prostor se nepodařilo vytvořit, protože šifrování je na tomto zařízení uzamčené. Vyřeš to v nastavení účtu a zkus to znovu.",
+      "failedTitle": "Něco se pokazilo",
+      "failedBody": "Prostor se nepodařilo vytvořit. Zkus to znovu.",
+      "action": "Otevřít nastavení cloudové synchronizace"
+    }
+  },
+  "dump": {
+    "headerCount": "Brain space · {{count}} nesetříděných"
+  },
+  "notebook": {
+    "choosePhotos": "Vybrat fotky",
+    "takePhoto": "Vyfotit",
+    "emptyTitle": "Zatím žádné stránky",
+    "emptyBody": "Přidej fotku nebo vyber několik obrázků a začni tento zápisník.",
+    "processing": "Připravují se stránky zápisníku…",
+    "importError": "Vybranou fotku se nepodařilo přidat",
+    "remainingPhotos_zero": "Zápisník je plný. Smaž stránku nebo vyber jiný zápisník.",
+    "remainingPhotos_one": "Do zápisníku můžeš přidat ještě 1 fotku. Vyber jen jednu fotku a zkus to znovu.",
+    "remainingPhotos_other": "Do zápisníku můžeš přidat ještě až {{count}} fotek. Vyber méně fotek a zkus to znovu.",
+    "remainingPhotos_few": "Do zápisníku můžeš přidat ještě až {{count}} fotky. Vyber méně fotek a zkus to znovu.",
+    "pageUnavailable": "Obrázek této stránky zápisníku není dostupný.",
+    "loading": "Načítá se zápisník…",
+    "pageRail": "Stránky zápisníku",
+    "pageLabel": "Stránka {{page}}",
+    "pagePosition": "Stránka {{current}} z {{total}}",
+    "previousPage": "Předchozí stránka",
+    "nextPage": "Další stránka",
+    "pageActions": "Akce stránky",
+    "rotateClockwise": "Otočit doprava",
+    "moveEarlier": "Posunout dříve",
+    "moveLater": "Posunout později",
+    "deletePage": "Smazat stránku",
+    "deletePageTitle": "Smazat stránku?",
+    "deletePageDescription": "Stránka a její uložené obrázky budou trvale smazány.",
+    "cancel": "Zrušit",
+    "originalView": "Originál",
+    "vectorView": "Vektor",
+    "vectorPage": "Stránka {{page}} jako vektor",
+    "vectorInvalid": "Uloženou vektorovou stránku se nepodařilo ověřit. Původní obrázek je pořád dostupný.",
+    "pageActionError": "Stránku zápisníku se nepodařilo aktualizovat"
+  },
+  "brainSpace": {
+    "canvas": {
+      "pdfFailed": "PDF se nepodařilo přidat do BrainSpace. Zkontroluj, že je soubor v knihovně tohoto prostoru, a zkus to znovu.",
+      "emptyTitle": "Začni zapisovat",
+      "emptyHint": "Vyber typ karty níže",
+      "pendingHint": "Shift-klik na jinou poznámku pro propojení · esc pro zrušení"
+    },
+    "note": {
+      "deleteNote": "Smazat poznámku",
+      "addPicture": "Přidat obrázek",
+      "addPictureCta": "Přidat obrázek",
+      "openLinkedDoc": "Otevřít propojený dokument",
+      "openLinkedPdf": "Otevřít propojené PDF",
+      "pdfUnavailable": "PDF není dostupné",
+      "fetchedContent": "Načtený obsah",
+      "openDetailsLabel": "Otevřít podrobnosti",
+      "openDetailsTitle": "Otevřít panel podrobností",
+      "titlePlaceholder": "Název",
+      "addTitleCta": "Název",
+      "bodyEmpty": "(Klikni pro psaní)",
+      "viewImage": "Zobrazit {{name}}",
+      "removeImage": "Odebrat {{name}}",
+      "resize": "Změnit velikost poznámky",
+      "days": {
+        "sun": "Ne",
+        "mon": "Po",
+        "tue": "Út",
+        "wed": "St",
+        "thu": "Čt",
+        "fri": "Pá",
+        "sat": "So"
+      }
+    },
+    "drawer": {
+      "title": "Podrobnosti poznámky",
+      "description": "Upravuj vybranou poznámku a spravuj její propojení.",
+      "untitledPlaceholder": "Bez názvu",
+      "titleAriaLabel": "Název poznámky",
+      "closeAriaLabel": "Zavřít panel",
+      "bodyLabel": "Tělo",
+      "bodyPlaceholder": "Napiš něco…",
+      "picturesLabel": "Obrázky",
+      "addPicture": "Přidat obrázek",
+      "pictureLimitHint": "Dosažen limit {{count}} — odeber jeden pro přidání dalšího.",
+      "linkedDocLabel": "Propojený dokument",
+      "noLinkedDoc": "— Žádný propojený dokument —",
+      "untitledDoc": "Bez názvu",
+      "openDoc": "Otevřít",
+      "incomingConnection": "Příchozí spojení",
+      "outgoingConnection": "Odchozí spojení",
+      "connectionsHeading": "Propojení ({{count}})",
+      "connectionsEmpty": "Shift-klik na jinou poznámku na plátně pro propojení.",
+      "untitledNote": "(bez názvu)",
+      "removeConnection": "Odebrat propojení",
+      "deleteNote": "Smazat poznámku"
+    },
+    "kinds": {
+      "note": "Myšlenka",
+      "char": "Osoba",
+      "place": "Místo",
+      "lore": "Svět příběhu",
+      "question": "Otázka",
+      "source": "Zdroj",
+      "claim": "Tvrzení",
+      "figure": "Schéma",
+      "todo": "Úkol",
+      "loose-end": "Nedořešená věc",
+      "blank": "Prázdné",
+      "image": "Obrázek",
+      "pdf": "PDF"
+    }
+  },
+  "split": {
+    "title": "Dělené zobrazení",
+    "mobileWarning": "Dělené zobrazení vyžaduje větší obrazovku.",
+    "mobileNote": "Otevři tento dokument v režimu Psaní.",
+    "openInWrite": "Otevřít v režimu Psaní →",
+    "leftPrefix": "Vlevo —",
+    "rightPrefix": "Vpravo —",
+    "rightPaneAria": "Dokument v pravém panelu",
+    "noOtherDocs": "(žádné jiné dokumenty)",
+    "brainSpaceOption": "Brain space",
+    "libraryOption": "Knihovna",
+    "citationsOption": "Citace",
+    "pickDoc": "Vyber dokument z rozbalovacího menu výše.",
+    "dividerAria": "Změnit velikost dělených panelů"
+  },
+  "citationsDrawer": {
+    "title": "Citace",
+    "description": "Hledej, importuj a exportuj citace pro tento prostor.",
+    "close": "Zavřít citace",
+    "expand": "Otevřít citace v celém zobrazení"
+  },
+  "citations": {
+    "types": {
+      "book": "Kniha",
+      "article": "Článek",
+      "chapter": "Kapitola",
+      "misc": "Ostatní"
+    },
+    "title": "Citace",
+    "breadcrumb": "Zdroje / ",
+    "entries": "{{count}} záznamů",
+    "searchPlaceholder": "Autoři, zkratky, rok…",
+    "upload": "Nahrát .bib / .ris",
+    "add": "Přidat",
+    "cancel": "Zrušit",
+    "columns": {
+      "tag": "Zkratka",
+      "authors": "Autoři",
+      "title": "Název",
+      "year": "Rok",
+      "type": "Typ",
+      "used": "Použita"
+    },
+    "style": "Styl — Chicago (Autor-datum)",
+    "exportBib": "Exportovat Jako .bib",
+    "summary": "{{filtered}} zobrazeno · {{shown}} na této stránce",
+    "prevPage": "Předchozí stránka",
+    "nextPage": "Další stránka",
+    "empty": "Zatím žádné citace",
+    "noMatch": "Žádné záznamy neodpovídají vyhledávání.",
+    "importHint": "Importuj .bib nebo přidej ručně.",
+    "pasteHeader": "Vložit BibTeX nebo název",
+    "addCitation": "Přidat citaci",
+    "manualCancel": "Zrušit",
+    "adding": "Přidávání…",
+    "parsing": "Analyzování {{name}}…",
+    "imported": "Importováno {{added}} citací{{addedPlural}}{{skippedSuffix}}.",
+    "skippedSuffix": ", přeskočeno {{skipped}} duplikátů{{skippedPlural}}",
+    "skippedSuffixShort": ", přeskočeno {{skipped}}",
+    "failed": "Analýza selhala: {{message}}",
+    "failedManual": "Selhalo: {{message}}",
+    "addedOne": "Přidána 1 citace.",
+    "unknownAuthor": "(neznámý)",
+    "unknownError": "neznámá chyba",
+    "edit": {
+      "save": "Uložit",
+      "saving": "Ukládání…",
+      "cancel": "Zrušit",
+      "delete": "Smazat",
+      "edit": "Upravit",
+      "tagLabel": "Zkratka",
+      "authorsLabel": "Autoři",
+      "titleLabel": "Název",
+      "yearLabel": "Rok",
+      "typeLabel": "Typ",
+      "duplicateKey": "Zkratka „{{key}}” je v tomto prostoru již použita.",
+      "updated": "Aktualizována 1 citace.",
+      "deleteOne": "Smazána 1 citace.",
+      "confirmDeleteUsed": "Tato citace se v dokumentech používá {{count}}×. Přesto smazat?",
+      "confirmDeleteSingle": "Smazat citaci „{{key}}”? Tuto akci nelze vrátit.",
+      "untitled": "(bez názvu)"
+    },
+    "bulk": {
+      "selectedSummary": "{{count}} vybráno",
+      "deleteSelected": "Smazat",
+      "setTypePrompt": "Nastavit typ",
+      "setTypeAria": "Nastavit typ vybraných citací",
+      "chooseOption": "Vybrat…",
+      "ariaLabel": "Hromadné akce",
+      "clearSelection": "Zrušit výběr",
+      "deleted": "Smazáno {{count}} citací.",
+      "typeApplied": "Typ nastaven na {{type}} pro {{count}} citací.",
+      "confirmDelete": "Smazat {{count}} citaci/í? Tuto akci nelze vrátit."
+    },
+    "row": {
+      "selectAllAria": "Vybrat všechny citace na této stránce",
+      "viewCitationAria": "Zobrazit citaci {{key}}",
+      "selectCitationAria": "Vybrat citaci {{key}}",
+      "collapseCitationAria": "Sbalit citaci {{key}}",
+      "usedCount": "použita {{count}}×",
+      "unused": "Nepoužitá",
+      "copyTag": "Kopírovat zkratku",
+      "copyTagAria": "Kopírovat zkratku {{value}}",
+      "copiedTitle": "Zkopírováno",
+      "copiedTagAria": "Zkopírována zkratka {{value}}"
+    },
+    "manualAdd": {
+      "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Knihovna",
+    "heading": "Knihovna",
+    "emptyCaption": "Nahraj PDF, čti ho a zvýrazňuj vedle svého textu.",
+    "upload": {
+      "action": "Přidat PDF",
+      "busy": "Přidává se PDF…",
+      "reason": {
+        "failed": "Soubor {{name}} se nepodařilo nahrát.",
+        "mime": "{{name}} není PDF.",
+        "size": "{{name}} překračuje limit 50 MB.",
+        "not-pdf": "{{name}} není platné PDF.",
+        "corrupt": "Soubor {{name}} se nepodařilo přečíst — možná je poškozený."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} stránka",
+      "pages_other": "{{count}} stránek",
+      "pages_few": "{{count}} stránky",
+      "openAria": "Otevřít {{name}}",
+      "deleteAria": "Smazat {{name}}",
+      "deleteTitle": "Smazat toto PDF?",
+      "deleteDescription": "Zvýraznění budou smazána. Poznámky si nechají text, ale přijdou o zdroj.",
+      "deleteConfirm": "Smazat",
+      "deleteCancel": "Zrušit"
+    },
+    "row": {
+      "highlights_one": "{{count}} zvýraznění",
+      "highlights_other": "{{count}} zvýraznění",
+      "highlights_few": "{{count}} zvýraznění",
+      "noHighlights": "—",
+      "menuAria": "Akce pro {{name}}",
+      "menuOpen": "Otevřít",
+      "menuDelete": "Smazat…"
+    },
+    "list": {
+      "counts": "PDF: {{pdfs}} · Anotace: {{annotations}}",
+      "searchPlaceholder": "Hledat název, autora, štítek…",
+      "searchLabel": "Prohledat knihovnu",
+      "filtersLabel": "Filtrovat knihovnu",
+      "filterAll": "Vše",
+      "filterUnread": "Nepřečtené",
+      "filterAnnotated": "S anotacemi",
+      "filterCited": "Citované",
+      "citedUnavailable": "Vyžaduje propojení s citacemi — zatím není dostupné.",
+      "sortValue": "Řadit: {{value}}",
+      "sortRecent": "Nedávné",
+      "sortName": "Název",
+      "sortPages": "Stránky",
+      "groupToday": "Přidáno dnes",
+      "groupThisWeek": "Dříve tento týden",
+      "empty": "Žádné PDF neodpovídá.",
+      "footerShowing": "Zobrazeno {{shown}} z {{total}} · Soubory pusť kamkoli na tuto stránku",
+      "footerBrainSpace": "Přidání do <strong>brain space</strong> je nepovinné — ze čtečky, nebo přetáhni řádek na plátno",
+      "dropHint": "Pusť sem PDF a přidej je"
+    },
+    "viewer": {
+      "prevPage": "Předchozí stránka",
+      "nextPage": "Další stránka",
+      "pageReadout": "Stránka {{page}} / {{total}}",
+      "pageLabel": "Stránka {{page}} z {{total}}",
+      "loading": "Vykresluje se stránka…",
+      "errorTitle": "PDF se nepodařilo zobrazit.",
+      "errorBody": "Soubor je možná poškozený, nebo se čtečka nemohla spustit.",
+      "retry": "Zkusit znovu"
+    }
+  },
+  "mediaViewer": {
+    "back": "Zpět do knihovny",
+    "missingTitle": "PDF nenalezeno",
+    "missingCaption": "Toto PDF už v knihovně není."
+  },
+  "mediaPicker": {
+    "title": "Vybrat PDF",
+    "description": "Připoj PDF z knihovny nebo nahraj nové.",
+    "empty": "Zatím žádná PDF — nahraj jedno a připoj ho.",
+    "choose": "Vybrat"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Žlutá",
+      "pink": "Růžová",
+      "blue": "Modrá",
+      "green": "Zelená",
+      "ash": "Levandulová"
+    },
+    "markAria": "Zvýraznění, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Anotovat výběr",
+    "underline": "Podtržení",
+    "strikethrough": "Přeškrtnutí",
+    "note": "Poznámka",
+    "cite": "Citovat",
+    "noteEyebrow": "S. {{page}} · Zvýraznění + poznámka",
+    "noteCancelHint": "Esc zruší",
+    "noteSaveHint": "↵ Uložit",
+    "noteSaving": "Ukládání…",
+    "noteSaveFailed": "Poznámku se nepodařilo uložit. Stiskni Enter a zkus to znovu.",
+    "notePlaceholder": "Přidej poznámku…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Přidat poznámku…",
+    "editNote": "Upravit poznámku…",
+    "remove": "Odebrat {{kind}}",
+    "kinds": {
+      "highlight": "zvýraznění",
+      "underline": "podtržení",
+      "strikethrough": "přeškrtnutí"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Zvýraznění a poznámky",
+    "pageLabel": "S. {{page}}",
+    "emptyCaption": "Vyber text v PDF a zvýrazni ho.",
+    "timestampWithNote": "{{time}} · poznámka"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Miniatury stránek",
+    "railToggle": "Panely čtečky",
+    "info": "Informace o dokumentu",
+    "overflow": "Víc",
+    "focus": {
+      "enter": "Režim soustředění",
+      "exit": "Opustit režim soustředění"
+    },
+    "tick": "Zvýraznění na stránce {{page}}",
+    "crumbSuffix": " · stránka {{page}} z {{total}}",
+    "thumbs": {
+      "region": "Miniatury stránek",
+      "page": "Stránka {{page}}"
+    },
+    "rows": {
+      "name": "Název",
+      "pages": "Stránky",
+      "size": "Velikost",
+      "added": "Přidáno",
+      "highlights": "Zvýraznění"
+    },
+    "menu": {
+      "zoomIn": "Přiblížit",
+      "zoomOut": "Oddálit",
+      "resetZoom": "Obnovit přiblížení",
+      "addToBrainSpace": "Přidat do BrainSpace",
+      "openLibrary": "Otevřít knihovnu"
+    },
+    "zoom": {
+      "zoomIn": "Přiblížit",
+      "zoomOut": "Oddálit",
+      "reset": "Obnovit přiblížení, teď {{pct}} %"
+    }
+  }
+}

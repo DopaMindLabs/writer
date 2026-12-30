@@ -1,0 +1,325 @@
+{
+  "formatting": {
+    "label": "Opmaak",
+    "heading": "Kop {{level}}",
+    "bullets": "Opsomming",
+    "numbers": "Genummerde lijst",
+    "quote": "Blokcitaat",
+    "bold": "Vet",
+    "italic": "Cursief"
+  },
+  "navShell": {
+    "home": "Start",
+    "openSpace": "{{tag}} openen — {{name}}"
+  },
+  "spaceRail": {
+    "landmarkLabel": "Spaces",
+    "createSpace": "Nieuwe space maken"
+  },
+  "sidebar": {
+    "landmarkLabel": "Space",
+    "navLabel": "Documenten",
+    "shared": "Gedeeld",
+    "private": "Privé · Lokaal",
+    "subtitleWithAge": "{{base}} · {{age}}",
+    "ageNew": "nieuw",
+    "ageDays": "{{count}}d",
+    "ageMonths": "{{count}}mnd",
+    "ageYears": "{{count}}j",
+    "workshop": "Werkplaats",
+    "mediaLibrary": "Bibliotheek",
+    "mediaLibraryHint": "PDF-bibliotheek",
+    "empty": "(leeg)",
+    "addDocAria": "Document toevoegen aan {{label}}",
+    "addDocInputAria": "Naam van nieuw document",
+    "docNamePlaceholder": "Documentnaam (Enter om te maken)",
+    "addSection": "Sectie toevoegen",
+    "addSectionAria": "Sectie aan deze space toevoegen",
+    "sectionNamePlaceholder": "Sectienaam (Enter om te maken)",
+    "renameSpace": "Space hernoemen",
+    "openSpaceSettings": "Space-instellingen",
+    "openSpaceMenu": "Space-menu openen",
+    "docMenuAria": "Opties voor {{name}}",
+    "renameDoc": "Hernoemen",
+    "renameDocHint": "Hernoemen (dubbelklik)",
+    "renameDocAria": "Document {{name}} hernoemen",
+    "moveDocToSection": "Naar sectie verplaatsen",
+    "moveDocSearch": "Secties zoeken…",
+    "moveDocSearchAria": "Secties zoeken",
+    "moveDocNoSections": "Geen secties gevonden",
+    "renameSection": "Hernoemen (dubbelklik)",
+    "renameSectionAria": "Sectie {{label}} hernoemen",
+    "renameSectionReserved": "‘Werkplaats’ is een gereserveerde sectienaam",
+    "sectionMenuAria": "Opties voor sectie {{label}}",
+    "sectionAddDoc": "Document toevoegen",
+    "sectionAddWorkspace": "Werkruimte toevoegen",
+    "sectionAddNotebook": "Nieuw notitieboek",
+    "notebookUntitled": "Naamloos notitieboek",
+    "notebookMenuAria": "Opties voor {{name}}",
+    "notebookRenameAria": "{{name}} hernoemen",
+    "notebookPageCount": "{{count}} pagina",
+    "notebookPageCount_other": "{{count}} pagina's",
+    "notebookCreateError": "Notitieboek kon niet worden gemaakt",
+    "notebookDelete": "Verwijderen",
+    "deleteNotebookDialog": {
+      "title": "Notitieboek verwijderen",
+      "description": "‘{{name}}’ en alle pagina's worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "cancel": "Annuleren",
+      "confirm": "Notitieboek verwijderen"
+    },
+    "sectionRename": "Hernoemen",
+    "sectionDelete": "Verwijderen",
+    "dragAnnouncePickedUp": "{{label}} opgepakt.",
+    "dragAnnounceReordered": "{{label}} verplaatst.",
+    "dragAnnounceMovedToSection": "{{label}} verplaatst naar {{section}}.",
+    "dragAnnounceDropped": "{{label}} neergezet.",
+    "dragAnnounceCancelled": "Verplaatsen van {{label}} geannuleerd.",
+    "dragInstructions": "Druk op spatie of Enter om een sectie of document op te pakken. Gebruik tijdens het slepen de pijltoetsen om te verplaatsen, druk opnieuw op spatie of Enter om neer te zetten, of op Escape om te annuleren.",
+    "deleteSectionDialog": {
+      "title": "Sectie verwijderen",
+      "descriptionEmpty": "‘{{label}}’ wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "description": "‘{{label}}’ en {{count}} document daarin worden definitief verwijderd, met inhoud en geschiedenis. Dit kan niet ongedaan worden gemaakt.",
+      "description_other": "‘{{label}}’ en {{count}} documenten daarin worden definitief verwijderd, met inhoud en geschiedenis. Dit kan niet ongedaan worden gemaakt.",
+      "cancel": "Annuleren",
+      "confirm": "Sectie verwijderen"
+    },
+    "deleteDoc": "Verwijderen",
+    "deleteDialog": {
+      "title": "Document verwijderen",
+      "description": "‘{{name}}’ en de versiegeschiedenis worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "cancel": "Annuleren",
+      "confirm": "Verwijderen"
+    }
+  },
+  "topbar": {
+    "openNav": "Navigatie openen",
+    "citations": "Citaten",
+    "cite": "Citeren",
+    "renameDoc": "Document hernoemen (dubbelklik)",
+    "theme": "Thema",
+    "exitFocus": "Focusmodus verlaten",
+    "enterFocus": "Focusmodus openen",
+    "normal": "Normaal",
+    "focus": "Focus",
+    "focusTitleNormal": "Normaal ({{shortcut}})",
+    "focusTitleFocus": "Focus ({{shortcut}})",
+    "findInDoc": "Zoeken in document",
+    "inspector": "Documentinspector",
+    "themes": {
+      "light": "Licht",
+      "dark": "Donker",
+      "hcLight": "Hoog contrast (licht)",
+      "hcDark": "Hoog contrast (donker)"
+    }
+  },
+  "modeToggle": {
+    "write": "Schrijven",
+    "read": "Lezen",
+    "split": "Splitsen",
+    "space": "Space"
+  },
+  "mobileNav": {
+    "title": "Navigatie",
+    "close": "Navigatie sluiten"
+  },
+  "mobileTabs": {
+    "write": "Schrijven",
+    "read": "Lezen",
+    "split": "Verdelen",
+    "brain": "Brain",
+    "cite": "Cite",
+    "more": "Meer"
+  },
+  "mobileMore": {
+    "title": "Meer",
+    "close": "Meer sluiten",
+    "groupDoc": "Dit document",
+    "groupSpace": "Deze ruimte",
+    "groupApp": "App",
+    "settings": "Globale Instellingen",
+    "spaceSettings": "Space-instellingen",
+    "about": "Over",
+    "help": "Help en sneltoetsen",
+    "whatsNew": "Wat is er nieuw",
+    "accessibility": "Toegankelijkheid",
+    "profile": "Profiel",
+    "contact": "Contact"
+  },
+  "quickSettings": {
+    "trigger": "LIpsum Writer",
+    "title": "Snelle instellingen",
+    "appearanceLabel": "Uiterlijk",
+    "writingLabel": "Schrijven",
+    "settingsLabel": "Instellingen",
+    "themeLabel": "Thema",
+    "focusLabel": "Focusmodus",
+    "floatingToolbarLabel": "Zwevende werkbalk",
+    "readingWidthLabel": "Leesbreedte",
+    "readingWidthHint": "Per-document maat",
+    "readingWidth": {
+      "s": "S",
+      "m": "M",
+      "l": "L"
+    },
+    "moreLabel": "Meer",
+    "helpToursLabel": "Helprondleiding",
+    "helpItem": "Help en sneltoetsen",
+    "themes": {
+      "light": "Licht",
+      "dark": "Donker",
+      "hcLight": "HC licht",
+      "hcDark": "HC donker"
+    },
+    "whatsNew": "Wat is er nieuw",
+    "feedback": "Feedback sturen…",
+    "profile": "Profiel",
+    "accessibility": "Toegankelijkheid",
+    "about": "Over",
+    "helpLink": "Helpcentrum",
+    "fullSettings": "Globale Instellingen",
+    "off": "Uit",
+    "on": "Aan",
+    "tourCheckmark": "Voltooid"
+  },
+  "spaceMenu": {
+    "thisSpace": "Deze Space",
+    "rename": "Hernoemen",
+    "settings": "Instellingen",
+    "backups": "Back-ups en geschiedenis",
+    "members": "Leden en delen",
+    "export": "Exporteren…",
+    "exporting": "Exporteren…",
+    "duplicate": "Dupliceren · Archiveren",
+    "delete": "Space verwijderen…"
+  },
+  "inspector": {
+    "expand": "Inspector uitvouwen",
+    "collapse": "Inspector inklappen",
+    "tabs": {
+      "outline": "Overzicht",
+      "info": "Info",
+      "history": "Geschiedenis",
+      "actions": "Acties"
+    },
+    "outline": {
+      "title": "Overzicht",
+      "sectionSummary": "{{count}} secties",
+      "empty": "Nog geen koppen. Voeg koppen toe aan het document om de structuur op te bouwen."
+    },
+    "info": {
+      "title": "Info",
+      "words": "Woorden",
+      "characters": "Tekens",
+      "updated": "Bijgewerkt",
+      "section": "Sectie",
+      "status": "Status",
+      "wordLimit": "Woordlimiet",
+      "charLimit": "Tekenlimiet",
+      "dueDate": "Deadline",
+      "noLimit": "Geen limiet",
+      "noDueDate": "Geen deadline"
+    },
+    "status": {
+      "draft": "Concept",
+      "in-progress": "In uitvoering",
+      "in-review": "In review",
+      "complete": "Voltooid",
+      "published": "Gepubliceerd"
+    },
+    "lock": {
+      "title": "Vergrendeld voor bewerking",
+      "body": "De status van dit document vergrendelt het ter bescherming. Ontgrendel om wijzigingen te maken.",
+      "unlock": "Ontgrendelen om te bewerken"
+    },
+    "history": {
+      "title": "Versies",
+      "now": "Nu",
+      "full": "Volledige versiegeschiedenis",
+      "empty": "Nog geen versies. Versies worden automatisch opgeslagen terwijl je schrijft.",
+      "summary": "{{count}} versie",
+      "summary_other": "{{count}} versies",
+      "saveVersion": "Versie opslaan",
+      "pin": "Versie vastpinnen",
+      "unpin": "Versie losmaken",
+      "restore": "Herstellen",
+      "kind": {
+        "auto": "Auto",
+        "manual": "Handmatig",
+        "baseline": "Basis"
+      },
+      "ageNow": "Zojuist",
+      "ageMinutes": "{{count}}m geleden",
+      "ageHours": "{{count}}u geleden",
+      "ageDays": "{{count}}d geleden"
+    },
+    "actions": {
+      "label": "Documentacties",
+      "rename": "Hernoemen",
+      "move": "Verplaatsen naar sectie…",
+      "export": "Dit document exporteren…",
+      "print": "Afdrukken…",
+      "wordCount": "Woordtelling-statistieken",
+      "trash": "Naar prullenbak"
+    },
+    "typography": {
+      "title": "Typografie van de editor",
+      "fontLabel": "Lettertype",
+      "sizeLabel": "Tekstgrootte",
+      "useDefault": "Standaard gebruiken",
+      "fontOptions": {
+        "serif": "Met schreef",
+        "sans": "Schreefloos",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Klein",
+        "base": "Standaard",
+        "lg": "Groot",
+        "xl": "Extra groot"
+      }
+    }
+  },
+  "versionModal": {
+    "title": "Versiegeschiedenis",
+    "description": "Vergelijk en herstel eerdere versies van dit document.",
+    "close": "Sluiten",
+    "listLabel": "Versies",
+    "empty": "Nog geen versies. Blijf schrijven en versies verschijnen hier.",
+    "current": "Huidig",
+    "compareWith": "Vergelijken met huidig",
+    "selectBase": "Selecteer een versie om te vergelijken",
+    "diffModeLabel": "Diff-weergave",
+    "inline": "Inline",
+    "sideBySide": "Naast elkaar",
+    "oldLabel": "Geselecteerde versie",
+    "newLabel": "Huidig",
+    "identical": "Geen verschillen tussen deze versies.",
+    "restore": "Deze versie herstellen",
+    "restoreTitle": "Deze versie herstellen?",
+    "restoreConfirm": "Je huidige tekst wordt eerst als versie opgeslagen, dus je kunt dit ongedaan maken.",
+    "cancel": "Annuleren",
+    "pin": "Vastpinnen",
+    "unpin": "Losmaken"
+  },
+  "saveVersion": {
+    "title": "Versie opslaan",
+    "description": "Sla een benoemde momentopname op waar je naar kunt terugkeren.",
+    "label": "Versienaam",
+    "placeholder": "Geef deze versie een naam (optioneel)",
+    "save": "Versie opslaan",
+    "cancel": "Annuleren"
+  },
+  "pwaUpdate": {
+    "title": "Er is een nieuwe versie beschikbaar",
+    "body": "Herlaad om naar de nieuwste versie te gaan. Je teksten blijven op dit apparaat en veranderen niet.",
+    "action": "Herladen"
+  },
+  "peerLink": {
+    "droppedTitle": "Een gekoppeld apparaat is niet meer verbonden",
+    "droppedBody": "Je teksten zijn veilig op dit apparaat. Apparaten verbinden rechtstreeks, dus om het terug te krijgen heb je weer een code op beide schermen nodig — er worden geen sleutels een tweede keer uitgewisseld.",
+    "droppedAction": "Apparaatsync openen"
+  },
+  "pageNav": {
+    "landmarkLabel": "Hoofdnavigatie"
+  }
+}

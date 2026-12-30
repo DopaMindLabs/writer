@@ -1,4 +1,4 @@
-import type { LoremDB } from '../src/db/LoremDB';
+import type { LoremDB } from '../src/core/database/LoremDB';
 import type { Page } from '@playwright/test';
 import { test, expect } from './_helpers';
 import { openCoveredContext, openCoveredPage, reseedAndGoHome } from './_helpers';

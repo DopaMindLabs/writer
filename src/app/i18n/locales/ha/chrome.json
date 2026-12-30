@@ -1,0 +1,325 @@
+{
+  "formatting": {
+    "label": "Tsari",
+    "heading": "Kan rubutu {{level}}",
+    "bullets": "Jerin ɗigo",
+    "numbers": "Jerin lambobi",
+    "quote": "Tubalin ambato",
+    "bold": "Maci",
+    "italic": "Mai karkata"
+  },
+  "navShell": {
+    "home": "Gida",
+    "openSpace": "Buɗe {{tag}} — {{name}}"
+  },
+  "spaceRail": {
+    "landmarkLabel": "Wurare",
+    "createSpace": "Ƙirƙiri sabon wuri"
+  },
+  "sidebar": {
+    "landmarkLabel": "Wuri",
+    "navLabel": "Takardun",
+    "shared": "An Raba",
+    "private": "Mai Zaman Kansu · Na Cikin Gida",
+    "subtitleWithAge": "{{base}} · {{age}}",
+    "ageNew": "sabo",
+    "ageDays": "{{count}}r",
+    "ageMonths": "{{count}}w",
+    "ageYears": "{{count}}sh",
+    "workshop": "Bita",
+    "mediaLibrary": "Ɗakin karatu",
+    "mediaLibraryHint": "Ɗakin karatun PDF",
+    "empty": "(babu komai)",
+    "addDocAria": "Ƙara takarda zuwa {{label}}",
+    "addDocInputAria": "Sunan sabuwar takarda",
+    "docNamePlaceholder": "Sunan takarda (Enter don ƙirƙirar)",
+    "addSection": "Ƙara sashe",
+    "addSectionAria": "Ƙara sashe a wannan wuri",
+    "sectionNamePlaceholder": "Sunan sashe (Enter don ƙirƙira)",
+    "renameSpace": "Sake suna wurin",
+    "openSpaceSettings": "Saituna na wuri",
+    "openSpaceMenu": "Bude menu na wuri",
+    "docMenuAria": "Zaɓuɓɓuka don {{name}}",
+    "renameDoc": "Sake suna",
+    "renameDocHint": "Sauya suna (danna sau biyu)",
+    "renameDocAria": "Sauya sunan takarda {{name}}",
+    "moveDocToSection": "Matsar zuwa sashe",
+    "moveDocSearch": "Nemi sassa…",
+    "moveDocSearchAria": "Nemi sassa",
+    "moveDocNoSections": "Ba a sami sassa ba",
+    "renameSection": "Sauya suna (danna sau biyu)",
+    "renameSectionAria": "Sauya sunan sashe {{label}}",
+    "renameSectionReserved": "“Bita” sunan sashe ne da aka keɓe",
+    "sectionMenuAria": "Zaɓuɓɓukan sashe {{label}}",
+    "sectionAddDoc": "Ƙara takarda",
+    "sectionAddWorkspace": "Ƙara wurin aiki",
+    "sectionAddNotebook": "Sabon littafin rubutu",
+    "notebookUntitled": "Littafin rubutu mara suna",
+    "notebookMenuAria": "Zaɓuɓɓuka don {{name}}",
+    "notebookRenameAria": "Sauya sunan {{name}}",
+    "notebookPageCount": "Shafi {{count}}",
+    "notebookPageCount_other": "Shafuka {{count}}",
+    "notebookCreateError": "Ba a iya ƙirƙirar littafin rubutu ba",
+    "notebookDelete": "Share",
+    "deleteNotebookDialog": {
+      "title": "Share littafin rubutu",
+      "description": "Za a share “{{name}}” da duk shafukansa har abada. Ba za a iya mayar da wannan ba.",
+      "cancel": "Soke",
+      "confirm": "Share littafin rubutu"
+    },
+    "sectionRename": "Sake suna",
+    "sectionDelete": "Share",
+    "dragAnnouncePickedUp": "An ɗauki {{label}}.",
+    "dragAnnounceReordered": "An matsar da {{label}}.",
+    "dragAnnounceMovedToSection": "An matsar da {{label}} zuwa {{section}}.",
+    "dragAnnounceDropped": "An ajiye {{label}}.",
+    "dragAnnounceCancelled": "An soke matsar da {{label}}.",
+    "dragInstructions": "Don ɗaukar sashe ko takarda, danna Space ko Enter. Yayin ja, yi amfani da maɓallan kibiya don matsawa, sake danna Space ko Enter don ajiyewa, ko Escape don sokewa.",
+    "deleteSectionDialog": {
+      "title": "Share sashe",
+      "descriptionEmpty": "Za a share “{{label}}” har abada. Ba za a iya mayar da wannan ba.",
+      "description": "Za a share “{{label}}” da takarda {{count}} da ke ciki har abada, tare da abun ciki da tarihi. Ba za a iya mayar da wannan ba.",
+      "description_other": "Za a share “{{label}}” da takardu {{count}} da ke ciki har abada, tare da abun ciki da tarihi. Ba za a iya mayar da wannan ba.",
+      "cancel": "Soke",
+      "confirm": "Share sashe"
+    },
+    "deleteDoc": "Share",
+    "deleteDialog": {
+      "title": "Share takarda",
+      "description": "Za a share “{{name}}” da tarihin sigoginta har abada. Ba za a iya mayar da wannan ba.",
+      "cancel": "Soke",
+      "confirm": "Share"
+    }
+  },
+  "topbar": {
+    "openNav": "Bude kewayawa",
+    "citations": "Ambato",
+    "cite": "Ambato",
+    "renameDoc": "Sake suna takarda (danna sau biyu)",
+    "theme": "Jigon",
+    "exitFocus": "Fita daga yanayin mai da hankali",
+    "enterFocus": "Shigar yanayin mai da hankali",
+    "normal": "Na Yau Da Kullum",
+    "focus": "Mai Da Hankali",
+    "focusTitleNormal": "Na yau da kullum ({{shortcut}})",
+    "focusTitleFocus": "Mai da hankali ({{shortcut}})",
+    "findInDoc": "Nemo a cikin takarda",
+    "inspector": "Mai duba takarda",
+    "themes": {
+      "light": "Mai haske",
+      "dark": "Mai duhu",
+      "hcLight": "Babban bambanci (mai haske)",
+      "hcDark": "Babban bambanci (mai duhu)"
+    }
+  },
+  "modeToggle": {
+    "write": "Rubuta",
+    "read": "Karanta",
+    "split": "Raba",
+    "space": "Wuri"
+  },
+  "mobileNav": {
+    "title": "Kewayawa",
+    "close": "Rufe kewayawa"
+  },
+  "mobileTabs": {
+    "write": "Rubuta",
+    "read": "Karanta",
+    "split": "Raba",
+    "brain": "Brain",
+    "cite": "Ambato",
+    "more": "Ƙari"
+  },
+  "mobileMore": {
+    "title": "Ƙari",
+    "close": "Rufe ƙari",
+    "groupDoc": "Wannan takardar",
+    "groupSpace": "Wannan sararin",
+    "groupApp": "App",
+    "settings": "Saitunan Duniya",
+    "spaceSettings": "Saituna na wuri",
+    "about": "Game da",
+    "help": "Taimako da gajerun hanyoyi",
+    "whatsNew": "Sabbin abubuwa",
+    "accessibility": "Sauƙin samun dama",
+    "profile": "Bayanan kai",
+    "contact": "Tuntuɓi"
+  },
+  "quickSettings": {
+    "trigger": "LIpsum Writer",
+    "title": "Saituna masu sauri",
+    "appearanceLabel": "Kamanni",
+    "writingLabel": "Rubutu",
+    "settingsLabel": "Saituna",
+    "themeLabel": "Jigon",
+    "focusLabel": "Yanayin mai da hankali",
+    "floatingToolbarLabel": "Mai daukar kayan aiki",
+    "readingWidthLabel": "Faɗin karatu",
+    "readingWidthHint": "Ma'aunin kowane takarda",
+    "readingWidth": {
+      "s": "S",
+      "m": "M",
+      "l": "L"
+    },
+    "moreLabel": "Ƙari",
+    "helpToursLabel": "Yawon taimako",
+    "helpItem": "Taimako da gajerun hanyoyi",
+    "themes": {
+      "light": "Mai haske",
+      "dark": "Mai duhu",
+      "hcLight": "HC mai haske",
+      "hcDark": "HC mai duhu"
+    },
+    "whatsNew": "Sabbin abubuwa",
+    "feedback": "Aiko ra'ayi…",
+    "profile": "Bayanan kai",
+    "accessibility": "Sauƙin samun dama",
+    "about": "Game da",
+    "helpLink": "Cibiyar taimako",
+    "fullSettings": "Saitunan Duniya",
+    "off": "Kashe",
+    "on": "Kunna",
+    "tourCheckmark": "An gama"
+  },
+  "spaceMenu": {
+    "thisSpace": "Wannan Wuri",
+    "rename": "Sake suna",
+    "settings": "Saituna",
+    "backups": "Kwafe-kwafe da tarihi",
+    "members": "Membobi da rabawa",
+    "export": "Fitar…",
+    "exporting": "Ana fitarwa…",
+    "duplicate": "Maimaita · Adana",
+    "delete": "Goge wuri…"
+  },
+  "inspector": {
+    "expand": "Faɗaɗa mai duba",
+    "collapse": "Murƙushe mai duba",
+    "tabs": {
+      "outline": "Tsari",
+      "info": "Bayani",
+      "history": "Tarihi",
+      "actions": "Ayyuka"
+    },
+    "outline": {
+      "title": "Tsari",
+      "sectionSummary": "{{count}} sashe",
+      "empty": "Babu taken labarai har yanzu. Ƙara taken labarai zuwa takardar don gina taƙaitaccen bayani."
+    },
+    "info": {
+      "title": "Bayani",
+      "words": "Kalmomi",
+      "characters": "Haruffa",
+      "updated": "An sabunta",
+      "section": "Sashe",
+      "status": "Hali",
+      "wordLimit": "Iyakar kalmomi",
+      "charLimit": "Iyakar haruffa",
+      "dueDate": "Ranar ƙarshe",
+      "noLimit": "Babu iyaka",
+      "noDueDate": "Babu rana"
+    },
+    "status": {
+      "draft": "Daftari",
+      "in-progress": "Ana ci gaba",
+      "in-review": "Ana sake duba",
+      "complete": "An kammala",
+      "published": "An buga"
+    },
+    "lock": {
+      "title": "An kulle don gyara",
+      "body": "Halin wannan takarda ya kulle ta don kiyaye ta. Sake bude don yin canje-canje.",
+      "unlock": "Sake bude don gyara"
+    },
+    "history": {
+      "title": "Fitarwa",
+      "now": "Yanzu",
+      "full": "Cikakken tarihin fitarwa",
+      "empty": "Babu sigogi tukuna. Sigogi suna ajiya ta atomatik yayin da kake rubutu.",
+      "summary": "{{count}} siga",
+      "summary_other": "{{count}} sigogi",
+      "saveVersion": "Ajiye siga",
+      "pin": "Hada siga",
+      "unpin": "Cire hadawa",
+      "restore": "Maido",
+      "kind": {
+        "auto": "Auto",
+        "manual": "Da hannu",
+        "baseline": "Tushe"
+      },
+      "ageNow": "Yanzu yanzu",
+      "ageMinutes": "{{count}}m da suka shige",
+      "ageHours": "{{count}}sh da suka shige",
+      "ageDays": "{{count}}r da suka shige"
+    },
+    "actions": {
+      "label": "Ayyuka Takarda",
+      "rename": "Sake suna",
+      "move": "Matsa zuwa sashe…",
+      "export": "Fitar wannan takarda…",
+      "print": "Bugu…",
+      "wordCount": "Kididdigar kalmomi",
+      "trash": "Matsa zuwa shara"
+    },
+    "typography": {
+      "title": "Tsarin rubutun edita",
+      "fontLabel": "Nau'in rubutu",
+      "sizeLabel": "Girman rubutu",
+      "useDefault": "Yi amfani da na asali",
+      "fontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Ƙarami",
+        "base": "Ƙayyadaddun",
+        "lg": "Babba",
+        "xl": "Babba ƙwarai"
+      }
+    }
+  },
+  "versionModal": {
+    "title": "Tarihin siga",
+    "description": "Kwatanta da maido sigogi na baya na wannan takarda.",
+    "close": "Rufe",
+    "listLabel": "Sigogi",
+    "empty": "Babu sigogi tukuna. Ci gaba da rubutu, za su bayyana a nan.",
+    "current": "Yanzu",
+    "compareWith": "Ana kwatantawa da yanzu",
+    "selectBase": "Zaɓi siga don kwatantawa",
+    "diffModeLabel": "Ra'ayin bambanci",
+    "inline": "A layi",
+    "sideBySide": "Gefe-gefe",
+    "oldLabel": "Siga da aka zaɓa",
+    "newLabel": "Yanzu",
+    "identical": "Babu canje-canje tsakanin waɗannan sigogi.",
+    "restore": "Maido wannan siga",
+    "restoreTitle": "Maido wannan siga?",
+    "restoreConfirm": "Rubutu na yanzu ana adana shi a matsayin siga, don haka kana iya soke.",
+    "cancel": "Soke",
+    "pin": "Hada",
+    "unpin": "Cire hadawa"
+  },
+  "saveVersion": {
+    "title": "Ajiye siga",
+    "description": "Ajiye hoton da aka sa wa suna wanda za ka iya komawa.",
+    "label": "Sunan siga",
+    "placeholder": "Ba wa wannan siga suna (na zaɓi)",
+    "save": "Ajiye siga",
+    "cancel": "Soke"
+  },
+  "pwaUpdate": {
+    "title": "Akwai sabuwar siga",
+    "body": "Sake loda don samun sabuwar siga. Rubutunku zai kasance a wannan na'urar kuma ba zai canza ba.",
+    "action": "Sake loda"
+  },
+  "peerLink": {
+    "droppedTitle": "Wata na'ura da aka haɗa ba ta haɗe yanzu",
+    "droppedBody": "Rubutunku yana lafiya a wannan na'urar. Na'urori suna haɗuwa kai tsaye, saboda haka dawo da ita yana buƙatar lamba kuma a fuskokin biyu — ba a sake musayar maɓallai karo na biyu.",
+    "droppedAction": "Buɗe aikon na'urori"
+  },
+  "pageNav": {
+    "landmarkLabel": "Babban kewayawa"
+  }
+}

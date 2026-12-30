@@ -6,8 +6,8 @@ import { $createParagraphNode, $createTextNode, $getRoot, defineExtension } from
 import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionComposer';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import { AutosavePlugin } from './AutosavePlugin';
-import { serializeState } from '@/editor/serialize';
-import { NO_FLUSH, type FlushResult } from '@/lib/collab/flush.types';
+import { serializeState } from '@/editor/serialization/serialize';
+import { NO_FLUSH, type FlushResult } from '@/core/collaboration/flush.types';
 
 const CaptureEditor = ({ onReady }: { onReady: (e: LexicalEditor) => void }) => {
   const [editor] = useLexicalComposerContext();

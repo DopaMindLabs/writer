@@ -1,0 +1,325 @@
+{
+  "formatting": {
+    "label": "வடிவமைப்பு",
+    "heading": "தலைப்பு {{level}}",
+    "bullets": "புள்ளிப் பட்டியல்",
+    "numbers": "எண் பட்டியல்",
+    "quote": "மேற்கோள் தொகுதி",
+    "bold": "தடிமன்",
+    "italic": "சாய்வு"
+  },
+  "navShell": {
+    "home": "முகப்பு",
+    "openSpace": "{{tag}} திற — {{name}}"
+  },
+  "spaceRail": {
+    "landmarkLabel": "இடங்கள்",
+    "createSpace": "புதிய இடத்தை உருவாக்கு"
+  },
+  "sidebar": {
+    "landmarkLabel": "இடம்",
+    "navLabel": "ஆவணங்கள்",
+    "shared": "பகிரப்பட்டது",
+    "private": "தனிப்பட்ட · உள்ளூர்",
+    "subtitleWithAge": "{{base}} · {{age}}",
+    "ageNew": "புதியது",
+    "ageDays": "{{count}}நா",
+    "ageMonths": "{{count}}மா",
+    "ageYears": "{{count}}வ",
+    "workshop": "பட்டறை",
+    "mediaLibrary": "நூலகம்",
+    "mediaLibraryHint": "PDF நூலகம்",
+    "empty": "(காலி)",
+    "addDocAria": "{{label}} இல் ஆவணம் சேர்",
+    "addDocInputAria": "புதிய ஆவணத்தின் பெயர்",
+    "docNamePlaceholder": "ஆவண பெயர் (உருவாக்க Enter)",
+    "addSection": "பிரிவைச் சேர்",
+    "addSectionAria": "இந்த இடத்தில் பிரிவைச் சேர்",
+    "sectionNamePlaceholder": "பிரிவின் பெயர் (உருவாக்க Enter)",
+    "renameSpace": "இடத்தை மறுபெயரிடு",
+    "openSpaceSettings": "இட அமைப்புகள்",
+    "openSpaceMenu": "இட பட்டியலைத் திற",
+    "docMenuAria": "{{name}} விருப்பங்கள்",
+    "renameDoc": "மறுபெயரிடு",
+    "renameDocHint": "பெயர் மாற்று (இருமுறை சொடுக்கு)",
+    "renameDocAria": "{{name}} ஆவணத்தின் பெயரை மாற்று",
+    "moveDocToSection": "பிரிவுக்கு நகர்த்து",
+    "moveDocSearch": "பிரிவுகளைத் தேடு…",
+    "moveDocSearchAria": "பிரிவுகளைத் தேடு",
+    "moveDocNoSections": "பிரிவுகள் எதுவும் இல்லை",
+    "renameSection": "பெயர் மாற்று (இருமுறை சொடுக்கு)",
+    "renameSectionAria": "{{label}} பிரிவின் பெயரை மாற்று",
+    "renameSectionReserved": "“பட்டறை” என்பது ஒதுக்கப்பட்ட பிரிவுப் பெயர்",
+    "sectionMenuAria": "{{label}} பிரிவுக்கான விருப்பங்கள்",
+    "sectionAddDoc": "ஆவணத்தைச் சேர்",
+    "sectionAddWorkspace": "பணியிடத்தைச் சேர்",
+    "sectionAddNotebook": "புதிய குறிப்பேடு",
+    "notebookUntitled": "தலைப்பில்லாத குறிப்பேடு",
+    "notebookMenuAria": "{{name}} விருப்பங்கள்",
+    "notebookRenameAria": "{{name}} பெயரை மாற்று",
+    "notebookPageCount": "{{count}} பக்கம்",
+    "notebookPageCount_other": "{{count}} பக்கங்கள்",
+    "notebookCreateError": "குறிப்பேட்டை உருவாக்க முடியவில்லை",
+    "notebookDelete": "நீக்கவும்",
+    "deleteNotebookDialog": {
+      "title": "குறிப்பேட்டை நீக்கு",
+      "description": "“{{name}}” மற்றும் அதன் எல்லாப் பக்கங்களும் நிரந்தரமாக நீக்கப்படும். இதைத் திரும்பப் பெற முடியாது.",
+      "cancel": "ரத்து",
+      "confirm": "குறிப்பேட்டை நீக்கு"
+    },
+    "sectionRename": "மறுபெயரிடு",
+    "sectionDelete": "நீக்கவும்",
+    "dragAnnouncePickedUp": "{{label}} எடுக்கப்பட்டது.",
+    "dragAnnounceReordered": "{{label}} நகர்த்தப்பட்டது.",
+    "dragAnnounceMovedToSection": "{{label}}, {{section}} பிரிவுக்கு நகர்த்தப்பட்டது.",
+    "dragAnnounceDropped": "{{label}} வைக்கப்பட்டது.",
+    "dragAnnounceCancelled": "{{label}} நகர்த்தல் ரத்து செய்யப்பட்டது.",
+    "dragInstructions": "பிரிவையோ ஆவணத்தையோ எடுக்க Space அல்லது Enter விசையை அழுத்துங்கள். இழுக்கும்போது அம்புக்குறி விசைகளால் நகர்த்துங்கள்; வைக்க மீண்டும் Space அல்லது Enter, ரத்து செய்ய Escape அழுத்துங்கள்.",
+    "deleteSectionDialog": {
+      "title": "பிரிவை நீக்கு",
+      "descriptionEmpty": "“{{label}}” நிரந்தரமாக நீக்கப்படும். இதைத் திரும்பப் பெற முடியாது.",
+      "description": "“{{label}}” மற்றும் அதிலுள்ள {{count}} ஆவணம், உள்ளடக்கம் மற்றும் வரலாற்றுடன் நிரந்தரமாக நீக்கப்படும். இதைத் திரும்பப் பெற முடியாது.",
+      "description_other": "“{{label}}” மற்றும் அதிலுள்ள {{count}} ஆவணங்கள், உள்ளடக்கம் மற்றும் வரலாற்றுடன் நிரந்தரமாக நீக்கப்படும். இதைத் திரும்பப் பெற முடியாது.",
+      "cancel": "ரத்து",
+      "confirm": "பிரிவை நீக்கு"
+    },
+    "deleteDoc": "நீக்கவும்",
+    "deleteDialog": {
+      "title": "ஆவணத்தை நீக்கு",
+      "description": "“{{name}}” மற்றும் அதன் பதிப்பு வரலாறு நிரந்தரமாக நீக்கப்படும். இதைத் திரும்பப் பெற முடியாது.",
+      "cancel": "ரத்து",
+      "confirm": "நீக்கவும்"
+    }
+  },
+  "topbar": {
+    "openNav": "வழிசெலுத்தலைத் திற",
+    "citations": "மேற்கோள்கள்",
+    "cite": "மேற்கோள்",
+    "renameDoc": "ஆவணத்தை மறுபெயரிடு (இரட்டை சொடுக்கு)",
+    "theme": "தீம்",
+    "exitFocus": "கவன முறையிலிருந்து வெளியேறு",
+    "enterFocus": "கவன முறையில் நுழை",
+    "normal": "சாதாரண",
+    "focus": "கவனம்",
+    "focusTitleNormal": "சாதாரண ({{shortcut}})",
+    "focusTitleFocus": "கவனம் ({{shortcut}})",
+    "findInDoc": "ஆவணத்தில் கண்டுபிடி",
+    "inspector": "ஆவண பரிசோதகர்",
+    "themes": {
+      "light": "ஒளி",
+      "dark": "இருள்",
+      "hcLight": "உயர் மாறுபாடு (ஒளி)",
+      "hcDark": "உயர் மாறுபாடு (இருள்)"
+    }
+  },
+  "modeToggle": {
+    "write": "எழுது",
+    "read": "படி",
+    "split": "பிரி",
+    "space": "இடம்"
+  },
+  "mobileNav": {
+    "title": "வழிசெலுத்தல்",
+    "close": "வழிசெலுத்தலை மூடு"
+  },
+  "mobileTabs": {
+    "write": "எழுது",
+    "read": "படி",
+    "split": "பிரி",
+    "brain": "Brain",
+    "cite": "மேற்கோள்",
+    "more": "மேலும்"
+  },
+  "mobileMore": {
+    "title": "மேலும்",
+    "close": "மேலும் மூடு",
+    "groupDoc": "இந்த ஆவணம்",
+    "groupSpace": "இந்த இடம்",
+    "groupApp": "ஆப்",
+    "settings": "யூனிவர்சல் அமைப்புகள்",
+    "spaceSettings": "இட அமைப்புகள்",
+    "about": "பற்றி",
+    "help": "உதவி மற்றும் குறுக்குவழிகள்",
+    "whatsNew": "புதியது என்ன",
+    "accessibility": "அணுகல்",
+    "profile": "சுயவிவரம்",
+    "contact": "தொடர்பு"
+  },
+  "quickSettings": {
+    "trigger": "LIpsum Writer",
+    "title": "விரைவு அமைப்புகள்",
+    "appearanceLabel": "தோற்றம்",
+    "writingLabel": "எழுத்து",
+    "settingsLabel": "அமைப்புகள்",
+    "themeLabel": "தீம்",
+    "focusLabel": "கவன முறை",
+    "floatingToolbarLabel": "மிதக்கும் கருவிப்பட்டை",
+    "readingWidthLabel": "வாசிப்பு அகலம்",
+    "readingWidthHint": "ஆவணத்துக்கான அளவு",
+    "readingWidth": {
+      "s": "S",
+      "m": "M",
+      "l": "L"
+    },
+    "moreLabel": "மேலும்",
+    "helpToursLabel": "உதவி சுற்று",
+    "helpItem": "உதவி மற்றும் குறுக்குவழிகள்",
+    "themes": {
+      "light": "ஒளி",
+      "dark": "இருள்",
+      "hcLight": "Hc ஒளி",
+      "hcDark": "Hc இருள்"
+    },
+    "whatsNew": "புதியது என்ன",
+    "feedback": "கருத்தை அனுப்பு…",
+    "profile": "சுயவிவரம்",
+    "accessibility": "அணுகல்",
+    "about": "பற்றி",
+    "helpLink": "உதவி மையம்",
+    "fullSettings": "யூனிவர்சல் அமைப்புகள்",
+    "off": "ஆஃப்",
+    "on": "ஆன்",
+    "tourCheckmark": "முடிந்தது"
+  },
+  "spaceMenu": {
+    "thisSpace": "இந்த இடம்",
+    "rename": "மறுபெயரிடு",
+    "settings": "அமைப்புகள்",
+    "backups": "காப்புகள் மற்றும் வரலாறு",
+    "members": "உறுப்பினர்கள் மற்றும் பகிர்வு",
+    "export": "ஏற்றுமதி…",
+    "exporting": "ஏற்றுமதி…",
+    "duplicate": "நகலெடு · காப்பகப்படுத்து",
+    "delete": "இடத்தை அழி…"
+  },
+  "inspector": {
+    "expand": "பரிசோதகரை விரிவாக்கு",
+    "collapse": "பரிசோதகரை சுருக்கு",
+    "tabs": {
+      "outline": "வரைபடம்",
+      "info": "தகவல்",
+      "history": "வரலாறு",
+      "actions": "செயல்கள்"
+    },
+    "outline": {
+      "title": "வரைபடம்",
+      "sectionSummary": "{{count}} பிரிவுகள்",
+      "empty": "இன்னும் தலைப்புகள் இல்லை. ஆவணத்தின் அமைப்பை உருவாக்க தலைப்புகள் சேர்க்கவும்."
+    },
+    "info": {
+      "title": "தகவல்",
+      "words": "சொற்கள்",
+      "characters": "எழுத்துகள்",
+      "updated": "புதுப்பிக்கப்பட்டது",
+      "section": "பிரிவு",
+      "status": "நிலை",
+      "wordLimit": "சொல் வரம்பு",
+      "charLimit": "எழுத்து வரம்பு",
+      "dueDate": "காலக்கெடு",
+      "noLimit": "வரம்பு இல்லை",
+      "noDueDate": "காலக்கெடு இல்லை"
+    },
+    "status": {
+      "draft": "வரைவு",
+      "in-progress": "முன்னேற்றம்",
+      "in-review": "மறுபார்வை",
+      "complete": "முடிந்தது",
+      "published": "வெளியிடப்பட்டது"
+    },
+    "lock": {
+      "title": "திருத்தத்திற்கு பூட்டப்பட்டது",
+      "body": "இந்த ஆவணத்தின் நிலை அதை பாதுகாக்க பூட்டுகிறது. மாற்றங்களைச் செய்ய திற.",
+      "unlock": "திருத்த திற"
+    },
+    "history": {
+      "title": "பதிப்புகள்",
+      "now": "இப்போது",
+      "full": "முழு பதிப்பு வரலாறு",
+      "empty": "இன்னும் பதிப்புகள் இல்லை. நீங்கள் எழுதும்போது பதிப்புகள் தானாக சேமிக்கப்படும்.",
+      "summary": "{{count}} பதிப்பு",
+      "summary_other": "{{count}} பதிப்புகள்",
+      "saveVersion": "பதிப்பை சேமி",
+      "pin": "பதிப்பை பின் செய்",
+      "unpin": "பின் நீக்கு",
+      "restore": "மீட்டெடு",
+      "kind": {
+        "auto": "தானியங்கி",
+        "manual": "கைமுறை",
+        "baseline": "அடிப்படை"
+      },
+      "ageNow": "இப்போதுதான்",
+      "ageMinutes": "{{count}}நிமி முன்",
+      "ageHours": "{{count}}மணி முன்",
+      "ageDays": "{{count}}நா முன்"
+    },
+    "actions": {
+      "label": "ஆவண செயல்கள்",
+      "rename": "மறுபெயரிடு",
+      "move": "பிரிவுக்கு நகர்த்து…",
+      "export": "இந்த ஆவணத்தை ஏற்றுமதி செய்…",
+      "print": "அச்சிடு…",
+      "wordCount": "சொல் எண்ணிக்கை புள்ளிவிவரங்கள்",
+      "trash": "குப்பைத்தொட்டிக்கு நகர்த்து"
+    },
+    "typography": {
+      "title": "எழுத்துருவியல் (திருத்தி)",
+      "fontLabel": "எழுத்துரு",
+      "sizeLabel": "எழுத்தின் அளவு",
+      "useDefault": "இயல்புநிலையைப் பயன்படுத்து",
+      "fontOptions": {
+        "serif": "செரிஃப்",
+        "sans": "சான்ஸ்-செரிஃப்",
+        "mono": "மோனோ"
+      },
+      "sizeOptions": {
+        "sm": "சிறியது",
+        "base": "இயல்புநிலை",
+        "lg": "பெரியது",
+        "xl": "மிகப் பெரியது"
+      }
+    }
+  },
+  "versionModal": {
+    "title": "பதிப்பு வரலாறு",
+    "description": "இந்த ஆவணத்தின் முந்தைய பதிப்புகளை ஒப்பிடவும் மீட்டெடுக்கவும்.",
+    "close": "மூடு",
+    "listLabel": "பதிப்புகள்",
+    "empty": "இன்னும் பதிப்புகள் இல்லை. எழுதி தொடரு, இங்கே தோன்றும்.",
+    "current": "தற்போதைய",
+    "compareWith": "தற்போதைய உடன் ஒப்பீடு",
+    "selectBase": "ஒப்பிட பதிப்பைத் தேர்வுசெய்",
+    "diffModeLabel": "வேறுபாட்டு காட்சி",
+    "inline": "வரிக்குள்",
+    "sideBySide": "அருகருகே",
+    "oldLabel": "தேர்வுசெய்த பதிப்பு",
+    "newLabel": "தற்போதைய",
+    "identical": "இந்த பதிப்புகளுக்கிடையில் மாற்றங்கள் இல்லை.",
+    "restore": "இந்த பதிப்பை மீட்டெடு",
+    "restoreTitle": "இந்த பதிப்பை மீட்டெடுக்கவா?",
+    "restoreConfirm": "உங்கள் தற்போதைய உரை முதலில் பதிப்பாக சேமிக்கப்படும், எனவே நீங்கள் செயல்தவிர்க்கலாம்.",
+    "cancel": "ரத்து",
+    "pin": "பின்",
+    "unpin": "பின் நீக்கு"
+  },
+  "saveVersion": {
+    "title": "பதிப்பை சேமி",
+    "description": "நீங்கள் திரும்பிச் செல்லக்கூடிய பெயரிடப்பட்ட ஸ்னாப்ஷாட்டை சேமி.",
+    "label": "பதிப்பு பெயர்",
+    "placeholder": "இந்த பதிப்புக்கு பெயரிடு (விருப்பமானது)",
+    "save": "பதிப்பை சேமி",
+    "cancel": "ரத்து"
+  },
+  "pwaUpdate": {
+    "title": "புதிய பதிப்பு உள்ளது",
+    "body": "சமீபத்திய பதிப்பைப் பெற மீண்டும் ஏற்றுங்கள். உங்கள் எழுத்துகள் இந்தச் சாதனத்திலேயே இருக்கும்; அவை பாதிக்கப்படாது.",
+    "action": "மீண்டும் ஏற்று"
+  },
+  "peerLink": {
+    "droppedTitle": "இணைசேர்த்த சாதனம் இப்போது இணைப்பில் இல்லை",
+    "droppedBody": "உங்கள் எழுத்துகள் இந்தச் சாதனத்தில் பாதுகாப்பாக உள்ளன. சாதனங்கள் நேரடியாக இணைவதால், மீண்டும் இணைக்க இரு திரைகளிலும் குறியீடு தேவை — விசைகள் இரண்டாம் முறை பரிமாறப்படுவதில்லை.",
+    "droppedAction": "சாதன ஒத்திசைவைத் திற"
+  },
+  "pageNav": {
+    "landmarkLabel": "முதன்மை வழிசெலுத்தல்"
+  }
+}

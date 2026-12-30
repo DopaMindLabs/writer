@@ -12,7 +12,7 @@ instead of maintaining a second accessibility policy.
 
 | Area | Target | Current evidence |
 |---|---|---|
-| Default-theme text contrast | SC 1.4.3 (AA): 4.5:1 normal text, 3:1 large text | Core text exceeds AAA; known status-token gaps remain. |
+| Default-theme text contrast | SC 1.4.3 (AA): 4.5:1 normal text, 3:1 large text | Core text exceeds AAA; status text meets AA on paper and on its tint. |
 | High-contrast-theme text contrast | SC 1.4.6 (AAA): 7:1 normal text, 4.5:1 large text | Target for `hc-light` and `hc-dark`. |
 | Non-text UI contrast | SC 1.4.11 (AA, required for AAA conformance): 3:1 where applicable | Covered by token tests in part; manual review still required. |
 | Keyboard operability | SC 2.1.1 and applicable AAA keyboard criteria | Skip link + native/Radix focus management. |
@@ -75,11 +75,6 @@ contrast presentation.
 
 ## Known gaps to close
 
-- **Status colour contrast in the default `light` theme:** `--danger`
-  (~3.2:1 on its tint) and `--success`-on-tint fall below the 4.5:1 small-text AA
-  bar and therefore miss the default-theme AA minimum for affected text. The existing
-  `contrast.test.ts` 3:1 default-theme floor is a regression guard, not the AA target. Tracked in
-  `docs/design-system.md` §11.3.
 - **Complete criterion audit:** axe and Storybook do not cover every WCAG success criterion.
   A manual criterion-by-criterion review of each claimed scope and level is still required.
 - The editor surface (Lexical) relies on the library's built-in semantics; deep

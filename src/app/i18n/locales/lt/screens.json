@@ -1,0 +1,1319 @@
+{
+  "editor": {
+    "crdtErrorTitle": "Nepavyko atidaryti šio dokumento",
+    "crdtErrorBody": "Ruošiant šį dokumentą redaguoti įvyko klaida. Išsaugotas darbas saugus.",
+    "crdtErrorRetry": "Bandyti dar kartą",
+    "bodyLabel": "Dokumento tekstas",
+    "emptyTitle": "Tuščia erdvė",
+    "emptyBody": "Pasirinkite dokumentą šoninėje juostoje ir pradėkite rašyti.",
+    "placeholder": "Pradėkite rašyti…"
+  },
+  "home": {
+    "subtitle": "Laisvos rašytojo visata",
+    "titleMain": "LIpsum",
+    "titleAccent": "Writer",
+    "emptyTagline": "Jūsų pirmoji erdvė yra tuščia. Pasirinkite šabloną, kad pradėtumėte, arba pradėkite nuo nieko.",
+    "tagline": "Tvarkinga erdvė ilgų kūrinių rašymui — grožinė literatūra, tyrimai, esė, dienoraščiai.",
+    "continueWriting": "Tęsti rašymą",
+    "startNewSpace": "Pradėti naują erdvę",
+    "deviceSync": "Įrenginių sinchronizavimas",
+    "releaseTitle": "Kita versija: {{date}}",
+    "releaseBody": "Prieš kitą versiją nustatykite vietinį sinchronizavimo aplanką arba atsarginę kopiją — tik šioje naršyklėje saugomi duomenys gali būti prarasti.",
+    "releaseCountdown_one": "Liko {{count}} diena",
+    "releaseCountdown_other": "Liko {{count}} dienų",
+    "releaseCountdown_few": "Liko {{count}} dienos",
+    "syncOffChip": "Sinchronizavimas/atsarginės kopijos neįjungtos · duomenys gali būti prarasti",
+    "syncOnChip": "Aplanko sinchronizavimas įjungtas",
+    "syncOnTitle": "Aplanko sinchronizavimas įjungtas",
+    "syncOnBody": "Jūsų darbas sinchronizuojamas su „{{folder}}” aplanku šiame įrenginyje.",
+    "warningTitle": "Išankstinė versija",
+    "warningBody": "Duomenys nesinchronizuojami. Viskas yra jūsų naršyklėje, o išvalius talpyklą darbas prarandamas. Sinchronizavimą su vietiniu aplanku galite įjungti čia: Visuotiniai Nustatymai → Vietinis sinchronizavimas.",
+    "versionLine": "Versija {{version}}"
+  },
+  "about": {
+    "back": "Atgal",
+    "title": "Apie",
+    "greeting": "Sveiki,",
+    "paragraph1": "Tai skirta rašytojui, kuris vis pradeda iš naujo. Tam, kuris atidaro naują dokumentą, parašo tris sakinius (arba nė vieno), ir tada praleidžia 40 minučių derindamas šriftą. Tam, kurio geriausioms idėjoms ateiname 2 val. nakties ir išsiblaškyti. Tam su keturiolika kortelių, šešiais sąsiuviniais ir juodraščiu, nejudėjusiu mėnesį.",
+    "paragraph2Before": "Aš žinau, nes tai esu aš ",
+    "paragraph2After": ". Turiu ADHD, autizmą, tikriausiai ir kitus -izmus, dar nediagnozuotus. Man reikia kažko, kas suprastų mano chaotišką, bet nuostabų protą. Vietos, kur viską išlieti prieš tai, kol dingsta (ar pradėti rašyti). Fragmentus, pusiau mintis, 3 val. nakties jungtis. Viską, vienoje vietoje.",
+    "paragraph3": "Todėl aš sukūriau šią erdvę mums. Tikiuosi, ji suteiks jums dopamino antplūdį kaip man teikia ją kurti.",
+    "paragraph4Before": "Dar vienas dalykas... Tikiu technologijomis gėriui ir nekenčiu reklamų. Todėl tai visada bus be reklamų ir NEMOKAMA nekomerciniam naudojimui. Galite jį sukopijuoti ir keisti kaip norite pagal ",
+    "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
+    "statusLabel": "Būklė",
+    "statusValueStrong": "{{version}}",
+    "statusValueRest": " — jūsų darbas saugomas „IndexedDB“ vietinėje naršyklėje. Susiejimas sinchronizuoja jį tiesiogiai tarp jūsų įrenginių, o šifruotas debesies sinchronizavimas yra beta versijos. Išvalius naršyklės duomenis prarandama viskas, kas nesinchronizuota kitur.",
+    "feedbackBefore": "Vis dar kuriu tai ir turiu daug idėjų ",
+    "feedbackAfter": ". Norėčiau išgirsti, kas veikia, kas ne, ir ko norėtumėte. Atsiliepimų laukiama.",
+    "sourceLabel": "Šaltinis"
+  },
+  "settings": {
+    "back": "Atgal",
+    "windowTitle": "lotem · nustatymai",
+    "breadcrumb": "Visuotiniai Nustatymai",
+    "shellSubtitle": "Visuotiniai Nustatymai",
+    "comingSoonBadge": "Greitai",
+    "helpAria": "Kas tai?",
+    "groups": {
+      "preferences": "Nuostatos",
+      "writing": "Rašymas",
+      "data": "Duomenys",
+      "profile": "Paskyra"
+    },
+    "tabs": {
+      "general": "Bendra",
+      "appearance": "Išvaizda",
+      "editor": "Redaktorius",
+      "docInspector": "Dok. tikrintuvas",
+      "accessibility": "Prieinamumas",
+      "typography": "Tipografija",
+      "shortcuts": "Klaviatūra",
+      "templates": "Šablonai",
+      "palettes": "Paryškinimų paletės",
+      "citations": "Citavimo stilius",
+      "annotation": "Anotacijos",
+      "backups": "Atsarginės kopijos",
+      "sync": "Aplanko sinchronizavimas",
+      "deviceSync": "Įrenginių sinchronizavimas",
+      "export": "Eksportas / importas",
+      "data": "Jūsų duomenys",
+      "profile": "Profilis",
+      "about": "Apie",
+      "language": "Kalba",
+      "cloudSync": "Debesies sinchronizavimas"
+    },
+    "language": {
+      "title": "Kalba",
+      "subtitle": "Pasirinkite sąsajos ir Pagalbos centro straipsnių kalbą. Trūkstami vertimai grįžta į anglų kalbą.",
+      "label": "Sąsajos kalba",
+      "hint": "Pakeitimai taikomi iš karto ir išsaugomi šioje naršyklėje.",
+      "machineTranslationNotice": "Vertimai, išskyrus anglų kalbą, sukuriami automatiškai. Atsiprašome už galimas klaidas — prašome siųsti atsiliepimus, kad galėtume jas ištaisyti.",
+      "feedbackLinkLabel": "siųsti atsiliepimą"
+    },
+    "editor": {
+      "title": "Redaktorius",
+      "subtitle": "Įrankių juosta ir rašymo funkcijos. Markdown spartieji klavišai (#, >, -, **) veikia nepriklausomai nuo šių nustatymų.",
+      "floatingToolbarLabel": "Slankioji įrankių juosta",
+      "floatingToolbarHint": "Rodoma pažymėjus arba paspaudus dešinįjį pelės klavišą rašymo režimu.",
+      "floatingToolbarOff": "Išjungta",
+      "floatingToolbarOn": "Įjungta",
+      "rightClickLabel": "Dešinio paspaudimo meniu",
+      "rightClickHint": "Pasirinkite tarp slankiosios įrankių juostos ir naršyklės kontekstinio meniu.",
+      "rightClickTooltip": "Naudoti naršyklės kontekstinį meniu dešiniu paspaudimu vietoj slankiosios įrankių juostos. Juosta vis tiek atsiras paryškinant.",
+      "inlineTogglesLabel": "Eilutiniai perjungikliai",
+      "inlineTogglesHint": "Paryškinimo ir kursyvo mygtukai slankiojoje įrankių juostoje.",
+      "inlineTogglesTooltip": "Paslėpti B ir I mygtukus iš slankiosios įrankių juostos. Markdown spartieji klavišai (**, _) veikia toliau.",
+      "listDepthLabel": "Sąrašo lizdinimo gylis",
+      "listDepthHint": "Kiek giliai gali lizdintuotis punktų ir sunumeruoti sąrašai.",
+      "listDepthTooltip": "Padidinti arba sumažinti sąrašo lizdinimo ribą. Šiuo metu fiksuota 2 lygiais.",
+      "templateDefaultsLabel": "Numatytosios nuostatos pagal šabloną",
+      "templateDefaultsHint": "Skirtingi formatavimo rinkiniai kiekvienam šablonui.",
+      "templateDefaultsTooltip": "Leisti kiekvienam šablonui (grožinė lit., dienoraštis, techninis…) pasirinkti savo formatavimo rinkinį."
+    },
+    "docInspector": {
+      "title": "Dok. tikrintuvas",
+      "subtitle": "Pasirinkite, kurie laukai rodomi dokumento tikrintuve. Kiekvieną galima išjungti visuotinai ir nepaisyti kiekvienai erdvei.",
+      "statusLabel": "Būklė",
+      "statusHint": "Rodyti dokumento būklę ir užrakinti užbaigtus dokumentus nuo redagavimo.",
+      "wordLimitLabel": "Žodžių limitas",
+      "wordLimitHint": "Rodyti žodžių skaičiaus limitą, kurį galima nustatyti kiekvienam dokumentui.",
+      "charLimitLabel": "Simbolių limitas",
+      "charLimitHint": "Rodyti simbolių skaičiaus limitą, kurį galima nustatyti kiekvienam dokumentui.",
+      "dueDateLabel": "Terminas",
+      "dueDateHint": "Rodyti terminą, kurį galima nustatyti kiekvienam dokumentui.",
+      "highlightLabel": "Paryškinti viršijantį limitą tekstą",
+      "highlightHint": "Pažymėti bet kokį tekstą, viršijantį limitą, redaktoriuje.",
+      "statusStagesLabel": "Būklės etapai",
+      "statusStagesHint": "Pasirinkite, kurie etapai rodomi būklės parinkiklyje.",
+      "on": "Įjungta",
+      "off": "Išjungta",
+      "inherit": "Numatytasis ({{state}})",
+      "inheritTooltip": "Paveldėta iš visuotinių nustatymų",
+      "stateOn": "Įjungta",
+      "stateOff": "Išjungta"
+    },
+    "accessibility": {
+      "title": "Prieinamumas",
+      "subtitle": "Pritaikykite sąsają patogumui ir pagalbinėms technologijoms. Kiekviena parinktis pradedama nuo esamos patirties — niekas nesikeičia, kol jūs nepasirenkate.",
+      "theme": {
+        "label": "Tema ir kontrastas",
+        "hint": "Didelio kontrasto temos atitinka WCAG AAA kontrasto standartą.",
+        "light": "Šviesi",
+        "dark": "Tamsi",
+        "hcLight": "Didelis kontrastas (šviesi)",
+        "hcDark": "Didelis kontrastas (tamsi)"
+      },
+      "motion": {
+        "label": "Animacija",
+        "hint": "Sumažinti arba išjungti sąsajos animacijas.",
+        "auto": "Pagal sistemą",
+        "reduced": "Sumažinta",
+        "full": "Pilna"
+      },
+      "textSize": {
+        "label": "Teksto dydis",
+        "hint": "Keisti skaitymo ir rašymo paviršiaus mastelį.",
+        "sm": "Mažas",
+        "base": "Numatytasis",
+        "lg": "Didelis",
+        "xl": "Labai didelis"
+      },
+      "lineSpacing": {
+        "label": "Eilučių tarpas",
+        "hint": "Pridėti daugiau erdvės tarp prozos eilučių.",
+        "normal": "Normalus",
+        "relaxed": "Erdvesnis",
+        "loose": "Laisvas"
+      },
+      "linkUnderline": {
+        "label": "Visada pabraukti nuorodas",
+        "hint": "Rodyti pabraukimus, kad nuorodos nesikliotų tik spalva."
+      },
+      "focus": {
+        "label": "Sustiprintas fokuso indikatorius",
+        "hint": "Naudoti storesnį, didesnio kontrasto kontūrą fokusui."
+      },
+      "reset": {
+        "label": "Grąžinti numatytuosius",
+        "hint": "Atkurti animaciją, teksto dydį, eilučių tarpą, nuorodas ir fokusą į numatytuosius. Jūsų tema nesikeičia.",
+        "action": "Grąžinti"
+      }
+    },
+    "general": {
+      "title": "Bendra",
+      "subtitle": "Kaip LIpsum Writer atrodo pagal nutylėjimą. Niekas čia nėra destruktyvu.",
+      "comingSoonBody": "Kompaktiška tankis, sumažinta animacija, klaviatūros užuominų matomumas ir koks rodinys atidaromas paleidimo metu.",
+      "compactDensityLabel": "Kompaktiška tankis",
+      "compactDensityHint": "Siauresni sąrašų eilutės, siauresni užpildai visur.",
+      "reduceMotionLabel": "Sumažinti animaciją",
+      "reduceMotionHint": "Praleisti animuotus perėjimus tarp rodinių.",
+      "keyboardHintsLabel": "Rodyti klaviatūros užuominas",
+      "keyboardHintsHint": "Rodyti {{modifier}}-klavišo sparčiuosius klavišus patarime ir mygtukų kampe.",
+      "startupLabel": "Atidaryti paleidžiant",
+      "startupHint": "Ką matote paleidę programą.",
+      "startupOptions": {
+        "lastView": "Paskutinis rodinys",
+        "home": "Pradžia",
+        "brainSpace": "Brain space"
+      }
+    },
+    "appearance": {
+      "title": "Išvaizda",
+      "subtitle": "Spalva, tipas, tankis. Nuotaika, kurią norite sukurti.",
+      "comingSoonBody": "Kuruotos temų paletės, akcento spalva ir tankis. Šiandieninis temos keitimas yra pasaulinio bėgelio greituosiuose nustatymuose.",
+      "themeLabel": "Tema",
+      "themeActive": "Įjungta",
+      "themeHint": "Trys kuruotos paletės. Jos visko derini — blokų spalvos, ploni spygliukai, net grūdai.",
+      "themes": {
+        "linen": "Drobė",
+        "linenSub": "Numatytoji",
+        "studio": "Studija",
+        "studioSub": "Neutrali",
+        "midnight": "Vidurnaktis",
+        "midnightSub": "Tamsi"
+      },
+      "accentLabel": "Akcentas",
+      "accentHint": "Naudojamas užvedimui, fokusui, aktyviam redagavimo žiedui.",
+      "densityLabel": "Tankis",
+      "densityOptions": {
+        "cozy": "Jaukus",
+        "default": "Numatytasis",
+        "compact": "Kompaktiškas"
+      }
+    },
+    "templates": {
+      "title": "Šablonai",
+      "subtitle": "Daugkartiniai karkasai naujoms erdvėms ir dokumentams.",
+      "comingSoonBody": "Kurkite savo šablonus su sekcijomis, numatytaisiais dokumentų pavadinimais ir prozos eskizais.",
+      "items": {
+        "fiction": "Grožinė literatūra",
+        "fictionSub": "Rankraštis · Pasaulis · Dirbtuvės",
+        "research": "Tyrimai",
+        "researchSub": "Šaltiniai · Užrašai · Juodraščiai",
+        "journal": "Dienoraštis",
+        "journalSub": "Dienos · Savaitės · Apmąstymai",
+        "essay": "Esė",
+        "essaySub": "Kontūras · Juodraščiai · Galutinis"
+      }
+    },
+    "palettes": {
+      "title": "Paryškinimų paletės",
+      "subtitle": "Penkių angų paletės kiekvienai erdvei — pavadinkite ir sureguliuokite kiekvieną spalvą.",
+      "comingSoonBody": "Redaguokite, išsaugokite ir keiskite pavadintas paryškinimų paletes (Įrodymai, Peržiūrėti, Nuoroda…) erdvėse.",
+      "items": {
+        "evidence": "Įrodymai",
+        "revise": "Peržiūrėti",
+        "reference": "Nuoroda",
+        "quote": "Citata",
+        "loose": "Nebaigta mintis"
+      },
+      "rename": "Pervadinti",
+      "tune": "Derinti"
+    },
+    "citations": {
+      "title": "Citavimo stilius",
+      "subtitle": "Numatytasis citavimo stilius visose erdvėse.",
+      "comingSoonBody": "Pasirinkite visuotinį stilių (Chicago, APA, MLA…) su perrašymais kiekvienai erdvei.",
+      "styleLabel": "Numatytasis stilius",
+      "styleHint": "Naudojamas įterpiant naują citatą. Perrašymai kiekvienai erdvei ateis vėliau.",
+      "options": {
+        "chicago": "Chicago",
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE"
+      }
+    },
+    "annotation": {
+      "title": "Anotacijos",
+      "subtitle": "Paraštės pastabos ir eilutinės anotacijos.",
+      "comingSoonBody": "Anotacijų rūšys, matomumo numatytosios ir eksporto elgsena.",
+      "showMarginLabel": "Rodyti paraštės pastabas",
+      "showMarginHint": "Anotacijos plaukia dešinėje paraštėje, kai yra vietos.",
+      "showInlineLabel": "Rodyti eilutinius paryškinimus",
+      "showInlineHint": "Anotacijos spalva persidengia su apatiniu tekstu.",
+      "exportLabel": "Įtraukti į eksportus",
+      "exportHint": "Anotacijos rašomos kartu su dokumento turiniu."
+    },
+    "export": {
+      "title": "Eksportas / importas",
+      "subtitle": "Perkelti duomenis į ir iš LIpsum Writer.",
+      "comingSoonBody": "Masinis eksportas į .zip, importas iš kito LIpsum paketo arba Markdown katalogo.",
+      "formatLabel": "Eksporto formatas",
+      "formatHint": "Dokumento ir erdvės eksportai naudoja tą patį numatytąjį.",
+      "formats": {
+        "markdown": "Markdown",
+        "html": "HTML",
+        "pdf": "PDF",
+        "docx": ".docx",
+        "latex": "LaTeX"
+      },
+      "importLabel": "Importuoti iš",
+      "importHint": "Atsinešti kitą LIpsum paketą arba Markdown failų katalogą.",
+      "importOptions": {
+        "bundle": "LIpsum paketas (.zip)",
+        "markdown": "Markdown aplankas",
+        "obsidian": "Obsidian vault"
+      },
+      "importSpaceLabel": "Importuoti erdvę",
+      "importSpaceHint": "Atsinešti erdvę į šią naršyklę iš Writer archyvo (.zip) — momentinės kopijos atsisiuntimas arba aplanko sinchronizavimo eksportas iš kito įrenginio.",
+      "importChooseFile": "Pasirinkti archyvą…",
+      "importing": "Importuojama…",
+      "importFailed": "Importas nepavyko: {{message}}",
+      "comingSoonLabel": "Daugiau formatų",
+      "comingSoonHint": "Masinis eksportas ir importas iš Markdown aplankų arba Obsidian vault.",
+      "comingSoonTooltip": "Planuojama — kol kas nepasiekiama.",
+      "storageLabel": "Saugyklos apsauga",
+      "storageHint": "Ar naršyklė sutiko apsaugoti šios programos duomenis nuo automatinio valymo. Prašoma automatiškai; įdiegus programą naršyklės sutinka daug dažniau.",
+      "storagePersistent": "Apsaugota",
+      "storageBestEffort": "Be garantijos",
+      "storageUnsupported": "Ši naršyklė nepalaiko"
+    },
+    "data": {
+      "title": "Jūsų duomenys",
+      "subtitle": "Kur gyvena jūsų darbas ir kiek vietos jis užima.",
+      "comingSoonBody": "IndexedDB naudojimas, saugyklos įvertinimas ir vieno paspaudimo visiškas ištrynimas.",
+      "storageLabel": "Naudojama saugykla",
+      "storageValue": "≈ 12.4 MB · 4 erdvės, 38 dok.",
+      "engineLabel": "Saugyklos variklis",
+      "engineValue": "IndexedDB (vietinė naršyklė)",
+      "wipeLabel": "Ištrinti viską",
+      "wipeHint": "Pašalina visas erdves, dokumentus ir momentines kopijas iš šios naršyklės. Tai negali būti atšaukta.",
+      "wipeButton": "Ištrinti vietinius duomenis…"
+    },
+    "about": {
+      "title": "Apie",
+      "subtitle": "Kūrimo informacija ir nuorodos.",
+      "versionLabel": "Versija",
+      "versionValue": "{{version}}",
+      "commitLabel": "Commit",
+      "builtLabel": "Sukurta",
+      "licenseLabel": "Licencija",
+      "licenseValue": "PolyForm Noncommercial 1.0.0",
+      "linksLabel": "Nuorodos",
+      "links": {
+        "source": "Šaltinis",
+        "changelog": "Pakeitimų žurnalas",
+        "feedback": "Siųsti atsiliepimą"
+      }
+    },
+    "typography": {
+      "title": "Tipografija",
+      "subtitle": "Numatytosios rengyklės teksto reikšmės visiems dokumentams. Atskiri dokumentai gali jas pakeisti dokumento inspektoriuje.",
+      "comingSoonBody": "Pasirinkite prozos šriftą, UI šriftą, numatytąjį skaitymo dydį, eilučių aukštį ir matą naujiems pasauliams.",
+      "proseFontLabel": "Prozos šriftas",
+      "uiFontLabel": "UI šriftas",
+      "proseSizeLabel": "Prozos dydis",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
+      "proseSizeHint": "Numatytasis naujiems pasauliams.",
+      "lineHeightLabel": "Eilučių aukštis",
+      "measureLabel": "Matas",
+      "measureHint": "Maksimalus eilutės plotis.",
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Rengyklės šriftas",
+      "editorFontHint": "Rengyklės teksto šriftas. Antraštės ir likusi sąsaja nesikeičia.",
+      "editorFontOptions": {
+        "serif": "Su užkarpomis",
+        "sans": "Be užkarpų",
+        "mono": "Lygiaplotis"
+      },
+      "editorSizeLabel": "Teksto dydis rengyklėje",
+      "editorSizeHint": "Rengyklės teksto dydis. Taikoma tik rengyklei.",
+      "editorSizeOptions": {
+        "sm": "Mažas",
+        "base": "Numatytasis",
+        "lg": "Didelis",
+        "xl": "Labai didelis"
+      },
+      "previewLabel": "Peržiūra",
+      "previewBody": "Įlinkdama fechtuotojo špaga sublykčiojusi pragręžė apvalų arbūzą. Žvejys šaukė, o čia ūžė vėjas.",
+      "perDocLabel": "Rengyklės tipografika",
+      "perDocHint": "Pakeisti visuotinę numatytąją reikšmę šiam dokumentui.",
+      "perDocFontLabel": "Šriftas",
+      "perDocSizeLabel": "Teksto dydis",
+      "perDocUseDefault": "Naudoti numatytąjį",
+      "perDocInheritedSuffix": "(numatytasis)",
+      "followA11yLabel": "Taikyti Prieinamumo teksto dydį",
+      "followA11yHint": "Kai įjungta, rengyklės tekstas keičiasi ir pagal teksto dydį skirtuke „Prieinamumas“. Išjunkite, kad rengyklės teksto dydis nuo jo nepriklausytų."
+    },
+    "shortcuts": {
+      "title": "Spartieji klavišai",
+      "subtitle": "Klaviatūros susieti klavišai naršymui, formatavimui ir režimams.",
+      "comingSoonBody": "Perkonfigūruojami spartieji klavišai rašymo/skaitymo/skaidyto, fokuso režimo ir formatavimo įrankių juostai.",
+      "navHeader": "Naršymas",
+      "formatHeader": "Formatavimas",
+      "modeHeader": "Režimai",
+      "items": {
+        "openSettings": "Atidaryti nustatymus",
+        "quickSettings": "Greiti nustatymai",
+        "findInDoc": "Rasti dokumente",
+        "toggleFocus": "Perjungti fokusą",
+        "toggleInspector": "Perjungti tikrintuvą",
+        "bold": "Paryškintas",
+        "italic": "Kursyvas",
+        "underline": "Pabrauktas",
+        "heading1": "Antraštė 1",
+        "heading2": "Antraštė 2",
+        "write": "Rašymo režimas",
+        "read": "Skaitymo režimas",
+        "split": "Skaidyto režimas"
+      }
+    },
+    "backups": {
+      "title": "Atsarginės kopijos",
+      "subtitle": "Eksportuoti, atkurti ir kurti momentines kopijas vietinių duomenų.",
+      "comingSoonBody": "Suplanuotos vietinės momentinės kopijos, rankinis eksportas į .zip ir atkūrimas iš ankstesnės atsarginės kopijos.",
+      "intervalLabel": "Automatinių momentinių kopijų intervalas",
+      "intervalOptions": {
+        "5min": "5 min",
+        "10min": "10 min",
+        "30min": "30 min",
+        "off": "Išjungta"
+      },
+      "keepLabel": "Laikyti",
+      "keepHint": "Senesnės momentinės kopijos automatiškai išmetamos.",
+      "keepOptions": {
+        "last50": "Paskutinės 50",
+        "days7": "7 dienos",
+        "days30": "30 dienų"
+      },
+      "latestLabel": "Naujausia",
+      "latestValue": "prieš 12 min · 1 190 žodžių"
+    },
+    "sync": {
+      "title": "Vietinis sinchronizavimas",
+      "subtitle": "Persiųskite erdves į pasirinktą aplanką. Nukreipkite į Google Drive, Dropbox arba iCloud aplanką, kad sinchronizuotumėte tarp įrenginių.",
+      "unsupportedTitle": "Nepasiekiama šioje naršyklėje",
+      "unsupportedBody": "Aplanko sinchronizavimui reikalinga File System Access API, prieinama Chrome, Edge ir kituose Chromium naršyklėse staliniams kompiuteriams. Pereikite prie palaikomos naršyklės, kad ją naudotumėte.",
+      "folderLabel": "Sinchronizuotas aplankas",
+      "folderHint": "Kiekvienas sinchronizavimas čia įrašo Markdown .zip kiekvienai erdvei, saugant paskutines 5 ir latest.zip. Sinchronizavimas atskiras nuo Atsarginių kopijų.",
+      "noFolder": "Aplankas neprijungtas",
+      "chooseFolder": "Pasirinkti aplanką…",
+      "changeFolder": "Keisti…",
+      "disconnect": "Atjungti",
+      "intervalLabel": "Automatinis sinchronizavimas",
+      "intervalHint": "Kaip dažnai erdvės sinchronizuojamos automatiškai, kol programa atidaryta ir aplankas prijungtas. Kiekviena erdvė gali nepaisyti šio numatytojo.",
+      "intervalOff": "Išjungta",
+      "intervalMinutes": "{{count}} min",
+      "intervalDefault": "Numatytasis ({{label}})",
+      "syncLabel": "Rankinis sinchronizavimas",
+      "pushOnlyHint": "Kol kas tik siuntimas — tai įrašo vietinius duomenis į aplanką. Pokyčių traukimas atgal ateis vėliau.",
+      "syncNow": "Sinchronizuoti dabar",
+      "syncNowAll": "Sinchronizuoti visas erdves",
+      "reconnectHint": "Sinchronizavimas pristabdytas — naršyklei vėl reikia aplanko leidimo šiai sesijai. Prisijunkite iš naujo, kad atnaujintumėte rankinį ir automatinį sinchronizavimą.",
+      "reconnectButton": "Prisijungti iš naujo",
+      "reconnecting": "Jungiamasi iš naujo…",
+      "syncing": "Sinchronizuojama…",
+      "syncFailed": "Sinchronizavimas nepavyko: {{message}}",
+      "lastSynced": "Paskutinis sinchronizavimas {{when}}",
+      "neverSynced": "Niekada nesinchronizuota",
+      "justNow": "ką tik",
+      "resultsTitle": "Paskutinis paleidimas",
+      "spaceOk": "Sinchronizuota",
+      "spaceFailed": "Nepavyko",
+      "historyTitle": "Nesenūs sinchronizavimai",
+      "historyEmpty": "Sinchronizavimų dar nėra.",
+      "columns": {
+        "when": "Kada",
+        "space": "Erdvė",
+        "kind": "Rūšis",
+        "size": "Dydis",
+        "status": "Būklė"
+      },
+      "kind": {
+        "auto": "Automatinis",
+        "manual": "Rankinis"
+      },
+      "status": {
+        "ok": "Gerai",
+        "error": "Klaida"
+      }
+    },
+    "space": {
+      "breadcrumb": "Erdvė · Nustatymai",
+      "shellSubtitle": "Erdvės Nustatymai",
+      "loading": "Įkeliama erdvė…",
+      "groups": {
+        "thisSpace": "Ši erdvė",
+        "sharingMembers": "Dalijimasis ir nariai",
+        "data": "Duomenys",
+        "dangerZone": "Pavojus"
+      },
+      "tabs": {
+        "general": "Bendra",
+        "docInspector": "Dok. tikrintuvas",
+        "template": "Šablonas",
+        "palette": "Paryškinimų paletė",
+        "sharing": "Dalijimasis",
+        "members": "Nariai",
+        "backups": "Atsarginės kopijos",
+        "sync": "Sinchronizavimas",
+        "export": "Eksportas",
+        "danger": "Pavojingoji zona"
+      },
+      "docInspector": {
+        "title": "Dok. tikrintuvas",
+        "subtitle": "Perrašyti visuotinius tikrintuvo nustatymus šiai erdvei."
+      },
+      "palette": {
+        "title": "Paryškinimų paletė",
+        "subtitle": "Penkios pavadintos, derinamos paryškinimų spalvos šiai erdvei.",
+        "comingSoonBody": "Pervadinti, perkrašyti ir pertvarkyti šios erdvės paryškinimų angas.",
+        "items": {
+          "evidence": "Įrodymai",
+          "revise": "Peržiūrėti",
+          "reference": "Nuoroda",
+          "quote": "Citata",
+          "loose": "Nebaigta mintis"
+        },
+        "rename": "Pervadinti",
+        "tune": "Derinti"
+      },
+      "export": {
+        "title": "Eksportas",
+        "subtitle": "Perkelti šios erdvės turinį į kitą įrankį.",
+        "comingSoonBody": "Eksportas į Markdown .zip (šiandien per Atsargines kopijas), LaTeX, HTML arba PDF — viskas vienoje vietoje.",
+        "formatLabel": "Formatas",
+        "formatHint": "Markdown pirmas; kiti seka.",
+        "formats": {
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF",
+          "latex": "LaTeX"
+        },
+        "lastLabel": "Paskutinis eksportas",
+        "lastValue": "Niekada"
+      },
+      "general": {
+        "title": "Bendra",
+        "subtitle": "Identifikuojantys šios erdvės duomenys. Pakeitimai taikomi iš karto ir sinchronizuojami tarp rodinių.",
+        "nameLabel": "Erdvės pavadinimas",
+        "nameHint": "Rodoma šoninės juostos antraštėje ir erdvės bėgelio žymeklio užraše.",
+        "tagLabel": "Žyma",
+        "tagHint": "Trumpas kodas (2–4 simboliai) rodomas ant erdvės bėgelio plytelės."
+      },
+      "sharing": {
+        "title": "Dalijimasis",
+        "subtitle": "Valdykite, kaip dalijamasi šia erdve.",
+        "comingSoonBody": "Erdvės matomumas ir bendros nuorodos. Ateis su debesies sinchronizavimu.",
+        "visibilityLabel": "Matomumas",
+        "visibilityOptions": {
+          "private": "Privatus",
+          "link": "Visiems su nuoroda",
+          "members": "Tik nariams"
+        },
+        "linkLabel": "Bendrinama nuoroda",
+        "linkHint": "Tik skaitymui pagal numatytuosius. Redagavimo teisės priklauso Nariams.",
+        "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
+        "copy": "Kopijuoti"
+      },
+      "template": {
+        "title": "Šablonas",
+        "subtitle": "Struktūrinis šablonas, su kuriuo buvo sukurta ši erdvė.",
+        "comingSoonBody": "Erdvės šablono keitimas po sukūrimo dar nepalaikomas. Ateis, kai galėsime saugiai perkelti sekcijas ir dokumentus.",
+        "currentLabel": "Dabartinis šablonas",
+        "currentValue": "Grožinė literatūra",
+        "currentSub": "Rankraštis · Pasaulis · Dirbtuvės",
+        "changeLabel": "Keisti šabloną",
+        "changeHint": "Pertvarko esamas sekcijas ir dokumentus pagal naują šabloną.",
+        "changeButton": "Keisti šabloną…"
+      },
+      "members": {
+        "title": "Nariai",
+        "subtitle": "Bendraautoriai ir recenzentai, turintys prieigą prie šios erdvės.",
+        "comingSoonBody": "Kviesti bendradarbius, valdyti vaidmenis ir peržiūrėti pokyčius. Ateis su debesies sinchronizavimu.",
+        "inviteLabel": "Pakviesti el. paštu",
+        "inviteHint": "Atsiųsime jiems nuorodą prisijungti prie šios erdvės.",
+        "invitePlaceholder": "vardas@pavyzdys.lt",
+        "inviteButton": "Siųsti pakvietimą",
+        "membersLabel": "Nariai",
+        "roles": {
+          "owner": "Savininkas",
+          "editor": "Redaktorius",
+          "viewer": "Žiūrovas"
+        },
+        "you": "Jūs"
+      },
+      "backups": {
+        "title": "Atsarginės kopijos",
+        "subtitle": "Sukurkite šios erdvės momentinę kopiją .zip faile, kurį galite atsisiųsti, pasilikti ir iš jo atkurti.",
+        "retentionHint": "Saugoma {{count}} naujausių momentinių kopijų — senesnės automatiškai pašalinamos.",
+        "snapshotNow": "Momentinė kopija dabar",
+        "snapshotting": "Kuriama momentinė kopija…",
+        "snapshotFailed": "Momentinė kopija nepavyko: {{message}}",
+        "historyTitle": "Istorija",
+        "empty": "Momentinių kopijų dar nėra — sukurkite vieną su „momentinė kopija dabar“.",
+        "columns": {
+          "when": "Kada",
+          "kind": "Rūšis",
+          "size": "Dydis",
+          "actions": ""
+        },
+        "kind": {
+          "manual": "Rankinis",
+          "auto": "Automatinis",
+          "snapshot": "Momentinė kopija"
+        },
+        "download": "Atsisiųsti",
+        "delete": "Ištrinti",
+        "deleteConfirm": "Ištrinti šią momentinę kopiją? Tai negali būti atšaukta.",
+        "deleted": "Momentinė kopija ištrinta.",
+        "justNow": "Ką tik",
+        "restore": "Atkurti",
+        "restoreDialogTitle": "Atkurti šią momentinę kopiją?",
+        "restoreDialogBody": "Dabartinis šios erdvės turinys bus pakeistas momentine kopija. Pirmiausia išsaugoma dabartinės būsenos momentinė kopija, kad galėtumėte atšaukti šį atkūrimą.",
+        "restoreConfirm": "Atkurti",
+        "restoreCancel": "Atšaukti",
+        "restoring": "Atkuriama…",
+        "restored": "Momentinė kopija atkurta.",
+        "restoreFailed": "Atkūrimas nepavyko: {{message}}",
+        "fileRestoreTitle": "Atkuriate iš atsisiųsto .zip?",
+        "fileRestoreBody": "Importuokite per Visuotinius nustatymus → Eksportas / importas — ji grįžta kaip nauja erdvė, palikdama šią nepaliestą."
+      },
+      "sync": {
+        "title": "Sinchronizavimas",
+        "subtitle": "Persiųskite šią erdvę į prijungtą aplanką, rankiniu būdu arba pagal grafiką. Sinchronizavimas atskiras nuo Atsarginių kopijų.",
+        "folderHint": "Prijunkite aplanką čia: Visuotiniai Nustatymai → Vietinis sinchronizavimas. Visoms erdvėms naudojamas tas pats aplankas.",
+        "intervalHint": "Kaip dažnai ši erdvė sinchronizuojama automatiškai. Pasirinkite Numatytąjį, kad laikytumėtės visuotinio automatinio sinchronizavimo nustatymo.",
+        "syncNow": "Sinchronizuoti šią erdvę"
+      },
+      "danger": {
+        "title": "Pavojingoji zona",
+        "subtitle": "Neatšaukiami veiksmai. Skaitykite atidžiai prieš tęsdami.",
+        "deleteCardTitle": "Ištrinti šią erdvę",
+        "deleteCardBody": "Visam laikui pašalina šią erdvę kartu su kiekvienu dokumentu, sekcija, Brain space pastaba, anotacija, citata ir ryšiu. Tai negali būti atšaukta.",
+        "deleteButton": "Ištrinti šią erdvę",
+        "dialogTitle": "Ištrinti „{{name}}”?",
+        "dialogBody": "Tai visam laikui pašalina erdvę ir visą jos turinį. Tai negali būti atšaukta.",
+        "typeToConfirm": "Įveskite {{name}} patvirtinimui",
+        "cancel": "Atšaukti",
+        "confirm": "Ištrinti erdvę"
+      }
+    },
+    "pairing": {
+      "title": "Susieti kitą įrenginį",
+      "subtitle": "Vienas įrenginys rodo kodą, kitas jį nuskaito. Pradėkite bet kuriame.",
+      "qrLabel": {
+        "offer": "Šio įrenginio susiejimo kodas",
+        "answer": "Šio įrenginio atsakymo kodas"
+      },
+      "payloadLabel": "Arba nukopijuokite šį tekstą į kitą įrenginį",
+      "tooLarge": "Susiejimo kodas per didelis, kad būtų parodytas. Atšaukite ir bandykite dar kartą.",
+      "symbolPosition": "{{index}} simbolis iš {{total}}",
+      "previousSymbol": "Ankstesnis",
+      "nextSymbol": "Toliau",
+      "creating": "Ruošiamas šio įrenginio kodas…",
+      "failed": "Šis įrenginys negalėjo paruošti susiejimo kodo. Uždarykite ir bandykite dar kartą.",
+      "expired": "Kodo galiojimas baigėsi. Uždarykite abiejuose įrenginiuose ir pradėkite iš naujo — naujas kodas užtrunka tik akimirką.",
+      "keyConfirmationFailed": "Susiejimas nutrauktas, nes įrenginiai negalėjo patvirtinti to paties šifravimo rakto. Kiekvienas įrenginys išsaugojo savo tekstus. Patikrinkite ryšį ir bandykite dar kartą. Prieš keisdami šifravimo nustatymus, sukurkite abiejų įrenginių atsargines kopijas.",
+      "keyMismatch": "Šis įrenginys negalėjo patikrinti kito: jis jau buvo susietas, bet pateikė kitą tapatybę. Nesusiekite jo iš naujo — pašalinkite jį iš įrenginių sąrašo, o jei to nesitikėjote, atkreipkite dėmesį, kokiame tinkle esate.",
+      "openLabel": "Susieti kitą įrenginį",
+      "openHint": "Parodykite kodą, kurį nuskaitys kitas įrenginys, kad jie sinchronizuotųsi tiesiogiai.",
+      "retention": {
+        "label": "Saugoti sinchronizavimo istoriją",
+        "hint": "Ilgiau nebuvę įrenginiai atkuriami iš dabartinio turinio, o ne pakartojant istoriją.",
+        "days": "{{count}} dienų",
+        "oneYear": "1 metus"
+      },
+      "scan": {
+        "title": "Nuskaityti kodą iš kito įrenginio",
+        "cameraLabel": "Nukreipkite kamerą į kodą",
+        "cameraStartLabel": "Naudoti kamerą",
+        "cameraStopLabel": "Sustabdyti kamerą",
+        "cameraScanningLabel": "Ieškoma kodo…",
+        "cameraDeniedLabel": "Prieiga prie kameros atmesta. Vis tiek galite įkelti nuotrauką arba įklijuoti kodą žemiau.",
+        "cameraUnavailableLabel": "Šiame įrenginyje nėra kameros. Vis tiek galite įkelti nuotrauką arba įklijuoti kodą žemiau.",
+        "fileLabel": "Įkelti kodo nuotrauką",
+        "pasteLabel": "Arba įklijuokite kodo tekstą",
+        "submitLabel": "Naudoti šį kodą",
+        "unreadableLabel": "Iš šio vaizdo nepavyko nuskaityti susiejimo kodo.",
+        "unrecognised": "Tai nepanašu į kito įrenginio susiejimo kodą.",
+        "wrongSession": "Šis kodas priklauso kitam susiejimo bandymui. Kad jį naudotumėte, pradėkite iš naujo.",
+        "progress_one": "Nuskaityta simbolių: {{received}} iš {{total}}. Liko nuskaityti simbolį {{missing}}.",
+        "progress_other": "Nuskaityta simbolių: {{received}} iš {{total}}. Liko nuskaityti simbolius {{missing}}.",
+        "progress_few": "Nuskaityta simbolių: {{received}} iš {{total}}. Liko nuskaityti simbolius {{missing}}.",
+        "complete": "Visi simboliai nuskaityti."
+      },
+      "authenticating": "Tikrinamas kito įrenginio kodas…",
+      "confirm": {
+        "title": "Patikrinkite, ar kodai sutampa",
+        "body": "Abu įrenginiai turi rodyti tuos pačius šešis skaitmenis. Tęskite tik jei taip ir yra.",
+        "codeLabel": "Patvirtinimo kodas",
+        "action": "Kodai sutampa",
+        "mismatch": "Jei skiriasi, uždarykite ir pradėkite iš naujo."
+      },
+      "complete": {
+        "title": "Įrenginiai susieti",
+        "body": "Šis ir kitas jūsų įrenginys dabar pasitiki vienas kitu."
+      },
+      "startStep": {
+        "body": "Vienas įrenginys rodo kodą, o kitas jį nuskaito. Pasirinkite, ką šis įrenginys darys pirmiausia.",
+        "showAction": "Rodyti kodą ir pradėti susiejimą",
+        "scanAction": "Nuskaityti kodą kitame įrenginyje"
+      },
+      "offerStep": {
+        "body": "Kitame įrenginyje atidarykite „Susieti kitą įrenginį“ ir nuskaitykite šį kodą.",
+        "scanAction": "Kodas nuskaitytas — nuskaityti atsakymą",
+        "showAction": "Dar kartą rodyti mano kodą",
+        "ownCode": "Tai šio įrenginio kodas. Nuskaitykite tą, kurį rodo kitas įrenginys."
+      },
+      "replyStep": {
+        "body": "Beveik baigta. Nuskaitykite šį atsakymą įrenginiu, kuriame pradėjote.",
+        "revealAction": "Parodyti kodą kitam įrenginiui",
+        "done": "Kodas nuskaitytas",
+        "showAction": "Dar kartą rodyti kodą"
+      }
+    },
+    "devices": {
+      "title": "Įrenginių sinchronizavimas",
+      "subtitle": "Turėkite tuos pačius tekstus visuose savo įrenginiuose. Įrenginiai jungiasi tiesiogiai vienas su kitu — niekas nekeliauja per serverį.",
+      "list": {
+        "empty": "Kitų įrenginių dar nėra. Susiekite vieną, kad abiejuose būtų tie patys tekstai.",
+        "thisDevice": "Šis įrenginys",
+        "removed": "Pašalintas",
+        "added": "Susietas {{date}}",
+        "lastConnected": "Paskutinis ryšys {{when}}",
+        "neverConnected": "Neprijungtas nuo susiejimo",
+        "remove": "Pašalinti",
+        "linkConnected": "Prijungtas",
+        "linkConnecting": "Jungiamasi",
+        "linkDropped": "Atjungtas",
+        "linkIdle": "Neprijungtas",
+        "reconnect": "Prisijungti iš naujo",
+        "reconnectLabel": "Vėl prijungti {{name}}",
+        "reconnectUnnamed": "Vėl prijungti šį susietą įrenginį",
+        "removalLimitation": "Pašalintas įrenginys iškart atjungiamas ir nebegali prisijungti, bet jame jau esančių tekstų ištrinti negalima. Laikykite, kad pamestas įrenginys vis dar turi viską, ką turėjo. Pašalinimas nėra galutinis: susiejus įrenginį iš naujo — ir abiem pusėms vėl patvirtinus skaitmenis — sinchronizavimas atkuriamas."
+      }
+    },
+    "profile": {
+      "title": "Profilis",
+      "subtitle": "Kaip jus mato kiti, kai dirbate kartu. Saugoma tik šiame įrenginyje.",
+      "nameLabel": "Rodomas vardas",
+      "nameHint": "Rodomas prie jūsų žymeklio, kai dirbate kartu. Neprivaloma.",
+      "namePlaceholder": "Anonimas",
+      "hueLabel": "Buvimo spalva",
+      "hueHint": "Spalva, rodanti kitiems jūsų žymeklį ir pažymėtą tekstą.",
+      "hues": {
+        "presence-1": "Terakota",
+        "presence-2": "Skalūno mėlyna",
+        "presence-3": "Samanos",
+        "presence-4": "Slyva",
+        "presence-5": "Ochra"
+      },
+      "privacyNotice": "Jūsų profilis niekada nepalieka šio įrenginio. Jis žymi jūsų tekstus ir žymeklį, kai dirbate keliuose skirtukuose."
+    },
+    "cloud": {
+      "title": "Debesies sinchronizavimas (beta)",
+      "subtitle": "Sinchronizuokite šią erdvę tarp savo įrenginių. Tekstai užšifruojami šiame įrenginyje prieš įkeliant — mes niekada negalime jų perskaityti.",
+      "signIn": "Prisijungti",
+      "signOut": "Atsijungti",
+      "signInHint": "Pirmiausia nustatykite slaptafrazę — sinchronizavimas neprasidės, kol jūsų tekstų negalima užšifruoti.",
+      "signInBlocked": "Šiame įrenginyje yra neužšifruotų tekstų. Pirmiausia nustatykite slaptafrazę, kad jie būtų užšifruoti prieš sinchronizuojant.",
+      "signInFailed": "Nepavyko prisijungti. Bandykite dar kartą.",
+      "ack": {
+        "title": "Prieš prisijungdami",
+        "description": "Debesies sinchronizavimas čia tik parodo, kaip veikia sinchronizavimas.",
+        "noServer": "Ši programa neturi savo serverio — ji veikia vietoje, jūsų įrenginyje, ir ten yra jūsų tekstai. Sinchronizavimas teikiamas išbandymui per „Dexie Cloud“.",
+        "evaluation": "Prisijungus automatiškai sukuriama bandomoji paskyra, jei jos dar neturite. Bandomosios paskyros galioja tik 3 dienas — po to paskyra ir sinchronizuoti duomenys gali būti prarasti.",
+        "confirmLabel": "Suprantu, kad tai laikina bandomoji paskyra ir sinchronizuoti duomenys po 3 dienų gali būti prarasti",
+        "backupLabel": "Įjungiau vietinį įrenginių sinchronizavimą ir (arba) atsargines kopijas (neprivaloma)",
+        "continue": "Tęsti",
+        "cancel": "Atšaukti"
+      },
+      "keyless": {
+        "checkingTitle": "Gaunama jūsų paskyra…",
+        "checkingBody": "Tikrinama, ar jūsų paskyra jau turi šifravimo raktą. Tai užtruks tik akimirką.",
+        "fetchFailedTitle": "Nepavyko gauti jūsų paskyros",
+        "fetchFailedBody": "Nepavyko susisiekti su sinchronizavimo tarnyba ir patikrinti paskyros. Jūsų tekstai šiame įrenginyje saugūs.",
+        "fetchRetry": "Bandyti dar kartą",
+        "offlineTitle": "Esate neprisijungę prie interneto",
+        "offlineBody": "Baigsime gauti jūsų paskyrą, kai tik vėl prisijungsite prie interneto.",
+        "lockedTitle": "Jūsų tekstai šiame įrenginyje užrakinti",
+        "lockedBody": "Ši paskyra jau turi šifravimo raktą. Įveskite kitame įrenginyje sukurtą slaptafrazę, kad atrakintumėte jį čia.",
+        "lockedAction": "Atrakinti dabar",
+        "noKeyTitle": "Ši paskyra dar neturi šifravimo rakto",
+        "noKeyBody": "Nustatykite slaptafrazę, kad tekstai būtų užšifruoti prieš sinchronizuojant. Ja atrakinsite ir kitus įrenginius.",
+        "noKeyAction": "Nustatyti šifravimą"
+      },
+      "forgetDevice": "Pamiršti šifravimą šiame įrenginyje",
+      "forgetDeviceHint": "Pašalina raktą iš šios naršyklės. Sinchronizuoti duomenys ir kiti įrenginiai nesikeičia.",
+      "setUp": "Nustatyti šifravimą",
+      "unlock": "Atrakinti šiame įrenginyje",
+      "email": {
+        "label": "El. paštas",
+        "placeholder": "jus@example.com",
+        "submit": "Tęsti",
+        "cancel": "Atšaukti"
+      },
+      "otp": {
+        "label": "Vienkartinis kodas",
+        "submit": "Patvirtinti",
+        "cancel": "Atšaukti"
+      },
+      "passphrase": {
+        "title": "Sukurkite slaptafrazę",
+        "description": "Slaptafrazė užšifruoja jūsų tekstus prieš įkeliant. Pasirinkite ką nors ilgo, ką atsiminsite — bent 12 simbolių.",
+        "label": "Slaptafrazė",
+        "confirmLabel": "Patvirtinti slaptafrazę",
+        "placeholder": "Bent 12 simbolių",
+        "tooShort": "Naudokite bent 12 simbolių.",
+        "mismatch": "Slaptafrazės nesutampa.",
+        "strength": "Stiprumas",
+        "hintWeak": "Silpna",
+        "hintFair": "Vidutinė",
+        "hintStrong": "Stipri",
+        "submit": "Sukurti",
+        "cancel": "Atšaukti"
+      },
+      "unlockDialog": {
+        "title": "Atrakinti šį įrenginį",
+        "description": "Įveskite slaptafrazę, kad iššifruotumėte tekstus šiame įrenginyje.",
+        "label": "Slaptafrazė",
+        "submit": "Atrakinti",
+        "cancel": "Atšaukti",
+        "wrong": "Slaptafrazė netinka. Bandykite dar kartą arba naudokite atkūrimo kodą.",
+        "useRecovery": "Naudoti atkūrimo kodą",
+        "recoveryLabel": "Atkūrimo kodas",
+        "recoverySubmit": "Atkurti",
+        "recoveryWrong": "Atkūrimo kodas netinka šiai paskyrai.",
+        "noEscrow": "Šiame įrenginyje dar nėra rakto, kurį būtų galima atrakinti. Pirmiausia prisijunkite — užšifruotas raktas atkeliauja su paskyros duomenimis.",
+        "failed": "Atrakinant įvyko klaida. Bandykite dar kartą."
+      },
+      "recovery": {
+        "title": "Išsaugokite atkūrimo kodą",
+        "description": "Tai vienintelis kelias atgal į užšifruotus tekstus, jei visi įrenginiai pamirš slaptafrazę. Laikykite jį saugioje vietoje — daugiau jo parodyti negalėsime.",
+        "passphraseNote": "Įsiminti slaptafrazę šiame įrenginyje patogu, ir tai saugo mūsų serveriuose laikomą kopiją — bet nepadės, jei įrenginys bus pamestas ar pavogtas.",
+        "codeNote": "Atkūrimo kodas yra vienintelis kelias atgal, jei visi įrenginiai pamirš slaptafrazę. Praradus ir slaptafrazę, ir šį kodą, tekstų atkurti nepavyks.",
+        "confirmStored": "Atkūrimo kodą laikau saugioje vietoje",
+        "done": "Atlikta"
+      },
+      "status": {
+        "label": "Sinchronizavimas",
+        "initial": "Paleidžiama",
+        "notInSync": "Laukiama sinchronizavimo",
+        "pushing": "Įkeliami pakeitimai",
+        "pulling": "Atsisiunčiami pakeitimai",
+        "inSync": "Atnaujinta",
+        "offline": "Neprisijungta",
+        "error": "Sinchronizavimo problema"
+      },
+      "reconcile": {
+        "failedTitle": "Nepavyko baigti sinchronizavimo",
+        "failedBody": "Kai kurie pakeitimai iš kitų įrenginių dar nepritaikyti. Jūsų tekstai saugūs — niekas neprarasta.",
+        "retry": "Bandyti dar kartą"
+      },
+      "disclosure": {
+        "title": "Ką serveris mato ir ko ne",
+        "hiddenTitle": "Ko jis niekada nemato",
+        "visibleTitle": "Ką jis mato",
+        "encrypted": "Jūsų tekstus. Dokumentų ir pastabų turinys, pavadinimai, anotacijos ir citatų duomenys užšifruojami šiame įrenginyje prieš įkeliant, todėl serveris saugo tik užšifruotą tekstą.",
+        "ids": "Įrašų identifikatorius ir jų tarpusavio ryšius",
+        "timestamps": "Kada įrašai sukurti ir pakeisti",
+        "kinds": "Pastabų rūšis, citatų raktus ir metus",
+        "email": "El. pašto adresą, kuriuo prisijungiate",
+        "network": "Sinchronizavimo laiką ir jūsų IP adresą"
+      },
+      "conflict": {
+        "bannerTitle": "Šios pastabos buvo užrakintos kitame įrenginyje",
+        "bannerBody": "Įveskite ten sukurtą slaptafrazę, kad jas atrakintumėte.",
+        "bannerAction": "Atrakinti dabar",
+        "unlockTitle": "Atrakinkite savo pastabas",
+        "unlockDescription": "Įveskite kitame įrenginyje sukurtą slaptafrazę. Nuo šiol naudosite ją.",
+        "unlockLabel": "Slaptafrazė",
+        "unlockSubmit": "Atrakinti",
+        "unlockWrong": "Slaptafrazė netinka. Bandykite dar kartą.",
+        "noPassphrase": "Neturiu šios slaptafrazės",
+        "eraseTitle": "Ištrinti paskyros kopiją?",
+        "eraseBody": "Kai šis įrenginys sinchronizuosis, „Writer“ ištrins paskyros užšifruotas pastabas ir priedus. Tekstai, kuriuos galite atidaryti šiame įrenginyje, išliks.",
+        "eraseWarningTitle": "To negalima atšaukti",
+        "eraseWarningBody": "Ištrintos kopijos iš paskyros atkurti negalėsite. Kituose įrenginiuose dar gali būti vietinių ir atsarginių kopijų.",
+        "eraseFailed": "„Writer“ negalėjo ištrinti paskyros kopijos. Patikrinkite, ar prisijungėte prie tinkamos paskyros, ir bandykite dar kartą arba grįžkite ir atrakinkite pastabas.",
+        "eraseWord": "IŠTRINTI",
+        "eraseConfirmLabel": "Įveskite {{word}}, kad patvirtintumėte",
+        "eraseConfirm": "Ištrinti paskyros kopiją",
+        "eraseBack": "Atgal"
+      },
+      "deviceLimit": {
+        "title": "Ši paskyra jau turi keturis įrenginius",
+        "body": "Debesies sinchronizavimas yra beta versijos ir kol kas palaiko keturis įrenginius. Atlaisvinkite nebenaudojamo įrenginio vietą arba atsijunkite viename iš jų ir bandykite čia dar kartą.",
+        "betaNotice": "Debesies sinchronizavimas yra beta versijos: kol kas keturi įrenginiai paskyrai, vėliau bus daugiau. Svarbių tekstų vietines atsargines kopijas laikykite bent viename įrenginyje."
+      },
+      "devices": {
+        "title": "Jūsų įrenginiai",
+        "count": "Naudojama įrenginių: {{used}} iš {{limit}}",
+        "thisDevice": "Šis įrenginys",
+        "deviceLabel": "{{number}} įrenginys",
+        "thisDeviceBadge": "Šis įrenginys",
+        "inactiveBadge": "Neaktyvus",
+        "joined": "Prisijungė {{date}}",
+        "lastSeen": "Paskutinį kartą matytas {{when}}",
+        "empty": "Įrenginių dar nėra. Šis atsiras sąraše, kai jūsų tekstai bus užšifruoti.",
+        "signOut": "Atsijungti",
+        "signOutAria": "Atsijungti šiame įrenginyje",
+        "revoke": "Atlaisvinti vietą",
+        "revokeAria": "Atlaisvinti įrenginio {{name}} vietą",
+        "revokeTitle": "Atlaisvinti šio įrenginio vietą?",
+        "revokeBody": "Vieta atsilaisvina iškart, todėl ją gali užimti kitas įrenginys. Įrenginio paprašoma atsijungti, bet iki tol jis toliau sinchronizuojasi.",
+        "revokeConfirm": "Atlaisvinti vietą",
+        "revokeCancel": "Atšaukti"
+      },
+      "revoked": {
+        "title": "Šio įrenginio vieta jūsų paskyroje atlaisvinta",
+        "body": "Jis nebeužima vietos. Atsijunkite, kad užbaigtumėte — jūsų tekstai lieka šiame įrenginyje."
+      },
+      "backupNudge": {
+        "title": "Šios pastabos yra tik šiame įrenginyje",
+        "body": "Prisijunkite, kad sukurtumėte jų kopiją. Iki tol išvalius naršyklę jos bus prarastos."
+      },
+      "tabTitle": "Debesies sinchronizavimas",
+      "tabSubtitle": "Prisijunkite, kad sinchronizuotumėte tekstus tarp įrenginių per debesį, užšifruotus taip, kad serveris negalėtų jų perskaityti."
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Pasiklydęs paraštėse",
+    "body": "Tokio puslapio (dar) nėra.",
+    "goHome": "Eiti namo"
+  },
+  "templates": {
+    "crumb": "01 — Kambario Rūšis",
+    "headingMain": "Kokią erdvę",
+    "headingAccent": "pradedate?",
+    "chooseLegend": "Pasirinkite šabloną",
+    "stage": {
+      "pre-alpha": "Eksperimentinis",
+      "alpha": "Ankstyvasis",
+      "beta": "Beta"
+    },
+    "nameLabel": "Pavadinimas",
+    "tagLabel": "Žyma",
+    "syncLabel": "Debesies sinchronizavimas —",
+    "syncValue": "Išjungta, vietinis",
+    "syncTooltip": "Debesies sinchronizavimas nepasiekiamas — ši programa kol kas veikia tik vietiškai.",
+    "creating": "Kuriama…",
+    "submitLabel": "Įeiti į {{name}}",
+    "newSpace": "Nauja erdvė",
+    "back": "Atgal",
+    "lock": {
+      "mismatchTitle": "Pasikeitė jūsų paskyros šifravimo raktas",
+      "mismatchBody": "Šis įrenginys turi kitą raktą, todėl erdvių kūrimas pristabdytas. Išspręskite raktų konfliktą paskyros nustatymuose.",
+      "keylessTitle": "Jūsų tekstai šiame įrenginyje užrakinti",
+      "keylessBody": "Prisijungėte be šifravimo rakto, todėl erdvių kūrimas pristabdytas. Atrakinkite arba nustatykite šifravimą paskyros nustatymuose.",
+      "lockedTitle": "Jūsų tekstai užrakinti",
+      "lockedBody": "Nepavyko sukurti erdvės, nes šifravimas šiame įrenginyje užrakintas. Išspręskite tai paskyros nustatymuose ir bandykite dar kartą.",
+      "failedTitle": "Įvyko klaida",
+      "failedBody": "Nepavyko sukurti erdvės. Bandykite dar kartą.",
+      "action": "Atidaryti debesies sinchronizavimo nustatymus"
+    }
+  },
+  "dump": {
+    "headerCount": "Brain space · {{count}} nerūšiuota"
+  },
+  "notebook": {
+    "choosePhotos": "Pasirinkti nuotraukas",
+    "takePhoto": "Fotografuoti",
+    "emptyTitle": "Puslapių dar nėra",
+    "emptyBody": "Pridėkite nuotrauką arba pasirinkite kelis vaizdus, kad pradėtumėte šią užrašų knygelę.",
+    "processing": "Ruošiami užrašų knygelės puslapiai…",
+    "importError": "Nepavyko pridėti pasirinktos nuotraukos",
+    "remainingPhotos_zero": "Ši užrašų knygelė pilna. Ištrinkite puslapį arba pasirinkite kitą knygelę.",
+    "remainingPhotos_one": "Į šią užrašų knygelę galite pridėti dar {{count}} nuotrauką. Pasirinkite mažiau nuotraukų ir bandykite dar kartą.",
+    "remainingPhotos_other": "Į šią užrašų knygelę galite pridėti dar iki {{count}} nuotraukų. Pasirinkite mažiau nuotraukų ir bandykite dar kartą.",
+    "remainingPhotos_few": "Į šią užrašų knygelę galite pridėti dar iki {{count}} nuotraukų. Pasirinkite mažiau nuotraukų ir bandykite dar kartą.",
+    "pageUnavailable": "Šio užrašų knygelės puslapio vaizdas nepasiekiamas.",
+    "loading": "Įkeliama užrašų knygelė…",
+    "pageRail": "Užrašų knygelės puslapiai",
+    "pageLabel": "{{page}} puslapis",
+    "pagePosition": "{{current}} puslapis iš {{total}}",
+    "previousPage": "Ankstesnis puslapis",
+    "nextPage": "Kitas puslapis",
+    "pageActions": "Puslapio veiksmai",
+    "rotateClockwise": "Pasukti pagal laikrodžio rodyklę",
+    "moveEarlier": "Perkelti anksčiau",
+    "moveLater": "Perkelti vėliau",
+    "deletePage": "Ištrinti puslapį",
+    "deletePageTitle": "Ištrinti puslapį?",
+    "deletePageDescription": "Puslapis ir jo išsaugoti vaizdai bus visam laikui ištrinti.",
+    "cancel": "Atšaukti",
+    "originalView": "Originalas",
+    "vectorView": "Vektorius",
+    "vectorPage": "{{page}} puslapio vektorius",
+    "vectorInvalid": "Nepavyko patikrinti išsaugoto vektorinio puslapio. Originalus vaizdas vis dar pasiekiamas.",
+    "pageActionError": "Nepavyko atnaujinti šio užrašų knygelės puslapio"
+  },
+  "brainSpace": {
+    "canvas": {
+      "pdfFailed": "Nepavyko pridėti šio PDF į „BrainSpace“. Patikrinkite, ar failas yra šios erdvės bibliotekoje, ir bandykite dar kartą.",
+      "emptyTitle": "Pradėkite versti",
+      "emptyHint": "Pasirinkite kortelės tipą žemiau",
+      "pendingHint": "Shift-spustelėkite kitą pastabą, kad sujungtumėte · esc atšaukimui"
+    },
+    "note": {
+      "deleteNote": "Ištrinti pastabą",
+      "addPicture": "Pridėti paveikslėlį",
+      "addPictureCta": "Pridėti paveikslėlį",
+      "openLinkedDoc": "Atidaryti susietą dokumentą",
+      "openLinkedPdf": "Atidaryti susietą PDF",
+      "pdfUnavailable": "PDF nepasiekiamas",
+      "fetchedContent": "Gautas turinys",
+      "openDetailsLabel": "Atidaryti detales",
+      "openDetailsTitle": "Atidaryti detalių skydą",
+      "titlePlaceholder": "Pavadinimas",
+      "addTitleCta": "Pavadinimas",
+      "bodyEmpty": "(Spustelėkite, kad rašytumėte)",
+      "viewImage": "Peržiūrėti {{name}}",
+      "removeImage": "Pašalinti {{name}}",
+      "resize": "Keisti pastabos dydį",
+      "days": {
+        "sun": "Sek",
+        "mon": "Pir",
+        "tue": "Ant",
+        "wed": "Tre",
+        "thu": "Ket",
+        "fri": "Pen",
+        "sat": "Šeš"
+      }
+    },
+    "drawer": {
+      "title": "Pastabos detalės",
+      "description": "Redaguokite pasirinktą pastabą ir valdykite jos ryšius.",
+      "untitledPlaceholder": "Be pavadinimo",
+      "titleAriaLabel": "Pastabos pavadinimas",
+      "closeAriaLabel": "Uždaryti skyrių",
+      "bodyLabel": "Turinys",
+      "bodyPlaceholder": "Rašykite ką nors…",
+      "picturesLabel": "Paveikslėliai",
+      "addPicture": "Pridėti paveikslėlį",
+      "pictureLimitHint": "Pasiektas {{count}} limitas — pašalinkite vieną, kad pridėtumėte kitą.",
+      "linkedDocLabel": "Susietas dokumentas",
+      "noLinkedDoc": "— Nėra susieto dok. —",
+      "untitledDoc": "Be pavadinimo",
+      "openDoc": "Atidaryti",
+      "incomingConnection": "Įeinantis ryšys",
+      "outgoingConnection": "Išeinantis ryšys",
+      "connectionsHeading": "Ryšiai ({{count}})",
+      "connectionsEmpty": "Shift-spustelėkite kitą pastabą drobėje, kad sujungtumėte.",
+      "untitledNote": "(be pavadinimo)",
+      "removeConnection": "Pašalinti ryšį",
+      "deleteNote": "Ištrinti pastabą"
+    },
+    "kinds": {
+      "note": "Mintis",
+      "char": "Asmuo",
+      "place": "Vieta",
+      "lore": "Pasaulio žinios",
+      "question": "Klausimas",
+      "source": "Šaltinis",
+      "claim": "Teiginys",
+      "figure": "Iliustracija",
+      "todo": "Užduotis",
+      "loose-end": "Neužbaigta gija",
+      "blank": "Tuščia",
+      "image": "Vaizdas",
+      "pdf": "PDF"
+    }
+  },
+  "split": {
+    "title": "Padalytas rodinys",
+    "mobileWarning": "Padalytam rodiniui reikia didesnio ekrano.",
+    "mobileNote": "Atidarykite šį dokumentą rašymo režimu.",
+    "openInWrite": "Atidaryti rašyme →",
+    "leftPrefix": "Kairė —",
+    "rightPrefix": "Dešinė —",
+    "rightPaneAria": "Dešiniosios srities dokumentas",
+    "noOtherDocs": "(nėra kitų dok.)",
+    "brainSpaceOption": "Brain space",
+    "libraryOption": "Biblioteka",
+    "citationsOption": "Citatos",
+    "pickDoc": "Pasirinkite dokumentą iš išskleidžiamojo sąrašo aukščiau.",
+    "dividerAria": "Keisti padalytų sričių dydį"
+  },
+  "citationsDrawer": {
+    "title": "Citatos",
+    "description": "Ieškoti, importuoti ir eksportuoti citatas šiai erdvei.",
+    "close": "Uždaryti citatas",
+    "expand": "Atidaryti citatas pilnu rodiniu"
+  },
+  "citations": {
+    "types": {
+      "book": "Knyga",
+      "article": "Straipsnis",
+      "chapter": "Skyrius",
+      "misc": "Kita"
+    },
+    "title": "Citatos",
+    "breadcrumb": "Šaltiniai / ",
+    "entries": "{{count}} įrašai",
+    "searchPlaceholder": "Autoriai, žymos, metai…",
+    "upload": "Įkelti .bib / .ris",
+    "add": "Pridėti",
+    "cancel": "Atšaukti",
+    "columns": {
+      "tag": "Žyma",
+      "authors": "Autoriai",
+      "title": "Pavadinimas",
+      "year": "Metai",
+      "type": "Tipas",
+      "used": "Naudota"
+    },
+    "style": "Stilius — Chicago (Autorius-data)",
+    "exportBib": "Eksportuoti Kaip .bib",
+    "summary": "{{filtered}} rodoma · {{shown}} šiame puslapyje",
+    "prevPage": "Ankstesnis puslapis",
+    "nextPage": "Kitas puslapis",
+    "empty": "Citatų dar nėra",
+    "noMatch": "Jokios eilutės neatitinka jūsų paieškos.",
+    "importHint": "Importuokite .bib arba pridėkite rankiniu būdu.",
+    "pasteHeader": "Įklijuokite BibTeX arba pavadinimą",
+    "addCitation": "Pridėti citatą",
+    "manualCancel": "Atšaukti",
+    "adding": "Pridedama…",
+    "parsing": "Analizuojamas {{name}}…",
+    "imported": "Importuota {{added}} citata(-os){{addedPlural}}{{skippedSuffix}}.",
+    "skippedSuffix": ", praleista {{skipped}} dublikatų{{skippedPlural}}",
+    "skippedSuffixShort": ", praleista {{skipped}}",
+    "failed": "Nepavyko analizuoti: {{message}}",
+    "failedManual": "Nepavyko: {{message}}",
+    "addedOne": "Pridėta 1 citata.",
+    "unknownAuthor": "(nežinomas)",
+    "unknownError": "nežinoma klaida",
+    "edit": {
+      "save": "Išsaugoti",
+      "saving": "Saugoma…",
+      "cancel": "Atšaukti",
+      "delete": "Ištrinti",
+      "edit": "Redaguoti",
+      "tagLabel": "Žyma",
+      "authorsLabel": "Autoriai",
+      "titleLabel": "Pavadinimas",
+      "yearLabel": "Metai",
+      "typeLabel": "Tipas",
+      "duplicateKey": "Žyma „{{key}}” jau naudojama šioje erdvėje.",
+      "updated": "Atnaujinta 1 citata.",
+      "deleteOne": "Ištrinta 1 citata.",
+      "confirmDeleteUsed": "Ši citata naudojama {{count}}× jūsų dokumentuose. Ištrinti vis tiek?",
+      "confirmDeleteSingle": "Ištrinti citatą „{{key}}”? Tai negali būti atšaukta.",
+      "untitled": "(be pavadinimo)"
+    },
+    "bulk": {
+      "selectedSummary": "{{count}} pasirinkta",
+      "deleteSelected": "Ištrinti",
+      "setTypePrompt": "Nustatyti tipą",
+      "setTypeAria": "Nustatyti tipą pasirinktoms citatoms",
+      "chooseOption": "Pasirinkti…",
+      "ariaLabel": "Masiniai veiksmai",
+      "clearSelection": "Išvalyti",
+      "deleted": "Ištrinta {{count}} citatų.",
+      "typeApplied": "Nustatytas tipas {{type}} {{count}} citatoms.",
+      "confirmDelete": "Ištrinti {{count}} citata(-as)? Tai negali būti atšaukta."
+    },
+    "row": {
+      "selectAllAria": "Pasirinkti visas citatas šiame puslapyje",
+      "viewCitationAria": "Peržiūrėti citatą {{key}}",
+      "selectCitationAria": "Pasirinkti citatą {{key}}",
+      "collapseCitationAria": "Sutraukti citatą {{key}}",
+      "usedCount": "{{count}}× naudota",
+      "unused": "Nenaudota",
+      "copyTag": "Kopijuoti žymą",
+      "copyTagAria": "Kopijuoti žymą {{value}}",
+      "copiedTitle": "Nukopijuota",
+      "copiedTagAria": "Nukopijuota žyma {{value}}"
+    },
+    "manualAdd": {
+      "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Biblioteka",
+    "heading": "Biblioteka",
+    "emptyCaption": "Įkelkite PDF, kad galėtumėte jį skaityti ir žymėti šalia savo teksto.",
+    "upload": {
+      "action": "Pridėti PDF",
+      "busy": "Pridedamas PDF…",
+      "reason": {
+        "failed": "Nepavyko įkelti {{name}}.",
+        "mime": "{{name}} nėra PDF.",
+        "size": "{{name}} viršija 50 MB ribą.",
+        "not-pdf": "{{name}} nėra tinkamas PDF.",
+        "corrupt": "Nepavyko perskaityti {{name}} — failas gali būti sugadintas."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} puslapis",
+      "pages_other": "{{count}} puslapių",
+      "pages_few": "{{count}} puslapiai",
+      "openAria": "Atidaryti {{name}}",
+      "deleteAria": "Ištrinti {{name}}",
+      "deleteTitle": "Ištrinti šį PDF?",
+      "deleteDescription": "Jo paryškinimai bus ištrinti. Pastabos išlaikys tekstą, bet praras šaltinį.",
+      "deleteConfirm": "Ištrinti",
+      "deleteCancel": "Atšaukti"
+    },
+    "row": {
+      "highlights_one": "{{count}} paryškinimas",
+      "highlights_other": "{{count}} paryškinimų",
+      "highlights_few": "{{count}} paryškinimai",
+      "noHighlights": "—",
+      "menuAria": "{{name}} veiksmai",
+      "menuOpen": "Atidaryti",
+      "menuDelete": "Ištrinti…"
+    },
+    "list": {
+      "counts": "PDF: {{pdfs}} · Anotacijos: {{annotations}}",
+      "searchPlaceholder": "Ieškoti pavadinimo, autoriaus, žymos…",
+      "searchLabel": "Ieškoti bibliotekoje",
+      "filtersLabel": "Filtruoti biblioteką",
+      "filterAll": "Visi",
+      "filterUnread": "Neskaityti",
+      "filterAnnotated": "Su anotacijomis",
+      "filterCited": "Cituoti",
+      "citedUnavailable": "Reikia citatų sąsajų — dar nepasiekiama.",
+      "sortValue": "Rikiuoti: {{value}}",
+      "sortRecent": "Naujausi",
+      "sortName": "Pavadinimas",
+      "sortPages": "Puslapiai",
+      "groupToday": "Pridėta šiandien",
+      "groupThisWeek": "Anksčiau šią savaitę",
+      "empty": "Atitinkančių PDF nėra.",
+      "footerShowing": "Rodoma {{shown}} iš {{total}} · Numeskite failus bet kur šiame puslapyje",
+      "footerBrainSpace": "Pridėti į <strong>brain space</strong> neprivaloma — iš skaityklės arba nuvilkite eilutę ant drobės",
+      "dropHint": "Numeskite PDF, kad juos pridėtumėte"
+    },
+    "viewer": {
+      "prevPage": "Ankstesnis puslapis",
+      "nextPage": "Kitas puslapis",
+      "pageReadout": "{{page}} / {{total}} puslapis",
+      "pageLabel": "{{page}} puslapis iš {{total}}",
+      "loading": "Rodomas puslapis…",
+      "errorTitle": "Nepavyko parodyti šio PDF.",
+      "errorBody": "Failas gali būti sugadintas arba skaityklė negalėjo pasileisti.",
+      "retry": "Bandyti dar kartą"
+    }
+  },
+  "mediaViewer": {
+    "back": "Atgal į biblioteką",
+    "missingTitle": "PDF nerastas",
+    "missingCaption": "Šio PDF bibliotekoje nebėra."
+  },
+  "mediaPicker": {
+    "title": "Pasirinkti PDF",
+    "description": "Pridėkite PDF iš bibliotekos arba įkelkite naują.",
+    "empty": "PDF dar nėra — įkelkite vieną, kad jį pridėtumėte.",
+    "choose": "Pasirinkti"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Geltona",
+      "pink": "Rožinė",
+      "blue": "Mėlyna",
+      "green": "Žalia",
+      "ash": "Levandų"
+    },
+    "markAria": "Paryškinimas, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Anotuoti pažymėtą tekstą",
+    "underline": "Pabrauktas",
+    "strikethrough": "Perbraukimas",
+    "note": "Pastaba",
+    "cite": "Cituoti",
+    "noteEyebrow": "P. {{page}} · Paryškinimas + pastaba",
+    "noteCancelHint": "Esc atšaukia",
+    "noteSaveHint": "↵ Išsaugoti",
+    "noteSaving": "Saugoma…",
+    "noteSaveFailed": "Nepavyko išsaugoti pastabos. Paspauskite Enter ir bandykite dar kartą.",
+    "notePlaceholder": "Pridėkite pastabą…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Pridėti pastabą…",
+    "editNote": "Redaguoti pastabą…",
+    "remove": "Pašalinti: {{kind}}",
+    "kinds": {
+      "highlight": "paryškinimas",
+      "underline": "pabraukimas",
+      "strikethrough": "perbraukimas"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Paryškinimai ir pastabos",
+    "pageLabel": "P. {{page}}",
+    "emptyCaption": "Pažymėkite tekstą PDF faile, kad jį paryškintumėte.",
+    "timestampWithNote": "{{time}} · pastaba"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Puslapių miniatiūros",
+    "railToggle": "Skaityklės skydeliai",
+    "info": "Dokumento informacija",
+    "overflow": "Daugiau",
+    "focus": {
+      "enter": "Fokuso režimas",
+      "exit": "Išeiti iš fokuso režimo"
+    },
+    "tick": "Paryškinimas {{page}} puslapyje",
+    "crumbSuffix": " · {{page}} puslapis iš {{total}}",
+    "thumbs": {
+      "region": "Puslapių miniatiūros",
+      "page": "{{page}} puslapis"
+    },
+    "rows": {
+      "name": "Pavadinimas",
+      "pages": "Puslapiai",
+      "size": "Dydis",
+      "added": "Pridėta",
+      "highlights": "Paryškinimai"
+    },
+    "menu": {
+      "zoomIn": "Artinti",
+      "zoomOut": "Tolinti",
+      "resetZoom": "Atstatyti mastelį",
+      "addToBrainSpace": "Pridėti į „BrainSpace“",
+      "openLibrary": "Atidaryti biblioteką"
+    },
+    "zoom": {
+      "zoomIn": "Artinti",
+      "zoomOut": "Tolinti",
+      "reset": "Atstatyti mastelį, dabar {{pct}} %"
+    }
+  }
+}

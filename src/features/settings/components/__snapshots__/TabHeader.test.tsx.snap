@@ -1,0 +1,38 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TabHeader > snapshot > should match the snapshot for global and space breadcrumb variants 1`] = `
+<div>
+  <div>
+    <p
+      class="writer-caption mb-1"
+    >
+      Universal settings
+    </p>
+    <h1
+      class="text-ink text-section-title mb-2"
+    >
+      Local Sync
+    </h1>
+    <p
+      class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
+    >
+      Push your spaces to a folder you choose. Point it at a Google Drive, Dropbox, or iCloud folder to sync across devices.
+    </p>
+    <p
+      class="writer-caption mb-1"
+    >
+      Space · Settings
+    </p>
+    <h1
+      class="text-ink text-section-title mb-2"
+    >
+      Sync
+    </h1>
+    <p
+      class="text-ink-3 mb-6 max-w-[540px] text-note-lg"
+    >
+      Push this space to the connected folder, manually or on a schedule. Sync is separate from Backups.
+    </p>
+  </div>
+</div>
+`;

@@ -1,0 +1,1314 @@
+{
+  "editor": {
+    "crdtErrorTitle": "ይህን ሰነድ መክፈት አልተቻለም",
+    "crdtErrorBody": "ሰነዱን ለአርትዖት ሲያዘጋጅ ችግር ተፈጥሯል። ያስቀመጡት ሥራ ደህና ነው።",
+    "crdtErrorRetry": "እንደገና ይሞክሩ",
+    "bodyLabel": "የሰነዱ ጽሑፍ",
+    "emptyTitle": "ባዶ ቦታ",
+    "emptyBody": "መጻፍ ለመጀመር ከጎን አሞሌው ሰነድ ይምረጡ።",
+    "placeholder": "መጻፍ ይጀምሩ…"
+  },
+  "home": {
+    "subtitle": "ነፃ የጽሑፍ ዓለም",
+    "titleMain": "LIpsum",
+    "titleAccent": "Writer",
+    "emptyTagline": "የመጀመሪያዎ ቦታ ባዶ ነው። ለመጀመር አብነት ይምረጡ ወይም ከምንም ይጀምሩ።",
+    "tagline": "ለረዥም ጽሑፍ — ልቦለድ፣ ምርምር፣ ድርሰት፣ ማስታወሻ — ሁከት የሌለበት ቦታ።",
+    "continueWriting": "መጻፍ ቀጥሉ",
+    "startNewSpace": "አዲስ ቦታ ጀምሩ",
+    "deviceSync": "የመሣሪያ ሲንክ",
+    "releaseTitle": "ቀጣይ እትም፦ {{date}}",
+    "releaseBody": "ከቀጣዩ እትም በፊት የአካባቢ ሲንክ አቃፊ ወይም ምትኬ ያዘጋጁ — በዚህ አሳሽ ውስጥ ብቻ ያለ ውሂብ ሊጠፋ ይችላል።",
+    "releaseCountdown_one": "{{count}} ቀን ቀርቷል",
+    "releaseCountdown_other": "{{count}} ቀናት ቀርተዋል",
+    "syncOffChip": "ሲንክ/ምትኬ አልተነቃቃም · ውሂብ ሊጠፋ ይችላል",
+    "syncOnChip": "የአቃፊ ሲንክ ነቃ",
+    "syncOnTitle": "የአቃፊ ሲንክ ተነቅቷል",
+    "syncOnBody": "ሥራዎ ወደ «{{folder}}» አቃፊ በዚህ መሣሪያ ሲንክ ይደረጋል።",
+    "warningTitle": "ቅድመ-ልቀት ግንባታ",
+    "warningBody": "የውሂብ ሲንክ የለም። ሁሉም ነገር በአሳሽዎ ውስጥ ነው፤ መሸጎጫውን ማጽዳት ሥራዎን ያጠፋል። ወደ አካባቢ አቃፊ ሲንክ በዓለም አቀፍ ቅንብሮች → የአካባቢ ሲንክ ማብራት ይችላሉ።",
+    "versionLine": "ስሪት {{version}}"
+  },
+  "about": {
+    "back": "ተመለስ",
+    "title": "ስለ",
+    "greeting": "ሰላም፣",
+    "paragraph1": "ይህ ለዚያ ጸሐፊ ነው — ሁልጊዜ ከዜሮ የሚጀምረው። አዲስ ሰነድ የሚከፍተው፣ ሦስት ዓረፍተ ነገር (ወይም ምንም) ያይፍርቀው፣ ከዛ 40 ደቂቃ ፊደሉን ሲያስተካክል ያሳልፈው። ምርጥ ሃሳቦቹ ሌሊቱ 2 ሰዓት ሲደርሱ ትኩረቱ ሌላ ቦታ ያለው። አሥራ አራት 탭 ያለው፣ ስድስት ማስታወሻ ደብተሮች ያሉት፣ ከወር በላይ ያልተዘዋወረ ቅድመ-ጽሑፍ ያለው።",
+    "paragraph2Before": "አውቀዋለሁ — ምክንያቱም ያ እኔ ነኝ ",
+    "paragraph2After": "። Adhd አለኝ፣ ኦቲዝምም አለ፣ ምናልባት ሌሎች ያልታወቁ ነገሮችም ይኖሩ ይሆናል። አዕምሮዬን — ምሰሶ ቢሆንም ቆንጆ — የሚረዳ ነገር እፈልጋለሁ። ሁሉ ነገር ከመጥፋቱ በፊት ወደ አንድ ቦታ ለማፍሰስ። ቁርጥራጮቹን፣ ሳይጠናቀቁ የቀሩ ሃሳቦቹን፣ ሌሊቱ 3 ሰዓት ያሉ ግኝቶቹን። ሁሉም፣ በአንድ ቦታ።",
+    "paragraph3": "ስለዚህ ይህን ቦታ ለእኛ ሠራሁት። ለእኔ ሲያደርገው ያህል ዶፓሚን ደስታ ይሰጥዎ ዘንድ ተስፋ አደርጋለሁ።",
+    "paragraph4Before": "አንድ ነገር ተጨምሬ... ቴክኖሎጂ ለደህና ነው ብዬ አምናለሁ፤ ማስታወቂያን ጠልቼዋለሁ። ስለዚህ ይህ ሁልጊዜ ያለ ማስታወቂያ ይሆናል፤ ለዘዴ-ያልሆነ አጠቃቀም ደግሞ ነፃ ነው። ስር ",
+    "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
+    "statusLabel": "ሁኔታ",
+    "statusValueStrong": "{{version}}",
+    "statusValueRest": " — ሥራዎ በአካባቢዎ አሳሽ IndexedDB ውስጥ ይቀመጣል። ማጣመር በመሣሪያዎችዎ መካከል በቀጥታ ያሰምረዋል፣ የተመሰጠረው የደመና ሲንክም በቤታ ላይ ነው። የአሳሽ ውሂብን ማጽዳት በሌላ ቦታ ያልተሰመረውን ሁሉ ያጠፋል።",
+    "feedbackBefore": "አሁንም እየሠራሁት ነው፤ ብዙ ሃሳቦች አሉኝ ",
+    "feedbackAfter": "። ምን እንደሚሠራ፣ ምን እንደማይሠራ፣ ምን ቢኖር ኖሮ ብለው ምን ምን ቢናፍቁ — ማወቅ ደስ ይለኛል። ሃሳብ አስተያየት ይቀበላሉ።",
+    "sourceLabel": "ምንጭ"
+  },
+  "settings": {
+    "back": "ተመለስ",
+    "windowTitle": "lotem · ቅንብሮች",
+    "breadcrumb": "ዓለም አቀፍ ቅንብሮች",
+    "shellSubtitle": "ዓለም አቀፍ ቅንብሮች",
+    "comingSoonBadge": "በቅርቡ ይመጣል",
+    "helpAria": "ይህ ምንድነው?",
+    "groups": {
+      "preferences": "ምርጫዎች",
+      "writing": "መጻፍ",
+      "data": "ውሂብ",
+      "profile": "መለያ"
+    },
+    "tabs": {
+      "general": "አጠቃላይ",
+      "appearance": "መልክ",
+      "editor": "አርታዒ",
+      "docInspector": "ሰነድ ተቆጣጣሪ",
+      "accessibility": "ተደራሽነት",
+      "typography": "ፊደል ጥበብ",
+      "shortcuts": "ቁልፍ ሰሌዳ",
+      "templates": "አብነቶች",
+      "palettes": "ማድመቂያ ቀለሞች",
+      "citations": "ጥቅስ ዘዴ",
+      "annotation": "ማስታወሻዎች",
+      "backups": "ምትኬዎች",
+      "sync": "የአቃፊ ሲንክ",
+      "deviceSync": "የመሣሪያ ሲንክ",
+      "export": "ወደ ውጭ ላክ / አስገባ",
+      "data": "ውሂብዎ",
+      "profile": "መገለጫ",
+      "about": "ስለ",
+      "language": "ቋንቋ",
+      "cloudSync": "የደመና ሲንክ"
+    },
+    "language": {
+      "title": "ቋንቋ",
+      "subtitle": "ለበይነ-ገጹና ለ Help Center ጽሑፎች ቋንቋ ይምረጡ። ያልተተረጎሙ ይዘቶች ወደ እንግሊዝኛ ይመለሳሉ።",
+      "label": "የበይነ-ገጽ ቋንቋ",
+      "hint": "ለውጦች ወዲያው ይተገበራሉ፤ በዚህ አሳሽ ይቀመጣሉ።",
+      "machineTranslationNotice": "ከእንግሊዝኛ ውጭ ያሉ ትርጉሞች በራስ-ሰር ይዘጋጃሉ። ለስህተቶቹ ይቅርታ — ሃሳብ አስተያየት ይልኩ።",
+      "feedbackLinkLabel": "ሃሳብ አስተያየት ላክ"
+    },
+    "editor": {
+      "title": "አርታዒ",
+      "subtitle": "የመሣሪያ አሞሌና የጽሑፍ አቅርቦቶች። Markdown አቋራጮች (#، >، -، **) ሁልጊዜ ይሠራሉ።",
+      "floatingToolbarLabel": "ተንሳፋፊ መሣሪያ አሞሌ",
+      "floatingToolbarHint": "ሲደምቅ ወይም ወደ ቀኝ ሲጫን ይታያል።",
+      "floatingToolbarOff": "ጠፍቷል",
+      "floatingToolbarOn": "ነቅቷል",
+      "rightClickLabel": "ወደ ቀኝ-ጠቅ ምናሌ",
+      "rightClickHint": "ተንሳፋፊ መሣሪያ አሞሌና ተፈጥሮ ምናሌ ይቀያይሩ።",
+      "rightClickTooltip": "ወደ ቀኝ ሲጫን ተፈጥሮ ምናሌ ይጠቀሙ። አሞሌ ሲደምቅ ይቀጥላል።",
+      "inlineTogglesLabel": "ሙቀጫ ቁልፎች",
+      "inlineTogglesHint": "ወፍራምና ሰያፍ ቁልፎች ተንሳፋፊ አሞሌ ውስጥ።",
+      "inlineTogglesTooltip": "B እና I ቁልፎቹን ከተንሳፋፊ አሞሌ ይደብቁ። Markdown አቋራጮች (**, _) ይቀጥላሉ።",
+      "listDepthLabel": "የዝርዝር ጥልቀት",
+      "listDepthHint": "የነጥብና ቁጥር ዝርዝሮች ምን ያህል ሊጠለቁ ይችላሉ።",
+      "listDepthTooltip": "የዝርዝር ጥልቀት ወሰን ይጨምሩ ወይም ይቀንሱ። አሁን በ2 ደረጃ ቋሚ ነው።",
+      "templateDefaultsLabel": "የአብነት ነባሪዎች",
+      "templateDefaultsHint": "በእያንዳንዱ አብነት የተለዩ ቅርጸት ስብስቦች።",
+      "templateDefaultsTooltip": "እያንዳንዱ አብነት (ልቦለድ፣ ማስታወሻ፣ ቴክኒካዊ) የራሱ ቅርጸት ስብስብ ይምረጥ።"
+    },
+    "docInspector": {
+      "title": "ሰነድ ተቆጣጣሪ",
+      "subtitle": "በሰነድ ተቆጣጣሪ ውስጥ ምን ዓይነት መስኮች ይታዩ ይምረጡ። እያንዳንዱ ዓለም አቀፍ ሊዘጋ ወይም በቦታ ሊሻሻል ይችላል።",
+      "statusLabel": "ሁኔታ",
+      "statusHint": "የሰነድ ሁኔታ አሳይ፤ የተጠናቀቁ ሰነዶችን ከማርትዕ ቆልፍ።",
+      "wordLimitLabel": "የቃላት ወሰን",
+      "wordLimitHint": "በሰነድ የሚቀመጥ የቃላት ቁጥር ወሰን አሳይ።",
+      "charLimitLabel": "የቁምፊ ወሰን",
+      "charLimitHint": "በሰነድ የሚቀመጥ የቁምፊ ቁጥር ወሰን አሳይ።",
+      "dueDateLabel": "የቀነ ሰዓት",
+      "dueDateHint": "በሰነድ የሚቀመጥ የቀነ ሰዓት አሳይ።",
+      "highlightLabel": "ወሰን ያለፈ ጽሑፍ ደምቅ",
+      "highlightHint": "ወሰን ያለፈ ጽሑፍ በአርታዒ ምልክት ያድርጉ።",
+      "statusStagesLabel": "የሁኔታ ደረጃዎች",
+      "statusStagesHint": "በሁኔታ መምረጫ ምን ደረጃዎች ይታዩ ይምረጡ።",
+      "on": "ነቅቷል",
+      "off": "ጠፍቷል",
+      "inherit": "ነባሪ ({{state}})",
+      "inheritTooltip": "ከዓለም አቀፍ ቅንብሮች ተወርሷል",
+      "stateOn": "ነቅቷል",
+      "stateOff": "ጠፍቷል"
+    },
+    "accessibility": {
+      "title": "ተደራሽነት",
+      "subtitle": "ምቾት እና ረዳት ቴክኖሎጂ ለማስተካከል። ሁሉም አማራጮች ከአሁኑ ልምምድ ይጀምራሉ — እስከ ምርጫዎ ምንም አይለወጥም።",
+      "theme": {
+        "label": "ገጽታ እና ንፅፅር",
+        "hint": "ከፍተኛ-ንፅፅር ገጽታዎች የ WCAG AAA ንፅፅር ደረጃ ያሟሉ።",
+        "light": "ቀላል",
+        "dark": "ጨለማ",
+        "hcLight": "ከፍተኛ ንፅፅር (ቀላል)",
+        "hcDark": "ከፍተኛ ንፅፅር (ጨለማ)"
+      },
+      "motion": {
+        "label": "እንቅስቃሴ",
+        "hint": "የበይነ-ገጽ አኒሜሽኖችን ቀንሱ ወይም ያጥፉ።",
+        "auto": "ከስርዓት ጋር አዛምድ",
+        "reduced": "የቀነሰ",
+        "full": "ሙሉ"
+      },
+      "textSize": {
+        "label": "የጽሑፍ መጠን",
+        "hint": "የማንበብና የመጻፍ ቦታ ሚዛን።",
+        "sm": "ትንሽ",
+        "base": "ነባሪ",
+        "lg": "ትልቅ",
+        "xl": "በጣም ትልቅ"
+      },
+      "lineSpacing": {
+        "label": "የመስመር ክፍተት",
+        "hint": "በፕሮዝ መስመሮች መካከል ተጨማሪ ቦታ።",
+        "normal": "መደበኛ",
+        "relaxed": "ዘና ያለ",
+        "loose": "ልቅ"
+      },
+      "linkUnderline": {
+        "label": "ሁልጊዜ አገናኞችን አስምር",
+        "hint": "አገናኞች ቀለምን ብቻ ሳይሆኑ መስመር ያላቸው ሆነው ይታዩ።"
+      },
+      "focus": {
+        "label": "የተሻሻለ ትኩረት አመልካች",
+        "hint": "ትኩረት ሲደረስ ወፍራምና ከፍተኛ-ንፅፅር ዝርዝር ይጠቀሙ።"
+      },
+      "reset": {
+        "label": "ወደ ነባሪ መልስ",
+        "hint": "እንቅስቃሴ፣ የጽሑፍ መጠን፣ የመስመር ክፍተት፣ አገናኞችና ትኩረትን ወደ ነባሪ ይመልሱ። ገጽታዎ ሳይለወጥ ይቆያል።",
+        "action": "ዳግም አስጀምር"
+      }
+    },
+    "general": {
+      "title": "አጠቃላይ",
+      "subtitle": "LIpsum Writer ነባሪ ሆኖ የሚታይ ስዕሎ። ምንም አያፈርስም።",
+      "comingSoonBody": "ጠቅ ያለ ጥግ፣ ቀነሰ-እንቅስቃሴ፣ የቁልፍ ሰሌዳ ፍንጭ ተሬቃ፣ እና መጀመሪያ ምን ይታይ።",
+      "compactDensityLabel": "ጠቅ ያለ ጥግ",
+      "compactDensityHint": "ዝርዝሮቹ ጠበቅ ያሉ ረድፎች፣ ሁሉም ቦታ ጠበቅ ያለ ስፋት።",
+      "reduceMotionLabel": "እንቅስቃሴ ቀንስ",
+      "reduceMotionHint": "ከእይታ ወደ እይታ ሽጋ አኒሜሽኖችን ዝለሉ።",
+      "keyboardHintsLabel": "የቁልፍ ሰሌዳ ፍንጮች አሳይ",
+      "keyboardHintsHint": "ቶልቲፕና ቁልፎች ማዕዘን {{modifier}}-key አቋራጮችን አሳዩ።",
+      "startupLabel": "ሲከፈት ምን ይምጣ",
+      "startupHint": "አፕሊኬሽን ሲጀምሩ ምን ያዩ።",
+      "startupOptions": {
+        "lastView": "የመጨረሻ እይታ",
+        "home": "ዋና ገጽ",
+        "brainSpace": "Brain space"
+      }
+    },
+    "appearance": {
+      "title": "መልክ",
+      "subtitle": "ቀለም፣ ፊደል፣ ጥግ። ለዚህ ቦታ የሚፈልጉት ስሜት።",
+      "comingSoonBody": "የተዘጋጁ ገጽታ ቀለሞች፣ አክሰንት ቀለም፣ እና ጥግ። አሁን ያለው ገጽታ ቀያሪ በዓለሙ ምሰሶ ፈጣን ቅንብሮች ውስጥ ነው።",
+      "themeLabel": "ገጽታ",
+      "themeActive": "ነቅቷል",
+      "themeHint": "ሦስት የተዘጋጁ ቀለሞች። ሁሉ ነገር ይቀይራሉ — ቁናዎቹ ቀለሞች፣ ፀጉሮቹ መስመሮች፣ ቅርጸቱ ጭምር።",
+      "themes": {
+        "linen": "Linen",
+        "linenSub": "ነባሪ",
+        "studio": "Studio",
+        "studioSub": "ገለልተኛ",
+        "midnight": "Midnight",
+        "midnightSub": "ጨለማ"
+      },
+      "accentLabel": "አክሰንት",
+      "accentHint": "ሆቨር፣ ትኩረት፣ ንቁ ማርትዕ ቀለበት ለ።",
+      "densityLabel": "ጥግ",
+      "densityOptions": {
+        "cozy": "ምቹ",
+        "default": "ነባሪ",
+        "compact": "ጠቅ ያለ"
+      }
+    },
+    "templates": {
+      "title": "አብነቶች",
+      "subtitle": "ለአዲስ ቦታዎችና ሰነዶች ዳግም ጥቅም ሊሰጡ የሚችሉ ጥለቶች።",
+      "comingSoonBody": "ክፍሎች፣ ነባሪ ሰነድ ስሞች፣ እና ፕሮዝ ስቱቦች ያሉ የራስዎ አብነቶች ያዘጋጁ።",
+      "items": {
+        "fiction": "ልቦለድ",
+        "fictionSub": "ጽሑፍ · ዓለም · ወርክሾፕ",
+        "research": "ምርምር",
+        "researchSub": "ምንጮች · ማስታወሻዎች · ቅድመ-ጽሑፎች",
+        "journal": "ማስታወሻ ደብተር",
+        "journalSub": "ዕለታዊ · ሳምንታዊ · ነጸብራቆች",
+        "essay": "ድርሰት",
+        "essaySub": "ዝርዝር · ቅድመ-ጽሑፎች · የመጨረሻ"
+      }
+    },
+    "palettes": {
+      "title": "ማድመቂያ ቀለሞች",
+      "subtitle": "በቦታ አምስት ቦታዎች ያሉ — እያንዳንዱ ስም ሰጡ እና ቀለሙን ቀይሩ።",
+      "comingSoonBody": "በቦታዎቹ መካከል ስም ያላቸው ማድመቂያ ቀለሞችን (ማስረጃ፣ ለማሻሻያ፣ ማጣቀሻ…) ያርትዑ፣ ያስቀምጡ፣ ቀያይሩ።",
+      "items": {
+        "evidence": "ማስረጃ",
+        "revise": "ለማሻሻያ",
+        "reference": "ማጣቀሻ",
+        "quote": "ጥቅስ",
+        "loose": "ያልተጠናቀቀ"
+      },
+      "rename": "ዳግም ሰይም",
+      "tune": "ቀይር"
+    },
+    "citations": {
+      "title": "ጥቅስ ዘዴ",
+      "subtitle": "በቦታዎቹ ሁሉ ነባሪ ጥቅስ ዘዴ።",
+      "comingSoonBody": "ዓለም አቀፍ ዘዴ (Chicago, APA, MLA…) ይምረጡ፤ በቦታ ሊሻሻሉ ይችላሉ።",
+      "styleLabel": "ነባሪ ዘዴ",
+      "styleHint": "አዲስ ጥቅስ ሲያስገቡ ይጠቀማል። የቦታ ማሻሻያዎች ወደፊት ይመጣሉ።",
+      "options": {
+        "chicago": "Chicago",
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE"
+      }
+    },
+    "annotation": {
+      "title": "ማስታወሻዎች",
+      "subtitle": "የጠርዝ ማስታወሻዎች እና ሙቀጫ ማስታወሻዎች።",
+      "comingSoonBody": "የማስታወሻ ዓይነቶች፣ ነባሪ ታይነት፣ እና ወደ ውጭ ላክ ባህሪ።",
+      "showMarginLabel": "የጠርዝ ማስታወሻ አሳይ",
+      "showMarginHint": "ቦታ ሲኖር ማስታወሻዎቹ ቀኝ ጠርዝ ላይ ይንሳፈፋሉ።",
+      "showInlineLabel": "ሙቀጫ ማድመቂያ አሳይ",
+      "showInlineHint": "የማስታወሻ ቀለም ወደ ታች ያለው ፕሮዝ ላይ ያፈስሳል።",
+      "exportLabel": "ወደ ውጭ ልኬ ጨምር",
+      "exportHint": "ማስታወሻዎቹ ከሰነዱ ጋር ወደ ውጭ ይላካሉ።"
+    },
+    "export": {
+      "title": "ወደ ውጭ ላክ / አስገባ",
+      "subtitle": "ውሂብ ከ LIpsum Writer ያስወጡ ወይም ያስገቡ።",
+      "comingSoonBody": "ወደ .zip ጅምላ ላክ፣ ከሌላ LIpsum ጥቅል ወይም Markdown ዳይሬክቶሪ አስገባ።",
+      "formatLabel": "የወደ ውጭ ቅርጸት",
+      "formatHint": "የሰነድና ቦታ ወደ ውጭ ላኮቹ ተመሳሳይ ነባሪ ይጠቀማሉ።",
+      "formats": {
+        "markdown": "Markdown",
+        "html": "HTML",
+        "pdf": "PDF",
+        "docx": ".docx",
+        "latex": "LaTeX"
+      },
+      "importLabel": "ከምን አስገባ",
+      "importHint": "ሌላ LIpsum ጥቅል ወይም Markdown ፋይሎች ያሉ ዳይሬክቶሪ አስገባ።",
+      "importOptions": {
+        "bundle": "LIpsum ጥቅል (.zip)",
+        "markdown": "Markdown አቃፊ",
+        "obsidian": "Obsidian vault"
+      },
+      "importSpaceLabel": "ቦታ አስገባ",
+      "importSpaceHint": "ቦታ ከ Writer ማህደር (.zip) ወደዚህ አሳሽ አስገቡ — ስናፕሾት ወረዶ ወይም ከሌላ መሣሪያ ወደ አቃፊ ሲንክ ወደ ውጭ ተልኮ።",
+      "importChooseFile": "ማህደር ምረጥ…",
+      "importing": "እያስገባ ነው…",
+      "importFailed": "ማስገባት ከሸፈ፡ {{message}}",
+      "comingSoonLabel": "ተጨማሪ ቅርጸቶች",
+      "comingSoonHint": "ጅምላ ወደ ውጭ ላክ፣ ከ Markdown አቃፊዎች ወይም Obsidian ማህደሮች አስገባ።",
+      "comingSoonTooltip": "ታቅዷል — ገና አይደለም።",
+      "storageLabel": "የማከማቻ ጥበቃ",
+      "storageHint": "አሳሹ የዚህን መተግበሪያ ውሂብ ከራስ-ሰር ጽዳት ለመጠበቅ መስማማቱን ያሳያል። በራስ-ሰር ይጠየቃል፤ መተግበሪያውን ከጫኑት አሳሾች የመስማማታቸው ዕድል በጣም ይጨምራል።",
+      "storagePersistent": "የተጠበቀ",
+      "storageBestEffort": "ዋስትና የለም",
+      "storageUnsupported": "በዚህ አሳሽ አይደገፍም"
+    },
+    "data": {
+      "title": "ውሂብዎ",
+      "subtitle": "ሥራዎ የሚቀመጥበትና ምን ያህል ቦታ እንደሚወስድ።",
+      "comingSoonBody": "IndexedDB አጠቃቀም፣ ማከማቻ ግምት፣ እና አንድ-ጠቅ ሙሉ ሰርዝ።",
+      "storageLabel": "ጥቅም ላይ ያለ ማከማቻ",
+      "storageValue": "≈ 12.4 Mb · 4 ቦታዎች፣ 38 ሰነዶች",
+      "engineLabel": "የማከማቻ ሞተር",
+      "engineValue": "IndexedDB (አካባቢያዊ አሳሽ)",
+      "wipeLabel": "ሁሉ ነገር ጥረጉ",
+      "wipeHint": "ከዚህ አሳሽ ሁሉንም ቦታዎች፣ ሰነዶች፣ እና ስናፕሾቶች ያስወግዳል። ቀልብ የለም።",
+      "wipeButton": "አካባቢያዊ ውሂብ ጥረጉ…"
+    },
+    "about": {
+      "title": "ስለ",
+      "subtitle": "ግንባታ መረጃ እና አገናኞች።",
+      "versionLabel": "ስሪት",
+      "versionValue": "{{version}}",
+      "commitLabel": "ኮሚት",
+      "builtLabel": "የተገነባው",
+      "licenseLabel": "ፈቃድ",
+      "licenseValue": "PolyForm Noncommercial 1.0.0",
+      "linksLabel": "አገናኞች",
+      "links": {
+        "source": "ምንጭ",
+        "changelog": "ለውጥ ዝርዝር",
+        "feedback": "ሃሳብ ላክ"
+      }
+    },
+    "typography": {
+      "title": "ፊደል ጥበብ",
+      "subtitle": "ለሁሉም ሰነዶች የአርታዒው ጽሑፍ ነባሪዎች። እያንዳንዱ ሰነድ በሰነድ መርማሪው ሊቀይራቸው ይችላል።",
+      "comingSoonBody": "ለአዲስ ዓለሞች የፕሮዝ ፊደል፣ UI ፊደል፣ ነባሪ ማንበቢያ መጠን፣ መስመር ቁመት፣ እና ልኬት ይምረጡ።",
+      "proseFontLabel": "የፕሮዝ ፊደል",
+      "uiFontLabel": "የUI ፊደል",
+      "proseSizeLabel": "የፕሮዝ መጠን",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
+      "proseSizeHint": "ለአዲስ ዓለሞች ነባሪ።",
+      "lineHeightLabel": "የመስመር ቁመት",
+      "measureLabel": "ልኬት",
+      "measureHint": "ከፍተኛ የመስመር ስፋት።",
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "የአርታዒው ቅርጸ-ቁምፊ",
+      "editorFontHint": "ለአርታዒው ጽሑፍ የሚያገለግል ቅርጸ-ቁምፊ። ርዕሶችና የቀረው ገጽታ አይቀየሩም።",
+      "editorFontOptions": {
+        "serif": "ሴሪፍ",
+        "sans": "ሳንስ-ሴሪፍ",
+        "mono": "እኩል ስፋት"
+      },
+      "editorSizeLabel": "የአርታዒው የጽሑፍ መጠን",
+      "editorSizeHint": "የአርታዒው ጽሑፍ መጠን። አርታዒውን ብቻ ይነካል።",
+      "editorSizeOptions": {
+        "sm": "ትንሽ",
+        "base": "ነባሪ",
+        "lg": "ትልቅ",
+        "xl": "በጣም ትልቅ"
+      },
+      "previewLabel": "ቅድመ-ዕይታ",
+      "previewBody": "ሀ ሁ ሂ ሃ ሄ ህ ሆ፤ ለ ሉ ሊ ላ ሌ ል ሎ። ድር ቢያብር አንበሳ ያስር።",
+      "perDocLabel": "የአርታዒው የፊደል አቀማመጥ",
+      "perDocHint": "ለዚህ ሰነድ አጠቃላዩን ነባሪ ይቀይሩ።",
+      "perDocFontLabel": "ቅርጸ-ቁምፊ",
+      "perDocSizeLabel": "የጽሑፍ መጠን",
+      "perDocUseDefault": "ነባሪውን ተጠቀም",
+      "perDocInheritedSuffix": "(ነባሪ)",
+      "followA11yLabel": "የተደራሽነት የጽሑፍ መጠንን ተከተል",
+      "followA11yHint": "ሲበራ የአርታዒው ጽሑፍ በተደራሽነት ትር ካለው የጽሑፍ መጠን ጋርም ይለዋወጣል። የአርታዒው መጠን ለብቻው እንዲሆን ያጥፉት።"
+    },
+    "shortcuts": {
+      "title": "አቋራጮች",
+      "subtitle": "ለአሰሳ፣ ቅርጸት፣ እና ሁነቶች የቁልፍ ሰሌዳ ትስስሮች።",
+      "comingSoonBody": "ለጻፍ/አንብብ/ክፈፈጥ፣ ትኩረት ሁነት፣ እና ቅርጸት አሞሌ ዳግም የሚሰሩ አቋራጮች።",
+      "navHeader": "አሰሳ",
+      "formatHeader": "ቅርጸት",
+      "modeHeader": "ሁነቶች",
+      "items": {
+        "openSettings": "ቅንብሮች ክፈት",
+        "quickSettings": "ፈጣን ቅንብሮች",
+        "findInDoc": "በሰነዱ ፈልግ",
+        "toggleFocus": "ትኩረት ቀያይር",
+        "toggleInspector": "ተቆጣጣሪ ቀያይር",
+        "bold": "ወፍራም",
+        "italic": "ሰያፍ",
+        "underline": "ሰምር",
+        "heading1": "ርዕስ 1",
+        "heading2": "ርዕስ 2",
+        "write": "የጽሑፍ ሁነት",
+        "read": "የማንበቢያ ሁነት",
+        "split": "የመክፈያ ሁነት"
+      }
+    },
+    "backups": {
+      "title": "ምትኬዎች",
+      "subtitle": "አካባቢያዊ ውሂብዎን ወደ ውጭ ላኩ፣ ወደ ቀድሞ ሁኔታ ይመልሱ፣ ስናፕሾት ይውሰዱ።",
+      "comingSoonBody": "ጊዜ-ተኮር አካባቢያዊ ስናፕሾቶች፣ ወደ .zip ዓካፋ ወደ ውጭ ላክ፣ ከቀዳሚ ምትኬ ወደ ቀድሞ ሁኔታ ይመልሱ።",
+      "intervalLabel": "የራስ-ስናፕሾት ልዩነት",
+      "intervalOptions": {
+        "5min": "5 ደቂቃ",
+        "10min": "10 ደቂቃ",
+        "30min": "30 ደቂቃ",
+        "off": "ጠፍቷል"
+      },
+      "keepLabel": "ያቆዩ",
+      "keepHint": "ያረጁ ስናፕሾቶቹ ራስ-ሰር ይወድቃሉ።",
+      "keepOptions": {
+        "last50": "የመጨረሻ 50",
+        "days7": "7 ቀናት",
+        "days30": "30 ቀናት"
+      },
+      "latestLabel": "የቅርብ ጊዜ",
+      "latestValue": "ከ12 ደቂቃ በፊት · 1,190 ቃላት"
+    },
+    "sync": {
+      "title": "የአካባቢ ሲንክ",
+      "subtitle": "ቦታዎቹን ወደ የሚፈልጉት አቃፊ ላኩ። Google Drive፣ Dropbox፣ ወይም iCloud አቃፊ ዘንድ ያቅዱ — ከዚያ ሲንክ ይሰራል።",
+      "unsupportedTitle": "በዚህ አሳሽ አይደለም",
+      "unsupportedBody": "የአቃፊ ሲንክ File System Access API ይፈልጋል። Chrome፣ Edge፣ እና ሌሎች Chromium አሳሾች ዴስክቶፕ ላይ ይሠራሉ። ለመጠቀም ወደ ደጋፊ አሳሽ ቀይሩ።",
+      "folderLabel": "የሲንክ አቃፊ",
+      "folderHint": "እያንዳንዱ ሲንክ ለያንዳንዱ ቦታ Markdown .zip ወደዚሁ ይጽፋል — የመጨረሻ 5 ተጨምሮ latest.zip። ሲንክ ከምትኬ ተለይቷል።",
+      "noFolder": "ምንም አቃፊ አልተያያዘም",
+      "chooseFolder": "አቃፊ ምረጥ…",
+      "changeFolder": "ቀይር…",
+      "disconnect": "አቋርጥ",
+      "intervalLabel": "ራስ-ሲንክ",
+      "intervalHint": "አፕሊኬሽን ክፍት ሆኖ አቃፊ ሲገናኝ ቦታዎቹ ምን ያህል ጊዜ ይሲንካሉ። እያንዳንዱ ቦታ ይህን ነባሪ ሊሻሻል ይችላል።",
+      "intervalOff": "ጠፍቷል",
+      "intervalMinutes": "{{count}} ደቂቃ",
+      "intervalDefault": "ነባሪ ({{label}})",
+      "syncLabel": "ዓካፋ ሲንክ",
+      "pushOnlyHint": "አሁን ወደ ውጭ ላክ ብቻ — ይህ አካባቢያዊ ውሂብዎን ወደ አቃፊ ይጽፋል። ወደ ውስጥ መሳብ ወደፊት ይመጣል።",
+      "syncNow": "አሁን ሲንክ አድርግ",
+      "syncNowAll": "ሁሉም ቦታዎች ሲንክ አድርግ",
+      "reconnectHint": "ሲንክ ቆሟል — አሳሹ ለዚህ ክፍለ-ጊዜ እንደገና የአቃፊ ፈቃድ ያስፈልገዋል። ለዓካፋ እና ራስ-ሲንክ ዳግም ያገናኙ።",
+      "reconnectButton": "ዳግም አገናኝ",
+      "reconnecting": "ዳግም እያገናኝ ነው…",
+      "syncing": "እየሲንክ ነው…",
+      "syncFailed": "ሲንክ ከሸፈ፡ {{message}}",
+      "lastSynced": "{{when}} ሲንክ ተደርጓል",
+      "neverSynced": "ሲንክ ተደርጎ አያውቅም",
+      "justNow": "አሁን ብቻ",
+      "resultsTitle": "የመጨረሻ ሩጫ",
+      "spaceOk": "ሲንክ ሆኗል",
+      "spaceFailed": "ከሸፈ",
+      "historyTitle": "የቅርብ ጊዜ ሲንኮች",
+      "historyEmpty": "ሲንክ ገና የለም።",
+      "columns": {
+        "when": "መቼ",
+        "space": "ቦታ",
+        "kind": "ዓይነት",
+        "size": "መጠን",
+        "status": "ሁኔታ"
+      },
+      "kind": {
+        "auto": "ራስ-ሰር",
+        "manual": "ዓካፋ"
+      },
+      "status": {
+        "ok": "ሆነ",
+        "error": "ስህተት"
+      }
+    },
+    "space": {
+      "breadcrumb": "ቦታ · ቅንብሮች",
+      "shellSubtitle": "የቦታ ቅንብሮች",
+      "loading": "ቦታ እየጫነ ነው…",
+      "groups": {
+        "thisSpace": "ይህ ቦታ",
+        "sharingMembers": "ማጋራት & አባላት",
+        "data": "ውሂብ",
+        "dangerZone": "አደጋ"
+      },
+      "tabs": {
+        "general": "አጠቃላይ",
+        "docInspector": "ሰነድ ተቆጣጣሪ",
+        "template": "አብነት",
+        "palette": "ማድመቂያ ቀለሞች",
+        "sharing": "ማጋራት",
+        "members": "አባላት",
+        "backups": "ምትኬዎች",
+        "sync": "ሲንክ",
+        "export": "ወደ ውጭ ላክ",
+        "danger": "አደጋ ዞን"
+      },
+      "docInspector": {
+        "title": "ሰነድ ተቆጣጣሪ",
+        "subtitle": "ለዚህ ቦታ ዓለም አቀፍ ተቆጣጣሪ ቅንብሮችን ሻሽሉ።"
+      },
+      "palette": {
+        "title": "ማድመቂያ ቀለሞች",
+        "subtitle": "ለዚህ ቦታ አምስት ስም ያላቸው ቀይር ሊሆኑ የሚችሉ ማድመቂያ ቀለሞች።",
+        "comingSoonBody": "ለዚህ ቦታ ማድመቂያ ቦታዎቹን ዳግም ሰይሙ፣ ቀለም ቀይሩ፣ ዳግም ይደርድሩ።",
+        "items": {
+          "evidence": "ማስረጃ",
+          "revise": "ለማሻሻያ",
+          "reference": "ማጣቀሻ",
+          "quote": "ጥቅስ",
+          "loose": "ያልተጠናቀቀ"
+        },
+        "rename": "ዳግም ሰይም",
+        "tune": "ቀይር"
+      },
+      "export": {
+        "title": "ወደ ውጭ ላክ",
+        "subtitle": "ይህ ቦታ ይዘት ወደ ሌላ መሣሪያ ላኩ።",
+        "comingSoonBody": "ወደ Markdown .zip (አሁን ከምትኬ)፣ LaTeX፣ HTML፣ ወይም PDF — ሁሉ በአንድ ቦታ።",
+        "formatLabel": "ቅርጸት",
+        "formatHint": "Markdown ቀዳሚ ነው፤ ሌሎቹ ይቀጥላሉ።",
+        "formats": {
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF",
+          "latex": "LaTeX"
+        },
+        "lastLabel": "የቅርብ ጊዜ ወደ ውጭ ልኬ",
+        "lastValue": "ሂደት አልተጀምረም"
+      },
+      "general": {
+        "title": "አጠቃላይ",
+        "subtitle": "ለዚህ ቦታ የሚለዩ ዝርዝሮች። ለውጦቹ ወዲያው ይፈጸማሉ።",
+        "nameLabel": "የቦታ ስም",
+        "nameHint": "ጎን-አሞሌ ርዕሰ-ጉዳይ እና የቦታ ምሰሶ ቶልቲፕ ላይ ይታያሉ።",
+        "tagLabel": "መለያ",
+        "tagHint": "ለቦታ ምሰሶ ሰሌዳ ላይ ሚታይ አጭር ኮድ (2–4 ቁምፊዎች)።"
+      },
+      "sharing": {
+        "title": "ማጋራት",
+        "subtitle": "ይህ ቦታ እንዴት ይጋራ ይቆጣጠሩ።",
+        "comingSoonBody": "በቦታ ታይነት እና ጋራ-ሊቶ አገናኞች። ክላውድ ሲንክ ሲጀምር ይመጣሉ።",
+        "visibilityLabel": "ታይነት",
+        "visibilityOptions": {
+          "private": "ግላዊ",
+          "link": "አገናኝ ያለው ሁሉ",
+          "members": "አባላት ብቻ"
+        },
+        "linkLabel": "ሊጋራ የሚችል አገናኝ",
+        "linkHint": "ነባሪ ሆኖ ማንበብ-ብቻ ነው። ማርትዕ ፈቃድ አባላትን ይከተላል።",
+        "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
+        "copy": "ቅዳ"
+      },
+      "template": {
+        "title": "አብነት",
+        "subtitle": "ይህ ቦታ ሲፈጠር የተጠቀመው የአወቃቀር አብነት።",
+        "comingSoonBody": "ቦታ ከተፈጠረ በኋላ አብነቱን መቀየር ገና አይቻልም። ክፍሎችና ሰነዶች ደህና ሲፈናቀሉ ይመጣል።",
+        "currentLabel": "አሁናዊ አብነት",
+        "currentValue": "ልቦለድ",
+        "currentSub": "ጽሑፍ · ዓለም · ወርክሾፕ",
+        "changeLabel": "አብነት ቀይር",
+        "changeHint": "ያሉ ክፍሎችና ሰነዶች ወደ አዲሱ አብነት ይፈናቀላሉ።",
+        "changeButton": "አብነት ቀይር…"
+      },
+      "members": {
+        "title": "አባላት",
+        "subtitle": "ለዚህ ቦታ ዳርቻ ያላቸው ሠራተኛ-ጸሐፊዎች እና ገምጋሚዎች።",
+        "comingSoonBody": "ሠራተኞችን ጋብዙ፣ ሚናዎችን ያስተዳድሩ፣ ለውጦቹን ይገምግሙ። ክላውድ ሲንክ ሲጀምር ይመጣሉ።",
+        "inviteLabel": "ከኢሜይል ጋብዝ",
+        "inviteHint": "ወደዚህ ቦታ ለመቀላቀል አገናኝ ይልካቸዋለሁ።",
+        "invitePlaceholder": "name@example.com",
+        "inviteButton": "ጥሪ ላክ",
+        "membersLabel": "አባላት",
+        "roles": {
+          "owner": "ባለቤት",
+          "editor": "አርታዒ",
+          "viewer": "ተመልካች"
+        },
+        "you": "እርስዎ"
+      },
+      "backups": {
+        "title": "ምትኬዎች",
+        "subtitle": "የዚህን ቦታ ቅጂ እንደ .zip ይውሰዱ፤ ማውረድ፣ ማስቀመጥና መልሰው መጠቀም ይችላሉ።",
+        "retentionHint": "{{count}} የቅርብ ጊዜ ስናፕሾቶችን እያቆዩ — ያረጁ ራስ-ሰር ይወገዳሉ።",
+        "snapshotNow": "አሁን ስናፕሾት",
+        "snapshotting": "ስናፕሾት እየወሰደ ነው…",
+        "snapshotFailed": "ስናፕሾት ከሸፈ፡ {{message}}",
+        "historyTitle": "ታሪክ",
+        "empty": "ስናፕሾቶቹ ገና ምንም — «አሁን ስናፕሾት» ብለው ይፍጠሩ።",
+        "columns": {
+          "when": "መቼ",
+          "kind": "ዓይነት",
+          "size": "መጠን",
+          "actions": ""
+        },
+        "kind": {
+          "manual": "ዓካፋ",
+          "auto": "ራስ-ሰር",
+          "snapshot": "ስናፕሾት"
+        },
+        "download": "አውርድ",
+        "delete": "ሰርዝ",
+        "deleteConfirm": "ይህን ስናፕሾት ሰርዝ? ቀልብ የለም።",
+        "deleted": "ስናፕሾቱ ተሰርዟል።",
+        "justNow": "አሁን ብቻ",
+        "restore": "ወደ ቀድሞ ሁኔታ ይመልሱ",
+        "restoreDialogTitle": "ይህን ስናፕሾት ወደ ቀድሞ ሁኔታ ይምለስ?",
+        "restoreDialogBody": "ይህ ቦታ አሁናዊ ይዘት ስናፕሾቱ ይተካዋል። የአሁናዊ ሁኔታ ስናፕሾቱ ቀዲሞ ይቀመጣል — ይህን ወደ ቀድሞ ሁኔታ ለመመለስ መሰናዶ አለ።",
+        "restoreConfirm": "ወደ ቀድሞ ሁኔታ ይምለስ",
+        "restoreCancel": "ሰርዝ",
+        "restoring": "ወደ ቀድሞ ሁኔታ እየመለሰ ነው…",
+        "restored": "ስናፕሾቱ ተወደ ቀድሞ ሁኔታ ተመልሷል።",
+        "restoreFailed": "ወደ ቀድሞ ሁኔታ ከሸፈ፡ {{message}}",
+        "fileRestoreTitle": "ከወረደ .zip ወደ ቀድሞ ሁኔታ ይምለሱ?",
+        "fileRestoreBody": "ከዓለም አቀፍ ቅንብሮች → ወደ ውጭ ላክ / አስገባ አስገቡ — እንደ አዲስ ቦታ ይመጣ፤ ይህ ቦታ ሳይነካ ይቀጥላል።"
+      },
+      "sync": {
+        "title": "ሲንክ",
+        "subtitle": "ይህ ቦታ ወደ ተያያዘው አቃፊ ዓካፋ ወይም ጊዜ-ተኮር ላኩ። ሲንክ ከምትኬ ተለይቷል።",
+        "folderHint": "በዓለም አቀፍ ቅንብሮች → የአካባቢ ሲንክ አቃፊ ያገናኙ። ለሁሉም ቦታዎች ተመሳሳይ አቃፊ ያገለግላል።",
+        "intervalHint": "ይህ ቦታ ምን ያህል ጊዜ ራስ-ሰር ሲንክ ይደረጋል። ዓለም አቀፍ ራስ-ሲንክ ቅንብር ለመከተል ነባሪ ይምረጡ።",
+        "syncNow": "ይህን ቦታ ሲንክ አድርግ"
+      },
+      "danger": {
+        "title": "አደጋ ዞን",
+        "subtitle": "የማይቀለበሱ ድርጊቶች። ከመቀጠልዎ በፊት በጥንቃቄ ያንብቡ።",
+        "deleteCardTitle": "ይህን ቦታ ሰርዝ",
+        "deleteCardBody": "ይህ ቦታ ሙሉ ሰነዶቹን፣ ክፍሎቹን፣ Brain space ማስታወሻዎቹን፣ ማስታወሻዎቹን፣ ጥቅሶቹን፣ እና ግንኙነቶቹን ለዘለዓለም ያስወግዳቸዋል። ቀልብ የለም።",
+        "deleteButton": "ይህን ቦታ ሰርዝ",
+        "dialogTitle": "«{{name}}» ሰርዝ?",
+        "dialogBody": "ቦታውን እና ይዘቶቹን ሁሉ ለዘለዓለም ያስወግዳቸዋል። ቀልብ የለም።",
+        "typeToConfirm": "ለማረጋገጥ {{name}} ይፃፉ",
+        "cancel": "ሰርዝ",
+        "confirm": "ቦታ ሰርዝ"
+      }
+    },
+    "pairing": {
+      "title": "ሌላ መሣሪያ አጣምር",
+      "subtitle": "አንዱ መሣሪያ ኮድ ያሳያል፣ ሌላው ይቃኘዋል። ከየትኛውም ይጀምሩ።",
+      "qrLabel": {
+        "offer": "የዚህ መሣሪያ የማጣመሪያ ኮድ",
+        "answer": "የዚህ መሣሪያ የምላሽ ኮድ"
+      },
+      "payloadLabel": "ወይም ይህን ጽሑፍ ወደ ሌላው መሣሪያ ይቅዱ",
+      "tooLarge": "ይህ የማጣመሪያ ኮድ ለማሳየት በጣም ትልቅ ነው። ሰርዘው እንደገና ይሞክሩ።",
+      "symbolPosition": "ምልክት {{index}} ከ{{total}}",
+      "previousSymbol": "ቀዳሚ",
+      "nextSymbol": "ቀጣይ",
+      "creating": "የዚህን መሣሪያ ኮድ በማዘጋጀት ላይ…",
+      "failed": "ይህ መሣሪያ የማጣመሪያ ኮድ ማዘጋጀት አልቻለም። ዘግተው እንደገና ይሞክሩ።",
+      "expired": "የዚህ ኮድ ጊዜ አልፏል። በሁለቱም መሣሪያዎች ዘግተው ከመጀመሪያው ይጀምሩ — አዲስ ኮድ ትንሽ ጊዜ ብቻ ይወስዳል።",
+      "keyConfirmationFailed": "መሣሪያዎቹ አንድ ዓይነት የምስጠራ ቁልፍ ማረጋገጥ ስላልቻሉ ማጣመሩ ቆሟል። እያንዳንዱ መሣሪያ ጽሑፉን እንደያዘ ነው። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ። የምስጠራ ቅንብሮችን ከመቀየርዎ በፊት ሁለቱንም መሣሪያዎች ምትኬ ያስቀምጡ።",
+      "keyMismatch": "ይህ መሣሪያ ሌላውን ማረጋገጥ አልቻለም፦ ከዚህ በፊት አጣምረውታል፣ ግን የተለየ ማንነት አሳይቷል። እንደገና አያጣምሩት — ከመሣሪያዎች ዝርዝር ያስወግዱት፤ ይህን ካልጠበቁ ደግሞ በየትኛው አውታረ መረብ ላይ እንዳሉ ይጠንቀቁ።",
+      "openLabel": "ሌላ መሣሪያ አጣምር",
+      "openHint": "ሁለቱ በቀጥታ እንዲሰመሩ፣ ሌላው መሣሪያ ሊቃኘው የሚችል ኮድ ያሳዩ።",
+      "retention": {
+        "label": "የሲንክ ታሪክ የሚቆይበት ጊዜ",
+        "hint": "ከዚህ በላይ የራቁ መሣሪያዎች ታሪኩን ከመድገም ይልቅ ከአሁኑ ይዘት እንደገና ይገነባሉ።",
+        "days": "{{count}} ቀናት",
+        "oneYear": "1 ዓመት"
+      },
+      "scan": {
+        "title": "የሌላውን መሣሪያ ኮድ አንብብ",
+        "cameraLabel": "ካሜራውን ወደ ኮዱ ያዙሩ",
+        "cameraStartLabel": "ካሜራ ተጠቀም",
+        "cameraStopLabel": "ካሜራውን አቁም",
+        "cameraScanningLabel": "ኮድ በመፈለግ ላይ…",
+        "cameraDeniedLabel": "የካሜራ ፈቃድ ተከልክሏል። አሁንም ፎቶ መጫን ወይም ኮዱን ከታች መለጠፍ ይችላሉ።",
+        "cameraUnavailableLabel": "በዚህ መሣሪያ ላይ ካሜራ የለም። አሁንም ፎቶ መጫን ወይም ኮዱን ከታች መለጠፍ ይችላሉ።",
+        "fileLabel": "የኮዱን ፎቶ ጫን",
+        "pasteLabel": "ወይም የኮዱን ጽሑፍ ይለጥፉ",
+        "submitLabel": "ይህን ኮድ ተጠቀም",
+        "unreadableLabel": "ከዚያ ምስል የማጣመሪያ ኮድ ማንበብ አልተቻለም።",
+        "unrecognised": "ይህ የሌላው መሣሪያ የማጣመሪያ ኮድ አይመስልም።",
+        "wrongSession": "ያ ኮድ የሌላ የማጣመር ሙከራ ነው። ለመጠቀም ከመጀመሪያው ይጀምሩ።",
+        "progress_one": "ከ{{total}} ምልክቶች {{received}} ተነበዋል። ገና የሚቃኝ፦ ምልክት {{missing}}።",
+        "progress_other": "ከ{{total}} ምልክቶች {{received}} ተነበዋል። ገና የሚቃኙ፦ ምልክቶች {{missing}}።",
+        "complete": "ሁሉም ምልክቶች ተነበዋል።"
+      },
+      "authenticating": "የሌላውን መሣሪያ ኮድ በማረጋገጥ ላይ…",
+      "confirm": {
+        "title": "ኮዶቹ መመሳሰላቸውን ያረጋግጡ",
+        "body": "ሁለቱም መሣሪያዎች ተመሳሳይ ስድስት አሃዞች ማሳየት አለባቸው። እንደዚያ ከሆነ ብቻ ይቀጥሉ።",
+        "codeLabel": "የማረጋገጫ ኮድ",
+        "action": "ኮዶቹ ይመሳሰላሉ",
+        "mismatch": "ከተለያዩ ይህን ዘግተው ከመጀመሪያው ይጀምሩ።"
+      },
+      "complete": {
+        "title": "መሣሪያዎቹ ተጣምረዋል",
+        "body": "ይህ መሣሪያና ሌላው መሣሪያዎ አሁን እርስ በርስ ይተማመናሉ።"
+      },
+      "startStep": {
+        "body": "አንዱ መሣሪያ ኮድ ያሳያል፣ ሌላው ይቃኘዋል። ይህ መሣሪያ መጀመሪያ የሚያደርገውን ይምረጡ።",
+        "showAction": "ማጣመር ለመጀመር ኮድ አሳይ",
+        "scanAction": "በሌላው መሣሪያ ያለውን ኮድ ቃኝ"
+      },
+      "offerStep": {
+        "body": "በሌላው መሣሪያ “ሌላ መሣሪያ አጣምር” የሚለውን ከፍተው ይህን ኮድ ይቃኙ።",
+        "scanAction": "ቃኝቶታል — ምላሹን ቃኝ",
+        "showAction": "ኮዴን እንደገና አሳይ",
+        "ownCode": "ይህ የዚሁ መሣሪያ ኮድ ነው። በሌላው ላይ የሚታየውን ይቃኙ።"
+      },
+      "replyStep": {
+        "body": "ሊያልቅ ነው። ይህን ምላሽ በጀመሩበት መሣሪያ ይቃኙ።",
+        "revealAction": "ለሌላው መሣሪያ ኮዱን አሳይ",
+        "done": "ኮዱ ተቃኝቷል",
+        "showAction": "ኮዱን እንደገና አሳይ"
+      }
+    },
+    "devices": {
+      "title": "የመሣሪያ ሲንክ",
+      "subtitle": "ጽሑፍዎን በሁሉም መሣሪያዎችዎ ላይ አንድ ዓይነት ያድርጉ። መሣሪያዎች በቀጥታ እርስ በርስ ይገናኛሉ — ምንም ነገር በአገልጋይ አያልፍም።",
+      "list": {
+        "empty": "እስካሁን ሌላ መሣሪያ የለም። ጽሑፍዎ በሁለቱም ላይ አንድ እንዲሆን አንድ ያጣምሩ።",
+        "thisDevice": "ይህ መሣሪያ",
+        "removed": "ተወግዷል",
+        "added": "{{date}} ተጣምሯል",
+        "lastConnected": "መጨረሻ የተገናኘው {{when}}",
+        "neverConnected": "ከተጣመረ ወዲህ አልተገናኘም",
+        "remove": "አስወግድ",
+        "linkConnected": "ተገናኝቷል",
+        "linkConnecting": "በመገናኘት ላይ",
+        "linkDropped": "ግንኙነቱ ተቋርጧል",
+        "linkIdle": "አልተገናኘም",
+        "reconnect": "ዳግም አገናኝ",
+        "reconnectLabel": "{{name}}ን እንደገና አገናኝ",
+        "reconnectUnnamed": "ይህን የተጣመረ መሣሪያ እንደገና አገናኝ",
+        "removalLimitation": "መሣሪያ ማስወገድ ወዲያውኑ ያቋርጠዋል፣ እንደገና እንዳይገናኝም ይከለክለዋል፤ ግን አስቀድሞ እዚያ ያለውን ጽሑፍ ማጥፋት አይችልም። የጠፋ መሣሪያ አሁንም ሁሉንም እንደያዘ ይቁጠሩ። ማስወገድ ቋሚ አይደለም፦ መሣሪያውን እንደገና ካጣመሩ — አሃዞቹም በሁለቱም በኩል እንደገና ከተረጋገጡ — ሲንኩ ይመለሳል።"
+      }
+    },
+    "profile": {
+      "title": "መገለጫ",
+      "subtitle": "ከሌሎች ጋር ሲሠሩ እንዴት እንደሚታዩ። በዚህ መሣሪያ ላይ ብቻ ይቀመጣል።",
+      "nameLabel": "የሚታይ ስም",
+      "nameHint": "ከሌሎች ጋር ሲሠሩ ከጠቋሚዎ አጠገብ ይታያል። አማራጭ ነው።",
+      "namePlaceholder": "ስም የለሽ",
+      "hueLabel": "የመገኘት ቀለም",
+      "hueHint": "ጠቋሚዎንና ምርጫዎን ለሌሎች የሚያሳይ ቀለም።",
+      "hues": {
+        "presence-1": "የሸክላ ቀለም",
+        "presence-2": "ሰሌዳ ሰማያዊ",
+        "presence-3": "የሻጋታ አረንጓዴ",
+        "presence-4": "ፕለም",
+        "presence-5": "ኦከር"
+      },
+      "privacyNotice": "መገለጫዎ ከዚህ መሣሪያ በፍጹም አይወጣም። ከአንድ በላይ ትር ሲጠቀሙ ጽሑፍዎንና ጠቋሚዎን ያመለክታል።"
+    },
+    "cloud": {
+      "title": "የደመና ሲንክ (ቤታ)",
+      "subtitle": "ይህን ቦታ በመሣሪያዎችዎ መካከል ያስምሩ። ጽሑፍ ከመጫኑ በፊት በዚህ መሣሪያ ላይ ይመሰጠራል — እኛ በፍጹም ልናነበው አንችልም።",
+      "signIn": "ግባ",
+      "signOut": "ውጣ",
+      "signInHint": "መጀመሪያ የይለፍ ሐረግዎን ያዘጋጁ — ጽሑፍዎ መመስጠር እስኪችል ድረስ ሲንክ አይጀምርም።",
+      "signInBlocked": "በዚህ መሣሪያ ላይ ያልተመሰጠረ ጽሑፍ አለ። ከሲንክ በፊት እንዲመሰጠር መጀመሪያ የይለፍ ሐረግዎን ያዘጋጁ።",
+      "signInFailed": "መግባት አልተሳካም። እንደገና ይሞክሩ።",
+      "ack": {
+        "title": "ከመግባትዎ በፊት",
+        "description": "እዚህ ያለው የደመና ሲንክ ሲንክ እንዴት እንደሚሠራ ለማሳየት ብቻ ነው።",
+        "noServer": "መተግበሪያው የራሱ አገልጋይ የለውም — በመሣሪያዎ ላይ የሚሠራ የአካባቢ መተግበሪያ ነው፣ ጽሑፍዎም እዚያ ነው ያለው። ሲንክ ለመሞከር በDexie Cloud በኩል ይቀርባል።",
+        "evaluation": "መለያ ከሌለዎት፣ ሲገቡ የሙከራ መለያ በራስ-ሰር ይፈጠራል። የሙከራ መለያዎች 3 ቀናት ብቻ ይቆያሉ — ከዚያ በኋላ መለያውና የተሰመረው ውሂብ ሊጠፉ ይችላሉ።",
+        "confirmLabel": "ይህ ጊዜያዊ የሙከራ መለያ እንደሆነና የተሰመረው ውሂብ ከ3 ቀናት በኋላ ሊጠፋ እንደሚችል ተረድቻለሁ",
+        "backupLabel": "የአካባቢ የመሣሪያ ሲንክ እና/ወይም ምትኬ አብርቻለሁ (አማራጭ)",
+        "continue": "ቀጥል",
+        "cancel": "ሰርዝ"
+      },
+      "keyless": {
+        "checkingTitle": "መለያዎን በማምጣት ላይ…",
+        "checkingBody": "መለያዎ አስቀድሞ የምስጠራ ቁልፍ እንዳለው በማረጋገጥ ላይ። ይህ ትንሽ ጊዜ ብቻ ይወስዳል።",
+        "fetchFailedTitle": "መለያዎን ማምጣት አልተቻለም",
+        "fetchFailedBody": "መለያዎን ለማረጋገጥ የሲንክ አገልግሎቱን ማግኘት አልቻልንም። በዚህ መሣሪያ ያለው ጽሑፍዎ ደህና ነው።",
+        "fetchRetry": "እንደገና ይሞክሩ",
+        "offlineTitle": "ከመስመር ውጭ ነዎት",
+        "offlineBody": "ወደ መስመር ሲመለሱ መለያዎን ማምጣቱን እንጨርሳለን።",
+        "lockedTitle": "ጽሑፍዎ በዚህ መሣሪያ ላይ ተቆልፏል",
+        "lockedBody": "ይህ መለያ አስቀድሞ የምስጠራ ቁልፍ አለው። እዚህ ለመክፈት በሌላ መሣሪያ የፈጠሩትን የይለፍ ሐረግ ያስገቡ።",
+        "lockedAction": "አሁን ክፈት",
+        "noKeyTitle": "ይህ መለያ እስካሁን የምስጠራ ቁልፍ የለውም",
+        "noKeyBody": "ጽሑፍዎ ከሲንክ በፊት እንዲመሰጠር የይለፍ ሐረግ ያዘጋጁ። ሌሎች መሣሪያዎችዎን ለመክፈትም ይጠቀሙበታል።",
+        "noKeyAction": "ምስጠራ አዘጋጅ"
+      },
+      "forgetDevice": "በዚህ መሣሪያ ላይ ምስጠራን እርሳ",
+      "forgetDeviceHint": "ይህ ቁልፉን ከዚህ አሳሽ ያስወግዳል። የተሰመረው ውሂብና ሌሎች መሣሪያዎችዎ አይነኩም።",
+      "setUp": "ምስጠራ አዘጋጅ",
+      "unlock": "በዚህ መሣሪያ ላይ ክፈት",
+      "email": {
+        "label": "ኢሜይል",
+        "placeholder": "erswo@example.com",
+        "submit": "ቀጥል",
+        "cancel": "ሰርዝ"
+      },
+      "otp": {
+        "label": "የአንድ ጊዜ ኮድ",
+        "submit": "አረጋግጥ",
+        "cancel": "ሰርዝ"
+      },
+      "passphrase": {
+        "title": "የይለፍ ሐረግዎን ይፍጠሩ",
+        "description": "የይለፍ ሐረጉ ጽሑፍዎን ከመጫኑ በፊት ይመሰጥራል። የሚያስታውሱትን ረጅም ነገር ይምረጡ — ቢያንስ 12 ቁምፊዎች።",
+        "label": "የይለፍ ሐረግ",
+        "confirmLabel": "የይለፍ ሐረጉን ያረጋግጡ",
+        "placeholder": "ቢያንስ 12 ቁምፊዎች",
+        "tooShort": "ቢያንስ 12 ቁምፊዎች ይጠቀሙ።",
+        "mismatch": "የይለፍ ሐረጎቹ አይመሳሰሉም።",
+        "strength": "ጥንካሬ",
+        "hintWeak": "ደካማ",
+        "hintFair": "መካከለኛ",
+        "hintStrong": "ጠንካራ",
+        "submit": "ፍጠር",
+        "cancel": "ሰርዝ"
+      },
+      "unlockDialog": {
+        "title": "ይህን መሣሪያ ክፈት",
+        "description": "በዚህ መሣሪያ ላይ ጽሑፍዎን ለመፍታት የይለፍ ሐረግዎን ያስገቡ።",
+        "label": "የይለፍ ሐረግ",
+        "submit": "ክፈት",
+        "cancel": "ሰርዝ",
+        "wrong": "ያ የይለፍ ሐረግ አይመሳሰልም። እንደገና ይሞክሩ ወይም የማገገሚያ ኮድዎን ይጠቀሙ።",
+        "useRecovery": "በምትኩ የማገገሚያ ኮድ ተጠቀም",
+        "recoveryLabel": "የማገገሚያ ኮድ",
+        "recoverySubmit": "መልሰህ አግኝ",
+        "recoveryWrong": "ያ የማገገሚያ ኮድ ከዚህ መለያ ጋር አይመሳሰልም።",
+        "noEscrow": "በዚህ መሣሪያ ላይ የሚከፈት ቁልፍ እስካሁን የለም። መጀመሪያ ይግቡ — የተመሰጠረው ቁልፍ ከመለያዎ ውሂብ ጋር ይመጣል።",
+        "failed": "ሲከፈት ችግር ተፈጥሯል። እንደገና ይሞክሩ።"
+      },
+      "recovery": {
+        "title": "የማገገሚያ ኮድዎን ያስቀምጡ",
+        "description": "ሁሉም መሣሪያዎች የይለፍ ሐረጉን ከረሱ፣ ወደ ተመሰጠረው ጽሑፍዎ ለመመለስ ብቸኛው መንገድ ይህ ነው። ደህንነቱ በተጠበቀ ቦታ ያስቀምጡት — እንደገና ልናሳየው አንችልም።",
+        "passphraseNote": "የይለፍ ሐረጉን በዚህ መሣሪያ ማስታወስ ምቹ ነው፣ በአገልጋዮቻችን ያለውንም ቅጂ ይጠብቃል — ግን መሣሪያው ከጠፋ ወይም ከተሰረቀ አይረዳም።",
+        "codeNote": "ሁሉም መሣሪያዎች የይለፍ ሐረጉን ከረሱ ብቸኛው መንገድ የማገገሚያ ኮዱ ነው። የይለፍ ሐረጉንም ይህን ኮድም ካጡ፣ ጽሑፍዎን መልሶ ማግኘት አይቻልም።",
+        "confirmStored": "የማገገሚያ ኮዴን ደህንነቱ በተጠበቀ ቦታ አስቀምጫለሁ",
+        "done": "ተጠናቋል"
+      },
+      "status": {
+        "label": "ሲንክ",
+        "initial": "በመጀመር ላይ",
+        "notInSync": "ሲንክ በመጠበቅ ላይ",
+        "pushing": "ለውጦችን በመጫን ላይ",
+        "pulling": "ለውጦችን በማውረድ ላይ",
+        "inSync": "የተዘመነ",
+        "offline": "ከመስመር ውጭ",
+        "error": "የሲንክ ችግር"
+      },
+      "reconcile": {
+        "failedTitle": "ሲንኩ መጨረስ አልቻለም",
+        "failedBody": "ከሌሎች መሣሪያዎችዎ የመጡ አንዳንድ ለውጦች ገና አልተተገበሩም። ጽሑፍዎ ደህና ነው — ምንም አልጠፋም።",
+        "retry": "እንደገና ይሞክሩ"
+      },
+      "disclosure": {
+        "title": "አገልጋዩ ማየት የሚችለውና የማይችለው",
+        "hiddenTitle": "በፍጹም የማያየው",
+        "visibleTitle": "የሚያየው",
+        "encrypted": "ጽሑፍዎን። የሰነዶችና የማስታወሻዎች ይዘት፣ ርዕሶች፣ ማብራሪያዎችና የጥቅስ ዝርዝሮች ከመጫናቸው በፊት በዚህ መሣሪያ ላይ ስለሚመሰጠሩ፣ አገልጋዩ የተመሰጠረ ጽሑፍ ብቻ ያከማቻል።",
+        "ids": "የመዝገብ መለያዎችና መዝገቦች እርስ በርስ እንዴት እንደሚገናኙ",
+        "timestamps": "መዝገቦች የተፈጠሩበትና የተቀየሩበት ጊዜ",
+        "kinds": "የማስታወሻ ዓይነቶች፣ እንዲሁም የጥቅስ ቁልፎችና ዓመታት",
+        "email": "የሚገቡበት የኢሜይል አድራሻ",
+        "network": "የሲንክ ሰዓቶችና የIP አድራሻዎ"
+      },
+      "conflict": {
+        "bannerTitle": "እነዚህ ማስታወሻዎች በሌላ መሣሪያ ላይ ተቆልፈዋል",
+        "bannerBody": "ለመክፈት እዚያ የፈጠሩትን የይለፍ ሐረግ ያስገቡ።",
+        "bannerAction": "አሁን ክፈት",
+        "unlockTitle": "ማስታወሻዎችዎን ይክፈቱ",
+        "unlockDescription": "በሌላው መሣሪያዎ የፈጠሩትን የይለፍ ሐረግ ያስገቡ። ከአሁን በኋላ ያንን ይጠቀማሉ።",
+        "unlockLabel": "የይለፍ ሐረግ",
+        "unlockSubmit": "ክፈት",
+        "unlockWrong": "ያ የይለፍ ሐረግ አይመሳሰልም። እንደገና ይሞክሩ።",
+        "noPassphrase": "ያ የይለፍ ሐረግ የለኝም",
+        "eraseTitle": "የመለያው ቅጂ ይሰረዝ?",
+        "eraseBody": "ይህ መሣሪያ ሲሰመር Writer የመለያውን የተመሰጠሩ ማስታወሻዎችና አባሪዎች ይሰርዛል። በዚህ መሣሪያ መክፈት የሚችሉት ጽሑፍ ይቆያል።",
+        "eraseWarningTitle": "ይህ ሊቀለበስ አይችልም",
+        "eraseWarningBody": "የተሰረዘውን ቅጂ ከመለያዎ መልሰው ማግኘት አይችሉም። ሌሎች መሣሪያዎች አሁንም የአካባቢ ቅጂዎችና ምትኬዎች ሊኖሯቸው ይችላል።",
+        "eraseFailed": "Writer የመለያውን ቅጂ መሰረዝ አልቻለም። ወደ ትክክለኛው መለያ መግባትዎን አረጋግጠው እንደገና ይሞክሩ፣ ወይም ማስታወሻዎችዎን ለመክፈት ይመለሱ።",
+        "eraseWord": "ሰርዝ",
+        "eraseConfirmLabel": "ለማረጋገጥ {{word}} ብለው ይጻፉ",
+        "eraseConfirm": "የመለያውን ቅጂ ሰርዝ",
+        "eraseBack": "ተመለስ"
+      },
+      "deviceLimit": {
+        "title": "ይህ መለያ አስቀድሞ አራት መሣሪያዎች አሉት",
+        "body": "የደመና ሲንክ በቤታ ላይ ነው፤ ለአሁኑ አራት መሣሪያዎችን ይደግፋል። ከእንግዲህ የማይጠቀሙበትን መሣሪያ ቦታ ይልቀቁ ወይም ከአንዱ ይውጡ፣ ከዚያ እዚህ እንደገና ይሞክሩ።",
+        "betaNotice": "የደመና ሲንክ በቤታ ላይ ነው፦ ለአሁኑ በአንድ መለያ አራት መሣሪያዎች፣ ወደፊት ተጨማሪ። የአስፈላጊ ጽሑፎችን የአካባቢ ምትኬ ቢያንስ በአንድ መሣሪያ ያስቀምጡ።"
+      },
+      "devices": {
+        "title": "መሣሪያዎችዎ",
+        "count": "ከ{{limit}} መሣሪያዎች {{used}} በጥቅም ላይ",
+        "thisDevice": "ይህ መሣሪያ",
+        "deviceLabel": "መሣሪያ {{number}}",
+        "thisDeviceBadge": "ይህ መሣሪያ",
+        "inactiveBadge": "ቦዘን",
+        "joined": "{{date}} ተቀላቅሏል",
+        "lastSeen": "መጨረሻ የታየው {{when}}",
+        "empty": "እስካሁን መሣሪያ የለም። ጽሑፍዎ ሲመሰጠር ይህ ወደ ዝርዝሩ ይገባል።",
+        "signOut": "ውጣ",
+        "signOutAria": "ከዚህ መሣሪያ ውጣ",
+        "revoke": "ቦታ ልቀቅ",
+        "revokeAria": "የ{{name}}ን ቦታ ልቀቅ",
+        "revokeTitle": "የዚህ መሣሪያ ቦታ ይለቀቅ?",
+        "revokeBody": "ቦታው ወዲያውኑ ነጻ ስለሚሆን ሌላ መሣሪያ ሊወስደው ይችላል። መሣሪያው እንዲወጣ ይጠየቃል፣ እስከዚያ ግን መሰመሩን ይቀጥላል።",
+        "revokeConfirm": "ቦታ ልቀቅ",
+        "revokeCancel": "ሰርዝ"
+      },
+      "revoked": {
+        "title": "በመለያዎ ላይ የዚህ መሣሪያ ቦታ ተለቋል",
+        "body": "ከእንግዲህ ቦታ የለውም። ለመጨረስ ይውጡ — ጽሑፍዎ በዚህ መሣሪያ ላይ ይቆያል።"
+      },
+      "backupNudge": {
+        "title": "እነዚህ ማስታወሻዎች ያሉት በዚህ መሣሪያ ላይ ብቻ ነው",
+        "body": "ምትኬ ለማስቀመጥ ይግቡ። እስከዚያ አሳሹን ካጸዱ ይጠፋሉ።"
+      },
+      "tabTitle": "የደመና ሲንክ",
+      "tabSubtitle": "ጽሑፍዎን በደመና በኩል በመሣሪያዎች መካከል ለማስመር ይግቡ፤ አገልጋዩ ሊያነበው እንዳይችል ይመሰጠራል።"
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "ጠርዙ ላይ ጠፋ",
+    "body": "ያ ገጽ (ገና) የለም።",
+    "goHome": "ወደ ዋና ገጽ ሂድ"
+  },
+  "templates": {
+    "crumb": "01 — አንድ ዓይነት ክፍል",
+    "headingMain": "ምን ዓይነት ቦታ",
+    "headingAccent": "ትጀምራለህ?",
+    "chooseLegend": "አብነት ምረጥ",
+    "stage": {
+      "pre-alpha": "ሙከራ",
+      "alpha": "ቀደምት",
+      "beta": "Beta"
+    },
+    "nameLabel": "ስም",
+    "tagLabel": "መለያ",
+    "syncLabel": "ክላውድ ሲንክ —",
+    "syncValue": "ጠፍቷል፣ አካባቢያዊ",
+    "syncTooltip": "ክላውድ ሲንክ አይደለም — አፕሊኬሽኑ አሁን አካባቢያዊ ብቻ ነው።",
+    "creating": "እየፈጠረ ነው…",
+    "submitLabel": "ወደ {{name}} ግባ",
+    "newSpace": "አዲስ ቦታ",
+    "back": "ተመለስ",
+    "lock": {
+      "mismatchTitle": "የመለያዎ የምስጠራ ቁልፍ ተቀይሯል",
+      "mismatchBody": "ይህ መሣሪያ የተለየ ቁልፍ ስላለው ቦታ መፍጠር ቆሟል። የቁልፍ ግጭቱን በመለያ ቅንብሮች ውስጥ ይፍቱ።",
+      "keylessTitle": "ጽሑፍዎ በዚህ መሣሪያ ላይ ተቆልፏል",
+      "keylessBody": "ያለ ምስጠራ ቁልፍ ስለገቡ ቦታ መፍጠር ቆሟል። በመለያ ቅንብሮች ውስጥ ምስጠራውን ይክፈቱ ወይም ያዘጋጁ።",
+      "lockedTitle": "ጽሑፍዎ ተቆልፏል",
+      "lockedBody": "በዚህ መሣሪያ ምስጠራው ስለተቆለፈ ቦታውን መፍጠር አልተቻለም። በመለያ ቅንብሮች ውስጥ ፈትተው እንደገና ይሞክሩ።",
+      "failedTitle": "ችግር ተፈጥሯል",
+      "failedBody": "ቦታውን መፍጠር አልተቻለም። እንደገና ይሞክሩ።",
+      "action": "የደመና ሲንክ ቅንብሮችን ክፈት"
+    }
+  },
+  "dump": {
+    "headerCount": "Brain space · {{count}} ያልተደረደሩ"
+  },
+  "notebook": {
+    "choosePhotos": "ፎቶዎችን ምረጥ",
+    "takePhoto": "ፎቶ አንሣ",
+    "emptyTitle": "እስካሁን ገጽ የለም",
+    "emptyBody": "ይህን የማስታወሻ ደብተር ለመጀመር ፎቶ ይጨምሩ ወይም ብዙ ምስሎችን ይምረጡ።",
+    "processing": "የማስታወሻ ደብተር ገጾችን በማዘጋጀት ላይ…",
+    "importError": "የተመረጠውን ፎቶ መጨመር አልተቻለም",
+    "remainingPhotos_zero": "ይህ የማስታወሻ ደብተር ሞልቷል። ገጽ ይሰርዙ ወይም ሌላ ደብተር ይምረጡ።",
+    "remainingPhotos_one": "በዚህ ደብተር 1 ተጨማሪ ፎቶ መጨመር ይችላሉ። እንደገና ለመሞከር አንድ ፎቶ ብቻ ይምረጡ።",
+    "remainingPhotos_other": "በዚህ ደብተር እስከ {{count}} ተጨማሪ ፎቶዎች መጨመር ይችላሉ። እንደገና ለመሞከር ጥቂት ፎቶዎችን ይምረጡ።",
+    "pageUnavailable": "የዚህ ደብተር ገጽ ምስል አይገኝም።",
+    "loading": "የማስታወሻ ደብተሩን በመጫን ላይ…",
+    "pageRail": "የማስታወሻ ደብተር ገጾች",
+    "pageLabel": "ገጽ {{page}}",
+    "pagePosition": "ገጽ {{current}} ከ{{total}}",
+    "previousPage": "ቀዳሚ ገጽ",
+    "nextPage": "ቀጣይ ገጽ",
+    "pageActions": "የገጽ ተግባራት",
+    "rotateClockwise": "ወደ ቀኝ አዙር",
+    "moveEarlier": "ወደ ፊት አምጣ",
+    "moveLater": "ወደ ኋላ አድርግ",
+    "deletePage": "ገጽ ሰርዝ",
+    "deletePageTitle": "ገጹ ይሰረዝ?",
+    "deletePageDescription": "ይህ ገጽና የተቀመጡት ምስሎቹ ለዘለቄታው ይሰረዛሉ።",
+    "cancel": "ሰርዝ",
+    "originalView": "ዋናው",
+    "vectorView": "ቬክተር",
+    "vectorPage": "ገጽ {{page}} ቬክተር",
+    "vectorInvalid": "የተቀመጠውን የቬክተር ገጽ ማረጋገጥ አልተቻለም። ዋናው ምስል አሁንም አለ።",
+    "pageActionError": "ይህን የደብተር ገጽ ማዘመን አልተቻለም"
+  },
+  "brainSpace": {
+    "canvas": {
+      "pdfFailed": "ይህን PDF ወደ BrainSpace መጨመር አልተቻለም። ፋይሉ በዚህ ቦታ ቤተ-መጽሐፍት ውስጥ መኖሩን አረጋግጠው እንደገና ይሞክሩ።",
+      "emptyTitle": "ማፍሰስ ይጀምሩ",
+      "emptyHint": "ከታች ካርድ ዓይነት ምረጡ",
+      "pendingHint": "ለማገናኘት shift-click ሌላ ማስታወሻ ላይ · ለመሰናዶ esc ይጫኑ"
+    },
+    "note": {
+      "deleteNote": "ማስታወሻ ሰርዝ",
+      "addPicture": "ምስል አክል",
+      "addPictureCta": "ምስል ጨምር",
+      "openLinkedDoc": "የተያያዘ ሰነድ ክፈት",
+      "openLinkedPdf": "የተገናኘውን PDF ክፈት",
+      "pdfUnavailable": "PDF አይገኝም",
+      "fetchedContent": "የተወሰደ ይዘት",
+      "openDetailsLabel": "ዝርዝሮች ክፈት",
+      "openDetailsTitle": "የዝርዝሮች ፓናል ክፈት",
+      "titlePlaceholder": "ርዕስ",
+      "addTitleCta": "ርዕስ",
+      "bodyEmpty": "(ለመጻፍ ጠቅ አድርጉ)",
+      "viewImage": "{{name}} ይዩ",
+      "removeImage": "{{name}} አስወግዱ",
+      "resize": "ማስታወሻ መጠን ቀይሩ",
+      "days": {
+        "sun": "እሑድ",
+        "mon": "ሰኞ",
+        "tue": "ሠለስ",
+        "wed": "ረቡዕ",
+        "thu": "ሐሙስ",
+        "fri": "ዓርብ",
+        "sat": "ቅዳሜ"
+      }
+    },
+    "drawer": {
+      "title": "የማስታወሻ ዝርዝሮች",
+      "description": "የተመረጠ ማስታወሻ ያርትዑ፤ ግንኙነቶቹን ያስተዳድሩ።",
+      "untitledPlaceholder": "ስም ያልተሰጠ",
+      "titleAriaLabel": "የማስታወሻ ርዕስ",
+      "closeAriaLabel": "መሳቢያ ዝጋ",
+      "bodyLabel": "ሰውነት",
+      "bodyPlaceholder": "ነገር ፃፉ…",
+      "picturesLabel": "ምስሎች",
+      "addPicture": "ምስል አክል",
+      "pictureLimitHint": "{{count}} ወሰን ደርሷል — ሌላ ለማክለል አንዱን አስወግዱ።",
+      "linkedDocLabel": "የተያያዘ ሰነድ",
+      "noLinkedDoc": "— ሰነድ አልተያያዘም —",
+      "untitledDoc": "ስም ያልተሰጠ",
+      "openDoc": "ክፈት",
+      "incomingConnection": "ገቢ ግንኙነት",
+      "outgoingConnection": "ወጪ ግንኙነት",
+      "connectionsHeading": "ግንኙነቶች ({{count}})",
+      "connectionsEmpty": "ለማገናኘት ካንቫሱ ላይ ሌላ ማስታወሻ shift-click ይጫኑ።",
+      "untitledNote": "(ስም ያልተሰጠ)",
+      "removeConnection": "ግንኙነት አስወግዱ",
+      "deleteNote": "ማስታወሻ ሰርዝ"
+    },
+    "kinds": {
+      "note": "ሐሳብ",
+      "char": "ሰው",
+      "place": "ቦታ",
+      "lore": "ዳራ",
+      "question": "ጥያቄ",
+      "source": "ምንጭ",
+      "claim": "አባባል",
+      "figure": "ሥዕላዊ መግለጫ",
+      "todo": "የሚሠራ",
+      "loose-end": "ያልተቋጨ",
+      "blank": "ባዶ",
+      "image": "ምስል",
+      "pdf": "PDF"
+    }
+  },
+  "split": {
+    "title": "የክፈፈጥ እይታ",
+    "mobileWarning": "የክፈፈጥ እይታ ትልቅ ማሳያ ያስፈልጋል።",
+    "mobileNote": "ይህ ሰነድ ፈንቁ Write ሁነት ውስጥ ክፈቱ።",
+    "openInWrite": "በ Write ክፈት →",
+    "leftPrefix": "ግራ —",
+    "rightPrefix": "ቀኝ —",
+    "rightPaneAria": "ቀኝ ፓናል ሰነድ",
+    "noOtherDocs": "(ሌሎች ሰነዶች የሉም)",
+    "brainSpaceOption": "Brain space",
+    "libraryOption": "ቤተ መጻሕፍት",
+    "citationsOption": "ጥቅሶች",
+    "pickDoc": "ከላይ ካለው ዝቅ-ዝቅ ሰነድ ምረጡ።",
+    "dividerAria": "የክፈፈጥ ፓናሎችን ይቀያይሩ"
+  },
+  "citationsDrawer": {
+    "title": "ጥቅሶች",
+    "description": "ለዚህ ቦታ ጥቅሶችን ይፈልጉ፣ ያስገቡ፣ ወደ ውጭ ላኩ።",
+    "close": "ጥቅሶች ዝጋ",
+    "expand": "ጥቅሶች ሙሉ እይታ ውስጥ ክፈት"
+  },
+  "citations": {
+    "types": {
+      "book": "መጽሐፍ",
+      "article": "ጽሑፍ",
+      "chapter": "ምዕራፍ",
+      "misc": "ሌላ"
+    },
+    "title": "ጥቅሶች",
+    "breadcrumb": "ምንጮች / ",
+    "entries": "{{count}} ግቤቶች",
+    "searchPlaceholder": "ደራሲዎች፣ መለያዎች፣ ዓመት…",
+    "upload": ".Bib / .ris አስጫን",
+    "add": "አክል",
+    "cancel": "ሰርዝ",
+    "columns": {
+      "tag": "መለያ",
+      "authors": "ደራሲዎች",
+      "title": "ርዕስ",
+      "year": "ዓመት",
+      "type": "ዓይነት",
+      "used": "ጥቅም ላይ"
+    },
+    "style": "ዘዴ — Chicago (ደራሲ-ቀን)",
+    "exportBib": "ወደ .bib ወደ ውጭ ላክ",
+    "summary": "{{filtered}} ይታያሉ · {{shown}} ይህ ገጽ",
+    "prevPage": "ቀዳሚ ገጽ",
+    "nextPage": "ቀጣይ ገጽ",
+    "empty": "ጥቅሶቹ ገና ምንም",
+    "noMatch": "ምንም ረድፎቹ ፍለጋዎን አያዛምዱም።",
+    "importHint": "የ .bib አስገቡ ወይም ዓካፋ ያክሉ።",
+    "pasteHeader": "BibTeX ወይም ርዕስ ለጥፉ",
+    "addCitation": "ጥቅስ ጨምር",
+    "manualCancel": "ሰርዝ",
+    "adding": "እየጨመረ ነው…",
+    "parsing": "{{name}} እየተነተነ…",
+    "imported": "{{added}} ጥቅስ{{addedPlural}} ገብቷል{{skippedSuffix}}።",
+    "skippedSuffix": "፣ {{skipped}} ድግምት{{skippedPlural}} ተዝሏል",
+    "skippedSuffixShort": "፣ {{skipped}} ተዝሏል",
+    "failed": "ለማተናተን ከሸፈ፡ {{message}}",
+    "failedManual": "ከሸፈ፡ {{message}}",
+    "addedOne": "1 ጥቅስ ታክሏል።",
+    "unknownAuthor": "(ያልታወቀ)",
+    "unknownError": "ያልታወቀ ስህተት",
+    "edit": {
+      "save": "አስቀምጥ",
+      "saving": "እያስቀመጠ ነው…",
+      "cancel": "ሰርዝ",
+      "delete": "ሰርዝ",
+      "edit": "አርትዕ",
+      "tagLabel": "መለያ",
+      "authorsLabel": "ደራሲዎች",
+      "titleLabel": "ርዕስ",
+      "yearLabel": "ዓመት",
+      "typeLabel": "ዓይነት",
+      "duplicateKey": "«{{key}}» መለያ ቀድሞ ጥቅም ላይ ነው።",
+      "updated": "1 ጥቅስ ተሻሽሏል።",
+      "deleteOne": "1 ጥቅስ ተሰርዟል።",
+      "confirmDeleteUsed": "ይህ ጥቅስ ሰነዶቹ ውስጥ {{count}}× ጥቅም ላይ ነው። እናውም ይሰርዝ?",
+      "confirmDeleteSingle": "«{{key}}» ጥቅስ ሰርዝ? ቀልብ የለም።",
+      "untitled": "(ስም ያልተሰጠ)"
+    },
+    "bulk": {
+      "selectedSummary": "{{count}} ተመርጠዋል",
+      "deleteSelected": "ሰርዝ",
+      "setTypePrompt": "ዓይነት ቀይር",
+      "setTypeAria": "ለተመረጡ ጥቅሶቹ ዓይነት ቀይር",
+      "chooseOption": "ምረጥ…",
+      "ariaLabel": "ጅምላ ድርጊቶች",
+      "clearSelection": "ምርጫ ጽዳ",
+      "deleted": "{{count}} ጥቅሶቹ ተሰርዘዋል።",
+      "typeApplied": "{{count}} ጥቅሶቹ ዓይነት {{type}} ተቀይሯል።",
+      "confirmDelete": "{{count}} ጥቅስ(ቶቹ) ሰርዝ? ቀልብ የለም።"
+    },
+    "row": {
+      "selectAllAria": "ሁሉም ጥቅሶቹ ይህ ገጽ ምረጥ",
+      "viewCitationAria": "ጥቅስ {{key}} ይዩ",
+      "selectCitationAria": "ጥቅስ {{key}} ምረጥ",
+      "collapseCitationAria": "ጥቅስ {{key}} አስጠልቅ",
+      "usedCount": "{{count}}× ጥቅም ላይ",
+      "unused": "ጥቅም ላይ ያልዋለ",
+      "copyTag": "መለያ ቅዳ",
+      "copyTagAria": "መለያ {{value}} ቅዳ",
+      "copiedTitle": "ተቀድቷል",
+      "copiedTagAria": "መለያ {{value}} ተቀድቷል"
+    },
+    "manualAdd": {
+      "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "ቤተ መጻሕፍት",
+    "heading": "ቤተ መጻሕፍት",
+    "emptyCaption": "ከጽሑፍዎ ጎን ለማንበብና ለማድመቅ PDF ይጫኑ።",
+    "upload": {
+      "action": "PDF ጨምር",
+      "busy": "PDF በመጨመር ላይ…",
+      "reason": {
+        "failed": "{{name}}ን መጫን አልተቻለም።",
+        "mime": "{{name}} PDF አይደለም።",
+        "size": "{{name}} ከ50 MB ገደብ በላይ ነው።",
+        "not-pdf": "{{name}} ትክክለኛ PDF አይደለም።",
+        "corrupt": "{{name}}ን ማንበብ አልተቻለም — ተበላሽቶ ሊሆን ይችላል።"
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} ገጽ",
+      "pages_other": "{{count}} ገጾች",
+      "openAria": "{{name}}ን ክፈት",
+      "deleteAria": "{{name}}ን ሰርዝ",
+      "deleteTitle": "ይህ PDF ይሰረዝ?",
+      "deleteDescription": "ድምቀቶቹ ይሰረዛሉ። ማስታወሻዎች ጽሑፋቸውን ይይዛሉ፣ ግን ምንጫቸውን ያጣሉ።",
+      "deleteConfirm": "ሰርዝ",
+      "deleteCancel": "ሰርዝ"
+    },
+    "row": {
+      "highlights_one": "{{count}} ድምቀት",
+      "highlights_other": "{{count}} ድምቀቶች",
+      "noHighlights": "—",
+      "menuAria": "የ{{name}} ተግባራት",
+      "menuOpen": "ክፈት",
+      "menuDelete": "ሰርዝ…"
+    },
+    "list": {
+      "counts": "{{pdfs}} PDF · {{annotations}} ማብራሪያዎች",
+      "searchPlaceholder": "ርዕስ፣ ደራሲ፣ መለያ ፈልግ…",
+      "searchLabel": "በቤተ-መጽሐፍት ፈልግ",
+      "filtersLabel": "ቤተ-መጽሐፍቱን አጣራ",
+      "filterAll": "ሁሉም",
+      "filterUnread": "ያልተነበቡ",
+      "filterAnnotated": "ማብራሪያ ያላቸው",
+      "filterCited": "የተጠቀሱ",
+      "citedUnavailable": "የጥቅስ አገናኞች ያስፈልጉታል — እስካሁን አይገኝም።",
+      "sortValue": "ደርድር፦ {{value}}",
+      "sortRecent": "የቅርብ ጊዜ",
+      "sortName": "ስም",
+      "sortPages": "ገጾች",
+      "groupToday": "ዛሬ የተጨመሩ",
+      "groupThisWeek": "በዚህ ሳምንት መጀመሪያ",
+      "empty": "የሚመሳሰል PDF የለም።",
+      "footerShowing": "ከ{{total}} {{shown}} ይታያሉ · ፋይሎችን በዚህ ገጽ የትም ይጣሉ",
+      "footerBrainSpace": "ወደ <strong>brain space</strong> መጨመር አማራጭ ነው — ከአንባቢው፣ ወይም ረድፍ ወደ ሰሌዳው ይጎትቱ",
+      "dropHint": "ለመጨመር PDFዎችን እዚህ ይጣሉ"
+    },
+    "viewer": {
+      "prevPage": "ቀዳሚ ገጽ",
+      "nextPage": "ቀጣይ ገጽ",
+      "pageReadout": "ገጽ {{page}} / {{total}}",
+      "pageLabel": "ገጽ {{page}} ከ{{total}}",
+      "loading": "ገጹን በማሳየት ላይ…",
+      "errorTitle": "ይህን PDF ማሳየት አልተቻለም።",
+      "errorBody": "ፋይሉ ተበላሽቶ ሊሆን ይችላል፣ ወይም አንባቢው መጀመር አልቻለም።",
+      "retry": "እንደገና ይሞክሩ"
+    }
+  },
+  "mediaViewer": {
+    "back": "ወደ ቤተ-መጽሐፍት ተመለስ",
+    "missingTitle": "PDF አልተገኘም",
+    "missingCaption": "ይህ PDF ከእንግዲህ በቤተ-መጽሐፍት ውስጥ የለም።"
+  },
+  "mediaPicker": {
+    "title": "PDF ምረጥ",
+    "description": "ከቤተ-መጽሐፍትዎ PDF ያያይዙ ወይም አዲስ ይጫኑ።",
+    "empty": "እስካሁን PDF የለም — ለማያያዝ አንድ ይጫኑ።",
+    "choose": "ምረጥ"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "ቢጫ",
+      "pink": "ሮዝ",
+      "blue": "ሰማያዊ",
+      "green": "አረንጓዴ",
+      "ash": "ላቬንደር"
+    },
+    "markAria": "ድምቀት፣ {{color}}፦ {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "ምርጫውን አብራራ",
+    "underline": "ሰምር",
+    "strikethrough": "መሰረዣ መስመር",
+    "note": "ማስታወሻ",
+    "cite": "ጥቀስ",
+    "noteEyebrow": "ገ. {{page}} · ድምቀት + ማስታወሻ",
+    "noteCancelHint": "ለመሰረዝ Esc",
+    "noteSaveHint": "↵ አስቀምጥ",
+    "noteSaving": "እያስቀመጠ ነው…",
+    "noteSaveFailed": "ማስታወሻውን ማስቀመጥ አልተቻለም። እንደገና ለመሞከር Enter ይጫኑ።",
+    "notePlaceholder": "ማስታወሻ ይጻፉ…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "ማስታወሻ ጨምር…",
+    "editNote": "ማስታወሻ አርትዕ…",
+    "remove": "{{kind}} አስወግድ",
+    "kinds": {
+      "highlight": "ድምቀት",
+      "underline": "ከስር መስመር",
+      "strikethrough": "መሰረዣ መስመር"
+    }
+  },
+  "pdfHighlights": {
+    "title": "ድምቀቶችና ማስታወሻዎች",
+    "pageLabel": "ገ. {{page}}",
+    "emptyCaption": "ለማድመቅ በPDF ውስጥ ጽሑፍ ይምረጡ።",
+    "timestampWithNote": "{{time}} · ማስታወሻ"
+  },
+  "pdfReader": {
+    "thumbsToggle": "የገጽ ድንክዬዎች",
+    "railToggle": "የአንባቢ ፓነሎች",
+    "info": "የሰነድ መረጃ",
+    "overflow": "ተጨማሪ",
+    "focus": {
+      "enter": "የትኩረት ሁነታ",
+      "exit": "ከትኩረት ሁነታ ውጣ"
+    },
+    "tick": "በገጽ {{page}} ላይ ያለ ድምቀት",
+    "crumbSuffix": " · ገጽ {{page}} ከ{{total}}",
+    "thumbs": {
+      "region": "የገጽ ድንክዬዎች",
+      "page": "ገጽ {{page}}"
+    },
+    "rows": {
+      "name": "ስም",
+      "pages": "ገጾች",
+      "size": "መጠን",
+      "added": "የተጨመረው",
+      "highlights": "ድምቀቶች"
+    },
+    "menu": {
+      "zoomIn": "አጉላ",
+      "zoomOut": "አሳንስ",
+      "resetZoom": "ማጉያውን ዳግም አስጀምር",
+      "addToBrainSpace": "ወደ BrainSpace ጨምር",
+      "openLibrary": "ቤተ-መጽሐፍቱን ክፈት"
+    },
+    "zoom": {
+      "zoomIn": "አጉላ",
+      "zoomOut": "አሳንስ",
+      "reset": "ማጉያውን ዳግም አስጀምር፣ አሁን {{pct}}%"
+    }
+  }
+}

@@ -85,7 +85,7 @@ test('cancelling Save keeps the draft and snapshot, and a failed retry is visibl
 test('BibTeX keeps Unicode text and suggests a plain filename', async ({ page }) => {
   const space = new URL(page.url()).hash.split('/')[2];
   await page.goto('/#/s/' + space + '/citations');
-  await page.getByRole('button', { name: '+ add' }).click();
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
   await page.getByTestId('citations-manual-add-input').fill(
     '@article{trial, author={Writer}, title={Résumé}, year={2026}}',
   );

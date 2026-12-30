@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Tuščias",
+    "tag": "TU",
+    "description": "Pradėk nuo nulio"
+  },
+  "fiction": {
+    "label": "Grožinė kūryba",
+    "tag": "FI",
+    "description": "Romanas · apsakymas · scenarijus"
+  },
+  "humanities": {
+    "label": "Tezė · tyrimai",
+    "tag": "TH",
+    "description": "Ilgas akademinis darbas"
+  },
+  "journal": {
+    "label": "Dienoraštis",
+    "tag": "DI",
+    "description": "Kasdienis, be spaudimo"
+  },
+  "serial": {
+    "label": "Serija",
+    "tag": "SE",
+    "description": "Pasikartojantys esė · naujienlaiškis"
+  },
+  "six": {
+    "label": "Šešios Durys · bendradarbiavimas",
+    "tag": "SD",
+    "description": "Bendras pasaulis · keli autoriai"
+  },
+  "technical": {
+    "label": "Techninis · Mokslinis pranešimas",
+    "tag": "TX",
+    "description": "Mokslinis · metodai · lygtys"
+  },
+  "bioinformatics": {
+    "label": "Bioinformatika",
+    "tag": "BX",
+    "description": "Konvejeriai · metodai · laboratorijos žurnalas"
+  }
+}

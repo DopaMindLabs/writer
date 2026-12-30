@@ -1,0 +1,1314 @@
+{
+  "editor": {
+    "crdtErrorTitle": "Ekki tókst að opna þetta skjal",
+    "crdtErrorBody": "Eitthvað fór úrskeiðis við að undirbúa skjalið fyrir breytingar. Vistaða vinnan þín er örugg.",
+    "crdtErrorRetry": "Reyna aftur",
+    "bodyLabel": "Texti skjals",
+    "emptyTitle": "Autt svæði",
+    "emptyBody": "Veldu skjal í hliðarstikunni til að byrja að skrifa.",
+    "placeholder": "Byrjaðu að skrifa…"
+  },
+  "home": {
+    "subtitle": "Frjálst ritunararalheimur",
+    "titleMain": "LIpsum",
+    "titleAccent": "Writer",
+    "emptyTagline": "Fyrsta rýmið þitt er autt. Veldu sniðmát til að byrja, eða byrjaðu frá grunni.",
+    "tagline": "Ótruflaðar aðstæður fyrir langar ritsmíðar — skáldskapur, rannsóknir, ritgerðir, dagbækur.",
+    "continueWriting": "Halda áfram að skrifa",
+    "startNewSpace": "Byrja nýtt rými",
+    "deviceSync": "Tækjasamstilling",
+    "releaseTitle": "Næsta útgáfa: {{date}}",
+    "releaseBody": "Settu upp staðbundna samstillingarmöppu eða öryggisafrit fyrir næstu útgáfu — gögn sem eru aðeins í þessum vafra gætu glatast.",
+    "releaseCountdown_one": "{{count}} dagur eftir",
+    "releaseCountdown_other": "{{count}} dagar eftir",
+    "syncOffChip": "Samstilling/öryggisafrit ekki virkt · gögn geta glatast",
+    "syncOnChip": "Möppusamstilling virk",
+    "syncOnTitle": "Möppusamstilling virk",
+    "syncOnBody": "Verk þitt samstillist við „{{folder}}” möppuna í þessum tæki.",
+    "warningTitle": "Forskráning útgáfa",
+    "warningBody": "Engin gagnasamstilling. Allt er í vafranum þínum og ef þú hreinsar skyndiminnið tapast vinnan þín. Þú getur kveikt á samstillingu við staðbundna möppu í Altækar Stillingar → Staðbundin samstilling.",
+    "versionLine": "Útgáfa {{version}}"
+  },
+  "about": {
+    "back": "Til baka",
+    "title": "Um",
+    "greeting": "Hæ,",
+    "paragraph1": "Þetta er fyrir höfundinn sem byrjar alltaf upp á nýtt. Þann sem opnar nýtt skjal, skrifar þrjár setningar (eða engar), og eyðir síðan 40 mínútum í að stilla leturgerðina. Þann sem bestu hugmyndirnar koma að klukkan 2 á nóttunni og trufla sig. Þann með fjórtán flipa, sex minnisbækur og drög sem hafa ekki hreyft sig í mánuð.",
+    "paragraph2Before": "Ég veit það, vegna þess að það er ég ",
+    "paragraph2After": ". Ég er með ADHD, einlægni, og líklega aðra -isma sem hafa ekki verið greindir enn. Ég þarf eitthvað sem skilur hinn glundroðakennda en dásamlega heila minn. Stað til að hella öllu úr mér áður en það hverfur (eða byrja að skrifa). Brotin, hálftilfinningarnar, tengingar klukkan 3 að morgni. Allt saman, á einum stað.",
+    "paragraph3": "Svo ég smíðaði þetta rými fyrir okkur. Ég vona að það gefi þér dópamínhlöðun alveg eins og mér þótti gaman að smíða þetta.",
+    "paragraph4Before": "Enn ein hluturinn... Ég trúi á tækni í þágu góðs og hata auglýsingar. Svo þetta verður alltaf laust við auglýsingar og ÓKEYPIS fyrir ekki-viðskiptaleg not. Þú getur gaffaðt það og breytt því eins og þér líkar undir ",
+    "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
+    "statusLabel": "Staða",
+    "statusValueStrong": "{{version}}",
+    "statusValueRest": " — vinnan þín er vistuð í IndexedDB í vafranum þínum. Pörun samstillir hana beint á milli tækjanna þinna og dulkóðuð skýjasamstilling er í beta. Ef þú hreinsar vafragögn tapast allt sem er ekki samstillt annars staðar.",
+    "feedbackBefore": "Ég er enn að smíða þetta og hef margar hugmyndir ",
+    "feedbackAfter": ". Mig langar að heyra hvað virkar, hvað virkar ekki og hvað þú vildir að væri til. Endurgjöf er velkomin.",
+    "sourceLabel": "Uppspretta"
+  },
+  "settings": {
+    "back": "Til baka",
+    "windowTitle": "lotem · stillingar",
+    "breadcrumb": "Altækar Stillingar",
+    "shellSubtitle": "Altækar Stillingar",
+    "comingSoonBadge": "Kemur fljótlega",
+    "helpAria": "Hvað er þetta?",
+    "groups": {
+      "preferences": "Kjörstillingar",
+      "writing": "Ritun",
+      "data": "Gögn",
+      "profile": "Reikningur"
+    },
+    "tabs": {
+      "general": "Almennt",
+      "appearance": "Útlit",
+      "editor": "Ritill",
+      "docInspector": "Skjalaskoðun",
+      "accessibility": "Aðgengi",
+      "typography": "Leturhönnun",
+      "shortcuts": "Lyklaborð",
+      "templates": "Sniðmát",
+      "palettes": "Auðkennilitar",
+      "citations": "Heimildastíll",
+      "annotation": "Athugasemdir",
+      "backups": "Öryggisafrit",
+      "sync": "Möppusamstilling",
+      "deviceSync": "Tækjasamstilling",
+      "export": "Flytja út / inn",
+      "data": "Gögnin þín",
+      "profile": "Prófíll",
+      "about": "Um",
+      "language": "Tungumál",
+      "cloudSync": "Skýjasamstilling"
+    },
+    "language": {
+      "title": "Tungumál",
+      "subtitle": "Veldu tungumál fyrir viðmótið og greinar hjálparmiðstöðvarinnar. Þýðingar sem vantar falla aftur á ensku.",
+      "label": "Viðmótstungumál",
+      "hint": "Breytingar taka strax gildi og eru vistaðar í þessum vafra.",
+      "machineTranslationNotice": "Þýðingar aðrar en enska eru búnar til sjálfvirkt. Fyrirgefðu ef villur eru til staðar — vinsamlegast sendið endurgjöf svo við getum leiðrétt þær.",
+      "feedbackLinkLabel": "senda endurgjöf"
+    },
+    "editor": {
+      "title": "Ritill",
+      "subtitle": "Tækjastikan og ritstjórnartæki. Markdown flýtilyklar (#, >, -, **) virka áfram óháð þessum stillingum.",
+      "floatingToolbarLabel": "Fljótandi tækjastikan",
+      "floatingToolbarHint": "Birtist við auðkenningu eða hægrismell í ritunarham.",
+      "floatingToolbarOff": "Af",
+      "floatingToolbarOn": "Kveikt",
+      "rightClickLabel": "Hægrismellsvalmynd",
+      "rightClickHint": "Skiptu á milli fljótandi tækjastikunnar og innbyggðrar samhengisvalmyndar vafrans.",
+      "rightClickTooltip": "Notaðu innbyggða samhengisvalmyndina við hægrismell í stað fljótandi tækjastikunnar. Tækjastikan birtist áfram við auðkenningu.",
+      "inlineTogglesLabel": "Innbyggð víxlhnöpp",
+      "inlineTogglesHint": "Feitletur og skáleturshnappar í fljótandi tækjastikunni.",
+      "inlineTogglesTooltip": "Fela B og I hnappana í fljótandi tækjastikunni. Markdown flýtilyklar (**, _) virka áfram.",
+      "listDepthLabel": "Dýpt listafaldningar",
+      "listDepthHint": "Hversu djúpt punktalistar og númeraðar listar geta faldast.",
+      "listDepthTooltip": "Hækka eða lækka hámark listafaldningar. Þetta er sem stendur fast við 2 stig.",
+      "templateDefaultsLabel": "Sjálfgefin gildi per sniðmát",
+      "templateDefaultsHint": "Mismunandi sniðmót nota mismunandi snið.",
+      "templateDefaultsTooltip": "Leyfðu hverju sniðmáti (skáldskapur, dagbók, tæknilegt…) að velja sitt eigið sniðsett."
+    },
+    "docInspector": {
+      "title": "Skjalaskoðun",
+      "subtitle": "Veldu hvaða svæði birtast í skjalaskoðuninni. Hvert og eitt er hægt að slökkva á algildu og hnekkja per rými.",
+      "statusLabel": "Staða",
+      "statusHint": "Sýna skjalastöðu og læsa fullkláruðum skjölum gegn breytingum.",
+      "wordLimitLabel": "Orðafjöldamörk",
+      "wordLimitHint": "Sýna orðafjöldamörk sem hægt er að stilla per skjal.",
+      "charLimitLabel": "Stafafjöldamörk",
+      "charLimitHint": "Sýna stafafjöldamörk sem hægt er að stilla per skjal.",
+      "dueDateLabel": "Skiladagur",
+      "dueDateHint": "Sýna skiladag sem hægt er að stilla per skjal.",
+      "highlightLabel": "Auðkenna texta yfir mörk",
+      "highlightHint": "Merkja texta umfram mörkin í ritlinum.",
+      "statusStagesLabel": "Stöðustig",
+      "statusStagesHint": "Veldu hvaða stig birtast í stöðuvalinu.",
+      "on": "Kveikt",
+      "off": "Slökkt",
+      "inherit": "Sjálfgefið ({{state}})",
+      "inheritTooltip": "Erft frá altækum stillingum",
+      "stateOn": "Kveikt",
+      "stateOff": "Slökkt"
+    },
+    "accessibility": {
+      "title": "Aðgengi",
+      "subtitle": "Stilltu viðmótið fyrir þægindi og hjálpartækni. Allar valkostir byrja við núverandi upplifun — ekkert breytist fyrr en þú velur það.",
+      "theme": {
+        "label": "Þema og skerpu",
+        "hint": "Háskerpuþemu uppfylla WCAG AAA skerpu staðalinn.",
+        "light": "Ljóst",
+        "dark": "Dökkt",
+        "hcLight": "Há skerpa (ljóst)",
+        "hcDark": "Há skerpa (dökkt)"
+      },
+      "motion": {
+        "label": "Hreyfing",
+        "hint": "Minnka eða slökkva á viðmótshreyfiörskotum.",
+        "auto": "Passa kerfi",
+        "reduced": "Minnkað",
+        "full": "Fullt"
+      },
+      "textSize": {
+        "label": "Leturstærð",
+        "hint": "Stækka eða minnka lestrar- og ritunarflöt.",
+        "sm": "Lítið",
+        "base": "Sjálfgefið",
+        "lg": "Stórt",
+        "xl": "Mjög stórt"
+      },
+      "lineSpacing": {
+        "label": "Línubil",
+        "hint": "Bæta við andrými milli textalína.",
+        "normal": "Venjulegt",
+        "relaxed": "Rúmgott",
+        "loose": "Vítt"
+      },
+      "linkUnderline": {
+        "label": "Alltaf undirstrika tengla",
+        "hint": "Sýna undirstrikar svo tenglar séu ekki bara greindir á lit."
+      },
+      "focus": {
+        "label": "Aukinn fókusvísir",
+        "hint": "Nota þykkari, háskerpu útlínu við fókus."
+      },
+      "reset": {
+        "label": "Endurstilla á sjálfgefnar stillingar",
+        "hint": "Endurheimta hreyfingu, leturstærð, línubil, tengla og fókus á sjálfgefnar stillingar. Þema þitt helst óbreytt.",
+        "action": "Endurstilla"
+      }
+    },
+    "general": {
+      "title": "Almennt",
+      "subtitle": "Hvernig LIpsum Writer birtist sjálfkrafa. Þetta er ekki eyðileggjandi.",
+      "comingSoonBody": "Þétt þéttleiki, minnkuð hreyfing, sýnileiki lyklaborðs vísbendinga og hvaða yfirlit opnast við ræsingu.",
+      "compactDensityLabel": "Þéttur þéttleiki",
+      "compactDensityHint": "Þrengri raðir í listum, þrengri innfelling alls staðar.",
+      "reduceMotionLabel": "Minnka hreyfingu",
+      "reduceMotionHint": "Sleppa lifandi umskiptum á milli yfirlita.",
+      "keyboardHintsLabel": "Sýna lyklaborðs vísbendingar",
+      "keyboardHintsHint": "Sýna {{modifier}}-lykla flýtileiðir í ábendingum og horni hnappa.",
+      "startupLabel": "Opna við ræsingu",
+      "startupHint": "Það sem þú sérð þegar þú ræsir forritið.",
+      "startupOptions": {
+        "lastView": "Síðasta yfirlit",
+        "home": "Heim",
+        "brainSpace": "Brain space"
+      }
+    },
+    "appearance": {
+      "title": "Útlit",
+      "subtitle": "Litur, letur, þéttleiki. Stemmningin sem þú vilt að þetta setti.",
+      "comingSoonBody": "Sérstakar þemapallettur, áherslulitur og þéttleiki. Þemaskiptirinn í dag er í skynda stillingum heimsreinunnar.",
+      "themeLabel": "Þema",
+      "themeActive": "Kveikt",
+      "themeHint": "Þrjár sérstakar pallettur. Þær stilla allt — blokkalitur, hárþunnar línur, jafnvel kornið.",
+      "themes": {
+        "linen": "Lín",
+        "linenSub": "Sjálfgefið",
+        "studio": "Vinnustofa",
+        "studioSub": "Hlutlægt",
+        "midnight": "Miðnætti",
+        "midnightSub": "Dökkt"
+      },
+      "accentLabel": "Áhersla",
+      "accentHint": "Notað við svif, fókus, virkan ritunarbaug.",
+      "densityLabel": "Þéttleiki",
+      "densityOptions": {
+        "cozy": "Þægilegt",
+        "default": "Sjálfgefið",
+        "compact": "Þétt"
+      }
+    },
+    "templates": {
+      "title": "Sniðmát",
+      "subtitle": "Endurnýtanlegar uppbyggingar fyrir ný rými og skjöl.",
+      "comingSoonBody": "Búðu til þín eigin sniðmát með hlutar, sjálfgefin skjalheiti og texta stinga.",
+      "items": {
+        "fiction": "Skáldskapur",
+        "fictionSub": "Handrit · Heimur · Vinnustofa",
+        "research": "Rannsóknir",
+        "researchSub": "Heimildir · Glósur · Drög",
+        "journal": "Dagbók",
+        "journalSub": "Daglegt · Vikulegt · Hugleiðingar",
+        "essay": "Ritgerð",
+        "essaySub": "Útlíning · Drög · Endanlegt"
+      }
+    },
+    "palettes": {
+      "title": "Auðkennilitar",
+      "subtitle": "Fimm stiga pallettur per rými — nafngreindu og stilltu hvern lit.",
+      "comingSoonBody": "Breyta, vista og skipta um nafngreindar auðkennipalllettur (Sönnunargögn, Til endurskoðunar, Tilvísun…) yfir rými.",
+      "items": {
+        "evidence": "Sönnunargögn",
+        "revise": "Til endurskoðunar",
+        "reference": "Tilvísun",
+        "quote": "Tilvitnun",
+        "loose": "Lausa enda"
+      },
+      "rename": "Endurnefna",
+      "tune": "Stilla"
+    },
+    "citations": {
+      "title": "Heimildastíll",
+      "subtitle": "Sjálfgefinn heimildastíll yfir rými.",
+      "comingSoonBody": "Veldu altækan stíl (Chicago, APA, MLA…) með hnekkingarheimildum per rými.",
+      "styleLabel": "Sjálfgefinn stíll",
+      "styleHint": "Notað þegar ný heimild er sett inn. Hnekking per rými kemur síðar.",
+      "options": {
+        "chicago": "Chicago",
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE"
+      }
+    },
+    "annotation": {
+      "title": "Athugasemdir",
+      "subtitle": "Jaðarglósur og innbyggðar athugasemdir.",
+      "comingSoonBody": "Gerðir athugasemda, sjálfgefinn sýnileiki og útflutningshegðun.",
+      "showMarginLabel": "Sýna jaðarglósur",
+      "showMarginHint": "Athugasemdir flæða í hægri spássíunni þegar pláss er.",
+      "showInlineLabel": "Sýna innbyggð auðkenni",
+      "showInlineHint": "Litur athugasemdarinnar blæðir yfir undirliggjandi texta.",
+      "exportLabel": "Taka með í útflutning",
+      "exportHint": "Athugasemdir eru skrifaðar út ásamt skjalsmegninni."
+    },
+    "export": {
+      "title": "Flytja út / inn",
+      "subtitle": "Færa gögn inn í og út úr LIpsum Writer.",
+      "comingSoonBody": "Fjöldaútflutningur í .zip, innflutningur úr öðrum LIpsum pakka eða Markdown möppu.",
+      "formatLabel": "Útflutningssnið",
+      "formatHint": "Per skjal og per rými útflutningar nota sama sjálfgefna.",
+      "formats": {
+        "markdown": "Markdown",
+        "html": "HTML",
+        "pdf": "PDF",
+        "docx": ".docx",
+        "latex": "LaTeX"
+      },
+      "importLabel": "Flytja inn frá",
+      "importHint": "Settu inn annan LIpsum pakka eða möppu af Markdown skrám.",
+      "importOptions": {
+        "bundle": "LIpsum pakki (.zip)",
+        "markdown": "Markdown mappa",
+        "obsidian": "Obsidian vault"
+      },
+      "importSpaceLabel": "Flytja inn rými",
+      "importSpaceHint": "Settu rými inn í þennan vafra úr Writer safni (.zip) — skyndimyndarniðurhal eða möppusamstillingarútflutningur frá öðrum tæki.",
+      "importChooseFile": "Velja safn…",
+      "importing": "Flytur inn…",
+      "importFailed": "Innflutningur mistókst: {{message}}",
+      "comingSoonLabel": "Fleiri snið",
+      "comingSoonHint": "Fjöldaútflutningur og innflutningur úr Markdown möppum eða Obsidian vaults.",
+      "comingSoonTooltip": "Áætlað — ekki tiltækt enn.",
+      "storageLabel": "Vernd geymslu",
+      "storageHint": "Hvort vafrinn hafi samþykkt að vernda gögn forritsins fyrir sjálfvirkri tiltekt. Beðið er um það sjálfkrafa; ef þú setur forritið upp er mun líklegra að vafrinn samþykki.",
+      "storagePersistent": "Varið",
+      "storageBestEffort": "Án ábyrgðar",
+      "storageUnsupported": "Ekki stutt í þessum vafra"
+    },
+    "data": {
+      "title": "Gögnin þín",
+      "subtitle": "Hvar verk þitt er geymt og hversu mikinn pláss það tekur.",
+      "comingSoonBody": "IndexedDB notkun, geymslumat og einnar smellitilkynnta fullur þurrka.",
+      "storageLabel": "Geymsla notuð",
+      "storageValue": "≈ 12.4 MB · 4 rými, 38 skjöl",
+      "engineLabel": "Geymsluvél",
+      "engineValue": "IndexedDB (staðbundinn vafri)",
+      "wipeLabel": "Eyða öllu",
+      "wipeHint": "Fjarlægir hvert rými, skjal og skyndimynd úr þessum vafra. Þetta er ekki hægt að afturkalla.",
+      "wipeButton": "Eyða staðbundnum gögnum…"
+    },
+    "about": {
+      "title": "Um",
+      "subtitle": "Smíðaupplýsingar og tenglar.",
+      "versionLabel": "Útgáfa",
+      "versionValue": "{{version}}",
+      "commitLabel": "Commit",
+      "builtLabel": "Smíðað",
+      "licenseLabel": "Leyfi",
+      "licenseValue": "PolyForm Noncommercial 1.0.0",
+      "linksLabel": "Tenglar",
+      "links": {
+        "source": "Uppspretta",
+        "changelog": "Breytingaskrá",
+        "feedback": "Senda endurgjöf"
+      }
+    },
+    "typography": {
+      "title": "Leturhönnun",
+      "subtitle": "Sjálfgildi fyrir texta ritilsins í öllum skjölum. Einstök skjöl geta hunsað þau í skjalaskoðaranum.",
+      "comingSoonBody": "Veldu prósaletur, viðmótsletur, sjálfgefna lesturstærð, línuhæð og mál fyrir nýja heima.",
+      "proseFontLabel": "Prósaletur",
+      "uiFontLabel": "Viðmótsletur",
+      "proseSizeLabel": "Prósastærð",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
+      "proseSizeHint": "Sjálfgefið fyrir nýja heima.",
+      "lineHeightLabel": "Línuhæð",
+      "measureLabel": "Mál",
+      "measureHint": "Hámarksbreidd línu.",
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Letur ritils",
+      "editorFontHint": "Letrið á textanum í ritlinum. Fyrirsagnir og annað í viðmótinu breytist ekki.",
+      "editorFontOptions": {
+        "serif": "Með þverstrikum",
+        "sans": "Án þverstrika",
+        "mono": "Jafnbreitt"
+      },
+      "editorSizeLabel": "Textastærð í ritli",
+      "editorSizeHint": "Stærð textans í ritlinum. Hefur aðeins áhrif á ritilinn.",
+      "editorSizeOptions": {
+        "sm": "Lítið",
+        "base": "Sjálfgefið",
+        "lg": "Stórt",
+        "xl": "Mjög stórt"
+      },
+      "previewLabel": "Forskoðun",
+      "previewBody": "Kæmi ný öxi hér, ykist þjófum nú bæði víl og ádrepa. Sævör grét áðan því úlpan var ónýt.",
+      "perDocLabel": "Leturgerð ritils",
+      "perDocHint": "Hunsa altæka sjálfgildið fyrir þetta skjal.",
+      "perDocFontLabel": "Letur",
+      "perDocSizeLabel": "Textastærð",
+      "perDocUseDefault": "Nota sjálfgefið",
+      "perDocInheritedSuffix": "(sjálfgefið)",
+      "followA11yLabel": "Fylgja leturstærð í Aðgengi",
+      "followA11yHint": "Þegar þetta er virkt fylgir textinn í ritlinum líka leturstærðinni á flipanum Aðgengi. Slökktu á þessu til að hafa textastærð ritilsins óháða henni."
+    },
+    "shortcuts": {
+      "title": "Flýtilyklar",
+      "subtitle": "Lyklaborðsbindingar fyrir leiðsögn, snið og hætti.",
+      "comingSoonBody": "Endurbindanlegir flýtilyklar fyrir skrifa/lesa/skipta, einbeiting og snið tækjastöng.",
+      "navHeader": "Leiðsögn",
+      "formatHeader": "Snið",
+      "modeHeader": "Hættir",
+      "items": {
+        "openSettings": "Opna stillingar",
+        "quickSettings": "Skynda stillingar",
+        "findInDoc": "Finna í skjali",
+        "toggleFocus": "Víxla einbeitingu",
+        "toggleInspector": "Víxla skoðun",
+        "bold": "Feitletur",
+        "italic": "Skáletrað",
+        "underline": "Undirstrikað",
+        "heading1": "Fyrirsögn 1",
+        "heading2": "Fyrirsögn 2",
+        "write": "Ritunarham",
+        "read": "Lesham",
+        "split": "Skipt ham"
+      }
+    },
+    "backups": {
+      "title": "Öryggisafrit",
+      "subtitle": "Flytja út, endurheimta og taka skyndimyndir af staðbundnum gögnum þínum.",
+      "comingSoonBody": "Tímasettir staðbundnir skyndimyndaskurðir, handvirkur útflutningur í .zip og endurheimta úr fyrra öryggisafrit.",
+      "intervalLabel": "Sjálfvirkur skyndimyndabilbil",
+      "intervalOptions": {
+        "5min": "5 mín",
+        "10min": "10 mín",
+        "30min": "30 mín",
+        "off": "Slökkt"
+      },
+      "keepLabel": "Geyma",
+      "keepHint": "Eldri skyndimyndir falla sjálfkrafa af.",
+      "keepOptions": {
+        "last50": "Síðustu 50",
+        "days7": "7 dagar",
+        "days30": "30 dagar"
+      },
+      "latestLabel": "Nýjast",
+      "latestValue": "12 mín síðan · 1.190 orð"
+    },
+    "sync": {
+      "title": "Staðbundin samstilling",
+      "subtitle": "Ýttu rýmunum þínum í möppu að eigin vali. Beindu henni að Google Drive, Dropbox eða iCloud möppu til að samstilla yfir tæki.",
+      "unsupportedTitle": "Ekki tiltækt í þessum vafra",
+      "unsupportedBody": "Möppusamstilling þarfnast File System Access API, sem er tiltækt í Chrome, Edge og öðrum Chromium vöfrum á borðtölvu. Skiptu yfir í stuðlaðan vafra til að nota það.",
+      "folderLabel": "Samstillt mappa",
+      "folderHint": "Hvert samstilling skrifar Markdown .zip per rými hér og geymir þær síðustu 5 auk latest.zip. Samstilling er aðskilin frá Öryggisafritum.",
+      "noFolder": "Engin mappa tengd",
+      "chooseFolder": "Velja möppu…",
+      "changeFolder": "Breyta…",
+      "disconnect": "Aftengja",
+      "intervalLabel": "Sjálfvirk samstilling",
+      "intervalHint": "Hversu oft rými samstillast sjálfkrafa á meðan forritið er opið og mappan tengd. Hvert rými getur hnekkt þessum sjálfgefna.",
+      "intervalOff": "Slökkt",
+      "intervalMinutes": "{{count}} mín",
+      "intervalDefault": "Sjálfgefið ({{label}})",
+      "syncLabel": "Handvirk samstilling",
+      "pushOnlyHint": "Ýta-eingöngu sem stendur — þetta skrifar staðbundin gögn þín í möppuna. Að draga breytingar til baka kemur síðar.",
+      "syncNow": "Samstilla núna",
+      "syncNowAll": "Samstilla öll rými",
+      "reconnectHint": "Samstilling er í pásu — vafri þarf möppuheimild aftur fyrir þessa setu. Endurtengdu til að halda áfram handvirkri og sjálfvirkri samstillingu.",
+      "reconnectButton": "Endurtengja",
+      "reconnecting": "Endurtengur…",
+      "syncing": "Samstilli…",
+      "syncFailed": "Samstilling mistókst: {{message}}",
+      "lastSynced": "Síðast samstillt {{when}}",
+      "neverSynced": "Aldrei samstillt",
+      "justNow": "rétt í þessu",
+      "resultsTitle": "Síðasta keyrsla",
+      "spaceOk": "Samstillt",
+      "spaceFailed": "Mistókst",
+      "historyTitle": "Nýlegar samstillingar",
+      "historyEmpty": "Engar samstillingar enn.",
+      "columns": {
+        "when": "Hvenær",
+        "space": "Rými",
+        "kind": "Tegund",
+        "size": "Stærð",
+        "status": "Staða"
+      },
+      "kind": {
+        "auto": "Sjálfvirkt",
+        "manual": "Handvirkt"
+      },
+      "status": {
+        "ok": "Í lagi",
+        "error": "Villa"
+      }
+    },
+    "space": {
+      "breadcrumb": "Rými · Stillingar",
+      "shellSubtitle": "Rýmisstillingar",
+      "loading": "Hleður rými…",
+      "groups": {
+        "thisSpace": "Þetta rými",
+        "sharingMembers": "Deiling og meðlimir",
+        "data": "Gögn",
+        "dangerZone": "Hætta"
+      },
+      "tabs": {
+        "general": "Almennt",
+        "docInspector": "Skjalaskoðun",
+        "template": "Sniðmát",
+        "palette": "Auðkennilitar",
+        "sharing": "Deiling",
+        "members": "Meðlimir",
+        "backups": "Öryggisafrit",
+        "sync": "Samstilling",
+        "export": "Útflutningur",
+        "danger": "Hættusvæði"
+      },
+      "docInspector": {
+        "title": "Skjalaskoðun",
+        "subtitle": "Hnekkja altækum skoðunarstillingum fyrir þetta rými."
+      },
+      "palette": {
+        "title": "Auðkennilitar",
+        "subtitle": "Fimm nafngreind, stillanlegar auðkennilitar fyrir þetta rými.",
+        "comingSoonBody": "Endurnefna, endurlit og endurraða auðkenningahólfum þessa rýmis.",
+        "items": {
+          "evidence": "Sönnunargögn",
+          "revise": "Til endurskoðunar",
+          "reference": "Tilvísun",
+          "quote": "Tilvitnun",
+          "loose": "Lausa enda"
+        },
+        "rename": "Endurnefna",
+        "tune": "Stilla"
+      },
+      "export": {
+        "title": "Útflutningur",
+        "subtitle": "Flytja innihald þessa rýmis yfir í annað tól.",
+        "comingSoonBody": "Útflutningur í Markdown .zip (í dag í gegnum Öryggisafrit), LaTeX, HTML eða PDF — allt á einum stað.",
+        "formatLabel": "Snið",
+        "formatHint": "Markdown kemur fyrst; restin fylgir.",
+        "formats": {
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF",
+          "latex": "LaTeX"
+        },
+        "lastLabel": "Síðasti útflutningur",
+        "lastValue": "Aldrei"
+      },
+      "general": {
+        "title": "Almennt",
+        "subtitle": "Auðkennandi upplýsingar fyrir þetta rými. Breytingar taka strax gildi og samstillast yfir yfirlit.",
+        "nameLabel": "Nafn rýmis",
+        "nameHint": "Sýnt í hliðarstikunni haus og ábendingu rýmisreinuflísar.",
+        "tagLabel": "Merki",
+        "tagHint": "Stuttur kóði (2–4 stafir) sýndur á rýmisreinuflísinni."
+      },
+      "sharing": {
+        "title": "Deiling",
+        "subtitle": "Stjórna hvernig þessu rými er deilt.",
+        "comingSoonBody": "Sýnileiki per rými og deililar. Kemur þegar skýjasamstilling er send.",
+        "visibilityLabel": "Sýnileiki",
+        "visibilityOptions": {
+          "private": "Einkamál",
+          "link": "Allir með tengil",
+          "members": "Meðlimir eingöngu"
+        },
+        "linkLabel": "Deilanlegur tengill",
+        "linkHint": "Lesaðgangur sjálfgefið. Breytingaheimildir fylgja Meðlimum.",
+        "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
+        "copy": "Afrita"
+      },
+      "template": {
+        "title": "Sniðmát",
+        "subtitle": "Skipulags sniðmátið sem þetta rými var búið til með.",
+        "comingSoonBody": "Breyting á sniðmáti rýmis eftir stofnun er ekki studd enn. Kemur þegar við getum flutt kafla og skjöl örugglega.",
+        "currentLabel": "Núverandi sniðmát",
+        "currentValue": "Skáldskapur",
+        "currentSub": "Handrit · Heimur · Vinnustofa",
+        "changeLabel": "Breyta sniðmáti",
+        "changeHint": "Umraðar núverandi köflum og skjölum yfir í nýja sniðmátið.",
+        "changeButton": "Breyta sniðmáti…"
+      },
+      "members": {
+        "title": "Meðlimir",
+        "subtitle": "Meðhöfundar og endurskoðendur með aðgang að þessu rými.",
+        "comingSoonBody": "Bjóða samstarfsmönnum, stjórna hlutverkum og fara yfir breytingar. Kemur með skýjasamstillingu.",
+        "inviteLabel": "Bjóða með tölvupósti",
+        "inviteHint": "Við munum senda þeim tengil til að ganga í þetta rými.",
+        "invitePlaceholder": "nafn@dæmi.is",
+        "inviteButton": "Senda boð",
+        "membersLabel": "Meðlimir",
+        "roles": {
+          "owner": "Eigandi",
+          "editor": "Ritstjóri",
+          "viewer": "Áhorfandi"
+        },
+        "you": "Þú"
+      },
+      "backups": {
+        "title": "Öryggisafrit",
+        "subtitle": "Taktu skyndimynd af þessu svæði sem .zip sem þú getur hlaðið niður, geymt og endurheimt úr.",
+        "retentionHint": "Geymir {{count}} nýlegustu skyndimyndirnar — eldri eru fjarlægðar sjálfkrafa.",
+        "snapshotNow": "Skyndimynd núna",
+        "snapshotting": "Tekur skyndimynd…",
+        "snapshotFailed": "Skyndimynd mistókst: {{message}}",
+        "historyTitle": "Saga",
+        "empty": "Engar skyndimyndir enn — búðu til eina með „skyndimynd núna“.",
+        "columns": {
+          "when": "Hvenær",
+          "kind": "Tegund",
+          "size": "Stærð",
+          "actions": ""
+        },
+        "kind": {
+          "manual": "Handvirkt",
+          "auto": "Sjálfvirkt",
+          "snapshot": "Skyndimynd"
+        },
+        "download": "Hlaða niður",
+        "delete": "Eyða",
+        "deleteConfirm": "Eyða þessari skyndimynd? Þetta er ekki hægt að afturkalla.",
+        "deleted": "Skyndimynd eytt.",
+        "justNow": "Rétt í þessu",
+        "restore": "Endurheimta",
+        "restoreDialogTitle": "Endurheimta þessa skyndimynd?",
+        "restoreDialogBody": "Núverandi innihald þessa rýmis verður skipt út fyrir skyndimyndina. Skyndimynd af núverandi ástandi er vistuð fyrst, svo þú getur afturkallað þessa endurheimtu.",
+        "restoreConfirm": "Endurheimta",
+        "restoreCancel": "Hætta við",
+        "restoring": "Endurheimtir…",
+        "restored": "Skyndimynd endurheimtist.",
+        "restoreFailed": "Endurheimta mistókst: {{message}}",
+        "fileRestoreTitle": "Endurheimta úr niðurhaladu .zip?",
+        "fileRestoreBody": "Flytðu það inn í gegnum Altækar stillingar → Flytja út / inn — það kemur aftur sem nýtt rými og lætur þetta óbreytt."
+      },
+      "sync": {
+        "title": "Samstilling",
+        "subtitle": "Ýttu þessu rými í tengdu möppuna, handvirkt eða á tímaáætlun. Samstilling er aðskilin frá Öryggisafritum.",
+        "folderHint": "Tengdu möppu í Altækar Stillingar → Staðbundin samstilling. Sama mappa er notuð fyrir öll svæði.",
+        "intervalHint": "Hversu oft þetta rými samstillist sjálfkrafa. Veldu Sjálfgefið til að fylgja altæku sjálfvirkri samstillingarstillingu.",
+        "syncNow": "Samstilla þetta rými"
+      },
+      "danger": {
+        "title": "Hættusvæði",
+        "subtitle": "Óafturkræfar aðgerðir. Lestu vandlega áður en þú heldur áfram.",
+        "deleteCardTitle": "Eyða þessu rými",
+        "deleteCardBody": "Fjarlægir þetta rými varanlega ásamt hverju skjali, kafla, Brain space glósu, athugasemd, heimild og tengingu. Þetta er ekki hægt að afturkalla.",
+        "deleteButton": "Eyða þessu rými",
+        "dialogTitle": "Eyða „{{name}}”?",
+        "dialogBody": "Þetta fjarlægir rýmið og allt efni þess varanlega. Þetta er ekki hægt að afturkalla.",
+        "typeToConfirm": "Sláðu inn {{name}} til að staðfesta",
+        "cancel": "Hætta við",
+        "confirm": "Eyða rými"
+      }
+    },
+    "pairing": {
+      "title": "Para annað tæki",
+      "subtitle": "Annað tækið sýnir kóða, hitt skannar hann. Byrjaðu á hvoru sem er.",
+      "qrLabel": {
+        "offer": "Pörunarkóði frá þessu tæki",
+        "answer": "Svarkóði frá þessu tæki"
+      },
+      "payloadLabel": "Eða afritaðu þennan texta í hitt tækið",
+      "tooLarge": "Pörunarkóðinn er of stór til að sýna hann. Hættu við og reyndu aftur.",
+      "symbolPosition": "Tákn {{index}} af {{total}}",
+      "previousSymbol": "Fyrra",
+      "nextSymbol": "Næsta",
+      "creating": "Undirbý kóða tækisins…",
+      "failed": "Tækið gat ekki útbúið pörunarkóða. Lokaðu þessu og reyndu aftur.",
+      "expired": "Kóðinn er útrunninn. Lokaðu þessu á báðum tækjum og byrjaðu aftur — nýr kóði tekur aðeins augnablik.",
+      "keyConfirmationFailed": "Pörunin stöðvaðist því tækin gátu ekki staðfest sama dulkóðunarlykil. Hvort tæki hélt sínum textum. Athugaðu tenginguna og reyndu aftur. Taktu öryggisafrit af báðum tækjum áður en þú breytir dulkóðunarstillingum.",
+      "keyMismatch": "Tækið gat ekki staðfest hitt: þú hefur parað það áður en það sýndi annað auðkenni. Ekki para það aftur — fjarlægðu það af tækjalistanum, og ef þú áttir ekki von á þessu skaltu gæta að því á hvaða neti þú ert.",
+      "openLabel": "Para annað tæki",
+      "openHint": "Sýndu kóða sem hitt tækið getur skannað svo þau samstillist beint.",
+      "retention": {
+        "label": "Geyma samstillingarsögu í",
+        "hint": "Tæki sem eru lengur í burtu byggja sig upp af núverandi efni í stað þess að endurspila söguna.",
+        "days": "{{count}} dagar",
+        "oneYear": "1 ár"
+      },
+      "scan": {
+        "title": "Lesa kóðann af hinu tækinu",
+        "cameraLabel": "Beindu myndavélinni að kóðanum",
+        "cameraStartLabel": "Nota myndavélina",
+        "cameraStopLabel": "Stöðva myndavélina",
+        "cameraScanningLabel": "Leita að kóða…",
+        "cameraDeniedLabel": "Aðgangi að myndavél var hafnað. Þú getur samt hlaðið upp mynd eða límt kóðann hér að neðan.",
+        "cameraUnavailableLabel": "Engin myndavél er á þessu tæki. Þú getur samt hlaðið upp mynd eða límt kóðann hér að neðan.",
+        "fileLabel": "Hlaða upp mynd af kóðanum",
+        "pasteLabel": "Eða límdu texta kóðans",
+        "submitLabel": "Nota þennan kóða",
+        "unreadableLabel": "Ekki tókst að lesa pörunarkóða af myndinni.",
+        "unrecognised": "Þetta lítur ekki út eins og pörunarkóði frá hinu tækinu.",
+        "wrongSession": "Kóðinn tilheyrir annarri pörunartilraun. Byrjaðu aftur til að nota hann.",
+        "progress_one": "Las {{received}} af {{total}} táknum. Á eftir að skanna: tákn {{missing}}.",
+        "progress_other": "Las {{received}} af {{total}} táknum. Á eftir að skanna: tákn {{missing}}.",
+        "complete": "Öll tákn lesin."
+      },
+      "authenticating": "Athuga kóðann af hinu tækinu…",
+      "confirm": {
+        "title": "Athugaðu hvort kóðarnir passa",
+        "body": "Bæði tækin eiga að sýna sömu sex tölustafina. Haltu aðeins áfram ef þau gera það.",
+        "codeLabel": "Staðfestingarkóði",
+        "action": "Kóðarnir passa",
+        "mismatch": "Ef þeir eru ólíkir skaltu loka þessu og byrja aftur."
+      },
+      "complete": {
+        "title": "Tækin eru pöruð",
+        "body": "Þetta tæki og hitt tækið treysta nú hvort öðru."
+      },
+      "startStep": {
+        "body": "Annað tækið sýnir kóða og hitt skannar hann. Veldu hvað þetta tæki gerir fyrst.",
+        "showAction": "Sýna kóða til að hefja pörun",
+        "scanAction": "Skanna kóðann á hinu tækinu"
+      },
+      "offerStep": {
+        "body": "Opnaðu „Para annað tæki“ á hinu tækinu og skannaðu svo þennan kóða.",
+        "scanAction": "Búið að skanna — skanna svarið",
+        "showAction": "Sýna kóðann minn aftur",
+        "ownCode": "Þetta er kóði þessa tækis. Skannaðu þann sem birtist á hinu tækinu."
+      },
+      "replyStep": {
+        "body": "Næstum búið. Skannaðu þetta svar með tækinu sem þú byrjaðir á.",
+        "revealAction": "Sýna kóðann fyrir hitt tækið",
+        "done": "Búið að skanna hann",
+        "showAction": "Sýna kóðann aftur"
+      }
+    },
+    "devices": {
+      "title": "Tækjasamstilling",
+      "subtitle": "Hafðu sömu texta á öllum tækjunum þínum. Tækin tengjast beint hvert við annað — ekkert fer um netþjón.",
+      "list": {
+        "empty": "Engin önnur tæki enn. Paraðu tæki til að hafa sömu texta á báðum.",
+        "thisDevice": "Þetta tæki",
+        "removed": "Fjarlægt",
+        "added": "Parað {{date}}",
+        "lastConnected": "Síðast tengt {{when}}",
+        "neverConnected": "Ekki tengt síðan pörun fór fram",
+        "remove": "Fjarlægja",
+        "linkConnected": "Tengt",
+        "linkConnecting": "Tengist",
+        "linkDropped": "Aftengt",
+        "linkIdle": "Ekki tengt",
+        "reconnect": "Endurtengja",
+        "reconnectLabel": "Endurtengja {{name}}",
+        "reconnectUnnamed": "Endurtengja þetta paraða tæki",
+        "removalLimitation": "Þegar tæki er fjarlægt aftengist það strax og getur ekki tengst aftur, en ekki er hægt að eyða textunum sem þegar eru á því. Gerðu ráð fyrir að týnt tæki hafi enn allt sem það hafði. Þetta er ekki endanlegt: ef þú parar tækið á ný — og tölustafirnir eru staðfestir á báðum tækjum aftur — virkar samstillingin á ný."
+      }
+    },
+    "profile": {
+      "title": "Prófíll",
+      "subtitle": "Hvernig þú birtist í samvinnu. Aðeins geymt á þessu tæki.",
+      "nameLabel": "Birtingarnafn",
+      "nameHint": "Birtist við bendilinn þinn í samvinnu. Valfrjálst.",
+      "namePlaceholder": "Nafnlaus",
+      "hueLabel": "Viðverulitur",
+      "hueHint": "Liturinn sem sýnir öðrum bendilinn þinn og valið.",
+      "hues": {
+        "presence-1": "Terrakotta",
+        "presence-2": "Hellublár",
+        "presence-3": "Mosi",
+        "presence-4": "Plóma",
+        "presence-5": "Okkur"
+      },
+      "privacyNotice": "Prófíllinn þinn fer aldrei af þessu tæki. Hann merkir textana þína og bendilinn þegar þú vinnur í fleiri en einum flipa."
+    },
+    "cloud": {
+      "title": "Skýjasamstilling (beta)",
+      "subtitle": "Samstilltu þetta svæði á milli tækjanna þinna. Textarnir eru dulkóðaðir á þessu tæki áður en þeir eru sendir — við getum aldrei lesið þá.",
+      "signIn": "Skrá inn",
+      "signOut": "Skrá út",
+      "signInHint": "Settu fyrst upp lykilsetningu — samstilling getur ekki hafist fyrr en hægt er að dulkóða textana þína.",
+      "signInBlocked": "Það eru ódulkóðaðir textar á þessu tæki. Settu fyrst upp lykilsetningu svo þeir verði dulkóðaðir fyrir samstillingu.",
+      "signInFailed": "Ekki tókst að skrá þig inn. Reyndu aftur.",
+      "ack": {
+        "title": "Áður en þú skráir þig inn",
+        "description": "Skýjasamstilling er hér aðeins til að sýna hvernig samstilling virkar.",
+        "noServer": "Forritið á engan eigin netþjón — það er staðbundið forrit sem keyrir á tækinu þínu og þar eru textarnir þínir. Samstilling er í boði til prófunar gegnum Dexie Cloud.",
+        "evaluation": "Við innskráningu verður sjálfkrafa til prufureikningur ef þú átt ekki reikning. Prufureikningar gilda aðeins í 3 daga — eftir það gætu reikningurinn og samstillt gögn glatast.",
+        "confirmLabel": "Ég skil að þetta er tímabundinn prufureikningur og að samstillt gögn gætu glatast eftir 3 daga",
+        "backupLabel": "Ég hef kveikt á staðbundinni tækjasamstillingu og/eða öryggisafritun (valfrjálst)",
+        "continue": "Halda áfram",
+        "cancel": "Hætta við"
+      },
+      "keyless": {
+        "checkingTitle": "Sæki reikninginn þinn…",
+        "checkingBody": "Athuga hvort reikningurinn þinn sé þegar með dulkóðunarlykil. Þetta tekur aðeins augnablik.",
+        "fetchFailedTitle": "Við gátum ekki sótt reikninginn þinn",
+        "fetchFailedBody": "Við náðum ekki sambandi við samstillingarþjónustuna til að athuga reikninginn. Textarnir þínir á þessu tæki eru öruggir.",
+        "fetchRetry": "Reyna aftur",
+        "offlineTitle": "Þú ert án nettengingar",
+        "offlineBody": "Við klárum að sækja reikninginn þinn um leið og þú tengist netinu aftur.",
+        "lockedTitle": "Textarnir þínir eru læstir á þessu tæki",
+        "lockedBody": "Þessi reikningur er þegar með dulkóðunarlykil. Sláðu inn lykilsetninguna sem þú bjóst til á öðru tæki til að opna hann hér.",
+        "lockedAction": "Opna núna",
+        "noKeyTitle": "Þessi reikningur er ekki með dulkóðunarlykil enn",
+        "noKeyBody": "Settu upp lykilsetningu til að dulkóða textana þína fyrir samstillingu. Þú notar hana til að opna hin tækin þín.",
+        "noKeyAction": "Setja upp dulkóðun"
+      },
+      "forgetDevice": "Gleyma dulkóðun á þessu tæki",
+      "forgetDeviceHint": "Fjarlægir lykilinn úr þessum vafra. Samstillt gögn og önnur tæki breytast ekki.",
+      "setUp": "Setja upp dulkóðun",
+      "unlock": "Opna á þessu tæki",
+      "email": {
+        "label": "Netfang",
+        "placeholder": "thu@example.com",
+        "submit": "Halda áfram",
+        "cancel": "Hætta við"
+      },
+      "otp": {
+        "label": "Einnota kóði",
+        "submit": "Staðfesta",
+        "cancel": "Hætta við"
+      },
+      "passphrase": {
+        "title": "Búðu til lykilsetningu",
+        "description": "Lykilsetningin dulkóðar textana þína áður en þeir eru sendir. Veldu eitthvað langt sem þú manst — minnst 12 stafi.",
+        "label": "Lykilsetning",
+        "confirmLabel": "Staðfesta lykilsetningu",
+        "placeholder": "Minnst 12 stafir",
+        "tooShort": "Notaðu minnst 12 stafi.",
+        "mismatch": "Lykilsetningarnar passa ekki saman.",
+        "strength": "Styrkur",
+        "hintWeak": "Veik",
+        "hintFair": "Sæmileg",
+        "hintStrong": "Sterk",
+        "submit": "Búa til",
+        "cancel": "Hætta við"
+      },
+      "unlockDialog": {
+        "title": "Opna þetta tæki",
+        "description": "Sláðu inn lykilsetninguna til að afkóða textana þína á þessu tæki.",
+        "label": "Lykilsetning",
+        "submit": "Opna",
+        "cancel": "Hætta við",
+        "wrong": "Lykilsetningin passar ekki. Reyndu aftur eða notaðu endurheimtarkóðann.",
+        "useRecovery": "Nota endurheimtarkóða í staðinn",
+        "recoveryLabel": "Endurheimtarkóði",
+        "recoverySubmit": "Endurheimta",
+        "recoveryWrong": "Endurheimtarkóðinn passar ekki við þennan reikning.",
+        "noEscrow": "Enn er enginn lykill til að opna á þessu tæki. Skráðu þig fyrst inn — dulkóðaði lykillinn fylgir gögnum reikningsins.",
+        "failed": "Eitthvað fór úrskeiðis við opnunina. Reyndu aftur."
+      },
+      "recovery": {
+        "title": "Vistaðu endurheimtarkóðann",
+        "description": "Þetta er eina leiðin aftur að dulkóðuðu textunum þínum ef öll tæki gleyma lykilsetningunni. Geymdu hann á öruggum stað — við getum ekki sýnt hann aftur.",
+        "passphraseNote": "Það er þægilegt að muna lykilsetninguna á þessu tæki og það verndar afritið á netþjónum okkar — en það hjálpar ekki ef tækið týnist eða er stolið.",
+        "codeNote": "Endurheimtarkóðinn er eina leiðin til baka ef öll tæki gleyma lykilsetningunni. Ef þú týnir bæði lykilsetningunni og kóðanum er ekki hægt að endurheimta textana.",
+        "confirmStored": "Ég hef geymt endurheimtarkóðann á öruggum stað",
+        "done": "Lokið"
+      },
+      "status": {
+        "label": "Samstilling",
+        "initial": "Ræsi",
+        "notInSync": "Bíð eftir samstillingu",
+        "pushing": "Sendi breytingar",
+        "pulling": "Sæki breytingar",
+        "inSync": "Uppfært",
+        "offline": "Án nettengingar",
+        "error": "Vandamál með samstillingu"
+      },
+      "reconcile": {
+        "failedTitle": "Ekki tókst að ljúka samstillingu",
+        "failedBody": "Sumar breytingar af hinum tækjunum hafa ekki skilað sér enn. Textarnir þínir eru öruggir — ekkert hefur glatast.",
+        "retry": "Reyna aftur"
+      },
+      "disclosure": {
+        "title": "Hvað netþjónninn sér og sér ekki",
+        "hiddenTitle": "Hvað hann sér aldrei",
+        "visibleTitle": "Hvað hann sér",
+        "encrypted": "Textarnir þínir. Innihald skjala og glósa, titlar, athugasemdir og heimildaupplýsingar eru dulkóðuð á þessu tæki áður en þau eru send, svo netþjónninn geymir aðeins dulkóðaðan texta.",
+        "ids": "Auðkenni færslna og hvernig þær tengjast",
+        "timestamps": "Hvenær færslur voru búnar til og þeim breytt",
+        "kinds": "Tegundir glósa, og lyklar og ártöl heimilda",
+        "email": "Netfangið sem þú skráir þig inn með",
+        "network": "Tímasetningar samstillingar og IP-talan þín"
+      },
+      "conflict": {
+        "bannerTitle": "Þessum glósum var læst á öðru tæki",
+        "bannerBody": "Sláðu inn lykilsetninguna sem þú bjóst til þar til að opna þær.",
+        "bannerAction": "Opna núna",
+        "unlockTitle": "Opnaðu glósurnar þínar",
+        "unlockDescription": "Sláðu inn lykilsetninguna sem þú bjóst til á hinu tækinu. Þú notar hana héðan í frá.",
+        "unlockLabel": "Lykilsetning",
+        "unlockSubmit": "Opna",
+        "unlockWrong": "Lykilsetningin passar ekki. Reyndu aftur.",
+        "noPassphrase": "Ég er ekki með þessa lykilsetningu",
+        "eraseTitle": "Eyða afriti reikningsins?",
+        "eraseBody": "Þegar þetta tæki samstillist eyðir Writer dulkóðuðum glósum og viðhengjum reikningsins. Textarnir sem þú getur opnað á þessu tæki haldast.",
+        "eraseWarningTitle": "Þetta er ekki hægt að afturkalla",
+        "eraseWarningBody": "Þú getur ekki endurheimt eydda afritið af reikningnum. Önnur tæki gætu enn átt staðbundin afrit og öryggisafrit.",
+        "eraseFailed": "Writer gat ekki eytt afriti reikningsins. Athugaðu hvort þú sért á réttum reikningi og reyndu aftur, eða farðu til baka til að opna glósurnar.",
+        "eraseWord": "EYÐA",
+        "eraseConfirmLabel": "Sláðu inn {{word}} til að staðfesta",
+        "eraseConfirm": "Eyða afriti reikningsins",
+        "eraseBack": "Til baka"
+      },
+      "deviceLimit": {
+        "title": "Þessi reikningur er þegar með fjögur tæki",
+        "body": "Skýjasamstilling er í beta og styður fjögur tæki í bili. Losaðu pláss tækis sem þú notar ekki lengur, eða skráðu þig út á einu þeirra, og reyndu svo aftur hér.",
+        "betaNotice": "Skýjasamstilling er í beta: fjögur tæki á reikning í bili, fleiri síðar. Haltu staðbundin öryggisafrit af mikilvægum textum á minnst einu tæki."
+      },
+      "devices": {
+        "title": "Tækin þín",
+        "count": "{{used}} af {{limit}} tækjum í notkun",
+        "thisDevice": "Þetta tæki",
+        "deviceLabel": "Tæki {{number}}",
+        "thisDeviceBadge": "Þetta tæki",
+        "inactiveBadge": "Óvirkt",
+        "joined": "Bættist við {{date}}",
+        "lastSeen": "Síðast séð {{when}}",
+        "empty": "Engin tæki enn. Þetta tæki fer á listann þegar textarnir þínir eru dulkóðaðir.",
+        "signOut": "Skrá út",
+        "signOutAria": "Skrá út af þessu tæki",
+        "revoke": "Losa pláss",
+        "revokeAria": "Losa pláss tækisins {{name}}",
+        "revokeTitle": "Losa pláss þessa tækis?",
+        "revokeBody": "Plássið losnar strax, svo annað tæki getur tekið það. Tækið er beðið um að skrá sig út en heldur áfram að samstilla þar til það gerir það.",
+        "revokeConfirm": "Losa pláss",
+        "revokeCancel": "Hætta við"
+      },
+      "revoked": {
+        "title": "Pláss þessa tækis á reikningnum var losað",
+        "body": "Það á ekki lengur pláss. Skráðu þig út til að ljúka þessu — textarnir verða áfram á tækinu."
+      },
+      "backupNudge": {
+        "title": "Þessar glósur eru aðeins á þessu tæki",
+        "body": "Skráðu þig inn til að taka öryggisafrit. Þangað til glatast þær ef þú hreinsar vafrann."
+      },
+      "tabTitle": "Skýjasamstilling",
+      "tabSubtitle": "Skráðu þig inn til að samstilla texta á milli tækja gegnum skýið, dulkóðaða svo netþjónninn geti ekki lesið þá."
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Týndur í spássíunum",
+    "body": "Sú síða er ekki til (enn).",
+    "goHome": "Fara heim"
+  },
+  "templates": {
+    "crumb": "01 — Eins Konar Herbergi",
+    "headingMain": "Hvers konar rými",
+    "headingAccent": "ert þú að byrja?",
+    "chooseLegend": "Veldu sniðmát",
+    "stage": {
+      "pre-alpha": "Tilraunastig",
+      "alpha": "Snemmbúið",
+      "beta": "Beta"
+    },
+    "nameLabel": "Nafn",
+    "tagLabel": "Merki",
+    "syncLabel": "Skýjasamstilling —",
+    "syncValue": "Slökkt, staðbundið",
+    "syncTooltip": "Skýjasamstilling er ekki tiltæk — þetta forrit er eingöngu staðbundið sem stendur.",
+    "creating": "Býr til…",
+    "submitLabel": "Fara inn í {{name}}",
+    "newSpace": "Nýtt rými",
+    "back": "Til baka",
+    "lock": {
+      "mismatchTitle": "Dulkóðunarlykill reikningsins hefur breyst",
+      "mismatchBody": "Tækið er með annan lykil, svo hlé er á stofnun svæða. Leystu lyklaáreksturinn í reikningsstillingum.",
+      "keylessTitle": "Textarnir þínir eru læstir á þessu tæki",
+      "keylessBody": "Þú ert skráð(ur) inn án dulkóðunarlykils, svo hlé er á stofnun svæða. Opnaðu eða settu upp dulkóðun í reikningsstillingum.",
+      "lockedTitle": "Textarnir þínir eru læstir",
+      "lockedBody": "Ekki tókst að búa til svæðið því dulkóðunin er læst á þessu tæki. Leystu þetta í reikningsstillingum og reyndu aftur.",
+      "failedTitle": "Eitthvað fór úrskeiðis",
+      "failedBody": "Ekki tókst að búa til svæðið. Reyndu aftur.",
+      "action": "Opna stillingar skýjasamstillingar"
+    }
+  },
+  "dump": {
+    "headerCount": "Brain space · {{count}} óflokkaðar"
+  },
+  "notebook": {
+    "choosePhotos": "Velja myndir",
+    "takePhoto": "Taka mynd",
+    "emptyTitle": "Engar síður enn",
+    "emptyBody": "Bættu við mynd eða veldu nokkrar til að byrja á glósubókinni.",
+    "processing": "Undirbý síður glósubókar…",
+    "importError": "Ekki tókst að bæta við valdri mynd",
+    "remainingPhotos_zero": "Glósubókin er full. Eyddu síðu eða veldu aðra glósubók.",
+    "remainingPhotos_one": "Þú getur bætt 1 mynd við glósubókina. Veldu eina mynd til að reyna aftur.",
+    "remainingPhotos_other": "Þú getur bætt allt að {{count}} myndum við glósubókina. Veldu færri myndir til að reyna aftur.",
+    "pageUnavailable": "Mynd þessarar síðu er ekki tiltæk.",
+    "loading": "Hleð glósubók…",
+    "pageRail": "Síður glósubókar",
+    "pageLabel": "Síða {{page}}",
+    "pagePosition": "Síða {{current}} af {{total}}",
+    "previousPage": "Fyrri síða",
+    "nextPage": "Næsta síða",
+    "pageActions": "Síðuaðgerðir",
+    "rotateClockwise": "Snúa réttsælis",
+    "moveEarlier": "Færa framar",
+    "moveLater": "Færa aftar",
+    "deletePage": "Eyða síðu",
+    "deletePageTitle": "Eyða síðu?",
+    "deletePageDescription": "Síðunni og vistuðum myndum hennar verður eytt varanlega.",
+    "cancel": "Hætta við",
+    "originalView": "Upprunaleg",
+    "vectorView": "Vektor",
+    "vectorPage": "Síða {{page}} sem vektor",
+    "vectorInvalid": "Ekki tókst að staðfesta vistuðu vektorsíðuna. Upprunalega myndin er enn tiltæk.",
+    "pageActionError": "Ekki tókst að uppfæra síðu glósubókarinnar"
+  },
+  "brainSpace": {
+    "canvas": {
+      "pdfFailed": "Ekki tókst að bæta PDF-skjalinu við BrainSpace. Athugaðu hvort skráin sé í safni svæðisins og reyndu aftur.",
+      "emptyTitle": "Byrjaðu að hella út",
+      "emptyHint": "Veldu kortatýpu hér að neðan",
+      "pendingHint": "Shift-smelltu á aðra glósu til að tengja · esc til að hætta við"
+    },
+    "note": {
+      "deleteNote": "Eyða glósu",
+      "addPicture": "Bæta við mynd",
+      "addPictureCta": "Bæta við mynd",
+      "openLinkedDoc": "Opna tengt skjal",
+      "openLinkedPdf": "Opna tengt PDF-skjal",
+      "pdfUnavailable": "PDF-skjal ekki tiltækt",
+      "fetchedContent": "Sótt efni",
+      "openDetailsLabel": "Opna upplýsingar",
+      "openDetailsTitle": "Opna upplýsingasvæði",
+      "titlePlaceholder": "Titill",
+      "addTitleCta": "Titill",
+      "bodyEmpty": "(Smelltu til að skrifa)",
+      "viewImage": "Skoða {{name}}",
+      "removeImage": "Fjarlægja {{name}}",
+      "resize": "Breyta stærð glósu",
+      "days": {
+        "sun": "Sun",
+        "mon": "Mán",
+        "tue": "Þri",
+        "wed": "Mið",
+        "thu": "Fim",
+        "fri": "Fös",
+        "sat": "Lau"
+      }
+    },
+    "drawer": {
+      "title": "Glósuupplýsingar",
+      "description": "Breyttu valinni glósu og stjórnaðu tengingum hennar.",
+      "untitledPlaceholder": "Án titils",
+      "titleAriaLabel": "Titill glósu",
+      "closeAriaLabel": "Loka skúffu",
+      "bodyLabel": "Meginmál",
+      "bodyPlaceholder": "Skrifaðu eitthvað…",
+      "picturesLabel": "Myndir",
+      "addPicture": "Bæta við mynd",
+      "pictureLimitHint": "Hámark {{count}} náð — fjarlægðu eina til að bæta við annarri.",
+      "linkedDocLabel": "Tengt skjal",
+      "noLinkedDoc": "— Ekkert tengt skjal —",
+      "untitledDoc": "Án titils",
+      "openDoc": "Opna",
+      "incomingConnection": "Tenging inn",
+      "outgoingConnection": "Tenging út",
+      "connectionsHeading": "Tengingar ({{count}})",
+      "connectionsEmpty": "Shift-smelltu á aðra glósu á striganum til að tengja.",
+      "untitledNote": "(án titils)",
+      "removeConnection": "Fjarlægja tengingu",
+      "deleteNote": "Eyða glósu"
+    },
+    "kinds": {
+      "note": "Hugsun",
+      "char": "Persóna",
+      "place": "Staður",
+      "lore": "Baksaga",
+      "question": "Spurning",
+      "source": "Heimild",
+      "claim": "Staðhæfing",
+      "figure": "Skýringarmynd",
+      "todo": "Verkefni",
+      "loose-end": "Laus endi",
+      "blank": "Autt",
+      "image": "Mynd",
+      "pdf": "PDF"
+    }
+  },
+  "split": {
+    "title": "Skiptur yfirlit",
+    "mobileWarning": "Skiptur yfirlit þarf stærri skjá.",
+    "mobileNote": "Opnaðu þetta skjal í Ritunarham í staðinn.",
+    "openInWrite": "Opna í Write →",
+    "leftPrefix": "Vinstri —",
+    "rightPrefix": "Hægri —",
+    "rightPaneAria": "Skjal í hægri glugga",
+    "noOtherDocs": "(engin önnur skjöl)",
+    "brainSpaceOption": "Brain space",
+    "libraryOption": "Bókasafn",
+    "citationsOption": "Heimildir",
+    "pickDoc": "Veldu skjal úr fellivalmyndinni hér að ofan.",
+    "dividerAria": "Breyta stærð skipttra glugga"
+  },
+  "citationsDrawer": {
+    "title": "Heimildir",
+    "description": "Leita að, flytja inn og flytja út heimildir fyrir þetta rými.",
+    "close": "Loka heimildum",
+    "expand": "Opna heimildir í fullri sýn"
+  },
+  "citations": {
+    "types": {
+      "book": "Bók",
+      "article": "Grein",
+      "chapter": "Kafli",
+      "misc": "Annað"
+    },
+    "title": "Heimildir",
+    "breadcrumb": "Heimildir / ",
+    "entries": "{{count}} færslur",
+    "searchPlaceholder": "Höfundar, merki, ár…",
+    "upload": "Hlaða upp .bib / .ris",
+    "add": "Bæta við",
+    "cancel": "Hætta við",
+    "columns": {
+      "tag": "Merki",
+      "authors": "Höfundar",
+      "title": "Titill",
+      "year": "Ár",
+      "type": "Tegund",
+      "used": "Notað"
+    },
+    "style": "Stíll — Chicago (Höfundur-dagsetning)",
+    "exportBib": "Flytja Út Sem .bib",
+    "summary": "{{filtered}} sýnd · {{shown}} á þessari síðu",
+    "prevPage": "Fyrri síða",
+    "nextPage": "Næsta síða",
+    "empty": "Engar heimildir enn",
+    "noMatch": "Engar raðir passa við leit þína.",
+    "importHint": "Flytja inn .bib eða bæta við handvirkt.",
+    "pasteHeader": "Líma BibTeX eða titil",
+    "addCitation": "Bæta við heimild",
+    "manualCancel": "Hætta við",
+    "adding": "Bætir við…",
+    "parsing": "Þáttar {{name}}…",
+    "imported": "Flutti inn {{added}} heimild{{addedPlural}}{{skippedSuffix}}.",
+    "skippedSuffix": ", sleppti {{skipped}} tvítekningu{{skippedPlural}}",
+    "skippedSuffixShort": ", sleppti {{skipped}}",
+    "failed": "Tókst ekki að þátta: {{message}}",
+    "failedManual": "Mistókst: {{message}}",
+    "addedOne": "Bætti við 1 heimild.",
+    "unknownAuthor": "(óþekktur)",
+    "unknownError": "óþekkt villa",
+    "edit": {
+      "save": "Vista",
+      "saving": "Vistar…",
+      "cancel": "Hætta við",
+      "delete": "Eyða",
+      "edit": "Breyta",
+      "tagLabel": "Merki",
+      "authorsLabel": "Höfundar",
+      "titleLabel": "Titill",
+      "yearLabel": "Ár",
+      "typeLabel": "Tegund",
+      "duplicateKey": "Merki „{{key}}” er þegar í notkun í þessu rými.",
+      "updated": "Uppfærði 1 heimild.",
+      "deleteOne": "Eyddi 1 heimild.",
+      "confirmDeleteUsed": "Þessi heimild er notuð {{count}}× í skjölum þínum. Eyða engu að síður?",
+      "confirmDeleteSingle": "Eyða heimild „{{key}}”? Þetta er ekki hægt að afturkalla.",
+      "untitled": "(án titils)"
+    },
+    "bulk": {
+      "selectedSummary": "{{count}} valin",
+      "deleteSelected": "Eyða",
+      "setTypePrompt": "Stilla tegund",
+      "setTypeAria": "Stilla tegund fyrir valdar heimildir",
+      "chooseOption": "Velja…",
+      "ariaLabel": "Fjöldaaðgerðir",
+      "clearSelection": "Hreinsa",
+      "deleted": "Eyddi {{count}} heimildum.",
+      "typeApplied": "Stillti tegund á {{type}} á {{count}} heimildum.",
+      "confirmDelete": "Eyða {{count}} heimild(um)? Þetta er ekki hægt að afturkalla."
+    },
+    "row": {
+      "selectAllAria": "Velja allar heimildir á þessari síðu",
+      "viewCitationAria": "Skoða heimild {{key}}",
+      "selectCitationAria": "Velja heimild {{key}}",
+      "collapseCitationAria": "Fella saman heimild {{key}}",
+      "usedCount": "{{count}}× notað",
+      "unused": "Ónotað",
+      "copyTag": "Afrita merki",
+      "copyTagAria": "Afrita merki {{value}}",
+      "copiedTitle": "Afritað",
+      "copiedTagAria": "Afritaði merki {{value}}"
+    },
+    "manualAdd": {
+      "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Bókasafn",
+    "heading": "Bókasafn",
+    "emptyCaption": "Hladdu upp PDF-skjali til að lesa og auðkenna við hlið textans þíns.",
+    "upload": {
+      "action": "Bæta við PDF",
+      "busy": "Bæti við PDF…",
+      "reason": {
+        "failed": "Ekki tókst að hlaða upp {{name}}.",
+        "mime": "{{name}} er ekki PDF-skjal.",
+        "size": "{{name}} er stærra en 50 MB hámarkið.",
+        "not-pdf": "{{name}} er ekki gilt PDF-skjal.",
+        "corrupt": "Ekki tókst að lesa {{name}} — skráin gæti verið skemmd."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} síða",
+      "pages_other": "{{count}} síður",
+      "openAria": "Opna {{name}}",
+      "deleteAria": "Eyða {{name}}",
+      "deleteTitle": "Eyða þessu PDF-skjali?",
+      "deleteDescription": "Auðkenningum verður eytt. Glósur halda textanum en missa heimildina.",
+      "deleteConfirm": "Eyða",
+      "deleteCancel": "Hætta við"
+    },
+    "row": {
+      "highlights_one": "{{count}} auðkenning",
+      "highlights_other": "{{count}} auðkenningar",
+      "noHighlights": "—",
+      "menuAria": "Aðgerðir fyrir {{name}}",
+      "menuOpen": "Opna",
+      "menuDelete": "Eyða…"
+    },
+    "list": {
+      "counts": "{{pdfs}} PDF-skjöl · {{annotations}} athugasemdir",
+      "searchPlaceholder": "Leita að titli, höfundi, merki…",
+      "searchLabel": "Leita í safninu",
+      "filtersLabel": "Sía safnið",
+      "filterAll": "Allt",
+      "filterUnread": "Ólesið",
+      "filterAnnotated": "Með athugasemdum",
+      "filterCited": "Vitnað í",
+      "citedUnavailable": "Þarf heimildatengla — ekki í boði enn.",
+      "sortValue": "Raða: {{value}}",
+      "sortRecent": "Nýlegt",
+      "sortName": "Nafn",
+      "sortPages": "Síður",
+      "groupToday": "Bætt við í dag",
+      "groupThisWeek": "Fyrr í vikunni",
+      "empty": "Engin PDF-skjöl passa.",
+      "footerShowing": "Sýni {{shown}} af {{total}} · Slepptu skrám hvar sem er á síðunni",
+      "footerBrainSpace": "Það er valfrjálst að bæta við <strong>brain space</strong> — úr lesaranum, eða dragðu línu á strigann",
+      "dropHint": "Slepptu PDF-skjölum til að bæta þeim við"
+    },
+    "viewer": {
+      "prevPage": "Fyrri síða",
+      "nextPage": "Næsta síða",
+      "pageReadout": "Síða {{page}} / {{total}}",
+      "pageLabel": "Síða {{page}} af {{total}}",
+      "loading": "Birti síðu…",
+      "errorTitle": "Ekki tókst að sýna PDF-skjalið.",
+      "errorBody": "Skráin gæti verið skemmd eða lesarinn gat ekki ræst.",
+      "retry": "Reyna aftur"
+    }
+  },
+  "mediaViewer": {
+    "back": "Aftur í safnið",
+    "missingTitle": "PDF-skjal fannst ekki",
+    "missingCaption": "Þetta PDF-skjal er ekki lengur í safninu."
+  },
+  "mediaPicker": {
+    "title": "Velja PDF-skjal",
+    "description": "Hengdu við PDF-skjal úr safninu eða hladdu upp nýju.",
+    "empty": "Engin PDF-skjöl enn — hladdu upp skjali til að hengja það við.",
+    "choose": "Velja"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Gulur",
+      "pink": "Bleikur",
+      "blue": "Blár",
+      "green": "Grænn",
+      "ash": "Lofnarblár"
+    },
+    "markAria": "Auðkenning, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Merkja valinn texta",
+    "underline": "Undirstrikað",
+    "strikethrough": "Yfirstrikun",
+    "note": "Glósa",
+    "cite": "Vitna",
+    "noteEyebrow": "Bls. {{page}} · Auðkenning + glósa",
+    "noteCancelHint": "Esc hættir við",
+    "noteSaveHint": "↵ Vista",
+    "noteSaving": "Vistar…",
+    "noteSaveFailed": "Ekki tókst að vista glósuna. Ýttu á Enter til að reyna aftur.",
+    "notePlaceholder": "Bættu við glósu…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Bæta við glósu…",
+    "editNote": "Breyta glósu…",
+    "remove": "Fjarlægja: {{kind}}",
+    "kinds": {
+      "highlight": "auðkenning",
+      "underline": "undirstrikun",
+      "strikethrough": "yfirstrikun"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Auðkenningar og glósur",
+    "pageLabel": "Bls. {{page}}",
+    "emptyCaption": "Veldu texta í PDF-skjalinu til að auðkenna hann.",
+    "timestampWithNote": "{{time}} · glósa"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Smámyndir síðna",
+    "railToggle": "Spjöld lesara",
+    "info": "Upplýsingar um skjal",
+    "overflow": "Meira",
+    "focus": {
+      "enter": "Einbeitingarhamur",
+      "exit": "Hætta í einbeitingarham"
+    },
+    "tick": "Auðkenning á síðu {{page}}",
+    "crumbSuffix": " · síða {{page}} af {{total}}",
+    "thumbs": {
+      "region": "Smámyndir síðna",
+      "page": "Síða {{page}}"
+    },
+    "rows": {
+      "name": "Nafn",
+      "pages": "Síður",
+      "size": "Stærð",
+      "added": "Bætt við",
+      "highlights": "Auðkenningar"
+    },
+    "menu": {
+      "zoomIn": "Stækka",
+      "zoomOut": "Minnka",
+      "resetZoom": "Endurstilla aðdrátt",
+      "addToBrainSpace": "Bæta við BrainSpace",
+      "openLibrary": "Opna safnið"
+    },
+    "zoom": {
+      "zoomIn": "Stækka",
+      "zoomOut": "Minnka",
+      "reset": "Endurstilla aðdrátt, nú {{pct}}%"
+    }
+  }
+}

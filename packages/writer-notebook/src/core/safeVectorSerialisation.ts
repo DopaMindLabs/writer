@@ -1,6 +1,6 @@
 import { DEFAULT_SAFE_VECTOR_LIMITS, type SafeVectorLimits } from './limits';
 import type { SafeVectorDocumentV1 } from './safeVector.types';
-import { parseSafeVectorDocument } from './safeVectorValidation';
+import { parseSafeVectorDocument } from './parseSafeVectorDocument';
 
 export const SAFE_VECTOR_DOCUMENT_MIME = 'application/vnd.dopamind.writer-notebook-vector+json';
 

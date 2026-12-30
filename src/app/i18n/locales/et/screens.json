@@ -1,0 +1,1314 @@
+{
+  "editor": {
+    "crdtErrorTitle": "Seda dokumenti ei saanud avada",
+    "crdtErrorBody": "Dokumendi redigeerimiseks ettevalmistamisel läks midagi valesti. Teie salvestatud töö on turvaline.",
+    "crdtErrorRetry": "Proovi uuesti",
+    "bodyLabel": "Dokumendi tekst",
+    "emptyTitle": "Tühi ruum",
+    "emptyBody": "Valige kirjutamise alustamiseks külgribalt dokument.",
+    "placeholder": "Alustage kirjutamist…"
+  },
+  "home": {
+    "subtitle": "Vaba kirjutamise multiversum",
+    "titleMain": "LIpsum",
+    "titleAccent": "Writer",
+    "emptyTagline": "Teie esimene ruum on tühi. Valige mall alustamiseks või alustage nullist.",
+    "tagline": "Häirivabas ruumis pika vormi kirjutamiseks — ilukirjandus, uurimused, esseed, päevikud.",
+    "continueWriting": "Jätka kirjutamist",
+    "startNewSpace": "Alusta uut ruumi",
+    "deviceSync": "Seadmete sünkroonimine",
+    "releaseTitle": "Järgmine versioon: {{date}}",
+    "releaseBody": "Seadistage enne järgmist versiooni kohalik sünkroonimiskaust või varukoopia — ainult selles brauseris olevad andmed võivad kaduma minna.",
+    "releaseCountdown_one": "{{count}} päev jäänud",
+    "releaseCountdown_other": "{{count}} päeva jäänud",
+    "syncOffChip": "Sünkroonimine/varundamine pole lubatud · andmed võivad kaduda",
+    "syncOnChip": "Kausta sünkroonimine sees",
+    "syncOnTitle": "Kausta sünkroonimine lubatud",
+    "syncOnBody": "Teie töö sünkroonitakse selle seadme kaustaga „{{folder}}”.",
+    "warningTitle": "Eelversiooni build",
+    "warningBody": "Andmeid ei sünkroonita. Kõik on teie brauseris ja vahemälu tühjendamisel kaob teie töö. Sünkroonimise kohaliku kaustaga saate lubada: Universaalsed Seaded → Kohalik sünkroonimine.",
+    "versionLine": "Versioon {{version}}"
+  },
+  "about": {
+    "back": "Tagasi",
+    "title": "Teave",
+    "greeting": "Tere,",
+    "paragraph1": "See on kirjanikule, kes alustab ikka uuesti. Sellele, kes avab uue dokumendi, kirjutab kolm lauset (või mitte ühtegi), seejärel veedab 40 minutit fondi kohandamisel. Sellele, kelle parimad ideed saabuvad kell 2 öösel ja hajuvad. Sellele, kellel on neliteist vahekaarti, kuus märkmikku ja mustand, mis pole kuu aega liikunud.",
+    "paragraph2Before": "Ma tean, sest see olen mina ",
+    "paragraph2After": ". Mul on ADHD, autism, tõenäoliselt ka teisi -isme, mida pole veel diagnoositud. Mul on vaja midagi, mis mõistab minu kaootilise, kuid imepärase aju. Koht, kuhu kõik välja valada enne, kui see kaob (või kirjutamist alustada). Katkendid, poolmõtted, kell 3 öösel tekkinud seosed. Kõik, ühes kohas.",
+    "paragraph3": "Nii ehitasin ma selle ruumi meie jaoks. Loodan, et see annab teile dopamiini tõuke samavõrd kui mulle selle loomine.",
+    "paragraph4Before": "Veel üks asi... Ma usun heaks kasutatavasse tehnoloogiasse ja vihkan reklaame. Nii et see on alati reklaamivaba ja TASUTA mitteäriliseks kasutamiseks. Saate seda hargnemist muuta nii nagu soovite ",
+    "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
+    "statusLabel": "Staatus",
+    "statusValueStrong": "{{version}}",
+    "statusValueRest": " — teie töö salvestatakse kohaliku brauseri IndexedDB-sse. Sidumine sünkroonib selle otse teie seadmete vahel ja krüptitud pilvesünkroonimine on beetaversioonis. Brauseri andmete kustutamisel kaob kõik, mida pole mujal sünkroonitud.",
+    "feedbackBefore": "Ma ehitan seda ikka veel ja mul on palju ideid ",
+    "feedbackAfter": ". Tahaksin kuulda, mis toimib, mis mitte ja mida sooviksite olemas olla. Tagasiside on teretulnud.",
+    "sourceLabel": "Allikas"
+  },
+  "settings": {
+    "back": "Tagasi",
+    "windowTitle": "lotem · seaded",
+    "breadcrumb": "Universaalsed Seaded",
+    "shellSubtitle": "Universaalsed Seaded",
+    "comingSoonBadge": "Tulemas peagi",
+    "helpAria": "Mis see on?",
+    "groups": {
+      "preferences": "Eelistused",
+      "writing": "Kirjutamine",
+      "data": "Andmed",
+      "profile": "Konto"
+    },
+    "tabs": {
+      "general": "Üldine",
+      "appearance": "Välimus",
+      "editor": "Redaktor",
+      "docInspector": "Dok. inspektor",
+      "accessibility": "Ligipääsetavus",
+      "typography": "Tüpograafia",
+      "shortcuts": "Klaviatuur",
+      "templates": "Mallid",
+      "palettes": "Esiletõstu paletid",
+      "citations": "Tsiteerimisstiil",
+      "annotation": "Annotatsioonid",
+      "backups": "Varukoopiad",
+      "sync": "Kausta sünkroonimine",
+      "deviceSync": "Seadmete sünkroonimine",
+      "export": "Eksport / import",
+      "data": "Teie andmed",
+      "profile": "Profiil",
+      "about": "Teave",
+      "language": "Keel",
+      "cloudSync": "Pilvesünkroonimine"
+    },
+    "language": {
+      "title": "Keel",
+      "subtitle": "Valige keel liidese ja Abikeskuse artiklite jaoks. Puuduvad tõlked asendatakse inglise keelega.",
+      "label": "Liidese keel",
+      "hint": "Muudatused rakenduvad kohe ja salvestatakse selles brauseris.",
+      "machineTranslationNotice": "Tõlked, välja arvatud inglise keeles, luuakse automaatselt. Vabandame võimalike vigade eest — palun saatke tagasidet, et saaksime neid parandada.",
+      "feedbackLinkLabel": "saada tagasidet"
+    },
+    "editor": {
+      "title": "Redaktor",
+      "subtitle": "Tööriistariba ja kirjutamise vahendid. Markdown kiirklahvid (#, >, -, **) töötavad olenemata nendest seadetest.",
+      "floatingToolbarLabel": "Hõljuv tööriistariba",
+      "floatingToolbarHint": "Ilmub esiletõstmisel või paremklõpsamisel kirjutamisrežiimis.",
+      "floatingToolbarOff": "Väljas",
+      "floatingToolbarOn": "Sees",
+      "rightClickLabel": "Paremklõpsu menüü",
+      "rightClickHint": "Lülitage hõljuva tööriistariba ja brauseri natiivse kontekstimenüü vahel.",
+      "rightClickTooltip": "Kasutage paremklõpsamisel brauseri natiivset kontekstimenüüd hõljuva tööriistariba asemel. Tööriistariba ilmub ikka esiletõstmisel.",
+      "inlineTogglesLabel": "Reasisesed lülitid",
+      "inlineTogglesHint": "Rasvase ja kaldkirja nupud hõljuvas tööriistaribal.",
+      "inlineTogglesTooltip": "Peida B ja I nupud hõljuvast tööriistaribast. Markdown kiirklahvid (**, _) töötavad edasi.",
+      "listDepthLabel": "Loendi pesastamissügavus",
+      "listDepthHint": "Kui sügavale saavad täpp- ja nummerdatud loendid pesastuda.",
+      "listDepthTooltip": "Tõsta või alanda loendi pesastamise piirangut. Praegu fikseeritud 2 tasemele.",
+      "templateDefaultsLabel": "Malli vaikeväärtused",
+      "templateDefaultsHint": "Erinevad vormindamise alamhulgad iga malli jaoks.",
+      "templateDefaultsTooltip": "Laske igal mallil (ilukirjandus, päevik, tehniline…) valida oma vormindamise alamhulk."
+    },
+    "docInspector": {
+      "title": "Dok. inspektor",
+      "subtitle": "Valige, millised väljad dokumendi inspektoris ilmuvad. Igaüks saab universaalselt välja lülitada ja ruumi kaupa tühistada.",
+      "statusLabel": "Staatus",
+      "statusHint": "Kuva dokumendi staatus ja lukusta lõpetatud dokumendid muutmise eest.",
+      "wordLimitLabel": "Sõnade limiit",
+      "wordLimitHint": "Kuva sõnade arvu limiit, mida saab iga dokumendi jaoks seada.",
+      "charLimitLabel": "Märkide limiit",
+      "charLimitHint": "Kuva märkide arvu limiit, mida saab iga dokumendi jaoks seada.",
+      "dueDateLabel": "Tähtaeg",
+      "dueDateHint": "Kuva tähtaeg, mida saab iga dokumendi jaoks seada.",
+      "highlightLabel": "Tõsta esile limiiti ületav tekst",
+      "highlightHint": "Märgi redaktoris limiiti ületav tekst.",
+      "statusStagesLabel": "Staatuse etapid",
+      "statusStagesHint": "Valige, millised etapid staatuse valijas ilmuvad.",
+      "on": "Sees",
+      "off": "Väljas",
+      "inherit": "Vaikimisi ({{state}})",
+      "inheritTooltip": "Päritakse universaalsetest seadetest",
+      "stateOn": "Sees",
+      "stateOff": "Väljas"
+    },
+    "accessibility": {
+      "title": "Ligipääsetavus",
+      "subtitle": "Kohandage liides mugavuse ja abitehnoloogia jaoks. Iga valik algab praegusest kogemusest — miski ei muutu, kuni te seda ei vali.",
+      "theme": {
+        "label": "Teema ja kontrast",
+        "hint": "Kõrge kontrasti teemad vastavad WCAG AAA kontrasti standardile.",
+        "light": "Hele",
+        "dark": "Tume",
+        "hcLight": "Kõrge kontrast (hele)",
+        "hcDark": "Kõrge kontrast (tume)"
+      },
+      "motion": {
+        "label": "Liikumine",
+        "hint": "Vähenda või keela liidese animatsioonid.",
+        "auto": "Sobita süsteemiga",
+        "reduced": "Vähendatud",
+        "full": "Täis"
+      },
+      "textSize": {
+        "label": "Teksti suurus",
+        "hint": "Skaala lugemise ja kirjutamise pinda.",
+        "sm": "Väike",
+        "base": "Vaikimisi",
+        "lg": "Suur",
+        "xl": "Väga suur"
+      },
+      "lineSpacing": {
+        "label": "Reavahe",
+        "hint": "Lisa proosakujundile ridade vahele hingamisruumi.",
+        "normal": "Tavaline",
+        "relaxed": "Lõdvestatud",
+        "loose": "Lõtv"
+      },
+      "linkUnderline": {
+        "label": "Alati allajoonitud lingid",
+        "hint": "Kuva allajoonimised, et lingid ei sõltuks ainult värvust."
+      },
+      "focus": {
+        "label": "Täiustatud fookusindikator",
+        "hint": "Kasuta fookuse jaoks paksemat, suurema kontrastiga piirdjoont."
+      },
+      "reset": {
+        "label": "Lähtesta vaikeväärtustele",
+        "hint": "Taasta liikumine, teksti suurus, reavahe, lingid ja fookus vaikeväärtustele. Teie teema jääb muutumatuks.",
+        "action": "Lähtesta"
+      }
+    },
+    "general": {
+      "title": "Üldine",
+      "subtitle": "Kuidas LIpsum Writer vaikimisi kuvatakse. Miski siin pole destruktiivne.",
+      "comingSoonBody": "Kompaktne tihedus, liikumise vähendamine, klaviatuurivihjete nähtavus ja milline vaade käivitamisel avaneb.",
+      "compactDensityLabel": "Kompaktne tihedus",
+      "compactDensityHint": "Tihedamad read loendites, tihedam polster kõikjal.",
+      "reduceMotionLabel": "Vähenda liikumist",
+      "reduceMotionHint": "Jäta vahele animeeritud üleminekud vaadete vahel.",
+      "keyboardHintsLabel": "Kuva klaviatuurivihjeid",
+      "keyboardHintsHint": "Kuva {{modifier}}-klahvi kiirklahve kohtspikrites ja nuppude nurgas.",
+      "startupLabel": "Ava käivitamisel",
+      "startupHint": "Mida näete, kui käivitate rakenduse.",
+      "startupOptions": {
+        "lastView": "Viimane vaade",
+        "home": "Avaleht",
+        "brainSpace": "Brain space"
+      }
+    },
+    "appearance": {
+      "title": "Välimus",
+      "subtitle": "Värv, kiri, tihedus. Meeleolu, mida soovite luua.",
+      "comingSoonBody": "Kureeritud teemapaletid, aktsentvärvus ja tihedus. Tänane teema lüliti asub maailma rööbas' kiirseadetes.",
+      "themeLabel": "Teema",
+      "themeActive": "Sees",
+      "themeHint": "Kolm kureeritud paletti. Need häälestuvad kõike — blokivärvid, juukseniidid, isegi tera.",
+      "themes": {
+        "linen": "Lina",
+        "linenSub": "Vaikimisi",
+        "studio": "Stuudio",
+        "studioSub": "Neutraalne",
+        "midnight": "Kesköö",
+        "midnightSub": "Tume"
+      },
+      "accentLabel": "Aktsent",
+      "accentHint": "Kasutatakse hover'i, fookuse, aktiivse redigeerimisringi jaoks.",
+      "densityLabel": "Tihedus",
+      "densityOptions": {
+        "cozy": "Hubane",
+        "default": "Vaikimisi",
+        "compact": "Kompaktne"
+      }
+    },
+    "templates": {
+      "title": "Mallid",
+      "subtitle": "Korduvkasutatavad karkassid uute ruumide ja dokumentide jaoks.",
+      "comingSoonBody": "Looge oma mallid sektsioonide, vaikimisi dokumendinimede ja proosatükkidega.",
+      "items": {
+        "fiction": "Ilukirjandus",
+        "fictionSub": "Käsikiri · Maailm · Töötuba",
+        "research": "Uurimus",
+        "researchSub": "Allikad · Märkmed · Mustandid",
+        "journal": "Päevik",
+        "journalSub": "Igapäevane · Iganädalane · Mõtisklused",
+        "essay": "Essee",
+        "essaySub": "Ülevaade · Mustandid · Lõplik"
+      }
+    },
+    "palettes": {
+      "title": "Esiletõstu paletid",
+      "subtitle": "Viie pesaga paletid iga ruumi kohta — nimetage ja häälestage iga värv.",
+      "comingSoonBody": "Redigeerige, salvestage ja vahetage nimetatud esiletõstu palette (Tõendid, Ülevaatamiseks, Viide…) ruumide vahel.",
+      "items": {
+        "evidence": "Tõendid",
+        "revise": "Ülevaatamiseks",
+        "reference": "Viide",
+        "quote": "Tsitaat",
+        "loose": "Lahtine ots"
+      },
+      "rename": "Nimeta ümber",
+      "tune": "Häälesta"
+    },
+    "citations": {
+      "title": "Tsiteerimisstiil",
+      "subtitle": "Vaikimisi tsiteerimisstiil kõikides ruumides.",
+      "comingSoonBody": "Valige universaalne stiil (Chicago, APA, MLA…) ruumipõhiste tühistamisvõimalustega.",
+      "styleLabel": "Vaikimisi stiil",
+      "styleHint": "Kasutatakse uue tsitaadi lisamisel. Ruumipõhised tühistamised tulevad hiljem.",
+      "options": {
+        "chicago": "Chicago",
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE"
+      }
+    },
+    "annotation": {
+      "title": "Annotatsioonid",
+      "subtitle": "Ääremärkused ja reasisesed annotatsioonid.",
+      "comingSoonBody": "Annotatsiooni liigid, nähtavuse vaikeväärtused ja ekspordi käitumine.",
+      "showMarginLabel": "Kuva ääremärkused",
+      "showMarginHint": "Annotatsioonid hõljuvad paremas servas, kui ruumi on.",
+      "showInlineLabel": "Kuva reasisesed esiletõstud",
+      "showInlineHint": "Annotatsiooni värv imendub alloleva teksti sisse.",
+      "exportLabel": "Kaasa eksportides",
+      "exportHint": "Annotatsioonid kirjutatakse välja koos dokumendi põhiosaga."
+    },
+    "export": {
+      "title": "Eksport / import",
+      "subtitle": "Liigutage andmeid LIpsum Writeri sisse ja välja.",
+      "comingSoonBody": "Hulgieksport .zip-i, import teisest LIpsum paketist või Markdown kataloogist.",
+      "formatLabel": "Ekspordi vorming",
+      "formatHint": "Dokumendi ja ruumi eksportid kasutavad sama vaikeväärtust.",
+      "formats": {
+        "markdown": "Markdown",
+        "html": "HTML",
+        "pdf": "PDF",
+        "docx": ".docx",
+        "latex": "LaTeX"
+      },
+      "importLabel": "Impordi allikast",
+      "importHint": "Too sisse teine LIpsum pakett või Markdown failide kataloog.",
+      "importOptions": {
+        "bundle": "LIpsum pakett (.zip)",
+        "markdown": "Markdown kaust",
+        "obsidian": "Obsidian vault"
+      },
+      "importSpaceLabel": "Impordi ruum",
+      "importSpaceHint": "Too ruum sellesse brauserisse Writer arhiivist (.zip) — hetktõmmise allalaadimine või kausta-sünkroonimise eksport teisest seadmest.",
+      "importChooseFile": "Vali arhiiv…",
+      "importing": "Importimine…",
+      "importFailed": "Import ebaõnnestus: {{message}}",
+      "comingSoonLabel": "Rohkem vorminguid",
+      "comingSoonHint": "Hulgieksport ja -import Markdown kaustadest või Obsidian vault'idest.",
+      "comingSoonTooltip": "Planeeritud — pole veel saadaval.",
+      "storageLabel": "Salvestusruumi kaitse",
+      "storageHint": "Kas brauser on nõustunud kaitsma selle rakenduse andmeid automaatse puhastuse eest. Seda küsitakse automaatselt; rakenduse paigaldamisel nõustuvad brauserid palju tõenäolisemalt.",
+      "storagePersistent": "Kaitstud",
+      "storageBestEffort": "Garantiita",
+      "storageUnsupported": "See brauser ei toeta"
+    },
+    "data": {
+      "title": "Teie andmed",
+      "subtitle": "Kus teie töö elab ja kui palju ruumi see võtab.",
+      "comingSoonBody": "IndexedDB kasutus, salvestusruumi hinnang ja ühe klõpsuga täielik pühkimine.",
+      "storageLabel": "Kasutatud salvestusruum",
+      "storageValue": "≈ 12.4 MB · 4 ruumi, 38 dok.",
+      "engineLabel": "Salvestusmootor",
+      "engineValue": "IndexedDB (kohalik brauser)",
+      "wipeLabel": "Kustuta kõik",
+      "wipeHint": "Eemaldab iga ruumi, dokumendi ja hetktõmmise sellest brauserist. Seda ei saa tagasi võtta.",
+      "wipeButton": "Kustuta kohalikud andmed…"
+    },
+    "about": {
+      "title": "Teave",
+      "subtitle": "Versiooni info ja lingid.",
+      "versionLabel": "Versioon",
+      "versionValue": "{{version}}",
+      "commitLabel": "Commit",
+      "builtLabel": "Koostatud",
+      "licenseLabel": "Litsents",
+      "licenseValue": "PolyForm Noncommercial 1.0.0",
+      "linksLabel": "Lingid",
+      "links": {
+        "source": "Allikas",
+        "changelog": "Muudatuste logi",
+        "feedback": "Saada tagasidet"
+      }
+    },
+    "typography": {
+      "title": "Tüpograafia",
+      "subtitle": "Redaktori teksti vaikeväärtused kõigis dokumentides. Üksikud dokumendid saavad need dokumendiinspektoris asendada.",
+      "comingSoonBody": "Valige proosafont, UI font, vaikimisi lugemissuurus, reavahekõrgus ja mõõt uute maailmade jaoks.",
+      "proseFontLabel": "Proosafont",
+      "uiFontLabel": "UI font",
+      "proseSizeLabel": "Proosasuurus",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
+      "proseSizeHint": "Vaikimisi uute maailmade jaoks.",
+      "lineHeightLabel": "Reavahekõrgus",
+      "measureLabel": "Mõõt",
+      "measureHint": "Rea maksimaalne laius.",
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Redaktori kirjatüüp",
+      "editorFontHint": "Redaktori teksti font. Pealkirjad ja muu kasutajaliides ei muutu.",
+      "editorFontOptions": {
+        "serif": "Seriifidega",
+        "sans": "Seriifideta",
+        "mono": "Püsisammuga"
+      },
+      "editorSizeLabel": "Redaktori teksti suurus",
+      "editorSizeHint": "Redaktori teksti suurus. Mõjutab ainult redaktorit.",
+      "editorSizeOptions": {
+        "sm": "Väike",
+        "base": "Vaikimisi",
+        "lg": "Suur",
+        "xl": "Väga suur"
+      },
+      "previewLabel": "Eelvaade",
+      "previewBody": "Põdur Zagrebi tšellomängija-följetonist Ciqo külmetas kehvas garaažis.",
+      "perDocLabel": "Redaktori tüpograafia",
+      "perDocHint": "Asenda universaalne vaikeväärtus selle dokumendi jaoks.",
+      "perDocFontLabel": "Kirjatüüp",
+      "perDocSizeLabel": "Teksti suurus",
+      "perDocUseDefault": "Kasuta vaikeväärtust",
+      "perDocInheritedSuffix": "(vaikimisi)",
+      "followA11yLabel": "Järgi ligipääsetavuse teksti suurust",
+      "followA11yHint": "Kui see on sees, muutub redaktori tekst ka ligipääsetavuse vahekaardi teksti suuruse järgi. Lülitage välja, et redaktori teksti suurus sellest ei sõltuks."
+    },
+    "shortcuts": {
+      "title": "Kiirklahvid",
+      "subtitle": "Klaviatuurisidumised navigatsiooni, vormindamise ja režiimide jaoks.",
+      "comingSoonBody": "Ümbersidumisvõimalusega kiirklahvid kirjutamis-/lugemis-/jagamisrežiimile, fookusrežiimile ja vormindamistööriistaribale.",
+      "navHeader": "Navigatsioon",
+      "formatHeader": "Vormindamine",
+      "modeHeader": "Režiimid",
+      "items": {
+        "openSettings": "Ava seaded",
+        "quickSettings": "Kiirseaded",
+        "findInDoc": "Otsi dokumendist",
+        "toggleFocus": "Lülita fookus",
+        "toggleInspector": "Lülita inspektor",
+        "bold": "Rasvane",
+        "italic": "Kaldkiri",
+        "underline": "Allajoonitud",
+        "heading1": "Pealkiri 1",
+        "heading2": "Pealkiri 2",
+        "write": "Kirjutamisrežiim",
+        "read": "Lugemisrežiim",
+        "split": "Jagatud režiim"
+      }
+    },
+    "backups": {
+      "title": "Varukoopiad",
+      "subtitle": "Ekspordi, taasta ja tee hetktõmmiseid kohalikest andmetest.",
+      "comingSoonBody": "Ajastatud kohalikud hetktõmmised, käsitsi eksport .zip-i ja taastamine eelmisest varukoopiast.",
+      "intervalLabel": "Automaatsete hetktõmmiste intervall",
+      "intervalOptions": {
+        "5min": "5 min",
+        "10min": "10 min",
+        "30min": "30 min",
+        "off": "Väljas"
+      },
+      "keepLabel": "Hoia",
+      "keepHint": "Vanemad hetktõmmised eemaldatakse automaatselt.",
+      "keepOptions": {
+        "last50": "Viimased 50",
+        "days7": "7 päeva",
+        "days30": "30 päeva"
+      },
+      "latestLabel": "Viimane",
+      "latestValue": "12 min tagasi · 1 190 sõna"
+    },
+    "sync": {
+      "title": "Kohalik sünkroonimine",
+      "subtitle": "Saatke ruumid valitud kausta. Suunake see Google Drive'i, Dropboxi või iCloudi kaustale, et sünkroonida seadmete vahel.",
+      "unsupportedTitle": "Pole saadaval selles brauseris",
+      "unsupportedBody": "Kausta sünkroonimine vajab File System Access API-t, mis on saadaval Chrome'is, Edge'is ja teistes Chromiumi brauserites töölaual. Lülitage toetatud brauserile, et seda kasutada.",
+      "folderLabel": "Sünkroonitud kaust",
+      "folderHint": "Iga sünkroonimine kirjutab siia Markdown .zip iga ruumi kohta, hoides viimased 5 ja latest.zip. Sünkroonimine on varukoopiatest eraldi.",
+      "noFolder": "Ühtegi kausta pole ühendatud",
+      "chooseFolder": "Vali kaust…",
+      "changeFolder": "Muuda…",
+      "disconnect": "Katkesta ühendus",
+      "intervalLabel": "Automaatne sünkroonimine",
+      "intervalHint": "Kui tihti ruumid automaatselt sünkroonitakse, kui rakendus on avatud ja kaust on ühendatud. Iga ruum saab seda vaikeväärtust tühistada.",
+      "intervalOff": "Väljas",
+      "intervalMinutes": "{{count}} min",
+      "intervalDefault": "Vaikimisi ({{label}})",
+      "syncLabel": "Käsitsisünkroonimine",
+      "pushOnlyHint": "Praegu ainult saatmine — see kirjutab teie kohalikud andmed kausta. Muudatuste tagasirakendamine tuleb hiljem.",
+      "syncNow": "Sünkrooni kohe",
+      "syncNowAll": "Sünkrooni kõik ruumid",
+      "reconnectHint": "Sünkroonimine on peatatud — brauser vajab selle seansi jaoks uuesti kausta luba. Ühenduge uuesti käsitsi ja automaatse sünkroonimise jätkamiseks.",
+      "reconnectButton": "Ühenda uuesti",
+      "reconnecting": "Uuesti ühendamine…",
+      "syncing": "Sünkroonimine…",
+      "syncFailed": "Sünkroonimine ebaõnnestus: {{message}}",
+      "lastSynced": "Viimati sünkroonitud {{when}}",
+      "neverSynced": "Pole kunagi sünkroonitud",
+      "justNow": "just praegu",
+      "resultsTitle": "Viimane käivitus",
+      "spaceOk": "Sünkroonitud",
+      "spaceFailed": "Ebaõnnestus",
+      "historyTitle": "Hiljutised sünkroonimised",
+      "historyEmpty": "Sünkroonimisi pole veel.",
+      "columns": {
+        "when": "Millal",
+        "space": "Ruum",
+        "kind": "Liik",
+        "size": "Suurus",
+        "status": "Staatus"
+      },
+      "kind": {
+        "auto": "Automaatne",
+        "manual": "Käsitsi"
+      },
+      "status": {
+        "ok": "Ok",
+        "error": "Viga"
+      }
+    },
+    "space": {
+      "breadcrumb": "Ruum · Seaded",
+      "shellSubtitle": "Ruumi Seaded",
+      "loading": "Ruumi laadimine…",
+      "groups": {
+        "thisSpace": "See ruum",
+        "sharingMembers": "Jagamine ja liikmed",
+        "data": "Andmed",
+        "dangerZone": "Oht"
+      },
+      "tabs": {
+        "general": "Üldine",
+        "docInspector": "Dok. inspektor",
+        "template": "Mall",
+        "palette": "Esiletõstu palett",
+        "sharing": "Jagamine",
+        "members": "Liikmed",
+        "backups": "Varukoopiad",
+        "sync": "Sünkroonimine",
+        "export": "Eksport",
+        "danger": "Ohtlik tsoon"
+      },
+      "docInspector": {
+        "title": "Dok. inspektor",
+        "subtitle": "Tühista universaalsed inspektori seaded selle ruumi jaoks."
+      },
+      "palette": {
+        "title": "Esiletõstu palett",
+        "subtitle": "Viis nimetatud, häälestuvat esiletõstu värvi selle ruumi jaoks.",
+        "comingSoonBody": "Nimeta ümber, värvi ümber ja järjesta ümber selle ruumi esiletõstu pesad.",
+        "items": {
+          "evidence": "Tõendid",
+          "revise": "Ülevaatamiseks",
+          "reference": "Viide",
+          "quote": "Tsitaat",
+          "loose": "Lahtine ots"
+        },
+        "rename": "Nimeta ümber",
+        "tune": "Häälesta"
+      },
+      "export": {
+        "title": "Eksport",
+        "subtitle": "Liiguta selle ruumi sisu teise tööriista.",
+        "comingSoonBody": "Eksport Markdown .zip-i (täna Varukoopiate kaudu), LaTeX-i, HTML-i või PDF-i — kõik ühes kohas.",
+        "formatLabel": "Vorming",
+        "formatHint": "Markdown on esimene; ülejäänud järgnevad.",
+        "formats": {
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF",
+          "latex": "LaTeX"
+        },
+        "lastLabel": "Viimane eksport",
+        "lastValue": "Pole kunagi"
+      },
+      "general": {
+        "title": "Üldine",
+        "subtitle": "Selle ruumi identifitseerivad andmed. Muudatused rakenduvad kohe ja sünkroonitakse üle vaadete.",
+        "nameLabel": "Ruumi nimi",
+        "nameHint": "Kuvatakse külgriba päises ja ruumi rööbas' kohtspikris.",
+        "tagLabel": "Silt",
+        "tagHint": "Lühike kood (2–4 märki), mis kuvatakse ruumi rööbas' plaadil."
+      },
+      "sharing": {
+        "title": "Jagamine",
+        "subtitle": "Juhtige, kuidas seda ruumi jagatakse.",
+        "comingSoonBody": "Ruumipõhine nähtavus ja jagamislingid. Saabub pilve sünkroonimisega.",
+        "visibilityLabel": "Nähtavus",
+        "visibilityOptions": {
+          "private": "Privaatne",
+          "link": "Kõik lingiga",
+          "members": "Ainult liikmed"
+        },
+        "linkLabel": "Jagatav link",
+        "linkHint": "Vaikimisi ainult lugemiseks. Redigeerimise õigused järgivad liikmeid.",
+        "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
+        "copy": "Kopeeri"
+      },
+      "template": {
+        "title": "Mall",
+        "subtitle": "Struktuurne mall, millega see ruum loodi.",
+        "comingSoonBody": "Ruumi malli muutmine pärast loomist pole veel toetatud. Saabub, kui suudame sektsioone ja dokumente turvaliselt migreerida.",
+        "currentLabel": "Praegune mall",
+        "currentValue": "Ilukirjandus",
+        "currentSub": "Käsikiri · Maailm · Töötuba",
+        "changeLabel": "Muuda malli",
+        "changeHint": "Rearranzeerib olemasolevad sektsioonid ja dokumendid uuele mallile.",
+        "changeButton": "Muuda malli…"
+      },
+      "members": {
+        "title": "Liikmed",
+        "subtitle": "Kaaskirjanikud ja retsensendid, kellel on juurdepääs sellele ruumile.",
+        "comingSoonBody": "Kutsu koostöötegijaid, halda rolle ja vaata üle muudatused. Saabub pilve sünkroonimisega.",
+        "inviteLabel": "Kutsu e-postiga",
+        "inviteHint": "Saadame neile lingi selle ruumiga liitumiseks.",
+        "invitePlaceholder": "nimi@näide.ee",
+        "inviteButton": "Saada kutse",
+        "membersLabel": "Liikmed",
+        "roles": {
+          "owner": "Omanik",
+          "editor": "Toimetaja",
+          "viewer": "Vaataja"
+        },
+        "you": "Sina"
+      },
+      "backups": {
+        "title": "Varukoopiad",
+        "subtitle": "Tehke sellest ruumist hetktõmmis .zip-failina, mille saate alla laadida, alles hoida ja millest taastada.",
+        "retentionHint": "Hoitakse {{count}} viimast hetktõmmist — vanemad eemaldatakse automaatselt.",
+        "snapshotNow": "Hetktõmmis kohe",
+        "snapshotting": "Hetktõmmise tegemine…",
+        "snapshotFailed": "Hetktõmmis ebaõnnestus: {{message}}",
+        "historyTitle": "Ajalugu",
+        "empty": "Hetktõmmiseid pole veel — looge üks „hetktõmmis kohe” abil.",
+        "columns": {
+          "when": "Millal",
+          "kind": "Liik",
+          "size": "Suurus",
+          "actions": ""
+        },
+        "kind": {
+          "manual": "Käsitsi",
+          "auto": "Automaatne",
+          "snapshot": "Hetktõmmis"
+        },
+        "download": "Laadi alla",
+        "delete": "Kustuta",
+        "deleteConfirm": "Kustuta see hetktõmmis? Seda ei saa tagasi võtta.",
+        "deleted": "Hetktõmmis kustutatud.",
+        "justNow": "Just praegu",
+        "restore": "Taasta",
+        "restoreDialogTitle": "Taasta see hetktõmmis?",
+        "restoreDialogBody": "Selle ruumi praegune sisu asendatakse hetktõmmisega. Esmalt salvestatakse praeguse seisundi hetktõmmis, et saaksite selle taastamise tagasi võtta.",
+        "restoreConfirm": "Taasta",
+        "restoreCancel": "Tühista",
+        "restoring": "Taastamine…",
+        "restored": "Hetktõmmis taastatud.",
+        "restoreFailed": "Taastamine ebaõnnestus: {{message}}",
+        "fileRestoreTitle": "Taastate allalaaditud .zip-ist?",
+        "fileRestoreBody": "Importige see Universaalsete seadete → Eksport / import kaudu — see tuleb tagasi uue ruumina, jättes selle puutumata."
+      },
+      "sync": {
+        "title": "Sünkroonimine",
+        "subtitle": "Saatke see ruum ühendatud kausta, käsitsi või ajakava järgi. Sünkroonimine on varukoopiatest eraldi.",
+        "folderHint": "Ühendage kaust: Universaalsed Seaded → Kohalik sünkroonimine. Kõigi ruumide jaoks kasutatakse sama kausta.",
+        "intervalHint": "Kui tihti see ruum automaatselt sünkroonitakse. Valige Vaikimisi, et järgida universaalset automaatse sünkroonimise seadet.",
+        "syncNow": "Sünkrooni see ruum"
+      },
+      "danger": {
+        "title": "Ohtlik tsoon",
+        "subtitle": "Pöördumatud toimingud. Lugege hoolikalt enne jätkamist.",
+        "deleteCardTitle": "Kustuta see ruum",
+        "deleteCardBody": "Eemaldab selle ruumi koos iga dokumendi, sektsiooni, Brain space märkme, annotatsiooni, tsitaadi ja ühendusega jäädavalt. Seda ei saa tagasi võtta.",
+        "deleteButton": "Kustuta see ruum",
+        "dialogTitle": "Kustuta „{{name}}”?",
+        "dialogBody": "See eemaldab ruumi ja kogu selle sisu jäädavalt. Seda ei saa tagasi võtta.",
+        "typeToConfirm": "Trüki {{name}} kinnitamiseks",
+        "cancel": "Tühista",
+        "confirm": "Kustuta ruum"
+      }
+    },
+    "pairing": {
+      "title": "Seo teine seade",
+      "subtitle": "Üks seade näitab koodi, teine skannib selle. Alustage kummas tahes.",
+      "qrLabel": {
+        "offer": "Selle seadme sidumiskood",
+        "answer": "Selle seadme vastuskood"
+      },
+      "payloadLabel": "Või kopeerige see tekst teise seadmesse",
+      "tooLarge": "See sidumiskood on kuvamiseks liiga suur. Tühistage ja proovige uuesti.",
+      "symbolPosition": "Sümbol {{index}}/{{total}}",
+      "previousSymbol": "Eelmine",
+      "nextSymbol": "Edasi",
+      "creating": "Selle seadme koodi ettevalmistamine…",
+      "failed": "See seade ei saanud sidumiskoodi ette valmistada. Sulgege ja proovige uuesti.",
+      "expired": "Kood on aegunud. Sulgege see mõlemas seadmes ja alustage uuesti — uus kood võtab vaid hetke.",
+      "keyConfirmationFailed": "Sidumine katkes, sest seadmed ei saanud kinnitada sama krüptimisvõtit. Mõlemad seadmed säilitasid oma tekstid. Kontrollige ühendust ja proovige uuesti. Enne krüptimisseadete muutmist varundage mõlemad seadmed.",
+      "keyMismatch": "See seade ei saanud teist kontrollida: olete selle varem sidunud, kuid see esitas teise identiteedi. Ärge siduge seda uuesti — eemaldage see seadmete loendist ja kui te seda ei oodanud, jälgige, millises võrgus olete.",
+      "openLabel": "Seo teine seade",
+      "openHint": "Näidake koodi, mida teine seade saab skannida, et need sünkrooniksid otse.",
+      "retention": {
+        "label": "Säilita sünkroonimise ajalugu",
+        "hint": "Kauem eemal olnud seadmed taastatakse praegusest sisust, mitte ajalugu taasesitades.",
+        "days": "{{count}} päeva",
+        "oneYear": "1 aasta"
+      },
+      "scan": {
+        "title": "Loe teise seadme koodi",
+        "cameraLabel": "Suunake kaamera koodile",
+        "cameraStartLabel": "Kasuta kaamerat",
+        "cameraStopLabel": "Peata kaamera",
+        "cameraScanningLabel": "Koodi otsimine…",
+        "cameraDeniedLabel": "Kaamera kasutamisest keelduti. Saate siiski foto üles laadida või koodi allpool kleepida.",
+        "cameraUnavailableLabel": "Selles seadmes pole kaamerat. Saate siiski foto üles laadida või koodi allpool kleepida.",
+        "fileLabel": "Laadi üles koodi foto",
+        "pasteLabel": "Või kleepige koodi tekst",
+        "submitLabel": "Kasuta seda koodi",
+        "unreadableLabel": "Pildilt ei õnnestunud sidumiskoodi lugeda.",
+        "unrecognised": "See ei näe välja nagu teise seadme sidumiskood.",
+        "wrongSession": "See kood kuulub teisele sidumiskatsele. Selle kasutamiseks alustage uuesti.",
+        "progress_one": "Loetud {{received}}/{{total}} sümbolit. Veel skannida: sümbol {{missing}}.",
+        "progress_other": "Loetud {{received}}/{{total}} sümbolit. Veel skannida: sümbolid {{missing}}.",
+        "complete": "Kõik sümbolid on loetud."
+      },
+      "authenticating": "Teise seadme koodi kontrollimine…",
+      "confirm": {
+        "title": "Kontrollige, kas koodid kattuvad",
+        "body": "Mõlemad seadmed peaksid näitama samu kuut numbrit. Jätkake ainult siis, kui see on nii.",
+        "codeLabel": "Kinnituskood",
+        "action": "Koodid kattuvad",
+        "mismatch": "Kui need erinevad, sulgege see ja alustage uuesti."
+      },
+      "complete": {
+        "title": "Seadmed on seotud",
+        "body": "See seade ja teie teine seade usaldavad nüüd teineteist."
+      },
+      "startStep": {
+        "body": "Üks seade näitab koodi ja teine skannib selle. Valige, mida see seade esimesena teeb.",
+        "showAction": "Näita koodi sidumise alustamiseks",
+        "scanAction": "Skanni teise seadme kood"
+      },
+      "offerStep": {
+        "body": "Avage teises seadmes „Seo teine seade“ ja skannige see kood.",
+        "scanAction": "See on skannitud — skanni vastus",
+        "showAction": "Näita minu koodi uuesti",
+        "ownCode": "See on selle seadme enda kood. Skannige teises seadmes kuvatav kood."
+      },
+      "replyStep": {
+        "body": "Peaaegu valmis. Skannige see vastus seadmega, millest alustasite.",
+        "revealAction": "Näita koodi teise seadme jaoks",
+        "done": "Kood on skannitud",
+        "showAction": "Näita koodi uuesti"
+      }
+    },
+    "devices": {
+      "title": "Seadmete sünkroonimine",
+      "subtitle": "Hoidke tekstid kõigis seadmetes ühesugused. Seadmed ühenduvad otse üksteisega — miski ei käi läbi serveri.",
+      "list": {
+        "empty": "Teisi seadmeid veel pole. Siduge üks, et tekstid oleksid mõlemas samad.",
+        "thisDevice": "See seade",
+        "removed": "Eemaldatud",
+        "added": "Seotud {{date}}",
+        "lastConnected": "Viimati ühendatud {{when}}",
+        "neverConnected": "Pole pärast sidumist ühendatud",
+        "remove": "Eemalda",
+        "linkConnected": "Ühendatud",
+        "linkConnecting": "Ühendamine",
+        "linkDropped": "Ühendus katkestatud",
+        "linkIdle": "Pole ühendatud",
+        "reconnect": "Ühenda uuesti",
+        "reconnectLabel": "Ühenda {{name}} uuesti",
+        "reconnectUnnamed": "Ühenda see seotud seade uuesti",
+        "removalLimitation": "Eemaldatud seadme ühendus katkeb kohe ja see ei saa uuesti ühenduda, kuid seal juba olevaid tekste ei saa kustutada. Arvestage, et kadunud seadmes on kõik endiselt alles. Eemaldamine pole lõplik: kui seote seadme uuesti — ja mõlemas kinnitatakse numbrid taas — taastub sünkroonimine."
+      }
+    },
+    "profile": {
+      "title": "Profiil",
+      "subtitle": "Kuidas teid koostöös näidatakse. Salvestatakse ainult selles seadmes.",
+      "nameLabel": "Kuvatav nimi",
+      "nameHint": "Näidatakse koostöös teie kursori kõrval. Valikuline.",
+      "namePlaceholder": "Anonüümne",
+      "hueLabel": "Kohaloleku värv",
+      "hueHint": "Värv, mis näitab teistele teie kursorit ja valikut.",
+      "hues": {
+        "presence-1": "Terrakota",
+        "presence-2": "Kiltkivisinine",
+        "presence-3": "Sammal",
+        "presence-4": "Ploom",
+        "presence-5": "Ooker"
+      },
+      "privacyNotice": "Teie profiil ei lahku kunagi sellest seadmest. See märgistab teie tekstid ja kursori, kui töötate mitmel vahekaardil."
+    },
+    "cloud": {
+      "title": "Pilvesünkroonimine (beeta)",
+      "subtitle": "Sünkroonige see ruum oma seadmete vahel. Tekstid krüptitakse selles seadmes enne üleslaadimist — me ei saa neid kunagi lugeda.",
+      "signIn": "Logi sisse",
+      "signOut": "Logi välja",
+      "signInHint": "Määrake esmalt paroolifraas — sünkroonimine ei alga enne, kui teie tekste saab krüptida.",
+      "signInBlocked": "Selles seadmes on krüptimata tekste. Määrake esmalt paroolifraas, et need krüptitaks enne sünkroonimist.",
+      "signInFailed": "Sisselogimine ebaõnnestus. Proovige uuesti.",
+      "ack": {
+        "title": "Enne sisselogimist",
+        "description": "Pilvesünkroonimine näitab siin ainult seda, kuidas sünkroonimine toimib.",
+        "noServer": "Rakendusel pole oma serverit — see töötab kohapeal teie seadmes ja seal on ka teie tekstid. Sünkroonimist pakutakse proovimiseks Dexie Cloudi kaudu.",
+        "evaluation": "Sisselogimisel luuakse automaatselt proovikonto, kui teil seda veel pole. Proovikontod kehtivad vaid 3 päeva — pärast seda võivad konto ja sünkroonitud andmed kaduda.",
+        "confirmLabel": "Mõistan, et see on ajutine proovikonto ja sünkroonitud andmed võivad 3 päeva pärast kaduda",
+        "backupLabel": "Olen lubanud kohaliku seadmete sünkroonimise ja/või varundamise (valikuline)",
+        "continue": "Jätka",
+        "cancel": "Tühista"
+      },
+      "keyless": {
+        "checkingTitle": "Teie konto laadimine…",
+        "checkingBody": "Kontrollime, kas teie kontol on juba krüptimisvõti. See võtab vaid hetke.",
+        "fetchFailedTitle": "Teie kontot ei saanud laadida",
+        "fetchFailedBody": "Me ei saanud ühendust sünkroonimisteenusega, et kontot kontrollida. Teie tekstid selles seadmes on turvalised.",
+        "fetchRetry": "Proovi uuesti",
+        "offlineTitle": "Olete võrguühenduseta",
+        "offlineBody": "Laadime konto lõpuni niipea, kui olete taas võrgus.",
+        "lockedTitle": "Teie tekstid on selles seadmes lukus",
+        "lockedBody": "Sellel kontol on juba krüptimisvõti. Sisestage teises seadmes loodud paroolifraas, et see siin avada.",
+        "lockedAction": "Ava lukk kohe",
+        "noKeyTitle": "Sellel kontol pole veel krüptimisvõtit",
+        "noKeyBody": "Määrake paroolifraas, et tekstid enne sünkroonimist krüptida. Sellega avate ka teised seadmed.",
+        "noKeyAction": "Seadista krüptimine"
+      },
+      "forgetDevice": "Unusta selle seadme krüptimine",
+      "forgetDeviceHint": "Eemaldab võtme sellest brauserist. Sünkroonitud andmed ja teised seadmed ei muutu.",
+      "setUp": "Seadista krüptimine",
+      "unlock": "Ava lukk selles seadmes",
+      "email": {
+        "label": "E-post",
+        "placeholder": "teie@example.com",
+        "submit": "Jätka",
+        "cancel": "Tühista"
+      },
+      "otp": {
+        "label": "Ühekordne kood",
+        "submit": "Kinnita",
+        "cancel": "Tühista"
+      },
+      "passphrase": {
+        "title": "Looge paroolifraas",
+        "description": "Paroolifraas krüptib teie tekstid enne üleslaadimist. Valige midagi pikka, mis meelde jääb — vähemalt 12 märki.",
+        "label": "Paroolifraas",
+        "confirmLabel": "Kinnitage paroolifraas",
+        "placeholder": "Vähemalt 12 märki",
+        "tooShort": "Kasutage vähemalt 12 märki.",
+        "mismatch": "Paroolifraasid ei kattu.",
+        "strength": "Tugevus",
+        "hintWeak": "Nõrk",
+        "hintFair": "Rahuldav",
+        "hintStrong": "Tugev",
+        "submit": "Loo",
+        "cancel": "Tühista"
+      },
+      "unlockDialog": {
+        "title": "Ava selle seadme lukk",
+        "description": "Sisestage paroolifraas, et tekstid selles seadmes dekrüptida.",
+        "label": "Paroolifraas",
+        "submit": "Ava lukk",
+        "cancel": "Tühista",
+        "wrong": "Paroolifraas ei sobi. Proovige uuesti või kasutage taastekoodi.",
+        "useRecovery": "Kasuta hoopis taastekoodi",
+        "recoveryLabel": "Taastekood",
+        "recoverySubmit": "Taasta",
+        "recoveryWrong": "Taastekood ei sobi selle kontoga.",
+        "noEscrow": "Selles seadmes pole veel võtit, mida avada. Logige esmalt sisse — krüptitud võti tuleb koos konto andmetega.",
+        "failed": "Luku avamisel läks midagi valesti. Proovige uuesti."
+      },
+      "recovery": {
+        "title": "Salvestage taastekood",
+        "description": "See on ainus tee tagasi krüptitud tekstide juurde, kui kõik seadmed paroolifraasi unustavad. Hoidke seda kindlas kohas — me ei saa seda uuesti näidata.",
+        "passphraseNote": "Paroolifraasi meelde jätmine selles seadmes on mugav ja kaitseb meie serverites olevat koopiat — kuid ei aita, kui seade kaob või varastatakse.",
+        "codeNote": "Taastekood on ainus tee tagasi, kui kõik seadmed paroolifraasi unustavad. Kui kaotate nii paroolifraasi kui ka koodi, ei saa tekste taastada.",
+        "confirmStored": "Olen taastekoodi kindlasse kohta salvestanud",
+        "done": "Valmis"
+      },
+      "status": {
+        "label": "Sünkroonimine",
+        "initial": "Käivitumine",
+        "notInSync": "Sünkroonimise ootel",
+        "pushing": "Muudatuste üleslaadimine",
+        "pulling": "Muudatuste allalaadimine",
+        "inSync": "Ajakohane",
+        "offline": "Võrguühenduseta",
+        "error": "Sünkroonimisprobleem"
+      },
+      "reconcile": {
+        "failedTitle": "Sünkroonimist ei saanud lõpetada",
+        "failedBody": "Osa teiste seadmete muudatusi pole veel rakendatud. Teie tekstid on turvalised — midagi pole kaduma läinud.",
+        "retry": "Proovi uuesti"
+      },
+      "disclosure": {
+        "title": "Mida server näeb ja mida mitte",
+        "hiddenTitle": "Mida see kunagi ei näe",
+        "visibleTitle": "Mida see näeb",
+        "encrypted": "Teie tekstid. Dokumentide ja märkmete sisu, pealkirjad, annotatsioonid ja tsitaatide andmed krüptitakse selles seadmes enne üleslaadimist, seega talletab server ainult krüptitud teksti.",
+        "ids": "Kirjete tunnused ja omavahelised seosed",
+        "timestamps": "Millal kirjed loodi ja muudeti",
+        "kinds": "Märkmete liigid ning tsitaatide võtmed ja aastad",
+        "email": "E-posti aadress, millega sisse logite",
+        "network": "Sünkroonimise ajad ja teie IP-aadress"
+      },
+      "conflict": {
+        "bannerTitle": "Need märkmed lukustati teises seadmes",
+        "bannerBody": "Sisestage seal loodud paroolifraas, et need avada.",
+        "bannerAction": "Ava lukk kohe",
+        "unlockTitle": "Avage oma märkmete lukk",
+        "unlockDescription": "Sisestage teises seadmes loodud paroolifraas. Edaspidi kasutate seda.",
+        "unlockLabel": "Paroolifraas",
+        "unlockSubmit": "Ava lukk",
+        "unlockWrong": "Paroolifraas ei sobi. Proovige uuesti.",
+        "noPassphrase": "Mul pole seda paroolifraasi",
+        "eraseTitle": "Kas kustutada konto koopia?",
+        "eraseBody": "Kui see seade sünkroonib, kustutab Writer konto krüptitud märkmed ja manused. Tekstid, mida saate selles seadmes avada, jäävad alles.",
+        "eraseWarningTitle": "Seda ei saa tagasi võtta",
+        "eraseWarningBody": "Kustutatud koopiat ei saa kontolt taastada. Teistes seadmetes võivad olla veel kohalikud koopiad ja varukoopiad.",
+        "eraseFailed": "Writer ei saanud konto koopiat kustutada. Kontrollige, kas olete õigel kontol, ja proovige uuesti või minge tagasi ja avage märkmete lukk.",
+        "eraseWord": "KUSTUTA",
+        "eraseConfirmLabel": "Kinnitamiseks sisestage {{word}}",
+        "eraseConfirm": "Kustuta konto koopia",
+        "eraseBack": "Tagasi"
+      },
+      "deviceLimit": {
+        "title": "Sellel kontol on juba neli seadet",
+        "body": "Pilvesünkroonimine on beetaversioonis ja toetab praegu nelja seadet. Vabastage seadme koht, mida te enam ei kasuta, või logige ühes neist välja ja proovige siin uuesti.",
+        "betaNotice": "Pilvesünkroonimine on beetaversioonis: praegu neli seadet konto kohta, hiljem rohkem. Hoidke olulistest tekstidest kohalikku varukoopiat vähemalt ühes seadmes."
+      },
+      "devices": {
+        "title": "Teie seadmed",
+        "count": "Kasutusel {{used}}/{{limit}} seadet",
+        "thisDevice": "See seade",
+        "deviceLabel": "Seade {{number}}",
+        "thisDeviceBadge": "See seade",
+        "inactiveBadge": "Mitteaktiivne",
+        "joined": "Liitus {{date}}",
+        "lastSeen": "Viimati nähtud {{when}}",
+        "empty": "Seadmeid veel pole. See seade ilmub loendisse, kui teie tekstid on krüptitud.",
+        "signOut": "Logi välja",
+        "signOutAria": "Logi sellest seadmest välja",
+        "revoke": "Vabasta koht",
+        "revokeAria": "Vabasta seadme {{name}} koht",
+        "revokeTitle": "Kas vabastada selle seadme koht?",
+        "revokeBody": "Koht on kohe vaba, seega saab teine seade selle võtta. Seadmel palutakse välja logida, kuid seni jätkab see sünkroonimist.",
+        "revokeConfirm": "Vabasta koht",
+        "revokeCancel": "Tühista"
+      },
+      "revoked": {
+        "title": "Selle seadme koht teie kontol vabastati",
+        "body": "Sellel pole enam kohta. Lõpetamiseks logige välja — teie tekstid jäävad sellesse seadmesse."
+      },
+      "backupNudge": {
+        "title": "Need märkmed on ainult selles seadmes",
+        "body": "Varundamiseks logige sisse. Seni kaovad need, kui brauseri tühjendate."
+      },
+      "tabTitle": "Pilvesünkroonimine",
+      "tabSubtitle": "Logige sisse, et sünkroonida tekste seadmete vahel pilve kaudu, krüptituna nii, et server ei saa neid lugeda."
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Kadunud servades",
+    "body": "Seda lehte pole (veel) olemas.",
+    "goHome": "Mine avalehele"
+  },
+  "templates": {
+    "crumb": "01 — Tub A Liik",
+    "headingMain": "Mis tüüpi ruumi",
+    "headingAccent": "te alustate?",
+    "chooseLegend": "Vali mall",
+    "stage": {
+      "pre-alpha": "Eksperimentaalne",
+      "alpha": "Varajane",
+      "beta": "Beeta"
+    },
+    "nameLabel": "Nimi",
+    "tagLabel": "Silt",
+    "syncLabel": "Pilve sünkroonimine —",
+    "syncValue": "Väljas, kohalik",
+    "syncTooltip": "Pilve sünkroonimine pole saadaval — see rakendus on praegu ainult kohalik.",
+    "creating": "Loomine…",
+    "submitLabel": "Sisenege {{name}}",
+    "newSpace": "Uus ruum",
+    "back": "Tagasi",
+    "lock": {
+      "mismatchTitle": "Teie konto krüptimisvõti on muutunud",
+      "mismatchBody": "Sellel seadmel on teine võti, seega on ruumide loomine peatatud. Lahendage võtmete vastuolu konto seadetes.",
+      "keylessTitle": "Teie tekstid on selles seadmes lukus",
+      "keylessBody": "Olete sisse logitud ilma krüptimisvõtmeta, seega on ruumide loomine peatatud. Avage või seadistage krüptimine konto seadetes.",
+      "lockedTitle": "Teie tekstid on lukus",
+      "lockedBody": "Ruumi ei saanud luua, sest krüptimine on selles seadmes lukus. Lahendage see konto seadetes ja proovige uuesti.",
+      "failedTitle": "Midagi läks valesti",
+      "failedBody": "Ruumi ei saanud luua. Proovige uuesti.",
+      "action": "Ava pilvesünkroonimise seaded"
+    }
+  },
+  "dump": {
+    "headerCount": "Brain space · {{count}} sorteerimata"
+  },
+  "notebook": {
+    "choosePhotos": "Vali fotod",
+    "takePhoto": "Tee foto",
+    "emptyTitle": "Lehekülgi veel pole",
+    "emptyBody": "Lisage foto või valige mitu pilti, et seda märkmikku alustada.",
+    "processing": "Märkmiku lehekülgede ettevalmistamine…",
+    "importError": "Valitud fotot ei saanud lisada",
+    "remainingPhotos_zero": "See märkmik on täis. Kustutage lehekülg või valige teine märkmik.",
+    "remainingPhotos_one": "Saate sellesse märkmikku lisada veel 1 foto. Valige uuesti proovimiseks üks foto.",
+    "remainingPhotos_other": "Saate sellesse märkmikku lisada veel kuni {{count}} fotot. Valige uuesti proovimiseks vähem fotosid.",
+    "pageUnavailable": "Selle märkmiku lehekülje pilt pole saadaval.",
+    "loading": "Märkmiku laadimine…",
+    "pageRail": "Märkmiku leheküljed",
+    "pageLabel": "Lehekülg {{page}}",
+    "pagePosition": "Lehekülg {{current}}/{{total}}",
+    "previousPage": "Eelmine leht",
+    "nextPage": "Järgmine leht",
+    "pageActions": "Lehekülje toimingud",
+    "rotateClockwise": "Pööra päripäeva",
+    "moveEarlier": "Liiguta ettepoole",
+    "moveLater": "Liiguta tahapoole",
+    "deletePage": "Kustuta lehekülg",
+    "deletePageTitle": "Kas kustutada lehekülg?",
+    "deletePageDescription": "Lehekülg ja selle salvestatud pildid kustutatakse jäädavalt.",
+    "cancel": "Tühista",
+    "originalView": "Originaal",
+    "vectorView": "Vektor",
+    "vectorPage": "Lehekülg {{page}} vektorina",
+    "vectorInvalid": "Salvestatud vektorlehekülge ei saanud kontrollida. Algne pilt on endiselt saadaval.",
+    "pageActionError": "Seda märkmiku lehekülge ei saanud uuendada"
+  },
+  "brainSpace": {
+    "canvas": {
+      "pdfFailed": "Seda PDF-i ei saanud BrainSpace'i lisada. Kontrollige, kas fail on selle ruumi teegis, ja proovige uuesti.",
+      "emptyTitle": "Alusta väljavalamist",
+      "emptyHint": "Vali allpool kaardi tüüp",
+      "pendingHint": "Shift-klõpsa teist märkust ühendamiseks · esc tühistamiseks"
+    },
+    "note": {
+      "deleteNote": "Kustuta märkus",
+      "addPicture": "Lisa pilt",
+      "addPictureCta": "Lisa pilt",
+      "openLinkedDoc": "Ava lingitud dokument",
+      "openLinkedPdf": "Ava lingitud PDF",
+      "pdfUnavailable": "PDF pole saadaval",
+      "fetchedContent": "Toodud sisu",
+      "openDetailsLabel": "Ava üksikasjad",
+      "openDetailsTitle": "Ava üksikasjade paneel",
+      "titlePlaceholder": "Pealkiri",
+      "addTitleCta": "Pealkiri",
+      "bodyEmpty": "(Klõpsa kirjutamiseks)",
+      "viewImage": "Vaata {{name}}",
+      "removeImage": "Eemalda {{name}}",
+      "resize": "Muuda märkuse suurust",
+      "days": {
+        "sun": "Pühap",
+        "mon": "Esmasp",
+        "tue": "Teisip",
+        "wed": "Kolmap",
+        "thu": "Neljap",
+        "fri": "Reede",
+        "sat": "Laup"
+      }
+    },
+    "drawer": {
+      "title": "Märkuse üksikasjad",
+      "description": "Redigeeri valitud märkust ja halda selle ühendusi.",
+      "untitledPlaceholder": "Pealkirjata",
+      "titleAriaLabel": "Märkuse pealkiri",
+      "closeAriaLabel": "Sulge sahtel",
+      "bodyLabel": "Sisu",
+      "bodyPlaceholder": "Kirjuta midagi…",
+      "picturesLabel": "Pildid",
+      "addPicture": "Lisa pilt",
+      "pictureLimitHint": "{{count}} limiit täis — eemalda üks teise lisamiseks.",
+      "linkedDocLabel": "Lingitud dokument",
+      "noLinkedDoc": "— Lingitud dok. pole —",
+      "untitledDoc": "Pealkirjata",
+      "openDoc": "Ava",
+      "incomingConnection": "Sissetulev seos",
+      "outgoingConnection": "Väljaminev seos",
+      "connectionsHeading": "Ühendused ({{count}})",
+      "connectionsEmpty": "Shift-klõpsa teist märkust lõuendil ühendamiseks.",
+      "untitledNote": "(pealkirjata)",
+      "removeConnection": "Eemalda ühendus",
+      "deleteNote": "Kustuta märkus"
+    },
+    "kinds": {
+      "note": "Mõte",
+      "char": "Isik",
+      "place": "Koht",
+      "lore": "Taustalugu",
+      "question": "Küsimus",
+      "source": "Allikas",
+      "claim": "Väide",
+      "figure": "Joonis",
+      "todo": "Ülesanne",
+      "loose-end": "Lahtine ots",
+      "blank": "Tühi",
+      "image": "Pilt",
+      "pdf": "PDF"
+    }
+  },
+  "split": {
+    "title": "Jagatud vaade",
+    "mobileWarning": "Jagatud vaade vajab suuremat ekraani.",
+    "mobileNote": "Avage see dokument Write'i režiimis.",
+    "openInWrite": "Ava Write'is →",
+    "leftPrefix": "Vasak —",
+    "rightPrefix": "Parem —",
+    "rightPaneAria": "Parema paani dokument",
+    "noOtherDocs": "(teisi dok. pole)",
+    "brainSpaceOption": "Brain space",
+    "libraryOption": "Raamatukogu",
+    "citationsOption": "Tsitaadid",
+    "pickDoc": "Valige dokument ülaltoodud rippmenüüst.",
+    "dividerAria": "Muuda jagatud paanide suurust"
+  },
+  "citationsDrawer": {
+    "title": "Tsitaadid",
+    "description": "Otsige, importige ja eksportinge tsitaate selle ruumi jaoks.",
+    "close": "Sulge tsitaadid",
+    "expand": "Ava tsitaadid täisvaates"
+  },
+  "citations": {
+    "types": {
+      "book": "Raamat",
+      "article": "Artikkel",
+      "chapter": "Peatükk",
+      "misc": "Muu"
+    },
+    "title": "Tsitaadid",
+    "breadcrumb": "Allikad / ",
+    "entries": "{{count}} kirjet",
+    "searchPlaceholder": "Autorid, sildid, aasta…",
+    "upload": "Lae üles .bib / .ris",
+    "add": "Lisa",
+    "cancel": "Tühista",
+    "columns": {
+      "tag": "Silt",
+      "authors": "Autorid",
+      "title": "Pealkiri",
+      "year": "Aasta",
+      "type": "Tüüp",
+      "used": "Kasutatud"
+    },
+    "style": "Stiil — Chicago (Autor-kuupäev)",
+    "exportBib": "Ekspordi .Bib-ina",
+    "summary": "{{filtered}} kuvatud · {{shown}} sellel lehel",
+    "prevPage": "Eelmine leht",
+    "nextPage": "Järgmine leht",
+    "empty": "Tsitaate pole veel",
+    "noMatch": "Ükski rida ei vasta teie otsingule.",
+    "importHint": "Importige .bib või lisage käsitsi.",
+    "pasteHeader": "Kleebi BibTeX või pealkiri",
+    "addCitation": "Lisa tsitaat",
+    "manualCancel": "Tühista",
+    "adding": "Lisamine…",
+    "parsing": "Töödeldakse {{name}}…",
+    "imported": "Imporditi {{added}} tsitaat(-i){{addedPlural}}{{skippedSuffix}}.",
+    "skippedSuffix": ", vahele jäeti {{skipped}} duplikaat(-i){{skippedPlural}}",
+    "skippedSuffixShort": ", vahele jäeti {{skipped}}",
+    "failed": "Töötlemine ebaõnnestus: {{message}}",
+    "failedManual": "Ebaõnnestus: {{message}}",
+    "addedOne": "Lisati 1 tsitaat.",
+    "unknownAuthor": "(tundmatu)",
+    "unknownError": "tundmatu viga",
+    "edit": {
+      "save": "Salvesta",
+      "saving": "Salvestamine…",
+      "cancel": "Tühista",
+      "delete": "Kustuta",
+      "edit": "Redigeeri",
+      "tagLabel": "Silt",
+      "authorsLabel": "Autorid",
+      "titleLabel": "Pealkiri",
+      "yearLabel": "Aasta",
+      "typeLabel": "Tüüp",
+      "duplicateKey": "Silt „{{key}}” on juba selles ruumis kasutusel.",
+      "updated": "Uuendati 1 tsitaat.",
+      "deleteOne": "Kustutati 1 tsitaat.",
+      "confirmDeleteUsed": "Seda tsitaati kasutatakse teie dokumentides {{count}}× korral. Kustuta ikkagi?",
+      "confirmDeleteSingle": "Kustuta tsitaat „{{key}}”? Seda ei saa tagasi võtta.",
+      "untitled": "(pealkirjata)"
+    },
+    "bulk": {
+      "selectedSummary": "{{count}} valitud",
+      "deleteSelected": "Kustuta",
+      "setTypePrompt": "Määra tüüp",
+      "setTypeAria": "Määra tüüp valitud tsitaatidele",
+      "chooseOption": "Vali…",
+      "ariaLabel": "Hulgtoimingud",
+      "clearSelection": "Tühjenda",
+      "deleted": "Kustutati {{count}} tsitaati.",
+      "typeApplied": "Seati tüübiks {{type}} {{count}} tsitaadil.",
+      "confirmDelete": "Kustuta {{count}} tsitaati? Seda ei saa tagasi võtta."
+    },
+    "row": {
+      "selectAllAria": "Vali kõik tsitaadid sellel lehel",
+      "viewCitationAria": "Vaata tsitaati {{key}}",
+      "selectCitationAria": "Vali tsitaat {{key}}",
+      "collapseCitationAria": "Ahenda tsitaat {{key}}",
+      "usedCount": "{{count}}× kasutatud",
+      "unused": "Kasutamata",
+      "copyTag": "Kopeeri silt",
+      "copyTagAria": "Kopeeri silt {{value}}",
+      "copiedTitle": "Kopeeritud",
+      "copiedTagAria": "Kopeeritud silt {{value}}"
+    },
+    "manualAdd": {
+      "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Raamatukogu",
+    "heading": "Raamatukogu",
+    "emptyCaption": "Laadige üles PDF, et seda oma teksti kõrval lugeda ja esile tõsta.",
+    "upload": {
+      "action": "Lisa PDF",
+      "busy": "PDF-i lisamine…",
+      "reason": {
+        "failed": "Faili {{name}} ei saanud üles laadida.",
+        "mime": "{{name}} ei ole PDF.",
+        "size": "{{name}} on suurem kui 50 MB piirang.",
+        "not-pdf": "{{name}} ei ole sobiv PDF.",
+        "corrupt": "Faili {{name}} ei saanud lugeda — see võib olla kahjustatud."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} lehekülg",
+      "pages_other": "{{count}} lehekülge",
+      "openAria": "Ava {{name}}",
+      "deleteAria": "Kustuta {{name}}",
+      "deleteTitle": "Kas kustutada see PDF?",
+      "deleteDescription": "Selle esiletõstud kustutatakse. Märkmete tekst jääb alles, kuid allikas kaob.",
+      "deleteConfirm": "Kustuta",
+      "deleteCancel": "Tühista"
+    },
+    "row": {
+      "highlights_one": "{{count}} esiletõst",
+      "highlights_other": "{{count}} esiletõstu",
+      "noHighlights": "—",
+      "menuAria": "Toimingud: {{name}}",
+      "menuOpen": "Ava",
+      "menuDelete": "Kustuta…"
+    },
+    "list": {
+      "counts": "{{pdfs}} PDF-i · {{annotations}} annotatsiooni",
+      "searchPlaceholder": "Otsi pealkirja, autorit, silti…",
+      "searchLabel": "Otsi teegist",
+      "filtersLabel": "Filtreeri teeki",
+      "filterAll": "Kõik",
+      "filterUnread": "Lugemata",
+      "filterAnnotated": "Annoteeritud",
+      "filterCited": "Tsiteeritud",
+      "citedUnavailable": "Vajab tsitaatide linke — pole veel saadaval.",
+      "sortValue": "Sordi: {{value}}",
+      "sortRecent": "Hiljutised",
+      "sortName": "Nimi",
+      "sortPages": "Leheküljed",
+      "groupToday": "Täna lisatud",
+      "groupThisWeek": "Varem sel nädalal",
+      "empty": "Ükski PDF ei sobi.",
+      "footerShowing": "Kuvatud {{shown}}/{{total}} · Lohistage failid lehel ükskõik kuhu",
+      "footerBrainSpace": "Lisamine <strong>brain space</strong>'i on valikuline — lugejast või lohistage rida lõuendile",
+      "dropHint": "Lohistage PDF-id siia, et need lisada"
+    },
+    "viewer": {
+      "prevPage": "Eelmine leht",
+      "nextPage": "Järgmine leht",
+      "pageReadout": "Lehekülg {{page}} / {{total}}",
+      "pageLabel": "Lehekülg {{page}}/{{total}}",
+      "loading": "Lehekülje kuvamine…",
+      "errorTitle": "Seda PDF-i ei saanud kuvada.",
+      "errorBody": "Fail võib olla kahjustatud või lugeja ei saanud käivituda.",
+      "retry": "Proovi uuesti"
+    }
+  },
+  "mediaViewer": {
+    "back": "Tagasi teeki",
+    "missingTitle": "PDF-i ei leitud",
+    "missingCaption": "Seda PDF-i pole enam teegis."
+  },
+  "mediaPicker": {
+    "title": "Vali PDF",
+    "description": "Lisage PDF oma teegist või laadige üles uus.",
+    "empty": "PDF-e veel pole — laadige üks üles, et see lisada.",
+    "choose": "Vali"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Kollane",
+      "pink": "Roosa",
+      "blue": "Sinine",
+      "green": "Roheline",
+      "ash": "Lavendel"
+    },
+    "markAria": "Esiletõst, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Annoteeri valik",
+    "underline": "Allajoonitud",
+    "strikethrough": "Läbikriipsutus",
+    "note": "Märge",
+    "cite": "Tsiteeri",
+    "noteEyebrow": "Lk {{page}} · Esiletõst + märge",
+    "noteCancelHint": "Esc tühistab",
+    "noteSaveHint": "↵ Salvesta",
+    "noteSaving": "Salvestamine…",
+    "noteSaveFailed": "Märget ei saanud salvestada. Vajutage uuesti proovimiseks Enterit.",
+    "notePlaceholder": "Lisage märge…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Lisa märge…",
+    "editNote": "Muuda märget…",
+    "remove": "Eemalda {{kind}}",
+    "kinds": {
+      "highlight": "esiletõst",
+      "underline": "allakriipsutus",
+      "strikethrough": "läbikriipsutus"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Esiletõstud ja märkmed",
+    "pageLabel": "Lk {{page}}",
+    "emptyCaption": "Valige PDF-is tekst, et see esile tõsta.",
+    "timestampWithNote": "{{time}} · märge"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Lehekülgede pisipildid",
+    "railToggle": "Lugeja paneelid",
+    "info": "Dokumendi teave",
+    "overflow": "Rohkem",
+    "focus": {
+      "enter": "Fookuse režiim",
+      "exit": "Välju fookuse režiimist"
+    },
+    "tick": "Esiletõst leheküljel {{page}}",
+    "crumbSuffix": " · lehekülg {{page}}/{{total}}",
+    "thumbs": {
+      "region": "Lehekülgede pisipildid",
+      "page": "Lehekülg {{page}}"
+    },
+    "rows": {
+      "name": "Nimi",
+      "pages": "Leheküljed",
+      "size": "Suurus",
+      "added": "Lisatud",
+      "highlights": "Esiletõstud"
+    },
+    "menu": {
+      "zoomIn": "Suurenda",
+      "zoomOut": "Vähenda",
+      "resetZoom": "Lähtesta suum",
+      "addToBrainSpace": "Lisa BrainSpace'i",
+      "openLibrary": "Ava teek"
+    },
+    "zoom": {
+      "zoomIn": "Suurenda",
+      "zoomOut": "Vähenda",
+      "reset": "Lähtesta suum, praegu {{pct}}%"
+    }
+  }
+}

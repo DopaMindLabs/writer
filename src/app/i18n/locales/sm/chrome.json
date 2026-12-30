@@ -1,0 +1,325 @@
+{
+  "formatting": {
+    "label": "Fa'atulagaina",
+    "heading": "Ulutala {{level}}",
+    "bullets": "Lisi fa'atogitogi",
+    "numbers": "Lisi fa'anumera",
+    "quote": "Poloka upusii",
+    "bold": "Māfiafia",
+    "italic": "Fa'aoi"
+  },
+  "navShell": {
+    "home": "Aiga",
+    "openSpace": "Tatala {{tag}} — {{name}}"
+  },
+  "spaceRail": {
+    "landmarkLabel": "Avanoa",
+    "createSpace": "Fai se avanoa fou"
+  },
+  "sidebar": {
+    "landmarkLabel": "Avanoa",
+    "navLabel": "Faamaumauga",
+    "shared": "Faasoa",
+    "private": "Tuma · I Lotu",
+    "subtitleWithAge": "{{base}} · {{age}}",
+    "ageNew": "fou",
+    "ageDays": "{{count}}a",
+    "ageMonths": "{{count}}m",
+    "ageYears": "{{count}}t",
+    "workshop": "Falefaigaluega",
+    "mediaLibrary": "Faletusi",
+    "mediaLibraryHint": "Faletusi PDF",
+    "empty": "(avanoa)",
+    "addDocAria": "Faaopoopo faamaumauga i {{label}}",
+    "addDocInputAria": "Igoa o le pepa fou",
+    "docNamePlaceholder": "Igoa o le faamaumauga (Enter e faia)",
+    "addSection": "Fa'aopoopo vaega",
+    "addSectionAria": "Fa'aopoopo se vaega i lenei avanoa",
+    "sectionNamePlaceholder": "Igoa o le vaega (Enter e fai ai)",
+    "renameSpace": "Toe faaigoa avanoa",
+    "openSpaceSettings": "Faatulagaga o le avanoa",
+    "openSpaceMenu": "Tatala lisi avanoa",
+    "docMenuAria": "Filifiliga mo {{name}}",
+    "renameDoc": "Toe faaigoa",
+    "renameDocHint": "Toe fa'aigoa (kiliki fa'alua)",
+    "renameDocAria": "Toe fa'aigoa le pepa {{name}}",
+    "moveDocToSection": "Ave i se vaega",
+    "moveDocSearch": "Su'e vaega…",
+    "moveDocSearchAria": "Su'e vaega",
+    "moveDocNoSections": "E leai ni vaega na maua",
+    "renameSection": "Toe fa'aigoa (kiliki fa'alua)",
+    "renameSectionAria": "Toe fa'aigoa le vaega {{label}}",
+    "renameSectionReserved": "O le “Falefaigaluega” o se igoa vaega ua fa'apolopolo",
+    "sectionMenuAria": "Filifiliga mo le vaega {{label}}",
+    "sectionAddDoc": "Fa'aopoopo pepa",
+    "sectionAddWorkspace": "Fa'aopoopo nofoaga galue",
+    "sectionAddNotebook": "Api fou",
+    "notebookUntitled": "Api e leai se igoa",
+    "notebookMenuAria": "Filifiliga mo {{name}}",
+    "notebookRenameAria": "Toe fa'aigoa {{name}}",
+    "notebookPageCount": "Itulau e {{count}}",
+    "notebookPageCount_other": "Itulau e {{count}}",
+    "notebookCreateError": "E le'i mafai ona fai le api",
+    "notebookDelete": "Tapeese",
+    "deleteNotebookDialog": {
+      "title": "Tape le api",
+      "description": "O le a tape e fa'avavau le “{{name}}” ma ona itulau uma. E le mafai ona toe fa'afo'i.",
+      "cancel": "Faaleaogaina",
+      "confirm": "Tape le api"
+    },
+    "sectionRename": "Toe faaigoa",
+    "sectionDelete": "Tapeese",
+    "dragAnnouncePickedUp": "Ua sii i luga {{label}}.",
+    "dragAnnounceReordered": "Ua minoi {{label}}.",
+    "dragAnnounceMovedToSection": "Ua ave {{label}} i {{section}}.",
+    "dragAnnounceDropped": "Ua tu'u i lalo {{label}}.",
+    "dragAnnounceCancelled": "Ua fa'aleaogaina le aveina o {{label}}.",
+    "dragInstructions": "Ina ia sii se vaega po o se pepa, oomi le Space po o le Enter. A'o toso, fa'aaoga ki aū e fa'aminoi ai, toe oomi le Space po o le Enter e tu'u ai i lalo, po o le Escape e fa'aleaoga ai.",
+    "deleteSectionDialog": {
+      "title": "Tape le vaega",
+      "descriptionEmpty": "O le a tape e fa'avavau le “{{label}}”. E le mafai ona toe fa'afo'i.",
+      "description": "O le a tape e fa'avavau le “{{label}}” ma le pepa e {{count}} o i totonu, fa'atasi ma mea o i ai ma le tala fa'asolopito. E le mafai ona toe fa'afo'i.",
+      "description_other": "O le a tape e fa'avavau le “{{label}}” ma pepa e {{count}} o i totonu, fa'atasi ma mea o i ai ma le tala fa'asolopito. E le mafai ona toe fa'afo'i.",
+      "cancel": "Faaleaogaina",
+      "confirm": "Tape le vaega"
+    },
+    "deleteDoc": "Tapeese",
+    "deleteDialog": {
+      "title": "Tape le pepa",
+      "description": "O le a tape e fa'avavau le “{{name}}” ma le tala fa'asolopito o ona lomiga. E le mafai ona toe fa'afo'i.",
+      "cancel": "Faaleaogaina",
+      "confirm": "Tapeese"
+    }
+  },
+  "topbar": {
+    "openNav": "Tatala folauga",
+    "citations": "Upu sii",
+    "cite": "Upu sii",
+    "renameDoc": "Toe faaigoa faamaumauga (kiliki faalua)",
+    "theme": "Autu",
+    "exitFocus": "Tuua le tulaga taulai",
+    "enterFocus": "Ulu i le tulaga taulai",
+    "normal": "Masani",
+    "focus": "Taulai",
+    "focusTitleNormal": "Masani ({{shortcut}})",
+    "focusTitleFocus": "Taulai ({{shortcut}})",
+    "findInDoc": "Sailia i le faamaumauga",
+    "inspector": "Faatonu o faamaumauga",
+    "themes": {
+      "light": "Malamalama",
+      "dark": "Pogisa",
+      "hcLight": "Faaeseesega maualuga (malamalama)",
+      "hcDark": "Faaeseesega maualuga (pogisa)"
+    }
+  },
+  "modeToggle": {
+    "write": "Tusi",
+    "read": "Faitau",
+    "split": "Vaeluaga",
+    "space": "Avanoa"
+  },
+  "mobileNav": {
+    "title": "Folauga",
+    "close": "Tapuni folauga"
+  },
+  "mobileTabs": {
+    "write": "Tusi",
+    "read": "Faitau",
+    "split": "Vaeluaina",
+    "brain": "Brain",
+    "cite": "Upu sii",
+    "more": "Atili"
+  },
+  "mobileMore": {
+    "title": "Atili",
+    "close": "Tapuni atili",
+    "groupDoc": "Lenei pepa",
+    "groupSpace": "Lenei avanoa",
+    "groupApp": "App",
+    "settings": "Fa'atulagaga Aofa'i",
+    "spaceSettings": "Faatulagaga o le avanoa",
+    "about": "E uiga",
+    "help": "Fesoasoani ma vavalo",
+    "whatsNew": "O le a le mea fou",
+    "accessibility": "Avanoa",
+    "profile": "Talaaga",
+    "contact": "Fesootai"
+  },
+  "quickSettings": {
+    "trigger": "LIpsum Writer",
+    "title": "Faatulagaga vave",
+    "appearanceLabel": "Foliga",
+    "writingLabel": "Tusitusiga",
+    "settingsLabel": "Faatulagaga",
+    "themeLabel": "Autu",
+    "focusLabel": "Tulaga taulai",
+    "floatingToolbarLabel": "Pa o meafaigaluega e opeopea",
+    "readingWidthLabel": "Lautele o le faitau",
+    "readingWidthHint": "Fua i faamaumauga taitasi",
+    "readingWidth": {
+      "s": "S",
+      "m": "M",
+      "l": "L"
+    },
+    "moreLabel": "Atili",
+    "helpToursLabel": "Asiasiga o le fesoasoani",
+    "helpItem": "Fesoasoani ma vavalo",
+    "themes": {
+      "light": "Malamalama",
+      "dark": "Pogisa",
+      "hcLight": "HC malamalama",
+      "hcDark": "HC pogisa"
+    },
+    "whatsNew": "O le a le mea fou",
+    "feedback": "Auina mai faamatalaga…",
+    "profile": "Talaaga",
+    "accessibility": "Avanoa",
+    "about": "E uiga",
+    "helpLink": "Nofoaga o le fesoasoani",
+    "fullSettings": "Fa'atulagaga Aofa'i",
+    "off": "Tapuni",
+    "on": "Tatala",
+    "tourCheckmark": "Maeʻa"
+  },
+  "spaceMenu": {
+    "thisSpace": "Lenei Avanoa",
+    "rename": "Toe faaigoa",
+    "settings": "Faatulagaga",
+    "backups": "Faaolataga ma talafaasolopito",
+    "members": "Sui ma le faasoa",
+    "export": "Auina atu…",
+    "exporting": "Auina atu…",
+    "duplicate": "Tau lua · Teuina",
+    "delete": "Tape le avanoa…"
+  },
+  "inspector": {
+    "expand": "Faalautele faatonu",
+    "collapse": "Faaitiitia faatonu",
+    "tabs": {
+      "outline": "Faavasega",
+      "info": "Info",
+      "history": "Talafaasolopito",
+      "actions": "Gaoioiga"
+    },
+    "outline": {
+      "title": "Faavasega",
+      "sectionSummary": "{{count}} vaega",
+      "empty": "E leai ni ulutala. Faaopoopo ulutala i le pepa e fausia ai lona faamatalaga."
+    },
+    "info": {
+      "title": "Info",
+      "words": "Upu",
+      "characters": "Mataitusi",
+      "updated": "Faafou",
+      "section": "Vaega",
+      "status": "Tulaga",
+      "wordLimit": "Tapulaa o upu",
+      "charLimit": "Tapulaa o mataitusi",
+      "dueDate": "Aso e maea ai",
+      "noLimit": "Leai se tapulaa",
+      "noDueDate": "Leai se aso"
+    },
+    "status": {
+      "draft": "Tusiga muamua",
+      "in-progress": "O loo faagasolo",
+      "in-review": "I le iloiloga",
+      "complete": "Maeʻa",
+      "published": "Lomia"
+    },
+    "lock": {
+      "title": "Loka mo le fesuiaiga",
+      "body": "O le tulaga o lenei faamaumauga e loka ai e teu ai. Tatala e fai ai suiga.",
+      "unlock": "Tatala e fesuiai"
+    },
+    "history": {
+      "title": "Aga O Le Lomi",
+      "now": "Nei",
+      "full": "Talafaasolopito o le aga atoa",
+      "empty": "Leai ni aga o le lomi. E teu otometi atoatoa o aga o le lomi a o e tusi.",
+      "summary": "{{count}} aga",
+      "summary_other": "{{count}} aga",
+      "saveVersion": "Teu le aga",
+      "pin": "Faamau le aga",
+      "unpin": "Aveese le faamau",
+      "restore": "Toe faafoi",
+      "kind": {
+        "auto": "Auto",
+        "manual": "Lima",
+        "baseline": "Amataga"
+      },
+      "ageNow": "Nei lava",
+      "ageMinutes": "{{count}}m ua mavae",
+      "ageHours": "{{count}}i ua mavae",
+      "ageDays": "{{count}}a ua mavae"
+    },
+    "actions": {
+      "label": "Gaoioiga Faamaumauga",
+      "rename": "Toe faaigoa",
+      "move": "Si i le vaega…",
+      "export": "Auina atu lenei faamaumauga…",
+      "print": "Lomia…",
+      "wordCount": "Faamaumauga o le faitau upu",
+      "trash": "Si i le lapisi"
+    },
+    "typography": {
+      "title": "Fa'ata'atiaga mata'itusi o le fa'atonu",
+      "fontLabel": "Ituaiga mata'itusi",
+      "sizeLabel": "Tele o mata'itusi",
+      "useDefault": "Fa'aaoga le fa'atonuga masani",
+      "fontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "La'itiiti",
+        "base": "Fa'ataunuuga",
+        "lg": "Lapoa",
+        "xl": "Lapoa tele"
+      }
+    }
+  },
+  "versionModal": {
+    "title": "Talafaasolopito o aga o le lomi",
+    "description": "Faatusatusa ma toe faafoi aga o le lomi muamua o lenei faamaumauga.",
+    "close": "Tapuni",
+    "listLabel": "Aga o le lomi",
+    "empty": "Leai ni aga o le lomi. Faaauau le tusi, o le a aliali mai iinei.",
+    "current": "I le taimi nei",
+    "compareWith": "Faatusatusa ma le taimi nei",
+    "selectBase": "Filifili se aga e faatusatusa ai",
+    "diffModeLabel": "Vaaiga o le eseesega",
+    "inline": "Inline",
+    "sideBySide": "Itu i le itu",
+    "oldLabel": "Aga o le lomi filifilia",
+    "newLabel": "I le taimi nei",
+    "identical": "Leai ni suiga i le va o nei aga o le lomi.",
+    "restore": "Toe faafoi lenei aga",
+    "restoreTitle": "Toe faafoi lenei aga?",
+    "restoreConfirm": "E teu muamua lau tusi o iai i le aga o le lomi, o lea e mafai ai ona e soloia.",
+    "cancel": "Faaleaogaina",
+    "pin": "Faamau",
+    "unpin": "Aveese le faamau"
+  },
+  "saveVersion": {
+    "title": "Teu le aga",
+    "description": "Teu se ata e tofia le igoa e mafai ona e toe foi.",
+    "label": "Igoa o le aga",
+    "placeholder": "Faaigoa lenei aga (filifili)",
+    "save": "Teu le aga",
+    "cancel": "Faaleaogaina"
+  },
+  "pwaUpdate": {
+    "title": "Ua maua se lomiga fou",
+    "body": "Toe uta ina ia maua le lomiga aupito fou. O le a tumau au tusitusiga i lenei masini ma e le a'afia.",
+    "action": "Toe uta"
+  },
+  "peerLink": {
+    "droppedTitle": "Ua le toe feso'ota'i se masini na fa'apaaga",
+    "droppedBody": "O lo'o saogalemu au tusitusiga i lenei masini. E feso'ota'i sa'o masini, o lea e mana'omia ai fo'i se kōde i lau e lua e toe aumai ai — e le toe fesuia'i ki.",
+    "droppedAction": "Tatala le fa'aogatusa o masini"
+  },
+  "pageNav": {
+    "landmarkLabel": "Fa'afolauga autu"
+  }
+}

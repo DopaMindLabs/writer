@@ -1,0 +1,27 @@
+{
+  "close": "Rufe",
+  "dismiss": "Kawar",
+  "skipToContent": "Tsallaka zuwa abun ciki",
+  "settingsSections": "Sassan saituna",
+  "clearSearch": "Share bincike",
+  "image": {
+    "open": "Duba {{name}}",
+    "remove": "Cire {{name}}",
+    "close": "Rufe hoto",
+    "next": "Hoto na gaba",
+    "previous": "Hoton baya",
+    "description": "Duban hoto a cikakken girma."
+  },
+  "untitled": "Babu suna",
+  "brainSpace": "Brain Space",
+  "github": "GitHub",
+  "home": "Gida",
+  "about": "Game da",
+  "settings": "Saituna",
+  "help": "Taimako",
+  "back": "Baya",
+  "comingSoon": {
+    "tooltip": "Yana zuwa nan ba da jimawa ba",
+    "defaultHint": "Bai samu ba tukuna — yana zuwa nan ba da jimawa ba."
+  }
+}

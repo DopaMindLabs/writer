@@ -14,28 +14,30 @@ metadata:
 
 ## Design system (read first)
 
-`docs/design-system.md` is the single source of truth for tokens, primitives, and
-principles. Read the relevant sections before choosing any component or colour; use
+Use `docs/design-system.md` for app design and [Writer UI’s design system](https://github.com/DopaMindLabs/writer-ui/blob/develop/docs/design-system.md)
+for shared tokens and primitives. Read the relevant sections before choosing any component or colour; use
 Storybook as the executable catalogue of implemented component states.
 
 ### Tokens
-Use the token-backed Tailwind classes from `tailwind.config.ts` / `src/index.css`:
+Use the token-backed Tailwind classes from `@dopamindlabs/writer-ui/tailwind.css` and `@dopamindlabs/writer-ui/tokens.css`:
 `ink`, `paper`, `rule`, `accent`, `hl-*`, `warning`, `danger`, `success`, `info`.
 **Never hard-code a hex colour or a raw `px` value** for anything a token covers.
 
 ### Primitives
-Build from `src/components/ui/` — Button, TextField, Select, Checkbox, RadioRow,
+Build from `@dopamindlabs/writer-ui` — Button, TextField, Select, Checkbox, RadioRow,
 FormRow, Fieldset, Chip / ChipGroup, dialog, popover, tooltip, tabs, `InlineBanner`,
 `StatusGlyph`, `StatusBadge`, `SkipLink`, `VisuallyHidden`.
 
-Survey `docs/design-system.md` component tables **and** `src/components/ui/` before
-writing new markup. If no suitable primitive exists, add it under `src/components/ui/`
-and update `docs/design-system.md` — do not work around the gap.
+Survey `docs/design-system.md` component tables **and** the [Writer UI catalogue](https://github.com/DopaMindLabs/writer-ui/tree/develop/src) before
+writing new markup. If no suitable primitive exists, add it in the Writer UI repository,
+update the pinned dependency and document its use in `docs/design-system.md`.
 
 ### Composition helpers
-`cva` from `@/components/libs/variants`, `cn` from `@/lib/utils`, Radix wrappers from
-`@/components/libs/primitives`, icons from `@/components/libs/icons`, drag-and-drop from
-`@/components/libs/dnd` (never raw `lucide-react` or `@dnd-kit/*` imports).
+`cva` from `@dopamindlabs/writer-ui/variants`, `cn` from `@dopamindlabs/writer-ui/cn`, Radix wrappers from
+`@dopamindlabs/writer-ui` subpaths such as `@dopamindlabs/writer-ui/dialog`, `Icon` and `IconButton` from `@dopamindlabs/writer-ui/icon`,
+drag-and-drop from `@dopamindlabs/writer-ui/dnd` (never raw `lucide-react` or `@dnd-kit/*` imports).
+Pass an action name, translated label and callback. Writer UI owns the artwork and control interaction.
+Use `ButtonBase` for custom layouts and `FileInputTrigger` to open and reset a file picker.
 
 ## Accessibility requirements (every UI change)
 
@@ -63,8 +65,8 @@ All user-facing copy uses British English: `-ise`/`-isation`, `-our`, `-re`, `co
 `organise`, `behaviour`, `centre`. Exceptions: code identifiers, URL slugs, CSS tokens,
 and established product names stay as written.
 
-UI strings live in `src/i18n/locales/en/*.json`. Help Center articles are in
-`src/help/content/en/<slug>.md`.
+UI strings live in `src/app/i18n/locales/en/*.json`. Help Center articles are in
+`src/features/help/content/en/<slug>.md`.
 
 ## One component per file
 
@@ -73,7 +75,7 @@ shared folder; never co-locate multiple components in one file.
 
 ## Required artefacts for every new component
 
-1. `ComponentName.tsx` — the component (in `src/components/` or the feature folder)
+1. `ComponentName.tsx` — the component (in its feature, app layout or `src/shared/components/`)
 2. `ComponentName.test.tsx` — Vitest unit tests; cover all interactive states
 3. `ComponentName.stories.tsx` — Storybook stories; enable the a11y addon check
 
@@ -81,9 +83,9 @@ shared folder; never co-locate multiple components in one file.
 
 User-facing behaviour changes ship with a help update in the same PR:
 
-1. Write or edit `src/help/content/en/<slug>.md` (task-oriented, end-user prose)
-2. Register the article in `src/lib/help/registry.ts` (`category`, `keywords`, `featureArea`)
-3. `src/lib/help/registry.test.ts` fails if a `featureArea` has no article — treat a
+1. Write or edit `src/features/help/content/en/<slug>.md` (task-oriented, end-user prose)
+2. Register the article in `src/features/help/registry.ts` (`category`, `keywords`, `featureArea`)
+3. `src/features/help/registry.test.ts` fails if a `featureArea` has no article — treat a
    red test as a missing doc, not a test to weaken
 
 ### Help article structure

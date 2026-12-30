@@ -1,0 +1,325 @@
+{
+  "formatting": {
+    "label": "Ukufomatha",
+    "heading": "Isihloko {{level}}",
+    "bullets": "Uhlu lwamachashazi",
+    "numbers": "Uhlu lwezinombolo",
+    "quote": "Ibhulokhi yesicaphuno",
+    "bold": "Gwamanda",
+    "italic": "I-Italiki"
+  },
+  "navShell": {
+    "home": "Ekhaya",
+    "openSpace": "Vula {{tag}} — {{name}}"
+  },
+  "spaceRail": {
+    "landmarkLabel": "Izikhala",
+    "createSpace": "Dala isikhala esisha"
+  },
+  "sidebar": {
+    "landmarkLabel": "Isikhala",
+    "navLabel": "Amadokhumenti",
+    "shared": "Kuhlangene",
+    "private": "Okuyimfihlo · Okwendawo",
+    "subtitleWithAge": "{{base}} · {{age}}",
+    "ageNew": "okusha",
+    "ageDays": "{{count}}us",
+    "ageMonths": "{{count}}n",
+    "ageYears": "{{count}}u",
+    "workshop": "Iziqephu",
+    "mediaLibrary": "Umtapo wezincwadi",
+    "mediaLibraryHint": "Umtapo we-PDF",
+    "empty": "(akukho)",
+    "addDocAria": "Engeza idokhumenti ku-{{label}}",
+    "addDocInputAria": "Igama ledokhumenti entsha",
+    "docNamePlaceholder": "Igama lidokhumenti (Enter ukuze udale)",
+    "addSection": "Engeza isigaba",
+    "addSectionAria": "Engeza isigaba kulesi sikhala",
+    "sectionNamePlaceholder": "Igama lesigaba (cindezela Enter ukuze usidale)",
+    "renameSpace": "Qamba kabusha isikhala",
+    "openSpaceSettings": "Izilungiselelo zesikhala",
+    "openSpaceMenu": "Vula imenyu yesikhala",
+    "docMenuAria": "Izinketho ze-{{name}}",
+    "renameDoc": "Qamba kabusha",
+    "renameDocHint": "Shintsha igama (chofoza kabili)",
+    "renameDocAria": "Shintsha igama ledokhumenti {{name}}",
+    "moveDocToSection": "Hambisa esigabeni",
+    "moveDocSearch": "Sesha izigaba…",
+    "moveDocSearchAria": "Sesha izigaba",
+    "moveDocNoSections": "Azikho izigaba ezitholakele",
+    "renameSection": "Shintsha igama (chofoza kabili)",
+    "renameSectionAria": "Shintsha igama lesigaba {{label}}",
+    "renameSectionReserved": "“Iziqephu” igama lesigaba eligodliwe",
+    "sectionMenuAria": "Izinketho zesigaba {{label}}",
+    "sectionAddDoc": "Engeza idokhumenti",
+    "sectionAddWorkspace": "Engeza indawo yokusebenza",
+    "sectionAddNotebook": "Incwadi yamanothi entsha",
+    "notebookUntitled": "Incwadi yamanothi engenasihloko",
+    "notebookMenuAria": "Izinketho ze-{{name}}",
+    "notebookRenameAria": "Shintsha igama le-{{name}}",
+    "notebookPageCount": "Ikhasi elingu-{{count}}",
+    "notebookPageCount_other": "Amakhasi angu-{{count}}",
+    "notebookCreateError": "Incwadi yamanothi ayikwazanga ukudalwa",
+    "notebookDelete": "Susa",
+    "deleteNotebookDialog": {
+      "title": "Sula incwadi yamanothi",
+      "description": "“{{name}}” nawo wonke amakhasi ayo kuzosulwa unomphela. Lokhu akukwazi ukuhlehliswa.",
+      "cancel": "Khansela",
+      "confirm": "Sula incwadi yamanothi"
+    },
+    "sectionRename": "Qamba kabusha",
+    "sectionDelete": "Susa",
+    "dragAnnouncePickedUp": "I-{{label}} iphakanyisiwe.",
+    "dragAnnounceReordered": "I-{{label}} inyakazisiwe.",
+    "dragAnnounceMovedToSection": "I-{{label}} ihanjiswe ku-{{section}}.",
+    "dragAnnounceDropped": "I-{{label}} ibekiwe.",
+    "dragAnnounceCancelled": "Ukuhambisa i-{{label}} kukhanseliwe.",
+    "dragInstructions": "Ukuze uphakamise isigaba noma idokhumenti, cindezela u-Space noma u-Enter. Ngenkathi uhudula, sebenzisa okhiye bemicibisholo ukuze uhambise, cindezela u-Space noma u-Enter futhi ukuze ubeke, noma u-Escape ukuze ukhansele.",
+    "deleteSectionDialog": {
+      "title": "Sula isigaba",
+      "descriptionEmpty": "“{{label}}” sizosulwa unomphela. Lokhu akukwazi ukuhlehliswa.",
+      "description": "“{{label}}” nedokhumenti engu-{{count}} ekuso kuzosulwa unomphela, kanye nokuqukethwe nomlando. Lokhu akukwazi ukuhlehliswa.",
+      "description_other": "“{{label}}” namadokhumenti angu-{{count}} akuso kuzosulwa unomphela, kanye nokuqukethwe nomlando. Lokhu akukwazi ukuhlehliswa.",
+      "cancel": "Khansela",
+      "confirm": "Sula isigaba"
+    },
+    "deleteDoc": "Susa",
+    "deleteDialog": {
+      "title": "Sula idokhumenti",
+      "description": "“{{name}}” nomlando wezinguqulo zayo kuzosulwa unomphela. Lokhu akukwazi ukuhlehliswa.",
+      "cancel": "Khansela",
+      "confirm": "Susa"
+    }
+  },
+  "topbar": {
+    "openNav": "Vula ukuzulazula",
+    "citations": "Izicaphuno",
+    "cite": "Caphuna",
+    "renameDoc": "Qamba kabusha idokhumenti (chofoza kabili)",
+    "theme": "Itimu",
+    "exitFocus": "Phuma kumodi yokugxila",
+    "enterFocus": "Ngena kumodi yokugxila",
+    "normal": "Okuvamile",
+    "focus": "Ukugxila",
+    "focusTitleNormal": "Okuvamile ({{shortcut}})",
+    "focusTitleFocus": "Ukugxila ({{shortcut}})",
+    "findInDoc": "Thola kudokhumenti",
+    "inspector": "Umhloli wedokhumenti",
+    "themes": {
+      "light": "Okukhanyayo",
+      "dark": "Okumnyama",
+      "hcLight": "Umphumela ophezulu (okukhanyayo)",
+      "hcDark": "Umphumela ophezulu (okumnyama)"
+    }
+  },
+  "modeToggle": {
+    "write": "Bhala",
+    "read": "Funda",
+    "split": "Hlukanisa",
+    "space": "Isikhala"
+  },
+  "mobileNav": {
+    "title": "Ukuzulazula",
+    "close": "Vala ukuzulazula"
+  },
+  "mobileTabs": {
+    "write": "Bhala",
+    "read": "Funda",
+    "split": "Hlukanisa",
+    "brain": "Brain",
+    "cite": "Caphuna",
+    "more": "Okuningi"
+  },
+  "mobileMore": {
+    "title": "Okuningi",
+    "close": "Vala okuningi",
+    "groupDoc": "Leli qephu",
+    "groupSpace": "Lo mkhakha",
+    "groupApp": "Uhlelo",
+    "settings": "Izilungiselelo Zomhlaba",
+    "spaceSettings": "Izilungiselelo zesikhala",
+    "about": "Mayelana",
+    "help": "Usizo nezinqamuleli",
+    "whatsNew": "Yini okusha",
+    "accessibility": "Ukufinyeleleka",
+    "profile": "Iphrofayela",
+    "contact": "Xhumana"
+  },
+  "quickSettings": {
+    "trigger": "LIpsum Writer",
+    "title": "Izilungiselelo ezisheshayo",
+    "appearanceLabel": "Ukubukeka",
+    "writingLabel": "Ukubhala",
+    "settingsLabel": "Izilungiselelo",
+    "themeLabel": "Itimu",
+    "focusLabel": "Imodi yokugxila",
+    "floatingToolbarLabel": "Ibha yamathuluzi entanta",
+    "readingWidthLabel": "Ububanzi bokufunda",
+    "readingWidthHint": "Isilinganiso ngalinye idokhumenti",
+    "readingWidth": {
+      "s": "S",
+      "m": "M",
+      "l": "L"
+    },
+    "moreLabel": "Okuningi",
+    "helpToursLabel": "Uhambo losizo",
+    "helpItem": "Usizo nezinqamuleli",
+    "themes": {
+      "light": "Okukhanyayo",
+      "dark": "Okumnyama",
+      "hcLight": "HC okukhanyayo",
+      "hcDark": "HC okumnyama"
+    },
+    "whatsNew": "Yini okusha",
+    "feedback": "Thumela impendulo…",
+    "profile": "Iphrofayela",
+    "accessibility": "Ukufinyeleleka",
+    "about": "Mayelana",
+    "helpLink": "Isikhungo sosizo",
+    "fullSettings": "Izilungiselelo Zomhlaba",
+    "off": "Kuvaliwe",
+    "on": "Kuvuliwe",
+    "tourCheckmark": "Kuphelile"
+  },
+  "spaceMenu": {
+    "thisSpace": "Lesi Sikhala",
+    "rename": "Qamba kabusha",
+    "settings": "Izilungiselelo",
+    "backups": "Izipele nomlando",
+    "members": "Amalungu nokwabelana",
+    "export": "Khipha…",
+    "exporting": "Iyakhipha…",
+    "duplicate": "Phinda · Gcina",
+    "delete": "Susa isikhala…"
+  },
+  "inspector": {
+    "expand": "Nweba umhloli",
+    "collapse": "Phinda umhloli",
+    "tabs": {
+      "outline": "Isiqephu",
+      "info": "Info",
+      "history": "Umlando",
+      "actions": "Izenzo"
+    },
+    "outline": {
+      "title": "Isiqephu",
+      "sectionSummary": "{{count}} izigaba",
+      "empty": "Awekho amakhanda okwamanje. Engeza amakhanda esibhalweni ukwakha uhlaka laso."
+    },
+    "info": {
+      "title": "Info",
+      "words": "Amagama",
+      "characters": "Izinhlamvu",
+      "updated": "Ibuyekeziwe",
+      "section": "Isigaba",
+      "status": "Isimo",
+      "wordLimit": "Umkhawulo wamagama",
+      "charLimit": "Umkhawulo wezinhlamvu",
+      "dueDate": "Usuku lokuphela",
+      "noLimit": "Akukho mkhawulo",
+      "noDueDate": "Akukho usuku"
+    },
+    "status": {
+      "draft": "Idrafu",
+      "in-progress": "Kuyaqhubeka",
+      "in-review": "Kubuyekezwa",
+      "complete": "Kuphelele",
+      "published": "Kushicilelwe"
+    },
+    "lock": {
+      "title": "Kukhiyiwe kokuhlela",
+      "body": "Isimo saleli dokhumenti sikhiya leli ukuze sigcine. Vula ukuze wenze ushintsho.",
+      "unlock": "Vula ukuze uhlele"
+    },
+    "history": {
+      "title": "Izinguqulelo",
+      "now": "Manje",
+      "full": "Umlando ophelele wezinguqulelo",
+      "empty": "Azikho izinguqulelo okwamanje. Izinguqulelo zigcinwa ngokuzenzakalelayo ngenkathi ubhala.",
+      "summary": "{{count}} inguqulelo",
+      "summary_other": "{{count}} izinguqulelo",
+      "saveVersion": "Gcina inguqulelo",
+      "pin": "Khaxa inguqulelo",
+      "unpin": "Susa ukukhaxa",
+      "restore": "Buyisela",
+      "kind": {
+        "auto": "Auto",
+        "manual": "Isandla",
+        "baseline": "Isiqalo"
+      },
+      "ageNow": "Manje nje",
+      "ageMinutes": "{{count}}m edlule",
+      "ageHours": "{{count}}h edlule",
+      "ageDays": "{{count}}us edlule"
+    },
+    "actions": {
+      "label": "Izenzo Zedokhumenti",
+      "rename": "Qamba kabusha",
+      "move": "Hambisa kusigaba…",
+      "export": "Khipha leli dokhumenti…",
+      "print": "Phrinta…",
+      "wordCount": "Izibalo zokubala amagama",
+      "trash": "Hambisa kudoti"
+    },
+    "typography": {
+      "title": "Ithayiphografi yomhleli",
+      "fontLabel": "Ifonti",
+      "sizeLabel": "Usayizi wombhalo",
+      "useDefault": "Sebenzisa okuzenzakalelayo",
+      "fontOptions": {
+        "serif": "I-serif",
+        "sans": "I-sans-serif",
+        "mono": "I-mono"
+      },
+      "sizeOptions": {
+        "sm": "Omncane",
+        "base": "Okuzenzakalelayo",
+        "lg": "Omkhulu",
+        "xl": "Omkhulu kakhulu"
+      }
+    }
+  },
+  "versionModal": {
+    "title": "Umlando wezinguqulelo",
+    "description": "Qhathanisa futhi ubuyisele izinguqulelo zangaphambili zaleli dokhumenti.",
+    "close": "Vala",
+    "listLabel": "Izinguqulelo",
+    "empty": "Azikho izinguqulelo okwamanje. Qhubeka nokubhala, zizovela lapha.",
+    "current": "Manje",
+    "compareWith": "Kuqhathaniswa namanje",
+    "selectBase": "Khetha inguqulelo ozoyiqhathanisa",
+    "diffModeLabel": "Ukubuka umehluko",
+    "inline": "Phakathi",
+    "sideBySide": "Eduze",
+    "oldLabel": "Inguqulelo ekhethiwe",
+    "newLabel": "Manje",
+    "identical": "Akukho ushintsho phakathi kwalezi zinguqulelo.",
+    "restore": "Buyisela le nguqulelo",
+    "restoreTitle": "Buyisela le nguqulelo?",
+    "restoreConfirm": "Umbhalo wakho wamanje ugcinwa kuqala njengenguqulelo, ngakho ungayihlehlisa.",
+    "cancel": "Khansela",
+    "pin": "Khaxa",
+    "unpin": "Susa ukukhaxa"
+  },
+  "saveVersion": {
+    "title": "Gcina inguqulelo",
+    "description": "Gcina isithombe esinegama ongabuyela kuso.",
+    "label": "Igama lenguqulelo",
+    "placeholder": "Qamba le nguqulelo (kuyazikhethela)",
+    "save": "Gcina inguqulelo",
+    "cancel": "Khansela"
+  },
+  "pwaUpdate": {
+    "title": "Kunenguqulo entsha",
+    "body": "Layisha kabusha ukuze uthole inguqulo yakamuva. Umbhalo wakho uhlala kule divayisi futhi awuthinteki.",
+    "action": "Layisha kabusha"
+  },
+  "peerLink": {
+    "droppedTitle": "Idivayisi ematanisiwe ayisaxhunyiwe",
+    "droppedBody": "Umbhalo wakho uphephile kule divayisi. Amadivayisi axhumana ngqo, ngakho ukuyibuyisa kudinga ikhodi futhi kuzo zombili izikrini — okhiye abashintshaniswa okwesibili.",
+    "droppedAction": "Vula ukuvumelanisa kwamadivayisi"
+  },
+  "pageNav": {
+    "landmarkLabel": "Ukuzulazula okuyinhloko"
+  }
+}

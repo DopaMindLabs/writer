@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Tupu",
+    "tag": "TU",
+    "description": "Anza kutoka mwanzo"
+  },
+  "fiction": {
+    "label": "Uandishi wa kubuni",
+    "tag": "FI",
+    "description": "Riwaya · hadithi fupi · skripti"
+  },
+  "humanities": {
+    "label": "Tasnifu · utafiti",
+    "tag": "TH",
+    "description": "Kazi ndefu ya kitaaluma"
+  },
+  "journal": {
+    "label": "Shajara",
+    "tag": "SH",
+    "description": "Kila siku, bila shinikizo"
+  },
+  "serial": {
+    "label": "Mfululizo",
+    "tag": "MF",
+    "description": "Insha za kurudiwa · jarida"
+  },
+  "six": {
+    "label": "Milango Sita · shirikishi",
+    "tag": "SD",
+    "description": "Ulimwengu wa pamoja · waandishi wengi"
+  },
+  "technical": {
+    "label": "Kiufundi · Ripoti ya kisayansi",
+    "tag": "TX",
+    "description": "Kisayansi · mbinu · milinganyo"
+  },
+  "bioinformatics": {
+    "label": "Bioinformatiki",
+    "tag": "BX",
+    "description": "Mtiririko · mbinu · daftari la maabara"
+  }
+}

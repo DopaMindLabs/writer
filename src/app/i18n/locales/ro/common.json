@@ -1,0 +1,27 @@
+{
+  "close": "Închide",
+  "dismiss": "Ascunde",
+  "skipToContent": "Sari la conținut",
+  "settingsSections": "Secțiunile setărilor",
+  "clearSearch": "Golește căutarea",
+  "image": {
+    "open": "Vezi {{name}}",
+    "remove": "Elimină {{name}}",
+    "close": "Închide imaginea",
+    "next": "Imaginea următoare",
+    "previous": "Imaginea anterioară",
+    "description": "Previzualizarea imaginii la dimensiune completă."
+  },
+  "untitled": "Fără titlu",
+  "brainSpace": "Brain Space",
+  "github": "GitHub",
+  "home": "Acasă",
+  "about": "Despre",
+  "settings": "Setări",
+  "help": "Ajutor",
+  "back": "Înapoi",
+  "comingSoon": {
+    "tooltip": "În curând",
+    "defaultHint": "Încă indisponibil — în curând."
+  }
+}

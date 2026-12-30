@@ -1,0 +1,27 @@
+{
+  "close": "Sulge",
+  "dismiss": "Peida",
+  "skipToContent": "Liigu sisu juurde",
+  "settingsSections": "Seadete jaotised",
+  "clearSearch": "Tühjenda otsing",
+  "image": {
+    "open": "Vaata {{name}}",
+    "remove": "Eemalda {{name}}",
+    "close": "Sulge pilt",
+    "next": "Järgmine pilt",
+    "previous": "Eelmine pilt",
+    "description": "Pildi eelvaade täissuuruses."
+  },
+  "untitled": "Pealkirjata",
+  "brainSpace": "Brain Space",
+  "github": "GitHub",
+  "home": "Avaleht",
+  "about": "Teave",
+  "settings": "Seaded",
+  "help": "Abi",
+  "back": "Tagasi",
+  "comingSoon": {
+    "tooltip": "Tulekul",
+    "defaultHint": "Pole veel saadaval — tulekul."
+  }
+}

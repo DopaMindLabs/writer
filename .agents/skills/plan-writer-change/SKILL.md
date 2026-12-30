@@ -18,15 +18,15 @@ Read the relevant section of `docs/technical-specification.md` before doing
 anything else. The spec is the authoritative description of intended behaviour.
 
 ### 2. Trace the full feature stack
-Start from the route in `src/App.tsx` and walk down:
+Start from the route in `src/app/App.tsx` and walk down:
 
 ```
-Route (src/lib/routes.ts)
-  → Screen (src/screens/)
-    → Hook / facade (src/hooks/, src/lib/)
-      → Store (src/store/) or DB (src/db/)
+Route (src/app/routes/routes.ts)
+  → Screen (src/app/screens/)
+    → Feature entry point (src/features/) or core service (src/core/)
+      → Store (src/core/state/) or DB (src/core/database/)
         → Tests (*.test.ts / *.test.tsx)
-          → Help article (src/help/content/en/*.md)
+          → Help article (src/features/help/content/en/*.md)
             → Spec section (docs/technical-specification.md)
 ```
 
@@ -73,7 +73,7 @@ Output format:
 - <test file> — <what to assert>
 
 ## Help articles to add or update
-- src/help/content/en/<slug>.md — <user task answered and sections added or changed>
+- src/features/help/content/en/<slug>.md — <user task answered and sections added or changed>
 
 ## Spec sections to update
 - docs/technical-specification.md §<section> — <change>
@@ -102,14 +102,14 @@ separate troubleshooting, and list only verified UI labels and behaviour.
 
 ## Hard stops
 
-- Never plan to add legacy support without explicit user approval.
+- Follow the [legacy support policy](../../../AGENTS.md#legacy-support) when planning changes to formats or behaviour.
 - Never plan a workaround, hack or symptom-masking fallback in place of a root-cause fix. If
   the root cause is not yet known, plan the diagnostic work needed to establish it first.
 - Never plan to weaken a lint rule, coverage floor, or type safety boundary.
 - If a schema change is needed, include the schema-change checklist from
   `change-writer-persistence` in the plan.
-- Never plan a new Dexie `version(n)`, an `upgrade()` callback, or a migration: Writer has
-  no users and keeps no backward compatibility.
+- Follow the [database schema rules](../../../AGENTS.md#database-schema-versions-read-before-touching-stores)
+  for changes to Dexie tables and indexes.
 
 ## Track this work as a todo list
 

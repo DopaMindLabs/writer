@@ -1,0 +1,27 @@
+{
+  "close": "Fermer",
+  "dismiss": "Masquer",
+  "skipToContent": "Aller au contenu",
+  "settingsSections": "Sections des paramètres",
+  "clearSearch": "Effacer la recherche",
+  "image": {
+    "open": "Voir {{name}}",
+    "remove": "Supprimer {{name}}",
+    "close": "Fermer l'image",
+    "next": "Image suivante",
+    "previous": "Image précédente",
+    "description": "Aperçu de l'image en taille réelle."
+  },
+  "untitled": "Sans titre",
+  "brainSpace": "Brain Space",
+  "github": "GitHub",
+  "home": "Accueil",
+  "about": "À propos",
+  "settings": "Paramètres",
+  "help": "Aide",
+  "back": "Retour",
+  "comingSoon": {
+    "tooltip": "Bientôt disponible",
+    "defaultHint": "Pas encore disponible — bientôt."
+  }
+}

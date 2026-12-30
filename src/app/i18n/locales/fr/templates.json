@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Vide",
+    "tag": "VI",
+    "description": "Partir de zéro"
+  },
+  "fiction": {
+    "label": "Écriture de fiction",
+    "tag": "FI",
+    "description": "Roman · nouvelle · scénario"
+  },
+  "humanities": {
+    "label": "Thèse · recherche",
+    "tag": "TH",
+    "description": "Travail académique long"
+  },
+  "journal": {
+    "label": "Journal",
+    "tag": "JO",
+    "description": "Quotidien, sans pression"
+  },
+  "serial": {
+    "label": "Série",
+    "tag": "SE",
+    "description": "Essais récurrents · newsletter"
+  },
+  "six": {
+    "label": "Six Portes · collaboratif",
+    "tag": "SD",
+    "description": "Monde partagé · plusieurs auteurs"
+  },
+  "technical": {
+    "label": "Technique · Rapport scientifique",
+    "tag": "TX",
+    "description": "Scientifique · méthodes · équations"
+  },
+  "bioinformatics": {
+    "label": "Bio-informatique",
+    "tag": "BX",
+    "description": "Pipelines · méthodes · cahier de labo"
+  }
+}

@@ -174,7 +174,7 @@ test('date group labels render', async ({ page }) => {
   await expect(page.getByTestId('media-library-screen')).toBeVisible();
 
   await expect(page.getByText('Earlier this week')).toBeVisible();
-  await expect(page.getByText('OCTOBER 2023')).toBeVisible();
+  await expect(page.getByText('October 2023')).toBeVisible();
 });
 
 const fireDrag = (page: Page, type: string): Promise<void> =>

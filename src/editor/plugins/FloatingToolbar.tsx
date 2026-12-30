@@ -1,6 +1,25 @@
 import { forwardRef } from 'react';
-import { cn } from '@/lib/utils';
-import type { BlockType } from '@/editor/formatting';
+import type { BlockType } from '@/editor/commands/formatting';
+import {
+  BoldIcon,
+  FormattingToolbar,
+  Heading1Icon,
+  Heading2Icon,
+  Heading3Icon,
+  Heading4Icon,
+  ItalicIcon,
+  ListIcon,
+  ListOrderedIcon,
+  QuoteIcon,
+} from '@dopamindlabs/writer-ui';
+import { useTranslation } from 'react-i18next';
+
+const headings = [
+  { level: 'h1', icon: Heading1Icon },
+  { level: 'h2', icon: Heading2Icon },
+  { level: 'h3', icon: Heading3Icon },
+  { level: 'h4', icon: Heading4Icon },
+] as const;
 
 export interface FloatingToolbarProps {
   block: BlockType;
@@ -14,110 +33,37 @@ export interface FloatingToolbarProps {
   style: React.CSSProperties;
 }
 
-interface BtnProps {
-  active?: boolean;
-  label: string;
-  ariaLabel: string;
-  onMouseDown: (e: React.MouseEvent) => void;
-}
-
-const Btn = ({ active, label, ariaLabel, onMouseDown }: BtnProps) => {
-  return (
-    <button
-      type="button"
-      aria-label={ariaLabel}
-      aria-pressed={active ? 'true' : 'false'}
-      onMouseDown={(e) => {
-        e.preventDefault();
-        onMouseDown(e);
-      }}
-      className={cn(
-        'inline-flex h-7 min-w-[28px] items-center justify-center rounded-sm px-1.5 font-mono text-[11px] tracking-wider text-ink-2 hover:bg-paper-2 hover:text-ink',
-        active && 'bg-paper-2 text-ink',
-      )}
-    >
-      {label}
-    </button>
-  );
-};
-
-const Sep = () => {
-  return <span aria-hidden className="mx-0.5 h-4 w-px bg-rule" />;
-};
-
 export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
   (
     { block, bold, italic, onHeading, onList, onQuote, onBold, onItalic, style },
     ref,
   ) => {
+    const { t } = useTranslation('chrome');
+    const headingButtons = headings.map(({ level, icon }, index) => ({
+      icon,
+      ariaLabel: t('formatting.heading', { level: index + 1 }),
+      active: block === level,
+      onPress: () => { onHeading(level); },
+    }));
+
     return (
-      <div
+      <FormattingToolbar
         ref={ref}
-        role="toolbar"
-        aria-label="Formatting"
+        label={t('formatting.label')}
         style={style}
-        className="z-50 flex items-center gap-0.5 rounded-sm border border-rule bg-paper p-1 shadow-md"
-        onMouseDown={(e) => {
-          e.preventDefault();
-        }}
-      >
-        <Btn
-          label="H1"
-          ariaLabel="Heading 1"
-          active={block === 'h1'}
-          onMouseDown={() => { onHeading('h1'); }}
-        />
-        <Btn
-          label="H2"
-          ariaLabel="Heading 2"
-          active={block === 'h2'}
-          onMouseDown={() => { onHeading('h2'); }}
-        />
-        <Btn
-          label="H3"
-          ariaLabel="Heading 3"
-          active={block === 'h3'}
-          onMouseDown={() => { onHeading('h3'); }}
-        />
-        <Btn
-          label="H4"
-          ariaLabel="Heading 4"
-          active={block === 'h4'}
-          onMouseDown={() => { onHeading('h4'); }}
-        />
-        <Sep />
-        <Btn
-          label="•"
-          ariaLabel="Bullet list"
-          active={block === 'bullet'}
-          onMouseDown={() => { onList('bullet'); }}
-        />
-        <Btn
-          label="1."
-          ariaLabel="Numbered list"
-          active={block === 'number'}
-          onMouseDown={() => { onList('number'); }}
-        />
-        <Btn
-          label="“"
-          ariaLabel="Blockquote"
-          active={block === 'quote'}
-          onMouseDown={onQuote}
-        />
-        <Sep />
-        <Btn
-          label="B"
-          ariaLabel="Bold"
-          active={bold}
-          onMouseDown={onBold}
-        />
-        <Btn
-          label="I"
-          ariaLabel="Italic"
-          active={italic}
-          onMouseDown={onItalic}
-        />
-      </div>
+        groups={[
+          headingButtons,
+          [
+            { icon: ListIcon, ariaLabel: t('formatting.bullets'), active: block === 'bullet', onPress: () => { onList('bullet'); } },
+            { icon: ListOrderedIcon, ariaLabel: t('formatting.numbers'), active: block === 'number', onPress: () => { onList('number'); } },
+            { icon: QuoteIcon, ariaLabel: t('formatting.quote'), active: block === 'quote', onPress: onQuote },
+          ],
+          [
+            { icon: BoldIcon, ariaLabel: t('formatting.bold'), active: bold, onPress: onBold },
+            { icon: ItalicIcon, ariaLabel: t('formatting.italic'), active: italic, onPress: onItalic },
+          ],
+        ]}
+      />
     );
   },
 );

@@ -1,4 +1,5 @@
 import { useMemo, useRef, type CSSProperties, type RefObject } from 'react';
+import { useTranslation } from 'react-i18next';
 import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionComposer';
 import { defineExtension } from 'lexical';
 import { RichTextPlugin } from '@lexical/react/LexicalRichTextPlugin';
@@ -6,21 +7,21 @@ import { ContentEditable } from '@lexical/react/LexicalContentEditable';
 import { CollaborationPlugin } from '@lexical/react/LexicalCollaborationPlugin';
 import { LexicalCollaboration } from '@lexical/react/LexicalCollaborationContext';
 import { LexicalErrorBoundary } from '@lexical/react/LexicalErrorBoundary';
-import { EDITOR_NODES } from './nodes';
-import { editorTheme } from './editorTheme';
+import { EDITOR_NODES } from './nodes/editorNodes';
+import { editorTheme } from './theme/editorTheme';
 import { EditorPlugins } from './EditorPlugins';
 import { RestoreBridgePlugin } from './plugins/RestoreBridgePlugin';
-import { useUI } from '@/store/ui';
-import { cn } from '@/lib/utils';
+import { useUI } from '@/core/state/ui';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import {
   editorFontStack,
   type EditorFont,
   type EditorSize,
-} from '@/lib/editorTypography';
-import { appLogger } from '@/lib/appLogger';
-import type { ProviderFactory } from '@/lib/collab/yjs/providerFactory';
-import { NO_FLUSH, type FlushResult } from '@/lib/collab/flush.types';
-import type { EditorMode } from './EditorFacade';
+} from '@/editor/theme/editorTypography';
+import { appLogger } from '@/core/logging/appLogger';
+import type { ProviderFactory } from '@/core/collaboration/yjs/makeProviderFactory';
+import { NO_FLUSH, type FlushResult } from '@/core/collaboration/flush.types';
+import type { EditorMode } from './Editor';
 
 interface LexicalEditorProps {
   docId: string;
@@ -50,7 +51,7 @@ export const LexicalEditor = ({
   cursorsContainerRef,
   onChange,
   mode,
-  placeholder = 'Start writing…',
+  placeholder,
   autoFocus = true,
   locked = false,
   persistedBody,
@@ -61,6 +62,7 @@ export const LexicalEditor = ({
   sizeScale,
   followA11y,
 }: LexicalEditorProps) => {
+  const { t } = useTranslation('screens');
   const baseEditable = mode !== 'read';
   const editable = baseEditable && !locked;
   const floatingToolbarEnabled = useUI((s) => s.floatingToolbarEnabled);
@@ -120,7 +122,7 @@ export const LexicalEditor = ({
                   mode === 'read' && 'caret-transparent',
                 )}
                 data-testid="document-body"
-                aria-label="Document body"
+                aria-label={t('editor.bodyLabel')}
                 autoFocus={autoFocus && editable}
                 readOnly={!editable}
               />

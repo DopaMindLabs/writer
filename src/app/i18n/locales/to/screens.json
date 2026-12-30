@@ -1,0 +1,1314 @@
+{
+  "editor": {
+    "crdtErrorTitle": "Naʻe ʻikai lava ʻo fakaava ʻa e tohi ni",
+    "crdtErrorBody": "Naʻe hoko ha fehalaaki ʻi hono teuteuʻi ʻo e tohi ke fakatonutonu. ʻOku malu hoʻo ngāue kuo tauhi.",
+    "crdtErrorRetry": "Toe feinga",
+    "bodyLabel": "Kakano ʻo e tohi",
+    "emptyTitle": "Vāhā ʻatā",
+    "emptyBody": "Fili ha tohi mei he tafaʻaki ke kamata tohi.",
+    "placeholder": "Kamata tohi…"
+  },
+  "home": {
+    "subtitle": "Ko e mālohi 'o e tohi kotoa",
+    "titleMain": "LIpsum",
+    "titleAccent": "Writer",
+    "emptyTagline": "Ko ho'o feitu'u ʻuluaki ko e feitu'u taʻeʻi ai ha meʻa. Fili ha potuʻi ke kamata, pe kamata mei he taʻeʻi.",
+    "tagline": "Ko e feitu'u mama'o mei ha ngaahi meʻa kehe ki he tohi lōloa — ngaahi talanoa, ngaahi fekumi, ngaahi eseʻa, ngaahi lēsisitaa.",
+    "continueWriting": "Hokohoko atu 'a e tohi",
+    "startNewSpace": "Kamata 'a e feitu'u foʻou",
+    "deviceSync": "Fakahoko mīsini",
+    "releaseTitle": "Tukuange hono hoko: {{date}}",
+    "releaseBody": "Ki muʻa ʻi he tukuange hono hoko, seti ha foloda fakahoko fakalotofonua pe ha tatau malu — ʻe malava ke mole ʻa e fakamatala ʻoku ʻi he palāoua ni pē.",
+    "releaseCountdown_one": "ʻAho ʻe {{count}} ʻoku toe",
+    "releaseCountdown_other": "ʻAho ʻe {{count}} ʻoku toe",
+    "syncOffChip": "ʻoku ʻikai fakaʻaongaʻi e fakahoko/fakatonuʻi · ʻe ngata ʻa e ngaahi fakamatala",
+    "syncOnChip": "ʻoku ʻi ai e fakahoko foloda",
+    "syncOnTitle": "Kuo fakaʻaongaʻi ʻa e fakahoko foloda",
+    "syncOnBody": "ʻOku fakahoko ho'o ngāue ki he foloda \"{{folder}}\" ʻi he misini ko ʻeni.",
+    "warningTitle": "Ngaue ki muʻa ʻi he tukuange",
+    "warningBody": "ʻOku ʻikai ha fakahoko fakamatala. ʻOku ʻi hoʻo palāoua ʻa e meʻa kotoa, pea kapau te ke fakamaʻa ʻa e cache ʻe tāmateʻi hoʻo ngāue. ʻE lava ke ke fakamoʻui ʻa e fakahoko ki ha foloda fakalotofonua ʻi he Ngaahi Sētingi Kotoa → Fakahoko fakalotofonua.",
+    "versionLine": "Vēsoni {{version}}"
+  },
+  "about": {
+    "back": "Foki",
+    "title": "Fekauʻaki",
+    "greeting": "Mālō ʻa hoku hoa,",
+    "paragraph1": "Ko ʻeni maʻá e tohi faleʻi ʻoku kamata maʻu pē. Ko ia ʻoku toho ʻa e tohi foʻou, tohi ʻa e ngaahi fuʻu kupu ʻe tolu (pe ʻikai ha taha), pea pau ʻe nau maʻu ʻa e miniti ʻe 40 ʻi he fakafoki ʻo e fonema. Ko ia ʻoku haʻu hono ngaahi ʻilo lahi ʻi he ʻaho ʻe 2 ʻi he pongipongi pea faʻoa ʻi ha meʻa. Ko ia ʻoku ʻi aí ʻa e ngaahi peesi ʻe taha teau mā fā, ngaahi langa ʻe ono, pea ʻoku kei nofo ʻa e kupu tohi ko ia ʻi he māhina ʻe taha.",
+    "paragraph2Before": "ʻOku ou ʻilo, he ko au pē ia ",
+    "paragraph2After": ". ʻOku ou maʻu ʻa e ADHD, Otisimi, ʻo mahalo ʻoku ʻi ai foki ʻa e ngaahi meʻa kehe ʻoku ʻikai kei fakatotolo. ʻOku ou fie maʻu ha meʻa ʻoku ne mahino ʻeku ʻatamai fakapokapokaʻi kae manavahē fakaʻofoʻofa. Ko e feitu'u ki hono liloʻi ʻo ʻeku ngaahi meʻa kotoa kimuʻa pea ʻosi (pe kamata tohi). Ko e ngaahi vaʻaʻi nounou, ko e ngaahi fakakaukau hafu, ko e ngaahi fehokotaki 'aho 3 ʻi he pongipongi. Kotoa, ʻi ha feitu'u ʻe taha.",
+    "paragraph3": "Ko ia au na'a ku langa ai ʻa e feitu'u ko ʻeni maʻá kitautolu. ʻOku ou ʻamanaki ʻe ʻomai kiate koe ʻa e fiefia tatau mo ia na'a ne ʻomai kiate au ʻi heʻeku langa.",
+    "paragraph4Before": "Ko e taha foki... ʻOku ou tui ki he tekinolosia maʻá e lelei, pea ʻoku ou fehiʻa ki he ngaahi ʻapitanga. Ko ia, ʻe pehē maʻu pē ko e taʻe-ʻapitanga pea TAʻETOTONGI maʻá e ngāue taʻe-fakatau. ʻE lava ke ke kopikopi mo liliu ʻo hangē ko ho'o loto ʻi lalo ʻo e ",
+    "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
+    "statusLabel": "Tuʻunga",
+    "statusValueStrong": "{{version}}",
+    "statusValueRest": " — ʻoku tauhi hoʻo ngāue ʻi he IndexedDB ʻo hoʻo palāoua. Ko e fakahoa ʻokú ne fakahoko hangatonu ia ʻi hoʻo ngaahi mīsini, pea ʻoku kei beta ʻa e fakahoko fakapulipuli ʻi he ʻao. Ko hono tāmateʻi ʻo e fakamatala ʻo e palāoua ʻe mole ai ʻa e meʻa kotoa kuo teʻeki fakahoko ki ha feituʻu kehe.",
+    "feedbackBefore": "ʻOku ou kei langa pē ʻa e meʻa ko ʻeni, pea ʻoku ou maʻu ha ngaahi fakakaukau lahi ",
+    "feedbackAfter": ". ʻOku ou fiefia ke ongoʻi ko e hā ʻa e ngaahi meʻa lelei, ko e hā ʻa e ngaahi meʻa kovi, pea ko e hā ʻa e ngaahi meʻa ʻoku ke fie maʻu. ʻOku talitali lelei ʻa e ngaahi ʻiloʻi.",
+    "sourceLabel": "Hoko"
+  },
+  "settings": {
+    "back": "Foki",
+    "windowTitle": "lotem · ngaahi sētingi",
+    "breadcrumb": "Ngaahi Sētingi Kotoa",
+    "shellSubtitle": "Ngaahi Sētingi Kotoa",
+    "comingSoonBadge": "ʻoku haʻu",
+    "helpAria": "Ko e hā ʻa e meʻa ko ʻeni?",
+    "groups": {
+      "preferences": "Ngaahi Fili",
+      "writing": "Tohi",
+      "data": "Fakamatala",
+      "profile": "ʻAkauni"
+    },
+    "tabs": {
+      "general": "Laulahi",
+      "appearance": "Hanga",
+      "editor": "Fakatohi",
+      "docInspector": "Sivisivi tohi",
+      "accessibility": "Fakaʻaongaʻi",
+      "typography": "Momotuhi",
+      "shortcuts": "Fakapotoʻi",
+      "templates": "Ngaahi potuʻi",
+      "palettes": "Ngaahi kulaa",
+      "citations": "Faʻahinga tohi",
+      "annotation": "Ngaahi fakamatala",
+      "backups": "Tauhi",
+      "sync": "Fakahoko foloda",
+      "deviceSync": "Fakahoko mīsini",
+      "export": "Tukuange / Maʻu mai",
+      "data": "Ho'o fakamatala",
+      "profile": "Fakamatala fakafoʻituitui",
+      "about": "Fekauʻaki",
+      "language": "Lea",
+      "cloudSync": "Fakahoko ʻi he ʻao"
+    },
+    "language": {
+      "title": "Lea",
+      "subtitle": "Fili ʻa e lea maʻá e feituʻu fakaʻatamai mo ngaahi tohi ʻo e Ngaahi Lēsoni Tokoniʻanga. Ko e ngaahi fakalea kuo ngata ʻe foki ki he Pēlangi.",
+      "label": "Lea feituʻu fakaʻatamai",
+      "hint": "Ko e ngaahi liliu ʻoku fakaʻaongaʻi fakaokioki pea fakaʻehi ʻi he palāoua ko ʻeni.",
+      "machineTranslationNotice": "Ko e ngaahi fakalea ʻoku kehekehe mei he Pēlangi ʻoku ngaohi fakaʻotomētiki. ʻOku ou kole fakamolemole ki he ngaahi hala — kataki ʻo tuku atu ho'o ngaahi ʻiloʻi koeʻuhi te tau lava ʻo fakatonutonu.",
+      "feedbackLinkLabel": "tuku atu ngaahi ʻiloʻi"
+    },
+    "editor": {
+      "title": "Fakatohi",
+      "subtitle": "Ngaahi meʻangāue mo e ngaahi avanoa tohi. ʻOku kei ngāue maʻu pē ʻa e ngaahi hala Markdown (#, >, -, **) tatau ai pē mo ʻeni ngaahi sētingi.",
+      "floatingToolbarLabel": "Meʻangāue ʻoku ʻamo",
+      "floatingToolbarHint": "ʻOku ʻasi ʻi he fakaʻilonga pe kiliki-toʻomataʻu ʻi he founga tohi.",
+      "floatingToolbarOff": "Taʻeʻai",
+      "floatingToolbarOn": "ʻAi",
+      "rightClickLabel": "Lisi kiliki-toʻomataʻu",
+      "rightClickHint": "Fetongi ʻi he vaʻa ʻi he meʻangāue ʻoku ʻamo mo e lisi tuʻunga totonu ʻo e palāoua.",
+      "rightClickTooltip": "Ngāueʻaki ʻa e lisi tuʻunga totonu ʻo e palāoua ʻi he kiliki-toʻomataʻu kae ʻikai ko e meʻangāue ʻoku ʻamo. ʻE kei ʻasi pē ʻa e meʻangāue ʻi he fakaʻilonga-fili.",
+      "inlineTogglesLabel": "Ngaahi fetongi fakaʻapi",
+      "inlineTogglesHint": "Ngaahi pihi Lahi mo Ataʻata ʻi loto ʻo e meʻangāue ʻoku ʻamo.",
+      "inlineTogglesTooltip": "Fufū ʻa e ngaahi pihi L mo A mei he meʻangāue ʻoku ʻamo. ʻOku kei ngāue maʻu pē ʻa e ngaahi hala Markdown (**, _).",
+      "listDepthLabel": "Hili ʻo e lisi",
+      "listDepthHint": "Ko e hili ʻe lava ai ʻo nonofo ʻa e ngaahi lisi fakatohu mo e ngaahi fika.",
+      "listDepthTooltip": "Hikiʻi pe fakasiʻisiʻi ʻa e tapuhā ʻo e nonofo lisi. ʻOku tūtohu ʻi he ngaahi hili ʻe 2 he taimi ni.",
+      "templateDefaultsLabel": "Ngaahi tuʻunga fakapōtōpōtō ʻo e potuʻi",
+      "templateDefaultsHint": "Ko e ngaahi faʻahinga fakafotunga kehekehe ki he potuʻi kotoa.",
+      "templateDefaultsTooltip": "Tuku ʻa e potuʻi kotoa (talanoa, lēsisitaa, tekinikale…) ke fili hono ʻene faʻahinga fakafotunga."
+    },
+    "docInspector": {
+      "title": "Sivisivi tohi",
+      "subtitle": "Fili ko e hā ʻa e ngaahi vaʻa ʻoku ʻasi ʻi he sivisivi tohi. ʻE lava ke fakaʻauha fakakoloā pea fakatonutonuʻi ki he feituʻu kotoa.",
+      "statusLabel": "Tuʻunga",
+      "statusHint": "Fakahā ʻa e tuʻunga ʻo e tohi mo e tāpuni ʻo e ngaahi tohi kuo ʻosi mei he fakatohi.",
+      "wordLimitLabel": "Tapuhā lea",
+      "wordLimitHint": "Fakahā ʻa e tapuhā lau lea ʻe lava ke fokotuʻu ki he tohi kotoa.",
+      "charLimitLabel": "Tapuhā fakamataitusi",
+      "charLimitHint": "Fakahā ʻa e tapuhā lau fakamataitusi ʻe lava ke fokotuʻu ki he tohi kotoa.",
+      "dueDateLabel": "ʻAho ngataʻanga",
+      "dueDateHint": "Fakahā ʻa e ʻaho ngataʻanga ʻe lava ke fokotuʻu ki he tohi kotoa.",
+      "highlightLabel": "Fakaʻilonga tohi ʻoku makatuʻunga",
+      "highlightHint": "Fakatohu ʻa e tohi ʻoku makatuʻunga ʻi he tapuhā ʻi he fakatohi.",
+      "statusStagesLabel": "Ngaahi hihifo tuʻunga",
+      "statusStagesHint": "Fili ʻa e ngaahi hihifo ʻoku ʻasi ʻi he fili tuʻunga.",
+      "on": "ʻAi",
+      "off": "Taʻeʻai",
+      "inherit": "Tuʻunga totonu ({{state}})",
+      "inheritTooltip": "Maʻu mai mei ngaahi sētingi kotoa",
+      "stateOn": "ʻai",
+      "stateOff": "Taʻeʻai"
+    },
+    "accessibility": {
+      "title": "Fakaʻaongaʻi",
+      "subtitle": "Fakaʻaongaʻi ʻa e feituʻu fakaʻatamai ki he ngofua mo e tekinolosia tokoniʻanga. Ko e fili kotoa ʻoku kamata ʻi he ʻilo ʻo e taimi ni — ʻoku ʻikai liliu ha meʻa kaeʻoua ke ke fili.",
+      "theme": {
+        "label": "ʻUluaki mo e maʻu faka",
+        "hint": "Ko e ngaahi ʻuluaki maʻufaka lahi ʻoku aʻusia ʻa e tuʻunga WCAG AAA.",
+        "light": "Hinehina",
+        "dark": "ʻUliʻuli",
+        "hcLight": "Maʻufaka lahi (hinehina)",
+        "hcDark": "Maʻufaka lahi (ʻuliʻuli)"
+      },
+      "motion": {
+        "label": "Ngāue",
+        "hint": "Fakasiʻisiʻi pe taʻofi ʻa e ngaahi liliu fakaʻatamai.",
+        "auto": "Fetaʻi mo e fakaʻilonga",
+        "reduced": "Fakasiʻisiʻi",
+        "full": "Katoa"
+      },
+      "textSize": {
+        "label": "Siʻi ʻo e tohi",
+        "hint": "Fakataʻengata ʻa e feituʻu lau mo tohi.",
+        "sm": "Siʻisiʻi",
+        "base": "Tuʻunga totonu",
+        "lg": "Lahi",
+        "xl": "Lahi taha"
+      },
+      "lineSpacing": {
+        "label": "Mālohi ʻo e lāini",
+        "hint": "Fakaʻaongaʻi ha manava ʻi he vaʻa ʻo e ngaahi lāini tohi.",
+        "normal": "Mālohi",
+        "relaxed": "Fakafiemālie",
+        "loose": "Talaʻa"
+      },
+      "linkUnderline": {
+        "label": "Fakaʻohiʻohi maʻu pē ʻa e ngaahi hono",
+        "hint": "Fakahā ngaahi ʻohiʻohi koeʻuhi ke ʻoua naʻa fakaʻaupito ngaahi hono ki he kulaa pē."
+      },
+      "focus": {
+        "label": "Fakatohu fakaʻatamamali fakalakalaka",
+        "hint": "Ngāueʻaki ha takahi lahi ange, maʻufaka lahi ange ʻi he fakaʻatamamali."
+      },
+      "reset": {
+        "label": "Toe fokotuʻu ki ngaahi tuʻunga totonu",
+        "hint": "Fakafoʻou ʻa e ngāue, siʻi tohi, mālohi lāini, ngaahi hono, mo e fakaʻatamamali ki honau ngaahi tuʻunga totonu. ʻOku ʻikai liliu ho'o ʻuluaki.",
+        "action": "Toe fokotuʻu"
+      }
+    },
+    "general": {
+      "title": "Laulahi",
+      "subtitle": "Ko e founga ʻoku ʻasi ai ʻa e LIpsum Writer ʻi he tuʻunga totonu. ʻOku ʻikai ha meʻa ʻe fakaʻauha.",
+      "comingSoonBody": "Maʻumalo mālohi, fakasiʻisiʻi ngāue, ʻilo fakapotoʻi ki, mo e vaʻa ʻoku ʻata ʻi he kamata.",
+      "compactDensityLabel": "Maʻumalo mālohi",
+      "compactDensityHint": "Ko e ngaahi lāini ʻoku vā siʻi ange ʻi he ngaahi lisi, vā siʻi ange ʻi he ngaahi feituʻu.",
+      "reduceMotionLabel": "Fakasiʻisiʻi ngāue",
+      "reduceMotionHint": "Fakamālohisisi ʻa e ngaahi liliu fakaangaʻi ʻi he vaʻa ʻo e ngaahi vaʻa.",
+      "keyboardHintsLabel": "Fakahā ngaahi fakatohu ki",
+      "keyboardHintsHint": "Fakahā ngaahi hala {{modifier}}-ki ʻi loto ʻo e ngaahi toliaki mo e ngaahi tuliki ʻo e ngaahi pihi.",
+      "startupLabel": "Keli ʻi he kamata",
+      "startupHint": "Ko e hā ʻoku ke mamata ai ʻi ho'o tukuange ʻo e lekōtia.",
+      "startupOptions": {
+        "lastView": "Vaʻa kimui",
+        "home": "Fale",
+        "brainSpace": "Brain space"
+      }
+    },
+    "appearance": {
+      "title": "Hanga",
+      "subtitle": "Kulaa, momotuhi, maʻumalo. Ko e ʻaho ʻoku ke fie fokotuʻu.",
+      "comingSoonBody": "Ko e ngaahi ʻuluaki kulaa ʻoku fakaʻaongaʻi, kulaa fakaʻuluaki, mo e maʻumalo. Ko e fetongi ʻuluaki ʻo e ʻaho ni ʻoku ʻi he ngaahi sētingi vave ʻo e lāini ʻao.",
+      "themeLabel": "ʻUluaki",
+      "themeActive": "ʻai",
+      "themeHint": "Ko e ngaahi ʻuluaki ʻe tolu ʻoku fakaʻaongaʻi. ʻOku nau fakatonutonu ʻa e meʻa kotoa — ngaahi kulaa poloka, ngaahi lāini nounou, ʻio pē ko e hoʻata.",
+      "themes": {
+        "linen": "Fanifo",
+        "linenSub": "Tuʻunga totonu",
+        "studio": "Fale ngāue",
+        "studioSub": "Fakangāue",
+        "midnight": "Hoʻata ʻo e pō",
+        "midnightSub": "ʻuliʻuli"
+      },
+      "accentLabel": "Fakaʻuluaki",
+      "accentHint": "Ngāueʻaki maʻá e ʻamo ʻi, fakaʻatamamali, sēnolo fakatohi ngāue.",
+      "densityLabel": "Mālohi",
+      "densityOptions": {
+        "cozy": "Fiefia",
+        "default": "Tuʻunga totonu",
+        "compact": "Mālohi"
+      }
+    },
+    "templates": {
+      "title": "Ngaahi potuʻi",
+      "subtitle": "Ko e ngaahi faʻu ʻoku toe ngāueʻaki maʻá e ngaahi feituʻu mo ngaahi tohi foʻou.",
+      "comingSoonBody": "Ngaohi ho'o ngaahi potuʻi ʻeiki mo e ngaahi vaʻa, ngaahi hingoa tohi tuʻunga totonu, mo e ngaahi kupu kamata.",
+      "items": {
+        "fiction": "Talanoa",
+        "fictionSub": "Tohi · Māmani · Fale Ngāue",
+        "research": "Fekumi",
+        "researchSub": "Hoko · Maʻu atu · Ngaahi ipu",
+        "journal": "Lēsisitaa",
+        "journalSub": "ʻAho · Uike · Ngaahi fakakaukau",
+        "essay": "Eseʻa",
+        "essaySub": "ʻUluaki · Ngaahi ipu · Ngataʻanga"
+      }
+    },
+    "palettes": {
+      "title": "Ngaahi kulaa",
+      "subtitle": "Ko e ngaahi kulaa ʻe nima ki he feituʻu kotoa — fakahingoa mo fakatonutonu ʻa e kulaa kotoa.",
+      "comingSoonBody": "Liliu, tauhi, mo e fetongi ngaahi kulaa ʻoku hingoa (Fakamo'oni, Toe liliu, Faʻahinga tohi…) ʻi he ngaahi feituʻu.",
+      "items": {
+        "evidence": "Fakamo'oni",
+        "revise": "Toe liliu",
+        "reference": "Faʻahinga tohi",
+        "quote": "Lea tohi",
+        "loose": "Ngataʻanga mole"
+      },
+      "rename": "Hingoa foʻou",
+      "tune": "Fakatonutonu"
+    },
+    "citations": {
+      "title": "Faʻahinga tohi",
+      "subtitle": "Faʻahinga tohi tuʻunga totonu ʻi he ngaahi feituʻu kotoa.",
+      "comingSoonBody": "Fili ha faʻahinga laulahi (Chicago, APA, MLA…) mo e ngaahi fakatonutonu ki he feituʻu kotoa.",
+      "styleLabel": "Faʻahinga tuʻunga totonu",
+      "styleHint": "Ngāueʻaki ʻi he fakaʻaongaʻi ʻo e fakamo'oni foʻou. Ko e ngaahi fakatonutonu ki he feituʻu ʻoku haʻu.",
+      "options": {
+        "chicago": "Chicago",
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE"
+      }
+    },
+    "annotation": {
+      "title": "Ngaahi fakamatala",
+      "subtitle": "Ko e ngaahi manatua ki he ʻaʻahi mo e ngaahi fakamatala fakaʻapi.",
+      "comingSoonBody": "Ko e ngaahi faʻahinga fakamatala, ngaahi tuʻunga totonu ʻo e hā, mo e founga tukuange.",
+      "showMarginLabel": "Fakahā ngaahi manatua ʻaʻahi",
+      "showMarginHint": "Ko e ngaahi fakamatala ʻoku ʻamo ʻi he tafa'aki toʻomataʻu ʻo ʻi ai ha feituʻu.",
+      "showInlineLabel": "Fakahā ngaahi fakaʻilonga fakaʻapi",
+      "showInlineHint": "Ko e kulaa fakamatala ʻoku lōmaki ki runga ʻi he tohi.",
+      "exportLabel": "Fakaʻaongaʻi ʻi he ngaahi tukuange",
+      "exportHint": "Ko e ngaahi fakamatala ʻoku tohi ʻoku fakahā fakakatoa mo e sino ʻo e tohi."
+    },
+    "export": {
+      "title": "Tukuange / Maʻu mai",
+      "subtitle": "Ngāueʻaki fakamatala ki loto mo ki tuʻa ʻo LIpsum Writer.",
+      "comingSoonBody": "Tukuange lahi ki .zip, maʻu mai mei ha fānau LIpsum pe foloda Markdown.",
+      "formatLabel": "Fakafotunga tukuange",
+      "formatHint": "Ko e ngaahi tukuange ki he tohi kotoa mo e feituʻu kotoa ʻoku ngāueʻaki ʻa e tuʻunga totonu tatau.",
+      "formats": {
+        "markdown": "Markdown",
+        "html": "HTML",
+        "pdf": "PDF",
+        "docx": ".docx",
+        "latex": "LaTeX"
+      },
+      "importLabel": "Maʻu mai mei",
+      "importHint": "Maʻu mai ha fānau LIpsum pe ha foloda ʻo e ngaahi faile Markdown.",
+      "importOptions": {
+        "bundle": "Fānau LIpsum (.zip)",
+        "markdown": "Foloda Markdown",
+        "obsidian": "Fale Obsidian"
+      },
+      "importSpaceLabel": "Maʻu mai ha feituʻu",
+      "importSpaceHint": "Faka'ave ha feituʻu ki he palāoua ko ʻeni mei ha meʻangāue Writer (.zip) — ko ha tikiake fakaʻasi pe ko ha tukuange fakahoko-foloda mei ha misini kehe.",
+      "importChooseFile": "Fili meʻangāue…",
+      "importing": "ʻoku maʻu mai…",
+      "importFailed": "Hāʻele ʻa e maʻu mai: {{message}}",
+      "comingSoonLabel": "Ngaahi fakafotunga ange",
+      "comingSoonHint": "Tukuange lahi mo maʻu mai mei ngaahi foloda Markdown pe ngaahi fale Obsidian.",
+      "comingSoonTooltip": "Fuofuaʻi — ʻoku ʻikai kei maʻu.",
+      "storageLabel": "Maluʻi ʻo e tauhiʻanga",
+      "storageHint": "Pe kuo loto ʻa e palāoua ke maluʻi ʻa e fakamatala ʻa e polokalama ni mei he fakamaʻa fakaʻotomētiki. ʻOku kole fakaʻotomētiki ia; kapau te ke fokotuʻu ʻa e polokalama, ʻoku lahi ange ʻa e faingamālie ke loto ki ai ʻa e palāoua.",
+      "storagePersistent": "Kuo maluʻi",
+      "storageBestEffort": "ʻIkai ha fakapapau",
+      "storageUnsupported": "ʻOku ʻikai poupouʻi ʻi he palāoua ni"
+    },
+    "data": {
+      "title": "Ho'o fakamatala",
+      "subtitle": "Ko e feituʻu ʻoku ʻi ai ho'o ngāue mo e lahi ʻo e feituʻu.",
+      "comingSoonBody": "Ngāueʻaki IndexedDB, fakaʻalinaki tauhi, mo e fakaʻauha katoa ʻi ha kiliki ʻe taha.",
+      "storageLabel": "Tauhi ʻoku ngāueʻaki",
+      "storageValue": "≈ 12.4 MB · 4 feituʻu, 38 tohi",
+      "engineLabel": "Afi tauhi",
+      "engineValue": "IndexedDB (palāoua fakaʻapi)",
+      "wipeLabel": "Fakaʻauha ʻa e meʻa kotoa",
+      "wipeHint": "ʻOku toʻo ʻa e ngaahi feituʻu, tohi, mo e ngaahi fakaʻasi kotoa mei he palāoua ko ʻeni. ʻOku ʻikai ha toe fakafoʻou.",
+      "wipeButton": "Fakaʻauha fakamatala fakaʻapi…"
+    },
+    "about": {
+      "title": "Fekauʻaki",
+      "subtitle": "Fakamatala fakalanga mo ngaahi hono.",
+      "versionLabel": "Vēsoni",
+      "versionValue": "{{version}}",
+      "commitLabel": "Commit",
+      "builtLabel": "Naʻe faʻu",
+      "licenseLabel": "Laiseni",
+      "licenseValue": "PolyForm Noncommercial 1.0.0",
+      "linksLabel": "Ngaahi hono",
+      "links": {
+        "source": "Hoko",
+        "changelog": "Lisi liliu",
+        "feedback": "Tuku atu ngaahi ʻiloʻi"
+      }
+    },
+    "typography": {
+      "title": "Momotuhi",
+      "subtitle": "Ngaahi tuʻunga angamaheni ki he lea ʻi he fakatohi ʻi he tohi kotoa. ʻE lava ʻe he tohi takitaha ʻo fetongi ia ʻi he sivisivi tohi.",
+      "comingSoonBody": "Fili ʻa e momotuhi tohi, momotuhi fakaʻatamai, siʻi lau tuʻunga totonu, mālohi lāini, mo e fua maʻá e ngaahi māmani foʻou.",
+      "proseFontLabel": "Momotuhi tohi",
+      "uiFontLabel": "Momotuhi fakaʻatamai",
+      "proseSizeLabel": "Siʻi tohi",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
+      "proseSizeHint": "Tuʻunga totonu maʻá e ngaahi māmani foʻou.",
+      "lineHeightLabel": "Mālohi lāini",
+      "measureLabel": "Fua",
+      "measureHint": "Lahi lāini lahi taha.",
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Mataʻitohi ʻo e fakatohi",
+      "editorFontHint": "Ko e mataʻitohi ki he ngaahi lea ʻi he fakatohi. ʻOku ʻikai liliu ʻa e ngaahi kaveinga mo e toenga ʻo e sikilini.",
+      "editorFontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Fālahi tatau"
+      },
+      "editorSizeLabel": "Lahi ʻo e lea ʻi he fakatohi",
+      "editorSizeHint": "Ko e lahi ʻo e ngaahi lea ʻi he fakatohi. ʻOku ne uesia pē ʻa e fakatohi.",
+      "editorSizeOptions": {
+        "sm": "Siʻisiʻi",
+        "base": "Tuʻunga totonu",
+        "lg": "Lahi",
+        "xl": "Lahi taha"
+      },
+      "previewLabel": "ʻUluaki vakai",
+      "previewBody": "Ko e ʻOtua mo Tonga ko hoku tofiʻa. ʻOku hopo ʻa e laʻā ʻi he pongipongi pea hiva ʻa e fanga manupuna.",
+      "perDocLabel": "Faʻahinga mataʻitohi ʻo e fakatohi",
+      "perDocHint": "Fetongi ʻa e tuʻunga angamaheni lautele ki he tohi ni.",
+      "perDocFontLabel": "Faʻahinga mataʻitohi",
+      "perDocSizeLabel": "Lahi ʻo e mataʻitohi",
+      "perDocUseDefault": "Ngāueʻaki ʻa e tuʻunga angamaheni",
+      "perDocInheritedSuffix": "(angamaheni)",
+      "followA11yLabel": "Muimui ki he lahi ʻo e lea ʻi he Fakaʻaongaʻi",
+      "followA11yHint": "ʻI heʻene moʻui, ʻoku muimui foki ʻa e lea ʻi he fakatohi ki he lahi ʻo e lea ʻi he tepi Fakaʻaongaʻi. Tāmateʻi ia kae tauʻatāina ʻa e lahi ʻo e fakatohi."
+    },
+    "shortcuts": {
+      "title": "Ngaahi hala vave",
+      "subtitle": "Ko e ngaahi fehokotaki ki ki he feʻauvaki, fakafotunga, mo e ngaahi founga.",
+      "comingSoonBody": "Ko e ngaahi hala vave ʻoku lava ke liliu maʻá e tohi/lau/vaeua, founga fakaʻatamamali, mo e meʻangāue fakafotunga.",
+      "navHeader": "Feʻauvaki",
+      "formatHeader": "Fakafotunga",
+      "modeHeader": "Ngaahi founga",
+      "items": {
+        "openSettings": "Keli ngaahi sētingi",
+        "quickSettings": "Ngaahi sētingi vave",
+        "findInDoc": "Kumi ʻi he tohi",
+        "toggleFocus": "Fetongi fakaʻatamamali",
+        "toggleInspector": "Fetongi sivisivi",
+        "bold": "Mālohi",
+        "italic": "Fakafata",
+        "underline": "ʻOhiʻohi",
+        "heading1": "ʻUluaki 1",
+        "heading2": "ʻUluaki 2",
+        "write": "Founga tohi",
+        "read": "Founga lau",
+        "split": "Founga vaeua"
+      }
+    },
+    "backups": {
+      "title": "Tauhi",
+      "subtitle": "Tukuange, toe fokotuʻu, mo e fakaʻasi ho'o fakamatala fakaʻapi.",
+      "comingSoonBody": "Ko e ngaahi fakaʻasi fakaʻapi ʻoku ʻokosi, tukuange ʻaki e nima ki .zip, mo e toe fokotuʻu mei ha tauhi kimuʻa.",
+      "intervalLabel": "Vaʻa fakaʻasi ʻotomētiki",
+      "intervalOptions": {
+        "5min": "5 miniti",
+        "10min": "10 miniti",
+        "30min": "30 miniti",
+        "off": "Taʻeʻai"
+      },
+      "keepLabel": "Tauhi",
+      "keepHint": "Ko e ngaahi fakaʻasi motuʻa ʻoku toʻo ʻotomētiki.",
+      "keepOptions": {
+        "last50": "50 Kimui",
+        "days7": "7 ʻaho",
+        "days30": "30 ʻaho"
+      },
+      "latestLabel": "Foʻou taha",
+      "latestValue": "12 miniti kimuʻa · 1,190 lea"
+    },
+    "sync": {
+      "title": "Fakahoko fakalotofonua",
+      "subtitle": "Push ho'o ngaahi feituʻu ki ha foloda ʻoku ke fili. Toʻo ki ha foloda Google Drive, Dropbox, pe iCloud ke fakahoko ʻi he ngaahi misini.",
+      "unsupportedTitle": "ʻOku ʻikai maʻu ʻi he palāoua ko ʻeni",
+      "unsupportedBody": "ʻOku fie maʻu ʻe he fakahoko foloda ʻa e API Maʻu Fakaʻilonga Faile, ʻoku maʻu ʻi Chrome, Edge, mo e ngaahi palāoua kehe Chromium ʻi he laulau. Fetongi ki ha palāoua ʻoku lagolagoʻi ke ngāueʻaki.",
+      "folderLabel": "Foloda fakahoko",
+      "folderHint": "Ko e fakahoko kotoa ʻoku tohi ai ha Markdown .zip ki he feituʻu kotoa ʻi heni, ʻoku tauhi ʻa e 5 kimui mo ha latest.zip. Ko e Fakahoko ko ha meʻa kehekehe mei he Tauhi.",
+      "noFolder": "ʻOku ʻikai ha foloda kuo hono",
+      "chooseFolder": "Fili foloda…",
+      "changeFolder": "Fetongi…",
+      "disconnect": "Māvaeua",
+      "intervalLabel": "Fakahoko ʻotomētiki",
+      "intervalHint": "Ko e tuʻo ngata e fakahoko ʻotomētiki ʻo e ngaahi feituʻu ʻi he taimi ʻoku tuke ai ʻa e lekōtia pea kuo hono ʻa e foloda. ʻE lava ʻe he feituʻu kotoa ke liliu ʻa e tuʻunga totonu ko ʻeni.",
+      "intervalOff": "Taʻeʻai",
+      "intervalMinutes": "{{count}} miniti",
+      "intervalDefault": "Tuʻunga totonu ({{label}})",
+      "syncLabel": "Fakahoko ʻaki e nima",
+      "pushOnlyHint": "Push pē he taimi ni — ʻoku tohi ai ho'o fakamatala fakaʻapi ki he foloda. Ko e pull ngaahi liliu ʻoku haʻu.",
+      "syncNow": "Fakahoko ʻi he taimi ni",
+      "syncNowAll": "Fakahoko ngaahi feituʻu kotoa",
+      "reconnectHint": "Kuo taʻofi ʻa e fakahoko — ʻoku fie maʻu ʻe he palāoua ʻa e fakangofua foloda maʻá e taimi ko ʻeni. Hono foʻou ke hokohoko ʻa e fakahoko ʻaki e nima mo ʻotomētiki.",
+      "reconnectButton": "Hono foʻou",
+      "reconnecting": "ʻOku hono foʻou…",
+      "syncing": "ʻOku fakahoko…",
+      "syncFailed": "Hāʻele ʻa e fakahoko: {{message}}",
+      "lastSynced": "Fakahoko kimui {{when}}",
+      "neverSynced": "ʻOku ʻikai kei fakahoko",
+      "justNow": "he taimi ni pē",
+      "resultsTitle": "Holo kimui",
+      "spaceOk": "Kuo fakahoko",
+      "spaceFailed": "Hāʻele",
+      "historyTitle": "Ko e ngaahi fakahoko tata",
+      "historyEmpty": "ʻOku ʻikai ha ngaahi fakahoko.",
+      "columns": {
+        "when": "ʻafei",
+        "space": "Feitu'u",
+        "kind": "Faʻahinga",
+        "size": "Lahiʻanga",
+        "status": "Tuʻunga"
+      },
+      "kind": {
+        "auto": "ʻotomētiki",
+        "manual": "ʻaki e nima"
+      },
+      "status": {
+        "ok": "Lelei",
+        "error": "Hala"
+      }
+    },
+    "space": {
+      "breadcrumb": "Feitu'u · Ngaahi Sētingi",
+      "shellSubtitle": "Ngaahi Sētingi Feitu'u",
+      "loading": "ʻOku utaʻi ʻa e feituʻu…",
+      "groups": {
+        "thisSpace": "Ko e feituʻu ko ʻeni",
+        "sharingMembers": "Fakatufa & ngaahi mēmipa",
+        "data": "Fakamatala",
+        "dangerZone": "Feituʻu fakatu'utāmaki"
+      },
+      "tabs": {
+        "general": "Laulahi",
+        "docInspector": "Sivisivi tohi",
+        "template": "Potuʻi",
+        "palette": "Kulaa fakaʻilonga",
+        "sharing": "Fakatufa",
+        "members": "Ngaahi mēmipa",
+        "backups": "Tauhi",
+        "sync": "Fakahoko",
+        "export": "Tukuange",
+        "danger": "Feituʻu fakatu'utāmaki"
+      },
+      "docInspector": {
+        "title": "Sivisivi tohi",
+        "subtitle": "Fakatonutonu ngaahi sētingi sivisivi laulahi maʻá e feituʻu ko ʻeni."
+      },
+      "palette": {
+        "title": "Kulaa fakaʻilonga",
+        "subtitle": "Ko e ngaahi kulaa fakaʻilonga ʻe nima, ʻoku hingoa, ʻe lava ke fakatonutonu maʻá e feituʻu ko ʻeni.",
+        "comingSoonBody": "Liliu hingoa, kulaa, mo e ʻotaha ʻo e ngaahi fakaʻilonga ʻo e feituʻu ko ʻeni.",
+        "items": {
+          "evidence": "Fakamo'oni",
+          "revise": "Toe liliu",
+          "reference": "Faʻahinga tohi",
+          "quote": "Lea tohi",
+          "loose": "Ngataʻanga mole"
+        },
+        "rename": "Hingoa foʻou",
+        "tune": "Fakatonutonu"
+      },
+      "export": {
+        "title": "Tukuange",
+        "subtitle": "Faka'ave ʻa e ngaahi meʻa ʻo e feituʻu ko ʻeni ki ha meʻa kehe.",
+        "comingSoonBody": "Tukuange ki Markdown .zip (he ʻaho ni ʻo e Tauhi), LaTeX, HTML, pe PDF — kotoa ʻi ha feituʻu ʻe taha.",
+        "formatLabel": "Fakafotunga",
+        "formatHint": "Ko Markdown ʻoku tukuange muʻa; ko e isi ʻoku mulimui.",
+        "formats": {
+          "markdown": "Markdown",
+          "html": "HTML",
+          "pdf": "PDF",
+          "latex": "LaTeX"
+        },
+        "lastLabel": "Tukuange kimui",
+        "lastValue": "ʻikai kei hoko"
+      },
+      "general": {
+        "title": "Laulahi",
+        "subtitle": "Ko e ngaahi fakamatala fakaʻilonga maʻá e feituʻu ko ʻeni. Ko e ngaahi liliu ʻoku fakaʻaongaʻi fakaokioki pea fakahoko ʻi he ngaahi vaʻa.",
+        "nameLabel": "Hingoa feituʻu",
+        "nameHint": "Fakahā ʻi he ʻuluaki tafaʻaki mo e toliaki feituʻu.",
+        "tagLabel": "Fakatohu",
+        "tagHint": "Ko ha lahi fakapotopoto (fakamataitusi 2–4) ʻoku fakahā ʻi he poloka feituʻu."
+      },
+      "sharing": {
+        "title": "Fakatufa",
+        "subtitle": "Puleʻi ʻa e founga ʻoku fakatufa ai ʻa e feituʻu ko ʻeni.",
+        "comingSoonBody": "Ko e hā ʻo e feituʻu mo ngaahi hono fakatufa. ʻOku haʻu ʻi he tukuange ʻo e fakahoko ʻao.",
+        "visibilityLabel": "Hā",
+        "visibilityOptions": {
+          "private": "Fakalilolilo",
+          "link": "Kinautolu kotoa ʻoku maʻu hono",
+          "members": "Ko e ngaahi mēmipa pē"
+        },
+        "linkLabel": "Hono fakatufa",
+        "linkHint": "Ko e lau pē ʻi he tuʻunga totonu. Ko e ngaahi fakatokaʻi ʻo e fakatohi ʻoku muimui ʻi he Ngaahi mēmipa.",
+        "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
+        "copy": "Kopi"
+      },
+      "template": {
+        "title": "Potuʻi",
+        "subtitle": "Ko e potuʻi fakavaha ʻa ia na'e fakatupu ai ʻa e feituʻu ko ʻeni.",
+        "comingSoonBody": "ʻOku ʻikai lagolagoʻi ʻa e liliu ʻo e potuʻi ʻo e feituʻu hili hono fakatupu. ʻOku haʻu ʻi he taimi te tau lava ai ʻo feʻauvaki ngaahi vaʻa mo ngaahi tohi ʻi he malu.",
+        "currentLabel": "Potuʻi he taimi ni",
+        "currentValue": "Talanoa",
+        "currentSub": "Tohi · Māmani · Fale Ngāue",
+        "changeLabel": "Fetongi potuʻi",
+        "changeHint": "Fakafoʻou ngaahi vaʻa mo ngaahi tohi ki he potuʻi foʻou.",
+        "changeButton": "Fetongi potuʻi…"
+      },
+      "members": {
+        "title": "Ngaahi mēmipa",
+        "subtitle": "Ko e ngaahi tohi fakataha mo sivisivi ʻoku maʻu ke hū ki he feituʻu ko ʻeni.",
+        "comingSoonBody": "Fakaʻeke ngāue fakataha, puleʻi ngaahi lakanga, mo e sivisivi ngaahi liliu. ʻOku haʻu mo e fakahoko ʻao.",
+        "inviteLabel": "Fakaʻeke ʻaki ha ʻīmeli",
+        "inviteHint": "Te mau tuku atu ha hono ke nau hū ki he feituʻu ko ʻeni.",
+        "invitePlaceholder": "hingoa@fakaʻasi.com",
+        "inviteButton": "Tuku atu fakaʻeke",
+        "membersLabel": "Ngaahi mēmipa",
+        "roles": {
+          "owner": "ʻeiki",
+          "editor": "Fakatohi",
+          "viewer": "Sivisivi"
+        },
+        "you": "Koe"
+      },
+      "backups": {
+        "title": "Tauhi",
+        "subtitle": "Faʻu ha tatau ʻo e vāhā ni ko e .zip ʻe lava ke ke ʻohifo, tauhi mo toe fakafoki mei ai.",
+        "retentionHint": "ʻOku tauhi ʻa e ngaahi fakaʻasi {{count}} foʻou — ko e ngaahi motuʻa ʻoku toʻo ʻotomētiki.",
+        "snapshotNow": "Fakaʻasi he taimi ni",
+        "snapshotting": "ʻoku fakaʻasi…",
+        "snapshotFailed": "Hāʻele ʻa e fakaʻasi: {{message}}",
+        "historyTitle": "Hisitolia",
+        "empty": "ʻOku ʻikai ha ngaahi fakaʻasi — fakatupu ha taha ʻaki e “fakaʻasi he taimi ni”.",
+        "columns": {
+          "when": "ʻafei",
+          "kind": "Faʻahinga",
+          "size": "Lahiʻanga",
+          "actions": ""
+        },
+        "kind": {
+          "manual": "ʻaki e nima",
+          "auto": "ʻotomētiki",
+          "snapshot": "Fakaʻasi"
+        },
+        "download": "Tikiake",
+        "delete": "Fakaʻauha",
+        "deleteConfirm": "Fakaʻauha ʻa e fakaʻasi ko ʻeni? ʻOku ʻikai lava ke toe fokotuʻu.",
+        "deleted": "Kuo fakaʻauha ʻa e fakaʻasi.",
+        "justNow": "He taimi ni pē",
+        "restore": "Toe fokotuʻu",
+        "restoreDialogTitle": "Toe fokotuʻu ʻa e fakaʻasi ko ʻeni?",
+        "restoreDialogBody": "Ko e ngaahi meʻa he taimi ni ʻo e feituʻu ko ʻeni ʻe fakafoki ki he fakaʻasi. Ko ha fakaʻasi ʻo e tuʻunga he taimi ni ʻe fakaʻehi muʻa, ko ia ʻe lava ke ke toe fakaʻauha ʻa e toe fokotuʻu ko ʻeni.",
+        "restoreConfirm": "Toe fokotuʻu",
+        "restoreCancel": "Fakaʻauha",
+        "restoring": "ʻoku toe fokotuʻu…",
+        "restored": "Kuo toe fokotuʻu ʻa e fakaʻasi.",
+        "restoreFailed": "Hāʻele ʻa e toe fokotuʻu: {{message}}",
+        "fileRestoreTitle": "ʻOku toe fokotuʻu mei ha .zip kuo tikiake?",
+        "fileRestoreBody": "Maʻu mai ʻo e ala ʻi Ngaahi Sētingi Kotoa → Tukuange / Maʻu mai — ʻe toe haʻu ko e feituʻu foʻou, mo e feituʻu ko ʻeni ʻoku ʻikai suia."
+      },
+      "sync": {
+        "title": "Fakahoko",
+        "subtitle": "Push ʻa e feituʻu ko ʻeni ki he foloda kuo hono, ʻaki e nima pe ʻi ha ʻokosi. Ko e Fakahoko ko ha meʻa kehekehe mei he Tauhi.",
+        "folderHint": "Fakahoko ha foloda ʻi he Ngaahi Sētingi Kotoa → Fakahoko fakalotofonua. ʻOku ngāueʻaki ʻa e foloda tatau ki he vāhā kotoa.",
+        "intervalHint": "Ko e tuʻo ngata e fakahoko ʻotomētiki ʻo e feituʻu ko ʻeni. Fili Tuʻunga totonu ke muimui ki he sētingi fakahoko ʻotomētiki laulahi.",
+        "syncNow": "Fakahoko ʻa e feituʻu ko ʻeni"
+      },
+      "danger": {
+        "title": "Feituʻu fakatu'utāmaki",
+        "subtitle": "Ko e ngaahi ngāue ʻoku ʻikai toe fokotuʻuʻi. Lau ʻo taau ʻo ke hokohoko.",
+        "deleteCardTitle": "Fakaʻauha ʻa e feituʻu ko ʻeni",
+        "deleteCardBody": "ʻOku toʻo maʻu pē ʻa e feituʻu ko ʻeni fakaʻatoa mo e ngaahi tohi, vaʻa, ngaahi manatua Brain space, ngaahi fakamatala, fakamo'oni, mo e ngaahi hono. ʻOku ʻikai lava ke toe fokotuʻu.",
+        "deleteButton": "Fakaʻauha ʻa e feituʻu ko ʻeni",
+        "dialogTitle": "Fakaʻauha \"{{name}}\"?",
+        "dialogBody": "ʻOku toʻo maʻu pē ʻa e feituʻu mo e ngaahi meʻa ʻi ai kotoa. ʻOku ʻikai lava ke toe fokotuʻu.",
+        "typeToConfirm": "Hū ki {{name}} ke fakaʻilo",
+        "cancel": "Fakaʻauha",
+        "confirm": "Fakaʻauha feituʻu"
+      }
+    },
+    "pairing": {
+      "title": "Fakahoa ha mīsini ʻe taha",
+      "subtitle": "ʻOku fakahā ʻe he mīsini ʻe taha ha kouti, pea sikani ia ʻe he taha. Kamata ʻi ha taha pē.",
+      "qrLabel": {
+        "offer": "Kouti fakahoa mei he mīsini ni",
+        "answer": "Kouti tali mei he mīsini ni"
+      },
+      "payloadLabel": "Pe hiki ʻa e lea ni ki he mīsini ʻe taha",
+      "tooLarge": "ʻOku fuʻu lahi ʻa e kouti fakahoa ni ke fakahā. Kaniseli pea toe feinga.",
+      "symbolPosition": "Fakaʻilonga {{index}} ʻo e {{total}}",
+      "previousSymbol": "Ki muʻa",
+      "nextSymbol": "Hokoʻi",
+      "creating": "ʻOku teuteuʻi ʻa e kouti ʻo e mīsini ni…",
+      "failed": "Naʻe ʻikai lava ʻe he mīsini ni ʻo teuteuʻi ha kouti fakahoa. Tāpuni pea toe feinga.",
+      "expired": "Kuo ʻosi ʻa e taimi ʻo e kouti ni. Tāpuni ia ʻi he ongo mīsini pea kamata foʻou — ʻoku nounou pē ʻa e taimi ki ha kouti foʻou.",
+      "keyConfirmationFailed": "Naʻe tuʻu ʻa e fakahoa koeʻuhi naʻe ʻikai lava ʻe he ongo mīsini ʻo fakapapauʻi ʻa e kī fakapulipuli tatau. ʻOku kei maʻu pē ʻe he mīsini takitaha ʻene tohi. Sivi ʻa e fehokotaki pea toe feinga. Fai ha tatau malu ʻo e ongo mīsini ki muʻa peá ke liliu ʻa e ngaahi sētingi fakapulipuli.",
+      "keyMismatch": "Naʻe ʻikai lava ʻe he mīsini ni ʻo fakamoʻoniʻi ʻa e taha: kuó ke fakahoa ia ki muʻa, ka naʻá ne fakahā ha ʻilongaʻanga kehe. ʻOua ʻe toe fakahoa ia — toʻo ia mei he lisi mīsini pea, kapau naʻe ʻikai te ke ʻamanaki ki heni, tokanga ki he netiueka ʻokú ke ʻi ai.",
+      "openLabel": "Fakahoa ha mīsini ʻe taha",
+      "openHint": "Fakahā ha kouti ʻe lava ʻe he mīsini ʻe taha ʻo sikani, ke fakahoko hangatonu ai ʻa e ongo mīsini.",
+      "retention": {
+        "label": "Tauhi ʻa e hisitōlia fakahoko ʻi he",
+        "hint": "Ko e ngaahi mīsini kuo fuoloa ange ʻenau mamaʻo ʻoku toe langa ia mei he kakano lolotonga kae ʻikai toe tā ʻa e hisitōlia.",
+        "days": "ʻAho ʻe {{count}}",
+        "oneYear": "Taʻu ʻe 1"
+      },
+      "scan": {
+        "title": "Lau ʻa e kouti mei he mīsini ʻe taha",
+        "cameraLabel": "Tuhu ʻa e meʻafaitā ki he kouti",
+        "cameraStartLabel": "Ngāueʻaki ʻa e meʻafaitā",
+        "cameraStopLabel": "Taʻofi ʻa e meʻafaitā",
+        "cameraScanningLabel": "ʻOku kumi ha kouti…",
+        "cameraDeniedLabel": "Naʻe ʻikai fakangofua ʻa e meʻafaitā. ʻE kei lava pē ke ke ʻohake ha tā, pe fakapipiki ʻa e kouti ʻi lalo.",
+        "cameraUnavailableLabel": "ʻOku ʻikai ha meʻafaitā ʻi he mīsini ni. ʻE kei lava pē ke ke ʻohake ha tā, pe fakapipiki ʻa e kouti ʻi lalo.",
+        "fileLabel": "ʻOhake ha tā ʻo e kouti",
+        "pasteLabel": "Pe fakapipiki ʻa e lea ʻo e kouti",
+        "submitLabel": "Ngāueʻaki ʻa e kouti ni",
+        "unreadableLabel": "Naʻe ʻikai lava ʻo lau ha kouti fakahoa mei he tā ko ia.",
+        "unrecognised": "ʻOku ʻikai hangē ia ko ha kouti fakahoa mei he mīsini ʻe taha.",
+        "wrongSession": "Ko e kouti ko ia ʻoku ʻo ha feinga fakahoa kehe. Kamata foʻou ke ngāueʻaki ia.",
+        "progress_one": "Kuo lau ʻa e fakaʻilonga ʻe {{received}} ʻo e {{total}}. Toe ke sikani: fakaʻilonga {{missing}}.",
+        "progress_other": "Kuo lau ʻa e fakaʻilonga ʻe {{received}} ʻo e {{total}}. Toe ke sikani: ngaahi fakaʻilonga {{missing}}.",
+        "complete": "Kuo lau kotoa ʻa e ngaahi fakaʻilonga."
+      },
+      "authenticating": "ʻOku sivi ʻa e kouti mei he mīsini ʻe taha…",
+      "confirm": {
+        "title": "Sivi pe ʻoku tatau ʻa e ongo kouti",
+        "body": "ʻOku totonu ke fakahā ʻe he ongo mīsini ʻa e mataʻifika tatau ʻe ono. Hoko atu pē kapau ʻoku pehē.",
+        "codeLabel": "Kouti fakamoʻoni",
+        "action": "ʻOku tatau ʻa e ongo kouti",
+        "mismatch": "Kapau ʻoku kehekehe, tāpuni ʻeni pea kamata foʻou."
+      },
+      "complete": {
+        "title": "Kuo fakahoa ʻa e ongo mīsini",
+        "body": "Kuo fefalalaʻaki ʻeni ʻa e mīsini ni mo hoʻo mīsini ʻe taha."
+      },
+      "startStep": {
+        "body": "ʻOku fakahā ʻe he mīsini ʻe taha ha kouti pea sikani ia ʻe he taha. Fili ʻa e meʻa ʻe fuofua fai ʻe he mīsini ni.",
+        "showAction": "Fakahā ha kouti ke kamata fakahoa",
+        "scanAction": "Sikani ʻa e kouti ʻi he mīsini ʻe taha"
+      },
+      "offerStep": {
+        "body": "ʻI he mīsini ʻe taha, fakaava ʻa e “Fakahoa ha mīsini ʻe taha”, pea sikani ʻa e kouti ni.",
+        "scanAction": "Kuó ne sikani — sikani ʻene tali",
+        "showAction": "Toe fakahā ʻeku kouti",
+        "ownCode": "Ko e kouti pē ia ʻo e mīsini ni. Sikani ʻa e kouti ʻoku hā ʻi he taha."
+      },
+      "replyStep": {
+        "body": "Kuo meimei ʻosi. Sikani ʻa e tali ni ʻaki ʻa e mīsini naʻá ke kamata ai.",
+        "revealAction": "Fakahā ʻa e kouti ki he mīsini ʻe taha",
+        "done": "Kuo sikani ʻa e kouti",
+        "showAction": "Toe fakahā ʻa e kouti"
+      }
+    },
+    "devices": {
+      "title": "Fakahoko mīsini",
+      "subtitle": "Ke tatau hoʻo tohi ʻi hoʻo ngaahi mīsini kotoa. ʻOku fehokotaki hangatonu ʻa e ngaahi mīsini — ʻoku ʻikai ha meʻa ʻe fou ʻi ha sēvā.",
+      "list": {
+        "empty": "ʻOku teʻeki ha mīsini kehe. Fakahoa ha taha ke tatau hoʻo tohi ʻi he ongo mīsini.",
+        "thisDevice": "Mīsini ni",
+        "removed": "Kuo toʻo",
+        "added": "Naʻe fakahoa ʻi he {{date}}",
+        "lastConnected": "Fehokotaki fakamuimui {{when}}",
+        "neverConnected": "Teʻeki fehokotaki talu hono fakahoa",
+        "remove": "Toʻo",
+        "linkConnected": "Kuo fehokotaki",
+        "linkConnecting": "ʻOku fehokotaki",
+        "linkDropped": "Kuo motu",
+        "linkIdle": "ʻOku ʻikai fehokotaki",
+        "reconnect": "Hono foʻou",
+        "reconnectLabel": "Toe fakahoko ʻa {{name}}",
+        "reconnectUnnamed": "Toe fakahoko ʻa e mīsini fakahoa ni",
+        "removalLimitation": "Ko hono toʻo ʻo ha mīsini ʻoku ne motuhi leva ia pea taʻofi ʻene toe fehokotaki, ka ʻoku ʻikai lava ke ne tāmateʻi ʻa e tohi kuo ʻosi ʻi ai. Lau ʻoku kei maʻu ʻe ha mīsini kuo mole ʻa e meʻa kotoa. ʻOku ʻikai taʻengata ʻa e toʻo: ko hono toe fakahoa ʻo e mīsini — mo hono toe fakapapauʻi ʻo e mataʻifika ʻi he ongo tafaʻaki — ʻoku ne fakafoki mai ʻa e fakahoko."
+      }
+    },
+    "profile": {
+      "title": "Fakamatala fakafoʻituitui",
+      "subtitle": "Ko hoʻo hā ʻi hoʻo ngāue mo ha niʻihi. ʻOku tauhi pē ʻi he mīsini ni.",
+      "nameLabel": "Hingoa ke hā",
+      "nameHint": "ʻOku hā ʻi he tafaʻaki ʻo hoʻo tuhu ʻi hoʻo ngāue mo ha niʻihi. Ko e fili pē.",
+      "namePlaceholder": "Taʻehingoa",
+      "hueLabel": "Lanu ʻo e ʻi ai",
+      "hueHint": "Ko e lanu ʻoku ne fakahā hoʻo tuhu mo hoʻo fili ki he niʻihi kehe.",
+      "hues": {
+        "presence-1": "Lanu kelekele",
+        "presence-2": "Pulū maka",
+        "presence-3": "Lanu limu",
+        "presence-4": "Lanu palamu",
+        "presence-5": "Lanu ʻumea"
+      },
+      "privacyNotice": "ʻOku ʻikai ʻaupito ke mavahe hoʻo fakamatala fakafoʻituitui mei he mīsini ni. ʻOku ne fakaʻilongaʻi hoʻo tohi mo hoʻo tuhu ʻi hoʻo ngāue ʻi ha tepi lahi hake ʻi he taha."
+    },
+    "cloud": {
+      "title": "Fakahoko ʻi he ʻao (beta)",
+      "subtitle": "Fakahoko ʻa e vāhā ni ʻi hoʻo ngaahi mīsini. ʻOku fakapulipuliʻi ʻa e tohi ʻi he mīsini ni ki muʻa pea ʻohake — ʻoku ʻikai ʻaupito ke mau lava ʻo lau ia.",
+      "signIn": "Hū ki loto",
+      "signOut": "Hū ki tuʻa",
+      "signInHint": "ʻUluaki seti hoʻo kupu fufū — he ʻikai kamata ʻa e fakahoko kae ʻoua kuo lava ʻo fakapulipuliʻi hoʻo tohi.",
+      "signInBlocked": "ʻOku ʻi ai ha tohi teʻeki fakapulipuliʻi ʻi he mīsini ni. ʻUluaki seti hoʻo kupu fufū, ke fakapulipuliʻi ia ki muʻa ʻi he fakahoko.",
+      "signInFailed": "Naʻe ʻikai lava ʻa e hū ki loto. Toe feinga.",
+      "ack": {
+        "title": "Ki muʻa peá ke hū ki loto",
+        "description": "Ko e fakahoko ʻi he ʻao heni ko e fakaʻaliʻali pē ʻo e founga ngāue ʻa e fakahoko.",
+        "noServer": "ʻOku ʻikai ha sēvā ʻa e polokalama ni ʻaʻana — ko e polokalama fakalotofonua ʻoku lele ʻi hoʻo mīsini, pea ʻoku ʻi ai hoʻo tohi. ʻOku ʻoatu ʻa e fakahoko ʻo fou ʻi he Dexie Cloud ke ke ʻahiʻahiʻi.",
+        "evaluation": "Ko e hū ki loto ʻokú ne faʻu fakaʻotomētiki ha ʻakauni ʻahiʻahi, kapau ʻoku teʻeki haʻo taha. ʻOku ʻaho pē ʻe 3 ʻa e ʻakauni ʻahiʻahi — hili ia, ʻe malava ke mole ʻa e ʻakauni mo e fakamatala kuo fakahoko.",
+        "confirmLabel": "ʻOku mahino kiate au ko e ʻakauni ʻahiʻahi fakataimi ʻeni pea ʻe malava ke mole ʻa e fakamatala kuo fakahoko hili ha ʻaho ʻe 3",
+        "backupLabel": "Kuó u fakamoʻui ʻa e fakahoko mīsini fakalotofonua mo e/pe tatau malu (ko e fili pē)",
+        "continue": "Hoko atu",
+        "cancel": "Fakaʻikai"
+      },
+      "keyless": {
+        "checkingTitle": "ʻOku ʻomi hoʻo ʻakauni…",
+        "checkingBody": "ʻOku sivi pe kuo ʻi ai ha kī fakapulipuli ʻo hoʻo ʻakauni. ʻOku nounou pē ʻa e taimi.",
+        "fetchFailedTitle": "Naʻe ʻikai lava ʻo ʻomi hoʻo ʻakauni",
+        "fetchFailedBody": "Naʻe ʻikai ke mau lava ʻo aʻu ki he ngāue fakahoko ke sivi hoʻo ʻakauni. ʻOku malu hoʻo tohi ʻi he mīsini ni.",
+        "fetchRetry": "Toe feinga",
+        "offlineTitle": "ʻOkú ke ʻikai ʻi he ʻinitaneti",
+        "offlineBody": "Te mau fakaʻosi hono ʻomi ʻo hoʻo ʻakauni ʻi hoʻo toe foki ki he ʻinitaneti.",
+        "lockedTitle": "Kuo lokaʻi hoʻo tohi ʻi he mīsini ni",
+        "lockedBody": "Kuo ʻosi ʻi ai ha kī fakapulipuli ʻo e ʻakauni ni. Tohi ʻa e kupu fufū naʻá ke faʻu ʻi ha mīsini kehe ke fakaava ia heni.",
+        "lockedAction": "Fakaava he taimi ni",
+        "noKeyTitle": "ʻOku teʻeki ha kī fakapulipuli ʻo e ʻakauni ni",
+        "noKeyBody": "Seti ha kupu fufū ke fakapulipuliʻi hoʻo tohi ki muʻa ʻi he fakahoko. Te ke ngāueʻaki foki ia ke fakaava hoʻo ngaahi mīsini kehe.",
+        "noKeyAction": "Seti ʻa e fakapulipuli"
+      },
+      "forgetDevice": "Fakangalo ʻa e fakapulipuli ʻi he mīsini ni",
+      "forgetDeviceHint": "ʻOku toʻo ʻe he meʻá ni ʻa e kī mei he palāoua ni. ʻOku ʻikai uesia ʻa e fakamatala kuo fakahoko mo hoʻo ngaahi mīsini kehe.",
+      "setUp": "Seti ʻa e fakapulipuli",
+      "unlock": "Fakaava ʻi he mīsini ni",
+      "email": {
+        "label": "ʻĪmeili",
+        "placeholder": "koe@example.com",
+        "submit": "Hoko atu",
+        "cancel": "Fakaʻikai"
+      },
+      "otp": {
+        "label": "Kouti tuʻo taha",
+        "submit": "Fakamoʻoniʻi",
+        "cancel": "Fakaʻikai"
+      },
+      "passphrase": {
+        "title": "Faʻu hoʻo kupu fufū",
+        "description": "ʻOku fakapulipuliʻi ʻe he kupu fufū hoʻo tohi ki muʻa pea ʻohake. Fili ha meʻa lōloa te ke manatuʻi — mataʻitohi ʻe 12 pe lahi ange.",
+        "label": "Kupu fufū",
+        "confirmLabel": "Fakapapauʻi ʻa e kupu fufū",
+        "placeholder": "Mataʻitohi ʻe 12 pe lahi ange",
+        "tooShort": "Ngāueʻaki ha mataʻitohi ʻe 12 pe lahi ange.",
+        "mismatch": "ʻOku ʻikai tatau ʻa e ongo kupu fufū.",
+        "strength": "Mālohi",
+        "hintWeak": "Vaivai",
+        "hintFair": "Feʻunga",
+        "hintStrong": "Mālohi ʻaupito",
+        "submit": "Faʻu",
+        "cancel": "Fakaʻikai"
+      },
+      "unlockDialog": {
+        "title": "Fakaava ʻa e mīsini ni",
+        "description": "Tohi hoʻo kupu fufū ke vete hoʻo tohi ʻi he mīsini ni.",
+        "label": "Kupu fufū",
+        "submit": "Fakaava",
+        "cancel": "Fakaʻikai",
+        "wrong": "ʻOku ʻikai tatau ʻa e kupu fufū ko ia. Toe feinga, pe ngāueʻaki hoʻo kouti fakaakeake.",
+        "useRecovery": "Ngāueʻaki ha kouti fakaakeake ko e fetongi",
+        "recoveryLabel": "Kouti fakaakeake",
+        "recoverySubmit": "Fakaakeake",
+        "recoveryWrong": "ʻOku ʻikai fehoanaki ʻa e kouti fakaakeake ko ia mo e ʻakauni ni.",
+        "noEscrow": "ʻOku teʻeki ha kī ke fakaava ʻi he mīsini ni. ʻUluaki hū ki loto — ʻoku haʻu ʻa e kī fakapulipuli mo e fakamatala ʻo hoʻo ʻakauni.",
+        "failed": "Naʻe hoko ha fehalaaki ʻi he fakaava. Toe feinga."
+      },
+      "recovery": {
+        "title": "Tauhi hoʻo kouti fakaakeake",
+        "description": "Ko e founga pē ʻeni ʻe taha ke foki ai ki hoʻo tohi fakapulipuli kapau ʻe ngalo ʻi he mīsini kotoa ʻa e kupu fufū. Tauhi ia ʻi ha feituʻu malu — ʻoku ʻikai ke mau lava ʻo toe fakahā ia.",
+        "passphraseNote": "ʻOku faingofua hono manatuʻi ʻo e kupu fufū ʻi he mīsini ni, pea ʻokú ne maluʻi ʻa e tatau ʻi heʻemau ngaahi sēvā — ka ʻoku ʻikai tokoni kapau ʻe mole pe kaihaʻasi ʻa e mīsini.",
+        "codeNote": "Ko e kouti fakaakeake ʻa e founga pē ʻe taha kapau ʻe ngalo ʻi he mīsini kotoa ʻa e kupu fufū. Kapau ʻe mole ʻa e kupu fufū mo e kouti ni fakatouʻosi, he ʻikai lava ʻo fakafoki hoʻo tohi.",
+        "confirmStored": "Kuó u tauhi ʻeku kouti fakaakeake ʻi ha feituʻu malu",
+        "done": "Kuo lava"
+      },
+      "status": {
+        "label": "Fakahoko",
+        "initial": "ʻOku kamata",
+        "notInSync": "ʻOku tatali ke fakahoko",
+        "pushing": "ʻOku ʻohake ʻa e ngaahi liliu",
+        "pulling": "ʻOku ʻohifo ʻa e ngaahi liliu",
+        "inSync": "Kuo fakafoʻou",
+        "offline": "ʻIkai ʻi he ʻinitaneti",
+        "error": "Palopalema fakahoko"
+      },
+      "reconcile": {
+        "failedTitle": "Naʻe ʻikai lava ʻo ʻosi ʻa e fakahoko",
+        "failedBody": "ʻOku teʻeki hū mai ʻa e ngaahi liliu ʻe niʻihi mei hoʻo ngaahi mīsini kehe. ʻOku malu hoʻo tohi — ʻoku ʻikai ha meʻa kuo mole.",
+        "retry": "Toe feinga"
+      },
+      "disclosure": {
+        "title": "Meʻa ʻoku lava mo ʻikai lava ʻe he sēvā ʻo sio ki ai",
+        "hiddenTitle": "Meʻa ʻoku ʻikai ʻaupito te ne sio ki ai",
+        "visibleTitle": "Meʻa ʻokú ne sio ki ai",
+        "encrypted": "Hoʻo tohi. Ko e kakano ʻo e ngaahi tohi mo e nouti, ngaahi kaveinga, fakamatala mo e fakaikiiki ʻo e fakamoʻoni ʻoku fakapulipuliʻi ia ʻi he mīsini ni ki muʻa pea ʻohake, ko ia ʻoku tauhi pē ʻe he sēvā ʻa e lea fakapulipuli.",
+        "ids": "Ngaahi fakaʻilonga ʻo e lekooti mo e founga ʻoku nau fehokotaki ai",
+        "timestamps": "Taimi naʻe faʻu mo liliu ai ʻa e ngaahi lekooti",
+        "kinds": "Ngaahi faʻahinga nouti, mo e kī mo e taʻu ʻo e fakamoʻoni",
+        "email": "Ko e tuʻasila ʻīmeili ʻokú ke hū ʻaki",
+        "network": "Ngaahi taimi fakahoko mo hoʻo tuʻasila IP"
+      },
+      "conflict": {
+        "bannerTitle": "Naʻe lokaʻi ʻa e ngaahi nouti ni ʻi ha mīsini kehe",
+        "bannerBody": "Tohi ʻa e kupu fufū naʻá ke faʻu ai ke fakaava.",
+        "bannerAction": "Fakaava he taimi ni",
+        "unlockTitle": "Fakaava hoʻo ngaahi nouti",
+        "unlockDescription": "Tohi ʻa e kupu fufū naʻá ke faʻu ʻi hoʻo mīsini ʻe taha. Te ke ngāueʻaki ia mei he taimi ni.",
+        "unlockLabel": "Kupu fufū",
+        "unlockSubmit": "Fakaava",
+        "unlockWrong": "ʻOku ʻikai tatau ʻa e kupu fufū ko ia. Toe feinga.",
+        "noPassphrase": "ʻOku ʻikai haʻaku kupu fufū ko ia",
+        "eraseTitle": "Tāmateʻi ʻa e tatau ʻo e ʻakauni?",
+        "eraseBody": "ʻI he fakahoko ʻa e mīsini ni, ʻe tāmateʻi ʻe he Writer ʻa e ngaahi nouti mo e fakapipiki fakapulipuli ʻo e ʻakauni. ʻE kei tauhi ʻa e tohi ʻokú ke lava ʻo fakaava ʻi he mīsini ni.",
+        "eraseWarningTitle": "ʻOku ʻikai lava ke toe fakafoki",
+        "eraseWarningBody": "ʻOku ʻikai lava ʻo fakafoki ʻa e tatau kuo tāmateʻi mei hoʻo ʻakauni. Mahalo ʻoku kei ʻi ai ha ngaahi tatau mo ha tatau malu ʻi he ngaahi mīsini kehe.",
+        "eraseFailed": "Naʻe ʻikai lava ʻe he Writer ʻo tāmateʻi ʻa e tatau ʻo e ʻakauni. Sivi pe kuó ke hū ki he ʻakauni totonu pea toe feinga, pe foki ʻo fakaava hoʻo ngaahi nouti.",
+        "eraseWord": "TĀMATE",
+        "eraseConfirmLabel": "Tohi ʻa e {{word}} ke fakapapauʻi",
+        "eraseConfirm": "Tāmateʻi ʻa e tatau ʻo e ʻakauni",
+        "eraseBack": "Foki"
+      },
+      "deviceLimit": {
+        "title": "Kuo ʻosi mīsini ʻe fā ʻa e ʻakauni ni",
+        "body": "ʻOku kei beta ʻa e fakahoko ʻi he ʻao pea ʻokú ne poupouʻi ʻa e mīsini ʻe fā he taimi ni. Tukuange ʻa e nofoʻanga ʻo ha mīsini ʻoku ʻikai te ke toe ngāueʻaki, pe hū ki tuʻa ʻi ha taha, pea toe feinga heni.",
+        "betaNotice": "ʻOku kei beta ʻa e fakahoko ʻi he ʻao: mīsini ʻe fā ki he ʻakauni he taimi ni, ʻe lahi ange ʻamui. Tauhi ha ngaahi tatau malu ʻo e tohi mahuʻinga ʻi ha mīsini ʻe taha pe lahi ange."
+      },
+      "devices": {
+        "title": "Hoʻo ngaahi mīsini",
+        "count": "Mīsini ʻe {{used}} ʻo e {{limit}} ʻoku ngāueʻaki",
+        "thisDevice": "Mīsini ni",
+        "deviceLabel": "Mīsini {{number}}",
+        "thisDeviceBadge": "Mīsini ni",
+        "inactiveBadge": "ʻIkai ngāue",
+        "joined": "Naʻe kau mai ʻi he {{date}}",
+        "lastSeen": "Sio fakamuimui {{when}}",
+        "empty": "ʻOku teʻeki ha mīsini. ʻE hū ʻeni ki he lisi ʻi hono fakapulipuliʻi hoʻo tohi.",
+        "signOut": "Hū ki tuʻa",
+        "signOutAria": "Hū ki tuʻa ʻi he mīsini ni",
+        "revoke": "Tukuange ʻa e nofoʻanga",
+        "revokeAria": "Tukuange ʻa e nofoʻanga ʻo {{name}}",
+        "revokeTitle": "Tukuange ʻa e nofoʻanga ʻo e mīsini ni?",
+        "revokeBody": "ʻOku ʻatā leva ʻa e nofoʻanga, ko ia ʻe lava ʻe ha mīsini kehe ʻo toʻo ia. ʻOku kole ki he mīsini ke hū ki tuʻa, ka ʻoku hoko atu pē ʻene fakahoko kae ʻoua kuo hoko ia.",
+        "revokeConfirm": "Tukuange ʻa e nofoʻanga",
+        "revokeCancel": "Fakaʻikai"
+      },
+      "revoked": {
+        "title": "Kuo tukuange ʻa e nofoʻanga ʻo e mīsini ni ʻi hoʻo ʻakauni",
+        "body": "Kuo ʻikai toe ʻi ai hano nofoʻanga. Hū ki tuʻa ke fakaʻosi — ʻe nofo pē hoʻo tohi ʻi he mīsini ni."
+      },
+      "backupNudge": {
+        "title": "ʻOku ʻi he mīsini ni pē ʻa e ngaahi nouti ni",
+        "body": "Hū ki loto ke fai hanau tatau malu. Ki muʻa ai, kapau te ke fakamaʻa ʻa e palāoua ʻe mole ia."
+      },
+      "tabTitle": "Fakahoko ʻi he ʻao",
+      "tabSubtitle": "Hū ki loto ke fakahoko hoʻo tohi ʻi he ngaahi mīsini ʻo fou ʻi he ʻao, kuo fakapulipuliʻi ke ʻoua naʻa lava ʻe he sēvā ʻo lau ia."
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Kuo ngalo ʻi he ngaahi ʻaʻahi",
+    "body": "ʻOku ʻikai ʻi ai ʻa e peesi ko ia (ʻi he taimi ni).",
+    "goHome": "Foki ki fale"
+  },
+  "templates": {
+    "crumb": "01 — Ha Faʻahinga Tumu",
+    "headingMain": "Ko e hā ʻa e faʻahinga feituʻu",
+    "headingAccent": "ʻoku ke kamata?",
+    "chooseLegend": "Fili ha potuʻi",
+    "stage": {
+      "pre-alpha": "Fakaʻalingaki",
+      "alpha": "Tīmata",
+      "beta": "Beta"
+    },
+    "nameLabel": "Hingoa",
+    "tagLabel": "Fakatohu",
+    "syncLabel": "Fakahoko ʻao —",
+    "syncValue": "Taʻeʻai, fakaʻapi",
+    "syncTooltip": "ʻOku ʻikai maʻu ʻa e fakahoko ʻao — ko e lekōtia ko ʻeni ko e fakaʻapi pē he taimi ni.",
+    "creating": "ʻoku ngaohi…",
+    "submitLabel": "Hū ki {{name}}",
+    "newSpace": "Feituʻu foʻou",
+    "back": "Foki",
+    "lock": {
+      "mismatchTitle": "Kuo liliu ʻa e kī fakapulipuli ʻo hoʻo ʻakauni",
+      "mismatchBody": "ʻOku kehe ʻa e kī ʻo e mīsini ni, ko ia kuo taʻofi ai hono faʻu ʻo e ngaahi vāhā. Fakaleleiʻi ʻa e fepaki ʻo e kī ʻi he ngaahi sētingi ʻakauni.",
+      "keylessTitle": "Kuo lokaʻi hoʻo tohi ʻi he mīsini ni",
+      "keylessBody": "Kuó ke hū taʻe ha kī fakapulipuli, ko ia kuo taʻofi ai hono faʻu ʻo e ngaahi vāhā. Fakaava pe seti ʻa e fakapulipuli ʻi he ngaahi sētingi ʻakauni.",
+      "lockedTitle": "Kuo lokaʻi hoʻo tohi",
+      "lockedBody": "Naʻe ʻikai lava ʻo faʻu ʻa e vāhā koeʻuhi kuo lokaʻi ʻa e fakapulipuli ʻi he mīsini ni. Fakaleleiʻi ia ʻi he ngaahi sētingi ʻakauni, pea toe feinga.",
+      "failedTitle": "Naʻe hoko ha fehalaaki",
+      "failedBody": "Naʻe ʻikai lava ʻo faʻu ʻa e vāhā. Toe feinga.",
+      "action": "Fakaava ʻa e ngaahi sētingi fakahoko ʻi he ʻao"
+    }
+  },
+  "dump": {
+    "headerCount": "Brain space · {{count}} taʻefakahoko"
+  },
+  "notebook": {
+    "choosePhotos": "Fili ha ngaahi tā",
+    "takePhoto": "Faitaaʻi ha tā",
+    "emptyTitle": "ʻOku teʻeki ha peesi",
+    "emptyBody": "Tānaki ha tā pe fili ha ngaahi ʻīmisi lahi ke kamata ʻa e tohi nouti ni.",
+    "processing": "ʻOku teuteuʻi ʻa e ngaahi peesi ʻo e tohi nouti…",
+    "importError": "Naʻe ʻikai lava ʻo tānaki ʻa e tā naʻe fili",
+    "remainingPhotos_zero": "Kuo fonu ʻa e tohi nouti ni. Tāmateʻi ha peesi pe fili ha tohi nouti kehe.",
+    "remainingPhotos_one": "ʻE lava ke ke tānaki ha tā ʻe 1 ki he tohi nouti ni. Fili pē ha tā ʻe taha ke toe feinga.",
+    "remainingPhotos_other": "ʻE lava ke ke tānaki ha ngaahi tā ʻo aʻu ki he {{count}} ki he tohi nouti ni. Fakasiʻisiʻi ʻa e ngaahi tā ke toe feinga.",
+    "pageUnavailable": "ʻOku ʻikai maʻu ʻa e ʻīmisi ʻo e peesi ni.",
+    "loading": "ʻOku uta ʻa e tohi nouti…",
+    "pageRail": "Ngaahi peesi ʻo e tohi nouti",
+    "pageLabel": "Peesi {{page}}",
+    "pagePosition": "Peesi {{current}} ʻo e {{total}}",
+    "previousPage": "Peesi kimuʻa",
+    "nextPage": "Peesi ʻoku hoko",
+    "pageActions": "Ngaahi ngāue ki he peesi",
+    "rotateClockwise": "Vilo ki toʻomataʻu",
+    "moveEarlier": "ʻAve ki muʻa",
+    "moveLater": "ʻAve ki mui",
+    "deletePage": "Tāmateʻi ʻa e peesi",
+    "deletePageTitle": "Tāmateʻi ʻa e peesi?",
+    "deletePageDescription": "ʻE tāmateʻi ʻo taʻengata ʻa e peesi mo hono ngaahi ʻīmisi kuo tauhi.",
+    "cancel": "Fakaʻikai",
+    "originalView": "ʻUluaki tatau",
+    "vectorView": "Vector",
+    "vectorPage": "Peesi {{page}} vector",
+    "vectorInvalid": "Naʻe ʻikai lava ʻo fakapapauʻi ʻa e peesi vector kuo tauhi. ʻOku kei maʻu pē ʻa e ʻuluaki ʻīmisi.",
+    "pageActionError": "Naʻe ʻikai lava ʻo fakafoʻou ʻa e peesi ni"
+  },
+  "brainSpace": {
+    "canvas": {
+      "pdfFailed": "Naʻe ʻikai lava ʻo tānaki ʻa e PDF ni ki he BrainSpace. Sivi pe ʻoku ʻi he laipeli ʻo e vāhā ni ʻa e faile pea toe feinga.",
+      "emptyTitle": "Kamata fakavuvunga",
+      "emptyHint": "Fili ha faʻahinga kaati ʻi lalo",
+      "pendingHint": "Kiliki-shift ki ha manatua kehe ke hono · esc ke fakaʻauha"
+    },
+    "note": {
+      "deleteNote": "Fakaʻauha manatua",
+      "addPicture": "Fakaʻaongaʻi fakaʻasi",
+      "addPictureCta": "Fakaʻaongaʻi ha fakaʻasi",
+      "openLinkedDoc": "Keli tohi kuo hono",
+      "openLinkedPdf": "Fakaava ʻa e PDF kuo fehokotaki",
+      "pdfUnavailable": "ʻOku ʻikai maʻu ʻa e PDF",
+      "fetchedContent": "Ngaahi meʻa kuo maʻu",
+      "openDetailsLabel": "Keli ngaahi fakamatala",
+      "openDetailsTitle": "Keli pane ngaahi fakamatala",
+      "titlePlaceholder": "ʻuluaki",
+      "addTitleCta": "ʻuluaki",
+      "bodyEmpty": "(Kiliki ke tohi)",
+      "viewImage": "Sio ki {{name}}",
+      "removeImage": "Toʻo {{name}}",
+      "resize": "Fetongi lahiʻanga ʻo e manatua",
+      "days": {
+        "sun": "Sāp",
+        "mon": "Mōn",
+        "tue": "Tūs",
+        "wed": "ʻapl",
+        "thu": "Tuʻa",
+        "fri": "Fal",
+        "sat": "Tok"
+      }
+    },
+    "drawer": {
+      "title": "Ngaahi fakamatala manatua",
+      "description": "Liliu ʻa e manatua kuo fili mo puleʻi hono ngaahi hono.",
+      "untitledPlaceholder": "Taʻehingoa",
+      "titleAriaLabel": "ʻUluaki manatua",
+      "closeAriaLabel": "Tāpuni ʻa e pane",
+      "bodyLabel": "Sino",
+      "bodyPlaceholder": "Tohi ha meʻa…",
+      "picturesLabel": "Ko e ngaahi fakaʻasi",
+      "addPicture": "Fakaʻaongaʻi fakaʻasi",
+      "pictureLimitHint": "Kuo aʻusia ʻa e tapuhā {{count}} — toʻo ha taha ke fakaʻaongaʻi ha taha kehe.",
+      "linkedDocLabel": "Tohi kuo Hono",
+      "noLinkedDoc": "— ʻOku ʻikai ha tohi kuo hono —",
+      "untitledDoc": "Taʻehingoa",
+      "openDoc": "Keli",
+      "incomingConnection": "Fehokotaki ʻoku hū mai",
+      "outgoingConnection": "Fehokotaki ʻoku ʻalu atu",
+      "connectionsHeading": "Ko e ngaahi hono ({{count}})",
+      "connectionsEmpty": "Kiliki-shift ki ha manatua kehe ʻi he kānava ke hono.",
+      "untitledNote": "(taʻehingoa)",
+      "removeConnection": "Toʻo hono",
+      "deleteNote": "Fakaʻauha manatua"
+    },
+    "kinds": {
+      "note": "Fakakaukau",
+      "char": "Tokotaha",
+      "place": "Feituʻu",
+      "lore": "Talatukufakaholo",
+      "question": "Fehuʻi",
+      "source": "Tupuʻanga",
+      "claim": "Taukaveʻi",
+      "figure": "Tā fakamatala",
+      "todo": "Meʻa ke fai",
+      "loose-end": "Meʻa teʻeki ʻosi",
+      "blank": "ʻAtā",
+      "image": "ʻĪmisi",
+      "pdf": "PDF"
+    }
+  },
+  "split": {
+    "title": "Vaʻa vaeua",
+    "mobileWarning": "ʻOku fie maʻu ʻe he vaʻa vaeua ha laulau lahi ange.",
+    "mobileNote": "Keli ʻa e tohi ko ʻeni ʻi he Founga Tohi.",
+    "openInWrite": "Keli ʻi he Tohi →",
+    "leftPrefix": "Toʻohema —",
+    "rightPrefix": "Toʻomataʻu —",
+    "rightPaneAria": "Tohi pane toʻomataʻu",
+    "noOtherDocs": "(ʻoku ʻikai ha ngaahi tohi kehe)",
+    "brainSpaceOption": "Brain space",
+    "libraryOption": "Laipeli",
+    "citationsOption": "Ngaahi fakamo'oni",
+    "pickDoc": "Fili ha tohi mei he lisi ʻi ʻolunga.",
+    "dividerAria": "Fetongi lahiʻanga ʻo e ngaahi pane vaeua"
+  },
+  "citationsDrawer": {
+    "title": "Ngaahi fakamo'oni",
+    "description": "Kumi, maʻu mai, mo tukuange ngaahi fakamo'oni maʻá e feituʻu ko ʻeni.",
+    "close": "Tāpuni ngaahi fakamo'oni",
+    "expand": "Keli ngaahi fakamo'oni ki he vaʻa katoa"
+  },
+  "citations": {
+    "types": {
+      "book": "Tohi",
+      "article": "Kupu",
+      "chapter": "Vahe",
+      "misc": "Meʻa kehe"
+    },
+    "title": "Ngaahi fakamo'oni",
+    "breadcrumb": "Ngaahi Hoko / ",
+    "entries": "{{count}} ngaahi ulufale",
+    "searchPlaceholder": "Kau tohi, ngaahi fakatohu, taʻu…",
+    "upload": "Hikiange .bib / .ris",
+    "add": "Fakaʻaongaʻi",
+    "cancel": "Fakaʻauha",
+    "columns": {
+      "tag": "Fakatohu",
+      "authors": "Kau Tohi",
+      "title": "ʻuluaki",
+      "year": "Taʻu",
+      "type": "Faʻahinga",
+      "used": "Kuo Ngāueʻaki"
+    },
+    "style": "Faʻahinga — Chicago (Kau Tohi-ʻaho)",
+    "exportBib": "Tukuange Ko Ha .bib",
+    "summary": "{{filtered}} kuo haʻa · {{shown}} ʻi he peesi ko ʻeni",
+    "prevPage": "Peesi kimuʻa",
+    "nextPage": "Peesi ʻoku hoko",
+    "empty": "ʻoku ʻikai ha ngaahi fakamo'oni",
+    "noMatch": "ʻoku ʻikai ha ngaahi lāini ʻoku fetaʻi mo ho'o kumi.",
+    "importHint": "Maʻu mai ha .bib pe fakaʻaongaʻi ha taha ʻaki e nima.",
+    "pasteHeader": "Peiti BibTeX pe ko e ʻuluaki",
+    "addCitation": "Fakaʻaongaʻi fakamo'oni",
+    "manualCancel": "Fakaʻauha",
+    "adding": "ʻoku fakaʻaongaʻi…",
+    "parsing": "ʻOku ʻaʻahi {{name}}…",
+    "imported": "Kuo maʻu mai {{added}} fakamo'oni{{addedPlural}}{{skippedSuffix}}.",
+    "skippedSuffix": ", malolo {{skipped}} tatau{{skippedPlural}}",
+    "skippedSuffixShort": ", malolo {{skipped}}",
+    "failed": "Hāʻele ʻa e ʻaʻahi: {{message}}",
+    "failedManual": "Hāʻele: {{message}}",
+    "addedOne": "Kuo fakaʻaongaʻi ʻa e fakamo'oni ʻe 1.",
+    "unknownAuthor": "(unknown)",
+    "unknownError": "hala taʻeʻilo",
+    "edit": {
+      "save": "Fakaʻehi",
+      "saving": "ʻoku fakaʻehi…",
+      "cancel": "Fakaʻauha",
+      "delete": "Fakaʻauha meʻa",
+      "edit": "Liliu",
+      "tagLabel": "Fakatohu",
+      "authorsLabel": "Kau Tohi",
+      "titleLabel": "ʻUluaki",
+      "yearLabel": "Taʻu",
+      "typeLabel": "Faʻahinga",
+      "duplicateKey": "Kuo ngāueʻaki ʻa e fakatohu \"{{key}}\" ʻi he feituʻu ko ʻeni.",
+      "updated": "Kuo liliu ʻa e fakamo'oni ʻe 1.",
+      "deleteOne": "Kuo fakaʻauha ʻa e fakamo'oni ʻe 1.",
+      "confirmDeleteUsed": "ʻOku ngāueʻaki ʻa e fakamo'oni ko ʻeni {{count}}× ʻi ho'o ngaahi tohi. Fakaʻauha pē?",
+      "confirmDeleteSingle": "Fakaʻauha ʻa e fakamo'oni \"{{key}}\"? ʻOku ʻikai lava ke toe fokotuʻu.",
+      "untitled": "(taʻehingoa)"
+    },
+    "bulk": {
+      "selectedSummary": "{{count}} kuo fili",
+      "deleteSelected": "Fakaʻauha",
+      "setTypePrompt": "Fokotuʻu faʻahinga",
+      "setTypeAria": "Fokotuʻu faʻahinga maʻá e ngaahi fakamo'oni kuo fili",
+      "chooseOption": "Fili…",
+      "ariaLabel": "Ko e ngaahi ngāue lahi",
+      "clearSelection": "Fakamaʻa",
+      "deleted": "Kuo fakaʻauha ʻa e ngaahi fakamo'oni {{count}}.",
+      "typeApplied": "Kuo fokotuʻu ʻa e faʻahinga {{type}} ki he ngaahi fakamo'oni {{count}}.",
+      "confirmDelete": "Fakaʻauha {{count}} fakamo'oni? ʻOku ʻikai lava ke toe fokotuʻu."
+    },
+    "row": {
+      "selectAllAria": "Fili ngaahi fakamo'oni kotoa ʻi he peesi ko ʻeni",
+      "viewCitationAria": "Sio ki fakamo'oni {{key}}",
+      "selectCitationAria": "Fili fakamo'oni {{key}}",
+      "collapseCitationAria": "Fakafofou fakamo'oni {{key}}",
+      "usedCount": "{{count}}× kuo ngāueʻaki",
+      "unused": "ʻoku taʻengāueʻaki",
+      "copyTag": "Kopi fakatohu",
+      "copyTagAria": "Kopi fakatohu {{value}}",
+      "copiedTitle": "Kuo kopi",
+      "copiedTagAria": "Kuo kopi fakatohu {{value}}"
+    },
+    "manualAdd": {
+      "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Laipeli",
+    "heading": "Laipeli",
+    "emptyCaption": "ʻOhake ha PDF ke lau mo fakamamafaʻi ʻi he tafaʻaki ʻo hoʻo tohi.",
+    "upload": {
+      "action": "Tānaki PDF",
+      "busy": "ʻOku tānaki ʻa e PDF…",
+      "reason": {
+        "failed": "Naʻe ʻikai lava ʻo ʻohake ʻa {{name}}.",
+        "mime": "ʻOku ʻikai ko ha PDF ʻa {{name}}.",
+        "size": "Kuo laka hake ʻa {{name}} ʻi he ngataʻanga 50 MB.",
+        "not-pdf": "ʻOku ʻikai ko ha PDF totonu ʻa {{name}}.",
+        "corrupt": "Naʻe ʻikai lava ʻo lau ʻa {{name}} — mahalo kuo maumau."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "Peesi ʻe {{count}}",
+      "pages_other": "Peesi ʻe {{count}}",
+      "openAria": "Fakaava ʻa {{name}}",
+      "deleteAria": "Tāmateʻi ʻa {{name}}",
+      "deleteTitle": "Tāmateʻi ʻa e PDF ni?",
+      "deleteDescription": "ʻE tāmateʻi hono ngaahi fakamamafa. ʻE kei tauhi ʻe he ngaahi nouti ʻenau lea ka ʻe mole ʻa e tupuʻanga.",
+      "deleteConfirm": "Fakaʻauha",
+      "deleteCancel": "Fakaʻikai"
+    },
+    "row": {
+      "highlights_one": "Fakamamafa ʻe {{count}}",
+      "highlights_other": "Fakamamafa ʻe {{count}}",
+      "noHighlights": "—",
+      "menuAria": "Ngaahi ngāue ki {{name}}",
+      "menuOpen": "Keli",
+      "menuDelete": "Tāmateʻi…"
+    },
+    "list": {
+      "counts": "PDF ʻe {{pdfs}} · fakamatala ʻe {{annotations}}",
+      "searchPlaceholder": "Kumi kaveinga, faʻutohi, fakaʻilonga…",
+      "searchLabel": "Kumi ʻi he laipeli",
+      "filtersLabel": "Fili ʻi he laipeli",
+      "filterAll": "Kotoa",
+      "filterUnread": "Teʻeki lau",
+      "filterAnnotated": "ʻI ai ha fakamatala",
+      "filterCited": "Kuo fakamoʻoniʻi",
+      "citedUnavailable": "ʻOku fiemaʻu ha fehokotaki fakamoʻoni — ʻoku teʻeki maʻu.",
+      "sortValue": "Fokotuʻutuʻu: {{value}}",
+      "sortRecent": "Fakamuimui",
+      "sortName": "Hingoa",
+      "sortPages": "Ngaahi peesi",
+      "groupToday": "Tānaki he ʻaho ni",
+      "groupThisWeek": "Kamataʻanga ʻo e uike ni",
+      "empty": "ʻOku ʻikai ha PDF ʻoku tatau.",
+      "footerShowing": "ʻOku fakahā ʻa e {{shown}} ʻo e {{total}} · Tuku ha ngaahi faile ʻi ha feituʻu pē ʻi he peesi ni",
+      "footerBrainSpace": "Ko e fili pē ʻa e tānaki ki he <strong>brain space</strong> — mei he lautohi, pe toho ha laine ki he papa",
+      "dropHint": "Tuku heni ha ngaahi PDF ke tānaki"
+    },
+    "viewer": {
+      "prevPage": "Peesi kimuʻa",
+      "nextPage": "Peesi ʻoku hoko",
+      "pageReadout": "Peesi {{page}} / {{total}}",
+      "pageLabel": "Peesi {{page}} ʻo e {{total}}",
+      "loading": "ʻOku fakahā ʻa e peesi…",
+      "errorTitle": "Naʻe ʻikai lava ʻo fakahā ʻa e PDF ni.",
+      "errorBody": "Mahalo kuo maumau ʻa e faile, pe naʻe ʻikai lava ʻo kamata ʻa e lautohi.",
+      "retry": "Toe feinga"
+    }
+  },
+  "mediaViewer": {
+    "back": "Foki ki he laipeli",
+    "missingTitle": "Naʻe ʻikai maʻu ʻa e PDF",
+    "missingCaption": "Kuo ʻikai toe ʻi he laipeli ʻa e PDF ni."
+  },
+  "mediaPicker": {
+    "title": "Fili ha PDF",
+    "description": "Fakapipiki ha PDF mei hoʻo laipeli, pe ʻohake ha foʻou.",
+    "empty": "ʻOku teʻeki ha PDF — ʻohake ha taha ke fakapipiki.",
+    "choose": "Fili"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Engeenga",
+      "pink": "Pingikī",
+      "blue": "Pulū",
+      "green": "Lanu mata",
+      "ash": "Lavenita"
+    },
+    "markAria": "Fakamamafa, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Tohi fakamatala ki he fili",
+    "underline": "ʻOhiʻohi",
+    "strikethrough": "Laine tāmate",
+    "note": "Nouti",
+    "cite": "Lave",
+    "noteEyebrow": "P. {{page}} · Fakamamafa + nouti",
+    "noteCancelHint": "Esc ke kaniseli",
+    "noteSaveHint": "↵ Tauhi",
+    "noteSaving": "ʻoku fakaʻehi…",
+    "noteSaveFailed": "Naʻe ʻikai lava ʻo tauhi ʻa e nouti. Lomiʻi ʻa e Enter ke toe feinga.",
+    "notePlaceholder": "Tohi ha nouti…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Tānaki nouti…",
+    "editNote": "Fakatonutonu ʻa e nouti…",
+    "remove": "Toʻo ʻa e {{kind}}",
+    "kinds": {
+      "highlight": "fakamamafa",
+      "underline": "laine ʻi lalo",
+      "strikethrough": "laine tāmate"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Ngaahi fakamamafa mo e nouti",
+    "pageLabel": "P. {{page}}",
+    "emptyCaption": "Fili ha lea ʻi he PDF ke fakamamafaʻi.",
+    "timestampWithNote": "{{time}} · nouti"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Ngaahi tā iiki ʻo e peesi",
+    "railToggle": "Ngaahi peini lautohi",
+    "info": "Fakamatala ʻo e tohi",
+    "overflow": "Lahi",
+    "focus": {
+      "enter": "Founga fakatokangaʻi",
+      "exit": "Mavahe mei he founga fakatokangaʻi"
+    },
+    "tick": "Fakamamafa ʻi he peesi {{page}}",
+    "crumbSuffix": " · peesi {{page}} ʻo e {{total}}",
+    "thumbs": {
+      "region": "Ngaahi tā iiki ʻo e peesi",
+      "page": "Peesi {{page}}"
+    },
+    "rows": {
+      "name": "Hingoa",
+      "pages": "Ngaahi peesi",
+      "size": "Lahiʻanga",
+      "added": "Naʻe tānaki",
+      "highlights": "Ngaahi fakamamafa"
+    },
+    "menu": {
+      "zoomIn": "Fakalahi",
+      "zoomOut": "Fakasiʻisiʻi",
+      "resetZoom": "Toe seti ʻa e lahi",
+      "addToBrainSpace": "Tānaki ki he BrainSpace",
+      "openLibrary": "Fakaava ʻa e laipeli"
+    },
+    "zoom": {
+      "zoomIn": "Fakalahi",
+      "zoomOut": "Fakasiʻisiʻi",
+      "reset": "Toe seti ʻa e lahi, {{pct}}% he taimi ni"
+    }
+  }
+}

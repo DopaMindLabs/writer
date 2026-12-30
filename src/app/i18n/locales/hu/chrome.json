@@ -1,0 +1,325 @@
+{
+  "formatting": {
+    "label": "Formázás",
+    "heading": "{{level}}. szintű címsor",
+    "bullets": "Felsorolás",
+    "numbers": "Számozott lista",
+    "quote": "Idézetblokk",
+    "bold": "Félkövér",
+    "italic": "Dőlt"
+  },
+  "navShell": {
+    "home": "Kezdőlap",
+    "openSpace": "{{tag}} megnyitása — {{name}}"
+  },
+  "spaceRail": {
+    "landmarkLabel": "Terek",
+    "createSpace": "Új tér létrehozása"
+  },
+  "sidebar": {
+    "landmarkLabel": "Tér",
+    "navLabel": "Dokumentumok",
+    "shared": "Megosztva",
+    "private": "Privát · Helyi",
+    "subtitleWithAge": "{{base}} · {{age}}",
+    "ageNew": "új",
+    "ageDays": "{{count}}n",
+    "ageMonths": "{{count}}h",
+    "ageYears": "{{count}}é",
+    "workshop": "Műhely",
+    "mediaLibrary": "Könyvtár",
+    "mediaLibraryHint": "PDF-könyvtár",
+    "empty": "(üres)",
+    "addDocAria": "Dokumentum hozzáadása ide: {{label}}",
+    "addDocInputAria": "Új dokumentum neve",
+    "docNamePlaceholder": "Dokumentum neve (Enter a létrehozáshoz)",
+    "addSection": "Szakasz hozzáadása",
+    "addSectionAria": "Szakasz hozzáadása ehhez a térhez",
+    "sectionNamePlaceholder": "Szakasz neve (Enter a létrehozáshoz)",
+    "renameSpace": "Tér átnevezése",
+    "openSpaceSettings": "Tér beállításai",
+    "openSpaceMenu": "Tér menü megnyitása",
+    "docMenuAria": "Beállítások ehhez: {{name}}",
+    "renameDoc": "Átnevezés",
+    "renameDocHint": "Átnevezés (dupla kattintás)",
+    "renameDocAria": "{{name}} dokumentum átnevezése",
+    "moveDocToSection": "Áthelyezés szakaszba",
+    "moveDocSearch": "Szakaszok keresése…",
+    "moveDocSearchAria": "Szakaszok keresése",
+    "moveDocNoSections": "Nem található szakasz",
+    "renameSection": "Átnevezés (dupla kattintás)",
+    "renameSectionAria": "{{label}} szakasz átnevezése",
+    "renameSectionReserved": "A „Műhely” fenntartott szakasznév",
+    "sectionMenuAria": "{{label}} szakasz beállításai",
+    "sectionAddDoc": "Dokumentum hozzáadása",
+    "sectionAddWorkspace": "Munkaterület hozzáadása",
+    "sectionAddNotebook": "Új jegyzetfüzet",
+    "notebookUntitled": "Névtelen jegyzetfüzet",
+    "notebookMenuAria": "Beállítások ehhez: {{name}}",
+    "notebookRenameAria": "{{name}} átnevezése",
+    "notebookPageCount": "{{count}} oldal",
+    "notebookPageCount_other": "{{count}} oldal",
+    "notebookCreateError": "A jegyzetfüzetet nem sikerült létrehozni",
+    "notebookDelete": "Törlés",
+    "deleteNotebookDialog": {
+      "title": "Jegyzetfüzet törlése",
+      "description": "A(z) „{{name}}” és minden oldala véglegesen törlődik. Ez nem vonható vissza.",
+      "cancel": "Mégse",
+      "confirm": "Jegyzetfüzet törlése"
+    },
+    "sectionRename": "Átnevezés",
+    "sectionDelete": "Törlés",
+    "dragAnnouncePickedUp": "{{label}} felvéve.",
+    "dragAnnounceReordered": "{{label}} áthelyezve.",
+    "dragAnnounceMovedToSection": "{{label}} áthelyezve ide: {{section}}.",
+    "dragAnnounceDropped": "{{label}} letéve.",
+    "dragAnnounceCancelled": "{{label}} áthelyezése megszakítva.",
+    "dragInstructions": "Szakasz vagy dokumentum felvételéhez nyomja meg a szóközt vagy az Entert. Húzás közben a nyílbillentyűkkel mozgathatja, a szóközzel vagy az Enterrel leteheti, az Escape billentyűvel megszakíthatja.",
+    "deleteSectionDialog": {
+      "title": "Szakasz törlése",
+      "descriptionEmpty": "A(z) „{{label}}” véglegesen törlődik. Ez nem vonható vissza.",
+      "description": "A(z) „{{label}}” és a benne lévő {{count}} dokumentum véglegesen törlődik, tartalmával és előzményeivel együtt. Ez nem vonható vissza.",
+      "description_other": "A(z) „{{label}}” és a benne lévő {{count}} dokumentum véglegesen törlődik, tartalmával és előzményeivel együtt. Ez nem vonható vissza.",
+      "cancel": "Mégse",
+      "confirm": "Szakasz törlése"
+    },
+    "deleteDoc": "Törlés",
+    "deleteDialog": {
+      "title": "Dokumentum törlése",
+      "description": "A(z) „{{name}}” és a verzióelőzményei véglegesen törlődnek. Ez nem vonható vissza.",
+      "cancel": "Mégse",
+      "confirm": "Törlés"
+    }
+  },
+  "topbar": {
+    "openNav": "Navigáció megnyitása",
+    "citations": "Hivatkozások",
+    "cite": "Hivatkozás",
+    "renameDoc": "Dokumentum átnevezése (dupla kattintás)",
+    "theme": "Téma",
+    "exitFocus": "Kilépés a fókuszmódból",
+    "enterFocus": "Belépés a fókuszmódba",
+    "normal": "Normál",
+    "focus": "Fókusz",
+    "focusTitleNormal": "Normál ({{shortcut}})",
+    "focusTitleFocus": "Fókusz ({{shortcut}})",
+    "findInDoc": "Keresés a dokumentumban",
+    "inspector": "Dokumentum-ellenőrző",
+    "themes": {
+      "light": "Világos",
+      "dark": "Sötét",
+      "hcLight": "Nagy kontraszt (világos)",
+      "hcDark": "Nagy kontraszt (sötét)"
+    }
+  },
+  "modeToggle": {
+    "write": "Írás",
+    "read": "Olvasás",
+    "split": "Felosztás",
+    "space": "Tér"
+  },
+  "mobileNav": {
+    "title": "Navigáció",
+    "close": "Navigáció bezárása"
+  },
+  "mobileTabs": {
+    "write": "Írás",
+    "read": "Olvasás",
+    "split": "Osztott",
+    "brain": "Brain",
+    "cite": "Hivatkozás",
+    "more": "Több"
+  },
+  "mobileMore": {
+    "title": "Több",
+    "close": "Több bezárása",
+    "groupDoc": "Ez a dokumentum",
+    "groupSpace": "Ez a tér",
+    "groupApp": "Alkalmazás",
+    "settings": "Általános Beállítások",
+    "spaceSettings": "Tér beállításai",
+    "about": "Névjegy",
+    "help": "Súgó és gyorsbillentyűk",
+    "whatsNew": "Mi újság",
+    "accessibility": "Akadálymentesítés",
+    "profile": "Profil",
+    "contact": "Kapcsolat"
+  },
+  "quickSettings": {
+    "trigger": "LIpsum Writer",
+    "title": "Gyorsbeállítások",
+    "appearanceLabel": "Megjelenés",
+    "writingLabel": "Írás",
+    "settingsLabel": "Beállítások",
+    "themeLabel": "Téma",
+    "focusLabel": "Fókuszmód",
+    "floatingToolbarLabel": "Lebegő eszköztár",
+    "readingWidthLabel": "Olvasási szélesség",
+    "readingWidthHint": "Mérték dokumentumonként",
+    "readingWidth": {
+      "s": "S",
+      "m": "M",
+      "l": "L"
+    },
+    "moreLabel": "Több",
+    "helpToursLabel": "Súgótúra",
+    "helpItem": "Súgó és gyorsbillentyűk",
+    "themes": {
+      "light": "Világos",
+      "dark": "Sötét",
+      "hcLight": "NK világos",
+      "hcDark": "NK sötét"
+    },
+    "whatsNew": "Mi újság",
+    "feedback": "Visszajelzés küldése…",
+    "profile": "Profil",
+    "accessibility": "Akadálymentesítés",
+    "about": "Névjegy",
+    "helpLink": "Súgóközpont",
+    "fullSettings": "Általános Beállítások",
+    "off": "Ki",
+    "on": "Be",
+    "tourCheckmark": "Befejezve"
+  },
+  "spaceMenu": {
+    "thisSpace": "Ez A Tér",
+    "rename": "Átnevezés",
+    "settings": "Beállítások",
+    "backups": "Mentések és előzmények",
+    "members": "Tagok és megosztás",
+    "export": "Exportálás…",
+    "exporting": "Exportálás…",
+    "duplicate": "Duplikálás · Archiválás",
+    "delete": "Tér törlése…"
+  },
+  "inspector": {
+    "expand": "Ellenőrző kibontása",
+    "collapse": "Ellenőrző összecsukása",
+    "tabs": {
+      "outline": "Vázlat",
+      "info": "Info",
+      "history": "Előzmények",
+      "actions": "Műveletek"
+    },
+    "outline": {
+      "title": "Vázlat",
+      "sectionSummary": "{{count}} szakasz",
+      "empty": "Még nincs cím. Adjon hozzá címeket a dokumentumhoz a vázlat létrehozásához."
+    },
+    "info": {
+      "title": "Info",
+      "words": "Szavak",
+      "characters": "Karakterek",
+      "updated": "Frissítve",
+      "section": "Szakasz",
+      "status": "Állapot",
+      "wordLimit": "Szóhatár",
+      "charLimit": "Karakterhatár",
+      "dueDate": "Határidő",
+      "noLimit": "Nincs határ",
+      "noDueDate": "Nincs határidő"
+    },
+    "status": {
+      "draft": "Piszkozat",
+      "in-progress": "Folyamatban",
+      "in-review": "Felülvizsgálatban",
+      "complete": "Kész",
+      "published": "Közzétéve"
+    },
+    "lock": {
+      "title": "Zárolva szerkesztéshez",
+      "body": "A dokumentum állapota zárolja a megőrzéshez. Oldd fel a változtatásokhoz.",
+      "unlock": "Feloldás szerkesztéshez"
+    },
+    "history": {
+      "title": "Verziók",
+      "now": "Most",
+      "full": "Teljes verziótörténet",
+      "empty": "Még nincsenek verziók. A verziók automatikusan mentődnek írás közben.",
+      "summary": "{{count}} verzió",
+      "summary_other": "{{count}} verzió",
+      "saveVersion": "Verzió mentése",
+      "pin": "Verzió rögzítése",
+      "unpin": "Rögzítés feloldása",
+      "restore": "Visszaállítás",
+      "kind": {
+        "auto": "Auto",
+        "manual": "Kézi",
+        "baseline": "Kiindulási"
+      },
+      "ageNow": "Imént",
+      "ageMinutes": "{{count}}p",
+      "ageHours": "{{count}}ó",
+      "ageDays": "{{count}}n"
+    },
+    "actions": {
+      "label": "Dokumentum Műveletek",
+      "rename": "Átnevezés",
+      "move": "Áthelyezés szakaszba…",
+      "export": "Dokumentum exportálása…",
+      "print": "Nyomtatás…",
+      "wordCount": "Szószámlálási statisztikák",
+      "trash": "Áthelyezés a kukába"
+    },
+    "typography": {
+      "title": "A szerkesztő tipográfiája",
+      "fontLabel": "Betűtípus",
+      "sizeLabel": "Szövegméret",
+      "useDefault": "Alapértelmezett használata",
+      "fontOptions": {
+        "serif": "Talpas",
+        "sans": "Talpatlan",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Kicsi",
+        "base": "Alapértelmezett",
+        "lg": "Nagy",
+        "xl": "Extra nagy"
+      }
+    }
+  },
+  "versionModal": {
+    "title": "Verziótörténet",
+    "description": "Hasonlítsd össze és állítsd vissza a dokumentum korábbi verzióit.",
+    "close": "Bezárás",
+    "listLabel": "Verziók",
+    "empty": "Még nincsenek verziók. Folytasd az írást, és itt megjelennek.",
+    "current": "Jelenlegi",
+    "compareWith": "Összehasonlítás a jelenlegivel",
+    "selectBase": "Válassz verziót az összehasonlításhoz",
+    "diffModeLabel": "Eltérés-nézet",
+    "inline": "Soron belüli",
+    "sideBySide": "Egymás mellett",
+    "oldLabel": "Választott verzió",
+    "newLabel": "Jelenlegi",
+    "identical": "Nincs változás e verziók között.",
+    "restore": "Verzió visszaállítása",
+    "restoreTitle": "Visszaállítod ezt a verziót?",
+    "restoreConfirm": "A jelenlegi szöveged előbb verzióként mentődik, így visszavonható.",
+    "cancel": "Mégse",
+    "pin": "Rögzítés",
+    "unpin": "Rögzítés feloldása"
+  },
+  "saveVersion": {
+    "title": "Verzió mentése",
+    "description": "Ments el egy elnevezett pillanatképet, amire visszatérhetsz.",
+    "label": "Verzió neve",
+    "placeholder": "Nevezd el ezt a verziót (opcionális)",
+    "save": "Verzió mentése",
+    "cancel": "Mégse"
+  },
+  "pwaUpdate": {
+    "title": "Új verzió érhető el",
+    "body": "Töltse újra az oldalt a legújabb verzióhoz. A szövegei ezen az eszközön maradnak, és nem változnak.",
+    "action": "Újratöltés"
+  },
+  "peerLink": {
+    "droppedTitle": "Egy párosított eszköz már nem csatlakozik",
+    "droppedBody": "A szövegei biztonságban vannak ezen az eszközön. Az eszközök közvetlenül kapcsolódnak, ezért a visszacsatlakoztatáshoz újra kód kell mindkét képernyőn — kulcscsere másodszor nem történik.",
+    "droppedAction": "Eszközszinkronizálás megnyitása"
+  },
+  "pageNav": {
+    "landmarkLabel": "Fő navigáció"
+  }
+}

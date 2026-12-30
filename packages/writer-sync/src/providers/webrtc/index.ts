@@ -27,15 +27,15 @@ export type { DataChannelLike } from './webRtcTransport';
 export { MAX_HELD_MESSAGES, filterChannelByKind } from './filterChannelByKind';
 export type { FilterChannelByKindOptions } from './filterChannelByKind';
 
-export { splitPairingChannel } from './pairingChannelSplit';
+export { splitPairingChannel } from './splitPairingChannel';
 export type {
   PairingChannelProtocol,
   PairingChannelViews,
   SplitPairingChannelOptions,
-} from './pairingChannelSplit';
+} from './splitPairingChannel';
 
-export { toPeerLinkState } from './peerLinkState';
-export type { PeerLinkState } from './peerLinkState';
+export { toPeerLinkState } from './toPeerLinkState';
+export type { PeerLinkState } from './toPeerLinkState';
 
 export {
   ICE_GATHERING_TIMEOUT_MILLIS,
@@ -49,12 +49,12 @@ export type {
   SessionDescriptionLike,
 } from './peerSession';
 
-export { createReconnectPolicy } from './reconnectPolicy';
-export type { ReconnectPolicy, ReconnectPolicyOptions } from './reconnectPolicy';
+export { createReconnectPolicy } from './createReconnectPolicy';
+export type { ReconnectPolicy, ReconnectPolicyOptions } from './createReconnectPolicy';
 
-export { createWebRtcSyncProvider } from './webRtcSyncProvider';
+export { createWebRtcSyncProvider } from './createWebRtcSyncProvider';
 export type {
   PeerChannelFactory,
   WebRtcSyncProvider,
   WebRtcSyncProviderOptions,
-} from './webRtcSyncProvider';
+} from './createWebRtcSyncProvider';

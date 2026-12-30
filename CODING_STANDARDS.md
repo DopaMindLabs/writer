@@ -37,7 +37,7 @@ domain rules in those sources rather than copying them here.
 
 These are pre-existing, config-level scope settings — **not** licence to add new exemptions:
 
-- `src/tours/` (driver.js guided tours) is exempt and not linted.
+- `src/features/onboarding/` (driver.js guided tours) is exempt and not linted.
 - `src/editor/` (Lexical) keeps all correctness rules but relaxes the size limits, because
   the editor API forces large or recursive node walks.
 - Tests, stories, and e2e specs relax size limits and allow `!` and floating promises.
@@ -159,7 +159,7 @@ test (`foo.ts` → `foo.test.ts`, `foo.tsx` → `foo.test.tsx`).
 
 ### 5. Assert at boundaries
 A value that crosses a trust boundary (an IndexedDB read, `localStorage`, a ZIP/BibTeX
-import, or a URL param) is `unknown` until checked. Use `invariant()` from `@/lib/invariant`.
+import, or a URL param) is `unknown` until checked. Use `invariant()` from `@/shared/utils/invariant`.
 
 ```ts
 // ✗ Bad: assumes the row exists
@@ -173,7 +173,7 @@ return doc.title;
 ```
 
 Use `assertNever` for exhaustive `switch` and union handling, which also satisfies rule 8.
-The existing `sanitize*` and `clamp*` helpers in `src/store/ui.ts` show the pattern for
+The existing `sanitize*` and `clamp*` helpers in `src/core/state/ui.ts` show the pattern for
 sanitising persisted state.
 
 ### 6. Smallest data scope
@@ -195,7 +195,7 @@ void saveDocument(doc).catch(reportError);
 ```
 
 A `catch` that ignores an error on purpose must say why (see the `localStorage` quota
-handlers in `src/store/ui.ts`).
+handlers in `src/core/state/ui.ts`).
 
 ### 8. Proper types, no escape hatches
 Model known shapes explicitly with domain types, interfaces, discriminated unions and typed

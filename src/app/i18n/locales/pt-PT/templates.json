@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Em branco",
+    "tag": "EB",
+    "description": "Começar do zero"
+  },
+  "fiction": {
+    "label": "Escrita de ficção",
+    "tag": "FI",
+    "description": "Romance · conto · argumento"
+  },
+  "humanities": {
+    "label": "Tese · investigação",
+    "tag": "TH",
+    "description": "Trabalho académico extenso"
+  },
+  "journal": {
+    "label": "Diário",
+    "tag": "DI",
+    "description": "Diário, sem pressão"
+  },
+  "serial": {
+    "label": "Série",
+    "tag": "SE",
+    "description": "Ensaios recorrentes · newsletter"
+  },
+  "six": {
+    "label": "Seis Portas · colaborativo",
+    "tag": "SD",
+    "description": "Mundo partilhado · vários autores"
+  },
+  "technical": {
+    "label": "Técnico · Relatório científico",
+    "tag": "TX",
+    "description": "Científico · métodos · equações"
+  },
+  "bioinformatics": {
+    "label": "Bioinformática",
+    "tag": "BX",
+    "description": "Pipelines · métodos · caderno de laboratório"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Bán",
+    "tag": "BA",
+    "description": "Tús a chur ó thosach"
+  },
+  "fiction": {
+    "label": "Scríbhneoireacht fhicseanúil",
+    "tag": "FI",
+    "description": "Úrscéal · gearrscéal · script"
+  },
+  "humanities": {
+    "label": "Tráchtas · taighde",
+    "tag": "TH",
+    "description": "Saothar fada acadúil"
+  },
+  "journal": {
+    "label": "Dialann",
+    "tag": "DI",
+    "description": "Laethúil, gan brú"
+  },
+  "serial": {
+    "label": "Sraith",
+    "tag": "SE",
+    "description": "Aistí leanúnacha · nuachtlitir"
+  },
+  "six": {
+    "label": "Sé Doirse · comhoibríoch",
+    "tag": "SD",
+    "description": "Domhan roinnte · scríbhneoirí iolracha"
+  },
+  "technical": {
+    "label": "Teicniúil · Tuarascáil eolaíoch",
+    "tag": "TX",
+    "description": "Eolaíoch · modhanna · cothromóidí"
+  },
+  "bioinformatics": {
+    "label": "Bithfhaisnéisíocht",
+    "tag": "BX",
+    "description": "Píblínte · modhanna · leabhar saotharlainne"
+  }
+}

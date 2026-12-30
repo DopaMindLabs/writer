@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+@import '@dopamindlabs/writer-ui/tailwind.css';
+@source '../../../node_modules/@dopamindlabs/writer-pdf/lib';
+@config '../../../tailwind.config.ts';
+
+@layer base {
+  /* One thin ink line for keyboard focus, in place of the browser's own ring.
+     Controls with their own focus style opt out; "Enhanced focus" thickens it. */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--ink);
+  }
+}
+
+[data-text-scale='sm'] {
+  --reading-scale: 0.9;
+}
+[data-text-scale='lg'] {
+  --reading-scale: 1.12;
+}
+[data-text-scale='xl'] {
+  --reading-scale: 1.24;
+}
+
+[data-line-spacing='relaxed'] {
+  --reading-leading-scale: 1.12;
+}
+[data-line-spacing='loose'] {
+  --reading-leading-scale: 1.25;
+}
+
+[data-link-underline='always'] a {
+  text-decoration-line: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) *,
+  html:not([data-motion='full']) *::before,
+  html:not([data-motion='full']) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Geist', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}

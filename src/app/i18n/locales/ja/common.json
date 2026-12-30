@@ -1,0 +1,27 @@
+{
+  "close": "閉じる",
+  "dismiss": "閉じる",
+  "skipToContent": "本文へ移動",
+  "settingsSections": "設定のセクション",
+  "clearSearch": "検索をクリア",
+  "image": {
+    "open": "{{name}} を表示",
+    "remove": "{{name}} を削除",
+    "close": "画像を閉じる",
+    "next": "次の画像",
+    "previous": "前の画像",
+    "description": "画像を原寸で表示します。"
+  },
+  "untitled": "無題",
+  "brainSpace": "Brain Space",
+  "github": "GitHub",
+  "home": "ホーム",
+  "about": "概要",
+  "settings": "設定",
+  "help": "ヘルプ",
+  "back": "戻る",
+  "comingSoon": {
+    "tooltip": "近日公開",
+    "defaultHint": "まだ利用できません — 近日公開。"
+  }
+}

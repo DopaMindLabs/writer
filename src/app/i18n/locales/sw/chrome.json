@@ -1,0 +1,325 @@
+{
+  "formatting": {
+    "label": "Muundo",
+    "heading": "Kichwa {{level}}",
+    "bullets": "Orodha ya vitone",
+    "numbers": "Orodha ya nambari",
+    "quote": "Nukuu ya kizuizi",
+    "bold": "Nzito",
+    "italic": "Italiki"
+  },
+  "navShell": {
+    "home": "Mwanzo",
+    "openSpace": "Fungua {{tag}} — {{name}}"
+  },
+  "spaceRail": {
+    "landmarkLabel": "Nafasi",
+    "createSpace": "Unda nafasi mpya"
+  },
+  "sidebar": {
+    "landmarkLabel": "Nafasi",
+    "navLabel": "Hati",
+    "shared": "Imeshirikiwa",
+    "private": "Binafsi · Lokali",
+    "subtitleWithAge": "{{base}} · {{age}}",
+    "ageNew": "mpya",
+    "ageDays": "{{count}}sk",
+    "ageMonths": "{{count}}mw",
+    "ageYears": "{{count}}mk",
+    "workshop": "Karakana",
+    "mediaLibrary": "Maktaba",
+    "mediaLibraryHint": "Maktaba ya PDF",
+    "empty": "(tupu)",
+    "addDocAria": "Ongeza hati kwa {{label}}",
+    "addDocInputAria": "Jina la hati mpya",
+    "docNamePlaceholder": "Jina la hati (Enter kuunda)",
+    "addSection": "Ongeza sehemu",
+    "addSectionAria": "Ongeza sehemu kwenye nafasi hii",
+    "sectionNamePlaceholder": "Jina la sehemu (Enter ili kuunda)",
+    "renameSpace": "Pa jina jipya nafasi",
+    "openSpaceSettings": "Mipangilio ya nafasi",
+    "openSpaceMenu": "Fungua menyu ya nafasi",
+    "docMenuAria": "Chaguo za {{name}}",
+    "renameDoc": "Pa jina jipya",
+    "renameDocHint": "Badilisha jina (bofya mara mbili)",
+    "renameDocAria": "Badilisha jina la hati {{name}}",
+    "moveDocToSection": "Hamisha hadi sehemu",
+    "moveDocSearch": "Tafuta sehemu…",
+    "moveDocSearchAria": "Tafuta sehemu",
+    "moveDocNoSections": "Hakuna sehemu zilizopatikana",
+    "renameSection": "Badilisha jina (bofya mara mbili)",
+    "renameSectionAria": "Badilisha jina la sehemu {{label}}",
+    "renameSectionReserved": "“Karakana” ni jina la sehemu lililohifadhiwa",
+    "sectionMenuAria": "Chaguo za sehemu {{label}}",
+    "sectionAddDoc": "Ongeza hati",
+    "sectionAddWorkspace": "Ongeza eneo la kazi",
+    "sectionAddNotebook": "Daftari jipya",
+    "notebookUntitled": "Daftari lisilo na jina",
+    "notebookMenuAria": "Chaguo za {{name}}",
+    "notebookRenameAria": "Badilisha jina la {{name}}",
+    "notebookPageCount": "Ukurasa {{count}}",
+    "notebookPageCount_other": "Kurasa {{count}}",
+    "notebookCreateError": "Daftari halikuweza kuundwa",
+    "notebookDelete": "Futa",
+    "deleteNotebookDialog": {
+      "title": "Futa daftari",
+      "description": "“{{name}}” na kurasa zake zote zitafutwa kabisa. Hatua hii haiwezi kutenduliwa.",
+      "cancel": "Ghairi",
+      "confirm": "Futa daftari"
+    },
+    "sectionRename": "Pa jina jipya",
+    "sectionDelete": "Futa",
+    "dragAnnouncePickedUp": "{{label}} imechukuliwa.",
+    "dragAnnounceReordered": "{{label}} imesogezwa.",
+    "dragAnnounceMovedToSection": "{{label}} imehamishwa hadi {{section}}.",
+    "dragAnnounceDropped": "{{label}} imewekwa.",
+    "dragAnnounceCancelled": "Kuhamisha {{label}} kumeghairiwa.",
+    "dragInstructions": "Ili kuchukua sehemu au hati, bonyeza Nafasi au Enter. Unapoburuta, tumia vitufe vya mishale kusogeza, bonyeza tena Nafasi au Enter ili kuiweka, au Escape ili kughairi.",
+    "deleteSectionDialog": {
+      "title": "Futa sehemu",
+      "descriptionEmpty": "“{{label}}” itafutwa kabisa. Hatua hii haiwezi kutenduliwa.",
+      "description": "“{{label}}” na hati {{count}} iliyo ndani zitafutwa kabisa, pamoja na maudhui na historia. Hatua hii haiwezi kutenduliwa.",
+      "description_other": "“{{label}}” na hati {{count}} zilizo ndani zitafutwa kabisa, pamoja na maudhui na historia. Hatua hii haiwezi kutenduliwa.",
+      "cancel": "Ghairi",
+      "confirm": "Futa sehemu"
+    },
+    "deleteDoc": "Futa",
+    "deleteDialog": {
+      "title": "Futa hati",
+      "description": "“{{name}}” na historia ya matoleo yake zitafutwa kabisa. Hatua hii haiwezi kutenduliwa.",
+      "cancel": "Ghairi",
+      "confirm": "Futa"
+    }
+  },
+  "topbar": {
+    "openNav": "Fungua urambazaji",
+    "citations": "Nukuu",
+    "cite": "Nukuu",
+    "renameDoc": "Pa jina jipya hati (bofya mara mbili)",
+    "theme": "Mandhari",
+    "exitFocus": "Toka kwenye hali ya umakini",
+    "enterFocus": "Ingia kwenye hali ya umakini",
+    "normal": "Kawaida",
+    "focus": "Umakini",
+    "focusTitleNormal": "Kawaida ({{shortcut}})",
+    "focusTitleFocus": "Umakini ({{shortcut}})",
+    "findInDoc": "Tafuta katika hati",
+    "inspector": "Mkaguzi wa hati",
+    "themes": {
+      "light": "Mwanga",
+      "dark": "Giza",
+      "hcLight": "Utofautishi mkubwa (mwanga)",
+      "hcDark": "Utofautishi mkubwa (giza)"
+    }
+  },
+  "modeToggle": {
+    "write": "Andika",
+    "read": "Soma",
+    "split": "Gawanya",
+    "space": "Nafasi"
+  },
+  "mobileNav": {
+    "title": "Urambazaji",
+    "close": "Funga urambazaji"
+  },
+  "mobileTabs": {
+    "write": "Andika",
+    "read": "Soma",
+    "split": "Gawanya",
+    "brain": "Brain",
+    "cite": "Nukuu",
+    "more": "Zaidi"
+  },
+  "mobileMore": {
+    "title": "Zaidi",
+    "close": "Funga zaidi",
+    "groupDoc": "Hati hii",
+    "groupSpace": "Nafasi hii",
+    "groupApp": "App",
+    "settings": "Mipangilio Ya Ulimwengu",
+    "spaceSettings": "Mipangilio ya nafasi",
+    "about": "Kuhusu",
+    "help": "Msaada na njia za mkato",
+    "whatsNew": "Habari mpya",
+    "accessibility": "Upatikanaji",
+    "profile": "Wasifu",
+    "contact": "Wasiliana"
+  },
+  "quickSettings": {
+    "trigger": "LIpsum Writer",
+    "title": "Mipangilio ya haraka",
+    "appearanceLabel": "Mwonekano",
+    "writingLabel": "Uandishi",
+    "settingsLabel": "Mipangilio",
+    "themeLabel": "Mandhari",
+    "focusLabel": "Hali ya umakini",
+    "floatingToolbarLabel": "Upau wa vifaa unaoelea",
+    "readingWidthLabel": "Upana wa kusoma",
+    "readingWidthHint": "Kipimo kwa hati",
+    "readingWidth": {
+      "s": "S",
+      "m": "M",
+      "l": "L"
+    },
+    "moreLabel": "Zaidi",
+    "helpToursLabel": "Ziara ya msaada",
+    "helpItem": "Msaada na njia za mkato",
+    "themes": {
+      "light": "Mwanga",
+      "dark": "Giza",
+      "hcLight": "HC mwanga",
+      "hcDark": "HC giza"
+    },
+    "whatsNew": "Habari mpya",
+    "feedback": "Tuma maoni…",
+    "profile": "Wasifu",
+    "accessibility": "Upatikanaji",
+    "about": "Kuhusu",
+    "helpLink": "Kituo cha msaada",
+    "fullSettings": "Mipangilio Ya Ulimwengu",
+    "off": "Imezimwa",
+    "on": "Imewashwa",
+    "tourCheckmark": "Imekamilika"
+  },
+  "spaceMenu": {
+    "thisSpace": "Nafasi Hii",
+    "rename": "Pa jina jipya",
+    "settings": "Mipangilio",
+    "backups": "Nakala rudufu na historia",
+    "members": "Wanachama na kushiriki",
+    "export": "Hamisha…",
+    "exporting": "Inahamisha…",
+    "duplicate": "Nakili · Hifadhi",
+    "delete": "Futa nafasi…"
+  },
+  "inspector": {
+    "expand": "Panua mkaguzi",
+    "collapse": "Kunja mkaguzi",
+    "tabs": {
+      "outline": "Muhtasari",
+      "info": "Info",
+      "history": "Historia",
+      "actions": "Vitendo"
+    },
+    "outline": {
+      "title": "Muhtasari",
+      "sectionSummary": "{{count}} sehemu",
+      "empty": "Bado hakuna vichwa vya habari. Ongeza vichwa vya habari kwenye hati ili kuunda muhtasari wake."
+    },
+    "info": {
+      "title": "Info",
+      "words": "Maneno",
+      "characters": "Herufi",
+      "updated": "Imesasishwa",
+      "section": "Sehemu",
+      "status": "Hali",
+      "wordLimit": "Kikomo cha maneno",
+      "charLimit": "Kikomo cha herufi",
+      "dueDate": "Tarehe ya mwisho",
+      "noLimit": "Hakuna kikomo",
+      "noDueDate": "Hakuna tarehe"
+    },
+    "status": {
+      "draft": "Rasimu",
+      "in-progress": "Inaendelea",
+      "in-review": "Kwenye ukaguzi",
+      "complete": "Kamili",
+      "published": "Imechapishwa"
+    },
+    "lock": {
+      "title": "Imefungwa kwa uhariri",
+      "body": "Hali ya hati hii inaifunga ili kuihifadhi. Fungua kufanya mabadiliko.",
+      "unlock": "Fungua kuhariri"
+    },
+    "history": {
+      "title": "Matoleo",
+      "now": "Sasa",
+      "full": "Historia kamili ya matoleo",
+      "empty": "Bado hakuna matoleo. Matoleo huhifadhiwa kiotomatiki unapoandika.",
+      "summary": "{{count}} toleo",
+      "summary_other": "{{count}} matoleo",
+      "saveVersion": "Hifadhi toleo",
+      "pin": "Bandika toleo",
+      "unpin": "Ondoa kubandikwa",
+      "restore": "Rejesha",
+      "kind": {
+        "auto": "Auto",
+        "manual": "Kwa mkono",
+        "baseline": "Msingi"
+      },
+      "ageNow": "Sasa hivi",
+      "ageMinutes": "{{count}}d zilizopita",
+      "ageHours": "{{count}}s zilizopita",
+      "ageDays": "{{count}}sk zilizopita"
+    },
+    "actions": {
+      "label": "Vitendo Vya Hati",
+      "rename": "Pa jina jipya",
+      "move": "Hamishia kwenye sehemu…",
+      "export": "Hamisha hati hii…",
+      "print": "Chapa…",
+      "wordCount": "Takwimu za kuhesabu maneno",
+      "trash": "Hamishia kwenye takataka"
+    },
+    "typography": {
+      "title": "Taipografia ya kihariri",
+      "fontLabel": "Fonti",
+      "sizeLabel": "Ukubwa wa maandishi",
+      "useDefault": "Tumia chaguomsingi",
+      "fontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Ndogo",
+        "base": "Chaguo-msingi",
+        "lg": "Kubwa",
+        "xl": "Kubwa sana"
+      }
+    }
+  },
+  "versionModal": {
+    "title": "Historia ya matoleo",
+    "description": "Linganisha na rejesha matoleo ya awali ya hati hii.",
+    "close": "Funga",
+    "listLabel": "Matoleo",
+    "empty": "Bado hakuna matoleo. Endelea kuandika, yataonekana hapa.",
+    "current": "Sasa",
+    "compareWith": "Linalinganisha na cha sasa",
+    "selectBase": "Chagua toleo la kulinganisha",
+    "diffModeLabel": "Mwonekano wa tofauti",
+    "inline": "Ndani ya mstari",
+    "sideBySide": "Kando kando",
+    "oldLabel": "Toleo lililochaguliwa",
+    "newLabel": "Sasa",
+    "identical": "Hakuna mabadiliko kati ya matoleo haya.",
+    "restore": "Rejesha toleo hili",
+    "restoreTitle": "Rejesha toleo hili?",
+    "restoreConfirm": "Maandishi yako ya sasa yatahifadhiwa kwanza kama toleo, hivyo unaweza kutendua.",
+    "cancel": "Ghairi",
+    "pin": "Bandika",
+    "unpin": "Ondoa kubandikwa"
+  },
+  "saveVersion": {
+    "title": "Hifadhi toleo",
+    "description": "Hifadhi picha ya jina unayoweza kurudi kwake.",
+    "label": "Jina la toleo",
+    "placeholder": "Pa jina toleo hili (hiari)",
+    "save": "Hifadhi toleo",
+    "cancel": "Ghairi"
+  },
+  "pwaUpdate": {
+    "title": "Toleo jipya linapatikana",
+    "body": "Pakia upya ili upate toleo jipya zaidi. Maandishi yako yanabaki kwenye kifaa hiki na hayaathiriwi.",
+    "action": "Pakia upya"
+  },
+  "peerLink": {
+    "droppedTitle": "Kifaa kilichooanishwa hakijaunganishwa tena",
+    "droppedBody": "Maandishi yako yako salama kwenye kifaa hiki. Vifaa huunganishwa moja kwa moja, kwa hiyo kukirudisha kunahitaji msimbo tena kwenye skrini zote mbili — funguo hazibadilishwi mara ya pili.",
+    "droppedAction": "Fungua ulandanishi wa vifaa"
+  },
+  "pageNav": {
+    "landmarkLabel": "Urambazaji mkuu"
+  }
+}

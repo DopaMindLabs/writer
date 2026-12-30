@@ -1,0 +1,325 @@
+{
+  "formatting": {
+    "label": "Форматиране",
+    "heading": "Заглавие {{level}}",
+    "bullets": "Списък с водещи символи",
+    "numbers": "Номериран списък",
+    "quote": "Блок с цитат",
+    "bold": "Удебелен",
+    "italic": "Курсив"
+  },
+  "navShell": {
+    "home": "Начало",
+    "openSpace": "Отвори {{tag}} — {{name}}"
+  },
+  "spaceRail": {
+    "landmarkLabel": "Пространства",
+    "createSpace": "Създай ново пространство"
+  },
+  "sidebar": {
+    "landmarkLabel": "Пространство",
+    "navLabel": "Документи",
+    "shared": "Споделено",
+    "private": "Лично · Локално",
+    "subtitleWithAge": "{{base}} · {{age}}",
+    "ageNew": "ново",
+    "ageDays": "{{count}}д",
+    "ageMonths": "{{count}}м",
+    "ageYears": "{{count}}г",
+    "workshop": "Работилница",
+    "mediaLibrary": "Библиотека",
+    "mediaLibraryHint": "PDF библиотека",
+    "empty": "(празно)",
+    "addDocAria": "Добави документ към {{label}}",
+    "addDocInputAria": "Име на новия документ",
+    "docNamePlaceholder": "Име на документ (Enter за създаване)",
+    "addSection": "Добави секция",
+    "addSectionAria": "Добави секция в това пространство",
+    "sectionNamePlaceholder": "Име на секцията (Enter за създаване)",
+    "renameSpace": "Преименувай пространството",
+    "openSpaceSettings": "Настройки на пространството",
+    "openSpaceMenu": "Отвори меню на пространството",
+    "docMenuAria": "Опции за {{name}}",
+    "renameDoc": "Преименувай",
+    "renameDocHint": "Преименувай (двоен клик)",
+    "renameDocAria": "Преименувай документа {{name}}",
+    "moveDocToSection": "Премести в секция",
+    "moveDocSearch": "Търси секции…",
+    "moveDocSearchAria": "Търси секции",
+    "moveDocNoSections": "Няма намерени секции",
+    "renameSection": "Преименувай (двоен клик)",
+    "renameSectionAria": "Преименувай секцията {{label}}",
+    "renameSectionReserved": "„Работилница“ е запазено име на секция",
+    "sectionMenuAria": "Опции за секцията {{label}}",
+    "sectionAddDoc": "Добави документ",
+    "sectionAddWorkspace": "Добави работна област",
+    "sectionAddNotebook": "Нов бележник",
+    "notebookUntitled": "Бележник без име",
+    "notebookMenuAria": "Опции за {{name}}",
+    "notebookRenameAria": "Преименувай {{name}}",
+    "notebookPageCount": "{{count}} страница",
+    "notebookPageCount_other": "{{count}} страници",
+    "notebookCreateError": "Бележникът не можа да се създаде",
+    "notebookDelete": "Изтрий",
+    "deleteNotebookDialog": {
+      "title": "Изтрий бележника",
+      "description": "„{{name}}“ и всичките му страници ще бъдат изтрити завинаги. Това не може да се отмени.",
+      "cancel": "Отказ",
+      "confirm": "Изтрий бележника"
+    },
+    "sectionRename": "Преименувай",
+    "sectionDelete": "Изтрий",
+    "dragAnnouncePickedUp": "Взето: {{label}}.",
+    "dragAnnounceReordered": "Преместено: {{label}}.",
+    "dragAnnounceMovedToSection": "{{label}} е преместено в {{section}}.",
+    "dragAnnounceDropped": "Пуснато: {{label}}.",
+    "dragAnnounceCancelled": "Преместването е отменено: {{label}}.",
+    "dragInstructions": "За да вземеш секция или документ, натисни интервал или Enter. Докато влачиш, използвай стрелките, натисни пак интервал или Enter, за да пуснеш, или Escape, за да отмениш.",
+    "deleteSectionDialog": {
+      "title": "Изтрий секцията",
+      "descriptionEmpty": "„{{label}}“ ще бъде изтрита завинаги. Това не може да се отмени.",
+      "description": "„{{label}}“ и {{count}} документ в нея ще бъдат изтрити завинаги заедно със съдържанието и историята. Това не може да се отмени.",
+      "description_other": "„{{label}}“ и {{count}} документа в нея ще бъдат изтрити завинаги заедно със съдържанието и историята. Това не може да се отмени.",
+      "cancel": "Отказ",
+      "confirm": "Изтрий секцията"
+    },
+    "deleteDoc": "Изтрий",
+    "deleteDialog": {
+      "title": "Изтрий документа",
+      "description": "„{{name}}“ и историята на версиите ще бъдат изтрити завинаги. Това не може да се отмени.",
+      "cancel": "Отказ",
+      "confirm": "Изтрий"
+    }
+  },
+  "topbar": {
+    "openNav": "Отвори навигация",
+    "citations": "Цитати",
+    "cite": "Цитирай",
+    "renameDoc": "Преименувай документ (двоен клик)",
+    "theme": "Тема",
+    "exitFocus": "Излез от режим на фокус",
+    "enterFocus": "Влез в режим на фокус",
+    "normal": "Нормален",
+    "focus": "Фокус",
+    "focusTitleNormal": "Нормален ({{shortcut}})",
+    "focusTitleFocus": "Фокус ({{shortcut}})",
+    "findInDoc": "Намери в документа",
+    "inspector": "Инспектор на документ",
+    "themes": {
+      "light": "Светла",
+      "dark": "Тъмна",
+      "hcLight": "Висок контраст (светла)",
+      "hcDark": "Висок контраст (тъмна)"
+    }
+  },
+  "modeToggle": {
+    "write": "Пиши",
+    "read": "Чети",
+    "split": "Раздели",
+    "space": "Пространство"
+  },
+  "mobileNav": {
+    "title": "Навигация",
+    "close": "Затвори навигация"
+  },
+  "mobileTabs": {
+    "write": "Пиши",
+    "read": "Чети",
+    "split": "Раздели",
+    "brain": "Brain",
+    "cite": "Цитирай",
+    "more": "Още"
+  },
+  "mobileMore": {
+    "title": "Още",
+    "close": "Затвори още",
+    "groupDoc": "Този документ",
+    "groupSpace": "Това пространство",
+    "groupApp": "Приложение",
+    "settings": "Универсални Настройки",
+    "spaceSettings": "Настройки на пространството",
+    "about": "Относно",
+    "help": "Помощ и преки пътища",
+    "whatsNew": "Какво е новото",
+    "accessibility": "Достъпност",
+    "profile": "Профил",
+    "contact": "Контакт"
+  },
+  "quickSettings": {
+    "trigger": "LIpsum Writer",
+    "title": "Бързи настройки",
+    "appearanceLabel": "Външен вид",
+    "writingLabel": "Писане",
+    "settingsLabel": "Настройки",
+    "themeLabel": "Тема",
+    "focusLabel": "Режим на фокус",
+    "floatingToolbarLabel": "Плаваща лента с инструменти",
+    "readingWidthLabel": "Ширина на четене",
+    "readingWidthHint": "Мярка за документ",
+    "readingWidth": {
+      "s": "S",
+      "m": "M",
+      "l": "L"
+    },
+    "moreLabel": "Още",
+    "helpToursLabel": "Помощна обиколка",
+    "helpItem": "Помощ и преки пътища",
+    "themes": {
+      "light": "Светла",
+      "dark": "Тъмна",
+      "hcLight": "ВК светла",
+      "hcDark": "ВК тъмна"
+    },
+    "whatsNew": "Какво е новото",
+    "feedback": "Изпрати обратна връзка…",
+    "profile": "Профил",
+    "accessibility": "Достъпност",
+    "about": "Относно",
+    "helpLink": "Център за помощ",
+    "fullSettings": "Универсални Настройки",
+    "off": "Изкл",
+    "on": "Вкл",
+    "tourCheckmark": "Завършено"
+  },
+  "spaceMenu": {
+    "thisSpace": "Това Пространство",
+    "rename": "Преименувай",
+    "settings": "Настройки",
+    "backups": "Резервни копия и история",
+    "members": "Членове и споделяне",
+    "export": "Експортирай…",
+    "exporting": "Експортиране…",
+    "duplicate": "Дублирай · Архивирай",
+    "delete": "Изтрий пространство…"
+  },
+  "inspector": {
+    "expand": "Разшири инспектора",
+    "collapse": "Свий инспектора",
+    "tabs": {
+      "outline": "Структура",
+      "info": "Инфо",
+      "history": "История",
+      "actions": "Действия"
+    },
+    "outline": {
+      "title": "Структура",
+      "sectionSummary": "{{count}} секции",
+      "empty": "Все още няма заглавия. Добавете заглавия към документа, за да изградите неговото съдържание."
+    },
+    "info": {
+      "title": "Инфо",
+      "words": "Думи",
+      "characters": "Знаци",
+      "updated": "Обновено",
+      "section": "Секция",
+      "status": "Статус",
+      "wordLimit": "Лимит на думи",
+      "charLimit": "Лимит на знаци",
+      "dueDate": "Краен срок",
+      "noLimit": "Без лимит",
+      "noDueDate": "Без срок"
+    },
+    "status": {
+      "draft": "Чернова",
+      "in-progress": "В ход",
+      "in-review": "На преглед",
+      "complete": "Завършено",
+      "published": "Публикувано"
+    },
+    "lock": {
+      "title": "Заключен за редактиране",
+      "body": "Статусът на документа го заключва, за да го запази. Отключи, за да правиш промени.",
+      "unlock": "Отключи за редактиране"
+    },
+    "history": {
+      "title": "Версии",
+      "now": "Сега",
+      "full": "Пълна история на версии",
+      "empty": "Все още няма версии. Версиите се запазват автоматично, докато пишеш.",
+      "summary": "{{count}} версия",
+      "summary_other": "{{count}} версии",
+      "saveVersion": "Запази версия",
+      "pin": "Закачи версия",
+      "unpin": "Откачи версия",
+      "restore": "Възстанови",
+      "kind": {
+        "auto": "Авто",
+        "manual": "Ръчно",
+        "baseline": "Изходна"
+      },
+      "ageNow": "Току-що",
+      "ageMinutes": "преди {{count}}м",
+      "ageHours": "преди {{count}}ч",
+      "ageDays": "преди {{count}}д"
+    },
+    "actions": {
+      "label": "Действия Документ",
+      "rename": "Преименувай",
+      "move": "Премести в секция…",
+      "export": "Експортирай този документ…",
+      "print": "Печат…",
+      "wordCount": "Статистика на броя думи",
+      "trash": "Премести в кошчето"
+    },
+    "typography": {
+      "title": "Типография на редактора",
+      "fontLabel": "Шрифт",
+      "sizeLabel": "Размер на текста",
+      "useDefault": "Използвай стандартното",
+      "fontOptions": {
+        "serif": "Серифен",
+        "sans": "Безсерифен",
+        "mono": "Моно"
+      },
+      "sizeOptions": {
+        "sm": "Малък",
+        "base": "По подразбиране",
+        "lg": "Голям",
+        "xl": "Много голям"
+      }
+    }
+  },
+  "versionModal": {
+    "title": "История на версии",
+    "description": "Сравни и възстанови по-ранни версии на този документ.",
+    "close": "Затвори",
+    "listLabel": "Версии",
+    "empty": "Все още няма версии. Продължи да пишеш и ще се появят тук.",
+    "current": "Текуща",
+    "compareWith": "Сравнение с текущата",
+    "selectBase": "Избери версия за сравнение",
+    "diffModeLabel": "Изглед на разлики",
+    "inline": "В реда",
+    "sideBySide": "Един до друг",
+    "oldLabel": "Избрана версия",
+    "newLabel": "Текуща",
+    "identical": "Няма промени между тези версии.",
+    "restore": "Възстанови тази версия",
+    "restoreTitle": "Възстановяване на тази версия?",
+    "restoreConfirm": "Текущият ти текст първо се запазва като версия, така че можеш да отмениш.",
+    "cancel": "Отказ",
+    "pin": "Закачи",
+    "unpin": "Откачи"
+  },
+  "saveVersion": {
+    "title": "Запази версия",
+    "description": "Запази именована снимка, към която можеш да се върнеш.",
+    "label": "Име на версия",
+    "placeholder": "Кръсти тази версия (по избор)",
+    "save": "Запази версия",
+    "cancel": "Отказ"
+  },
+  "pwaUpdate": {
+    "title": "Налична е нова версия",
+    "body": "Презареди, за да преминеш към най-новата версия. Текстовете ти остават на това устройство и не се променят.",
+    "action": "Презареди"
+  },
+  "peerLink": {
+    "droppedTitle": "Сдвоено устройство вече не е свързано",
+    "droppedBody": "Текстовете ти са в безопасност на това устройство. Устройствата се свързват директно, затова за връщането му пак е нужен код на двата екрана — ключове не се разменят втори път.",
+    "droppedAction": "Отвори синхронизирането на устройства"
+  },
+  "pageNav": {
+    "landmarkLabel": "Основна навигация"
+  }
+}

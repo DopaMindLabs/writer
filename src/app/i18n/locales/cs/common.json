@@ -1,0 +1,27 @@
+{
+  "close": "Zavřít",
+  "dismiss": "Skrýt",
+  "skipToContent": "Přejít na obsah",
+  "settingsSections": "Části nastavení",
+  "clearSearch": "Vymazat hledání",
+  "image": {
+    "open": "Zobrazit {{name}}",
+    "remove": "Odebrat {{name}}",
+    "close": "Zavřít obrázek",
+    "next": "Další obrázek",
+    "previous": "Předchozí obrázek",
+    "description": "Náhled obrázku v plné velikosti."
+  },
+  "untitled": "Bez názvu",
+  "brainSpace": "Brain Space",
+  "github": "GitHub",
+  "home": "Domů",
+  "about": "O aplikaci",
+  "settings": "Nastavení",
+  "help": "Nápověda",
+  "back": "Zpět",
+  "comingSoon": {
+    "tooltip": "Již brzy",
+    "defaultHint": "Zatím nedostupné — již brzy."
+  }
+}

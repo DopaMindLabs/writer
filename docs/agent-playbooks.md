@@ -70,7 +70,7 @@ clarification.
 2. **Identify the layer** the change belongs to (see `docs/architecture.md §2`). Verify
    dependency direction: changes must not introduce upward dependencies.
 3. **Check canonical boundaries:** does the change cross a public boundary
-   (`cloudClient.ts`, `docRepository.ts`, `collab/types.ts`, `EditorFacade.tsx`)?
+   (`cloudClient.ts`, `docRepository.ts`, `collab/types.ts`, `Editor.tsx`)?
    If so, the plan must update the boundary's interface and all consumers.
 4. **Find existing tests** for all touched files. The plan must state which tests will
    need to change or be added.
@@ -129,7 +129,7 @@ clarification.
 5. **Check test coverage:** every changed behaviour must have a unit test; every
    user-facing flow must have an e2e spec or a justified exception.
 6. **Check for regressions:** does the change alter `docs.body` semantics, CRDT seeding,
-   or the reconciliation path without updating `reconcile.ts`, `snapshot.ts`, or
+   or the reconciliation path without updating `reconcile.ts`, `serializeDocSnapshot.ts`, or
    `seed.ts`?
 7. **Output:** one finding per line, in the format defined by
    [`audit-writer-change`](../.agents/skills/audit-writer-change/SKILL.md)
@@ -214,11 +214,11 @@ Use this to decide which files are in scope before running any workflow.
 
 | Domain | Primary files | Tests | E2E specs |
 |---|---|---|---|
-| **Editor / collab** | `src/editor/EditorFacade.tsx`, `src/editor/LexicalEditor.tsx`, `src/hooks/useCollab.ts`, `src/lib/collab/yjs/YjsProvider.ts`, `src/lib/collab/yjs/providerFactory.ts` | `src/editor/*.test.tsx`, `src/hooks/useCollab.test.ts`, `src/lib/collab/**/*.test.ts` | `e2e/editor.spec.ts`, `e2e/multi-tab-sync.spec.ts` |
-| **Document lifecycle** | `src/lib/docs/docRepository.ts`, `src/lib/docs/index.ts`, `src/hooks/useDocuments.ts`, `src/lib/docs/emptyBody.ts` | `src/lib/docs/*.test.ts`, `src/hooks/useDocuments.test.ts` | `e2e/persistence.spec.ts`, `e2e/sidebar-docs.spec.ts` |
-| **CRDT seeding / snapshot** | `src/lib/collab/yjs/seed.ts`, `src/lib/collab/yjs/snapshot.ts`, `src/lib/collab/yjs/DexieCollabStore.ts`, `src/lib/collab/collabStore.ts` | `src/lib/collab/yjs/seed.test.ts`, `src/lib/collab/yjs/snapshot.test.ts`, `src/lib/collab/yjs/DexieCollabStore.test.ts` | `e2e/cloud-crdt-recovery.spec.ts` |
-| **Cloud / encryption** | `src/lib/cloud/cloudClient.ts`, `src/lib/cloud/reconcile.ts`, `src/lib/cloud/escrowReconcile.ts`, `src/lib/cloud/crypto/middleware.ts`, `src/lib/cloud/crypto/keyStore.ts` | `src/lib/cloud/**/*.test.ts` | `e2e/cloud-sync.spec.ts`, `e2e/cloud-crdt-recovery.spec.ts` |
-| **DB / schema** | `src/db/schema.ts`, `src/db/stores.ts`, `src/db/LoremDB.ts`, `src/db/buildDb.ts`, `src/lib/cloud/crypto/tableRules.ts` | `src/db/**/*.test.ts`, `src/lib/cloud/crypto/tableRules.test.ts` | — |
-| **UI / a11y** | `src/components/ui/`, `src/theme/a11y-prefs.ts`, `src/theme/A11yPreferenceProvider.tsx`, `src/store/a11y.ts` | `src/theme/**/*.test.ts`, `src/store/a11y.test.ts` | `e2e/accessibility-*.spec.ts`, `e2e/a11y-axe.spec.ts` |
-| **Tests / docs** | `e2e/`, `docs/`, `src/help/content/en/`, `src/lib/help/registry.ts` | `src/lib/help/registry.test.ts` | — |
-| **Folder sync** | `src/lib/sync/`, `src/hooks/useSync.ts`, `src/hooks/useFolderSyncActions.ts` | `src/hooks/useSync.test.tsx` | `e2e/sync-settings.spec.ts` |
+| **Editor / collab** | `src/editor/Editor.tsx`, `src/editor/LexicalEditor.tsx`, `src/core/collaboration/hooks/useCollab.ts`, `src/core/collaboration/yjs/createYjsProvider.ts`, `src/core/collaboration/yjs/makeProviderFactory.ts` | `src/editor/*.test.tsx`, `src/core/collaboration/hooks/useCollab.test.ts`, `src/core/collaboration/**/*.test.ts` | `e2e/editor.spec.ts`, `e2e/multi-tab-sync.spec.ts` |
+| **Document lifecycle** | `src/features/documents/repositories/docRepository.ts`, `src/features/documents/services/index.ts`, `src/features/documents/hooks/useDocuments.ts`, `src/features/documents/services/emptyLexicalJson.ts` | `src/features/documents/*.test.ts`, `src/features/documents/hooks/useDocuments.test.ts` | `e2e/persistence.spec.ts`, `e2e/sidebar-docs.spec.ts` |
+| **CRDT seeding / snapshot** | `src/core/collaboration/yjs/seedFromLexicalJson.ts`, `src/core/collaboration/yjs/serializeDocSnapshot.ts`, `src/core/collaboration/yjs/createDexieCollabStore.ts`, `src/core/collaboration/collabStore.ts` | `src/core/collaboration/yjs/seedFromLexicalJson.test.ts`, `src/core/collaboration/yjs/serializeDocSnapshot.test.ts`, `src/core/collaboration/yjs/createDexieCollabStore.test.ts` | `e2e/cloud-crdt-recovery.spec.ts` |
+| **Cloud / encryption** | `src/core/cloud/cloudClient.ts`, `src/core/cloud/reconcile.ts`, `src/core/cloud/escrowReconcile.ts`, `src/core/cloud/crypto/createEncryptionMiddleware.ts`, `src/core/cloud/crypto/keyStore.ts` | `src/core/cloud/**/*.test.ts` | `e2e/cloud-sync.spec.ts`, `e2e/cloud-crdt-recovery.spec.ts` |
+| **DB / schema** | `src/core/database/schema.ts`, `src/core/database/stores.ts`, `src/core/database/LoremDB.ts`, `src/core/database/buildDb.ts`, `src/core/cloud/crypto/tableRules.ts` | `src/core/database/**/*.test.ts`, `src/core/cloud/crypto/tableRules.test.ts` | — |
+| **UI / a11y** | [Writer UI](https://github.com/DopaMindLabs/writer-ui/tree/develop/src), `src/app/theme/a11y-prefs.ts`, `src/app/providers/A11yPreferenceProvider.tsx`, `src/core/state/useA11y.ts` | `src/shared/testing/writerUi.test.ts`, `src/app/theme/**/*.test.ts`, `src/core/state/useA11y.test.ts` | `e2e/accessibility-*.spec.ts`, `e2e/a11y-axe.spec.ts` |
+| **Tests / docs** | `e2e/`, `docs/`, `src/features/help/content/en/`, `src/features/help/registry.ts` | `src/features/help/registry.test.ts` | — |
+| **Folder sync** | `src/core/sync/folder-sync/`, `src/core/sync/hooks/`, `src/core/sync/folder-sync/useFolderSyncActions.ts` | `src/core/sync/hooks/*.test.ts` | `e2e/sync-settings.spec.ts` |

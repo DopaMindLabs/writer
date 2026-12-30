@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Tühi",
+    "tag": "TU",
+    "description": "Alusta nullist"
+  },
+  "fiction": {
+    "label": "Ilukirjandus",
+    "tag": "FI",
+    "description": "Romaan · novell · stsenaarium"
+  },
+  "humanities": {
+    "label": "Lõputöö · uurimistöö",
+    "tag": "TH",
+    "description": "Pikk akadeemiline töö"
+  },
+  "journal": {
+    "label": "Päevik",
+    "tag": "PA",
+    "description": "Igapäevane, ilma surveta"
+  },
+  "serial": {
+    "label": "Sari",
+    "tag": "SE",
+    "description": "Korduvad esseed · uudiskiri"
+  },
+  "six": {
+    "label": "Kuus Ust · koostöö",
+    "tag": "SD",
+    "description": "Jagatud maailm · mitu autorit"
+  },
+  "technical": {
+    "label": "Tehniline · Teaduslik aruanne",
+    "tag": "TX",
+    "description": "Teaduslik · meetodid · võrrandid"
+  },
+  "bioinformatics": {
+    "label": "Bioinformaatika",
+    "tag": "BX",
+    "description": "Torustikud · meetodid · laborivihik"
+  }
+}

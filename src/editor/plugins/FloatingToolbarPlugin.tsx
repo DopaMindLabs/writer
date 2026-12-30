@@ -15,7 +15,7 @@ import {
   toggleList,
   toggleQuote,
   type ActiveFormats,
-} from '@/editor/formatting';
+} from '@/editor/commands/formatting';
 import { FloatingToolbar } from './FloatingToolbar';
 
 const TOOLBAR_HEIGHT = 36;
@@ -167,9 +167,14 @@ const FloatingToolbarPluginImpl = () => {
     };
   }, [editor, positionFromRect, positionFromPoint]);
 
+  const isOpen = anchor !== null;
   useEffect(() => {
-    if (!anchor) return undefined;
+    if (!isOpen) return undefined;
 
+    // Keyboard shortcuts can change the formatting without moving the selection.
+    const unsubscribe = editor.registerUpdateListener(() => {
+      setFormats(readActiveFormats(editor));
+    });
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node | null;
       if (toolbarRef.current && target && toolbarRef.current.contains(target)) {
@@ -187,11 +192,12 @@ const FloatingToolbarPluginImpl = () => {
     document.addEventListener('keydown', onKeyDown, true);
     window.addEventListener('scroll', onScroll, true);
     return () => {
+      unsubscribe();
       document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('scroll', onScroll, true);
     };
-  }, [anchor]);
+  }, [editor, isOpen]);
 
   if (!anchor) return null;
 
@@ -201,26 +207,11 @@ const FloatingToolbarPluginImpl = () => {
       block={formats.block}
       bold={formats.bold}
       italic={formats.italic}
-      onHeading={(level) => {
-        applyHeading(editor, level);
-        setFormats(readActiveFormats(editor));
-      }}
-      onList={(kind) => {
-        toggleList(editor, kind);
-        setFormats(readActiveFormats(editor));
-      }}
-      onQuote={() => {
-        toggleQuote(editor);
-        setFormats(readActiveFormats(editor));
-      }}
-      onBold={() => {
-        toggleInlineFormat(editor, 'bold');
-        setFormats(readActiveFormats(editor));
-      }}
-      onItalic={() => {
-        toggleInlineFormat(editor, 'italic');
-        setFormats(readActiveFormats(editor));
-      }}
+      onHeading={(level) => { applyHeading(editor, level); }}
+      onList={(kind) => { toggleList(editor, kind); }}
+      onQuote={() => { toggleQuote(editor); }}
+      onBold={() => { toggleInlineFormat(editor, 'bold'); }}
+      onItalic={() => { toggleInlineFormat(editor, 'italic'); }}
       style={{
         position: 'fixed',
         top: anchor.top,

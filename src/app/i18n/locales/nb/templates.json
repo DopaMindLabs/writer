@@ -1,0 +1,42 @@
+{
+  "blank": {
+    "label": "Tom",
+    "tag": "TO",
+    "description": "Start fra null"
+  },
+  "fiction": {
+    "label": "Skjønnlitterær skriving",
+    "tag": "FI",
+    "description": "Roman · novelle · manus"
+  },
+  "humanities": {
+    "label": "Avhandling · forskning",
+    "tag": "TH",
+    "description": "Lang akademisk tekst"
+  },
+  "journal": {
+    "label": "Dagbok",
+    "tag": "DA",
+    "description": "Daglig, uten press"
+  },
+  "serial": {
+    "label": "Serie",
+    "tag": "SE",
+    "description": "Gjentakende essays · nyhetsbrev"
+  },
+  "six": {
+    "label": "Seks Dører · samarbeid",
+    "tag": "SD",
+    "description": "Delt verden · flere forfattere"
+  },
+  "technical": {
+    "label": "Teknisk · Vitenskapelig rapport",
+    "tag": "TX",
+    "description": "Vitenskapelig · metoder · likninger"
+  },
+  "bioinformatics": {
+    "label": "Bioinformatikk",
+    "tag": "BX",
+    "description": "Pipelines · metoder · labbok"
+  }
+}

@@ -1,0 +1,169 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ComingSoonRow > snapshot > should match the snapshot across all variants > with hint 1`] = `
+<div>
+  <div
+    class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8 cursor-not-allowed opacity-60"
+    data-testid="coming-soon-row"
+  >
+    <div>
+      <div
+        class="text-field font-medium text-ink"
+        data-testid="coming-soon-row-label"
+      >
+        Sync
+      </div>
+      <div
+        class="mt-1 max-w-[520px] text-note text-ink-3"
+        data-testid="coming-soon-row-hint"
+      >
+        cloud sync
+      </div>
+    </div>
+    <div>
+      <div
+        class="flex items-center gap-3"
+      >
+        <span
+          class="inline-flex items-center gap-2 opacity-50"
+        >
+          <span
+            class="relative inline-flex size-3.5 shrink-0 items-center justify-center"
+          >
+            <input
+              aria-disabled="true"
+              aria-label="Sync"
+              class="peer writer-checkbox writer-focus-ring"
+              data-testid="coming-soon-row-checkbox"
+              disabled=""
+              type="checkbox"
+            />
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-check size-2.5 writer-checkmark"
+              data-testid="coming-soon-row-checkbox-box"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            />
+          </span>
+        </span>
+        <button
+          aria-label="What is this?"
+          class="writer-focus-ring writer-icon-button writer-icon-inline"
+          data-state="closed"
+          data-testid="coming-soon-row-help"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-circle-question-mark lucide-help-circle lucide-circle-help h-3.5 w-3.5"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          />
+        </button>
+        <span
+          class="inline-block bg-paper-2 px-1.5 py-0.5 writer-caption"
+          data-testid="coming-soon-badge"
+        >
+          Coming soon
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ComingSoonRow > snapshot > should match the snapshot across all variants > without hint 1`] = `
+<div>
+  <div
+    class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8 cursor-not-allowed opacity-60"
+    data-testid="coming-soon-row"
+  >
+    <div>
+      <div
+        class="text-field font-medium text-ink"
+        data-testid="coming-soon-row-label"
+      >
+        Sync
+      </div>
+    </div>
+    <div>
+      <div
+        class="flex items-center gap-3"
+      >
+        <span
+          class="inline-flex items-center gap-2 opacity-50"
+        >
+          <span
+            class="relative inline-flex size-3.5 shrink-0 items-center justify-center"
+          >
+            <input
+              aria-disabled="true"
+              aria-label="Sync"
+              class="peer writer-checkbox writer-focus-ring"
+              data-testid="coming-soon-row-checkbox"
+              disabled=""
+              type="checkbox"
+            />
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-check size-2.5 writer-checkmark"
+              data-testid="coming-soon-row-checkbox-box"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            />
+          </span>
+        </span>
+        <button
+          aria-label="What is this?"
+          class="writer-focus-ring writer-icon-button writer-icon-inline"
+          data-state="closed"
+          data-testid="coming-soon-row-help"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-circle-question-mark lucide-help-circle lucide-circle-help h-3.5 w-3.5"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          />
+        </button>
+        <span
+          class="inline-block bg-paper-2 px-1.5 py-0.5 writer-caption"
+          data-testid="coming-soon-badge"
+        >
+          Coming soon
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+`;

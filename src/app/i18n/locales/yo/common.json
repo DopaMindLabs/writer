@@ -1,0 +1,27 @@
+{
+  "close": "Pa á dé",
+  "dismiss": "Mú un kúrò",
+  "skipToContent": "Fò lọ sí àkóónú",
+  "settingsSections": "Àwọn apá ètò",
+  "clearSearch": "Nu ìwákiri",
+  "image": {
+    "open": "Wo {{name}}",
+    "remove": "Yọ {{name}}",
+    "close": "Pa àwòrán dé",
+    "next": "Àwòrán tó kàn",
+    "previous": "Àwòrán ti tẹ́lẹ̀",
+    "description": "Àwòtẹ́lẹ̀ àwòrán ní ìwọ̀n kíkún."
+  },
+  "untitled": "Aláìnítì",
+  "brainSpace": "Brain Space",
+  "github": "GitHub",
+  "home": "Ilé",
+  "about": "Nípa",
+  "settings": "Àwọn Ètò",
+  "help": "Ìrànlọ́wọ́",
+  "back": "Padà",
+  "comingSoon": {
+    "tooltip": "Ń bọ̀ láìpẹ́",
+    "defaultHint": "Kò sí láìpẹ́ — ń bọ̀ láìpẹ́."
+  }
+}
