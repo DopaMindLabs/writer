@@ -7,7 +7,7 @@ import {
 import { act, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, within } from '@/shared/testing/test-utils';
-import * as platform from '@dopamindlabs/writer-ui/platform';
+import { setTestPlatform } from '@/shared/testing/setTestPlatform';
 import { useUI, type InspectorSection } from '@/core/state/ui';
 import { db } from '@/core/database/db';
 import type { Doc, Revision } from '@/core/database/schema';
@@ -93,7 +93,7 @@ describe('DocInspector', () => {
         });
         renderWithProviders(<DocInspector docName="X" docId="d1" />);
         const tab = screen.getByTestId(`doc-inspector-tab-${id}`);
-        await userEvent.click(tab);
+        await act(() => userEvent.click(tab));
         expect(useUI.getState().inspectorSection).toBe(id);
         expect(
           screen
@@ -443,8 +443,9 @@ describe('DocInspector', () => {
       renderWithProviders(<DocInspector docName="X" docId="d1" />);
 
       const row = await screen.findByTestId('revision-row-rev-old');
-      await userEvent.click(within(row).getByLabelText(/^restore$/i));
-      await userEvent.click(await screen.findByTestId('confirm-dialog-confirm'));
+      await act(() => userEvent.click(within(row).getByLabelText(/^restore$/i)));
+      const confirm = await screen.findByTestId('confirm-dialog-confirm');
+      await act(() => userEvent.click(confirm));
 
       await waitFor(async () => {
         const updated = await db.docs.get('d1');
@@ -546,7 +547,7 @@ describe('DocInspector', () => {
         useUI.getState().setInspectorSection('history');
       });
       renderWithProviders(<DocInspector docName="X" docId="d1" />);
-      await userEvent.click(screen.getByTestId('history-save-version'));
+      await act(() => userEvent.click(screen.getByTestId('history-save-version')));
       expect(useUI.getState().saveVersionOpen).toBe(true);
     });
 
@@ -555,7 +556,7 @@ describe('DocInspector', () => {
         useUI.getState().setInspectorSection('history');
       });
       renderWithProviders(<DocInspector docName="X" docId="d1" />);
-      await userEvent.click(screen.getByTestId('open-version-modal'));
+      await act(() => userEvent.click(screen.getByTestId('open-version-modal')));
       expect(useUI.getState().versionModalOpen).toBe(true);
     });
 
@@ -599,7 +600,7 @@ describe('DocInspector', () => {
     });
 
     it('shows the export shortcut for the running platform, not a fixed ⌘ glyph', () => {
-      vi.spyOn(platform, 'isApplePlatform').mockReturnValue(false);
+      setTestPlatform('Windows');
       act(() => {
         useUI.getState().setInspectorSection('actions');
       });

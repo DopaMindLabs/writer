@@ -132,7 +132,7 @@ export default defineConfig(({ command, mode }) => ({
   },
   optimizeDeps: { exclude: ['@dopamindlabs/writer-pdf'] },
   test: {
-    server: { deps: { inline: ['@dopamindlabs/writer-pdf', '@dopamindlabs/writer-ui'] } },
+    server: { deps: { inline: ['@dopamindlabs/writer-pdf'] } },
     globals: true,
     // `virtual:pwa-register` exists only inside a vite-plugin-pwa build; unit
     // tests resolve it to a stub so the suite stays hermetic.

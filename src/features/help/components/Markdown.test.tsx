@@ -1,18 +1,11 @@
-import { afterEach, describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { renderWithProviders as render, screen } from '@/shared/testing/test-utils';
-import * as platform from '@dopamindlabs/writer-ui/platform';
+import { setTestPlatform } from '@/shared/testing/setTestPlatform';
 import { Markdown } from './Markdown';
 
-const onPlatform = (apple: boolean) =>
-  vi.spyOn(platform, 'isApplePlatform').mockReturnValue(apple);
-
 describe('Markdown', () => {
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
   it('shows a chord span as the keys the reader presses off Apple platforms', () => {
-    onPlatform(false);
+    setTestPlatform('Windows');
     render(<Markdown>{'Press `kbd:mod+\\` to focus.'}</Markdown>);
     const chord = screen.getByText('Ctrl+\\');
     expect(chord.tagName).toBe('KBD');
@@ -21,13 +14,13 @@ describe('Markdown', () => {
   });
 
   it('shows a chord span with Apple glyphs on Apple platforms', () => {
-    onPlatform(true);
+    setTestPlatform('macOS');
     render(<Markdown>{'Save with `kbd:mod+enter`.'}</Markdown>);
     expect(screen.getByText('⌘⏎').tagName).toBe('KBD');
   });
 
   it('leaves ordinary inline code as code', () => {
-    onPlatform(false);
+    setTestPlatform('Windows');
     const { container } = render(<Markdown>{'Type `mod+k` or `kbd:` literally.'}</Markdown>);
     const codes = [...container.querySelectorAll('code')].map((node) => node.textContent);
     expect(codes).toEqual(['mod+k', 'kbd:']);

@@ -8,6 +8,13 @@ import { featureImports } from './scripts/featureImports.mjs';
 // The legacy onboarding style exception does not exempt it from import checks.
 const legacyTours = ['src/features/onboarding/**'];
 
+// Vitest accepts a module name or import(...) as the first argument.
+const writerUiPath = String.raw`/^@dopamindlabs\/writer-ui(\/|$)/`;
+const writerUiTargets = ['arguments.0', 'arguments.0.source'].flatMap((source) => [
+  `[${source}.value=${writerUiPath}]`,
+  `[${source}.quasis.0.value.cooked=${writerUiPath}]`,
+]).join(', ');
+
 export default tseslint.config(
   {
     ignores: [
@@ -135,6 +142,13 @@ export default tseslint.config(
       'max-lines-per-function': 'off',
       complexity: 'off',
       'func-style': 'off',
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: `CallExpression[callee.property.name=/^(mock|doMock|importMock)$/]:matches(${writerUiTargets})`,
+          message: 'Use the installed Writer UI package. Simulate browser inputs or user actions instead.',
+        },
+      ],
       eqeqeq: 'off',
       'max-params': 'off',
       'react-refresh/only-export-components': 'off',

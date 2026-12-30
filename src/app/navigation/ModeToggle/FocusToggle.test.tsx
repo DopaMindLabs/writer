@@ -1,15 +1,11 @@
 import { fireEvent } from '@testing-library/react';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
-import * as platform from '@dopamindlabs/writer-ui/platform';
+import { setTestPlatform } from '@/shared/testing/setTestPlatform';
 import { FocusToggle } from './FocusToggle';
 
 describe('FocusToggle', () => {
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
   it('names the focus shortcut for the running platform, not a fixed ⌘ glyph', () => {
-    vi.spyOn(platform, 'isApplePlatform').mockReturnValue(false);
+    setTestPlatform('Windows');
     const { unmount } = renderWithProviders(
       <FocusToggle mode="write" spaceId="s1" docId="d1" />,
       { initialEntries: ['/s/s1/d/d1'] },
@@ -17,7 +13,7 @@ describe('FocusToggle', () => {
     expect(screen.getByTestId('focus-toggle')).toHaveAttribute('title', 'Focus (Ctrl+\\)');
     unmount();
 
-    vi.spyOn(platform, 'isApplePlatform').mockReturnValue(true);
+    setTestPlatform('macOS');
     renderWithProviders(<FocusToggle mode="write" spaceId="s1" docId="d1" />, {
       initialEntries: ['/s/s1/d/d1'],
     });

@@ -1,14 +1,10 @@
-import { afterEach, describe, it, expect, vi } from 'vitest';
-import * as platform from '@dopamindlabs/writer-ui/platform';
+import { describe, it, expect } from 'vitest';
+import { setTestPlatform } from '@/shared/testing/setTestPlatform';
 import { searchHelp } from './searchHelp';
 
 describe('searchHelp', () => {
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
   it('shows shortcuts in excerpts as the keys the reader presses', () => {
-    vi.spyOn(platform, 'isApplePlatform').mockReturnValue(false);
+    setTestPlatform('Windows');
     const result = searchHelp('toggle focus mode').find(
       ({ slug }) => slug === 'keyboard-shortcuts',
     );
