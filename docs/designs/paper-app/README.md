@@ -18,6 +18,10 @@ original design, not in these copies.
 - One panel is open at a time, with at most two bars at the bottom of the screen.
 - Size and opacity are one button beside Colour. It opens a panel with a real stroke and two flat sliders.
 - The Minimal layout has four buttons and a page that fills the window. Hidden buttons sit at the top of the More menu.
+- Every layout has the same three levels: buttons on screen, the panel a button opens, and the More menu. A layout only chooses
+  which buttons are on screen. The rest wait as icons at the top of More, and panels stay the same.
+- A tool picked from More joins the bar until another tool is chosen.
+- Paper pages inside Writer can use the same Minimal layout. Page buttons wait in the page menu.
 - Desktop and phone keep the tools at the bottom. Tablets keep them in one column on the left.
 - A Drawing hand setting mirrors any layout for left-handed use.
 - Every button, menu and bar can be moved, hidden or reordered, and layouts can be saved.
@@ -150,6 +154,32 @@ original design, not in these copies.
 | O8 · Painting layout in use | [HTML](./boards/o8-painting-layout-in-use.html) | [PNG](./previews/o8-painting-layout-in-use.png) | 1440 × 880 |
 | O10 · Minimal layout in use | [HTML](./boards/o10-minimal-layout-in-use.html) | [PNG](./previews/o10-minimal-layout-in-use.png) | 1440 × 880 |
 | O9 · Left hand, sides swapped | [HTML](./boards/o9-left-hand-sides-swapped.html) | [PNG](./previews/o9-left-hand-sides-swapped.png) | 1440 × 880 |
+
+### Menu levels
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| O11 · Menu levels, computer and tablet | [HTML](./boards/o11-menu-levels-computer-and-tablet.html) | [PNG](./previews/o11-menu-levels-computer-and-tablet.png) | 1440 × 1000 |
+| O12 · Menu levels, phone | [HTML](./boards/o12-menu-levels-phone.html) | [PNG](./previews/o12-menu-levels-phone.png) | 1440 × 1010 |
+| O13 · Minimal, More menu | [HTML](./boards/o13-minimal-more-menu.html) | [PNG](./previews/o13-minimal-more-menu.png) | 1440 × 880 |
+| O14 · Sketching layout in use | [HTML](./boards/o14-sketching-layout-in-use.html) | [PNG](./previews/o14-sketching-layout-in-use.png) | 1440 × 880 |
+| O15 · Sketching, More menu | [HTML](./boards/o15-sketching-more-menu.html) | [PNG](./previews/o15-sketching-more-menu.png) | 1440 × 880 |
+| O16 · Painting, More menu | [HTML](./boards/o16-painting-more-menu.html) | [PNG](./previews/o16-painting-more-menu.png) | 1440 × 880 |
+| O17 · Diagrams layout in use | [HTML](./boards/o17-diagrams-layout-in-use.html) | [PNG](./previews/o17-diagrams-layout-in-use.png) | 1440 × 880 |
+| O18 · Sketching, size and opacity open | [HTML](./boards/o18-sketching-size-and-opacity-open.html) | [PNG](./previews/o18-sketching-size-and-opacity-open.png) | 1440 × 880 |
+| O19 · Minimal, Shapes picked from More | [HTML](./boards/o19-minimal-shapes-picked-from-more.html) | [PNG](./previews/o19-minimal-shapes-picked-from-more.png) | 1440 × 880 |
+| R35 · Tablet, Sketching, More menu | [HTML](./boards/r35-tablet-sketching-more-menu.html) | [PNG](./previews/r35-tablet-sketching-more-menu.png) | 1194 × 834 |
+| R36 · Tablet, Painting, More menu | [HTML](./boards/r36-tablet-painting-more-menu.html) | [PNG](./previews/r36-tablet-painting-more-menu.png) | 1194 × 834 |
+| R37 · Tablet, Diagrams layout in use | [HTML](./boards/r37-tablet-diagrams-layout-in-use.html) | [PNG](./previews/r37-tablet-diagrams-layout-in-use.png) | 1194 × 834 |
+| S26 · Phone, Minimal, More menu | [HTML](./boards/s26-phone-minimal-more-menu.html) | [PNG](./previews/s26-phone-minimal-more-menu.png) | 390 × 844 |
+| S27 · Phone, Sketching layout | [HTML](./boards/s27-phone-sketching-layout.html) | [PNG](./previews/s27-phone-sketching-layout.png) | 390 × 844 |
+| S28 · Phone, Sketching, More menu | [HTML](./boards/s28-phone-sketching-more-menu.html) | [PNG](./previews/s28-phone-sketching-more-menu.png) | 390 × 844 |
+| S29 · Phone, Painting layout | [HTML](./boards/s29-phone-painting-layout.html) | [PNG](./previews/s29-phone-painting-layout.png) | 390 × 844 |
+| S30 · Phone, Painting, More menu | [HTML](./boards/s30-phone-painting-more-menu.html) | [PNG](./previews/s30-phone-painting-more-menu.png) | 390 × 844 |
+| S31 · Phone, Diagrams layout | [HTML](./boards/s31-phone-diagrams-layout.html) | [PNG](./previews/s31-phone-diagrams-layout.png) | 390 × 844 |
+| S32 · Phone, Diagrams, More tools open | [HTML](./boards/s32-phone-diagrams-more-tools-open.html) | [PNG](./previews/s32-phone-diagrams-more-tools-open.png) | 390 × 844 |
+| Q2 · Inside Writer, Minimal | [HTML](./boards/q2-inside-writer-minimal.html) | [PNG](./previews/q2-inside-writer-minimal.png) | 1440 × 880 |
+| Q3 · Inside Writer, Minimal, More menu | [HTML](./boards/q3-inside-writer-minimal-more-menu.html) | [PNG](./previews/q3-inside-writer-minimal-more-menu.png) | 1440 × 880 |
 
 ### Tablet
 

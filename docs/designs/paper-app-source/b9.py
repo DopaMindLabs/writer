@@ -39,7 +39,7 @@ tboard('TabletAnnotate','R7 · Tablet, annotate',tt('Cortex slide')+tdesk(tpaper
 # layouts, with the hand switch
 def tcard(n,b,a,p,on=False,use=False):return f'<button role="radio" aria-checked="{"true" if on else "false"}" style="text-align:left;width:276px"><span style="display:block;outline:{"2px solid var(--ink)" if on else "1px solid var(--rule)"}">{mini(276,b,a,p,.6,1.05)}</span><span class="r" style="height:36px;font-size:14px;{"font-weight:500" if on else ""}"><span style="flex:1">{n}</span>{ic("check",16) if use else ""}</span></button>'
 TLAYS=[('Standard',[('top',6),('left',10)],'neuron-clear',None),('Tracing',[('top',6),('left',11),('bottom',5)],'micro',None),('Minimal',[('full',0),('left',4)],'neuron-clear',None),
-('Sketching',[('top',3),('left',8)],'mug-clear',None),('Painting',[('top',4),('left',9),('strip',0)],'hills',DUSK),('Diagrams',[('top',6),('left',10),('right',6),('strip',0)],'street',PALS[2][1])]
+('Sketching',[('top',4),('left',8)],'mug-clear',None),('Painting',[('top',4),('left',9),('strip',0)],'hills',DUSK),('Diagrams',[('top',6),('left',10),('strip',0)],'street',PALS[2][1])]
 TMINE=[('Thesis figures',[('top',5),('left',10),('strip',0)],'neuron-clear',PALS[3][1]),('Sofa mode',[('left',6),('bl',3)],'fern',None)]
 tgrid=lambda x:f'<div style="display:grid;grid-template-columns:repeat(3,276px);justify-content:space-between;row-gap:12px">{x}</div>'
 tnew=f'<button style="width:276px;text-align:left"><span style="display:flex;align-items:center;justify-content:center;width:276px;height:167px;border:1px dashed var(--ink-3);box-sizing:border-box;color:var(--ink)">{ic("bookmark-plus",22)}</span><span class="r" style="height:36px;font-size:14px">Save this layout</span></button>'

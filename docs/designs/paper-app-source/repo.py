@@ -2,12 +2,12 @@ import json,re,os,shutil,html
 from PIL import Image
 S='/tmp/paper-app/';W=os.environ['WRITER']+'/docs/designs/';D=W+'paper-app/'
 for d in('boards','images','previews'):os.makedirs(D+d,exist_ok=True)
-C=json.load(open(S+'out/project/canvas.json'));B=C['boards'];O=C['order'];assert len(O)==len(B)==128
+C=json.load(open(S+'out/project/canvas.json'));B=C['boards'];O=C['order'];assert len(O)==len(B)==149
 slug={}
 for k in O:
     n=k[:-8];code,name=B[k]['title'].split(' · ',1)
     slug[n]=re.sub(r'[^a-z0-9]+','-',(code+' '+name).lower()).strip('-')
-assert len(set(slug.values()))==128
+assert len(set(slug.values()))==149
 FONT='<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Geist:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">'
 used=set()
 for n,s in slug.items():
@@ -21,7 +21,7 @@ for n,s in slug.items():
     assert 'file://' not in t and '.dc.html' not in t and '/home/' not in t,n
     t='\n'.join(l.rstrip() for l in t.split('\n')).rstrip()+'\n'
     open(f'{D}boards/{s}.html','w').write(t)
-    Image.open(f'{S}out/b/{n}.png').convert('RGB').quantize(256,dither=Image.Dither.NONE).save(f'{D}previews/{s}.png',optimize=True)
+    if os.path.exists(f'{S}out/b/{n}.png'):Image.open(f'{S}out/b/{n}.png').convert('RGB').quantize(256,dither=Image.Dither.NONE).save(f'{D}previews/{s}.png',optimize=True)
 for u in used:shutil.copyfile(S+'art/'+u,D+'images/'+u)
 css=re.search(r'<style>.*?</style>',open(W+'paper-pages/index.html').read(),re.S)[0]
 ix=f'<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Paper app · design mockups</title>\n{FONT}\n{css}\n</head>\n<body>\n<h1>Paper app</h1>\n<p>Static design mockups, not app code. See README.md in this folder for the scope and the decisions.</p>\n'
@@ -56,6 +56,10 @@ original design, not in these copies.
 - One panel is open at a time, with at most two bars at the bottom of the screen.
 - Size and opacity are one button beside Colour. It opens a panel with a real stroke and two flat sliders.
 - The Minimal layout has four buttons and a page that fills the window. Hidden buttons sit at the top of the More menu.
+- Every layout has the same three levels: buttons on screen, the panel a button opens, and the More menu. A layout only chooses
+  which buttons are on screen. The rest wait as icons at the top of More, and panels stay the same.
+- A tool picked from More joins the bar until another tool is chosen.
+- Paper pages inside Writer can use the same Minimal layout. Page buttons wait in the page menu.
 - Desktop and phone keep the tools at the bottom. Tablets keep them in one column on the left.
 - A Drawing hand setting mirrors any layout for left-handed use.
 - Every button, menu and bar can be moved, hidden or reordered, and layouts can be saved.
