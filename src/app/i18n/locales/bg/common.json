@@ -1,4 +1,17 @@
 {
+  "close": "Затвори",
+  "dismiss": "Скрий",
+  "skipToContent": "Към съдържанието",
+  "settingsSections": "Раздели на настройките",
+  "clearSearch": "Изчисти търсенето",
+  "image": {
+    "open": "Виж {{name}}",
+    "remove": "Премахни {{name}}",
+    "close": "Затвори изображението",
+    "next": "Следващо изображение",
+    "previous": "Предишно изображение",
+    "description": "Преглед на изображението в пълен размер."
+  },
   "untitled": "Без заглавие",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -6,7 +19,7 @@
   "about": "Относно",
   "settings": "Настройки",
   "help": "Помощ",
-  "back": "назад",
+  "back": "Назад",
   "comingSoon": {
     "tooltip": "Скоро",
     "defaultHint": "Все още недостъпно — скоро."

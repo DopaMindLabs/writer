@@ -32,7 +32,10 @@
     "shortcutsHeading": "Klaviatuuri otseteed",
     "hint": "Vajuta sulgemiseks Esc"
   },
-  "shortcuts": { "help": "Ava abi", "focus": "Lülita fookuse režiim" },
+  "shortcuts": {
+    "help": "Ava abi",
+    "focus": "Lülita fookuse režiim"
+  },
   "categories": {
     "getting-started": "Alustamine",
     "writing": "Kirjutamine ja toimetamine",
@@ -44,5 +47,6 @@
     "customization": "Kohandamine ja seaded",
     "data": "Sinu andmed",
     "mobile": "Mobiil"
-  }
+  },
+  "topicsLabel": "Abiteemad"
 }

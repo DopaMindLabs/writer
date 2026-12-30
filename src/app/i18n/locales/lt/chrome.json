@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Formatavimas",
+    "heading": "{{level}} lygio antraštė",
+    "bullets": "Sąrašas su ženkleliais",
+    "numbers": "Numeruotas sąrašas",
+    "quote": "Citatos blokas",
+    "bold": "Paryškintas",
+    "italic": "Kursyvas"
+  },
+  "navShell": {
+    "home": "Pradžia",
+    "openSpace": "Atidaryti {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Erdvės"
+    "landmarkLabel": "Erdvės",
+    "createSpace": "Sukurti naują erdvę"
   },
   "sidebar": {
     "landmarkLabel": "Erdvė",
@@ -13,19 +27,76 @@
     "ageMonths": "{{count}}mėn",
     "ageYears": "{{count}}m",
     "workshop": "Dirbtuvės",
+    "mediaLibrary": "Biblioteka",
+    "mediaLibraryHint": "PDF biblioteka",
     "empty": "(tuščia)",
     "addDocAria": "Pridėti dokumentą prie {{label}}",
+    "addDocInputAria": "Naujo dokumento pavadinimas",
     "docNamePlaceholder": "Dokumento pavadinimas (Enter sukurti)",
+    "addSection": "Pridėti skyrių",
+    "addSectionAria": "Pridėti skyrių į šią erdvę",
+    "sectionNamePlaceholder": "Skyriaus pavadinimas (Enter – sukurti)",
     "renameSpace": "Pervadinti erdvę",
     "openSpaceSettings": "Erdvės nustatymai",
     "openSpaceMenu": "Atverti erdvės meniu",
     "docMenuAria": "„{{name}}“ parinktys",
-    "renameDoc": "Pervadinti"
+    "renameDoc": "Pervadinti",
+    "renameDocHint": "Pervadinti (dukart spustelėkite)",
+    "renameDocAria": "Pervadinti dokumentą {{name}}",
+    "moveDocToSection": "Perkelti į skyrių",
+    "moveDocSearch": "Ieškoti skyrių…",
+    "moveDocSearchAria": "Ieškoti skyrių",
+    "moveDocNoSections": "Skyrių nerasta",
+    "renameSection": "Pervadinti (dukart spustelėkite)",
+    "renameSectionAria": "Pervadinti skyrių {{label}}",
+    "renameSectionReserved": "„Dirbtuvės“ yra rezervuotas skyriaus pavadinimas",
+    "sectionMenuAria": "Skyriaus {{label}} parinktys",
+    "sectionAddDoc": "Pridėti dokumentą",
+    "sectionAddWorkspace": "Pridėti darbo sritį",
+    "sectionAddNotebook": "Nauja užrašų knygelė",
+    "notebookUntitled": "Užrašų knygelė be pavadinimo",
+    "notebookMenuAria": "„{{name}}“ parinktys",
+    "notebookRenameAria": "Pervadinti {{name}}",
+    "notebookPageCount": "{{count}} puslapis",
+    "notebookPageCount_other": "{{count}} puslapių",
+    "notebookPageCount_few": "{{count}} puslapiai",
+    "notebookCreateError": "Nepavyko sukurti užrašų knygelės",
+    "notebookDelete": "Ištrinti",
+    "deleteNotebookDialog": {
+      "title": "Ištrinti užrašų knygelę",
+      "description": "„{{name}}“ ir visi jos puslapiai bus visam laikui ištrinti. To negalima atšaukti.",
+      "cancel": "Atšaukti",
+      "confirm": "Ištrinti užrašų knygelę"
+    },
+    "sectionRename": "Pervadinti",
+    "sectionDelete": "Ištrinti",
+    "dragAnnouncePickedUp": "Paimta: {{label}}.",
+    "dragAnnounceReordered": "Perkelta: {{label}}.",
+    "dragAnnounceMovedToSection": "{{label}} perkelta į {{section}}.",
+    "dragAnnounceDropped": "Padėta: {{label}}.",
+    "dragAnnounceCancelled": "Perkėlimas atšauktas: {{label}}.",
+    "dragInstructions": "Kad paimtumėte skyrių ar dokumentą, paspauskite tarpo klavišą arba Enter. Vilkdami naudokite rodyklių klavišus, dar kartą paspauskite tarpo klavišą arba Enter, kad padėtumėte, arba Escape, kad atšauktumėte.",
+    "deleteSectionDialog": {
+      "title": "Ištrinti skyrių",
+      "descriptionEmpty": "Skyrius „{{label}}“ bus visam laikui ištrintas. To negalima atšaukti.",
+      "description": "Skyrius „{{label}}“ ir {{count}} dokumentas bus visam laikui ištrinti kartu su turiniu ir istorija. To negalima atšaukti.",
+      "description_other": "Skyrius „{{label}}“ ir {{count}} dokumentų bus visam laikui ištrinti kartu su turiniu ir istorija. To negalima atšaukti.",
+      "description_few": "Skyrius „{{label}}“ ir {{count}} dokumentai bus visam laikui ištrinti kartu su turiniu ir istorija. To negalima atšaukti.",
+      "cancel": "Atšaukti",
+      "confirm": "Ištrinti skyrių"
+    },
+    "deleteDoc": "Ištrinti",
+    "deleteDialog": {
+      "title": "Ištrinti dokumentą",
+      "description": "„{{name}}“ ir versijų istorija bus visam laikui ištrinti. To negalima atšaukti.",
+      "cancel": "Atšaukti",
+      "confirm": "Ištrinti"
+    }
   },
   "topbar": {
     "openNav": "Atverti navigaciją",
     "citations": "Citatos",
-    "cite": "cituoti",
+    "cite": "Cituoti",
     "renameDoc": "Pervadinti dokumentą (dvigubas spustelėjimas)",
     "theme": "Tema",
     "exitFocus": "Išeiti iš fokuso režimo",
@@ -44,22 +115,22 @@
     }
   },
   "modeToggle": {
-    "write": "rašyti",
-    "read": "skaityti",
-    "split": "padalinti",
-    "space": "erdvė"
+    "write": "Rašyti",
+    "read": "Skaityti",
+    "split": "Padalinti",
+    "space": "Erdvė"
   },
   "mobileNav": {
     "title": "Navigacija",
     "close": "Uždaryti navigaciją"
   },
   "mobileTabs": {
-    "write": "rašyti",
-    "read": "skaityti",
-    "split": "padalyti",
-    "brain": "brain",
-    "cite": "cituoti",
-    "more": "daugiau"
+    "write": "Rašyti",
+    "read": "Skaityti",
+    "split": "Padalyti",
+    "brain": "Brain",
+    "cite": "Cituoti",
+    "more": "Daugiau"
   },
   "mobileMore": {
     "title": "Daugiau",
@@ -67,14 +138,13 @@
     "groupDoc": "Šis dokumentas",
     "groupSpace": "Ši erdvė",
     "groupApp": "Programa",
-    "modeLabel": "Režimas",
-    "menuLabel": "Meniu",
-    "settings": "Nustatymai",
+    "settings": "Visuotiniai Nustatymai",
     "spaceSettings": "Erdvės nustatymai",
     "about": "Apie",
     "help": "Pagalba ir nuorodos",
     "whatsNew": "Kas naujo",
-    "feedback": "Siųsti atsiliepimą…",
+    "accessibility": "Pritaikymas",
+    "profile": "Profilis",
     "contact": "Kontaktas"
   },
   "quickSettings": {
@@ -82,6 +152,7 @@
     "title": "Greitieji nustatymai",
     "appearanceLabel": "Išvaizda",
     "writingLabel": "Rašymas",
+    "settingsLabel": "Nustatymai",
     "themeLabel": "Tema",
     "focusLabel": "Fokuso režimas",
     "floatingToolbarLabel": "Slankioji įrankių juosta",
@@ -103,13 +174,14 @@
     },
     "whatsNew": "Kas naujo",
     "feedback": "Siųsti atsiliepimą…",
+    "profile": "Profilis",
     "accessibility": "Pritaikymas",
     "about": "Apie",
-    "helpLink": "pagalbos centras →",
-    "fullSettings": "visi nustatymai →",
+    "helpLink": "Pagalbos centras",
+    "fullSettings": "Visuotiniai Nustatymai",
     "off": "Išjungta",
     "on": "Įjungta",
-    "tourCheckmark": "baigta"
+    "tourCheckmark": "Baigta"
   },
   "spaceMenu": {
     "thisSpace": "Ši Erdvė",
@@ -164,20 +236,21 @@
     "history": {
       "title": "Versijos",
       "now": "Dabar",
-      "full": "pilna versijų istorija →",
+      "full": "Pilna versijų istorija",
       "empty": "Versijų dar nėra. Versijos išsaugomos automatiškai rašant.",
       "summary": "{{count}} versija",
       "summary_other": "{{count}} versijų",
+      "summary_few": "{{count}} versijos",
       "saveVersion": "Išsaugoti versiją",
       "pin": "Prisegti versiją",
       "unpin": "Atsegti versiją",
       "restore": "Atkurti",
       "kind": {
-        "auto": "auto",
-        "manual": "rankinė",
-        "baseline": "pradinė"
+        "auto": "Auto",
+        "manual": "Rankinė",
+        "baseline": "Pradinė"
       },
-      "ageNow": "dabar",
+      "ageNow": "Ką tik",
       "ageMinutes": "prieš {{count}}m",
       "ageHours": "prieš {{count}}val",
       "ageDays": "prieš {{count}}d"
@@ -190,6 +263,23 @@
       "print": "Spausdinti…",
       "wordCount": "Žodžių skaičiavimo statistika",
       "trash": "Perkelti į šiukšliadėžę"
+    },
+    "typography": {
+      "title": "Rengyklės tipografika",
+      "fontLabel": "Šriftas",
+      "sizeLabel": "Teksto dydis",
+      "useDefault": "Naudoti numatytąjį",
+      "fontOptions": {
+        "serif": "Su užkarpomis",
+        "sans": "Be užkarpų",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Mažas",
+        "base": "Numatytasis",
+        "lg": "Didelis",
+        "xl": "Labai didelis"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +311,18 @@
     "placeholder": "Pavadinkite šią versiją (neprivaloma)",
     "save": "Išsaugoti versiją",
     "cancel": "Atšaukti"
+  },
+  "pwaUpdate": {
+    "title": "Yra nauja versija",
+    "body": "Įkelkite iš naujo, kad pereitumėte prie naujausios versijos. Jūsų tekstai lieka šiame įrenginyje ir nepasikeičia.",
+    "action": "Įkelti iš naujo"
+  },
+  "peerLink": {
+    "droppedTitle": "Susietas įrenginys nebeprijungtas",
+    "droppedBody": "Jūsų tekstai šiame įrenginyje saugūs. Įrenginiai jungiasi tiesiogiai, todėl norint jį sugrąžinti vėl reikia kodo abiejuose ekranuose — raktais antrą kartą nesikeičiama.",
+    "droppedAction": "Atidaryti įrenginių sinchronizavimą"
+  },
+  "pageNav": {
+    "landmarkLabel": "Pagrindinė naršymo sritis"
   }
 }

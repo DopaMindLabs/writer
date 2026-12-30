@@ -32,7 +32,10 @@
     "shortcutsHeading": "Àwọn ọ̀nà àbúyọ ìtẹ-bọ́tìnnì",
     "hint": "Tẹ Esc láti pa"
   },
-  "shortcuts": { "help": "Ṣílẹ̀kùn ìrànlọ́wọ́", "focus": "Yí ipo ìfọkànsí" },
+  "shortcuts": {
+    "help": "Ṣílẹ̀kùn ìrànlọ́wọ́",
+    "focus": "Yí ipo ìfọkànsí"
+  },
   "categories": {
     "getting-started": "Bíbẹ̀rẹ̀",
     "writing": "Ìkọ̀wé àti ìṣàtúnṣe",
@@ -44,5 +47,6 @@
     "customization": "Ìmọ̀ ara ẹni àti àwọn ètò",
     "data": "Dátà rẹ",
     "mobile": "Alágbèéká"
-  }
+  },
+  "topicsLabel": "Àwọn àkòrí ìrànlọ́wọ́"
 }

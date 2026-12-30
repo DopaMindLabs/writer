@@ -1,4 +1,5 @@
 import type { MediaItem } from '@/core/database/schema';
+import { dateLocale } from '@/shared/utils/dateLocale';
 
 export type MediaFilter = 'all' | 'unread' | 'annotated' | 'cited';
 export type MediaSort = 'recent' | 'name' | 'pages';
@@ -41,26 +42,32 @@ export const sortMedia = (items: MediaItem[], sort: MediaSort): MediaItem[] => {
   return copy.sort((a, b) => b.createdAt - a.createdAt);
 };
 
-const createRecencyGroup = (createdAt: number, now: Date): MediaGroup => {
+const createRecencyGroup = (createdAt: number, now: Date, language: string): MediaGroup => {
   const todayStart = startOfDay(now);
   if (createdAt >= todayStart) return { id: 'today', kind: 'today', items: [] };
   if (createdAt >= todayStart - WEEK_MS) return { id: 'week', kind: 'week', items: [] };
   const created = new Date(createdAt);
-  const monthName = created.toLocaleDateString('en-GB', { month: 'long' });
   const sameYear = created.getFullYear() === now.getFullYear();
   return {
     id: `month-${String(created.getFullYear())}-${String(created.getMonth())}`,
     kind: 'month',
-    monthLabel: sameYear ? monthName : `${monthName} ${String(created.getFullYear())}`,
+    monthLabel: created.toLocaleDateString(dateLocale(language), {
+      month: 'long',
+      ...(sameYear ? {} : { year: 'numeric' }),
+    }),
     items: [],
   };
 };
 
 /** Preserves the order of items already sorted by recency. */
-export const groupMediaByRecency = (items: MediaItem[], now: Date): MediaGroup[] => {
+export const groupMediaByRecency = (
+  items: MediaItem[],
+  now: Date,
+  language: string,
+): MediaGroup[] => {
   const groups = new Map<string, MediaGroup>();
   for (const item of items) {
-    const dateGroup = createRecencyGroup(item.createdAt, now);
+    const dateGroup = createRecencyGroup(item.createdAt, now, language);
     const group = groups.get(dateGroup.id) ?? dateGroup;
     group.items.push(item);
     groups.set(dateGroup.id, group);

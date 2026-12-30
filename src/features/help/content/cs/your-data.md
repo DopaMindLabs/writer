@@ -43,8 +43,7 @@ toto je také způsob, jak přesunout prostor mezi zařízeními.
 - Vytvářejte **snímky** z oblasti záloh prostoru; každý přidá řádek, který lze
   stáhnout, obnovit nebo smazat.
 - **Obnovte** snímek pro vrácení celého prostoru k danému okamžiku. Aktuální stav
-  se nejprve uloží jako nový snímek, takže obnovení lze samo o sobě vrátit. Snímky
-  vytvořené před podporou obnovení (pouze markdown) lze pouze stáhnout.
+  se nejprve uloží jako nový snímek, takže obnovení lze samo o sobě vrátit.
 - Obnovení ze **staženého** .zip funguje přes import — archiv se vrátí jako nový
   prostor a stávající prostor zůstane nedotčen.
 - Připojte **synchronizační složku** pro zrcadlení prostoru do lokálního úložiště,

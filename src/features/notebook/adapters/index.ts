@@ -1,3 +1,3 @@
 export { createWriterNotebookSdk } from './createWriterNotebookSdk';
 export { WRITER_NOTEBOOK_LIMITS } from './writerNotebookLimits';
-export { createWriterNotebookStore } from './writerNotebookStore';
+export { createWriterNotebookStore } from './createWriterNotebookStore';

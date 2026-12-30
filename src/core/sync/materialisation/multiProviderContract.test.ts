@@ -23,8 +23,8 @@ import {
   TRANSFER_CHUNK_BYTES,
   type EncryptedSyncFrame,
 } from 'writer-sync/operations';
-import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
-import { prepareFramePayload } from './attachmentFramePayload';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/createTrustedDeviceStore';
+import { prepareFramePayload } from './prepareFramePayload';
 import { sweepUnappliedFrames } from './frameIngestion';
 import {
   makeDeleteFrame,
@@ -32,7 +32,7 @@ import {
   signAuthoredFrames,
 } from './writerOperationFactory';
 import { createWriterFrameVerifier } from './writerFrameVerifier';
-import { UntrustedFrameError, applyInboundFrame } from './writerOperationMaterialiser';
+import { UntrustedFrameError, applyInboundFrame } from './applyInboundFrame';
 
 /**
  * The provider contract: an operation frame is immutable and the receiver is

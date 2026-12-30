@@ -47,10 +47,10 @@ const CategorySection = ({ category, locale }: CategorySectionProps) => {
 };
 
 export const HelpNav = () => {
-  const { i18n } = useTranslation('help');
+  const { t, i18n } = useTranslation('help');
   const locale = i18n.language;
   return (
-    <nav aria-label="Help topics" className="py-2">
+    <nav aria-label={t('topicsLabel')} className="py-2">
       {HELP_CATEGORIES.map((category) => (
         <CategorySection key={category.id} category={category} locale={locale} />
       ))}

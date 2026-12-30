@@ -1,4 +1,13 @@
 {
+  "editor": {
+    "crdtErrorTitle": "E le'i mafai ona tatala lenei pepa",
+    "crdtErrorBody": "Na iai se fa'aletonu a'o saunia le pepa mo le teuteuga. O lo'o saogalemu au galuega ua sefe.",
+    "crdtErrorRetry": "Toe taumafai",
+    "bodyLabel": "Upu o le pepa",
+    "emptyTitle": "Avanoa gaogao",
+    "emptyBody": "Filifili se pepa mai le itu e amata ai ona tusitusi.",
+    "placeholder": "Amata tusitusi…"
+  },
   "home": {
     "subtitle": "Le lalolagi tele o tusitusiga",
     "titleMain": "LIpsum",
@@ -7,17 +16,22 @@
     "tagline": "O se avanoa mama mo tusitusiga umi — tala, su'esu'ega, pepa, tusi faasolosolo.",
     "continueWriting": "Fa'aauau tusitusiga",
     "startNewSpace": "Amata se avanoa fou",
-    "syncOffChip": "e le'i fa'aola le fa'aogatusa/taofi — e mafai ona leiloa fa'amaumauga",
-    "syncOnChip": "o lo'o fa'aogatusa faitoto'a",
+    "deviceSync": "Fa'aogatusa o masini",
+    "releaseTitle": "Isi fa'asalalauga: {{date}}",
+    "releaseBody": "Seti se faila fa'aogatusa i le masini po o se kopi fa'asao a'o le'i o'o i le isi fa'asalalauga — e ono leiloa fa'amatalaga o i lenei su'esu'e na'o.",
+    "releaseCountdown_one": "E {{count}} le aso o totoe",
+    "releaseCountdown_other": "E {{count}} aso o totoe",
+    "syncOffChip": "E le'i fa'aola le fa'aogatusa/taofi — e mafai ona leiloa fa'amaumauga",
+    "syncOnChip": "O lo'o fa'aogatusa faitoto'a",
     "syncOnTitle": "Ua fa'aola le fa'aogatusa faitoto'a",
     "syncOnBody": "O lo'o fa'aogatusa au galuega i le faitoto'a \"{{folder}}\" i luga o lenei masini.",
     "warningTitle": "Fa'atulagaga a'o le'i tatalaina",
-    "warningBody": "E leai se fa'aogatusa fa'amaumauga. O mea uma o lo'o i totonu o lau su'esu'e, ma afai e tapeese lona mauaina e leiloa au galuega. E mafai ona e fa'aola le fa'aogatusa i se faitoto'a fa'alotoifale i Fa'atulagaga Aofa'i → Fa'aogatusa.",
+    "warningBody": "E leai se fa'aogatusa o fa'amatalaga. O lo'o i lau su'esu'e mea uma, ma a fa'amama le cache e tape ai au galuega. E mafai ona fa'aola le fa'aogatusa i se faila teu i le Fa'atulagaga Aofa'i → Fa'aogatusa i le masini.",
     "versionLine": "Lomiga {{version}}"
   },
   "about": {
-    "back": "toe fo'i",
-    "title": "fa'atatau",
+    "back": "Toe fo'i",
+    "title": "Fa'atatau",
     "greeting": "Talofa,",
     "paragraph1": "Mo le tusitusi e fa'atoa amata fo'i. O le tagata e tatala se pepa fou, tusitusi ni fuaitau se tolu (pe leai), ona fa'aalu lea o le 40 minute e fa'aleleia ai le momotuhi. O le tagata o ona manatu lelei e o'o mai i le po ae sela. O le tagata o iai ni tab e sefululima, ni tusi e ono, ma se ta'iala e le'i gaoioi mo se masina.",
     "paragraph2Before": "Ou te iloa, aua o aʼu lea ",
@@ -27,23 +41,23 @@
     "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
     "statusLabel": "Tulaga",
     "statusValueStrong": "{{version}}",
-    "statusValueRest": " — e leai se fa'aogatusa fa'amaumauga. O fa'amaumauga uma o lo'o fa'asaoina i le IndexedDB o lau su'esu'e fa'alotoifale. Afai e tapeese le cache o lau su'esu'e, o le a leiloa au galuega.",
+    "statusValueRest": " — o lo'o teu au galuega i le IndexedDB o lau su'esu'e. O le fa'apaaga e fa'aogatusa sa'o ai i au masini, ma o lo'o i le beta le fa'aogatusa fa'ailoga lilo i le ao. O le tapeina o fa'amatalaga o le su'esu'e e leiloa ai mea uma e le'i fa'aogatusaina i se isi mea.",
     "feedbackBefore": "O lo'o ou fa'aauau ona fausia lenei mea, ma iai la'u manatu tele ",
     "feedbackAfter": ". Ou te fiafia e fa'alogo po'o a mea e aoga, o a mea e le lelei, ma mea e te mana'o ai e iai. Ua tali fa'amafanafana su'esu'ega.",
     "sourceLabel": "Puna"
   },
   "settings": {
-    "back": "toe fo'i",
+    "back": "Toe fo'i",
     "windowTitle": "lotem · fa'atulagaga",
     "breadcrumb": "Fa'atulagaga Aofa'i",
     "shellSubtitle": "Fa'atulagaga Aofa'i",
-    "comingSoonBadge": "o lo'o sau",
+    "comingSoonBadge": "O lo'o sau",
     "helpAria": "O le a lenei mea?",
     "groups": {
       "preferences": "Filifiliga",
       "writing": "Tusitusiga",
       "data": "Fa'amaumauga",
-      "account": "Fa'amaumauga Talaaga"
+      "profile": "Teugatupe"
     },
     "tabs": {
       "general": "Lautele",
@@ -58,12 +72,14 @@
       "citations": "Sitaili fa'asino",
       "annotation": "Fa'ailoga",
       "backups": "Taofi",
-      "sync": "Fa'aogatusa",
+      "sync": "Fa'aogatusa o faila teu",
+      "deviceSync": "Fa'aogatusa o masini",
       "export": "Auina atu / Auina mai",
       "data": "Ou fa'amaumauga",
-      "account": "Fa'amaumauga Talaaga",
+      "profile": "Talaaga",
       "about": "Fa'atatau",
-      "language": "Gagana"
+      "language": "Gagana",
+      "cloudSync": "Fa'aogatusa i le ao"
     },
     "language": {
       "title": "Gagana",
@@ -112,8 +128,8 @@
       "off": "Pi'o",
       "inherit": "Fa'ataunuuga ({{state}})",
       "inheritTooltip": "Na maua mai fa'atulagaga aofa'i",
-      "stateOn": "tatala",
-      "stateOff": "pi'o"
+      "stateOn": "Tatala",
+      "stateOff": "Pi'o"
     },
     "accessibility": {
       "title": "Mafai ona fa'aaogaina",
@@ -185,14 +201,15 @@
       "subtitle": "Lanu, momotuhi, maualuga. Le tu'itu'i e e mana'o i ai.",
       "comingSoonBody": "Fa'aaliga lanu fa'ataoto, lanu fa'a'ese, ma maualuga. O le suiga fa'aaliga o le taimi nei o lo'o i le faaili saosaoa o le nofoaga ao.",
       "themeLabel": "Fa'aaliga",
+      "themeActive": "Tatala",
       "themeHint": "Fa'aaliga e tolu ua fa'ataoto. E fa'aleleia mea uma — lanu poloka, laina manifinifi, ae o'o lava i le pa'epa'e.",
       "themes": {
         "linen": "Lafu",
-        "linenSub": "fa'ataunuuga",
+        "linenSub": "Fa'ataunuuga",
         "studio": "Loki",
-        "studioSub": "eseese",
+        "studioSub": "Eseese",
         "midnight": "Ogatotonu o le po",
-        "midnightSub": "pogisa"
+        "midnightSub": "Pogisa"
       },
       "accentLabel": "Fa'ailogaina",
       "accentHint": "Fa'aaogaina mo le iu'iui, taulai, fusi su'esu'ega galue.",
@@ -229,8 +246,8 @@
         "quote": "Fa'aupuga",
         "loose": "Pito mou"
       },
-      "rename": "toe igoa",
-      "tune": "fa'aleleia"
+      "rename": "Toe igoa",
+      "tune": "Fa'aleleia"
     },
     "citations": {
       "title": "Sitaili fa'asino",
@@ -279,11 +296,16 @@
       "importSpaceLabel": "Auina mai se avanoa",
       "importSpaceHint": "Auina mai se avanoa i lenei su'esu'e mai se faletupe Writer (.zip) — se taiala fa'asaoina po'o se auina atu fa'aogatusa-faitoto'a mai se isi masini.",
       "importChooseFile": "Filifili faletupe…",
-      "importing": "o lo'o auina mai…",
+      "importing": "O lo'o auina mai…",
       "importFailed": "Na toilalo le auina mai: {{message}}",
       "comingSoonLabel": "Fa'atulagaina sili atu",
       "comingSoonHint": "Auina atu tele ma auina mai mai faitoto'a Markdown po'o fale Obsidian.",
-      "comingSoonTooltip": "Fuafuaina — e le'i maua nei."
+      "comingSoonTooltip": "Fuafuaina — e le'i maua nei.",
+      "storageLabel": "Puipuiga o le teuina",
+      "storageHint": "Pe ua malie le su'esu'e e puipui fa'amatalaga a lenei polokalama mai le fa'amamaina otometi. E otometi ona talosagaina; afai e fa'apipi'i le polokalama, e sili atu ona malie su'esu'e.",
+      "storagePersistent": "Ua puipuia",
+      "storageBestEffort": "Leai se fa'amautinoaga",
+      "storageUnsupported": "E le lagolagoina i lenei su'esu'e"
     },
     "data": {
       "title": "Ou fa'amaumauga",
@@ -300,11 +322,10 @@
     "about": {
       "title": "Fa'atatau",
       "subtitle": "Fa'amatalaga fausiaina ma so'otaga.",
-      "comingSoonBody": "Va'ai i le itulau /about mo le tala; o lenei laaau o le a iai ai fa'amatalaga fausiaina, laisene, ma suiga.",
       "versionLabel": "Lomiga",
       "versionValue": "{{version}}",
-      "buildLabel": "Fausiaina",
-      "buildValue": "fa'alotoifale",
+      "commitLabel": "Commit",
+      "builtLabel": "Na fausia",
       "licenseLabel": "Laisene",
       "licenseValue": "PolyForm Noncommercial 1.0.0",
       "linksLabel": "So'otaga",
@@ -314,28 +335,45 @@
         "feedback": "Auina su'esu'ega"
       }
     },
-    "account": {
-      "title": "Fa'amaumauga Talaaga",
-      "subtitle": "Ulufale, fa'aogatusa i masini, ma avanoa faigaluega fa'atasi.",
-      "comingSoonBody": "E le'i maua le fa'aogatusa ao nei — o Lotem e fa'alotoifale na'o. O le fa'amaumauga talaaga, ulufale, ma avanoa faigaluega fa'atasi o le a o'o mai pe a auina le fa'aogatusa.",
-      "signedOutLabel": "Ulufale",
-      "signedOutHint": "E le'i maua le fa'aogatusa ao. O lo'o i ai lenei e fa'aalia le mamanu.",
-      "signInButton": "Ulufale ma le imeli",
-      "syncLabel": "Fa'aogatusa lenei masini",
-      "syncHint": "Pe a uma ona e ulufale, o le a fa'asoa ou avanoa i isi masini."
-    },
     "typography": {
       "title": "Momotuhi",
-      "subtitle": "Fa'ataunuuga i lalolagi uma. E mafai e lalolagi ta'itasi ona fa'asuia.",
+      "subtitle": "Fa'atonuga masani mo upu o le fa'atonu i pepa uma. E mafai ona suia e pepa ta'itasi i le su'esu'e pepa.",
       "comingSoonBody": "Filifili momotuhi tusi, momotuhi fa'atagata, lapoa faitau fa'ataunuuga, maualuga laina, ma fua mo lalolagi fou.",
       "proseFontLabel": "Momotuhi tusi",
       "uiFontLabel": "Momotuhi fa'atagata",
       "proseSizeLabel": "Lapoa tusi",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Fa'ataunuuga mo lalolagi fou.",
       "lineHeightLabel": "Maualuga laina",
       "measureLabel": "Fua",
       "measureHint": "Lautele o le laina maualuga.",
-      "measureValue": "64 ch · ~620 px"
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "Mata'itusi o le fa'atonu",
+      "editorFontHint": "O le mata'itusi mo upu i le fa'atonu. E le suia ulutala ma isi vaega o le lau.",
+      "editorFontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Lautele tutusa"
+      },
+      "editorSizeLabel": "Tele o upu o le fa'atonu",
+      "editorSizeHint": "O le tele o upu i le fa'atonu. E a'afia ai na'o le fa'atonu.",
+      "editorSizeOptions": {
+        "sm": "La'itiiti",
+        "base": "Fa'ataunuuga",
+        "lg": "Lapoa",
+        "xl": "Lapoa tele"
+      },
+      "previewLabel": "Va'aiga muamua",
+      "previewBody": "E lele le toloa ae ma'au i le vai. O le ala i le pule o le tautua, ma e fuata mai le lumana'i i le poto.",
+      "perDocLabel": "Fa'ata'atiaga mata'itusi o le fa'atonu",
+      "perDocHint": "Sui le fa'atonuga masani lautele mo lenei pepa.",
+      "perDocFontLabel": "Ituaiga mata'itusi",
+      "perDocSizeLabel": "Tele o mata'itusi",
+      "perDocUseDefault": "Fa'aaoga le fa'atonuga masani",
+      "perDocInheritedSuffix": "(masani)",
+      "followA11yLabel": "Mulimuli i le tele o upu a le Mafai ona fa'aaogaina",
+      "followA11yHint": "A ola, e mulimuli fo'i upu o le fa'atonu i le tele o upu i le vaega Mafai ona fa'aaogaina. Tape ina ia tuto'atasi ai le tele o le fa'atonu."
     },
     "shortcuts": {
       "title": "Ala Puupuu",
@@ -374,7 +412,7 @@
       "keepLabel": "Taofi",
       "keepHint": "O va'aiga tuai o le a aveese aunoa.",
       "keepOptions": {
-        "last50": "50 mulimuli",
+        "last50": "50 Mulimuli",
         "days7": "7 aso",
         "days30": "30 aso"
       },
@@ -382,7 +420,7 @@
       "latestValue": "12 minute talu ai · 1,190 upu"
     },
     "sync": {
-      "title": "Fa'aogatusa",
+      "title": "Fa'aogatusa i le masini",
       "subtitle": "Auina ou avanoa i se faitoto'a e e filifilia. Fa'asino i se faitoto'a Google Drive, Dropbox, po'o iCloud e fa'aogatusa ai i masini.",
       "unsupportedTitle": "E le maua i lenei su'esu'e",
       "unsupportedBody": "E mana'omia e le fa'aogatusa faitoto'a le API Fa'aaogaina Fa'aagaga Faila, e maua i Chrome, Edge, ma isi su'esu'e Chromium i luga o le laulau. Suia i se su'esu'e e lagolagoina e fa'aaoga.",
@@ -410,8 +448,8 @@
       "neverSynced": "E le'i fa'aogatusaina",
       "justNow": "nei lava",
       "resultsTitle": "Fa'agasolosolo mulimuli",
-      "spaceOk": "ua fa'aogatusaina",
-      "spaceFailed": "na toilalo",
+      "spaceOk": "Ua fa'aogatusaina",
+      "spaceFailed": "Na toilalo",
       "historyTitle": "Fa'aogatusa tata",
       "historyEmpty": "E leai ni fa'aogatusa.",
       "columns": {
@@ -422,12 +460,12 @@
         "status": "Tulaga"
       },
       "kind": {
-        "auto": "aunoa",
-        "manual": "ma le lima"
+        "auto": "Aunoa",
+        "manual": "Ma le lima"
       },
       "status": {
-        "ok": "lelei",
-        "error": "sese"
+        "ok": "Lelei",
+        "error": "Sese"
       }
     },
     "space": {
@@ -467,8 +505,8 @@
           "quote": "Fa'aupuga",
           "loose": "Pito mou"
         },
-        "rename": "toe igoa",
-        "tune": "fa'aleleia"
+        "rename": "Toe igoa",
+        "tune": "Fa'aleleia"
       },
       "export": {
         "title": "Auina atu",
@@ -483,7 +521,7 @@
           "latex": "LaTeX"
         },
         "lastLabel": "Auina atu mulimuli",
-        "lastValue": "e lé o'o lava"
+        "lastValue": "E lé o'o lava"
       },
       "general": {
         "title": "Lautele",
@@ -506,7 +544,7 @@
         "linkLabel": "So'otaga fa'asoa",
         "linkHint": "Faitau na'o e pei o fa'ataunuuga. O aia tatau su'esu'ega e mulimuli i Sui.",
         "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
-        "copy": "kopi"
+        "copy": "Kopi"
       },
       "template": {
         "title": "Fa'ata'ita'i",
@@ -526,24 +564,24 @@
         "inviteLabel": "Vala'au e ala i imeli",
         "inviteHint": "O le a matou auina atu se so'otaga e auai ai i lenei avanoa.",
         "invitePlaceholder": "igoa@fa'ata'ita'i.com",
-        "inviteButton": "auina vala'au",
+        "inviteButton": "Auina vala'au",
         "membersLabel": "Sui",
         "roles": {
-          "owner": "ona",
-          "editor": "faatonu",
-          "viewer": "tagata va'ai"
+          "owner": "Ona",
+          "editor": "Faatonu",
+          "viewer": "Tagata va'ai"
         },
-        "you": "oe"
+        "you": "Oe"
       },
       "backups": {
         "title": "Taofi",
-        "subtitle": "Va'aiga lenei avanoa e pei o se .zip e mafai ona tikiake, taofi, ma toe fa'afo'i.",
+        "subtitle": "Pu'e se kopi o lenei avanoa o se .zip e mafai ona e aumai, teu ma toe fa'aaoga.",
         "retentionHint": "O lo'o taofia ai va'aiga {{count}} fou rawa — o mea tuai o le a aveese aunoa.",
-        "snapshotNow": "+ va'aiga nei",
-        "snapshotting": "o lo'o va'aiga…",
+        "snapshotNow": "Va'aiga nei",
+        "snapshotting": "O lo'o va'aiga…",
         "snapshotFailed": "Na toilalo le va'aiga: {{message}}",
         "historyTitle": "Tala'aga",
-        "empty": "E leai ni va'aiga — fai se tasi ma le + va'aiga nei.",
+        "empty": "E leai ni va'aiga — fai se tasi ma le “va'aiga nei”.",
         "columns": {
           "when": "Afe",
           "kind": "Ituaiga",
@@ -551,22 +589,21 @@
           "actions": ""
         },
         "kind": {
-          "manual": "ma le lima",
-          "auto": "aunoa",
-          "snapshot": "va'aiga"
+          "manual": "Ma le lima",
+          "auto": "Aunoa",
+          "snapshot": "Va'aiga"
         },
-        "download": "↓ tikiake",
-        "delete": "tapeese",
+        "download": "Tikiake",
+        "delete": "Tapeese",
         "deleteConfirm": "Tapeese lenei va'aiga? E le mafai ona toe fa'afo'i.",
         "deleted": "Ua tapeese le va'aiga.",
-        "justNow": "nei lava",
-        "restore": "↺ toe fa'afo'i",
-        "restoreUnavailable": "Na faia lenei va'aiga a'o le'i lagolagoina le toe fa'afo'i — e mafai na'o le tikiake.",
+        "justNow": "Nei lava",
+        "restore": "Toe fa'afo'i",
         "restoreDialogTitle": "Toe fa'afo'i lenei va'aiga?",
         "restoreDialogBody": "O le a sui mea uma o lenei avanoa i le va'aiga. O se va'aiga o le tulaga nei o le a fa'asaoina muamua, ina ia mafai ona e fa'aleaogaina lenei toe fa'afo'i.",
         "restoreConfirm": "Toe fa'afo'i",
         "restoreCancel": "Fa'aleaogaina",
-        "restoring": "o lo'o toe fa'afo'i…",
+        "restoring": "O lo'o toe fa'afo'i…",
         "restored": "Ua toe fa'afo'i le va'aiga.",
         "restoreFailed": "Na toilalo le toe fa'afo'i: {{message}}",
         "fileRestoreTitle": "O lo'o toe fa'afo'i mai se .zip ua tikiake?",
@@ -575,7 +612,7 @@
       "sync": {
         "title": "Fa'aogatusa",
         "subtitle": "Auina lenei avanoa i le faitoto'a ua so'o, ma le lima po'o se fa'apitoa. O le Fa'aogatusa e ese mai le Taofi.",
-        "folderHint": "So'o se faitoto'a i Fa'atulagaga Aofa'i → Fa'aogatusa. O le faitoto'a e tasi e fa'aaogaina mo avanoa uma.",
+        "folderHint": "Feso'ota'i se faila teu i le Fa'atulagaga Aofa'i → Fa'aogatusa i le masini. E tasi lava le faila teu e fa'aaoga mo avanoa uma.",
         "intervalHint": "Le auautia o le fa'aogatusa aunoa o lenei avanoa. Filifili Fa'ataunuuga e mulimuli ai i le fa'atulagaga fa'aogatusa aunoa aofa'i.",
         "syncNow": "Fa'aogatusa lenei avanoa"
       },
@@ -591,6 +628,283 @@
         "cancel": "Fa'aleaogaina",
         "confirm": "Tapeese avanoa"
       }
+    },
+    "pairing": {
+      "title": "Fa'apaaga se isi masini",
+      "subtitle": "E fa'aalia e se tasi masini se kōde, ae fa'ata'oto e le isi. Amata i soo se tasi.",
+      "qrLabel": {
+        "offer": "Kōde fa'apaaga mai lenei masini",
+        "answer": "Kōde tali mai lenei masini"
+      },
+      "payloadLabel": "Po o le kopi o lenei upu i le isi masini",
+      "tooLarge": "Ua telē tele lenei kōde fa'apaaga e fa'aalia ai. Fa'aleaoga ma toe taumafai.",
+      "symbolPosition": "Fa'ailoga {{index}} o le {{total}}",
+      "previousSymbol": "Muamua",
+      "nextSymbol": "Sosoo ai",
+      "creating": "O lo'o saunia le kōde o lenei masini…",
+      "failed": "E le'i mafai e lenei masini ona saunia se kōde fa'apaaga. Tapuni ma toe taumafai.",
+      "expired": "Ua mae'a le taimi o lenei kōde. Tapuni i masini uma e lua ma amata fou — e puupuu le taimi mo se kōde fou.",
+      "keyConfirmationFailed": "Na taofi le fa'apaaga ona e le'i mafai e masini ona fa'amaonia le ki fa'ailoga lilo lava e tasi. O lo'o i masini ta'itasi lava a latou tusitusiga. Siaki le feso'ota'iga ma toe taumafai. Fai kopi fa'asao o masini uma e lua a'o le'i suia fa'atulagaga o le fa'ailoga lilo.",
+      "keyMismatch": "E le'i mafai e lenei masini ona fa'amaonia le isi: na e fa'apaaga muamua i ai, ae na fa'aalia se fa'asinomaga ese. Aua ne'i toe fa'apaaga — aveese mai le lisi o masini ma, afai e te le'i fa'amoemoeina lenei mea, ia fa'aeteete po o le a le feso'ota'iga o e iai.",
+      "openLabel": "Fa'apaaga se isi masini",
+      "openHint": "Fa'aali se kōde e mafai ona fa'ata'oto e le isi masini, ina ia fa'aogatusa sa'o ai la'ua.",
+      "retention": {
+        "label": "Teu le tala fa'asolopito o le fa'aogatusa mo le",
+        "hint": "O masini e umi atu ona toesea e toe fausia mai mea o i ai nei, nai lo le toe fa'asolo o le tala fa'asolopito.",
+        "days": "Aso e {{count}}",
+        "oneYear": "Tausaga e 1"
+      },
+      "scan": {
+        "title": "Faitau le kōde mai le isi masini",
+        "cameraLabel": "Fa'asaga le mea pueata i le kōde",
+        "cameraStartLabel": "Fa'aaoga le mea pueata",
+        "cameraStopLabel": "Taofi le mea pueata",
+        "cameraScanningLabel": "O lo'o su'e se kōde…",
+        "cameraDeniedLabel": "Na te'ena le fa'atagaga o le mea pueata. E mafai lava ona e lafo se ata, po o le fa'apipi'i o le kōde i lalo.",
+        "cameraUnavailableLabel": "E leai se mea pueata i lenei masini. E mafai lava ona e lafo se ata, po o le fa'apipi'i o le kōde i lalo.",
+        "fileLabel": "Lafo se ata o le kōde",
+        "pasteLabel": "Po o le fa'apipi'i o upu o le kōde",
+        "submitLabel": "Fa'aaoga lenei kōde",
+        "unreadableLabel": "E le'i mafai ona faitau se kōde fa'apaaga mai lena ata.",
+        "unrecognised": "E le foliga o se kōde fa'apaaga mai le isi masini.",
+        "wrongSession": "O lena kōde e a se isi taumafaiga fa'apaaga. Amata fou e fa'aaoga ai.",
+        "progress_one": "Ua faitau fa'ailoga e {{received}} o le {{total}}. O lo'o totoe e fa'ata'oto: fa'ailoga {{missing}}.",
+        "progress_other": "Ua faitau fa'ailoga e {{received}} o le {{total}}. O lo'o totoe e fa'ata'oto: fa'ailoga {{missing}}.",
+        "complete": "Ua faitau uma fa'ailoga."
+      },
+      "authenticating": "O lo'o siaki le kōde mai le isi masini…",
+      "confirm": {
+        "title": "Siaki pe tutusa kōde",
+        "body": "E tatau ona fa'aalia i masini uma e lua numera e ono e tutusa. Fa'aauau pe afai na'o lena mea.",
+        "codeLabel": "Kōde fa'amaonia",
+        "action": "E tutusa kōde",
+        "mismatch": "Afai e eseese, tapuni lenei ma amata fou."
+      },
+      "complete": {
+        "title": "Ua fa'apaaga masini",
+        "body": "Ua fa'atuatuaina nei e lenei masini ma lau isi masini le tasi le isi."
+      },
+      "startStep": {
+        "body": "E fa'aalia e se tasi masini se kōde ma fa'ata'oto e le isi. Filifili le mea e fai muamua e lenei masini.",
+        "showAction": "Fa'aali se kōde e amata ai le fa'apaaga",
+        "scanAction": "Fa'ata'oto le kōde i le isi masini"
+      },
+      "offerStep": {
+        "body": "I le isi masini, tatala le “Fa'apaaga se isi masini”, ona fa'ata'oto lea o lenei kōde.",
+        "scanAction": "Ua mae'a ona fa'ata'oto — fa'ata'oto lana tali",
+        "showAction": "Toe fa'aali la'u kōde",
+        "ownCode": "O le kōde lava lena a lenei masini. Fa'ata'oto le kōde o lo'o i le isi."
+      },
+      "replyStep": {
+        "body": "Toeitiiti mae'a. Fa'ata'oto lenei tali i le masini na e amata ai.",
+        "revealAction": "Fa'aali le kōde mo le isi masini",
+        "done": "Ua fa'ata'oto le kōde",
+        "showAction": "Toe fa'aali le kōde"
+      }
+    },
+    "devices": {
+      "title": "Fa'aogatusa o masini",
+      "subtitle": "Ia tutusa au tusitusiga i au masini uma. E feso'ota'i sa'o masini le tasi i le isi — e leai se mea e ui atu i se 'auaunaga.",
+      "list": {
+        "empty": "E le'i iai ni isi masini. Fa'apaaga se tasi ina ia tutusa au tusitusiga i mea uma e lua.",
+        "thisDevice": "Lenei masini",
+        "removed": "Ua aveese",
+        "added": "Na fa'apaaga i le {{date}}",
+        "lastConnected": "Na feso'ota'i mulimuli {{when}}",
+        "neverConnected": "E le'i feso'ota'i talu ona fa'apaaga",
+        "remove": "Aveese",
+        "linkConnected": "Ua feso'ota'i",
+        "linkConnecting": "O lo'o feso'ota'i",
+        "linkDropped": "Ua motusia",
+        "linkIdle": "E le o feso'ota'i",
+        "reconnect": "Toe so'o",
+        "reconnectLabel": "Toe feso'ota'i {{name}}",
+        "reconnectUnnamed": "Toe feso'ota'i lenei masini fa'apaaga",
+        "removalLimitation": "O le aveeseina o se masini e motusia ai loa ma taofia ai mai le toe feso'ota'i, ae e le mafai ona tape ai tusitusiga ua leva ona iai. Fa'apea o lo'o i se masini leiloa pea mea uma sa i ai. E le tumau le aveeseina: a toe fa'apaaga le masini — ma toe fa'amaonia numera i itu uma e lua — e toe fo'i mai le fa'aogatusa."
+      }
+    },
+    "profile": {
+      "title": "Talaaga",
+      "subtitle": "Pe fa'apefea ona e fa'aalia pe a galulue fa'atasi. E teu na'o lenei masini.",
+      "nameLabel": "Igoa fa'aali",
+      "nameHint": "E fa'aalia i tafatafa o lau fa'asino pe a galulue fa'atasi. E filifili i ai oe.",
+      "namePlaceholder": "Leai se igoa",
+      "hueLabel": "Lanu o le i ai",
+      "hueHint": "O le lanu e fa'aalia ai lau fa'asino ma lau filifiliga i isi.",
+      "hues": {
+        "presence-1": "Lanu 'ele'ele",
+        "presence-2": "Lanumoana ma'a",
+        "presence-3": "Lanumeamata limu",
+        "presence-4": "Lanu palamu",
+        "presence-5": "Lanu 'ele"
+      },
+      "privacyNotice": "E le tu'ua lava e lou talaaga lenei masini. E fa'ailoga ai au tusitusiga ma lau fa'asino pe a e galue i ni vaega se tele."
+    },
+    "cloud": {
+      "title": "Fa'aogatusa i le ao (beta)",
+      "subtitle": "Fa'aogatusa lenei avanoa i au masini. E fa'ailoga lilo tusitusiga i lenei masini a'o le'i lafoina — e le mafai lava ona matou faitauina.",
+      "signIn": "Saini i totonu",
+      "signOut": "Saini i fafo",
+      "signInHint": "Seti muamua lau fuaitau faalilolilo — e le mafai ona amata le fa'aogatusa se'ia mafai ona fa'ailoga lilo au tusitusiga.",
+      "signInBlocked": "O lo'o i lenei masini ni tusitusiga e le'i fa'ailoga liloina. Seti muamua lau fuaitau faalilolilo, ina ia fa'ailoga lilo a'o le'i fa'aogatusaina.",
+      "signInFailed": "E le'i manuia le saini i totonu. Toe taumafai.",
+      "ack": {
+        "title": "A'o e le'i saini i totonu",
+        "description": "O le fa'aogatusa i le ao iinei e na'o le fa'aalia o le auala e galue ai le fa'aogatusa.",
+        "noServer": "E leai se 'auaunaga a le polokalama lava ia — o se polokalama e galue i lau masini, ma o iina fo'i o i ai au tusitusiga. E ofoina atu le fa'aogatusa e ala i le Dexie Cloud e fa'ata'ita'i ai.",
+        "evaluation": "O le saini i totonu e otometi ona faia ai se teugatupe fa'ata'ita'i, pe afai e le'i iai sau. E na'o aso e 3 e tumau ai teugatupe fa'ata'ita'i — a mae'a, e ono leiloa le teugatupe ma fa'amatalaga ua fa'aogatusaina.",
+        "confirmLabel": "Ou te malamalama o se teugatupe fa'ata'ita'i le tumau lenei ma e ono leiloa fa'amatalaga ua fa'aogatusaina pe a mae'a aso e 3",
+        "backupLabel": "Ua ou fa'aola le fa'aogatusa o masini ma/po o le kopi fa'asao (e filifili i ai)",
+        "continue": "Fa'aauau",
+        "cancel": "Faaleaogaina"
+      },
+      "keyless": {
+        "checkingTitle": "O lo'o aumai lau teugatupe…",
+        "checkingBody": "O lo'o siaki pe ua iai se ki fa'ailoga lilo o lau teugatupe. E puupuu lava le taimi.",
+        "fetchFailedTitle": "E le'i mafai ona aumai lau teugatupe",
+        "fetchFailedBody": "E le'i mafai ona matou o'o i le 'auaunaga fa'aogatusa e siaki ai lau teugatupe. O lo'o saogalemu au tusitusiga i lenei masini.",
+        "fetchRetry": "Toe taumafai",
+        "offlineTitle": "Ua e le o i luga o le initaneti",
+        "offlineBody": "O le a matou fa'amae'aina le aumaia o lau teugatupe pe a e toe fo'i i le initaneti.",
+        "lockedTitle": "Ua loka au tusitusiga i lenei masini",
+        "lockedBody": "Ua iai le ki fa'ailoga lilo o lenei teugatupe. Tusi le fuaitau faalilolilo na e faia i se isi masini e tatala ai iinei.",
+        "lockedAction": "Tatala nei",
+        "noKeyTitle": "E le'i iai se ki fa'ailoga lilo o lenei teugatupe",
+        "noKeyBody": "Seti se fuaitau faalilolilo e fa'ailoga lilo ai au tusitusiga a'o le'i fa'aogatusaina. O le a e fa'aaogaina fo'i e tatala ai isi au masini.",
+        "noKeyAction": "Seti le fa'ailoga lilo"
+      },
+      "forgetDevice": "Fa'agalo le fa'ailoga lilo i lenei masini",
+      "forgetDeviceHint": "E aveese ai le ki mai lenei su'esu'e. E le a'afia fa'amatalaga ua fa'aogatusaina ma isi au masini.",
+      "setUp": "Seti le fa'ailoga lilo",
+      "unlock": "Tatala i lenei masini",
+      "email": {
+        "label": "Imeli",
+        "placeholder": "oe@example.com",
+        "submit": "Fa'aauau",
+        "cancel": "Faaleaogaina"
+      },
+      "otp": {
+        "label": "Kōde fa'atasi",
+        "submit": "Fa'amaonia",
+        "cancel": "Faaleaogaina"
+      },
+      "passphrase": {
+        "title": "Fai lau fuaitau faalilolilo",
+        "description": "E fa'ailoga lilo e le fuaitau faalilolilo au tusitusiga a'o le'i lafoina. Filifili se mea umi e te manatua — ia 12 mata'itusi pe sili atu.",
+        "label": "Fuaitau faalilolilo",
+        "confirmLabel": "Fa'amaonia le fuaitau faalilolilo",
+        "placeholder": "Ia 12 mata'itusi pe sili atu",
+        "tooShort": "Fa'aaoga ni mata'itusi se 12 pe sili atu.",
+        "mismatch": "E le tutusa fuaitau faalilolilo.",
+        "strength": "Malosi",
+        "hintWeak": "Vaivai",
+        "hintFair": "Feololo",
+        "hintStrong": "Malosi tele",
+        "submit": "Fai",
+        "cancel": "Faaleaogaina"
+      },
+      "unlockDialog": {
+        "title": "Tatala lenei masini",
+        "description": "Tusi lau fuaitau faalilolilo e tatala ai le lilo o au tusitusiga i lenei masini.",
+        "label": "Fuaitau faalilolilo",
+        "submit": "Tatala",
+        "cancel": "Faaleaogaina",
+        "wrong": "E le tutusa lena fuaitau faalilolilo. Toe taumafai, pe fa'aaoga lau kōde toe maua.",
+        "useRecovery": "Fa'aaoga se kōde toe maua nai lo lena",
+        "recoveryLabel": "Kōde toe maua",
+        "recoverySubmit": "Toe maua",
+        "recoveryWrong": "E le fetaui lena kōde toe maua ma lenei teugatupe.",
+        "noEscrow": "E le'i iai se ki e tatala i lenei masini. Saini muamua i totonu — e sau le ki fa'ailoga lilo ma fa'amatalaga o lau teugatupe.",
+        "failed": "Na iai se fa'aletonu a'o tatalaina. Toe taumafai."
+      },
+      "recovery": {
+        "title": "Teu lau kōde toe maua",
+        "description": "E na'o le pau lea o le auala e toe fo'i ai i au tusitusiga fa'ailoga lilo pe a galo i masini uma le fuaitau faalilolilo. Teu i se mea saogalemu — e le mafai ona matou toe fa'aalia.",
+        "passphraseNote": "E faigofie le manatua o le fuaitau faalilolilo i lenei masini, ma e puipuia ai le kopi i a matou 'auaunaga — ae e le fesoasoani pe a leiloa pe gaoia le masini.",
+        "codeNote": "E na'o le kōde toe maua le auala e toe fo'i ai pe a galo i masini uma le fuaitau faalilolilo. Afai e leiloa uma le fuaitau ma lenei kōde, e le mafai ona toe maua au tusitusiga.",
+        "confirmStored": "Ua ou teuina la'u kōde toe maua i se mea saogalemu",
+        "done": "Maeʻa"
+      },
+      "status": {
+        "label": "Fa'aogatusa",
+        "initial": "O lo'o amata",
+        "notInSync": "O lo'o fa'atali le fa'aogatusa",
+        "pushing": "O lo'o lafo suiga",
+        "pulling": "O lo'o aumai suiga",
+        "inSync": "Ua fa'afouina",
+        "offline": "Le o i luga o le initaneti",
+        "error": "Fa'afitauli o le fa'aogatusa"
+      },
+      "reconcile": {
+        "failedTitle": "E le'i mafai ona mae'a le fa'aogatusa",
+        "failedBody": "O lo'o iai ni suiga mai isi au masini e le'i o'o mai. O lo'o saogalemu au tusitusiga — e leai se mea na leiloa.",
+        "retry": "Toe taumafai"
+      },
+      "disclosure": {
+        "title": "Mea e mafai ma le mafai ona va'aia e le 'auaunaga",
+        "hiddenTitle": "Mea e le va'aia lava",
+        "visibleTitle": "Mea e va'aia",
+        "encrypted": "Au tusitusiga. O mea o i totonu o pepa ma fa'amatalaga, ulutala, fa'ailoga ma fa'amatalaga o fa'asino e fa'ailoga lilo i lenei masini a'o le'i lafoina, o lea e teu ai e le 'auaunaga na'o upu fa'ailoga lilo.",
+        "ids": "Fa'ailoga o fa'amaumauga ma le auala e feso'ota'i ai",
+        "timestamps": "Taimi na faia ma suia ai fa'amaumauga",
+        "kinds": "Ituaiga o fa'amatalaga, fa'atasi ma ki ma tausaga o fa'asino",
+        "email": "Le tuatusi imeli e te saini ai i totonu",
+        "network": "Taimi o le fa'aogatusa ma lau tuatusi IP"
+      },
+      "conflict": {
+        "bannerTitle": "Na loka nei fa'amatalaga i se isi masini",
+        "bannerBody": "Tusi le fuaitau faalilolilo na e faia iina e tatala ai.",
+        "bannerAction": "Tatala nei",
+        "unlockTitle": "Tatala au fa'amatalaga",
+        "unlockDescription": "Tusi le fuaitau faalilolilo na e faia i lau isi masini. O le a e fa'aaogaina lena mai le taimi nei.",
+        "unlockLabel": "Fuaitau faalilolilo",
+        "unlockSubmit": "Tatala",
+        "unlockWrong": "E le tutusa lena fuaitau faalilolilo. Toe taumafai.",
+        "noPassphrase": "E leai sa'u fuaitau faalilolilo lena",
+        "eraseTitle": "Tape le kopi o le teugatupe?",
+        "eraseBody": "A fa'aogatusa lenei masini, e tape e Writer fa'amatalaga ma mea fa'apipi'i fa'ailoga lilo o le teugatupe. E tumau tusitusiga e mafai ona e tatalaina i lenei masini.",
+        "eraseWarningTitle": "E le mafai ona toe fa'afo'i",
+        "eraseWarningBody": "E le mafai ona toe maua le kopi ua tapeina mai lau teugatupe. Atonu o lo'o i isi masini pea ni kopi ma ni kopi fa'asao.",
+        "eraseFailed": "E le'i mafai e Writer ona tape le kopi o le teugatupe. Siaki ua e saini i totonu o le teugatupe sa'o ma toe taumafai, pe toe fo'i e tatala au fa'amatalaga.",
+        "eraseWord": "TAPE",
+        "eraseConfirmLabel": "Tusi le {{word}} e fa'amaonia ai",
+        "eraseConfirm": "Tape le kopi o le teugatupe",
+        "eraseBack": "Toe foi"
+      },
+      "deviceLimit": {
+        "title": "Ua fa ni masini o lenei teugatupe",
+        "body": "O lo'o i le beta le fa'aogatusa i le ao ma e lagolagoina masini e fa i le taimi nei. Fa'amatu'u le avanoa o se masini e te le toe fa'aaogaina, pe saini i fafo i se tasi, ona toe taumafai lea iinei.",
+        "betaNotice": "O lo'o i le beta le fa'aogatusa i le ao: masini e fa i le teugatupe i le taimi nei, ae tele atu mulimuli ane. Teu ni kopi fa'asao o tusitusiga taua i se masini e tasi pe sili atu."
+      },
+      "devices": {
+        "title": "Au masini",
+        "count": "{{used}} o masini e {{limit}} o lo'o fa'aaogaina",
+        "thisDevice": "Lenei masini",
+        "deviceLabel": "Masini {{number}}",
+        "thisDeviceBadge": "Lenei masini",
+        "inactiveBadge": "Le galue",
+        "joined": "Na auai i le {{date}}",
+        "lastSeen": "Na va'aia mulimuli {{when}}",
+        "empty": "E le'i iai ni masini. E fa'aopoopo lenei i le lisi pe a fa'ailoga lilo au tusitusiga.",
+        "signOut": "Saini i fafo",
+        "signOutAria": "Saini i fafo i lenei masini",
+        "revoke": "Fa'amatu'u le avanoa",
+        "revokeAria": "Fa'amatu'u le avanoa o {{name}}",
+        "revokeTitle": "Fa'amatu'u le avanoa o lenei masini?",
+        "revokeBody": "E avanoa loa, o lea e mafai ai e se isi masini ona ave. E talosagaina le masini e saini i fafo, ae fa'aauau pea ona fa'aogatusa se'ia o'o i lena taimi.",
+        "revokeConfirm": "Fa'amatu'u le avanoa",
+        "revokeCancel": "Faaleaogaina"
+      },
+      "revoked": {
+        "title": "Ua fa'amatu'u le avanoa o lenei masini i lau teugatupe",
+        "body": "Ua leai se avanoa o i ai. Saini i fafo e fa'amae'a ai — e tumau au tusitusiga i lenei masini."
+      },
+      "backupNudge": {
+        "title": "O lo'o na'o lenei masini nei fa'amatalaga",
+        "body": "Saini i totonu e fai ai ni kopi fa'asao. Se'ia o'o i lena taimi, a fa'amama le su'esu'e e leiloa ai."
+      },
+      "tabTitle": "Fa'aogatusa i le ao",
+      "tabSubtitle": "Saini i totonu e fa'aogatusa ai au tusitusiga i masini e ala i le ao, ua fa'ailoga lilo ina ia le mafai e le 'auaunaga ona faitau."
     }
   },
   "notFound": {
@@ -605,55 +919,96 @@
     "headingAccent": "o lo'o e amata?",
     "chooseLegend": "Filifili se fa'ata'ita'i",
     "stage": {
-      "pre-alpha": "fa'ataoto",
-      "alpha": "amata",
-      "beta": "beta"
+      "pre-alpha": "Fa'ataoto",
+      "alpha": "Amata",
+      "beta": "Beta"
     },
     "nameLabel": "Igoa",
     "tagLabel": "Fa'ailoga",
-    "syncLabel": "fa'aogatusa ao —",
-    "syncValue": "pi'o, fa'alotoifale",
+    "syncLabel": "Fa'aogatusa ao —",
+    "syncValue": "Pi'o, fa'alotoifale",
     "syncTooltip": "E le maua le fa'aogatusa ao — o lenei polokalame e fa'alotoifale na'o nei.",
-    "creating": "o lo'o faia…",
-    "submitLabel": "ulufale {{name}} →",
-    "newSpace": "avanoa fou",
-    "back": "toe fo'i"
+    "creating": "O lo'o faia…",
+    "submitLabel": "Ulufale {{name}}",
+    "newSpace": "Avanoa fou",
+    "back": "Toe fo'i",
+    "lock": {
+      "mismatchTitle": "Ua suia le ki fa'ailoga lilo o lau teugatupe",
+      "mismatchBody": "E ese le ki a lenei masini, o lea ua taofi ai le faia o avanoa. Fofo le fete'ena'iga o ki i fa'atulagaga o le teugatupe.",
+      "keylessTitle": "Ua loka au tusitusiga i lenei masini",
+      "keylessBody": "Ua e saini i totonu e aunoa ma se ki fa'ailoga lilo, o lea ua taofi ai le faia o avanoa. Tatala pe seti le fa'ailoga lilo i fa'atulagaga o le teugatupe.",
+      "lockedTitle": "Ua loka au tusitusiga",
+      "lockedBody": "E le'i mafai ona fai le avanoa ona ua loka le fa'ailoga lilo i lenei masini. Fofo i fa'atulagaga o le teugatupe, ona toe taumafai lea.",
+      "failedTitle": "Na iai se fa'aletonu",
+      "failedBody": "E le'i mafai ona fai le avanoa. Toe taumafai.",
+      "action": "Tatala fa'atulagaga o le fa'aogatusa i le ao"
+    }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} e le'i fa'asoloa",
-    "title": "Brain space",
-    "mobileWarning": "O le Brain space e sili atu ona lelei i luga o se laulau tetele.",
-    "mobileNote": "O le vaaiga e mana'omia se isumu po'o se pa'u.",
-    "openInWrite": "Tatala i le Tusitusi →"
+    "headerCount": "Brain space · {{count}} e le'i fa'asoloa"
+  },
+  "notebook": {
+    "choosePhotos": "Filifili ata",
+    "takePhoto": "Pu'e se ata",
+    "emptyTitle": "E le'i iai ni itulau",
+    "emptyBody": "Fa'aopoopo se ata pe filifili ni ata se tele e amata ai lenei api.",
+    "processing": "O lo'o saunia itulau o le api…",
+    "importError": "E le'i mafai ona fa'aopoopo le ata na filifilia",
+    "remainingPhotos_zero": "Ua tumu lenei api. Tape se itulau pe filifili se isi api.",
+    "remainingPhotos_one": "E mafai ona e fa'aopoopo se isi ata e 1 i lenei api. Filifili na'o se ata e tasi e toe taumafai ai.",
+    "remainingPhotos_other": "E mafai ona e fa'aopoopo ni ata e o'o i le {{count}} i lenei api. Fa'aitiiti ata e toe taumafai ai.",
+    "pageUnavailable": "E le o maua le ata o lenei itulau.",
+    "loading": "O lo'o uta le api…",
+    "pageRail": "Itulau o le api",
+    "pageLabel": "Itulau {{page}}",
+    "pagePosition": "Itulau {{current}} o le {{total}}",
+    "previousPage": "Itulau muamua",
+    "nextPage": "Itulau o lo'o mulimuli",
+    "pageActions": "Gaioiga o le itulau",
+    "rotateClockwise": "Fa'ata'amilo i le itu taumatau",
+    "moveEarlier": "Ave i luma",
+    "moveLater": "Ave i tua",
+    "deletePage": "Tape le itulau",
+    "deletePageTitle": "Tape le itulau?",
+    "deletePageDescription": "O le a tape e fa'avavau le itulau ma ona ata ua teuina.",
+    "cancel": "Faaleaogaina",
+    "originalView": "Uluai ata",
+    "vectorView": "Vector",
+    "vectorPage": "Itulau {{page}} vector",
+    "vectorInvalid": "E le'i mafai ona fa'amaonia le itulau vector ua teuina. O lo'o maua pea le uluai ata.",
+    "pageActionError": "E le'i mafai ona fa'afou lenei itulau o le api"
   },
   "brainSpace": {
     "canvas": {
-      "emptyTitle": "amata lafo",
-      "emptyHint": "filifili se ituaiga kaate i lalo",
-      "pendingHint": "kiliki-shift i se isi manatua e so'o · esc e fa'aleaogaina"
+      "pdfFailed": "E le'i mafai ona fa'aopoopo lenei PDF i le BrainSpace. Siaki o lo'o i le faletusi o lenei avanoa le faila ma toe taumafai.",
+      "emptyTitle": "Amata lafo",
+      "emptyHint": "Filifili se ituaiga kaate i lalo",
+      "pendingHint": "Kiliki-shift i se isi manatua e so'o · esc e fa'aleaogaina"
     },
     "note": {
       "deleteNote": "Tapeese manatua",
       "addPicture": "Fa'aopoopoina ata",
-      "addPictureCta": "fa'aopoopoina se ata",
+      "addPictureCta": "Fa'aopoopoina se ata",
       "openLinkedDoc": "Tatala pepa ua so'o",
+      "openLinkedPdf": "Tatala le PDF ua so'oina",
+      "pdfUnavailable": "E le o maua le PDF",
       "fetchedContent": "Mea ua maua",
       "openDetailsLabel": "Tatala fa'amatalaga",
       "openDetailsTitle": "Tatala pane fa'amatalaga",
-      "titlePlaceholder": "ulutala",
-      "addTitleCta": "+ ulutala",
-      "bodyEmpty": "(kiliki e tusitusi)",
+      "titlePlaceholder": "Ulutala",
+      "addTitleCta": "Ulutala",
+      "bodyEmpty": "(Kiliki e tusitusi)",
       "viewImage": "Va'ai {{name}}",
       "removeImage": "Aveese {{name}}",
       "resize": "Suia lapoa o manatua",
       "days": {
-        "sun": "sap",
-        "mon": "mon",
-        "tue": "tue",
-        "wed": "wen",
-        "thu": "fia",
-        "fri": "fal",
-        "sat": "sas"
+        "sun": "Sap",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wen",
+        "thu": "Fia",
+        "fri": "Fal",
+        "sat": "Sas"
       }
     },
     "drawer": {
@@ -666,7 +1021,7 @@
       "bodyPlaceholder": "Tusia se mea…",
       "picturesLabel": "Ata",
       "addPicture": "Fa'aopoopoina ata",
-      "pictureLimitHint": "ua o'o i le tapula'a {{count}} — aveese se tasi e fa'aopoopoina se isi.",
+      "pictureLimitHint": "Ua o'o i le tapula'a {{count}} — aveese se tasi e fa'aopoopoina se isi.",
       "linkedDocLabel": "Pepa ua So'o",
       "noLinkedDoc": "— E leai se pepa ua so'o —",
       "untitledDoc": "E leai se ulutala",
@@ -674,10 +1029,25 @@
       "incomingConnection": "Soʻotaga e sau i totonu",
       "outgoingConnection": "Soʻotaga e alu i fafo",
       "connectionsHeading": "So'otaga ({{count}})",
-      "connectionsEmpty": "kiliki-shift i se isi manatua i le vaaiga e so'o.",
+      "connectionsEmpty": "Kiliki-shift i se isi manatua i le vaaiga e so'o.",
       "untitledNote": "(e leai se ulutala)",
       "removeConnection": "Aveese so'otaga",
       "deleteNote": "Tapeese manatua"
+    },
+    "kinds": {
+      "note": "Manatu",
+      "char": "Tagata",
+      "place": "Nofoaga",
+      "lore": "Tala tu'u",
+      "question": "Fesili",
+      "source": "Puna",
+      "claim": "Fa'amatalaga taua",
+      "figure": "Ata fa'ata'ita'i",
+      "todo": "Mea e fai",
+      "loose-end": "Mea e le'i mae'a",
+      "blank": "Gaogao",
+      "image": "Ata",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -711,10 +1081,10 @@
     "title": "Fa'asino",
     "breadcrumb": "Puna / ",
     "entries": "{{count}} ulufale",
-    "searchPlaceholder": "tusitala, fa'ailoga, tausaga…",
-    "upload": "↑ tukiake .bib / .ris",
-    "add": "+ fa'aopoopo",
-    "cancel": "× fa'aleaogaina",
+    "searchPlaceholder": "Tusitala, fa'ailoga, tausaga…",
+    "upload": "Tukiake .bib / .ris",
+    "add": "Fa'aopoopo",
+    "cancel": "Fa'aleaogaina",
     "columns": {
       "tag": "Fa'ailoga",
       "authors": "Tusitala",
@@ -728,13 +1098,13 @@
     "summary": "{{filtered}} fa'aalia · {{shown}} i lenei itulau",
     "prevPage": "Itulau muamua",
     "nextPage": "Itulau o lo'o mulimuli",
-    "empty": "e leai ni fa'asino",
-    "noMatch": "e leai ni laina e fetaui ma lau su'esu'ega.",
-    "importHint": "auina mai se .bib po'o fa'aopoopoina se tasi ma le lima.",
+    "empty": "E leai ni fa'asino",
+    "noMatch": "E leai ni laina e fetaui ma lau su'esu'ega.",
+    "importHint": "Auina mai se .bib po'o fa'aopoopoina se tasi ma le lima.",
     "pasteHeader": "Fa'apipi'i BibTeX po'o se ulutala",
-    "addCitation": "fa'aopoopo fa'asino",
-    "manualCancel": "fa'aleaogaina",
-    "adding": "o lo'o fa'aopoopoina…",
+    "addCitation": "Fa'aopoopo fa'asino",
+    "manualCancel": "Fa'aleaogaina",
+    "adding": "O lo'o fa'aopoopoina…",
     "parsing": "O lo'o su'esu'e {{name}}…",
     "imported": "Ua auina mai {{added}} fa'asino{{addedPlural}}{{skippedSuffix}}.",
     "skippedSuffix": ", prukana {{skipped}} tutusa{{skippedPlural}}",
@@ -745,11 +1115,11 @@
     "unknownAuthor": "(unknown)",
     "unknownError": "sese e le iloa",
     "edit": {
-      "save": "fa'asao",
-      "saving": "o lo'o fa'asao…",
-      "cancel": "fa'aleaogaina",
-      "delete": "tapeese",
-      "edit": "fa'asuia",
+      "save": "Fa'asao",
+      "saving": "O lo'o fa'asao…",
+      "cancel": "Fa'aleaogaina",
+      "delete": "Tapeese",
+      "edit": "Fa'asuia",
       "tagLabel": "Fa'ailoga",
       "authorsLabel": "Tusitala",
       "titleLabel": "Ulutala",
@@ -764,12 +1134,12 @@
     },
     "bulk": {
       "selectedSummary": "{{count}} ua filifilia",
-      "deleteSelected": "tapeese",
-      "setTypePrompt": "tu'u ituaiga",
+      "deleteSelected": "Tapeese",
+      "setTypePrompt": "Tu'u ituaiga",
       "setTypeAria": "Tu'u ituaiga mo fa'asino ua filifilia",
-      "chooseOption": "filifili…",
+      "chooseOption": "Filifili…",
       "ariaLabel": "Gaoioiga tele",
-      "clearSelection": "tape'e",
+      "clearSelection": "Tape'e",
       "deleted": "Ua tapeese {{count}} fa'asino.",
       "typeApplied": "Ua tu'u le ituaiga {{type}} i {{count}} fa'asino.",
       "confirmDelete": "Tapeese {{count}} fa'asino? E le mafai ona toe fa'afo'i."
@@ -780,7 +1150,7 @@
       "selectCitationAria": "Filifili fa'asino {{key}}",
       "collapseCitationAria": "Fa'apuupuu fa'asino {{key}}",
       "usedCount": "{{count}}× fa'aaogaina",
-      "unused": "e le fa'aaogaina",
+      "unused": "E le fa'aaogaina",
       "copyTag": "Kopi fa'ailoga",
       "copyTagAria": "Kopi fa'ailoga {{value}}",
       "copiedTitle": "Ua kopia",
@@ -788,6 +1158,157 @@
     },
     "manualAdd": {
       "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Faletusi",
+    "heading": "Faletusi",
+    "emptyCaption": "Lafo se PDF e faitau ma fa'ailoga i tafatafa o au tusitusiga.",
+    "upload": {
+      "action": "Fa'aopoopo PDF",
+      "busy": "O lo'o fa'aopoopo le PDF…",
+      "reason": {
+        "failed": "E le'i mafai ona lafo {{name}}.",
+        "mime": "E le o se PDF {{name}}.",
+        "size": "Ua sili atu {{name}} i le tapula'a 50 MB.",
+        "not-pdf": "E le o se PDF sa'o {{name}}.",
+        "corrupt": "E le'i mafai ona faitau {{name}} — atonu ua leaga."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "Itulau e {{count}}",
+      "pages_other": "Itulau e {{count}}",
+      "openAria": "Tatala {{name}}",
+      "deleteAria": "Tape {{name}}",
+      "deleteTitle": "Tape lenei PDF?",
+      "deleteDescription": "O le a tape ona fa'amamafa. E tumau upu o fa'amatalaga ae leiloa le puna.",
+      "deleteConfirm": "Tapeese",
+      "deleteCancel": "Faaleaogaina"
+    },
+    "row": {
+      "highlights_one": "Fa'amamafa e {{count}}",
+      "highlights_other": "Fa'amamafa e {{count}}",
+      "noHighlights": "—",
+      "menuAria": "Gaioiga mo {{name}}",
+      "menuOpen": "Tatala",
+      "menuDelete": "Tape…"
+    },
+    "list": {
+      "counts": "PDF e {{pdfs}} · fa'ailoga e {{annotations}}",
+      "searchPlaceholder": "Su'e ulutala, tusitala, fa'ailoga…",
+      "searchLabel": "Su'e i le faletusi",
+      "filtersLabel": "Fa'amama le faletusi",
+      "filterAll": "Uma",
+      "filterUnread": "Le'i faitauina",
+      "filterAnnotated": "Iai fa'ailoga",
+      "filterCited": "Ua fa'asinoina",
+      "citedUnavailable": "E mana'omia feso'ota'iga o fa'asino — e le'i maua.",
+      "sortValue": "Fa'avasega: {{value}}",
+      "sortRecent": "Lata mai",
+      "sortName": "Igoa",
+      "sortPages": "Itulau",
+      "groupToday": "Fa'aopoopo i le aso",
+      "groupThisWeek": "I le amataga o lenei vaiaso",
+      "empty": "E leai se PDF e fetaui.",
+      "footerShowing": "O lo'o fa'aalia le {{shown}} o le {{total}} · Tu'u faila i soo se mea i lenei itulau",
+      "footerBrainSpace": "E filifili i ai le fa'aopoopo i le <strong>brain space</strong> — mai le faitau, pe toso se laina i le laupapa",
+      "dropHint": "Tu'u PDF iinei e fa'aopoopo ai"
+    },
+    "viewer": {
+      "prevPage": "Itulau muamua",
+      "nextPage": "Itulau o lo'o mulimuli",
+      "pageReadout": "Itulau {{page}} / {{total}}",
+      "pageLabel": "Itulau {{page}} o le {{total}}",
+      "loading": "O lo'o fa'aalia le itulau…",
+      "errorTitle": "E le'i mafai ona fa'aalia lenei PDF.",
+      "errorBody": "Atonu ua leaga le faila, pe e le'i mafai ona amata le faitau.",
+      "retry": "Toe taumafai"
+    }
+  },
+  "mediaViewer": {
+    "back": "Toe fo'i i le faletusi",
+    "missingTitle": "E le'i maua le PDF",
+    "missingCaption": "Ua le o toe i le faletusi lenei PDF."
+  },
+  "mediaPicker": {
+    "title": "Filifili se PDF",
+    "description": "Fa'apipi'i se PDF mai lau faletusi, pe lafo se mea fou.",
+    "empty": "E le'i iai ni PDF — lafo se tasi e fa'apipi'i ai.",
+    "choose": "Filifili"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Samasama",
+      "pink": "Piniki",
+      "blue": "Lanumoana",
+      "green": "Lanumeamata",
+      "ash": "Lavene"
+    },
+    "markAria": "Fa'amamafa, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Fa'ailoga le filifiliga",
+    "underline": "Laina i lalo",
+    "strikethrough": "Laina soloi",
+    "note": "Fa'amatalaga",
+    "cite": "Upu sii",
+    "noteEyebrow": "It. {{page}} · Fa'amamafa + fa'amatalaga",
+    "noteCancelHint": "Esc e fa'aleaoga ai",
+    "noteSaveHint": "↵ Teu",
+    "noteSaving": "O lo'o fa'asao…",
+    "noteSaveFailed": "E le'i mafai ona teu le fa'amatalaga. Oomi le Enter e toe taumafai ai.",
+    "notePlaceholder": "Tusi se fa'amatalaga…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Fa'aopoopo fa'amatalaga…",
+    "editNote": "Teuteu le fa'amatalaga…",
+    "remove": "Aveese le {{kind}}",
+    "kinds": {
+      "highlight": "fa'amamafa",
+      "underline": "laina i lalo",
+      "strikethrough": "laina soloi"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Fa'amamafa ma fa'amatalaga",
+    "pageLabel": "It. {{page}}",
+    "emptyCaption": "Filifili upu i le PDF e fa'amamafa ai.",
+    "timestampWithNote": "{{time}} · fa'amatalaga"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Ata laiti o itulau",
+    "railToggle": "Vaega o le faitau",
+    "info": "Fa'amatalaga o le pepa",
+    "overflow": "Atili",
+    "focus": {
+      "enter": "Tulaga taulai",
+      "exit": "Tuua le tulaga taulai"
+    },
+    "tick": "Fa'amamafa i le itulau {{page}}",
+    "crumbSuffix": " · itulau {{page}} o le {{total}}",
+    "thumbs": {
+      "region": "Ata laiti o itulau",
+      "page": "Itulau {{page}}"
+    },
+    "rows": {
+      "name": "Igoa",
+      "pages": "Itulau",
+      "size": "Lapoa",
+      "added": "Na fa'aopoopo",
+      "highlights": "Fa'amamafa"
+    },
+    "menu": {
+      "zoomIn": "Fa'alapo'a",
+      "zoomOut": "Fa'aitiiti",
+      "resetZoom": "Toe seti le fa'alapo'a",
+      "addToBrainSpace": "Fa'aopoopo i le BrainSpace",
+      "openLibrary": "Tatala le faletusi"
+    },
+    "zoom": {
+      "zoomIn": "Fa'alapo'a",
+      "zoomOut": "Fa'aitiiti",
+      "reset": "Toe seti le fa'alapo'a, {{pct}}% nei"
     }
   }
 }

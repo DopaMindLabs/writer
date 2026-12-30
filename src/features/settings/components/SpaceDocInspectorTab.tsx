@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import type { Space } from '@/core/database/schema';
-import { TabHeader } from '@/features/settings/components/TabHeader';
+import { TabHeader } from './TabHeader';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
-import { InspectorToggleSelector } from '@/features/settings/components/InspectorToggleSelector';
-import { INSPECTOR_TOGGLE_ROWS } from '@/features/settings/components/docInspectorRows';
+import { InspectorToggleSelector } from './InspectorToggleSelector';
+import { INSPECTOR_TOGGLE_ROWS } from './inspectorToggleRows';
 import { useEffectiveInspectorConfig, setSpaceToggle } from '@/features/document-inspector/config';
 
 export const SpaceDocInspectorTab = ({ space }: { space: Space }) => {

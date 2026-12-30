@@ -4,8 +4,8 @@ import type { SyncState, UserLogin } from 'dexie-cloud-addon';
 import { deviceKeyVault } from './crypto/deviceKeyVault';
 import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 import { LoremDB } from '@/core/database/LoremDB';
-import type { CloudObservable } from './cloudObservable';
-import { createEncryptionMiddleware } from './crypto/middleware';
+import type { CloudObservable } from './useCloudObservable';
+import { createEncryptionMiddleware } from './crypto/createEncryptionMiddleware';
 import {
   deviceKeyProvider,
   forgetDeviceKeyRing,
@@ -16,9 +16,9 @@ import {
   loadPendingEscrow,
   onDeviceKeyRingChange,
 } from './crypto/keyStore';
-import { keyMismatchState } from './crypto/keyMismatch';
-import { keylessLockState } from './crypto/keylessLock';
-import { startKeylessLockMonitor } from './keylessGuard';
+import { keyMismatchState } from './crypto/keyMismatchState';
+import { keylessLockState } from './crypto/keylessLockState';
+import { startKeylessLockMonitor } from './startKeylessLockMonitor';
 import {
   generateRootSecret,
   wrapRootSecret,

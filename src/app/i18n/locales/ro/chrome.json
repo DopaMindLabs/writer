@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Formatare",
+    "heading": "Titlu {{level}}",
+    "bullets": "Listă cu marcatori",
+    "numbers": "Listă numerotată",
+    "quote": "Bloc de citat",
+    "bold": "Aldin",
+    "italic": "Cursiv"
+  },
+  "navShell": {
+    "home": "Acasă",
+    "openSpace": "Deschide {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Spațiile"
+    "landmarkLabel": "Spațiile",
+    "createSpace": "Creează un spațiu nou"
   },
   "sidebar": {
     "landmarkLabel": "Spațiu",
@@ -13,19 +27,76 @@
     "ageMonths": "{{count}}l",
     "ageYears": "{{count}}a",
     "workshop": "Atelier",
+    "mediaLibrary": "Bibliotecă",
+    "mediaLibraryHint": "Bibliotecă PDF",
     "empty": "(gol)",
     "addDocAria": "Adaugă document la {{label}}",
+    "addDocInputAria": "Numele noului document",
     "docNamePlaceholder": "Nume document (Enter pentru a crea)",
+    "addSection": "Adaugă secțiune",
+    "addSectionAria": "Adaugă o secțiune în acest spațiu",
+    "sectionNamePlaceholder": "Numele secțiunii (Enter pentru a crea)",
     "renameSpace": "Redenumește spațiul",
     "openSpaceSettings": "Setări spațiu",
     "openSpaceMenu": "Deschide meniul spațiului",
     "docMenuAria": "Opțiuni pentru {{name}}",
-    "renameDoc": "Redenumește"
+    "renameDoc": "Redenumește",
+    "renameDocHint": "Redenumește (dublu clic)",
+    "renameDocAria": "Redenumește documentul {{name}}",
+    "moveDocToSection": "Mută în secțiune",
+    "moveDocSearch": "Caută secțiuni…",
+    "moveDocSearchAria": "Caută secțiuni",
+    "moveDocNoSections": "Nicio secțiune găsită",
+    "renameSection": "Redenumește (dublu clic)",
+    "renameSectionAria": "Redenumește secțiunea {{label}}",
+    "renameSectionReserved": "„Atelier” este un nume de secțiune rezervat",
+    "sectionMenuAria": "Opțiuni pentru secțiunea {{label}}",
+    "sectionAddDoc": "Adaugă document",
+    "sectionAddWorkspace": "Adaugă spațiu de lucru",
+    "sectionAddNotebook": "Caiet nou",
+    "notebookUntitled": "Caiet fără titlu",
+    "notebookMenuAria": "Opțiuni pentru {{name}}",
+    "notebookRenameAria": "Redenumește {{name}}",
+    "notebookPageCount": "{{count}} pagină",
+    "notebookPageCount_other": "{{count}} de pagini",
+    "notebookPageCount_few": "{{count}} pagini",
+    "notebookCreateError": "Caietul nu a putut fi creat",
+    "notebookDelete": "Șterge",
+    "deleteNotebookDialog": {
+      "title": "Șterge caietul",
+      "description": "„{{name}}” și toate paginile sale vor fi șterse definitiv. Această acțiune nu poate fi anulată.",
+      "cancel": "Anulează",
+      "confirm": "Șterge caietul"
+    },
+    "sectionRename": "Redenumește",
+    "sectionDelete": "Șterge",
+    "dragAnnouncePickedUp": "{{label}} a fost ridicat.",
+    "dragAnnounceReordered": "{{label}} a fost mutat.",
+    "dragAnnounceMovedToSection": "{{label}} a fost mutat în {{section}}.",
+    "dragAnnounceDropped": "{{label}} a fost lăsat.",
+    "dragAnnounceCancelled": "Mutarea {{label}} a fost anulată.",
+    "dragInstructions": "Pentru a ridica o secțiune sau un document, apasă Spațiu sau Enter. În timp ce tragi, folosește săgețile pentru a muta, apasă din nou Spațiu sau Enter pentru a lăsa, sau Escape pentru a anula.",
+    "deleteSectionDialog": {
+      "title": "Șterge secțiunea",
+      "descriptionEmpty": "„{{label}}” va fi ștearsă definitiv. Această acțiune nu poate fi anulată.",
+      "description": "„{{label}}” și {{count}} document din ea vor fi șterse definitiv, cu tot cu conținut și istoric. Această acțiune nu poate fi anulată.",
+      "description_other": "„{{label}}” și {{count}} de documente din ea vor fi șterse definitiv, cu tot cu conținut și istoric. Această acțiune nu poate fi anulată.",
+      "description_few": "„{{label}}” și {{count}} documente din ea vor fi șterse definitiv, cu tot cu conținut și istoric. Această acțiune nu poate fi anulată.",
+      "cancel": "Anulează",
+      "confirm": "Șterge secțiunea"
+    },
+    "deleteDoc": "Șterge",
+    "deleteDialog": {
+      "title": "Șterge documentul",
+      "description": "„{{name}}” și istoricul versiunilor vor fi șterse definitiv. Această acțiune nu poate fi anulată.",
+      "cancel": "Anulează",
+      "confirm": "Șterge"
+    }
   },
   "topbar": {
     "openNav": "Deschide navigația",
     "citations": "Citate",
-    "cite": "citează",
+    "cite": "Citează",
     "renameDoc": "Redenumește documentul (dublu clic)",
     "theme": "Temă",
     "exitFocus": "Ieși din modul focus",
@@ -44,22 +115,22 @@
     }
   },
   "modeToggle": {
-    "write": "scrie",
-    "read": "citește",
-    "split": "divizat",
-    "space": "spațiu"
+    "write": "Scrie",
+    "read": "Citește",
+    "split": "Divizat",
+    "space": "Spațiu"
   },
   "mobileNav": {
     "title": "Navigație",
     "close": "Închide navigația"
   },
   "mobileTabs": {
-    "write": "scrie",
-    "read": "citește",
-    "split": "divizat",
-    "brain": "brain",
-    "cite": "citează",
-    "more": "mai mult"
+    "write": "Scrie",
+    "read": "Citește",
+    "split": "Divizat",
+    "brain": "Brain",
+    "cite": "Citează",
+    "more": "Mai mult"
   },
   "mobileMore": {
     "title": "Mai mult",
@@ -67,14 +138,13 @@
     "groupDoc": "Acest document",
     "groupSpace": "Acest spațiu",
     "groupApp": "Aplicație",
-    "modeLabel": "Mod",
-    "menuLabel": "Meniu",
-    "settings": "Setări",
+    "settings": "Setări Universale",
     "spaceSettings": "Setări spațiu",
     "about": "Despre",
     "help": "Ajutor și scurtături",
     "whatsNew": "Noutăți",
-    "feedback": "Trimite feedback…",
+    "accessibility": "Accesibilitate",
+    "profile": "Profil",
     "contact": "Contact"
   },
   "quickSettings": {
@@ -82,6 +152,7 @@
     "title": "Setări rapide",
     "appearanceLabel": "Aspect",
     "writingLabel": "Scriere",
+    "settingsLabel": "Setări",
     "themeLabel": "Temă",
     "focusLabel": "Mod focus",
     "floatingToolbarLabel": "Bară plutitoare",
@@ -103,13 +174,14 @@
     },
     "whatsNew": "Noutăți",
     "feedback": "Trimite feedback…",
+    "profile": "Profil",
     "accessibility": "Accesibilitate",
     "about": "Despre",
-    "helpLink": "centru de ajutor →",
-    "fullSettings": "toate setările →",
+    "helpLink": "Centru de ajutor",
+    "fullSettings": "Setări Universale",
     "off": "Dezactivat",
     "on": "Activat",
-    "tourCheckmark": "finalizat"
+    "tourCheckmark": "Finalizat"
   },
   "spaceMenu": {
     "thisSpace": "Acest Spațiu",
@@ -164,20 +236,21 @@
     "history": {
       "title": "Versiuni",
       "now": "Acum",
-      "full": "istoricul complet al versiunilor →",
+      "full": "Istoricul complet al versiunilor",
       "empty": "Încă nicio versiune. Versiunile se salvează automat în timp ce scrii.",
       "summary": "{{count}} versiune",
-      "summary_other": "{{count}} versiuni",
+      "summary_other": "{{count}} de versiuni",
+      "summary_few": "{{count}} versiuni",
       "saveVersion": "Salvează versiune",
       "pin": "Fixează versiunea",
       "unpin": "Anulează fixarea",
       "restore": "Restaurează",
       "kind": {
-        "auto": "auto",
-        "manual": "manual",
-        "baseline": "inițial"
+        "auto": "Auto",
+        "manual": "Manual",
+        "baseline": "Inițial"
       },
-      "ageNow": "acum",
+      "ageNow": "Chiar acum",
       "ageMinutes": "acum {{count}}m",
       "ageHours": "acum {{count}}h",
       "ageDays": "acum {{count}}z"
@@ -190,6 +263,23 @@
       "print": "Tipărește…",
       "wordCount": "Statistici de numărare",
       "trash": "Mută la coșul de gunoi"
+    },
+    "typography": {
+      "title": "Tipografia editorului",
+      "fontLabel": "Font",
+      "sizeLabel": "Dimensiunea textului",
+      "useDefault": "Folosește valoarea implicită",
+      "fontOptions": {
+        "serif": "Cu serife",
+        "sans": "Fără serife",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Mic",
+        "base": "Implicit",
+        "lg": "Mare",
+        "xl": "Foarte mare"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +311,18 @@
     "placeholder": "Numește această versiune (opțional)",
     "save": "Salvează versiune",
     "cancel": "Anulează"
+  },
+  "pwaUpdate": {
+    "title": "Este disponibilă o versiune nouă",
+    "body": "Reîncarcă pentru a trece la cea mai nouă versiune. Textele tale rămân pe acest dispozitiv și nu sunt afectate.",
+    "action": "Reîncarcă"
+  },
+  "peerLink": {
+    "droppedTitle": "Un dispozitiv asociat nu mai este conectat",
+    "droppedBody": "Textele tale sunt în siguranță pe acest dispozitiv. Dispozitivele se conectează direct, deci pentru a-l readuce e nevoie din nou de un cod pe ambele ecrane — cheile nu se schimbă a doua oară.",
+    "droppedAction": "Deschide sincronizarea dispozitivelor"
+  },
+  "pageNav": {
+    "landmarkLabel": "Navigare principală"
   }
 }

@@ -1,4 +1,5 @@
 {
+  "exportError": "Naʻe ʻikai lava ʻo tauhi ʻa e faile kuo ʻave ki tuʻa. Sivi ʻa e hingoa fakaʻosi ʻo e faile pea feinga ʻi ha foloda kehe.",
   "bootErrorLabel": "Hala ʻi he kamataʻanga",
   "bootErrorResetHint": "Kapau ʻe hokohoko atu ʻeni, te ke lava ʻo tamateʻi ʻa e fakamatala fakalotofonua ʻo e polokalamá pea toe kamata foʻou.",
   "bootErrorResetAction": "Toe fokotuʻutuʻu ʻa e fakamatala fakalotofonuá…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "ʻE tamateʻi taʻengata ʻe heni ʻa e meʻa kotoa kuo tauhi ʻe he polokalamá ʻi he palausa ko ʻení — ngaahi tohi, nouti, lau mo e ngaahi tatau maluʻi. He ʻikai lava ke fakafoki.",
   "bootErrorResetConfirm": "Tamateʻi kotoa",
   "bootErrorResetCancel": "Fakaʻikai",
+  "cloudKeyErrorLabel": "ʻOku ʻikai lava ʻo fakaava hoʻo ngaahi nouti",
+  "cloudKeyErrorTitle": "Naʻe lokaʻi ʻa e ngaahi nouti ni ʻi ha mīsini kehe",
+  "cloudKeyErrorBody": "Tohi ʻa e kupu fufū naʻá ke faʻu ai ke fakaava. Kuo hū ʻa e mīsini ni, ka ʻoku teʻeki ke ne lava ʻo lau ia.",
+  "cloudKeyErrorUnlockAction": "Fakaava ʻi he ngaahi sētingi",
+  "cloudKeyErrorResetAction": "Toe seti ʻa e mīsini ni ko e fetongi",
+  "cloudKeyErrorResetTitle": "Toe seti ʻa e mīsini ni?",
+  "cloudKeyErrorResetBody": "ʻE tāmateʻi ʻe he meʻá ni ʻa e ngaahi nouti ʻi he palāoua ni pea kamata foʻou. ʻE kei tauhi ʻa e ngaahi nouti ʻi hoʻo ngaahi mīsini kehe.",
+  "cloudKeyErrorResetConfirm": "Toe seti ʻa e mīsini ni",
+  "cloudKeyErrorResetCancel": "Fakaʻikai",
+  "cloudKeyErrorResetFailedTitle": "Naʻe ʻikai lava ʻo toe seti ʻa e mīsini ni",
+  "cloudKeyErrorResetFailedBody": "Naʻe hoko ha fehalaaki ʻi hono tāmateʻi ʻo e mīsini. Naʻe ʻikai ha meʻa ʻe liliu.",
+  "cloudKeyErrorResetRetry": "Toe feinga",
+  "routeErrorLabel": "Naʻe hoko ha fehalaaki",
+  "routeErrorHint": "ʻOku faʻa tokoni ʻa e toe uta.",
+  "routeErrorReload": "Toe uta",
   "booting": "ʻOku kamata…"
 }

@@ -1,4 +1,5 @@
 {
+  "exportError": "Impossible d'enregistrer l'export. Vérifie l'extension du fichier et essaie un autre dossier.",
   "bootErrorLabel": "Erreur de démarrage",
   "bootErrorResetHint": "Si cela se reproduit, tu peux effacer les données locales de l'app et repartir de zéro.",
   "bootErrorResetAction": "Réinitialiser les données locales…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Cela supprime définitivement tout ce que l'app a enregistré dans ce navigateur — documents, notes, citations et sauvegardes. Cette action est irréversible.",
   "bootErrorResetConfirm": "Tout effacer",
   "bootErrorResetCancel": "Annuler",
+  "cloudKeyErrorLabel": "Impossible d'ouvrir tes notes",
+  "cloudKeyErrorTitle": "Ces notes ont été verrouillées sur un autre appareil",
+  "cloudKeyErrorBody": "Saisis la phrase secrète que tu y as créée pour les déverrouiller. Cet appareil est connecté mais ne peut pas encore les lire.",
+  "cloudKeyErrorUnlockAction": "Déverrouiller dans les paramètres",
+  "cloudKeyErrorResetAction": "Réinitialiser plutôt cet appareil",
+  "cloudKeyErrorResetTitle": "Réinitialiser cet appareil ?",
+  "cloudKeyErrorResetBody": "Cela efface les notes stockées dans ce navigateur et repart de zéro. Les notes enregistrées sur tes autres appareils sont conservées.",
+  "cloudKeyErrorResetConfirm": "Réinitialiser cet appareil",
+  "cloudKeyErrorResetCancel": "Annuler",
+  "cloudKeyErrorResetFailedTitle": "Impossible de réinitialiser cet appareil",
+  "cloudKeyErrorResetFailedBody": "Un problème est survenu pendant l'effacement de cet appareil. Rien n'a été modifié.",
+  "cloudKeyErrorResetRetry": "Réessayer",
+  "routeErrorLabel": "Un problème est survenu",
+  "routeErrorHint": "Recharger la page suffit en général.",
+  "routeErrorReload": "Recharger",
   "booting": "Démarrage…"
 }

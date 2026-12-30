@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Āhua Rōpū",
+    "heading": "Upoko {{level}}",
+    "bullets": "Rārangi matā",
+    "numbers": "Rārangi tau",
+    "quote": "Poraka kupu whakahua",
+    "bold": "Taumaha",
+    "italic": "Auahi"
+  },
+  "navShell": {
+    "home": "Kāinga",
+    "openSpace": "Huakina {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Ngā wāhi"
+    "landmarkLabel": "Ngā wāhi",
+    "createSpace": "Hangaia he wāhi hou"
   },
   "sidebar": {
     "landmarkLabel": "Wāhi",
@@ -13,19 +27,74 @@
     "ageMonths": "{{count}}m",
     "ageYears": "{{count}}t",
     "workshop": "Awheawhe",
+    "mediaLibrary": "Whare pukapuka",
+    "mediaLibraryHint": "Whare pukapuka PDF",
     "empty": "(kāore he aha)",
     "addDocAria": "Tāpiri tuhinga ki {{label}}",
+    "addDocInputAria": "Ingoa tuhinga hou",
     "docNamePlaceholder": "Ingoa tuhinga (Whakauru hei hanga)",
+    "addSection": "Tāpiri wāhanga",
+    "addSectionAria": "Tāpiri wāhanga ki tēnei wāhi",
+    "sectionNamePlaceholder": "Ingoa wāhanga (Enter hei hanga)",
     "renameSpace": "Whakaingoa anō te wāhi",
     "openSpaceSettings": "Tautuhinga wāhi",
     "openSpaceMenu": "Whakatuwhera tahua wāhi",
     "docMenuAria": "Ngā kōwhiringa mō {{name}}",
-    "renameDoc": "Whakaingoa anō"
+    "renameDoc": "Whakaingoa anō",
+    "renameDocHint": "Whakaingoa anō (pāwhiri-rua)",
+    "renameDocAria": "Whakaingoa anō i te tuhinga {{name}}",
+    "moveDocToSection": "Neke ki tētahi wāhanga",
+    "moveDocSearch": "Rapu wāhanga…",
+    "moveDocSearchAria": "Rapu wāhanga",
+    "moveDocNoSections": "Kāore he wāhanga i kitea",
+    "renameSection": "Whakaingoa anō (pāwhiri-rua)",
+    "renameSectionAria": "Whakaingoa anō i te wāhanga {{label}}",
+    "renameSectionReserved": "He ingoa wāhanga kua rāhuitia a “Awheawhe”",
+    "sectionMenuAria": "Ngā kōwhiringa mō te wāhanga {{label}}",
+    "sectionAddDoc": "Tāpiri tuhinga",
+    "sectionAddWorkspace": "Tāpiri wāhi mahi",
+    "sectionAddNotebook": "Pukatuhi hou",
+    "notebookUntitled": "Pukatuhi kore ingoa",
+    "notebookMenuAria": "Ngā kōwhiringa mō {{name}}",
+    "notebookRenameAria": "Whakaingoa anō i {{name}}",
+    "notebookPageCount": "{{count}} whārangi",
+    "notebookPageCount_other": "{{count}} whārangi",
+    "notebookCreateError": "Kāore i taea te hanga i te pukatuhi",
+    "notebookDelete": "Mukua",
+    "deleteNotebookDialog": {
+      "title": "Mukua te pukatuhi",
+      "description": "Ka mukua pūmautia a “{{name}}” me ōna whārangi katoa. Kāore e taea te whakakore i tēnei.",
+      "cancel": "Whakakore",
+      "confirm": "Mukua te pukatuhi"
+    },
+    "sectionRename": "Whakaingoa anō",
+    "sectionDelete": "Mukua",
+    "dragAnnouncePickedUp": "Kua hīkina a {{label}}.",
+    "dragAnnounceReordered": "Kua nekehia a {{label}}.",
+    "dragAnnounceMovedToSection": "Kua nekehia a {{label}} ki {{section}}.",
+    "dragAnnounceDropped": "Kua whakatauria a {{label}}.",
+    "dragAnnounceCancelled": "Kua whakakorea te neke i a {{label}}.",
+    "dragInstructions": "Hei hiki i tētahi wāhanga, tuhinga rānei, pēhia a Space, a Enter rānei. I a koe e tō ana, whakamahia ngā pātuhi pere hei neke, pēhia anō a Space, a Enter rānei hei whakatau, a Escape rānei hei whakakore.",
+    "deleteSectionDialog": {
+      "title": "Mukua te wāhanga",
+      "descriptionEmpty": "Ka mukua pūmautia a “{{label}}”. Kāore e taea te whakakore i tēnei.",
+      "description": "Ka mukua pūmautia a “{{label}}” me te {{count}} tuhinga kei roto, me ngā ihirangi me te hītori. Kāore e taea te whakakore i tēnei.",
+      "description_other": "Ka mukua pūmautia a “{{label}}” me ngā tuhinga {{count}} kei roto, me ngā ihirangi me te hītori. Kāore e taea te whakakore i tēnei.",
+      "cancel": "Whakakore",
+      "confirm": "Mukua te wāhanga"
+    },
+    "deleteDoc": "Mukua",
+    "deleteDialog": {
+      "title": "Mukua te tuhinga",
+      "description": "Ka mukua pūmautia a “{{name}}” me tōna hītori putanga. Kāore e taea te whakakore i tēnei.",
+      "cancel": "Whakakore",
+      "confirm": "Mukua"
+    }
   },
   "topbar": {
     "openNav": "Whakatuwhera te whakatere",
     "citations": "Ngā tohutoro",
-    "cite": "tohutoro",
+    "cite": "Tohutoro",
     "renameDoc": "Whakaingoa anō te tuhinga (pāwhiri rua)",
     "theme": "Tāhuhu",
     "exitFocus": "Puta i te aratau arotahi",
@@ -44,22 +113,22 @@
     }
   },
   "modeToggle": {
-    "write": "tuhi",
-    "read": "pānui",
-    "split": "wehe",
-    "space": "wāhi"
+    "write": "Tuhi",
+    "read": "Pānui",
+    "split": "Wehe",
+    "space": "Wāhi"
   },
   "mobileNav": {
     "title": "Whakatere",
     "close": "Kati te whakatere"
   },
   "mobileTabs": {
-    "write": "tuhi",
-    "read": "pānui",
-    "split": "wehe",
-    "brain": "brain",
-    "cite": "tohutoro",
-    "more": "atu"
+    "write": "Tuhi",
+    "read": "Pānui",
+    "split": "Wehe",
+    "brain": "Brain",
+    "cite": "Tohutoro",
+    "more": "Atu"
   },
   "mobileMore": {
     "title": "Atu",
@@ -67,14 +136,13 @@
     "groupDoc": "Tēnei tuhinga",
     "groupSpace": "Tēnei wāhi",
     "groupApp": "Tono",
-    "modeLabel": "Aratau",
-    "menuLabel": "Tahua",
-    "settings": "Tautuhinga",
+    "settings": "Ngā Tautuhinga Whānui",
     "spaceSettings": "Tautuhinga wāhi",
     "about": "Mō",
     "help": "Āwhina me ngā pātuhi tere",
     "whatsNew": "Hou",
-    "feedback": "Tuku urupare…",
+    "accessibility": "Whaiurutanga",
+    "profile": "Kōtaha",
     "contact": "Whakapā"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "Tautuhinga tere",
     "appearanceLabel": "Āhua",
     "writingLabel": "Tuhituhi",
+    "settingsLabel": "Tautuhinga",
     "themeLabel": "Tāhuhu",
     "focusLabel": "Aratau arotahi",
     "floatingToolbarLabel": "Pae taputapu mānu",
@@ -103,13 +172,14 @@
     },
     "whatsNew": "Hou",
     "feedback": "Tuku urupare…",
+    "profile": "Kōtaha",
     "accessibility": "Whaiurutanga",
     "about": "Mō",
-    "helpLink": "pokapū āwhina →",
-    "fullSettings": "ngā tautuhinga katoa →",
+    "helpLink": "Pokapū āwhina",
+    "fullSettings": "Ngā Tautuhinga Whānui",
     "off": "Tutaki",
     "on": "Mura",
-    "tourCheckmark": "kua oti"
+    "tourCheckmark": "Kua oti"
   },
   "spaceMenu": {
     "thisSpace": "Tēnei Wāhi",
@@ -164,7 +234,7 @@
     "history": {
       "title": "Ngā Pukapuka",
       "now": "Ināianei",
-      "full": "hītori pukapuka katoa →",
+      "full": "Hītori pukapuka katoa",
       "empty": "Kāore anō he pukapuka. Ka tiakina ngā pukapuka aunoa i a koe e tuhi ana.",
       "summary": "{{count}} pukapuka",
       "summary_other": "{{count}} ngā pukapuka",
@@ -173,11 +243,11 @@
       "unpin": "Whakawātea tāpoki",
       "restore": "Whakahokia",
       "kind": {
-        "auto": "aunoa",
-        "manual": "ringa",
-        "baseline": "tūāpapa"
+        "auto": "Aunoa",
+        "manual": "Ringa",
+        "baseline": "Tūāpapa"
       },
-      "ageNow": "ināianei",
+      "ageNow": "Ināianei tonu",
       "ageMinutes": "{{count}}m i mua",
       "ageHours": "{{count}}h i mua",
       "ageDays": "{{count}}r i mua"
@@ -190,6 +260,23 @@
       "print": "Tā…",
       "wordCount": "Tatauranga tatau kupu",
       "trash": "Nuku ki te ipu para"
+    },
+    "typography": {
+      "title": "Momotuhi ētita",
+      "fontLabel": "Momotuhi",
+      "sizeLabel": "Rahi kupu",
+      "useDefault": "Whakamahia te taunoa",
+      "fontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Iti",
+        "base": "Taunoa",
+        "lg": "Nui",
+        "xl": "Nui rawa"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "Whakaingoatia tēnei pukapuka (kōwhiringa)",
     "save": "Tiaki pukapuka",
     "cancel": "Whakakore"
+  },
+  "pwaUpdate": {
+    "title": "Kua wātea he putanga hou",
+    "body": "Uta anō kia whiwhi ai i te putanga hou rawa. Ka noho tonu ō tuhituhi ki tēnei pūrere, kāore e pāngia.",
+    "action": "Uta anō"
+  },
+  "peerLink": {
+    "droppedTitle": "Kua kore tētahi pūrere takirua e hono",
+    "droppedBody": "Kei te haumaru ō tuhituhi ki tēnei pūrere. Ka hono tika ngā pūrere, nō reira me whakamahi anō i tētahi waehere i ngā mata e rua hei whakahoki mai — kāore ngā kī e whakawhitia mō te wā tuarua.",
+    "droppedAction": "Huakina te tūhono pūrere"
+  },
+  "pageNav": {
+    "landmarkLabel": "Whakaterenga matua"
   }
 }

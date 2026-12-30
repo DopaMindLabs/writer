@@ -13,7 +13,8 @@
     "openSpace": "Open {{tag}} — {{name}}"
   },
   "spaceRail": {
-    "landmarkLabel": "Spaces"
+    "landmarkLabel": "Spaces",
+    "createSpace": "Create new space"
   },
   "sidebar": {
     "landmarkLabel": "Space",
@@ -174,8 +175,8 @@
     "profile": "Profile",
     "accessibility": "Accessibility",
     "about": "About",
-    "helpLink": "Help Center →",
-    "fullSettings": "Universal settings →",
+    "helpLink": "Help Center",
+    "fullSettings": "Universal settings",
     "off": "Off",
     "on": "On",
     "tourCheckmark": "Completed"
@@ -233,7 +234,7 @@
     "history": {
       "title": "Versions",
       "now": "Now",
-      "full": "Full version history →",
+      "full": "Full version history",
       "empty": "No versions yet. Versions are saved automatically as you write.",
       "summary": "{{count}} version",
       "summary_other": "{{count}} versions",
@@ -315,7 +316,10 @@
   },
   "peerLink": {
     "droppedTitle": "A paired device is no longer connected",
-    "droppedBody": "Your writing is safe on this device. Devices connect directly, so bringing it back needs a code on both screens again \u2014 no keys change hands a second time.",
+    "droppedBody": "Your writing is safe on this device. Devices connect directly, so bringing it back needs a code on both screens again — no keys change hands a second time.",
     "droppedAction": "Open device sync"
+  },
+  "pageNav": {
+    "landmarkLabel": "Primary"
   }
 }

@@ -11,7 +11,7 @@ import {
   type PeerSession,
 } from 'writer-sync/providers/webrtc';
 import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
-import { createBrowserPeerConnection } from './browserPeerConnection';
+import { createBrowserPeerConnection } from './createBrowserPeerConnection';
 
 /**
  * Writer's wiring of the pairing engine: this device's identity, a real peer

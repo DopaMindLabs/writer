@@ -1,4 +1,5 @@
 {
+  "exportError": "Nie udało się zapisać eksportu. Sprawdź rozszerzenie pliku i spróbuj innego folderu.",
   "bootErrorLabel": "Błąd uruchamiania",
   "bootErrorResetHint": "Jeśli to się powtarza, możesz usunąć lokalne dane aplikacji i zacząć od nowa.",
   "bootErrorResetAction": "Zresetuj dane lokalne…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Spowoduje to trwałe usunięcie wszystkiego, co aplikacja zapisała w tej przeglądarce — dokumentów, notatek, cytowań i kopii zapasowych. Nie można tego cofnąć.",
   "bootErrorResetConfirm": "Usuń wszystko",
   "bootErrorResetCancel": "Anuluj",
+  "cloudKeyErrorLabel": "Nie można otworzyć Twoich notatek",
+  "cloudKeyErrorTitle": "Te notatki zablokowano na innym urządzeniu",
+  "cloudKeyErrorBody": "Wpisz utworzone tam hasło szyfrujące, aby je odblokować. To urządzenie jest zalogowane, ale nie może ich jeszcze odczytać.",
+  "cloudKeyErrorUnlockAction": "Odblokuj w ustawieniach",
+  "cloudKeyErrorResetAction": "Zamiast tego zresetuj to urządzenie",
+  "cloudKeyErrorResetTitle": "Zresetować to urządzenie?",
+  "cloudKeyErrorResetBody": "To usunie notatki zapisane w tej przeglądarce i zacznie od nowa. Notatki na innych Twoich urządzeniach zostaną zachowane.",
+  "cloudKeyErrorResetConfirm": "Zresetuj to urządzenie",
+  "cloudKeyErrorResetCancel": "Anuluj",
+  "cloudKeyErrorResetFailedTitle": "Nie udało się zresetować tego urządzenia",
+  "cloudKeyErrorResetFailedBody": "Coś poszło nie tak podczas czyszczenia tego urządzenia. Nic nie zostało zmienione.",
+  "cloudKeyErrorResetRetry": "Spróbuj ponownie",
+  "routeErrorLabel": "Coś poszło nie tak",
+  "routeErrorHint": "Zwykle pomaga ponowne wczytanie.",
+  "routeErrorReload": "Wczytaj ponownie",
   "booting": "Uruchamianie…"
 }

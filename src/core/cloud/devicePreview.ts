@@ -7,7 +7,7 @@
  * arrives. Forcing the surface lets the list, its badges and the revoke flow be
  * driven in e2e against the same components production renders.
  *
- * Mirrors {@link import('./deviceLimit').deviceLimitState} in shape and is kept out
+ * Mirrors {@link import('./deviceLimitState').deviceLimitState} in shape and is kept out
  * of any React store so it can be read without a hook.
  */
 export interface DevicePreview {

@@ -25,8 +25,8 @@ import {
   saveDeviceKeyRing,
   forgetDeviceKeyRing,
 } from './crypto/keyStore';
-import { keyMismatchState } from './crypto/keyMismatch';
-import { keylessLockState } from './crypto/keylessLock';
+import { keyMismatchState } from './crypto/keyMismatchState';
+import { keylessLockState } from './crypto/keylessLockState';
 import { deriveKeyRing, generateRootSecret, ESCROW_ID, type EscrowRecord } from './crypto/keys';
 import { resetAndReseed } from '@/core/database/seed';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';

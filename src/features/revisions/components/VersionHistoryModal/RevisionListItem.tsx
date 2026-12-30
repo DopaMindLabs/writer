@@ -1,7 +1,7 @@
 import { ButtonBase, cn, Eyebrow, IconButton, PinIcon } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { db } from '@/core/database/db';
-import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
+import { updateReplicatedRow } from '@/core/sync/metadata/updateReplicatedRow';
 import type { Revision } from '@/core/database/schema';
 import {
   formatRevisionAge,

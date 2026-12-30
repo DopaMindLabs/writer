@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { keyMismatchState } from '@/core/cloud/crypto/keyMismatch';
+import { keyMismatchState } from '@/core/cloud/crypto/keyMismatchState';
 
 /**
  * Reactively track whether this device's key mismatches the account's, as

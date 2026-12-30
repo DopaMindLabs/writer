@@ -1,4 +1,4 @@
-import type { Mode } from '@/app/navigation/ModeToggle';
+import type { Mode } from '@/app/navigation/ModeToggle/ModeToggle.types';
 
 export interface TopbarToolsProps {
   spaceId: string;

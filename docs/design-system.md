@@ -943,7 +943,7 @@ The text-based mode switcher. Three modes; active is underlined.
 | `value` | `"write" \| "split" \| "dump"` | `"write"` |
 | `focus` | boolean | `false` |
 
-> **In this repo:** `src/app/navigation/ModeToggle.tsx`.
+> **In this repo:** `src/app/navigation/ModeToggle/`.
 
 ---
 
@@ -1257,7 +1257,7 @@ Accessibility preferences are orthogonal `data-*` modifiers that compose with th
 | `data-focus` | `standard` · `enhanced` | `enhanced` thickens the focus ring (`--focus-ring-width`) and paints an extra `--accent` outline. |
 
 > Writer imports the default tokens and applies preference overrides in [`src/app/styles/index.css`](../src/app/styles/index.css).
-> The preference state is in `src/core/state/accessibility.ts` (key `lorem-a11y`, separate from `lorem-ui`),
+> The preference state is in `src/core/state/useA11y.ts` (key `lorem-a11y`, separate from `lorem-ui`),
 > applied by `src/app/providers/A11yPreferenceProvider.tsx` via `src/app/theme/a11y-prefs.ts`. The
 > user-facing controls live in the Settings **Accessibility** tab.
 

@@ -19,7 +19,7 @@ import type {
   WriterNotebookAsset,
   WriterNotebookPage,
 } from '@/core/database/schema';
-import { lexicalJsonToMarkdown } from './lexicalToMarkdown';
+import { lexicalJsonToMarkdown } from './lexicalJsonToMarkdown';
 
 export interface SpaceSnapshot {
   space: Space;

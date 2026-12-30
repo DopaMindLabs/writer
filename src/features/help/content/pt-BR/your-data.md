@@ -44,8 +44,7 @@ a forma de mover um espaço entre dispositivos.
   você pode baixar, restaurar ou excluir.
 - **Restaure** um instantâneo para reverter o espaço inteiro àquele momento. O estado
   atual é salvo como um novo instantâneo primeiro, então uma restauração pode ser
-  desfeita. Instantâneos criados antes de existir suporte a restauração (somente
-  markdown) só podem ser baixados.
+  desfeita.
 - A restauração a partir de um .zip baixado funciona via importação — o arquivo volta
   como um novo espaço e o espaço existente fica intacto.
 - Conecte uma **pasta de sincronização** para espelhar um espaço no armazenamento local,

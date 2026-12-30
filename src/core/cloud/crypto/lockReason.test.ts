@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { keyMismatchState } from './keyMismatch';
-import { keylessLockState } from './keylessLock';
+import { keyMismatchState } from './keyMismatchState';
+import { keylessLockState } from './keylessLockState';
 import { currentLockReason, subscribeLockReason } from './lockReason';
 
 afterEach(() => {

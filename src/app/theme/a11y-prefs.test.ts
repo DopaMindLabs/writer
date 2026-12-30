@@ -33,7 +33,7 @@ describe('sanitizeA11yPrefs', () => {
     expect(sanitizeA11yPrefs('nonsense')).toEqual(DEFAULT_A11Y_PREFS);
   });
 
-  it('fills missing fields with defaults (back-compat for older payloads)', () => {
+  it('fills missing fields with defaults', () => {
     expect(sanitizeA11yPrefs({ motion: 'reduced' })).toEqual({
       ...DEFAULT_A11Y_PREFS,
       motion: 'reduced',

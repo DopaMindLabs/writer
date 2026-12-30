@@ -42,8 +42,7 @@ også måten å flytte et rom mellom enheter.
   til en rad du kan laste ned, gjenopprette eller slette.
 - **Gjenopprett** et øyeblikksbilde for å rulle hele rommet tilbake til det øyeblikket.
   Gjeldende tilstand lagres først som et nytt øyeblikksbilde, slik at en gjenoppretting
-  selv kan angres. Øyeblikksbilder opprettet før gjenopprettingsstøtte fantes
-  (markdown-only) kan bare lastes ned.
+  selv kan angres.
 - Gjenoppretting fra en nedlastet .zip fungerer via import — arkivet kommer tilbake
   som et nytt rom, og det eksisterende rommet forblir urørt.
 - Koble til en **synkroniseringsmappe** for å speile et rom til lokal lagring, angi

@@ -1,4 +1,17 @@
 {
+  "close": "Funga",
+  "dismiss": "Ondoa",
+  "skipToContent": "Ruka hadi kwenye maudhui",
+  "settingsSections": "Sehemu za mipangilio",
+  "clearSearch": "Futa utafutaji",
+  "image": {
+    "open": "Tazama {{name}}",
+    "remove": "Ondoa {{name}}",
+    "close": "Funga picha",
+    "next": "Picha inayofuata",
+    "previous": "Picha iliyotangulia",
+    "description": "Hakikisho la picha kwa ukubwa kamili."
+  },
   "untitled": "Bila kichwa",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -6,7 +19,7 @@
   "about": "Kuhusu",
   "settings": "Mipangilio",
   "help": "Msaada",
-  "back": "rudi",
+  "back": "Rudi",
   "comingSoon": {
     "tooltip": "Inakuja hivi karibuni",
     "defaultHint": "Bado haipatikani — inakuja hivi karibuni."

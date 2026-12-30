@@ -1,8 +1,8 @@
 import type { LoremDB } from '@/core/database/LoremDB';
 import { db } from '@/core/database/db';
-import { newId } from '@/shared/utils/ids';
+import { newId } from '@/shared/utils/newId';
 import { createNotebookSdk, type NotebookSdk } from 'writer-notebook/core';
-import { createWriterNotebookStore } from './writerNotebookStore';
+import { createWriterNotebookStore } from './createWriterNotebookStore';
 import { WRITER_NOTEBOOK_LIMITS } from './writerNotebookLimits';
 
 export const createWriterNotebookSdk = (

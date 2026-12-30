@@ -32,7 +32,10 @@
     "shortcutsHeading": "Ngaahi hala fakanounou ʻo e kīpoti",
     "hint": "Tā Esc ke tapuni"
   },
-  "shortcuts": { "help": "Fakaʻata e tokoni", "focus": "Lakaʻi e fakamatala fakatokangaʻi" },
+  "shortcuts": {
+    "help": "Fakaʻata e tokoni",
+    "focus": "Lakaʻi e fakamatala fakatokangaʻi"
+  },
   "categories": {
     "getting-started": "Kamata",
     "writing": "Tohi mo e fakatonutonu",
@@ -44,5 +47,6 @@
     "customization": "Fakapatonu mo e ngaahi fokotuʻutuʻu",
     "data": "Hoʻo fakamatala",
     "mobile": "Telefoni toʻotoʻo"
-  }
+  },
+  "topicsLabel": "Ngaahi kaveinga tokoni"
 }

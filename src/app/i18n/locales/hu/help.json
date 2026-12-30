@@ -32,7 +32,10 @@
     "shortcutsHeading": "Billentyűparancsok",
     "hint": "Nyomd meg az Esc-et a bezáráshoz"
   },
-  "shortcuts": { "help": "Súgó megnyitása", "focus": "Fókuszmód váltás" },
+  "shortcuts": {
+    "help": "Súgó megnyitása",
+    "focus": "Fókuszmód váltás"
+  },
   "categories": {
     "getting-started": "Kezdés",
     "writing": "Írás és szerkesztés",
@@ -44,5 +47,6 @@
     "customization": "Testreszabás és beállítások",
     "data": "Az adataid",
     "mobile": "Mobil"
-  }
+  },
+  "topicsLabel": "Súgótémák"
 }

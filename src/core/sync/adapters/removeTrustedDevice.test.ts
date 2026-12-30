@@ -13,7 +13,7 @@ import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
 import { makePutFrame } from '@/core/sync/materialisation/writerOperationFactory';
 import type { PeerLinkState, PeerSession } from 'writer-sync/providers/webrtc';
 import { LoremDB } from '@/core/database/LoremDB';
-import { createTrustedDeviceStore } from './trustedDeviceStore';
+import { createTrustedDeviceStore } from './createTrustedDeviceStore';
 import { createPeerSessionRegistry } from './peerSessionRegistry';
 import { removeTrustedDevice } from './removeTrustedDevice';
 

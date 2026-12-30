@@ -10,7 +10,7 @@ vi.mock('@/core/database/seed', async (importOriginal) => {
   };
 });
 
-vi.mock('@/editor/EditorFacade', () => ({
+vi.mock('@/editor/Editor', () => ({
   Editor: () => <div data-testid="editor-stub" />,
 }));
 
@@ -22,9 +22,9 @@ vi.mock('@dopamindlabs/writer-pdf/bytes', async (importOriginal) => {
 
 const { App } = await import('./App');
 const { resetAndReseed } = await import('@/core/database/seed');
-const { keyMismatchState } = await import('@/core/cloud/crypto/keyMismatch');
-const { keylessLockState } = await import('@/core/cloud/crypto/keylessLock');
-const { deviceLimitState } = await import('@/core/cloud/deviceLimit');
+const { keyMismatchState } = await import('@/core/cloud/crypto/keyMismatchState');
+const { keylessLockState } = await import('@/core/cloud/crypto/keylessLockState');
+const { deviceLimitState } = await import('@/core/cloud/deviceLimitState');
 
 describe('App', () => {
   beforeEach(() => {

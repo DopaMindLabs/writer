@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Muundo",
+    "heading": "Kichwa {{level}}",
+    "bullets": "Orodha ya vitone",
+    "numbers": "Orodha ya nambari",
+    "quote": "Nukuu ya kizuizi",
+    "bold": "Nzito",
+    "italic": "Italiki"
+  },
+  "navShell": {
+    "home": "Mwanzo",
+    "openSpace": "Fungua {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Nafasi"
+    "landmarkLabel": "Nafasi",
+    "createSpace": "Unda nafasi mpya"
   },
   "sidebar": {
     "landmarkLabel": "Nafasi",
@@ -13,19 +27,74 @@
     "ageMonths": "{{count}}mw",
     "ageYears": "{{count}}mk",
     "workshop": "Karakana",
+    "mediaLibrary": "Maktaba",
+    "mediaLibraryHint": "Maktaba ya PDF",
     "empty": "(tupu)",
     "addDocAria": "Ongeza hati kwa {{label}}",
+    "addDocInputAria": "Jina la hati mpya",
     "docNamePlaceholder": "Jina la hati (Enter kuunda)",
+    "addSection": "Ongeza sehemu",
+    "addSectionAria": "Ongeza sehemu kwenye nafasi hii",
+    "sectionNamePlaceholder": "Jina la sehemu (Enter ili kuunda)",
     "renameSpace": "Pa jina jipya nafasi",
     "openSpaceSettings": "Mipangilio ya nafasi",
     "openSpaceMenu": "Fungua menyu ya nafasi",
     "docMenuAria": "Chaguo za {{name}}",
-    "renameDoc": "Pa jina jipya"
+    "renameDoc": "Pa jina jipya",
+    "renameDocHint": "Badilisha jina (bofya mara mbili)",
+    "renameDocAria": "Badilisha jina la hati {{name}}",
+    "moveDocToSection": "Hamisha hadi sehemu",
+    "moveDocSearch": "Tafuta sehemu…",
+    "moveDocSearchAria": "Tafuta sehemu",
+    "moveDocNoSections": "Hakuna sehemu zilizopatikana",
+    "renameSection": "Badilisha jina (bofya mara mbili)",
+    "renameSectionAria": "Badilisha jina la sehemu {{label}}",
+    "renameSectionReserved": "“Karakana” ni jina la sehemu lililohifadhiwa",
+    "sectionMenuAria": "Chaguo za sehemu {{label}}",
+    "sectionAddDoc": "Ongeza hati",
+    "sectionAddWorkspace": "Ongeza eneo la kazi",
+    "sectionAddNotebook": "Daftari jipya",
+    "notebookUntitled": "Daftari lisilo na jina",
+    "notebookMenuAria": "Chaguo za {{name}}",
+    "notebookRenameAria": "Badilisha jina la {{name}}",
+    "notebookPageCount": "Ukurasa {{count}}",
+    "notebookPageCount_other": "Kurasa {{count}}",
+    "notebookCreateError": "Daftari halikuweza kuundwa",
+    "notebookDelete": "Futa",
+    "deleteNotebookDialog": {
+      "title": "Futa daftari",
+      "description": "“{{name}}” na kurasa zake zote zitafutwa kabisa. Hatua hii haiwezi kutenduliwa.",
+      "cancel": "Ghairi",
+      "confirm": "Futa daftari"
+    },
+    "sectionRename": "Pa jina jipya",
+    "sectionDelete": "Futa",
+    "dragAnnouncePickedUp": "{{label}} imechukuliwa.",
+    "dragAnnounceReordered": "{{label}} imesogezwa.",
+    "dragAnnounceMovedToSection": "{{label}} imehamishwa hadi {{section}}.",
+    "dragAnnounceDropped": "{{label}} imewekwa.",
+    "dragAnnounceCancelled": "Kuhamisha {{label}} kumeghairiwa.",
+    "dragInstructions": "Ili kuchukua sehemu au hati, bonyeza Nafasi au Enter. Unapoburuta, tumia vitufe vya mishale kusogeza, bonyeza tena Nafasi au Enter ili kuiweka, au Escape ili kughairi.",
+    "deleteSectionDialog": {
+      "title": "Futa sehemu",
+      "descriptionEmpty": "“{{label}}” itafutwa kabisa. Hatua hii haiwezi kutenduliwa.",
+      "description": "“{{label}}” na hati {{count}} iliyo ndani zitafutwa kabisa, pamoja na maudhui na historia. Hatua hii haiwezi kutenduliwa.",
+      "description_other": "“{{label}}” na hati {{count}} zilizo ndani zitafutwa kabisa, pamoja na maudhui na historia. Hatua hii haiwezi kutenduliwa.",
+      "cancel": "Ghairi",
+      "confirm": "Futa sehemu"
+    },
+    "deleteDoc": "Futa",
+    "deleteDialog": {
+      "title": "Futa hati",
+      "description": "“{{name}}” na historia ya matoleo yake zitafutwa kabisa. Hatua hii haiwezi kutenduliwa.",
+      "cancel": "Ghairi",
+      "confirm": "Futa"
+    }
   },
   "topbar": {
     "openNav": "Fungua urambazaji",
     "citations": "Nukuu",
-    "cite": "nukuu",
+    "cite": "Nukuu",
     "renameDoc": "Pa jina jipya hati (bofya mara mbili)",
     "theme": "Mandhari",
     "exitFocus": "Toka kwenye hali ya umakini",
@@ -44,22 +113,22 @@
     }
   },
   "modeToggle": {
-    "write": "andika",
-    "read": "soma",
-    "split": "gawanya",
-    "space": "nafasi"
+    "write": "Andika",
+    "read": "Soma",
+    "split": "Gawanya",
+    "space": "Nafasi"
   },
   "mobileNav": {
     "title": "Urambazaji",
     "close": "Funga urambazaji"
   },
   "mobileTabs": {
-    "write": "andika",
-    "read": "soma",
-    "split": "gawanya",
-    "brain": "brain",
-    "cite": "nukuu",
-    "more": "zaidi"
+    "write": "Andika",
+    "read": "Soma",
+    "split": "Gawanya",
+    "brain": "Brain",
+    "cite": "Nukuu",
+    "more": "Zaidi"
   },
   "mobileMore": {
     "title": "Zaidi",
@@ -67,14 +136,13 @@
     "groupDoc": "Hati hii",
     "groupSpace": "Nafasi hii",
     "groupApp": "App",
-    "modeLabel": "Hali",
-    "menuLabel": "Menyu",
-    "settings": "Mipangilio",
+    "settings": "Mipangilio Ya Ulimwengu",
     "spaceSettings": "Mipangilio ya nafasi",
     "about": "Kuhusu",
     "help": "Msaada na njia za mkato",
     "whatsNew": "Habari mpya",
-    "feedback": "Tuma maoni…",
+    "accessibility": "Upatikanaji",
+    "profile": "Wasifu",
     "contact": "Wasiliana"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "Mipangilio ya haraka",
     "appearanceLabel": "Mwonekano",
     "writingLabel": "Uandishi",
+    "settingsLabel": "Mipangilio",
     "themeLabel": "Mandhari",
     "focusLabel": "Hali ya umakini",
     "floatingToolbarLabel": "Upau wa vifaa unaoelea",
@@ -103,13 +172,14 @@
     },
     "whatsNew": "Habari mpya",
     "feedback": "Tuma maoni…",
+    "profile": "Wasifu",
     "accessibility": "Upatikanaji",
     "about": "Kuhusu",
-    "helpLink": "kituo cha msaada →",
-    "fullSettings": "mipangilio yote →",
+    "helpLink": "Kituo cha msaada",
+    "fullSettings": "Mipangilio Ya Ulimwengu",
     "off": "Imezimwa",
     "on": "Imewashwa",
-    "tourCheckmark": "imekamilika"
+    "tourCheckmark": "Imekamilika"
   },
   "spaceMenu": {
     "thisSpace": "Nafasi Hii",
@@ -164,7 +234,7 @@
     "history": {
       "title": "Matoleo",
       "now": "Sasa",
-      "full": "historia kamili ya matoleo →",
+      "full": "Historia kamili ya matoleo",
       "empty": "Bado hakuna matoleo. Matoleo huhifadhiwa kiotomatiki unapoandika.",
       "summary": "{{count}} toleo",
       "summary_other": "{{count}} matoleo",
@@ -173,11 +243,11 @@
       "unpin": "Ondoa kubandikwa",
       "restore": "Rejesha",
       "kind": {
-        "auto": "auto",
-        "manual": "kwa mkono",
-        "baseline": "msingi"
+        "auto": "Auto",
+        "manual": "Kwa mkono",
+        "baseline": "Msingi"
       },
-      "ageNow": "sasa",
+      "ageNow": "Sasa hivi",
       "ageMinutes": "{{count}}d zilizopita",
       "ageHours": "{{count}}s zilizopita",
       "ageDays": "{{count}}sk zilizopita"
@@ -190,6 +260,23 @@
       "print": "Chapa…",
       "wordCount": "Takwimu za kuhesabu maneno",
       "trash": "Hamishia kwenye takataka"
+    },
+    "typography": {
+      "title": "Taipografia ya kihariri",
+      "fontLabel": "Fonti",
+      "sizeLabel": "Ukubwa wa maandishi",
+      "useDefault": "Tumia chaguomsingi",
+      "fontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Ndogo",
+        "base": "Chaguo-msingi",
+        "lg": "Kubwa",
+        "xl": "Kubwa sana"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "Pa jina toleo hili (hiari)",
     "save": "Hifadhi toleo",
     "cancel": "Ghairi"
+  },
+  "pwaUpdate": {
+    "title": "Toleo jipya linapatikana",
+    "body": "Pakia upya ili upate toleo jipya zaidi. Maandishi yako yanabaki kwenye kifaa hiki na hayaathiriwi.",
+    "action": "Pakia upya"
+  },
+  "peerLink": {
+    "droppedTitle": "Kifaa kilichooanishwa hakijaunganishwa tena",
+    "droppedBody": "Maandishi yako yako salama kwenye kifaa hiki. Vifaa huunganishwa moja kwa moja, kwa hiyo kukirudisha kunahitaji msimbo tena kwenye skrini zote mbili — funguo hazibadilishwi mara ya pili.",
+    "droppedAction": "Fungua ulandanishi wa vifaa"
+  },
+  "pageNav": {
+    "landmarkLabel": "Urambazaji mkuu"
   }
 }

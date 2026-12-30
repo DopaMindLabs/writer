@@ -40,8 +40,7 @@ nieko neperrašo; tai taip pat yra būdas perkelti erdvę tarp įrenginių.
 - Kurkite **momentines nuotraukas** iš erdvės atsarginių kopijų srities; kiekviena prideda eilutę,
   kurią galite atsisiųsti, atkurti arba ištrinti.
 - **Atkurkite** momentinę nuotrauką, kad grąžintumėte visą erdvę į tą akimirką. Dabartinė būsena
-  pirmiausia išsaugoma kaip nauja momentinė nuotrauka, todėl atkūrimą galima atšaukti. Momentinės
-  nuotraukos, sukurtos prieš atsiradus atkūrimo palaikymui (tik markdown), gali būti tik atsisiųstos.
+  pirmiausia išsaugoma kaip nauja momentinė nuotrauka, todėl atkūrimą galima atšaukti.
 - Atkūrimas iš **atsisiųsto** .zip veikia per importavimą — archyvas grįžta kaip nauja erdvė, o
   esama erdvė paliekama nepakitusi.
 - Prijunkite **sinchronizavimo aplanką**, kad atspindėtumėte erdvę vietinėje saugykloje, nustatykite

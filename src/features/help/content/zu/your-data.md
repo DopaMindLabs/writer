@@ -28,7 +28,7 @@ Ngenisa inaneli kulesi siphequluli kusaka i-archive yenaneli — isib. isheduli 
 ## Izipele, ukubuyisela & ukuvumelanisa
 
 - Dala **izisheduli** kusaka indawo yezipele yenaneli; ngalinye liqhuba umugqa ongawushutshukelayo, ubuyisele, noma ususe.
-- **Buyisela** isheduli ukuguqulisa inaneli lonke kuleso sikhathi. Isimo samanje sigcinwa njengezinhlobo ezintsha kuqala, ngakho-ke ukubuyisela kuhlangothi ngaso sonke isikhathi kunganezwa. Izisheduli ezenziwa ngaphambi kokuxhasa ukubuyisela (ze-markdown kuphela) zingenqamuka ukushutshukelwa kuphela.
+- **Buyisela** isheduli ukuguqulisa inaneli lonke kuleso sikhathi. Isimo samanje sigcinwa njengezinhlobo ezintsha kuqala, ngakho-ke ukubuyisela kuhlangothi ngaso sonke isikhathi kunganezwa.
 - Ukubuyisela kusaka **.zip** eleshutshukelayo kusebenza ngokukungenisa — i-archive iyabuya njenge-naneli elisha, futhi inaneli elikhona likhishiwe lingathintekile.
 - Xhuma **ifolda yokuvumelanisa** ukufanisa inaneli ku-isitoreji sendawo, setha izikhawu, futhi yaleza ukuvumelanisa ngesidingo.
 - Isikrini sasekhaya sibonisa isiqephu sesimo: isixwayiso lapho ukuvumelanisa nezipele zingavulwe, kushintsha ube **ukuvumelanisa kwefolda kuvulwe** lapho ifolda yokuvumelanisa ixhunyiwe.

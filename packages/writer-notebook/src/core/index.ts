@@ -1,7 +1,7 @@
 export { DEFAULT_NOTEBOOK_LIMITS, DEFAULT_SAFE_VECTOR_LIMITS } from './limits';
 export type { NotebookLimits, SafeVectorLimits } from './limits';
-export { createNotebookSdk } from './notebookSdk';
-export type { NotebookSdk, NotebookSdkOptions } from './notebookSdk';
+export { createNotebookSdk } from './createNotebookSdk';
+export type { NotebookSdk, NotebookSdkOptions } from './createNotebookSdk';
 export type {
   AddPageInput,
   AttachVectorInput,
@@ -22,4 +22,4 @@ export {
   serialiseSafeVectorDocument,
   serialiseSafeVectorSvg,
 } from './safeVectorSerialisation';
-export { parseSafeVectorDocument } from './safeVectorValidation';
+export { parseSafeVectorDocument } from './parseSafeVectorDocument';

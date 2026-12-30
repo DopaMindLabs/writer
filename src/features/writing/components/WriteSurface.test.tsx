@@ -31,7 +31,7 @@ vi.mock('@/core/collaboration/hooks/useDocCrdtReady', () => ({
       : { state: editorMocks.crdtState, body: NEW_BODY },
 }));
 
-vi.mock('@/editor/EditorFacade', async () => {
+vi.mock('@/editor/Editor', async () => {
   const { useEffect } = await import('react');
   return {
     Editor: (props: {

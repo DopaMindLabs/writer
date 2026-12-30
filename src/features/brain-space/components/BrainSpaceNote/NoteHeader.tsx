@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import type { Note } from '@/core/database/schema';
-import { NOTE_KIND_LABEL } from '@/features/brain-space/data/note-kinds';
 import { cn, ExternalLinkIcon, GlobeIcon, Icon, IconButton, Maximize2Icon } from '@dopamindlabs/writer-ui';
 import { eyebrowRecipe } from '@dopamindlabs/writer-ui/recipes';
 import { NoteAddImageButton } from './NoteAddImageButton';
@@ -33,7 +32,7 @@ export const NoteHeader = ({
       )}
     >
       <span data-testid={`brain-note-${note.id}-kind`}>
-        {NOTE_KIND_LABEL[note.kind]}
+        {t(`brainSpace.kinds.${note.kind}`)}
       </span>
       <span className="flex-1" />
       {canAddImage && <NoteAddImageButton note={note} onAddImages={onAddImages} />}

@@ -42,8 +42,7 @@ nooit iets; dit is ook de manier om een ruimte tussen apparaten te verplaatsen.
   die je kunt downloaden, herstellen of verwijderen.
 - **Herstel** een snapshot om de hele ruimte terug te zetten naar dat moment. De
   huidige staat wordt eerst opgeslagen als een nieuw snapshot, zodat een herstel zelf
-  ongedaan gemaakt kan worden. Snapshots die zijn aangemaakt voordat herstelondersteuning
-  bestond (alleen markdown) kunnen alleen worden gedownload.
+  ongedaan gemaakt kan worden.
 - Herstellen vanuit een gedownloade .zip werkt via importeren — het archief komt terug
   als een nieuwe ruimte, en de bestaande ruimte blijft onaangetast.
 - Verbind een **synchronisatiemap** om een ruimte te spiegelen naar lokale opslag, stel

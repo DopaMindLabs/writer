@@ -9,7 +9,7 @@ import {
   readRebindingSnapshot, scopeEntityKey, scopeRebindingTables,
 } from './scopeRebindingSnapshot';
 import { operationReceipt } from './operationReceipt';
-import { tombstoneOf } from './tombstone';
+import { tombstoneOf } from './tombstoneOf';
 import type {
   PreparedScopeEntity, RebindingSnapshot, ScopeRebindingOptions, ScopeRebindingReceipt, ScopeTransition,
 } from './scopeRebinding.types';

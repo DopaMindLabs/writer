@@ -1,4 +1,4 @@
-import { FocusToggle } from '@/app/navigation/ModeToggle';
+import { FocusToggle } from '@/app/navigation/ModeToggle/FocusToggle';
 import type { TopbarToolsProps } from './Topbar.types';
 import { TopbarLeftTools } from './TopbarLeftTools';
 import { CitationsTrigger } from './CitationsTrigger';

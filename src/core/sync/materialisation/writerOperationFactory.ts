@@ -1,6 +1,6 @@
 import { operationReceipt } from './operationReceipt';
 import type { LoremDB } from '@/core/database/LoremDB';
-import { newId } from '@/shared/utils/ids';
+import { newId } from '@/shared/utils/newId';
 import { asOperationId, type DeviceId } from 'writer-sync/core';
 import type { SyncKeyRing } from 'writer-sync/crypto';
 import { sealOperationPayload, signFrame } from 'writer-sync/crypto';
@@ -15,7 +15,7 @@ import {
   type EncryptedSyncFrame,
   type SyncOperationHeader,
 } from 'writer-sync/operations';
-import { tombstoneOf } from './tombstone';
+import { tombstoneOf } from './tombstoneOf';
 
 type FrameHeader = Omit<SyncOperationHeader, 'payloadHash'>;
 import type { ReplicatedEntityMetadata } from 'writer-sync/core';

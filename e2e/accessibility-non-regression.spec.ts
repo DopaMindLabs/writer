@@ -20,7 +20,7 @@ test.describe('Accessibility is additive (non-regression)', () => {
     expect(raw).toBeNull();
   });
 
-  test('a legacy payload without a11y keys still renders defaults', async ({
+  test('saved settings without a11y keys render the defaults', async ({
     page,
   }) => {
     await page.addInitScript(() => {

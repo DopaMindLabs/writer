@@ -3,7 +3,7 @@ import { createRef } from 'react';
 import { renderWithProviders, screen } from '@/shared/testing/test-utils';
 import type { Profile } from '@/core/profile/profile';
 import { collabStore } from '@/core/collaboration/collabStore';
-import { makeProviderFactory } from '@/core/collaboration/yjs/providerFactory';
+import { makeProviderFactory } from '@/core/collaboration/yjs/makeProviderFactory';
 import { LexicalEditor } from './LexicalEditor';
 
 const PROFILE: Profile = {

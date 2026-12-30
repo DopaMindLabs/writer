@@ -6,8 +6,8 @@ import { sampleMetadata, serializedBody } from '@/shared/testing/fixtures/fixtur
 import { seedDocCrdt, updateDocBody, writeDocBodyBaseline } from '@/features/documents/services';
 import { canon, makeDoc } from '@/shared/testing/fixtures/reconcileFixtures';
 import { collabStore } from '@/core/collaboration/collabStore';
-import { serializeDocSnapshot } from '@/core/collaboration/yjs/snapshot';
-import { seedFromLexicalJson } from '@/core/collaboration/yjs/seed';
+import { serializeDocSnapshot } from '@/core/collaboration/yjs/serializeDocSnapshot';
+import { seedFromLexicalJson } from '@/core/collaboration/yjs/seedFromLexicalJson';
 import { reconcileDocForMount as realReconcile } from '@/core/sync/reconciliation/reconcileDocForMount';
 import type { MountReconcileResult } from '@/core/sync/reconciliation';
 

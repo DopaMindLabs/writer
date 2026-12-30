@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { AnnotationList, borderRecipe, type AnnotatorAnnotation } from '@dopamindlabs/writer-pdf/annotations';
 import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
 import { usePdfAnnotations } from '@/features/pdf-reader/hooks/usePdfAnnotations';
-import { formatAnnotationTimestamp } from '@/features/pdf-reader/utils/annotationTimestamp';
+import { formatAnnotationTimestamp } from '@/features/pdf-reader/utils/formatAnnotationTimestamp';
 import type { HighlightColor } from '@/app/theme/tokens';
 
 interface PdfHighlightsPanelContentProps {
@@ -55,7 +55,7 @@ export const PdfHighlightsPanelContent = ({
   onNavigateToPage,
   footerSlot,
 }: PdfHighlightsPanelContentProps) => {
-  const { t } = useTranslation('screens');
+  const { t, i18n } = useTranslation('screens');
   const annotations = usePdfAnnotations(mediaId);
   const focusMark = useMarkFocus();
 
@@ -70,9 +70,10 @@ export const PdfHighlightsPanelContent = ({
         annotations={annotations}
         colorBorderClassName={(id) => borderRecipe({ color: id as HighlightColor })}
         formatGroupLabel={(page) => t('pdfHighlights.pageLabel', { page })}
-        formatTimestamp={(annotation) =>
-          formatAnnotationTimestamp(annotation.createdAt, Boolean(annotation.note), new Date())
-        }
+        formatTimestamp={(annotation) => {
+          const time = formatAnnotationTimestamp(annotation.createdAt, new Date(), i18n.language);
+          return annotation.note ? t('pdfHighlights.timestampWithNote', { time }) : time;
+        }}
         onActivate={onActivate}
         emptySlot={<EmptyState caption={t('pdfHighlights.emptyCaption')} />}
       />

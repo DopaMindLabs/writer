@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Snið",
+    "heading": "Fyrirsögn {{level}}",
+    "bullets": "Punktalisti",
+    "numbers": "Tölusettur listi",
+    "quote": "Tilvitnun",
+    "bold": "Feitletur",
+    "italic": "Skáletrað"
+  },
+  "navShell": {
+    "home": "Heim",
+    "openSpace": "Opna {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Svæði"
+    "landmarkLabel": "Svæði",
+    "createSpace": "Búa til nýtt svæði"
   },
   "sidebar": {
     "landmarkLabel": "Svæði",
@@ -13,19 +27,74 @@
     "ageMonths": "{{count}}mán",
     "ageYears": "{{count}}á",
     "workshop": "Vinnustofa",
+    "mediaLibrary": "Bókasafn",
+    "mediaLibraryHint": "PDF-safn",
     "empty": "(autt)",
     "addDocAria": "Bæta skjali við {{label}}",
+    "addDocInputAria": "Heiti nýs skjals",
     "docNamePlaceholder": "Heiti skjals (Enter til að búa til)",
+    "addSection": "Bæta við kafla",
+    "addSectionAria": "Bæta kafla við þetta svæði",
+    "sectionNamePlaceholder": "Heiti kafla (Enter til að búa til)",
     "renameSpace": "Endurnefna svæði",
     "openSpaceSettings": "Stillingar svæðis",
     "openSpaceMenu": "Opna valmynd svæðis",
     "docMenuAria": "Valkostir fyrir {{name}}",
-    "renameDoc": "Endurnefna"
+    "renameDoc": "Endurnefna",
+    "renameDocHint": "Endurnefna (tvísmella)",
+    "renameDocAria": "Endurnefna skjalið {{name}}",
+    "moveDocToSection": "Færa í kafla",
+    "moveDocSearch": "Leita í köflum…",
+    "moveDocSearchAria": "Leita í köflum",
+    "moveDocNoSections": "Engir kaflar fundust",
+    "renameSection": "Endurnefna (tvísmella)",
+    "renameSectionAria": "Endurnefna kaflann {{label}}",
+    "renameSectionReserved": "„Vinnustofa“ er frátekið kaflaheiti",
+    "sectionMenuAria": "Valkostir fyrir kaflann {{label}}",
+    "sectionAddDoc": "Bæta við skjali",
+    "sectionAddWorkspace": "Bæta við vinnusvæði",
+    "sectionAddNotebook": "Ný glósubók",
+    "notebookUntitled": "Ónefnd glósubók",
+    "notebookMenuAria": "Valkostir fyrir {{name}}",
+    "notebookRenameAria": "Endurnefna {{name}}",
+    "notebookPageCount": "{{count}} síða",
+    "notebookPageCount_other": "{{count}} síður",
+    "notebookCreateError": "Ekki tókst að búa til glósubók",
+    "notebookDelete": "Eyða",
+    "deleteNotebookDialog": {
+      "title": "Eyða glósubók",
+      "description": "„{{name}}“ og öllum síðum hennar verður eytt varanlega. Þetta er ekki hægt að afturkalla.",
+      "cancel": "Hætta við",
+      "confirm": "Eyða glósubók"
+    },
+    "sectionRename": "Endurnefna",
+    "sectionDelete": "Eyða",
+    "dragAnnouncePickedUp": "Tók upp {{label}}.",
+    "dragAnnounceReordered": "Færði {{label}}.",
+    "dragAnnounceMovedToSection": "Færði {{label}} í {{section}}.",
+    "dragAnnounceDropped": "Sleppti {{label}}.",
+    "dragAnnounceCancelled": "Hætti við að færa {{label}}.",
+    "dragInstructions": "Ýttu á bilslá eða Enter til að taka upp kafla eða skjal. Notaðu örvalyklana til að færa, ýttu aftur á bilslá eða Enter til að sleppa, eða á Escape til að hætta við.",
+    "deleteSectionDialog": {
+      "title": "Eyða kafla",
+      "descriptionEmpty": "„{{label}}“ verður eytt varanlega. Þetta er ekki hægt að afturkalla.",
+      "description": "„{{label}}“ og {{count}} skjali í honum verður eytt varanlega, ásamt innihaldi og sögu. Þetta er ekki hægt að afturkalla.",
+      "description_other": "„{{label}}“ og {{count}} skjölum í honum verður eytt varanlega, ásamt innihaldi og sögu. Þetta er ekki hægt að afturkalla.",
+      "cancel": "Hætta við",
+      "confirm": "Eyða kafla"
+    },
+    "deleteDoc": "Eyða",
+    "deleteDialog": {
+      "title": "Eyða skjali",
+      "description": "„{{name}}“ og útgáfusögu þess verður eytt varanlega. Þetta er ekki hægt að afturkalla.",
+      "cancel": "Hætta við",
+      "confirm": "Eyða"
+    }
   },
   "topbar": {
     "openNav": "Opna leiðsögn",
     "citations": "Tilvitnanir",
-    "cite": "vitna",
+    "cite": "Vitna",
     "renameDoc": "Endurnefna skjal (tvísmella)",
     "theme": "Þema",
     "exitFocus": "Hætta í einbeitingarham",
@@ -44,22 +113,22 @@
     }
   },
   "modeToggle": {
-    "write": "skrifa",
-    "read": "lesa",
-    "split": "skipta",
-    "space": "svæði"
+    "write": "Skrifa",
+    "read": "Lesa",
+    "split": "Skipta",
+    "space": "Svæði"
   },
   "mobileNav": {
     "title": "Leiðsögn",
     "close": "Loka leiðsögn"
   },
   "mobileTabs": {
-    "write": "skrifa",
-    "read": "lesa",
-    "split": "skipta",
-    "brain": "brain",
-    "cite": "vitna",
-    "more": "meira"
+    "write": "Skrifa",
+    "read": "Lesa",
+    "split": "Skipta",
+    "brain": "Brain",
+    "cite": "Vitna",
+    "more": "Meira"
   },
   "mobileMore": {
     "title": "Meira",
@@ -67,14 +136,13 @@
     "groupDoc": "Þetta skjal",
     "groupSpace": "Þetta rými",
     "groupApp": "App",
-    "modeLabel": "Hamur",
-    "menuLabel": "Valmynd",
-    "settings": "Stillingar",
+    "settings": "Altækar Stillingar",
     "spaceSettings": "Stillingar svæðis",
     "about": "Um",
     "help": "Hjálp og flýtileiðir",
     "whatsNew": "Hvað er nýtt",
-    "feedback": "Senda ábendingu…",
+    "accessibility": "Aðgengi",
+    "profile": "Prófíll",
     "contact": "Samband"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "Skyndistillingar",
     "appearanceLabel": "Útlit",
     "writingLabel": "Skrif",
+    "settingsLabel": "Stillingar",
     "themeLabel": "Þema",
     "focusLabel": "Einbeitingarhamur",
     "floatingToolbarLabel": "Fljótandi tækjastika",
@@ -103,13 +172,14 @@
     },
     "whatsNew": "Hvað er nýtt",
     "feedback": "Senda ábendingu…",
+    "profile": "Prófíll",
     "accessibility": "Aðgengi",
     "about": "Um",
-    "helpLink": "hjálparmiðstöð →",
-    "fullSettings": "allar stillingar →",
+    "helpLink": "Hjálparmiðstöð",
+    "fullSettings": "Altækar Stillingar",
     "off": "Af",
     "on": "Á",
-    "tourCheckmark": "lokið"
+    "tourCheckmark": "Lokið"
   },
   "spaceMenu": {
     "thisSpace": "Þetta Svæði",
@@ -164,7 +234,7 @@
     "history": {
       "title": "Útgáfur",
       "now": "Núna",
-      "full": "fullkomin saga útgáfa →",
+      "full": "Fullkomin saga útgáfa",
       "empty": "Engar útgáfur enn. Útgáfur vistast sjálfkrafa á meðan þú skrifar.",
       "summary": "{{count}} útgáfa",
       "summary_other": "{{count}} útgáfur",
@@ -173,11 +243,11 @@
       "unpin": "Losa útgáfu",
       "restore": "Endurheimta",
       "kind": {
-        "auto": "auto",
-        "manual": "handvirk",
-        "baseline": "upphafs"
+        "auto": "Auto",
+        "manual": "Handvirk",
+        "baseline": "Upphafs"
       },
-      "ageNow": "núna",
+      "ageNow": "Rétt í þessu",
       "ageMinutes": "fyrir {{count}}m",
       "ageHours": "fyrir {{count}}k",
       "ageDays": "fyrir {{count}}d"
@@ -190,6 +260,23 @@
       "print": "Prenta…",
       "wordCount": "Orðtalning",
       "trash": "Færa í ruslafötu"
+    },
+    "typography": {
+      "title": "Leturgerð ritils",
+      "fontLabel": "Letur",
+      "sizeLabel": "Textastærð",
+      "useDefault": "Nota sjálfgefið",
+      "fontOptions": {
+        "serif": "Með þverstrikum",
+        "sans": "Án þverstrika",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Lítið",
+        "base": "Sjálfgefið",
+        "lg": "Stórt",
+        "xl": "Mjög stórt"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "Gefa þessari útgáfu nafn (valkvætt)",
     "save": "Vista útgáfu",
     "cancel": "Hætta við"
+  },
+  "pwaUpdate": {
+    "title": "Ný útgáfa er í boði",
+    "body": "Endurhlaða til að skipta yfir í nýjustu útgáfuna. Textarnir þínir verða áfram á þessu tæki og breytast ekki.",
+    "action": "Endurhlaða"
+  },
+  "peerLink": {
+    "droppedTitle": "Parað tæki er ekki lengur tengt",
+    "droppedBody": "Textarnir þínir eru öruggir á þessu tæki. Tæki tengjast beint, svo til að fá það aftur þarf kóða á báðum skjám á ný — engir lyklar skipta um hendur í annað sinn.",
+    "droppedAction": "Opna tækjasamstillingu"
+  },
+  "pageNav": {
+    "landmarkLabel": "Aðalleiðsögn"
   }
 }

@@ -13,7 +13,7 @@ const downloadBlobMock = vi.fn();
 vi.mock('@/features/backups/storage', () => ({
   createSpaceBackup: (...args: unknown[]) => createBackupMock(...args),
 }));
-vi.mock('@/shared/utils/files/file-download', () => ({
+vi.mock('@/shared/utils/files/downloadBlob', () => ({
   downloadBlob: (...args: unknown[]) => downloadBlobMock(...args),
 }));
 
@@ -88,7 +88,7 @@ describe('SpaceMenuPopover', () => {
         when: 1,
         scope: sampleSpace.id,
         kind: 'manual',
-        format: 'md-zip',
+        format: 'archive-v3',
         size: 100,
         payload: new Blob(['x']),
       };
@@ -113,7 +113,7 @@ describe('SpaceMenuPopover', () => {
           when: 1,
           scope: sampleSpace.id,
           kind: 'manual',
-          format: 'md-zip',
+          format: 'archive-v3',
           size: blob.size,
           payload: blob,
         },
@@ -152,7 +152,7 @@ describe('SpaceMenuPopover', () => {
             when: 1,
             scope: sampleSpace.id,
             kind: 'manual',
-            format: 'md-zip',
+            format: 'archive-v3',
             size: blob.size,
             payload: blob,
           },

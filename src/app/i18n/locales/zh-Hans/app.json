@@ -1,4 +1,5 @@
 {
+  "exportError": "无法保存导出文件。请检查文件扩展名，或换一个文件夹。",
   "bootErrorLabel": "启动错误",
   "bootErrorResetHint": "如果此问题反复出现，你可以清除应用的本地数据并重新开始。",
   "bootErrorResetAction": "重置本地数据…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "这将永久删除应用在此浏览器中保存的所有内容——文档、笔记、引用和备份。此操作无法撤销。",
   "bootErrorResetConfirm": "全部清除",
   "bootErrorResetCancel": "取消",
+  "cloudKeyErrorLabel": "无法打开你的笔记",
+  "cloudKeyErrorTitle": "这些笔记是在另一台设备上锁定的",
+  "cloudKeyErrorBody": "输入在那台设备上创建的密码短语即可解锁。此设备已登录，但还无法读取它们。",
+  "cloudKeyErrorUnlockAction": "在设置中解锁",
+  "cloudKeyErrorResetAction": "改为重置此设备",
+  "cloudKeyErrorResetTitle": "重置此设备？",
+  "cloudKeyErrorResetBody": "这会清除此浏览器中保存的笔记并重新开始。其他设备上的笔记会保留。",
+  "cloudKeyErrorResetConfirm": "重置此设备",
+  "cloudKeyErrorResetCancel": "取消",
+  "cloudKeyErrorResetFailedTitle": "无法重置此设备",
+  "cloudKeyErrorResetFailedBody": "清除此设备时出了问题。没有任何更改。",
+  "cloudKeyErrorResetRetry": "重试",
+  "routeErrorLabel": "出了点问题",
+  "routeErrorHint": "通常重新加载就能解决。",
+  "routeErrorReload": "重新加载",
   "booting": "启动中…"
 }

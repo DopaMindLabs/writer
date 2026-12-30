@@ -10,6 +10,7 @@
   "noResults": "Joks straipsnis neatitinka „{{query}}“.",
   "resultsCount_one": "{{count}} rezultatas",
   "resultsCount_other": "{{count}} rezultatų",
+  "resultsCount_few": "{{count}} rezultatai",
   "browseAll": "Naršyti visas temas",
   "languagePickerLabel": "Pagalbos kalba",
   "allFeatures": {
@@ -32,7 +33,10 @@
     "shortcutsHeading": "Klaviatūros spartos",
     "hint": "Paspausk Esc, kad uždarytum"
   },
-  "shortcuts": { "help": "Atidaryti pagalbą", "focus": "Perjungti fokuso režimą" },
+  "shortcuts": {
+    "help": "Atidaryti pagalbą",
+    "focus": "Perjungti fokuso režimą"
+  },
   "categories": {
     "getting-started": "Pradžia",
     "writing": "Rašymas ir redagavimas",
@@ -44,5 +48,6 @@
     "customization": "Pritaikymas ir nustatymai",
     "data": "Tavo duomenys",
     "mobile": "Mobilus"
-  }
+  },
+  "topicsLabel": "Pagalbos temos"
 }

@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Formáidiú",
+    "heading": "Ceannteideal {{level}}",
+    "bullets": "Liosta le hurchair",
+    "numbers": "Liosta uimhrithe",
+    "quote": "Bloc athfhriotail",
+    "bold": "Trom",
+    "italic": "Iodálach"
+  },
+  "navShell": {
+    "home": "Baile",
+    "openSpace": "Oscail {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Spásanna"
+    "landmarkLabel": "Spásanna",
+    "createSpace": "Cruthaigh spás nua"
   },
   "sidebar": {
     "landmarkLabel": "Spás",
@@ -13,19 +27,80 @@
     "ageMonths": "{{count}}m",
     "ageYears": "{{count}}b",
     "workshop": "Ceardlann",
+    "mediaLibrary": "Leabharlann",
+    "mediaLibraryHint": "Leabharlann PDF",
     "empty": "(folamh)",
     "addDocAria": "Cuir doiciméad le {{label}}",
+    "addDocInputAria": "Ainm an doiciméid nua",
     "docNamePlaceholder": "Ainm doiciméid (Enter chun a chruthú)",
+    "addSection": "Cuir rann leis",
+    "addSectionAria": "Cuir rann leis an spás seo",
+    "sectionNamePlaceholder": "Ainm an rainn (Enter chun é a chruthú)",
     "renameSpace": "Athainmnigh an spás",
     "openSpaceSettings": "Socruithe an spáis",
     "openSpaceMenu": "Oscail roghchlár an spáis",
     "docMenuAria": "Roghanna do {{name}}",
-    "renameDoc": "Athainmnigh"
+    "renameDoc": "Athainmnigh",
+    "renameDocHint": "Athainmnigh (cliceáil faoi dhó)",
+    "renameDocAria": "Athainmnigh an doiciméad {{name}}",
+    "moveDocToSection": "Bog go rann",
+    "moveDocSearch": "Cuardaigh ranna…",
+    "moveDocSearchAria": "Cuardaigh ranna",
+    "moveDocNoSections": "Níor aimsíodh aon rann",
+    "renameSection": "Athainmnigh (cliceáil faoi dhó)",
+    "renameSectionAria": "Athainmnigh an rann {{label}}",
+    "renameSectionReserved": "Is ainm rainn in áirithe é “Ceardlann”",
+    "sectionMenuAria": "Roghanna don rann {{label}}",
+    "sectionAddDoc": "Cuir doiciméad leis",
+    "sectionAddWorkspace": "Cuir spás oibre leis",
+    "sectionAddNotebook": "Leabhar nótaí nua",
+    "notebookUntitled": "Leabhar nótaí gan teideal",
+    "notebookMenuAria": "Roghanna do {{name}}",
+    "notebookRenameAria": "Athainmnigh {{name}}",
+    "notebookPageCount": "{{count}} leathanach",
+    "notebookPageCount_other": "{{count}} leathanach",
+    "notebookPageCount_two": "{{count}} leathanach",
+    "notebookPageCount_few": "{{count}} leathanach",
+    "notebookPageCount_many": "{{count}} leathanach",
+    "notebookCreateError": "Níorbh fhéidir an leabhar nótaí a chruthú",
+    "notebookDelete": "Scrios",
+    "deleteNotebookDialog": {
+      "title": "Scrios an leabhar nótaí",
+      "description": "Scriosfar “{{name}}” agus a leathanaigh go léir go buan. Ní féidir é seo a chealú.",
+      "cancel": "Cealaigh",
+      "confirm": "Scrios an leabhar nótaí"
+    },
+    "sectionRename": "Athainmnigh",
+    "sectionDelete": "Scrios",
+    "dragAnnouncePickedUp": "Tógadh {{label}}.",
+    "dragAnnounceReordered": "Bogadh {{label}}.",
+    "dragAnnounceMovedToSection": "Bogadh {{label}} go {{section}}.",
+    "dragAnnounceDropped": "Leagadh síos {{label}}.",
+    "dragAnnounceCancelled": "Cealaíodh bogadh {{label}}.",
+    "dragInstructions": "Chun rann nó doiciméad a thógáil, brúigh an spásbharra nó Enter. Agus tú ag tarraingt, úsáid na saigheadeochracha chun é a bhogadh, brúigh an spásbharra nó Enter arís chun é a leagan síos, nó Escape chun cealú.",
+    "deleteSectionDialog": {
+      "title": "Scrios an rann",
+      "descriptionEmpty": "Scriosfar “{{label}}” go buan. Ní féidir é seo a chealú.",
+      "description": "Scriosfar “{{label}}” agus {{count}} doiciméad ann go buan, mar aon lena n-ábhar agus a stair. Ní féidir é seo a chealú.",
+      "description_other": "Scriosfar “{{label}}” agus {{count}} doiciméad ann go buan, mar aon lena n-ábhar agus a stair. Ní féidir é seo a chealú.",
+      "description_two": "Scriosfar “{{label}}” agus {{count}} dhoiciméad ann go buan, mar aon lena n-ábhar agus a stair. Ní féidir é seo a chealú.",
+      "description_few": "Scriosfar “{{label}}” agus {{count}} dhoiciméad ann go buan, mar aon lena n-ábhar agus a stair. Ní féidir é seo a chealú.",
+      "description_many": "Scriosfar “{{label}}” agus {{count}} ndoiciméad ann go buan, mar aon lena n-ábhar agus a stair. Ní féidir é seo a chealú.",
+      "cancel": "Cealaigh",
+      "confirm": "Scrios an rann"
+    },
+    "deleteDoc": "Scrios",
+    "deleteDialog": {
+      "title": "Scrios an doiciméad",
+      "description": "Scriosfar “{{name}}” agus stair a leaganacha go buan. Ní féidir é seo a chealú.",
+      "cancel": "Cealaigh",
+      "confirm": "Scrios"
+    }
   },
   "topbar": {
     "openNav": "Oscail nascleanúint",
     "citations": "Luanna",
-    "cite": "luaigh",
+    "cite": "Luaigh",
     "renameDoc": "Athainmnigh doiciméad (cliceáil faoi dhó)",
     "theme": "Téama",
     "exitFocus": "Fág mód fócais",
@@ -44,22 +119,22 @@
     }
   },
   "modeToggle": {
-    "write": "scríobh",
-    "read": "léigh",
-    "split": "roinn",
-    "space": "spás"
+    "write": "Scríobh",
+    "read": "Léigh",
+    "split": "Roinn",
+    "space": "Spás"
   },
   "mobileNav": {
     "title": "Nascleanúint",
     "close": "Dún nascleanúint"
   },
   "mobileTabs": {
-    "write": "scríobh",
-    "read": "léigh",
-    "split": "roinn",
-    "brain": "brain",
-    "cite": "luaigh",
-    "more": "tuilleadh"
+    "write": "Scríobh",
+    "read": "Léigh",
+    "split": "Roinn",
+    "brain": "Brain",
+    "cite": "Luaigh",
+    "more": "Tuilleadh"
   },
   "mobileMore": {
     "title": "Tuilleadh",
@@ -67,14 +142,13 @@
     "groupDoc": "An cháipéis seo",
     "groupSpace": "An spás seo",
     "groupApp": "Aip",
-    "modeLabel": "Mód",
-    "menuLabel": "Roghchlár",
-    "settings": "Socruithe",
+    "settings": "Socruithe Uilíocha",
     "spaceSettings": "Socruithe an spáis",
     "about": "Maidir le",
     "help": "Cabhair agus aicearraí",
     "whatsNew": "Cad atá nua",
-    "feedback": "Seol aiseolas…",
+    "accessibility": "Inrochtaineacht",
+    "profile": "Próifíl",
     "contact": "Teagmháil"
   },
   "quickSettings": {
@@ -82,6 +156,7 @@
     "title": "Tapa-shocruithe",
     "appearanceLabel": "Cuma",
     "writingLabel": "Scríbhneoireacht",
+    "settingsLabel": "Socruithe",
     "themeLabel": "Téama",
     "focusLabel": "Mód fócais",
     "floatingToolbarLabel": "Barra uirlisí ar snámh",
@@ -103,13 +178,14 @@
     },
     "whatsNew": "Cad atá nua",
     "feedback": "Seol aiseolas…",
+    "profile": "Próifíl",
     "accessibility": "Inrochtaineacht",
     "about": "Maidir le",
-    "helpLink": "lárionad cabhrach →",
-    "fullSettings": "socruithe iomlána →",
+    "helpLink": "Lárionad cabhrach",
+    "fullSettings": "Socruithe Uilíocha",
     "off": "As",
     "on": "Ar",
-    "tourCheckmark": "críochnaithe"
+    "tourCheckmark": "Críochnaithe"
   },
   "spaceMenu": {
     "thisSpace": "An Spás Seo",
@@ -164,20 +240,23 @@
     "history": {
       "title": "Leagain",
       "now": "Anois",
-      "full": "stair iomlán leaganacha →",
+      "full": "Stair iomlán leaganacha",
       "empty": "Gan leaganacha go fóill. Sábháiltear leaganacha go huathoibríoch agus tú ag scríobh.",
       "summary": "{{count}} leagan",
       "summary_other": "{{count}} leagan",
+      "summary_two": "{{count}} leagan",
+      "summary_few": "{{count}} leagan",
+      "summary_many": "{{count}} leagan",
       "saveVersion": "Sábháil leagan",
       "pin": "Pionnáil leagan",
       "unpin": "Bain pionna",
       "restore": "Athchóirigh",
       "kind": {
-        "auto": "uath",
-        "manual": "láimhe",
-        "baseline": "tús"
+        "auto": "Uath",
+        "manual": "Láimhe",
+        "baseline": "Tús"
       },
-      "ageNow": "anois",
+      "ageNow": "Díreach anois",
       "ageMinutes": "{{count}}n ó shin",
       "ageHours": "{{count}}u ó shin",
       "ageDays": "{{count}}l ó shin"
@@ -190,6 +269,23 @@
       "print": "Priontáil…",
       "wordCount": "Staitisticí comhairimh focal",
       "trash": "Bog go bruscar"
+    },
+    "typography": {
+      "title": "Clóghrafaíocht an eagarthóra",
+      "fontLabel": "Cló",
+      "sizeLabel": "Méid an téacs",
+      "useDefault": "Úsáid an réamhshocrú",
+      "fontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Beag",
+        "base": "Réamhshocrú",
+        "lg": "Mór",
+        "xl": "An-mhór"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +317,18 @@
     "placeholder": "Ainmnigh an leagan seo (roghnach)",
     "save": "Sábháil leagan",
     "cancel": "Cealaigh"
+  },
+  "pwaUpdate": {
+    "title": "Tá leagan nua ar fáil",
+    "body": "Athlódáil chun an leagan is déanaí a fháil. Fanann do chuid scríbhneoireachta ar an ngléas seo agus ní dhéantar difear di.",
+    "action": "Athlódáil"
+  },
+  "peerLink": {
+    "droppedTitle": "Níl gléas péireáilte ceangailte a thuilleadh",
+    "droppedBody": "Tá do chuid scríbhneoireachta slán ar an ngléas seo. Ceanglaíonn gléasanna go díreach, mar sin teastaíonn cód ar an dá scáileán arís chun é a thabhairt ar ais — ní mhalartaítear eochracha an dara huair.",
+    "droppedAction": "Oscail sioncronú gléasanna"
+  },
+  "pageNav": {
+    "landmarkLabel": "Príomhnascleanúint"
   }
 }

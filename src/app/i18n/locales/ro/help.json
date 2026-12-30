@@ -9,7 +9,8 @@
   "searchLabel": "Caută articole de ajutor",
   "noResults": "Niciun articol nu corespunde cu „{{query}}”.",
   "resultsCount_one": "{{count}} rezultat",
-  "resultsCount_other": "{{count}} rezultate",
+  "resultsCount_other": "{{count}} de rezultate",
+  "resultsCount_few": "{{count}} rezultate",
   "browseAll": "Răsfoiește toate subiectele",
   "languagePickerLabel": "Limba ajutorului",
   "allFeatures": {
@@ -32,7 +33,10 @@
     "shortcutsHeading": "Scurtături de tastatură",
     "hint": "Apasă Esc pentru a închide"
   },
-  "shortcuts": { "help": "Deschide ajutorul", "focus": "Comută modul focus" },
+  "shortcuts": {
+    "help": "Deschide ajutorul",
+    "focus": "Comută modul focus"
+  },
   "categories": {
     "getting-started": "Început",
     "writing": "Scris și editare",
@@ -44,5 +48,6 @@
     "customization": "Personalizare și setări",
     "data": "Datele tale",
     "mobile": "Mobil"
-  }
+  },
+  "topicsLabel": "Subiecte de ajutor"
 }

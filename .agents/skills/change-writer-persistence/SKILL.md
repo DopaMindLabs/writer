@@ -30,7 +30,7 @@ src/features/documents/
 ├── index.ts        Public re-export barrel — all callers import from here.
 ├── docRepository.ts  Single write path for docs: createDoc, updateDocBody,
 │                     updateDocMeta, setDocStatus, renameDoc, restoreDocs, seedDocCrdt*.
-├── emptyBody.ts    EMPTY_LEXICAL_JSON constant.
+├── emptyLexicalJson.ts  EMPTY_LEXICAL_JSON constant.
 └── deleteDocCascade.ts Cascading delete (doc + docUpdates + annotations + revisions).
 ```
 
@@ -64,9 +64,9 @@ First classify the change.
 1. Update `STORES` in `src/core/database/stores.ts`.
 2. Add or update the typed `Table` property in `src/core/database/LoremDB.ts`.
 3. Do **not** add a Dexie `version()` or an `upgrade()` callback. `LoremDB` declares one
-   version and the change lands in `STORES` under it. Writer has no users, so wipe and
-   reseed a stale local database rather than migrating it. See
-   [AGENTS.md § "Database schema versions"](../../../AGENTS.md).
+   version and the change lands in `STORES` under it. See the
+   [database schema rules](../../../AGENTS.md#database-schema-versions-read-before-touching-stores)
+   for stale development databases.
 4. Add a focused DB schema test alongside the DB implementation, and classify any new
    table in `src/core/sync/metadata/writerTablePolicy.ts` — an unclassified table
    fails `writerTablePolicy.test.ts`.
@@ -90,7 +90,7 @@ First classify the change.
 
 - `LoremDB` declares **one** Dexie version and new tables are added straight to
   `STORES`. Do **not** add a `version(2)`, an `upgrade()` callback, or any other
-  migration path — Writer has no users and keeps no backward compatibility.
+  migration path under the [pre-release policy](../../../AGENTS.md#legacy-support).
 - Never add a field to a synced table without verifying the encryption middleware
   covers it (`plaintextFieldsFor` in `src/core/cloud/crypto/tableRules.ts`).
 - `docUpdates` must remain local-only — it is the CRDT update log and is rebuilt

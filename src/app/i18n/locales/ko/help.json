@@ -32,7 +32,10 @@
     "shortcutsHeading": "키보드 단축키",
     "hint": "Esc로 닫기"
   },
-  "shortcuts": { "help": "도움말 열기", "focus": "포커스 모드 전환" },
+  "shortcuts": {
+    "help": "도움말 열기",
+    "focus": "포커스 모드 전환"
+  },
   "categories": {
     "getting-started": "시작하기",
     "writing": "쓰기 및 편집",
@@ -44,5 +47,6 @@
     "customization": "사용자 설정",
     "data": "당신의 데이터",
     "mobile": "모바일"
-  }
+  },
+  "topicsLabel": "도움말 주제"
 }

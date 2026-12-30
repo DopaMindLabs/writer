@@ -19,7 +19,20 @@ exports[`BackupsToolbar > snapshot > should match the snapshot for idle and busy
           data-testid="space-settings-backups-snapshot"
           type="button"
         >
-          + Snapshot now
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-plus h-3 w-3"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          />
+          Snapshot now
         </button>
       </div>
     </div>

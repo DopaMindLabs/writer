@@ -2,7 +2,11 @@
   "editor": {
     "crdtErrorTitle": "Couldn't open this document",
     "crdtErrorBody": "Something went wrong preparing this document for editing. Your saved work is safe.",
-    "crdtErrorRetry": "Try again"
+    "crdtErrorRetry": "Try again",
+    "bodyLabel": "Document body",
+    "emptyTitle": "Empty space",
+    "emptyBody": "Pick a document from the sidebar to start writing.",
+    "placeholder": "Start writing…"
   },
   "home": {
     "subtitle": "Free writing multiverse",
@@ -573,11 +577,11 @@
         "title": "Backups",
         "subtitle": "Snapshot this space as a .zip you can download, keep, and restore from.",
         "retentionHint": "Keeping the {{count}} most recent snapshots — older ones are removed automatically.",
-        "snapshotNow": "+ Snapshot now",
+        "snapshotNow": "Snapshot now",
         "snapshotting": "Snapshotting…",
         "snapshotFailed": "Snapshot failed: {{message}}",
         "historyTitle": "History",
-        "empty": "No snapshots yet — create one with + snapshot now.",
+        "empty": "No snapshots yet — create one with “Snapshot now”.",
         "columns": {
           "when": "When",
           "kind": "Kind",
@@ -589,13 +593,12 @@
           "auto": "Auto",
           "snapshot": "Snapshot"
         },
-        "download": "↓ Download",
+        "download": "Download",
         "delete": "Delete",
         "deleteConfirm": "Delete this snapshot? This cannot be undone.",
         "deleted": "Snapshot deleted.",
         "justNow": "Just now",
-        "restore": "↺ Restore",
-        "restoreUnavailable": "This snapshot predates restore support — it can only be downloaded.",
+        "restore": "Restore",
         "restoreDialogTitle": "Restore this snapshot?",
         "restoreDialogBody": "The current content of this space will be replaced with the snapshot. A snapshot of the current state is saved first, so you can undo this restore.",
         "restoreConfirm": "Restore",
@@ -710,13 +713,13 @@
         "lastConnected": "Last connected {{when}}",
         "neverConnected": "Not connected since pairing",
         "remove": "Remove",
-      "linkConnected": "Connected",
-      "linkConnecting": "Connecting",
-      "linkDropped": "Disconnected",
-      "linkIdle": "Not connected",
-      "reconnect": "Reconnect",
-      "reconnectLabel": "Reconnect {{name}}",
-      "reconnectUnnamed": "Reconnect this paired device",
+        "linkConnected": "Connected",
+        "linkConnecting": "Connecting",
+        "linkDropped": "Disconnected",
+        "linkIdle": "Not connected",
+        "reconnect": "Reconnect",
+        "reconnectLabel": "Reconnect {{name}}",
+        "reconnectUnnamed": "Reconnect this paired device",
         "removalLimitation": "Removing a device disconnects it straight away and stops it connecting again, but it cannot reach back and erase the writing already on it. Treat a lost device as still holding whatever it had. Removal is not final: pairing the device afresh — with both of you confirming the digits again — restores sync."
       }
     },
@@ -926,7 +929,7 @@
     "syncValue": "Off, local",
     "syncTooltip": "Cloud sync is unavailable — this app is local-only for now.",
     "creating": "Creating…",
-    "submitLabel": "Enter {{name}} →",
+    "submitLabel": "Enter {{name}}",
     "newSpace": "New space",
     "back": "Back",
     "lock": {
@@ -942,11 +945,7 @@
     }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} unsorted",
-    "title": "Brain space",
-    "mobileWarning": "Brain space works best on a larger screen.",
-    "mobileNote": "The canvas needs a mouse or trackpad.",
-    "openInWrite": "Open in Write →"
+    "headerCount": "Brain space · {{count}} unsorted"
   },
   "notebook": {
     "choosePhotos": "Choose photos",
@@ -997,7 +996,7 @@
       "openDetailsLabel": "Open details",
       "openDetailsTitle": "Open details panel",
       "titlePlaceholder": "Title",
-      "addTitleCta": "+ Title",
+      "addTitleCta": "Title",
       "bodyEmpty": "(Click to write)",
       "viewImage": "View {{name}}",
       "removeImage": "Remove {{name}}",
@@ -1034,6 +1033,21 @@
       "untitledNote": "(untitled)",
       "removeConnection": "Remove connection",
       "deleteNote": "Delete note"
+    },
+    "kinds": {
+      "note": "Thought",
+      "char": "Person",
+      "place": "Place",
+      "lore": "Lore",
+      "question": "Question",
+      "source": "Source",
+      "claim": "Claim",
+      "figure": "Figure",
+      "todo": "Todo",
+      "loose-end": "Loose end",
+      "blank": "Blank",
+      "image": "Image",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -1068,9 +1082,9 @@
     "breadcrumb": "Sources / ",
     "entries": "{{count}} entries",
     "searchPlaceholder": "Authors, tags, year…",
-    "upload": "↑ Upload .bib / .ris",
-    "add": "+ Add",
-    "cancel": "× Cancel",
+    "upload": "Upload .bib / .ris",
+    "add": "Add",
+    "cancel": "Cancel",
     "columns": {
       "tag": "Tag",
       "authors": "Authors",
@@ -1259,7 +1273,8 @@
   "pdfHighlights": {
     "title": "Highlights & notes",
     "pageLabel": "P. {{page}}",
-    "emptyCaption": "Select text in the PDF to highlight it."
+    "emptyCaption": "Select text in the PDF to highlight it.",
+    "timestampWithNote": "{{time}} · note"
   },
   "pdfReader": {
     "thumbsToggle": "Page thumbnails",

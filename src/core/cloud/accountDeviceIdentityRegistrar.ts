@@ -14,11 +14,11 @@ import {
 import { deviceIdentityStore } from './crypto/deviceIdentityStore';
 import { deviceKeyProvider } from './crypto/keyStore';
 import { fingerprintsEqual, ESCROW_ID } from './crypto/keys';
-import { keyMismatchState } from './crypto/keyMismatch';
+import { keyMismatchState } from './crypto/keyMismatchState';
 import {
   startCloudLifecycleRunner,
   type CloudLifecycleDeps,
-} from './cloudLifecycleRunner';
+} from './startCloudLifecycleRunner';
 
 /**
  * Publishes this device's signing identity to the account registry — but only

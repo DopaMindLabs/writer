@@ -1,4 +1,4 @@
-import { contentOf } from '@/core/sync/materialisation/attachmentCiphertext';
+import { contentOf } from '@/core/sync/materialisation/contentOf';
 import type { LoremDB } from '@/core/database/LoremDB';
 import type { SyncAttachmentChunk } from '@/core/database/schema';
 import { appLogger } from '@/core/logging/appLogger';

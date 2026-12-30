@@ -8,7 +8,7 @@
  */
 export { applyPulledBody } from './applyPulledBody';
 export { reconcileDocForMount } from './reconcileDocForMount';
-export { runUnderSyncApplyLock } from './syncApplyLock';
+export { runUnderSyncApplyLock } from './runUnderSyncApplyLock';
 export type {
   MountReconcileAction,
   MountReconcileResult,

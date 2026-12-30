@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNotes } from '@/features/brain-space/hooks/useNotes';
-import { useNoteAttachmentsBySpace } from '@/features/brain-space/hooks/useNoteAttachments';
+import { useNoteAttachmentsBySpace } from '@/features/brain-space/hooks/useNoteAttachmentsBySpace';
 import { useConnections } from '@/features/brain-space/hooks/useConnections';
 import { useCanvasPdfDrop } from '@/features/brain-space/hooks/useCanvasPdfDrop';
 import { InlineBanner } from '@dopamindlabs/writer-ui/InlineBanner';

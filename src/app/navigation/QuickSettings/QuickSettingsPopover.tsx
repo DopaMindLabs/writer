@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { ArrowRightIcon } from '@dopamindlabs/writer-ui';
 import { useMediaQuery } from '@dopamindlabs/writer-ui/useMediaQuery';
 import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
 import { QuickSettingsLabel } from '@dopamindlabs/writer-ui/QuickSettingsLabel';
@@ -47,6 +48,7 @@ export const QuickSettingsPopover = () => {
       <QuickLink
         to={fullSettings.href}
         label={t(fullSettings.labelKey)}
+        icon={ArrowRightIcon}
         kbd={<Kbd keys="mod+," />}
         testId={fullSettings.testId}
       />
@@ -70,6 +72,7 @@ export const QuickSettingsPopover = () => {
       <QuickLink
         to={help.href}
         label={t(help.labelKey)}
+        icon={ArrowRightIcon}
         kbd={<Kbd keys="mod+?" />}
         testId={help.testId}
       />

@@ -1,4 +1,4 @@
-import { newId } from '@/shared/utils/ids';
+import { newId } from '@/shared/utils/newId';
 import { getProfile } from '@/core/profile/profile';
 import {
   asOperationId,

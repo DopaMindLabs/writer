@@ -10,8 +10,8 @@ import {
   forgetDeviceKeyRing,
   deviceKeyProvider,
 } from '@/core/cloud/crypto/keyStore';
-import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
-import { keyMismatchState } from '@/core/cloud/crypto/keyMismatch';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/createEncryptionMiddleware';
+import { keyMismatchState } from '@/core/cloud/crypto/keyMismatchState';
 import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
 import { CIPHER_FIELD } from '@/core/cloud/crypto/tableRules';
 import { accountDeviceIdentityId } from '@/core/sync/adapters/accountDeviceIdentity.types';

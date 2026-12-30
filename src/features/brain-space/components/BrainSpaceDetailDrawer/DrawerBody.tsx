@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db } from '@/core/database/db';
-import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
+import { updateReplicatedRow } from '@/core/sync/metadata/updateReplicatedRow';
 import { deleteNoteWithCascade } from '@/core/database/seed';
 import { useDocuments } from '@/features/documents/queries';
-import { useConnectionsForNote } from '@/features/brain-space/hooks/useConnections';
+import { useConnectionsForNote } from '@/features/brain-space/hooks/useConnectionsForNote';
 import { useNoteAttachments } from '@/features/brain-space/hooks/useNoteAttachments';
 import { useEncryptedLiveQuery } from '@/shared/hooks/useEncryptedLiveQuery';
 import { getNoteLayoutConfig } from '@/features/brain-space/data/note-types';

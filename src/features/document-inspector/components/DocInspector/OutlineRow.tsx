@@ -1,4 +1,4 @@
-import { type OutlineEntry } from '@/features/document-inspector/utils/outline';
+import { type OutlineEntry } from '@/features/document-inspector/utils/lexicalJsonToOutline';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 
 const outlineIndent = (level: number): string => {

@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Formátování",
+    "heading": "Nadpis {{level}}",
+    "bullets": "Seznam s odrážkami",
+    "numbers": "Číslovaný seznam",
+    "quote": "Bloková citace",
+    "bold": "Tučné",
+    "italic": "Kurzíva"
+  },
+  "navShell": {
+    "home": "Domů",
+    "openSpace": "Otevřít {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Prostory"
+    "landmarkLabel": "Prostory",
+    "createSpace": "Vytvořit nový prostor"
   },
   "sidebar": {
     "landmarkLabel": "Prostor",
@@ -13,19 +27,76 @@
     "ageMonths": "{{count}}m",
     "ageYears": "{{count}}r",
     "workshop": "Dílna",
+    "mediaLibrary": "Knihovna",
+    "mediaLibraryHint": "Knihovna PDF",
     "empty": "(prázdné)",
     "addDocAria": "Přidat dokument do {{label}}",
+    "addDocInputAria": "Název nového dokumentu",
     "docNamePlaceholder": "Název dokumentu (Enter pro vytvoření)",
+    "addSection": "Přidat sekci",
+    "addSectionAria": "Přidat sekci do tohoto prostoru",
+    "sectionNamePlaceholder": "Název sekce (Enter pro vytvoření)",
     "renameSpace": "Přejmenovat prostor",
     "openSpaceSettings": "Nastavení prostoru",
     "openSpaceMenu": "Otevřít menu prostoru",
     "docMenuAria": "Možnosti pro {{name}}",
-    "renameDoc": "Přejmenovat"
+    "renameDoc": "Přejmenovat",
+    "renameDocHint": "Přejmenovat (dvojklik)",
+    "renameDocAria": "Přejmenovat dokument {{name}}",
+    "moveDocToSection": "Přesunout do sekce",
+    "moveDocSearch": "Hledat sekce…",
+    "moveDocSearchAria": "Hledat sekce",
+    "moveDocNoSections": "Žádné sekce nenalezeny",
+    "renameSection": "Přejmenovat (dvojklik)",
+    "renameSectionAria": "Přejmenovat sekci {{label}}",
+    "renameSectionReserved": "„Dílna“ je vyhrazený název sekce",
+    "sectionMenuAria": "Možnosti sekce {{label}}",
+    "sectionAddDoc": "Přidat dokument",
+    "sectionAddWorkspace": "Přidat pracovní plochu",
+    "sectionAddNotebook": "Nový zápisník",
+    "notebookUntitled": "Zápisník bez názvu",
+    "notebookMenuAria": "Možnosti pro {{name}}",
+    "notebookRenameAria": "Přejmenovat {{name}}",
+    "notebookPageCount": "{{count}} stránka",
+    "notebookPageCount_other": "{{count}} stránek",
+    "notebookPageCount_few": "{{count}} stránky",
+    "notebookCreateError": "Zápisník se nepodařilo vytvořit",
+    "notebookDelete": "Smazat",
+    "deleteNotebookDialog": {
+      "title": "Smazat zápisník",
+      "description": "„{{name}}“ a všechny jeho stránky budou trvale smazány. Tuto akci nelze vrátit.",
+      "cancel": "Zrušit",
+      "confirm": "Smazat zápisník"
+    },
+    "sectionRename": "Přejmenovat",
+    "sectionDelete": "Smazat",
+    "dragAnnouncePickedUp": "Zvednuto: {{label}}.",
+    "dragAnnounceReordered": "Přesunuto: {{label}}.",
+    "dragAnnounceMovedToSection": "{{label}} přesunuto do {{section}}.",
+    "dragAnnounceDropped": "Puštěno: {{label}}.",
+    "dragAnnounceCancelled": "Přesun zrušen: {{label}}.",
+    "dragInstructions": "Sekci nebo dokument zvedneš mezerníkem nebo Enterem. Při přetahování používej šipky, dalším stiskem mezerníku nebo Enteru položku pustíš, klávesou Escape přesun zrušíš.",
+    "deleteSectionDialog": {
+      "title": "Smazat sekci",
+      "descriptionEmpty": "Sekce „{{label}}“ bude trvale smazána. Tuto akci nelze vrátit.",
+      "description": "Sekce „{{label}}“ a {{count}} dokument budou trvale smazány i s obsahem a historií. Tuto akci nelze vrátit.",
+      "description_other": "Sekce „{{label}}“ a {{count}} dokumentů budou trvale smazány i s obsahem a historií. Tuto akci nelze vrátit.",
+      "description_few": "Sekce „{{label}}“ a {{count}} dokumenty budou trvale smazány i s obsahem a historií. Tuto akci nelze vrátit.",
+      "cancel": "Zrušit",
+      "confirm": "Smazat sekci"
+    },
+    "deleteDoc": "Smazat",
+    "deleteDialog": {
+      "title": "Smazat dokument",
+      "description": "„{{name}}“ a historie verzí budou trvale smazány. Tuto akci nelze vrátit.",
+      "cancel": "Zrušit",
+      "confirm": "Smazat"
+    }
   },
   "topbar": {
     "openNav": "Otevřít navigaci",
     "citations": "Citace",
-    "cite": "citovat",
+    "cite": "Citovat",
     "renameDoc": "Přejmenovat dokument (dvojklik)",
     "theme": "Motiv",
     "exitFocus": "Opustit režim soustředění",
@@ -44,22 +115,22 @@
     }
   },
   "modeToggle": {
-    "write": "psát",
-    "read": "číst",
-    "split": "rozdělit",
-    "space": "prostor"
+    "write": "Psát",
+    "read": "Číst",
+    "split": "Rozdělit",
+    "space": "Prostor"
   },
   "mobileNav": {
     "title": "Navigace",
     "close": "Zavřít navigaci"
   },
   "mobileTabs": {
-    "write": "psát",
-    "read": "číst",
-    "split": "rozdělit",
-    "brain": "brain",
-    "cite": "citovat",
-    "more": "víc"
+    "write": "Psát",
+    "read": "Číst",
+    "split": "Rozdělit",
+    "brain": "Brain",
+    "cite": "Citovat",
+    "more": "Víc"
   },
   "mobileMore": {
     "title": "Víc",
@@ -67,14 +138,13 @@
     "groupDoc": "Tento dokument",
     "groupSpace": "Tento prostor",
     "groupApp": "Aplikace",
-    "modeLabel": "Režim",
-    "menuLabel": "Menu",
-    "settings": "Nastavení",
+    "settings": "Univerzální Nastavení",
     "spaceSettings": "Nastavení prostoru",
     "about": "O aplikaci",
     "help": "Nápověda a zkratky",
     "whatsNew": "Co je nového",
-    "feedback": "Poslat zpětnou vazbu…",
+    "accessibility": "Přístupnost",
+    "profile": "Profil",
     "contact": "Kontakt"
   },
   "quickSettings": {
@@ -82,6 +152,7 @@
     "title": "Rychlé nastavení",
     "appearanceLabel": "Vzhled",
     "writingLabel": "Psaní",
+    "settingsLabel": "Nastavení",
     "themeLabel": "Motiv",
     "focusLabel": "Režim soustředění",
     "floatingToolbarLabel": "Plovoucí panel nástrojů",
@@ -103,13 +174,14 @@
     },
     "whatsNew": "Co je nového",
     "feedback": "Poslat zpětnou vazbu…",
+    "profile": "Profil",
     "accessibility": "Přístupnost",
     "about": "O aplikaci",
-    "helpLink": "centrum nápovědy →",
-    "fullSettings": "všechna nastavení →",
+    "helpLink": "Centrum nápovědy",
+    "fullSettings": "Univerzální Nastavení",
     "off": "Vypnuto",
     "on": "Zapnuto",
-    "tourCheckmark": "dokončeno"
+    "tourCheckmark": "Dokončeno"
   },
   "spaceMenu": {
     "thisSpace": "Tento Prostor",
@@ -164,20 +236,21 @@
     "history": {
       "title": "Verze",
       "now": "Teď",
-      "full": "kompletní historie verzí →",
+      "full": "Kompletní historie verzí",
       "empty": "Zatím žádné verze. Verze se ukládají automaticky během psaní.",
       "summary": "{{count}} verze",
       "summary_other": "{{count}} verzí",
+      "summary_few": "{{count}} verze",
       "saveVersion": "Uložit verzi",
       "pin": "Připnout verzi",
       "unpin": "Odepnout verzi",
       "restore": "Obnovit",
       "kind": {
-        "auto": "auto",
-        "manual": "ruční",
-        "baseline": "výchozí"
+        "auto": "Auto",
+        "manual": "Ruční",
+        "baseline": "Výchozí"
       },
-      "ageNow": "teď",
+      "ageNow": "Právě teď",
       "ageMinutes": "před {{count}}m",
       "ageHours": "před {{count}}h",
       "ageDays": "před {{count}}d"
@@ -190,6 +263,23 @@
       "print": "Tisk…",
       "wordCount": "Statistiky počtu slov",
       "trash": "Přesunout do koše"
+    },
+    "typography": {
+      "title": "Typografie editoru",
+      "fontLabel": "Písmo",
+      "sizeLabel": "Velikost textu",
+      "useDefault": "Použít výchozí",
+      "fontOptions": {
+        "serif": "Patkové",
+        "sans": "Bezpatkové",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Malá",
+        "base": "Výchozí",
+        "lg": "Velká",
+        "xl": "Extra velká"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +311,18 @@
     "placeholder": "Pojmenujte tuto verzi (volitelné)",
     "save": "Uložit verzi",
     "cancel": "Zrušit"
+  },
+  "pwaUpdate": {
+    "title": "Je k dispozici nová verze",
+    "body": "Načti stránku znovu a přejdi na nejnovější verzi. Tvoje texty zůstanou na tomto zařízení beze změny.",
+    "action": "Znovu načíst"
+  },
+  "peerLink": {
+    "droppedTitle": "Spárované zařízení už není připojené",
+    "droppedBody": "Tvoje texty jsou na tomto zařízení v bezpečí. Zařízení se připojují přímo, takže k obnovení je znovu potřeba kód na obou obrazovkách — klíče se podruhé nevyměňují.",
+    "droppedAction": "Otevřít synchronizaci zařízení"
+  },
+  "pageNav": {
+    "landmarkLabel": "Hlavní navigace"
   }
 }

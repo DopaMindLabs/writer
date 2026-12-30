@@ -4,7 +4,7 @@ import { render, fireEvent, waitFor } from '@testing-library/react';
 import { db } from '@/core/database/db';
 import { samplePdf } from '@/shared/testing/fixtures/mediaFixture';
 import { NoteKind } from '@/core/database/schema';
-import { MEDIA_DND_TYPE } from '@/shared/constants/dnd';
+import { MEDIA_DND_TYPE } from '@/shared/constants/mediaDndType';
 import { useCanvasPdfDrop } from './useCanvasPdfDrop';
 
 const Harness = ({ spaceId }: { spaceId: string }) => {

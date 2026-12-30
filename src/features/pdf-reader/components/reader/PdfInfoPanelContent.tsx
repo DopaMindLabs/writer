@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { formatBytes } from '@/features/settings/sync';
+import { dateLocale } from '@/shared/utils/dateLocale';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 
 interface PdfInfoPanelContentProps {
@@ -12,8 +13,8 @@ interface PdfInfoPanelContentProps {
   annotationCount: number;
 }
 
-const formatAdded = (createdAt: number): string =>
-  new Date(createdAt).toLocaleDateString('en-GB', {
+const formatAdded = (createdAt: number, language: string): string =>
+  new Date(createdAt).toLocaleDateString(dateLocale(language), {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
@@ -31,13 +32,13 @@ export const PdfInfoPanelContent = ({
   createdAt,
   annotationCount,
 }: PdfInfoPanelContentProps) => {
-  const { t } = useTranslation('screens');
+  const { t, i18n } = useTranslation('screens');
 
   const rows = [
     { label: t('pdfReader.rows.name'), value: name, truncate: true },
     { label: t('pdfReader.rows.pages'), value: String(pageCount) },
     { label: t('pdfReader.rows.size'), value: formatBytes(size) },
-    { label: t('pdfReader.rows.added'), value: formatAdded(createdAt) },
+    { label: t('pdfReader.rows.added'), value: formatAdded(createdAt, i18n.language) },
   ];
 
   return (

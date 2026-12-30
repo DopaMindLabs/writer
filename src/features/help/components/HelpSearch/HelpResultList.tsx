@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/app/routes/routes';
-import type { HelpSearchResult } from '@/features/help/search';
+import type { HelpSearchResult } from '@/features/help/searchHelp';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 
 interface HelpResultListProps {

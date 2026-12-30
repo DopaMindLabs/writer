@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { TabHeader } from '@/features/settings/components/TabHeader';
+import { TabHeader } from './TabHeader';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
 import { EmptyState } from '@dopamindlabs/writer-ui/EmptyState';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import { useSyncFolder } from '@/core/sync/folder-sync/useSyncFolder';
-import { useDefaultInterval, useSyncHistory } from '@/core/sync/hooks/useSync';
+import { useDefaultInterval } from '@/core/sync/hooks/useDefaultInterval';
+import { useSyncHistory } from '@/core/sync/hooks/useSyncHistory';
 import { useSpaces } from '@/features/spaces';
 import { useFolderSyncActions } from '@/core/sync/folder-sync/useFolderSyncActions';
 import { setDefaultIntervalMin } from '@/core/sync/folder-sync/folderSync';

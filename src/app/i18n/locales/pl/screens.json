@@ -1,4 +1,13 @@
 {
+  "editor": {
+    "crdtErrorTitle": "Nie udało się otworzyć tego dokumentu",
+    "crdtErrorBody": "Coś poszło nie tak podczas przygotowywania dokumentu do edycji. Zapisana praca jest bezpieczna.",
+    "crdtErrorRetry": "Spróbuj ponownie",
+    "bodyLabel": "Treść dokumentu",
+    "emptyTitle": "Pusta przestrzeń",
+    "emptyBody": "Wybierz dokument z paska bocznego, aby zacząć pisać.",
+    "placeholder": "Zacznij pisać…"
+  },
   "home": {
     "subtitle": "Wieloświat pisania za darmo",
     "titleMain": "LIpsum",
@@ -7,17 +16,24 @@
     "tagline": "Przejrzysta przestrzeń do długich form pisarskich — fikcja, badania, eseje, dzienniki.",
     "continueWriting": "Kontynuuj pisanie",
     "startNewSpace": "Utwórz nową przestrzeń",
-    "syncOffChip": "synchronizacja/kopie zapasowe wyłączone · dane mogą zostać utracone",
-    "syncOnChip": "synchronizacja folderów włączona",
+    "deviceSync": "Synchronizacja urządzeń",
+    "releaseTitle": "Następna wersja: {{date}}",
+    "releaseBody": "Przed nową wersją skonfiguruj lokalny folder synchronizacji lub kopię zapasową — dane zapisane tylko w tej przeglądarce mogą zostać utracone.",
+    "releaseCountdown_one": "Pozostał {{count}} dzień",
+    "releaseCountdown_other": "Pozostało {{count}} dnia",
+    "releaseCountdown_few": "Pozostały {{count}} dni",
+    "releaseCountdown_many": "Pozostało {{count}} dni",
+    "syncOffChip": "Synchronizacja/kopie zapasowe wyłączone · dane mogą zostać utracone",
+    "syncOnChip": "Synchronizacja folderów włączona",
     "syncOnTitle": "Synchronizacja folderów włączona",
     "syncOnBody": "Twoja praca synchronizuje się z folderem „{{folder}}” na tym urządzeniu.",
     "warningTitle": "Wersja przedpremierowa",
-    "warningBody": "Brak synchronizacji danych. Wszystko jest przechowywane w przeglądarce — wyczyszczenie pamięci podręcznej spowoduje utratę pracy. Możesz włączyć synchronizację z lokalnym folderem w Ustawieniach globalnych → Synchronizacja.",
+    "warningBody": "Brak synchronizacji danych. Wszystko jest w przeglądarce, a wyczyszczenie jej pamięci podręcznej usuwa Twoją pracę. Synchronizację z lokalnym folderem włączysz w Ustawienia Globalne → Synchronizacja lokalna.",
     "versionLine": "Wersja {{version}}"
   },
   "about": {
-    "back": "wstecz",
-    "title": "o aplikacji",
+    "back": "Wstecz",
+    "title": "O aplikacji",
     "greeting": "Cześć,",
     "paragraph1": "To jest dla pisarza, który ciągle zaczyna od nowa. Tego, który otwiera nowy dokument, pisze trzy zdania (albo żadnego), a potem spędza 40 minut na dopasowywaniu czcionki. Tego, którego najlepsze pomysły przychodzą o 2 w nocy i przepadają. Tego z czternastoma zakładkami, sześcioma notatnikami i szkicem, który nie ruszył się od miesiąca.",
     "paragraph2Before": "Wiem, bo to ja ",
@@ -27,23 +43,23 @@
     "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
     "statusLabel": "Status",
     "statusValueStrong": "{{version}}",
-    "statusValueRest": " — brak synchronizacji danych. Wszystkie dane są zapisywane w IndexedDB w lokalnej przeglądarce. Wyczyszczenie pamięci podręcznej przeglądarki spowoduje utratę pracy.",
+    "statusValueRest": " — Twoja praca jest zapisywana w IndexedDB w lokalnej przeglądarce. Parowanie synchronizuje ją bezpośrednio między urządzeniami, a szyfrowana synchronizacja w chmurze jest w wersji beta. Wyczyszczenie danych przeglądarki usuwa wszystko, czego nie zsynchronizowano gdzie indziej.",
     "feedbackBefore": "Wciąż to buduję i mam mnóstwo pomysłów ",
     "feedbackAfter": ". Chętnie usłyszę, co działa, co nie i czego brakuje. Opinie są mile widziane.",
     "sourceLabel": "Źródło"
   },
   "settings": {
-    "back": "wstecz",
+    "back": "Wstecz",
     "windowTitle": "lotem · ustawienia",
     "breadcrumb": "Ustawienia Globalne",
     "shellSubtitle": "Ustawienia Globalne",
-    "comingSoonBadge": "wkrótce",
+    "comingSoonBadge": "Wkrótce",
     "helpAria": "Co to jest?",
     "groups": {
       "preferences": "Preferencje",
       "writing": "Pisanie",
       "data": "Dane",
-      "account": "Konto"
+      "profile": "Konto"
     },
     "tabs": {
       "general": "Ogólne",
@@ -58,12 +74,14 @@
       "citations": "Styl cytowań",
       "annotation": "Adnotacje",
       "backups": "Kopie zapasowe",
-      "sync": "Synchronizacja",
+      "sync": "Synchronizacja folderu",
+      "deviceSync": "Synchronizacja urządzeń",
       "export": "Eksport / import",
       "data": "Twoje dane",
-      "account": "Konto",
+      "profile": "Profil",
       "about": "O aplikacji",
-      "language": "Język"
+      "language": "Język",
+      "cloudSync": "Synchronizacja w chmurze"
     },
     "language": {
       "title": "Język",
@@ -112,8 +130,8 @@
       "off": "Wyłączone",
       "inherit": "Domyślne ({{state}})",
       "inheritTooltip": "Odziedziczone z ustawień globalnych",
-      "stateOn": "włączone",
-      "stateOff": "wyłączone"
+      "stateOn": "Włączone",
+      "stateOff": "Wyłączone"
     },
     "accessibility": {
       "title": "Dostępność",
@@ -185,14 +203,15 @@
       "subtitle": "Kolor, typografia, zagęszczenie. Nastrój, jaki ma nadawać ta aplikacja.",
       "comingSoonBody": "Wyselekcjonowane palety motywów, kolor akcentu i zagęszczenie. Bieżący przełącznik motywu znajduje się w szybkich ustawieniach szyny świata.",
       "themeLabel": "Motyw",
+      "themeActive": "Włączone",
       "themeHint": "Trzy wyselekcjonowane palety. Dostosowują wszystko — kolory bloków, linie, nawet ziarno.",
       "themes": {
         "linen": "Linen",
-        "linenSub": "domyślny",
+        "linenSub": "Domyślny",
         "studio": "Studio",
-        "studioSub": "neutralny",
+        "studioSub": "Neutralny",
         "midnight": "Midnight",
-        "midnightSub": "ciemny"
+        "midnightSub": "Ciemny"
       },
       "accentLabel": "Akcent",
       "accentHint": "Używany przy najechaniu, fokusie, pierścieniu aktywnej edycji.",
@@ -229,8 +248,8 @@
         "quote": "Cytat",
         "loose": "Luźny koniec"
       },
-      "rename": "zmień nazwę",
-      "tune": "dostosuj"
+      "rename": "Zmień nazwę",
+      "tune": "Dostosuj"
     },
     "citations": {
       "title": "Styl cytowań",
@@ -279,11 +298,16 @@
       "importSpaceLabel": "Importuj przestrzeń",
       "importSpaceHint": "Zaimportuj przestrzeń do tej przeglądarki z archiwum Writer (.zip) — zrzutu lub eksportu synchronizacji folderów z innego urządzenia.",
       "importChooseFile": "Wybierz archiwum…",
-      "importing": "importowanie…",
+      "importing": "Importowanie…",
       "importFailed": "Import nieudany: {{message}}",
       "comingSoonLabel": "Więcej formatów",
       "comingSoonHint": "Eksport i import zbiorczy z folderów Markdown lub vaultów Obsidian.",
-      "comingSoonTooltip": "Planowane — jeszcze niedostępne."
+      "comingSoonTooltip": "Planowane — jeszcze niedostępne.",
+      "storageLabel": "Ochrona danych",
+      "storageHint": "Czy przeglądarka zgodziła się chronić dane tej aplikacji przed automatycznym czyszczeniem. Prośba jest wysyłana automatycznie; po zainstalowaniu aplikacji przeglądarki znacznie chętniej się zgadzają.",
+      "storagePersistent": "Chronione",
+      "storageBestEffort": "Bez gwarancji",
+      "storageUnsupported": "Nieobsługiwane w tej przeglądarce"
     },
     "data": {
       "title": "Twoje dane",
@@ -300,11 +324,10 @@
     "about": {
       "title": "O aplikacji",
       "subtitle": "Informacje o wersji i odnośniki.",
-      "comingSoonBody": "Na stronie /about znajdziesz historię; ta zakładka będzie zawierać informacje o wersji, licencję i dziennik zmian.",
       "versionLabel": "Wersja",
       "versionValue": "{{version}}",
-      "buildLabel": "Kompilacja",
-      "buildValue": "lokalna",
+      "commitLabel": "Commit",
+      "builtLabel": "Zbudowano",
       "licenseLabel": "Licencja",
       "licenseValue": "PolyForm Noncommercial 1.0.0",
       "linksLabel": "Odnośniki",
@@ -314,28 +337,45 @@
         "feedback": "Prześlij opinię"
       }
     },
-    "account": {
-      "title": "Konto",
-      "subtitle": "Logowanie, synchronizacja między urządzeniami i współdzielone obszary robocze.",
-      "comingSoonBody": "Synchronizacja w chmurze jest obecnie niedostępna — Lotem działa wyłącznie lokalnie. Konto, logowanie i współdzielone obszary robocze pojawią się, gdy synchronizacja zostanie wdrożona.",
-      "signedOutLabel": "Zaloguj się",
-      "signedOutHint": "Synchronizacja w chmurze nie jest jeszcze dostępna. To jest tu, aby pokazać projekt.",
-      "signInButton": "Zaloguj się e-mailem",
-      "syncLabel": "Synchronizuj to urządzenie",
-      "syncHint": "Po zalogowaniu Twoje przestrzenie będą replikowane na innych urządzeniach."
-    },
     "typography": {
       "title": "Typografia",
-      "subtitle": "Domyślne ustawienia dla wszystkich światów. Poszczególne światy mogą je nadpisać.",
+      "subtitle": "Domyślne ustawienia tekstu w edytorze dla wszystkich dokumentów. Poszczególne dokumenty mogą je zastąpić w inspektorze dokumentu.",
       "comingSoonBody": "Wybierz czcionkę prozy, czcionkę interfejsu, domyślny rozmiar czytania, wysokość linii i miarę dla nowych światów.",
       "proseFontLabel": "Czcionka prozy",
       "uiFontLabel": "Czcionka interfejsu",
       "proseSizeLabel": "Rozmiar prozy",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Domyślny dla nowych światów.",
       "lineHeightLabel": "Wysokość linii",
       "measureLabel": "Miara",
       "measureHint": "Maksymalna szerokość wiersza.",
-      "measureValue": "64 zn · ~620 px"
+      "measureValue": "64 zn · ~620 px",
+      "editorFontLabel": "Krój pisma edytora",
+      "editorFontHint": "Czcionka tekstu w edytorze. Nagłówki i reszta interfejsu się nie zmieniają.",
+      "editorFontOptions": {
+        "serif": "Szeryfowy",
+        "sans": "Bezszeryfowy",
+        "mono": "O stałej szerokości"
+      },
+      "editorSizeLabel": "Rozmiar tekstu w edytorze",
+      "editorSizeHint": "Rozmiar tekstu w edytorze. Dotyczy tylko edytora.",
+      "editorSizeOptions": {
+        "sm": "Mały",
+        "base": "Domyślny",
+        "lg": "Duży",
+        "xl": "Bardzo duży"
+      },
+      "previewLabel": "Podgląd",
+      "previewBody": "Pchnąć w tę łódź jeża lub ośm skrzyń fig. Zażółć gęślą jaźń.",
+      "perDocLabel": "Typografia edytora",
+      "perDocHint": "Zastąp ustawienie globalne dla tego dokumentu.",
+      "perDocFontLabel": "Krój pisma",
+      "perDocSizeLabel": "Rozmiar tekstu",
+      "perDocUseDefault": "Użyj domyślnego",
+      "perDocInheritedSuffix": "(domyślny)",
+      "followA11yLabel": "Dopasuj do rozmiaru tekstu z Dostępności",
+      "followA11yHint": "Gdy włączone, tekst w edytorze skaluje się też z rozmiarem tekstu z karty Dostępność. Wyłącz, aby rozmiar w edytorze był od niego niezależny."
     },
     "shortcuts": {
       "title": "Skróty",
@@ -382,7 +422,7 @@
       "latestValue": "12 min temu · 1 190 słów"
     },
     "sync": {
-      "title": "Synchronizacja",
+      "title": "Synchronizacja lokalna",
       "subtitle": "Wypychaj przestrzenie do wybranego folderu. Wskaż folder Google Drive, Dropbox lub iCloud, aby synchronizować między urządzeniami.",
       "unsupportedTitle": "Niedostępne w tej przeglądarce",
       "unsupportedBody": "Synchronizacja folderów wymaga interfejsu API dostępu do systemu plików, dostępnego w Chrome, Edge i innych przeglądarkach Chromium na komputerach. Przełącz się na obsługiwaną przeglądarkę, aby z niej skorzystać.",
@@ -410,8 +450,8 @@
       "neverSynced": "Nigdy nie synchronizowano",
       "justNow": "przed chwilą",
       "resultsTitle": "Ostatnie uruchomienie",
-      "spaceOk": "zsynchronizowana",
-      "spaceFailed": "błąd",
+      "spaceOk": "Zsynchronizowana",
+      "spaceFailed": "Błąd",
       "historyTitle": "Ostatnie synchronizacje",
       "historyEmpty": "Brak synchronizacji.",
       "columns": {
@@ -422,12 +462,12 @@
         "status": "Status"
       },
       "kind": {
-        "auto": "auto",
-        "manual": "ręczna"
+        "auto": "Auto",
+        "manual": "Ręczna"
       },
       "status": {
-        "ok": "ok",
-        "error": "błąd"
+        "ok": "Ok",
+        "error": "Błąd"
       }
     },
     "space": {
@@ -467,8 +507,8 @@
           "quote": "Cytat",
           "loose": "Luźny koniec"
         },
-        "rename": "zmień nazwę",
-        "tune": "dostosuj"
+        "rename": "Zmień nazwę",
+        "tune": "Dostosuj"
       },
       "export": {
         "title": "Eksport",
@@ -483,7 +523,7 @@
           "latex": "LaTeX"
         },
         "lastLabel": "Ostatni eksport",
-        "lastValue": "nigdy"
+        "lastValue": "Nigdy"
       },
       "general": {
         "title": "Ogólne",
@@ -506,7 +546,7 @@
         "linkLabel": "Link do udostępnienia",
         "linkHint": "Domyślnie tylko do odczytu. Uprawnienia do edycji są zgodne z ustawieniami Członków.",
         "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
-        "copy": "kopiuj"
+        "copy": "Kopiuj"
       },
       "template": {
         "title": "Szablon",
@@ -526,24 +566,24 @@
         "inviteLabel": "Zaproś e-mailem",
         "inviteHint": "Wyślemy im link do dołączenia do tej przestrzeni.",
         "invitePlaceholder": "imie@przyklad.pl",
-        "inviteButton": "wyślij zaproszenie",
+        "inviteButton": "Wyślij zaproszenie",
         "membersLabel": "Członkowie",
         "roles": {
-          "owner": "właściciel",
-          "editor": "edytor",
-          "viewer": "obserwator"
+          "owner": "Właściciel",
+          "editor": "Edytor",
+          "viewer": "Obserwator"
         },
-        "you": "ty"
+        "you": "Ty"
       },
       "backups": {
         "title": "Kopie zapasowe",
-        "subtitle": "Utwórz migawkę tej przestrzeni jako plik .zip, który możesz pobrać, zachować i z niego przywrócić.",
+        "subtitle": "Zrób migawkę tej przestrzeni jako .zip, który możesz pobrać, zachować i przywrócić.",
         "retentionHint": "Przechowywanie {{count}} najnowszych migawek — starsze są usuwane automatycznie.",
-        "snapshotNow": "+ zrób migawkę",
-        "snapshotting": "tworzenie migawki…",
+        "snapshotNow": "Zrób migawkę",
+        "snapshotting": "Tworzenie migawki…",
         "snapshotFailed": "Migawka nieudana: {{message}}",
         "historyTitle": "Historia",
-        "empty": "Brak migawek — utwórz jedną za pomocą + zrób migawkę.",
+        "empty": "Brak migawek — utwórz jedną za pomocą „zrób migawkę”.",
         "columns": {
           "when": "Kiedy",
           "kind": "Rodzaj",
@@ -551,22 +591,21 @@
           "actions": ""
         },
         "kind": {
-          "manual": "ręczna",
-          "auto": "auto",
-          "snapshot": "migawka"
+          "manual": "Ręczna",
+          "auto": "Auto",
+          "snapshot": "Migawka"
         },
-        "download": "↓ pobierz",
-        "delete": "usuń",
+        "download": "Pobierz",
+        "delete": "Usuń",
         "deleteConfirm": "Usunąć tę migawkę? Tej operacji nie można cofnąć.",
         "deleted": "Migawka usunięta.",
-        "justNow": "przed chwilą",
-        "restore": "↺ przywróć",
-        "restoreUnavailable": "Ta migawka pochodzi sprzed obsługi przywracania — można ją tylko pobrać.",
+        "justNow": "Przed chwilą",
+        "restore": "Przywróć",
         "restoreDialogTitle": "Przywrócić tę migawkę?",
         "restoreDialogBody": "Bieżąca zawartość tej przestrzeni zostanie zastąpiona migawką. Najpierw zostanie zapisana migawka bieżącego stanu, więc możesz cofnąć to przywrócenie.",
         "restoreConfirm": "Przywróć",
         "restoreCancel": "Anuluj",
-        "restoring": "przywracanie…",
+        "restoring": "Przywracanie…",
         "restored": "Migawka przywrócona.",
         "restoreFailed": "Przywrócenie nieudane: {{message}}",
         "fileRestoreTitle": "Przywracanie z pobranego pliku .zip?",
@@ -575,7 +614,7 @@
       "sync": {
         "title": "Synchronizacja",
         "subtitle": "Wypychaj tę przestrzeń do połączonego folderu ręcznie lub zgodnie z harmonogramem. Synchronizacja jest oddzielna od kopii zapasowych.",
-        "folderHint": "Połącz folder w Ustawieniach globalnych → Synchronizacja. Ten sam folder jest używany dla każdej przestrzeni.",
+        "folderHint": "Połącz folder w Ustawienia Globalne → Synchronizacja lokalna. Ten sam folder jest używany dla każdej przestrzeni.",
         "intervalHint": "Jak często ta przestrzeń synchronizuje się automatycznie. Wybierz Domyślna, aby stosować globalne ustawienie automatycznej synchronizacji.",
         "syncNow": "Synchronizuj tę przestrzeń"
       },
@@ -591,6 +630,285 @@
         "cancel": "Anuluj",
         "confirm": "Usuń przestrzeń"
       }
+    },
+    "pairing": {
+      "title": "Sparuj kolejne urządzenie",
+      "subtitle": "Jedno urządzenie pokazuje kod, a drugie go skanuje. Zacznij na dowolnym.",
+      "qrLabel": {
+        "offer": "Kod parowania z tego urządzenia",
+        "answer": "Kod odpowiedzi z tego urządzenia"
+      },
+      "payloadLabel": "Lub skopiuj ten tekst na drugie urządzenie",
+      "tooLarge": "Ten kod parowania jest za duży, aby go wyświetlić. Anuluj i spróbuj ponownie.",
+      "symbolPosition": "Symbol {{index}} z {{total}}",
+      "previousSymbol": "Poprzedni",
+      "nextSymbol": "Dalej",
+      "creating": "Przygotowywanie kodu tego urządzenia…",
+      "failed": "To urządzenie nie mogło przygotować kodu parowania. Zamknij to okno i spróbuj ponownie.",
+      "expired": "Ten kod wygasł. Zamknij okno na obu urządzeniach i zacznij od nowa — nowy kod zajmie tylko chwilę.",
+      "keyConfirmationFailed": "Parowanie przerwano, ponieważ urządzenia nie potwierdziły tego samego klucza szyfrowania. Każde urządzenie zachowało swoje teksty. Sprawdź połączenie i spróbuj ponownie. Zrób kopię zapasową obu urządzeń, zanim zmienisz ustawienia szyfrowania.",
+      "keyMismatch": "To urządzenie nie mogło zweryfikować drugiego: było już z nim sparowane, ale tym razem przedstawiło inną tożsamość. Nie paruj go ponownie — usuń je z listy urządzeń, a jeśli to dla Ciebie niespodzianka, uważaj, w jakiej sieci jesteś.",
+      "openLabel": "Sparuj kolejne urządzenie",
+      "openHint": "Pokaż kod, który drugie urządzenie może zeskanować, aby oba synchronizowały się bezpośrednio.",
+      "retention": {
+        "label": "Przechowuj historię synchronizacji przez",
+        "hint": "Urządzenia nieobecne dłużej odtwarzają się z bieżącej treści zamiast z historii.",
+        "days": "{{count}} dni",
+        "oneYear": "1 rok"
+      },
+      "scan": {
+        "title": "Odczytaj kod z drugiego urządzenia",
+        "cameraLabel": "Skieruj kamerę na kod",
+        "cameraStartLabel": "Użyj kamery",
+        "cameraStopLabel": "Zatrzymaj kamerę",
+        "cameraScanningLabel": "Szukanie kodu…",
+        "cameraDeniedLabel": "Odmówiono dostępu do kamery. Nadal możesz przesłać zdjęcie lub wkleić kod poniżej.",
+        "cameraUnavailableLabel": "Na tym urządzeniu nie ma dostępnej kamery. Nadal możesz przesłać zdjęcie lub wkleić kod poniżej.",
+        "fileLabel": "Prześlij zdjęcie kodu",
+        "pasteLabel": "Lub wklej tekst kodu",
+        "submitLabel": "Użyj tego kodu",
+        "unreadableLabel": "Nie udało się odczytać kodu parowania z tego obrazu.",
+        "unrecognised": "To nie wygląda na kod parowania z drugiego urządzenia.",
+        "wrongSession": "Ten kod należy do innej próby parowania. Zacznij od nowa, aby go użyć.",
+        "progress_one": "Odczytano {{received}} z {{total}} symboli. Do zeskanowania: symbol {{missing}}.",
+        "progress_other": "Odczytano {{received}} z {{total}} symboli. Do zeskanowania: symbole {{missing}}.",
+        "progress_few": "Odczytano {{received}} z {{total}} symboli. Do zeskanowania: symbole {{missing}}.",
+        "progress_many": "Odczytano {{received}} z {{total}} symboli. Do zeskanowania: symbole {{missing}}.",
+        "complete": "Odczytano wszystkie symbole."
+      },
+      "authenticating": "Sprawdzanie kodu z drugiego urządzenia…",
+      "confirm": {
+        "title": "Sprawdź, czy kody się zgadzają",
+        "body": "Oba urządzenia powinny pokazywać te same sześć cyfr. Kontynuuj tylko, jeśli tak jest.",
+        "codeLabel": "Kod weryfikacyjny",
+        "action": "Kody się zgadzają",
+        "mismatch": "Jeśli się różnią, zamknij to okno i zacznij od nowa."
+      },
+      "complete": {
+        "title": "Urządzenia sparowane",
+        "body": "To urządzenie i drugie urządzenie teraz sobie ufają."
+      },
+      "startStep": {
+        "body": "Jedno urządzenie pokazuje kod, a drugie go skanuje. Wybierz, co to urządzenie robi najpierw.",
+        "showAction": "Pokaż kod, aby zacząć parowanie",
+        "scanAction": "Zeskanuj kod na drugim urządzeniu"
+      },
+      "offerStep": {
+        "body": "Na drugim urządzeniu otwórz „Sparuj kolejne urządzenie”, a potem zeskanuj ten kod.",
+        "scanAction": "Zeskanowano — zeskanuj odpowiedź",
+        "showAction": "Pokaż mój kod ponownie",
+        "ownCode": "To kod tego urządzenia. Zeskanuj ten widoczny na drugim urządzeniu."
+      },
+      "replyStep": {
+        "body": "Prawie gotowe. Zeskanuj tę odpowiedź urządzeniem, na którym zaczęto.",
+        "revealAction": "Pokaż kod dla drugiego urządzenia",
+        "done": "Kod zeskanowany",
+        "showAction": "Pokaż kod ponownie"
+      }
+    },
+    "devices": {
+      "title": "Synchronizacja urządzeń",
+      "subtitle": "Miej te same teksty na wszystkich urządzeniach. Urządzenia łączą się bezpośrednio ze sobą — nic nie przechodzi przez serwer.",
+      "list": {
+        "empty": "Nie ma jeszcze innych urządzeń. Sparuj jedno, aby mieć te same teksty na obu.",
+        "thisDevice": "To urządzenie",
+        "removed": "Usunięte",
+        "added": "Sparowano {{date}}",
+        "lastConnected": "Ostatnie połączenie {{when}}",
+        "neverConnected": "Brak połączenia od sparowania",
+        "remove": "Usuń",
+        "linkConnected": "Połączone",
+        "linkConnecting": "Łączenie",
+        "linkDropped": "Rozłączone",
+        "linkIdle": "Niepołączone",
+        "reconnect": "Połącz ponownie",
+        "reconnectLabel": "Połącz ponownie: {{name}}",
+        "reconnectUnnamed": "Połącz ponownie to sparowane urządzenie",
+        "removalLimitation": "Usunięcie urządzenia od razu je rozłącza i uniemożliwia ponowne połączenie, ale nie może wymazać tekstów, które już na nim są. Przyjmij, że zgubione urządzenie nadal ma wszystko, co miało. Usunięcie nie jest ostateczne: ponowne sparowanie urządzenia — z potwierdzeniem cyfr po obu stronach — przywraca synchronizację."
+      }
+    },
+    "profile": {
+      "title": "Profil",
+      "subtitle": "Jak widzą Cię inni podczas współpracy. Zapisane tylko na tym urządzeniu.",
+      "nameLabel": "Wyświetlana nazwa",
+      "nameHint": "Widoczna obok kursora podczas współpracy. Opcjonalna.",
+      "namePlaceholder": "Anonim",
+      "hueLabel": "Kolor obecności",
+      "hueHint": "Kolor, który pokazuje innym Twój kursor i zaznaczenie.",
+      "hues": {
+        "presence-1": "Terakota",
+        "presence-2": "Błękit łupkowy",
+        "presence-3": "Mech",
+        "presence-4": "Śliwka",
+        "presence-5": "Ochra"
+      },
+      "privacyNotice": "Twój profil nigdy nie opuszcza tego urządzenia. Oznacza Twoje teksty i kursor, gdy pracujesz w kilku kartach."
+    },
+    "cloud": {
+      "title": "Synchronizacja w chmurze (beta)",
+      "subtitle": "Synchronizuj tę przestrzeń między urządzeniami. Teksty są szyfrowane na tym urządzeniu przed wysłaniem — nigdy nie możemy ich odczytać.",
+      "signIn": "Zaloguj się",
+      "signOut": "Wyloguj się",
+      "signInHint": "Najpierw ustaw hasło szyfrujące — synchronizacja nie ruszy, dopóki Twoich tekstów nie da się zaszyfrować.",
+      "signInBlocked": "Na tym urządzeniu są niezaszyfrowane teksty. Najpierw ustaw hasło szyfrujące, aby zaszyfrować je przed synchronizacją.",
+      "signInFailed": "Nie udało się zalogować. Spróbuj ponownie.",
+      "ack": {
+        "title": "Zanim się zalogujesz",
+        "description": "Synchronizacja w chmurze służy tu tylko do pokazania, jak działa.",
+        "noServer": "Ta aplikacja nie ma własnego serwera — działa lokalnie na Twoim urządzeniu i tam są Twoje teksty. Synchronizacja jest udostępniana do wypróbowania przez Dexie Cloud.",
+        "evaluation": "Logowanie automatycznie tworzy konto próbne, jeśli jeszcze go nie masz. Konta próbne są ważne tylko 3 dni — potem konto i zsynchronizowane dane mogą zostać utracone.",
+        "confirmLabel": "Rozumiem, że to tymczasowe konto próbne i że zsynchronizowane dane mogą zostać utracone po 3 dniach",
+        "backupLabel": "Mam włączoną lokalną synchronizację urządzeń i/lub kopię zapasową (opcjonalnie)",
+        "continue": "Kontynuuj",
+        "cancel": "Anuluj"
+      },
+      "keyless": {
+        "checkingTitle": "Pobieranie Twojego konta…",
+        "checkingBody": "Sprawdzanie, czy konto ma już klucz szyfrowania. To zajmie tylko chwilę.",
+        "fetchFailedTitle": "Nie udało się pobrać Twojego konta",
+        "fetchFailedBody": "Nie udało się połączyć z usługą synchronizacji, aby sprawdzić konto. Twoje teksty na tym urządzeniu są bezpieczne.",
+        "fetchRetry": "Spróbuj ponownie",
+        "offlineTitle": "Jesteś offline",
+        "offlineBody": "Dokończymy pobieranie konta, gdy tylko wrócisz do sieci.",
+        "lockedTitle": "Twoje teksty są zablokowane na tym urządzeniu",
+        "lockedBody": "To konto ma już klucz szyfrowania. Wpisz hasło szyfrujące utworzone na innym urządzeniu, aby odblokować je tutaj.",
+        "lockedAction": "Odblokuj teraz",
+        "noKeyTitle": "To konto nie ma jeszcze klucza szyfrowania",
+        "noKeyBody": "Ustaw hasło szyfrujące, aby zaszyfrować teksty przed synchronizacją. Odblokujesz nim też inne urządzenia.",
+        "noKeyAction": "Skonfiguruj szyfrowanie"
+      },
+      "forgetDevice": "Zapomnij szyfrowanie na tym urządzeniu",
+      "forgetDeviceHint": "Usuwa klucz z tej przeglądarki. Zsynchronizowane dane i inne urządzenia się nie zmieniają.",
+      "setUp": "Skonfiguruj szyfrowanie",
+      "unlock": "Odblokuj na tym urządzeniu",
+      "email": {
+        "label": "E-mail",
+        "placeholder": "ty@example.com",
+        "submit": "Kontynuuj",
+        "cancel": "Anuluj"
+      },
+      "otp": {
+        "label": "Kod jednorazowy",
+        "submit": "Zweryfikuj",
+        "cancel": "Anuluj"
+      },
+      "passphrase": {
+        "title": "Utwórz hasło szyfrujące",
+        "description": "Hasło szyfrujące szyfruje teksty przed wysłaniem. Wybierz coś długiego, co zapamiętasz — co najmniej 12 znaków.",
+        "label": "Hasło szyfrujące",
+        "confirmLabel": "Potwierdź hasło szyfrujące",
+        "placeholder": "Co najmniej 12 znaków",
+        "tooShort": "Użyj co najmniej 12 znaków.",
+        "mismatch": "Hasła nie są takie same.",
+        "strength": "Siła",
+        "hintWeak": "Słabe",
+        "hintFair": "Średnie",
+        "hintStrong": "Silne",
+        "submit": "Utwórz",
+        "cancel": "Anuluj"
+      },
+      "unlockDialog": {
+        "title": "Odblokuj to urządzenie",
+        "description": "Wpisz hasło szyfrujące, aby odszyfrować teksty na tym urządzeniu.",
+        "label": "Hasło szyfrujące",
+        "submit": "Odblokuj",
+        "cancel": "Anuluj",
+        "wrong": "To hasło nie pasuje. Spróbuj ponownie lub użyj kodu odzyskiwania.",
+        "useRecovery": "Użyj kodu odzyskiwania",
+        "recoveryLabel": "Kod odzyskiwania",
+        "recoverySubmit": "Odzyskaj",
+        "recoveryWrong": "Ten kod odzyskiwania nie pasuje do tego konta.",
+        "noEscrow": "Na tym urządzeniu nie ma jeszcze klucza do odblokowania. Najpierw się zaloguj — zaszyfrowany klucz przychodzi z danymi konta.",
+        "failed": "Coś poszło nie tak podczas odblokowywania. Spróbuj ponownie."
+      },
+      "recovery": {
+        "title": "Zapisz kod odzyskiwania",
+        "description": "To jedyny sposób na powrót do zaszyfrowanych tekstów, jeśli wszystkie urządzenia zapomną hasło. Przechowuj go w bezpiecznym miejscu — nie możemy pokazać go ponownie.",
+        "passphraseNote": "Zapamiętanie hasła na tym urządzeniu jest wygodne i chroni kopię na naszych serwerach — ale nie pomoże, jeśli urządzenie zginie lub zostanie skradzione.",
+        "codeNote": "Kod odzyskiwania to jedyny ratunek, jeśli wszystkie urządzenia zapomną hasło. Jeśli stracisz i hasło, i ten kod, tekstów nie da się odzyskać.",
+        "confirmStored": "Mój kod odzyskiwania jest w bezpiecznym miejscu",
+        "done": "Gotowe"
+      },
+      "status": {
+        "label": "Synchronizacja",
+        "initial": "Uruchamianie",
+        "notInSync": "Oczekiwanie na synchronizację",
+        "pushing": "Wysyłanie zmian",
+        "pulling": "Pobieranie zmian",
+        "inSync": "Aktualne",
+        "offline": "Offline",
+        "error": "Problem z synchronizacją"
+      },
+      "reconcile": {
+        "failedTitle": "Nie udało się dokończyć synchronizacji",
+        "failedBody": "Niektóre zmiany z innych urządzeń nie zostały jeszcze zastosowane. Twoje teksty są bezpieczne — nic nie zginęło.",
+        "retry": "Spróbuj ponownie"
+      },
+      "disclosure": {
+        "title": "Co serwer widzi, a czego nie",
+        "hiddenTitle": "Czego nigdy nie widzi",
+        "visibleTitle": "Co widzi",
+        "encrypted": "Twoje teksty. Treść dokumentów i notatek, tytuły, adnotacje i szczegóły cytowań są szyfrowane na tym urządzeniu przed wysłaniem, więc serwer przechowuje tylko zaszyfrowany tekst.",
+        "ids": "Identyfikatory rekordów i powiązania między nimi",
+        "timestamps": "Kiedy rekordy utworzono i zmieniono",
+        "kinds": "Rodzaje notatek oraz klucze i lata cytowań",
+        "email": "Adres e-mail, którym się logujesz",
+        "network": "Czas synchronizacji i Twój adres IP"
+      },
+      "conflict": {
+        "bannerTitle": "Te notatki zablokowano na innym urządzeniu",
+        "bannerBody": "Wpisz utworzone tam hasło szyfrujące, aby je odblokować.",
+        "bannerAction": "Odblokuj teraz",
+        "unlockTitle": "Odblokuj swoje notatki",
+        "unlockDescription": "Wpisz hasło szyfrujące utworzone na drugim urządzeniu. Od teraz będziesz używać właśnie jego.",
+        "unlockLabel": "Hasło szyfrujące",
+        "unlockSubmit": "Odblokuj",
+        "unlockWrong": "To hasło nie pasuje. Spróbuj ponownie.",
+        "noPassphrase": "Nie mam tego hasła",
+        "eraseTitle": "Usunąć kopię z konta?",
+        "eraseBody": "Gdy to urządzenie się zsynchronizuje, Writer usunie z konta zaszyfrowane notatki i załączniki. Teksty, które możesz otworzyć na tym urządzeniu, zostaną zachowane.",
+        "eraseWarningTitle": "Tej operacji nie można cofnąć",
+        "eraseWarningBody": "Usuniętej kopii nie da się odzyskać z konta. Inne urządzenia mogą nadal mieć lokalne kopie i kopie zapasowe.",
+        "eraseFailed": "Writer nie mógł usunąć kopii z konta. Sprawdź, czy to właściwe konto, i spróbuj ponownie albo wróć, aby odblokować notatki.",
+        "eraseWord": "USUŃ",
+        "eraseConfirmLabel": "Wpisz {{word}}, aby potwierdzić",
+        "eraseConfirm": "Usuń kopię z konta",
+        "eraseBack": "Wstecz"
+      },
+      "deviceLimit": {
+        "title": "To konto ma już cztery urządzenia",
+        "body": "Synchronizacja w chmurze jest w wersji beta i na razie obsługuje cztery urządzenia. Zwolnij miejsce urządzenia, którego już nie używasz, albo wyloguj się na jednym z nich i spróbuj tu ponownie.",
+        "betaNotice": "Synchronizacja w chmurze jest w wersji beta: na razie cztery urządzenia na konto, później więcej. Przechowuj lokalne kopie ważnych tekstów na co najmniej jednym urządzeniu."
+      },
+      "devices": {
+        "title": "Twoje urządzenia",
+        "count": "Używane urządzenia: {{used}} z {{limit}}",
+        "thisDevice": "To urządzenie",
+        "deviceLabel": "Urządzenie {{number}}",
+        "thisDeviceBadge": "To urządzenie",
+        "inactiveBadge": "Nieaktywne",
+        "joined": "Dołączyło {{date}}",
+        "lastSeen": "Ostatnio widziane {{when}}",
+        "empty": "Nie ma jeszcze urządzeń. To trafi na listę, gdy Twoje teksty zostaną zaszyfrowane.",
+        "signOut": "Wyloguj się",
+        "signOutAria": "Wyloguj się na tym urządzeniu",
+        "revoke": "Zwolnij miejsce",
+        "revokeAria": "Zwolnij miejsce urządzenia {{name}}",
+        "revokeTitle": "Zwolnić miejsce tego urządzenia?",
+        "revokeBody": "Miejsce zwalnia się od razu, więc może je zająć inne urządzenie. To urządzenie dostanie prośbę o wylogowanie, ale do tego czasu nadal się synchronizuje.",
+        "revokeConfirm": "Zwolnij miejsce",
+        "revokeCancel": "Anuluj"
+      },
+      "revoked": {
+        "title": "Miejsce tego urządzenia na koncie zostało zwolnione",
+        "body": "Nie zajmuje już miejsca. Wyloguj się, aby zakończyć — Twoje teksty zostaną na tym urządzeniu."
+      },
+      "backupNudge": {
+        "title": "Te notatki są tylko na tym urządzeniu",
+        "body": "Zaloguj się, aby zrobić ich kopię. Do tego czasu wyczyszczenie przeglądarki je usunie."
+      },
+      "tabTitle": "Synchronizacja w chmurze",
+      "tabSubtitle": "Zaloguj się, aby synchronizować teksty między urządzeniami przez chmurę, zaszyfrowane tak, by serwer nie mógł ich odczytać."
     }
   },
   "notFound": {
@@ -605,55 +923,98 @@
     "headingAccent": "zaczynasz?",
     "chooseLegend": "Wybierz szablon",
     "stage": {
-      "pre-alpha": "eksperymentalna",
-      "alpha": "wczesna",
-      "beta": "beta"
+      "pre-alpha": "Eksperymentalna",
+      "alpha": "Wczesna",
+      "beta": "Beta"
     },
     "nameLabel": "Nazwa",
     "tagLabel": "Etykieta",
-    "syncLabel": "synchronizacja w chmurze —",
-    "syncValue": "wyłączona, lokalna",
+    "syncLabel": "Synchronizacja w chmurze —",
+    "syncValue": "Wyłączona, lokalna",
     "syncTooltip": "Synchronizacja w chmurze jest niedostępna — ta aplikacja na razie działa tylko lokalnie.",
-    "creating": "tworzenie…",
-    "submitLabel": "wejdź do {{name}} →",
-    "newSpace": "nowa przestrzeń",
-    "back": "wstecz"
+    "creating": "Tworzenie…",
+    "submitLabel": "Wejdź do {{name}}",
+    "newSpace": "Nowa przestrzeń",
+    "back": "Wstecz",
+    "lock": {
+      "mismatchTitle": "Klucz szyfrowania Twojego konta się zmienił",
+      "mismatchBody": "To urządzenie ma inny klucz, więc tworzenie przestrzeni jest wstrzymane. Rozwiąż konflikt kluczy w ustawieniach konta.",
+      "keylessTitle": "Twoje teksty są zablokowane na tym urządzeniu",
+      "keylessBody": "Zalogowano bez klucza szyfrowania, więc tworzenie przestrzeni jest wstrzymane. Odblokuj lub skonfiguruj szyfrowanie w ustawieniach konta.",
+      "lockedTitle": "Twoje teksty są zablokowane",
+      "lockedBody": "Nie udało się utworzyć przestrzeni, bo szyfrowanie jest zablokowane na tym urządzeniu. Rozwiąż to w ustawieniach konta i spróbuj ponownie.",
+      "failedTitle": "Coś poszło nie tak",
+      "failedBody": "Nie udało się utworzyć przestrzeni. Spróbuj ponownie.",
+      "action": "Otwórz ustawienia synchronizacji w chmurze"
+    }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} nieposortowanych",
-    "title": "Brain space",
-    "mobileWarning": "Brain space najlepiej działa na większym ekranie.",
-    "mobileNote": "Płótno wymaga myszy lub gładzika.",
-    "openInWrite": "Otwórz w trybie pisania →"
+    "headerCount": "Brain space · {{count}} nieposortowanych"
+  },
+  "notebook": {
+    "choosePhotos": "Wybierz zdjęcia",
+    "takePhoto": "Zrób zdjęcie",
+    "emptyTitle": "Nie ma jeszcze stron",
+    "emptyBody": "Dodaj zdjęcie lub wybierz kilka obrazów, aby zacząć ten notes.",
+    "processing": "Przygotowywanie stron notesu…",
+    "importError": "Nie udało się dodać wybranego zdjęcia",
+    "remainingPhotos_zero": "Ten notes jest pełny. Usuń stronę lub wybierz inny notes.",
+    "remainingPhotos_one": "Możesz dodać do tego notesu jeszcze 1 zdjęcie. Wybierz jedno zdjęcie, aby spróbować ponownie.",
+    "remainingPhotos_other": "Możesz dodać do tego notesu jeszcze do {{count}} zdjęć. Wybierz mniej zdjęć, aby spróbować ponownie.",
+    "remainingPhotos_few": "Możesz dodać do tego notesu jeszcze do {{count}} zdjęć. Wybierz mniej zdjęć, aby spróbować ponownie.",
+    "remainingPhotos_many": "Możesz dodać do tego notesu jeszcze do {{count}} zdjęć. Wybierz mniej zdjęć, aby spróbować ponownie.",
+    "pageUnavailable": "Obraz tej strony notesu jest niedostępny.",
+    "loading": "Wczytywanie notesu…",
+    "pageRail": "Strony notesu",
+    "pageLabel": "Strona {{page}}",
+    "pagePosition": "Strona {{current}} z {{total}}",
+    "previousPage": "Poprzednia strona",
+    "nextPage": "Następna strona",
+    "pageActions": "Działania na stronie",
+    "rotateClockwise": "Obróć w prawo",
+    "moveEarlier": "Przesuń wcześniej",
+    "moveLater": "Przesuń później",
+    "deletePage": "Usuń stronę",
+    "deletePageTitle": "Usunąć stronę?",
+    "deletePageDescription": "Strona i zapisane dla niej obrazy zostaną trwale usunięte.",
+    "cancel": "Anuluj",
+    "originalView": "Oryginał",
+    "vectorView": "Wektor",
+    "vectorPage": "Strona {{page}} jako wektor",
+    "vectorInvalid": "Nie udało się sprawdzić zapisanej strony wektorowej. Oryginalny obraz jest nadal dostępny.",
+    "pageActionError": "Nie udało się zaktualizować tej strony notesu"
   },
   "brainSpace": {
     "canvas": {
-      "emptyTitle": "zacznij wyrzucać myśli",
-      "emptyHint": "wybierz typ karty poniżej",
-      "pendingHint": "shift-kliknij inną notatkę, aby połączyć · esc, aby anulować"
+      "pdfFailed": "Nie udało się dodać tego pliku PDF do BrainSpace. Sprawdź, czy plik jest w bibliotece tej przestrzeni, i spróbuj ponownie.",
+      "emptyTitle": "Zacznij wyrzucać myśli",
+      "emptyHint": "Wybierz typ karty poniżej",
+      "pendingHint": "Shift-kliknij inną notatkę, aby połączyć · esc, aby anulować"
     },
     "note": {
       "deleteNote": "Usuń notatkę",
       "addPicture": "Dodaj zdjęcie",
-      "addPictureCta": "dodaj zdjęcie",
+      "addPictureCta": "Dodaj zdjęcie",
       "openLinkedDoc": "Otwórz połączony dokument",
+      "openLinkedPdf": "Otwórz powiązany PDF",
+      "pdfUnavailable": "PDF niedostępny",
       "fetchedContent": "Pobrana treść",
       "openDetailsLabel": "Otwórz szczegóły",
       "openDetailsTitle": "Otwórz panel szczegółów",
-      "titlePlaceholder": "tytuł",
-      "addTitleCta": "+ tytuł",
-      "bodyEmpty": "(kliknij, aby pisać)",
+      "titlePlaceholder": "Tytuł",
+      "addTitleCta": "Tytuł",
+      "bodyEmpty": "(Kliknij, aby pisać)",
       "viewImage": "Wyświetl {{name}}",
       "removeImage": "Usuń {{name}}",
       "resize": "Zmień rozmiar notatki",
       "days": {
-        "sun": "nie",
-        "mon": "pon",
-        "tue": "wt",
-        "wed": "śr",
-        "thu": "czw",
-        "fri": "pt",
-        "sat": "sob"
+        "sun": "Nie",
+        "mon": "Pon",
+        "tue": "Wt",
+        "wed": "Śr",
+        "thu": "Czw",
+        "fri": "Pt",
+        "sat": "Sob"
       }
     },
     "drawer": {
@@ -666,7 +1027,7 @@
       "bodyPlaceholder": "Napisz coś…",
       "picturesLabel": "Zdjęcia",
       "addPicture": "Dodaj zdjęcie",
-      "pictureLimitHint": "osiągnięto limit {{count}} — usuń jedno, aby dodać kolejne.",
+      "pictureLimitHint": "Osiągnięto limit {{count}} — usuń jedno, aby dodać kolejne.",
       "linkedDocLabel": "Połączony dokument",
       "noLinkedDoc": "— Brak połączonego dokumentu —",
       "untitledDoc": "Bez tytułu",
@@ -674,10 +1035,25 @@
       "incomingConnection": "Połączenie przychodzące",
       "outgoingConnection": "Połączenie wychodzące",
       "connectionsHeading": "Połączenia ({{count}})",
-      "connectionsEmpty": "shift-kliknij inną notatkę na płótnie, aby połączyć.",
+      "connectionsEmpty": "Shift-kliknij inną notatkę na płótnie, aby połączyć.",
       "untitledNote": "(bez tytułu)",
       "removeConnection": "Usuń połączenie",
       "deleteNote": "Usuń notatkę"
+    },
+    "kinds": {
+      "note": "Myśl",
+      "char": "Osoba",
+      "place": "Miejsce",
+      "lore": "Świat",
+      "question": "Pytanie",
+      "source": "Źródło",
+      "claim": "Teza",
+      "figure": "Rycina",
+      "todo": "Zadanie",
+      "loose-end": "Niedomknięty wątek",
+      "blank": "Puste",
+      "image": "Obraz",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -711,10 +1087,10 @@
     "title": "Cytowania",
     "breadcrumb": "Źródła / ",
     "entries": "{{count}} wpisów",
-    "searchPlaceholder": "autorzy, etykiety, rok…",
-    "upload": "↑ wgraj .bib / .ris",
-    "add": "+ dodaj",
-    "cancel": "× anuluj",
+    "searchPlaceholder": "Autorzy, etykiety, rok…",
+    "upload": "Wgraj .bib / .ris",
+    "add": "Dodaj",
+    "cancel": "Anuluj",
     "columns": {
       "tag": "Etykieta",
       "authors": "Autorzy",
@@ -728,13 +1104,13 @@
     "summary": "{{filtered}} wyświetlanych · {{shown}} na tej stronie",
     "prevPage": "Poprzednia strona",
     "nextPage": "Następna strona",
-    "empty": "brak cytowań",
-    "noMatch": "żadne wiersze nie pasują do wyszukiwania.",
-    "importHint": "zaimportuj plik .bib lub dodaj ręcznie.",
+    "empty": "Brak cytowań",
+    "noMatch": "Żadne wiersze nie pasują do wyszukiwania.",
+    "importHint": "Zaimportuj plik .bib lub dodaj ręcznie.",
     "pasteHeader": "Wklej BibTeX lub tytuł",
-    "addCitation": "dodaj cytowanie",
-    "manualCancel": "anuluj",
-    "adding": "dodawanie…",
+    "addCitation": "Dodaj cytowanie",
+    "manualCancel": "Anuluj",
+    "adding": "Dodawanie…",
     "parsing": "Parsowanie {{name}}…",
     "imported": "Zaimportowano {{added}} cytowanie{{addedPlural}}{{skippedSuffix}}.",
     "skippedSuffix": ", pominięto {{skipped}} duplikat{{skippedPlural}}",
@@ -745,11 +1121,11 @@
     "unknownAuthor": "(nieznany)",
     "unknownError": "nieznany błąd",
     "edit": {
-      "save": "zapisz",
-      "saving": "zapisywanie…",
-      "cancel": "anuluj",
-      "delete": "usuń",
-      "edit": "edytuj",
+      "save": "Zapisz",
+      "saving": "Zapisywanie…",
+      "cancel": "Anuluj",
+      "delete": "Usuń",
+      "edit": "Edytuj",
       "tagLabel": "Etykieta",
       "authorsLabel": "Autorzy",
       "titleLabel": "Tytuł",
@@ -764,12 +1140,12 @@
     },
     "bulk": {
       "selectedSummary": "{{count}} zaznaczonych",
-      "deleteSelected": "usuń",
-      "setTypePrompt": "ustaw typ",
+      "deleteSelected": "Usuń",
+      "setTypePrompt": "Ustaw typ",
       "setTypeAria": "Ustaw typ dla zaznaczonych cytowań",
-      "chooseOption": "wybierz…",
+      "chooseOption": "Wybierz…",
       "ariaLabel": "Działania zbiorcze",
-      "clearSelection": "wyczyść",
+      "clearSelection": "Wyczyść",
       "deleted": "Usunięto {{count}} cytowań.",
       "typeApplied": "Ustawiono typ {{type}} dla {{count}} cytowań.",
       "confirmDelete": "Usunąć {{count}} cytowanie(ń)? Tej operacji nie można cofnąć."
@@ -780,7 +1156,7 @@
       "selectCitationAria": "Zaznacz cytowanie {{key}}",
       "collapseCitationAria": "Zwiń cytowanie {{key}}",
       "usedCount": "{{count}}× użyte",
-      "unused": "nieużyte",
+      "unused": "Nieużyte",
       "copyTag": "Kopiuj etykietę",
       "copyTagAria": "Kopiuj etykietę {{value}}",
       "copiedTitle": "Skopiowano",
@@ -788,6 +1164,161 @@
     },
     "manualAdd": {
       "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Biblioteka",
+    "heading": "Biblioteka",
+    "emptyCaption": "Prześlij plik PDF, aby czytać go i wyróżniać obok swojego tekstu.",
+    "upload": {
+      "action": "Dodaj PDF",
+      "busy": "Dodawanie PDF…",
+      "reason": {
+        "failed": "Nie udało się przesłać pliku {{name}}.",
+        "mime": "{{name}} nie jest plikiem PDF.",
+        "size": "{{name}} przekracza limit 50 MB.",
+        "not-pdf": "{{name}} nie jest prawidłowym plikiem PDF.",
+        "corrupt": "Nie udało się odczytać pliku {{name}} — może być uszkodzony."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} strona",
+      "pages_other": "{{count}} strony",
+      "pages_few": "{{count}} strony",
+      "pages_many": "{{count}} stron",
+      "openAria": "Otwórz {{name}}",
+      "deleteAria": "Usuń {{name}}",
+      "deleteTitle": "Usunąć ten plik PDF?",
+      "deleteDescription": "Jego wyróżnienia zostaną usunięte. Notatki zachowają tekst, ale stracą źródło.",
+      "deleteConfirm": "Usuń",
+      "deleteCancel": "Anuluj"
+    },
+    "row": {
+      "highlights_one": "{{count}} wyróżnienie",
+      "highlights_other": "{{count}} wyróżnienia",
+      "highlights_few": "{{count}} wyróżnienia",
+      "highlights_many": "{{count}} wyróżnień",
+      "noHighlights": "—",
+      "menuAria": "Działania dla {{name}}",
+      "menuOpen": "Otwórz",
+      "menuDelete": "Usuń…"
+    },
+    "list": {
+      "counts": "Pliki PDF: {{pdfs}} · Adnotacje: {{annotations}}",
+      "searchPlaceholder": "Szukaj: tytuł, autor, etykieta…",
+      "searchLabel": "Przeszukaj bibliotekę",
+      "filtersLabel": "Filtruj bibliotekę",
+      "filterAll": "Wszystkie",
+      "filterUnread": "Nieprzeczytane",
+      "filterAnnotated": "Z adnotacjami",
+      "filterCited": "Cytowane",
+      "citedUnavailable": "Wymaga powiązań z cytowaniami — jeszcze niedostępne.",
+      "sortValue": "Sortuj: {{value}}",
+      "sortRecent": "Ostatnie",
+      "sortName": "Nazwa",
+      "sortPages": "Strony",
+      "groupToday": "Dodane dzisiaj",
+      "groupThisWeek": "Wcześniej w tym tygodniu",
+      "empty": "Brak pasujących plików PDF.",
+      "footerShowing": "Pokazano {{shown}} z {{total}} · Upuść pliki w dowolnym miejscu strony",
+      "footerBrainSpace": "Dodawanie do <strong>brain space</strong> jest opcjonalne — z czytnika albo przeciągnij wiersz na płótno",
+      "dropHint": "Upuść pliki PDF, aby je dodać"
+    },
+    "viewer": {
+      "prevPage": "Poprzednia strona",
+      "nextPage": "Następna strona",
+      "pageReadout": "Strona {{page}} / {{total}}",
+      "pageLabel": "Strona {{page}} z {{total}}",
+      "loading": "Wyświetlanie strony…",
+      "errorTitle": "Nie udało się wyświetlić tego pliku PDF.",
+      "errorBody": "Plik może być uszkodzony albo czytnik nie mógł się uruchomić.",
+      "retry": "Spróbuj ponownie"
+    }
+  },
+  "mediaViewer": {
+    "back": "Wróć do biblioteki",
+    "missingTitle": "Nie znaleziono pliku PDF",
+    "missingCaption": "Tego pliku PDF nie ma już w bibliotece."
+  },
+  "mediaPicker": {
+    "title": "Wybierz PDF",
+    "description": "Dołącz PDF z biblioteki albo prześlij nowy.",
+    "empty": "Nie ma jeszcze plików PDF — prześlij jeden, aby go dołączyć.",
+    "choose": "Wybierz"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Żółty",
+      "pink": "Różowy",
+      "blue": "Niebieski",
+      "green": "Zielony",
+      "ash": "Lawendowy"
+    },
+    "markAria": "Wyróżnienie, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Opisz zaznaczenie",
+    "underline": "Podkreślenie",
+    "strikethrough": "Przekreślenie",
+    "note": "Notatka",
+    "cite": "Cytuj",
+    "noteEyebrow": "S. {{page}} · Wyróżnienie + notatka",
+    "noteCancelHint": "Esc anuluje",
+    "noteSaveHint": "↵ Zapisz",
+    "noteSaving": "Zapisywanie…",
+    "noteSaveFailed": "Nie udało się zapisać notatki. Naciśnij Enter, aby spróbować ponownie.",
+    "notePlaceholder": "Dodaj notatkę…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Dodaj notatkę…",
+    "editNote": "Edytuj notatkę…",
+    "remove": "Usuń: {{kind}}",
+    "kinds": {
+      "highlight": "wyróżnienie",
+      "underline": "podkreślenie",
+      "strikethrough": "przekreślenie"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Wyróżnienia i notatki",
+    "pageLabel": "S. {{page}}",
+    "emptyCaption": "Zaznacz tekst w pliku PDF, aby go wyróżnić.",
+    "timestampWithNote": "{{time}} · notatka"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Miniatury stron",
+    "railToggle": "Panele czytnika",
+    "info": "Informacje o dokumencie",
+    "overflow": "Więcej",
+    "focus": {
+      "enter": "Tryb skupienia",
+      "exit": "Wyjdź z trybu skupienia"
+    },
+    "tick": "Wyróżnienie na stronie {{page}}",
+    "crumbSuffix": " · strona {{page}} z {{total}}",
+    "thumbs": {
+      "region": "Miniatury stron",
+      "page": "Strona {{page}}"
+    },
+    "rows": {
+      "name": "Nazwa",
+      "pages": "Strony",
+      "size": "Rozmiar",
+      "added": "Dodano",
+      "highlights": "Wyróżnienia"
+    },
+    "menu": {
+      "zoomIn": "Powiększ",
+      "zoomOut": "Pomniejsz",
+      "resetZoom": "Resetuj powiększenie",
+      "addToBrainSpace": "Dodaj do BrainSpace",
+      "openLibrary": "Otwórz bibliotekę"
+    },
+    "zoom": {
+      "zoomIn": "Powiększ",
+      "zoomOut": "Pomniejsz",
+      "reset": "Resetuj powiększenie, obecnie {{pct}}%"
     }
   }
 }

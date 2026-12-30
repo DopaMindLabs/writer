@@ -5,7 +5,7 @@
  * timings, a trigger, and a sanitised error string. It never holds a document
  * body, passphrase, recovery code, key, or ciphertext.
  *
- * Mirrors {@link import('./crypto/keylessLock').keylessLockState} in shape
+ * Mirrors {@link import('./crypto/keylessLockState').keylessLockState} in shape
  * (`current`/`set`/`subscribe`) so a `useSyncExternalStore` hook can surface it.
  */
 

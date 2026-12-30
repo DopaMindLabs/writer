@@ -32,7 +32,10 @@
     "shortcutsHeading": "Hurtigtaster",
     "hint": "Trykk Esc for å lukke"
   },
-  "shortcuts": { "help": "Åpne hjelp", "focus": "Veksle fokusmodus" },
+  "shortcuts": {
+    "help": "Åpne hjelp",
+    "focus": "Veksle fokusmodus"
+  },
   "categories": {
     "getting-started": "Kom i gang",
     "writing": "Skriving og redigering",
@@ -44,5 +47,6 @@
     "customization": "Tilpasning og innstillinger",
     "data": "Dataene dine",
     "mobile": "Mobil"
-  }
+  },
+  "topicsLabel": "Hjelpeemner"
 }

@@ -4,8 +4,9 @@ import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { TypographyP } from '@dopamindlabs/writer-ui/typography';
 import { formatBytes } from '@/features/settings/sync';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { MEDIA_DND_TYPE } from '@/shared/constants/dnd';
+import { MEDIA_DND_TYPE } from '@/shared/constants/mediaDndType';
 import { MediaRowMenu } from './MediaRowMenu';
+import { dateLocale } from '@/shared/utils/dateLocale';
 import type { MediaItem } from '@/core/database/schema';
 
 interface MediaRowProps {
@@ -16,11 +17,11 @@ interface MediaRowProps {
 
 const RECENT_UPLOAD_MS = 3_600_000;
 
-const formatAddedDate = (createdAt: number): string =>
-  new Date(createdAt).toLocaleDateString('en-GB', { month: 'short', day: 'numeric' });
+const formatAddedDate = (createdAt: number, language: string): string =>
+  new Date(createdAt).toLocaleDateString(dateLocale(language), { month: 'short', day: 'numeric' });
 
 export const MediaRow = ({ item, highlightCount, onOpen }: MediaRowProps) => {
-  const { t } = useTranslation('screens');
+  const { t, i18n } = useTranslation('screens');
   const isRecent = Date.now() - item.createdAt < RECENT_UPLOAD_MS;
 
   return (
@@ -58,7 +59,7 @@ export const MediaRow = ({ item, highlightCount, onOpen }: MediaRowProps) => {
           : t('mediaLibrary.row.noHighlights')}
       </Eyebrow>
       <Eyebrow className="w-20 shrink-0 text-right text-ink-2">
-        {formatAddedDate(item.createdAt)}
+        {formatAddedDate(item.createdAt, i18n.language)}
       </Eyebrow>
 
       {/* Keep the menu above the row button so it receives its own clicks. */}

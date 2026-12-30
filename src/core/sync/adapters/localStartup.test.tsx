@@ -3,13 +3,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { createSyncCoordinator } from 'writer-sync/core';
 import { useAppBoot } from '@/app/bootstrap/useAppBoot';
 import { registerPwa } from '@/core/pwa/registerPwa';
-import { startLivePeerSync } from './livePeerSync';
+import { startLivePeerSync } from './startLivePeerSync';
 import { usePeerCatchUp } from '@/core/sync/coordination/peerCatchUpContext';
 import { WriterSyncProvider } from '@/app/providers/WriterSyncProvider';
 import { startWriterSync } from '@/core/sync/coordination/startWriterSync';
 import { createWriterSyncCoordinator } from '@/core/sync/coordination/createWriterSyncCoordinator';
 
-vi.mock('./livePeerSync', () => ({ startLivePeerSync: vi.fn(() => vi.fn()) }));
+vi.mock('./startLivePeerSync', () => ({ startLivePeerSync: vi.fn(() => vi.fn()) }));
 vi.mock('@/core/pwa/registerPwa', () => ({ registerPwa: vi.fn() }));
 
 describe('application startup', () => {

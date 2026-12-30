@@ -3,7 +3,7 @@ import { useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useUI } from '@/core/state/ui';
 import { IconButton, MenuIcon } from '@dopamindlabs/writer-ui';
-import type { Mode } from './ModeToggle';
+import type { Mode } from './ModeToggle/ModeToggle.types';
 import { MobileNavDrawer } from './MobileNav';
 import { DocBreadcrumb } from './Topbar/DocBreadcrumb';
 import { TopbarTools } from './Topbar/TopbarTools';

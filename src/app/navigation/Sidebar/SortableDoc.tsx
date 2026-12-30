@@ -2,7 +2,7 @@ import { CSS, useSortable } from '@dopamindlabs/writer-ui/dnd';
 import type { Doc } from '@/core/database/schema';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { DocLink } from './DocLink';
-import { surfaceDragProps } from './dragListeners';
+import { surfaceDragProps } from './surfaceDragProps';
 
 interface SortableDocProps {
   doc: Doc;

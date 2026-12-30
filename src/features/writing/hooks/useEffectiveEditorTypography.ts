@@ -1,5 +1,5 @@
 import { useUI } from '@/core/state/ui';
-import { useA11y } from '@/core/state/accessibility';
+import { useA11y } from '@/core/state/useA11y';
 import type { Doc } from '@/core/database/schema';
 import {
   a11yTextScaleMultiplier,

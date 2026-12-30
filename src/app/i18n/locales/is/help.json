@@ -32,7 +32,10 @@
     "shortcutsHeading": "Flýtileiðir á lyklaborði",
     "hint": "Ýttu á Esc til að loka"
   },
-  "shortcuts": { "help": "Opna hjálp", "focus": "Skipta um athyglisstillingu" },
+  "shortcuts": {
+    "help": "Opna hjálp",
+    "focus": "Skipta um athyglisstillingu"
+  },
   "categories": {
     "getting-started": "Að byrja",
     "writing": "Skrif og breyting",
@@ -44,5 +47,6 @@
     "customization": "Sérstillingar",
     "data": "Gögnin þín",
     "mobile": "Farsími"
-  }
+  },
+  "topicsLabel": "Hjálparefni"
 }

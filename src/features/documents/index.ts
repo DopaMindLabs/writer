@@ -1,3 +1,3 @@
 export { DocRowMenu } from './components/DocRowMenu';
 export { LockBanner } from './components/LockBanner';
-export { formatDocName } from './utils/doc-naming';
+export { formatDocName } from './utils/formatDocName';

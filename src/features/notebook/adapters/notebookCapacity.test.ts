@@ -4,7 +4,7 @@ import { db } from '@/core/database/db';
 import { LoremDB } from '@/core/database/LoremDB';
 import { buildSpaceArchiveFor, parseSpaceArchive } from '@/features/backups/archive';
 import { sampleSpace, seedBasicSpace } from '@/shared/testing/fixtures/fixtures';
-import { createWriterNotebookStore } from './writerNotebookStore';
+import { createWriterNotebookStore } from './createWriterNotebookStore';
 
 // Exercise the real page limit without allocating a quarter of a GiB for the byte race.
 vi.mock('./writerNotebookLimits', async () => {

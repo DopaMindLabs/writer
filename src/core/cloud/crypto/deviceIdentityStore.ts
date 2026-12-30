@@ -4,7 +4,7 @@ import {
   generateDeviceIdentity,
   type DeviceIdentityKeys,
 } from 'writer-sync/crypto';
-import { DEVICE_RECORD, DeviceVaultDb } from './deviceVaultDb';
+import { DEVICE_RECORD, DeviceVaultDb } from './DeviceVaultDb';
 
 /**
  * This device's persistent signing identity — the key that signs pairing
@@ -51,7 +51,7 @@ const createDeviceIdentityStore = () => {
 
   const stored = async (): Promise<DeviceIdentity | null> => {
     const row = await db().identity.get(DEVICE_RECORD);
-    if (row?.privateKey === undefined || row.publicKey === undefined) return null;
+    if (!row) return null;
     return {
       deviceId: asDeviceId(row.deviceId),
       keys: { privateKey: row.privateKey, publicKey: row.publicKey },

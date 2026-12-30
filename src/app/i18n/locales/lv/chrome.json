@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Formatēšana",
+    "heading": "{{level}}. līmeņa virsraksts",
+    "bullets": "Aizzīmju saraksts",
+    "numbers": "Numurēts saraksts",
+    "quote": "Citāta bloks",
+    "bold": "Treknraksts",
+    "italic": "Slīpraksts"
+  },
+  "navShell": {
+    "home": "Sākums",
+    "openSpace": "Atvērt {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Telpas"
+    "landmarkLabel": "Telpas",
+    "createSpace": "Izveidot jaunu telpu"
   },
   "sidebar": {
     "landmarkLabel": "Telpa",
@@ -13,19 +27,76 @@
     "ageMonths": "{{count}}mēn",
     "ageYears": "{{count}}g",
     "workshop": "Darbnīca",
+    "mediaLibrary": "Bibliotēka",
+    "mediaLibraryHint": "PDF bibliotēka",
     "empty": "(tukšs)",
     "addDocAria": "Pievienot dokumentu sadaļai {{label}}",
+    "addDocInputAria": "Jaunā dokumenta nosaukums",
     "docNamePlaceholder": "Dokumenta nosaukums (Enter, lai izveidotu)",
+    "addSection": "Pievienot sadaļu",
+    "addSectionAria": "Pievienot sadaļu šai telpai",
+    "sectionNamePlaceholder": "Sadaļas nosaukums (Enter, lai izveidotu)",
     "renameSpace": "Pārdēvēt telpu",
     "openSpaceSettings": "Telpas iestatījumi",
     "openSpaceMenu": "Atvērt telpas izvēlni",
     "docMenuAria": "Opcijas: {{name}}",
-    "renameDoc": "Pārdēvēt"
+    "renameDoc": "Pārdēvēt",
+    "renameDocHint": "Pārdēvēt (dubultklikšķis)",
+    "renameDocAria": "Pārdēvēt dokumentu {{name}}",
+    "moveDocToSection": "Pārvietot uz sadaļu",
+    "moveDocSearch": "Meklēt sadaļas…",
+    "moveDocSearchAria": "Meklēt sadaļas",
+    "moveDocNoSections": "Sadaļas nav atrastas",
+    "renameSection": "Pārdēvēt (dubultklikšķis)",
+    "renameSectionAria": "Pārdēvēt sadaļu {{label}}",
+    "renameSectionReserved": "“Darbnīca” ir rezervēts sadaļas nosaukums",
+    "sectionMenuAria": "Sadaļas {{label}} opcijas",
+    "sectionAddDoc": "Pievienot dokumentu",
+    "sectionAddWorkspace": "Pievienot darbvietu",
+    "sectionAddNotebook": "Jauna piezīmju grāmata",
+    "notebookUntitled": "Piezīmju grāmata bez nosaukuma",
+    "notebookMenuAria": "Opcijas: {{name}}",
+    "notebookRenameAria": "Pārdēvēt {{name}}",
+    "notebookPageCount": "{{count}} lapa",
+    "notebookPageCount_other": "{{count}} lapas",
+    "notebookPageCount_zero": "{{count}} lapu",
+    "notebookCreateError": "Neizdevās izveidot piezīmju grāmatu",
+    "notebookDelete": "Dzēst",
+    "deleteNotebookDialog": {
+      "title": "Dzēst piezīmju grāmatu",
+      "description": "“{{name}}” un visas tās lapas tiks neatgriezeniski dzēstas. To nevar atsaukt.",
+      "cancel": "Atcelt",
+      "confirm": "Dzēst piezīmju grāmatu"
+    },
+    "sectionRename": "Pārdēvēt",
+    "sectionDelete": "Dzēst",
+    "dragAnnouncePickedUp": "Paņemts: {{label}}.",
+    "dragAnnounceReordered": "Pārvietots: {{label}}.",
+    "dragAnnounceMovedToSection": "{{label}} pārvietots uz {{section}}.",
+    "dragAnnounceDropped": "Nomests: {{label}}.",
+    "dragAnnounceCancelled": "Pārvietošana atcelta: {{label}}.",
+    "dragInstructions": "Lai paņemtu sadaļu vai dokumentu, nospiediet atstarpi vai Enter. Velkot izmantojiet bulttaustiņus, vēlreiz nospiediet atstarpi vai Enter, lai nomestu, vai Escape, lai atceltu.",
+    "deleteSectionDialog": {
+      "title": "Dzēst sadaļu",
+      "descriptionEmpty": "Sadaļa “{{label}}” tiks neatgriezeniski dzēsta. To nevar atsaukt.",
+      "description": "Sadaļa “{{label}}” un {{count}} dokuments tiks neatgriezeniski dzēsti kopā ar saturu un vēsturi. To nevar atsaukt.",
+      "description_other": "Sadaļa “{{label}}” un {{count}} dokumenti tiks neatgriezeniski dzēsti kopā ar saturu un vēsturi. To nevar atsaukt.",
+      "description_zero": "Sadaļa “{{label}}” un {{count}} dokumentu tiks neatgriezeniski dzēsti kopā ar saturu un vēsturi. To nevar atsaukt.",
+      "cancel": "Atcelt",
+      "confirm": "Dzēst sadaļu"
+    },
+    "deleteDoc": "Dzēst",
+    "deleteDialog": {
+      "title": "Dzēst dokumentu",
+      "description": "“{{name}}” un tā versiju vēsture tiks neatgriezeniski dzēsti. To nevar atsaukt.",
+      "cancel": "Atcelt",
+      "confirm": "Dzēst"
+    }
   },
   "topbar": {
     "openNav": "Atvērt navigāciju",
     "citations": "Citāti",
-    "cite": "citēt",
+    "cite": "Citēt",
     "renameDoc": "Pārdēvēt dokumentu (dubultklikšķis)",
     "theme": "Tēma",
     "exitFocus": "Iziet no fokusa režīma",
@@ -44,22 +115,22 @@
     }
   },
   "modeToggle": {
-    "write": "rakstīt",
-    "read": "lasīt",
-    "split": "sadalīt",
-    "space": "telpa"
+    "write": "Rakstīt",
+    "read": "Lasīt",
+    "split": "Sadalīt",
+    "space": "Telpa"
   },
   "mobileNav": {
     "title": "Navigācija",
     "close": "Aizvērt navigāciju"
   },
   "mobileTabs": {
-    "write": "rakstīt",
-    "read": "lasīt",
-    "split": "sadalīt",
-    "brain": "brain",
-    "cite": "citēt",
-    "more": "vairāk"
+    "write": "Rakstīt",
+    "read": "Lasīt",
+    "split": "Sadalīt",
+    "brain": "Brain",
+    "cite": "Citēt",
+    "more": "Vairāk"
   },
   "mobileMore": {
     "title": "Vairāk",
@@ -67,14 +138,13 @@
     "groupDoc": "Šis dokuments",
     "groupSpace": "Šī telpa",
     "groupApp": "Lietotne",
-    "modeLabel": "Režīms",
-    "menuLabel": "Izvēlne",
-    "settings": "Iestatījumi",
+    "settings": "Universālie Iestatījumi",
     "spaceSettings": "Telpas iestatījumi",
     "about": "Par",
     "help": "Palīdzība un saīsnes",
     "whatsNew": "Jaunumi",
-    "feedback": "Sūtīt atsauksmes…",
+    "accessibility": "Pieejamība",
+    "profile": "Profils",
     "contact": "Kontakts"
   },
   "quickSettings": {
@@ -82,6 +152,7 @@
     "title": "Ātrie iestatījumi",
     "appearanceLabel": "Izskats",
     "writingLabel": "Rakstīšana",
+    "settingsLabel": "Iestatījumi",
     "themeLabel": "Tēma",
     "focusLabel": "Fokusa režīms",
     "floatingToolbarLabel": "Peldošā rīkjosla",
@@ -103,13 +174,14 @@
     },
     "whatsNew": "Jaunumi",
     "feedback": "Sūtīt atsauksmes…",
+    "profile": "Profils",
     "accessibility": "Pieejamība",
     "about": "Par",
-    "helpLink": "palīdzības centrs →",
-    "fullSettings": "visi iestatījumi →",
+    "helpLink": "Palīdzības centrs",
+    "fullSettings": "Universālie Iestatījumi",
     "off": "Izsl",
     "on": "Iesl",
-    "tourCheckmark": "pabeigts"
+    "tourCheckmark": "Pabeigts"
   },
   "spaceMenu": {
     "thisSpace": "Šī Telpa",
@@ -164,20 +236,21 @@
     "history": {
       "title": "Versijas",
       "now": "Tagad",
-      "full": "pilna versiju vēsture →",
+      "full": "Pilna versiju vēsture",
       "empty": "Vēl nav versiju. Versijas saglabājas automātiski rakstīšanas laikā.",
       "summary": "{{count}} versija",
       "summary_other": "{{count}} versijas",
+      "summary_zero": "{{count}} versiju",
       "saveVersion": "Saglabāt versiju",
       "pin": "Piespraust versiju",
       "unpin": "Atspraust versiju",
       "restore": "Atjaunot",
       "kind": {
-        "auto": "auto",
-        "manual": "manuāla",
-        "baseline": "sākotnējā"
+        "auto": "Auto",
+        "manual": "Manuāla",
+        "baseline": "Sākotnējā"
       },
-      "ageNow": "tagad",
+      "ageNow": "Tikko",
       "ageMinutes": "pirms {{count}}m",
       "ageHours": "pirms {{count}}st",
       "ageDays": "pirms {{count}}d"
@@ -190,6 +263,23 @@
       "print": "Drukāt…",
       "wordCount": "Vārdu skaita statistika",
       "trash": "Pārvietot uz miskasti"
+    },
+    "typography": {
+      "title": "Redaktora tipogrāfija",
+      "fontLabel": "Fonts",
+      "sizeLabel": "Teksta izmērs",
+      "useDefault": "Izmantot noklusējumu",
+      "fontOptions": {
+        "serif": "Ar serifiem",
+        "sans": "Bez serifiem",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Mazs",
+        "base": "Noklusētais",
+        "lg": "Liels",
+        "xl": "Ļoti liels"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +311,18 @@
     "placeholder": "Nosauciet šo versiju (neobligāti)",
     "save": "Saglabāt versiju",
     "cancel": "Atcelt"
+  },
+  "pwaUpdate": {
+    "title": "Ir pieejama jauna versija",
+    "body": "Pārlādējiet, lai pārietu uz jaunāko versiju. Jūsu teksti paliek šajā ierīcē un netiek mainīti.",
+    "action": "Pārlādēt"
+  },
+  "peerLink": {
+    "droppedTitle": "Savienota pārī ierīce vairs nav pievienota",
+    "droppedBody": "Jūsu teksti šajā ierīcē ir drošībā. Ierīces savienojas tieši, tāpēc, lai to atgūtu, atkal vajadzīgs kods abos ekrānos — atslēgas otrreiz netiek nodotas.",
+    "droppedAction": "Atvērt ierīču sinhronizāciju"
+  },
+  "pageNav": {
+    "landmarkLabel": "Galvenā navigācija"
   }
 }

@@ -27,8 +27,8 @@ export const useSidebarSections = (sections: Section[], docs: Doc[]) => {
       arr.push(d);
       map.set(d.sectionId, arr);
     }
-    // Order within a section by `order`; legacy rows without it (sentinel) keep
-    // their insertion order via the stable sort, and new docs append.
+    // Order within a section by `order`. A new doc has none until its section is
+    // reordered, so it sorts last and the stable sort keeps insertion order.
     for (const arr of map.values()) {
       arr.sort(
         (a, b) =>

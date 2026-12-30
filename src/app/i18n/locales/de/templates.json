@@ -2,7 +2,7 @@
   "blank": {
     "label": "Leer",
     "tag": "LE",
-    "description": "von Grund auf beginnen"
+    "description": "Von Grund auf beginnen"
   },
   "fiction": {
     "label": "Belletristik",
@@ -12,22 +12,22 @@
   "humanities": {
     "label": "These · Forschung",
     "tag": "TH",
-    "description": "lange akademische Arbeit"
+    "description": "Lange akademische Arbeit"
   },
   "journal": {
     "label": "Tagebuch",
     "tag": "JO",
-    "description": "täglich, ohne Druck"
+    "description": "Täglich, ohne Druck"
   },
   "serial": {
     "label": "Serie",
     "tag": "SE",
-    "description": "wiederkehrende Essays · Newsletter"
+    "description": "Wiederkehrende Essays · Newsletter"
   },
   "six": {
     "label": "Sechs Türen · kollaborativ",
     "tag": "SD",
-    "description": "geteilte Welt · mehrere Autoren"
+    "description": "Geteilte Welt · mehrere Autoren"
   },
   "technical": {
     "label": "Technisch · Wissenschaftlicher Bericht",

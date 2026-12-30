@@ -6,7 +6,7 @@ import {
   deriveKeyRing,
   type CloudKeyRing,
 } from '@/core/cloud/crypto/keys';
-import { createEncryptionMiddleware } from '@/core/cloud/crypto/middleware';
+import { createEncryptionMiddleware } from '@/core/cloud/crypto/createEncryptionMiddleware';
 import type { ScopeKeyResolver } from 'writer-sync/crypto';
 import {
   TrustedDeviceStatus,
@@ -23,7 +23,7 @@ import {
   type DeviceIdentityKeys,
 } from 'writer-sync/crypto';
 import type { EncryptedSyncFrame } from 'writer-sync/operations';
-import { createTrustedDeviceStore } from '@/core/sync/adapters/trustedDeviceStore';
+import { createTrustedDeviceStore } from '@/core/sync/adapters/createTrustedDeviceStore';
 import {
   ACCOUNT_IDENTITY_SCOPE,
   accountDeviceIdentityId,

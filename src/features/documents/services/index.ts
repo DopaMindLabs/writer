@@ -22,5 +22,5 @@ export {
   writeDocBodyBaseline,
   deleteDocBodyBaseline,
 } from './docBodyBaseline';
-export { EMPTY_LEXICAL_JSON } from './emptyBody';
+export { EMPTY_LEXICAL_JSON } from './emptyLexicalJson';
 export { deleteDocCascade } from './deleteDocCascade';

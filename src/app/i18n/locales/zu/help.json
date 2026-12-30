@@ -32,7 +32,10 @@
     "shortcutsHeading": "Izinqamuleli zekhibhodi",
     "hint": "Cindezela u-Esc ukuvala"
   },
-  "shortcuts": { "help": "Vula usizo", "focus": "Guqula imodi yokugxila" },
+  "shortcuts": {
+    "help": "Vula usizo",
+    "focus": "Guqula imodi yokugxila"
+  },
   "categories": {
     "getting-started": "Ukuqala",
     "writing": "Ukubhala nokuhlela",
@@ -44,5 +47,6 @@
     "customization": "Ukubeka kabusha nezilungiselelo",
     "data": "Idatha yakho",
     "mobile": "I-mobile"
-  }
+  },
+  "topicsLabel": "Izihloko zosizo"
 }

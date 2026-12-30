@@ -1,7 +1,7 @@
 import type { SyncConfiguration } from 'writer-sync/core';
 import { createWebRtcSyncProvider } from 'writer-sync/providers/webrtc';
-import { createDexieCloudProvider } from '@/core/cloud/dexieCloudProvider';
-import { createPeerChannelFactory } from '@/core/sync/adapters/peerChannelFactory';
+import { createDexieCloudProvider } from '@/core/cloud/createDexieCloudProvider';
+import { createPeerChannelFactory } from '@/core/sync/adapters/createPeerChannelFactory';
 
 /**
  * Writer's own sync configuration — the single place Writer names its providers

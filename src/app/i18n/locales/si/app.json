@@ -1,4 +1,5 @@
 {
+  "exportError": "නිර්යාතය සුරැකීමට නොහැකි විය. ගොනු දිගුව පරීක්ෂා කර වෙනත් ෆෝල්ඩරයක් උත්සාහ කරන්න.",
   "bootErrorLabel": "ආරම්භක දෝෂය",
   "bootErrorResetHint": "මෙය දිගටම සිදුවන්නේ නම්, යෙදුමේ දේශීය දත්ත මකා අලුතින් ආරම්භ කළ හැකිය.",
   "bootErrorResetAction": "දේශීය දත්ත යළි පිහිටුවන්න…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "මෙය මෙම බ්‍රව්සරයේ යෙදුම ගබඩා කළ සියල්ල — ලේඛන, සටහන්, උපුටා දැක්වීම් සහ උපස්ථ — ස්ථිරවම මකා දමයි. මෙය අහෝසි කළ නොහැක.",
   "bootErrorResetConfirm": "සියල්ල මකන්න",
   "bootErrorResetCancel": "අවලංගු",
+  "cloudKeyErrorLabel": "ඔබේ සටහන් විවෘත කළ නොහැක",
+  "cloudKeyErrorTitle": "මෙම සටහන් වෙනත් උපාංගයකදී අගුළු දමා ඇත",
+  "cloudKeyErrorBody": "ඒවා අගුළු හැරීමට එහි සෑදූ මුරවැකිය ඇතුළත් කරන්න. මෙම උපාංගය පිවිසී ඇතත් තවම ඒවා කියවිය නොහැක.",
+  "cloudKeyErrorUnlockAction": "සැකසීම් තුළ අගුළු හරින්න",
+  "cloudKeyErrorResetAction": "ඒ වෙනුවට මෙම උපාංගය යළි සකසන්න",
+  "cloudKeyErrorResetTitle": "මෙම උපාංගය යළි සකසන්නද?",
+  "cloudKeyErrorResetBody": "මෙය මෙම බ්‍රව්සරයේ ඇති සටහන් මකා නැවත ආරම්භ කරයි. ඔබේ අනෙක් උපාංගවල සටහන් එලෙසම පවතී.",
+  "cloudKeyErrorResetConfirm": "මෙම උපාංගය යළි සකසන්න",
+  "cloudKeyErrorResetCancel": "අවලංගු",
+  "cloudKeyErrorResetFailedTitle": "මෙම උපාංගය යළි සැකසීමට නොහැකි විය",
+  "cloudKeyErrorResetFailedBody": "උපාංගය මැකීමේදී දෝෂයක් ඇති විය. කිසිවක් වෙනස් වී නැත.",
+  "cloudKeyErrorResetRetry": "නැවත උත්සාහ කරන්න",
+  "routeErrorLabel": "දෝෂයක් ඇති විය",
+  "routeErrorHint": "සාමාන්‍යයෙන් නැවත පූරණය කිරීමෙන් එය විසඳේ.",
+  "routeErrorReload": "නැවත පූරණය කරන්න",
   "booting": "ආරම්භ වෙමින්…"
 }

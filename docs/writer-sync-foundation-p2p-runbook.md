@@ -677,7 +677,7 @@ Create Writer adapters:
 ```text
 src/lib/writerSync/materialisation/
   writerOperationFactory.ts
-  writerOperationMaterialiser.ts
+  applyInboundFrame.ts
   writerOperationStore.ts
 ```
 

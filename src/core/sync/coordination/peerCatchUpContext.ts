@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { PeerCatchUp } from './peerCatchUp';
+import type { PeerCatchUp } from './createPeerCatchUp';
 
 /**
  * Makes the peer catch-up reachable from the pairing dialog.

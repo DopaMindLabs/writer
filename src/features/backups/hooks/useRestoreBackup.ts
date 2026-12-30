@@ -14,9 +14,6 @@ export interface RestoreBackupController {
   handleConfirm: () => Promise<void>;
 }
 
-export const isRestorableBackup = (backup: Backup): boolean =>
-  backup.format === 'archive-v3';
-
 export const useRestoreBackup = (space: Space): RestoreBackupController => {
   const [pending, setPending] = useState<Backup | null>(null);
   const [busy, setBusy] = useState(false);
@@ -24,7 +21,6 @@ export const useRestoreBackup = (space: Space): RestoreBackupController => {
   const [restored, setRestored] = useState(false);
 
   const request = (backup: Backup) => {
-    if (!isRestorableBackup(backup)) return;
     setError(null);
     setRestored(false);
     setPending(backup);

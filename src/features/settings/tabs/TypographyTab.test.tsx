@@ -3,7 +3,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import { renderWithProviders } from '@/shared/testing/test-utils';
 import { TypographyTab } from './TypographyTab';
 import { useUI } from '@/core/state/ui';
-import { useA11y } from '@/core/state/accessibility';
+import { useA11y } from '@/core/state/useA11y';
 import { DEFAULT_A11Y_PREFS } from '@/app/theme/a11y-prefs';
 
 beforeEach(() => {

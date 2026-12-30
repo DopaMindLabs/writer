@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PRESENCE_HUES, type PresenceHue } from '@/core/profile/profile';
-import { nextHueIndexForKey } from './presenceHueKeyboard';
+import { nextHueIndexForKey } from './nextHueIndexForKey';
 
 interface PresenceHuePickerProps {
   value: PresenceHue;

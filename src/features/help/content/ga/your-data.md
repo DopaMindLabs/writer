@@ -44,8 +44,6 @@ is é seo freisin an bealach chun spás a bhogadh idir gléasanna.
   is féidir a íoslódáil, a athbhunú, nó a scriosadh.
 - **Athbhunaigh** grianghraf chun an spás iomlán a rolladh ar ais go dtí an nóiméad sin. Sábháiltear
   an staid reatha mar grianghraf úr ar dtús, mar sin is féidir athbhunú féin a chealú.
-  Ní féidir grianghraif a cruthaíodh roimh thacaíocht athbhunaithe (markdown-amháin) a
-  íoslódáil ach amháin.
 - Oibríonn athbhunú ó **.zip íoslódáilte** trí iompórtáil — tagann an chartlann ar ais mar spás
   nua, agus fágtar an spás atá ann gan athrú.
 - Ceangail **fillteán sioncronaithe** chun spás a mhacasamhlú go stóráil áitiúil, socraigh an

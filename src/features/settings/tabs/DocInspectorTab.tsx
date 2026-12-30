@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { TabHeader } from '@/features/settings/components/TabHeader';
 import { SettingRow } from '@dopamindlabs/writer-ui/SettingRow';
-import { INSPECTOR_TOGGLE_ROWS } from '@/features/settings/components/docInspectorRows';
+import { INSPECTOR_TOGGLE_ROWS } from '@/features/settings/components/inspectorToggleRows';
 import { InspectorToggleSelector } from '@/features/settings/components/InspectorToggleSelector';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
 import {

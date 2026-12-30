@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useGlobalInspectorConfig } from '@/features/document-inspector/hooks/useDocInspectorConfig';
+import {
+  useGlobalInspectorConfig,
+} from '@/features/document-inspector/hooks/useGlobalInspectorConfig';
 import type { Doc } from '@/core/database/schema';
 import { enabledStages } from '@/features/document-inspector/utils/config';
 import { resolveStatus } from '@/features/document-inspector/utils/status';

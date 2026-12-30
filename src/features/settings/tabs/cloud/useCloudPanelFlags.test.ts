@@ -3,11 +3,11 @@ import { renderHook } from '@testing-library/react';
 import type { UserLogin } from 'dexie-cloud-addon';
 
 const blocked = { value: false };
-vi.mock('./useDeviceSlots', () => ({
+vi.mock('./useDeviceLimitBlocked', () => ({
   useDeviceLimitBlocked: () => blocked.value,
 }));
 
-import { deviceRevokedState } from '@/core/cloud/deviceRevoked';
+import { deviceRevokedState } from '@/core/cloud/deviceRevokedState';
 import { useCloudPanelFlags } from './useCloudPanelFlags';
 import { KeyEscrowPresence } from 'writer-sync/core';
 

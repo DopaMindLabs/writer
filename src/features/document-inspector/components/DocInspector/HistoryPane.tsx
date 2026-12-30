@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useUI } from '@/core/state/ui';
 import { useRevisions } from '@/features/revisions';
-import { Button } from '@dopamindlabs/writer-ui/Button';
-import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
+import { ArrowRightIcon, Button, Eyebrow, Icon } from '@dopamindlabs/writer-ui';
 import { RevisionRow } from './RevisionRow';
 
 export const HistoryPane = ({ docId }: { docId: string }) => {
@@ -43,6 +42,7 @@ export const HistoryPane = ({ docId }: { docId: string }) => {
         className="mt-3"
       >
         {t('inspector.history.full')}
+        <Icon icon={ArrowRightIcon} size="xs" />
       </Button>
     </div>
   );

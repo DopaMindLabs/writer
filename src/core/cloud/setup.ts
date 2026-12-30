@@ -24,7 +24,7 @@ import {
   loadPendingEscrow,
   clearPendingEscrow,
 } from './crypto/keyStore';
-import { keyMismatchState } from './crypto/keyMismatch';
+import { keyMismatchState } from './crypto/keyMismatchState';
 import { deviceKeyVault } from './crypto/deviceKeyVault';
 import { currentPrincipal } from '@/core/sync/metadata/writerEntityMetadata';
 

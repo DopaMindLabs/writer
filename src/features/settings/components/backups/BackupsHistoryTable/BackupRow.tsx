@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Button, ButtonBase, Eyebrow } from '@dopamindlabs/writer-ui';
+import { Button, ButtonBase, DownloadIcon, Eyebrow, Icon } from '@dopamindlabs/writer-ui';
 import type { BackupRowProps } from './BackupsHistoryTable.types';
 import { RestoreButton } from './RestoreButton';
 
@@ -49,6 +49,7 @@ export const BackupRow = ({ backup, onDownload, onDelete, onRestore }: BackupRow
               onDownload(backup);
             }}
           >
+            <Icon icon={DownloadIcon} size="xs" />
             {t('settings.space.backups.download')}
           </Button>
           <ButtonBase

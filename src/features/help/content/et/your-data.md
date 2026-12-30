@@ -28,7 +28,7 @@ Too ruum sellesse brauserisse ruumiarhiivist — näiteks allalaaditud hetktõmm
 ## Varukoopiad, taastamine ja sünkroonimine
 
 - Loo **hetktõmmiseid** ruumi varukoopiate alalt; iga lisab rea, mida saad alla laadida, taastada või kustutada.
-- **Taasta** hetktõmmis, et kerida terve ruum tagasi sellesse hetke. Praegune olek salvestatakse enne esmalt uue hetktõmmisena, nii et taastamist saab ise tagasi võtta. Hetktõmmiseid, mis loodi enne taastamistate toetuse olemasolu (ainult markdown), saab ainult alla laadida.
+- **Taasta** hetktõmmis, et kerida terve ruum tagasi sellesse hetke. Praegune olek salvestatakse enne esmalt uue hetktõmmisena, nii et taastamist saab ise tagasi võtta.
 - Allalaaditud .zip-failist taastamine toimib importimise kaudu — arhiiv tuleb tagasi uue ruumina ja olemasolev ruum jääb puutumata.
 - Ühenda **sünkroonimiskaust**, et peegeldada ruum kohalikku salvestusruumi, määra intervall ja käivita sünkroonimine nõudmisel.
 - Kodukuva näitab olekukiipa: hoiatus, kui sünkroonimine ja varukoopiad pole lubatud, lülitub **kaustasünk sisse** siis, kui sünkroonimiskaust on ühendatud.

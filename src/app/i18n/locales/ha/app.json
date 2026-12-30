@@ -1,4 +1,5 @@
 {
+  "exportError": "Ba a iya adana fayil ɗin da aka fitar ba. Duba nau'in fayil ɗin sannan ku gwada wata babbar fayil.",
   "bootErrorLabel": "Kuskuren farawa",
   "bootErrorResetHint": "Idan wannan ya ci gaba da faruwa, za ka iya goge bayanan cikin gida na manhajar ka fara sabuwa.",
   "bootErrorResetAction": "Sake saita bayanan cikin gida…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Wannan zai goge har abada duk abin da manhajar ta adana a wannan burauzar — takardu, bayanin kula, ambato da madadin ajiya. Ba za a iya mayar da shi ba.",
   "bootErrorResetConfirm": "Goge duka",
   "bootErrorResetCancel": "Soke",
+  "cloudKeyErrorLabel": "Ba a iya buɗe bayananku ba",
+  "cloudKeyErrorTitle": "An kulle waɗannan bayanan a wata na'ura",
+  "cloudKeyErrorBody": "Shigar da jimlar sirri da kuka ƙirƙira a can don buɗe su. Wannan na'urar ta shiga asusu, amma ba za ta iya karanta su ba tukuna.",
+  "cloudKeyErrorUnlockAction": "Buɗe a saituna",
+  "cloudKeyErrorResetAction": "Maimakon haka, sake saita wannan na'urar",
+  "cloudKeyErrorResetTitle": "A sake saita wannan na'urar?",
+  "cloudKeyErrorResetBody": "Wannan zai share bayanan da ke cikin wannan burauza ya fara sabo. Bayanan da ke sauran na'urorinku za su kasance.",
+  "cloudKeyErrorResetConfirm": "Sake saita wannan na'urar",
+  "cloudKeyErrorResetCancel": "Soke",
+  "cloudKeyErrorResetFailedTitle": "Ba a iya sake saita wannan na'urar ba",
+  "cloudKeyErrorResetFailedBody": "Wani abu ya faru yayin share na'urar. Babu abin da ya canza.",
+  "cloudKeyErrorResetRetry": "Sake gwadawa",
+  "routeErrorLabel": "Wani abu ya faru",
+  "routeErrorHint": "Yawanci sake lodawa yana magance shi.",
+  "routeErrorReload": "Sake loda",
   "booting": "Ana farawa…"
 }

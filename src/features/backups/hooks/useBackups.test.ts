@@ -8,7 +8,7 @@ const makeBackup = (overrides: Partial<Backup>): Backup => ({
   when: overrides.when ?? 0,
   scope: overrides.scope ?? 's1',
   kind: overrides.kind ?? 'manual',
-  format: 'md-zip',
+  format: 'archive-v3',
   size: 1,
   payload: new Blob(['x']),
 });

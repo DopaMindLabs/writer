@@ -156,7 +156,7 @@ which the addon's hooks middleware reads an undefined transaction. And
 `Dexie.waitFor` spins its keep-alive only while it is the *outermost* wait, which
 it is not once the row-encryption middleware has opened its own. Getting this
 wrong **hangs the write** rather than failing it. The block comment above `inTx` in
-`operationJournalMiddleware.ts` is the long form.
+`createOperationJournalMiddleware.ts` is the long form.
 
 ---
 
@@ -173,7 +173,8 @@ two stages.
 - `operationId`, `accessScopeId`, `entityTable`, `entityId`, `deviceId` are
   non-empty strings;
 - `keyId`, `payloadHash`, `payload`, `signature` are strings — `keyId` and
-  `signature` may be empty, the latter because Stage 1 writes it so;
+  `signature` may be empty here: an unsigned frame is well formed, and refused
+  when its signature is checked (§9);
 - `epoch` and `logicalAt.millis` / `logicalAt.counter` are finite numbers;
 - a `put` carries a non-empty payload.
 
@@ -211,7 +212,7 @@ order. **Provider arrival order carries no meaning.** Two devices given the same
 set of operations reach the same state whatever order the transports delivered
 them in.
 
-Rules the materialiser enforces (`writerOperationMaterialiser.ts`):
+Rules the materialiser enforces (`applyInboundFrame.ts`):
 
 - Every material change mints a **fresh** operation id and logical time.
 - Deletions are ordered against the journal winner exactly as puts are: a delete
@@ -358,7 +359,7 @@ could author a frame naming another device.
 WebCrypto, reusing the device identity key from `deviceIdentity.ts`. No new
 dependency, no second key to manage, and the same primitive pairing already
 depends on. Implemented in `crypto/frameSignature.ts`, with the registry check in
-`crypto/trustedFrameVerifier.ts`.
+`crypto/createTrustedFrameVerifier.ts`.
 
 The requirements the implementation satisfies:
 
@@ -378,10 +379,9 @@ The requirements the implementation satisfies:
   signature can never verify as a frame signature — asserted in
   `frameSignature.test.ts`.
 
-**When acceptance of `''` ends.** It has ended: `createTrustedFrameVerifier`
-refuses an empty signature. It refuses rather than throws, because Stage 1 frames
-with `''` are ordinary old data on disk, not a caller's mistake — such a frame is
-simply no longer attributable and is not journalled from a peer.
+**An empty signature is refused.** `createTrustedFrameVerifier` refuses it rather
+than throwing, because a frame is untrusted input — it cannot be attributed to a
+device and is not journalled from a peer.
 
 **Every route, not just the peer link.** Materialisation verifies the signature
 itself, so a frame a durable provider replicates straight into the journal is

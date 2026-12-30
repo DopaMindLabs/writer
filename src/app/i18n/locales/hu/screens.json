@@ -1,4 +1,13 @@
 {
+  "editor": {
+    "crdtErrorTitle": "Ezt a dokumentumot nem sikerült megnyitni",
+    "crdtErrorBody": "Hiba történt a dokumentum szerkesztésre való előkészítésekor. A mentett munkája biztonságban van.",
+    "crdtErrorRetry": "Próbálja újra",
+    "bodyLabel": "Dokumentum szövege",
+    "emptyTitle": "Üres tér",
+    "emptyBody": "Válasszon egy dokumentumot az oldalsávról az írás megkezdéséhez.",
+    "placeholder": "Kezdjen el írni…"
+  },
   "home": {
     "subtitle": "Ingyenes írói multiverzum",
     "titleMain": "LIpsum",
@@ -7,17 +16,22 @@
     "tagline": "Rendetlen mentes tér a hosszú formátumú íráshoz — fikció, kutatás, esszék, naplók.",
     "continueWriting": "Írás folytatása",
     "startNewSpace": "Új tér létrehozása",
-    "syncOffChip": "szinkronizáció/mentések nem engedélyezve · adatok elveszhetnek",
-    "syncOnChip": "mappa-szinkronizáció bekapcsolva",
+    "deviceSync": "Eszközszinkronizálás",
+    "releaseTitle": "Következő verzió: {{date}}",
+    "releaseBody": "A következő verzió előtt állítson be helyi szinkronizálási mappát vagy biztonsági mentést — a csak ebben a böngészőben tárolt adatok elveszhetnek.",
+    "releaseCountdown_one": "{{count}} nap van hátra",
+    "releaseCountdown_other": "{{count}} nap van hátra",
+    "syncOffChip": "Szinkronizáció/mentések nem engedélyezve · adatok elveszhetnek",
+    "syncOnChip": "Mappa-szinkronizáció bekapcsolva",
     "syncOnTitle": "Mappa-szinkronizáció bekapcsolva",
     "syncOnBody": "A munkád szinkronizálódik a(z) „{{folder}}” mappával ezen az eszközön.",
     "warningTitle": "Előzetes verzió",
-    "warningBody": "Nincs adatszinkronizáció. Minden a böngészőben van tárolva — a gyorsítótár törlése elveszíti a munkádat. A helyi mappával való szinkronizációt engedélyezheted az Általános beállítások → Szinkronizáció menüben.",
+    "warningBody": "Nincs adatszinkronizálás. Minden a böngészőjében van, és a gyorsítótár törlésével elvész a munkája. A helyi mappába való szinkronizálást itt kapcsolhatja be: Általános Beállítások → Helyi szinkronizálás.",
     "versionLine": "{{version}} verzió"
   },
   "about": {
-    "back": "vissza",
-    "title": "névjegy",
+    "back": "Vissza",
+    "title": "Névjegy",
     "greeting": "Szia,",
     "paragraph1": "Ez az írónak szól, aki mindig újrakezdik. Annak, aki megnyit egy új dokumentumot, ír három mondatot (vagy egyet sem), majd 40 percet tölt a betűtípus beállításával. Annak, akinek a legjobb ötletei reggel 2-kor jönnek és elvesznek. Annak, akinek tizennégy lapja van nyitva, hat füzete, és egy hónapja nem mozdult a vázlata.",
     "paragraph2Before": "Tudom, mert ez én vagyok ",
@@ -27,23 +41,23 @@
     "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
     "statusLabel": "Állapot",
     "statusValueStrong": "{{version}}",
-    "statusValueRest": " — nincs adatszinkronizáció. Minden adat az IndexedDB-ben van mentve a helyi böngészőben. Ha törlöd a böngésző gyorsítótárát, a munkád elvész.",
+    "statusValueRest": " — a munkája a helyi böngésző IndexedDB tárolójában van. A párosítás közvetlenül szinkronizálja az eszközei között, a titkosított felhőszinkronizálás pedig béta állapotú. A böngésző adatainak törlésekor minden elvész, ami máshol nincs szinkronizálva.",
     "feedbackBefore": "Még mindig épülgetek, és rengeteg ötletem van ",
     "feedbackAfter": ". Szívesen meghallgatnám, mi működik, mi nem, és mit szeretnél, ha létezne. A visszajelzések szívesen fogadottak.",
     "sourceLabel": "Forráskód"
   },
   "settings": {
-    "back": "vissza",
+    "back": "Vissza",
     "windowTitle": "lotem · beállítások",
     "breadcrumb": "Általános Beállítások",
     "shellSubtitle": "Általános Beállítások",
-    "comingSoonBadge": "hamarosan",
+    "comingSoonBadge": "Hamarosan",
     "helpAria": "Mi ez?",
     "groups": {
       "preferences": "Beállítások",
       "writing": "Írás",
       "data": "Adatok",
-      "account": "Fiók"
+      "profile": "Fiók"
     },
     "tabs": {
       "general": "Általános",
@@ -58,12 +72,14 @@
       "citations": "Hivatkozási stílus",
       "annotation": "Annotációk",
       "backups": "Biztonsági mentések",
-      "sync": "Szinkronizáció",
+      "sync": "Mappaszinkronizálás",
+      "deviceSync": "Eszközszinkronizálás",
       "export": "Export / import",
       "data": "Az adataid",
-      "account": "Fiók",
+      "profile": "Profil",
       "about": "Névjegy",
-      "language": "Nyelv"
+      "language": "Nyelv",
+      "cloudSync": "Felhőszinkronizálás"
     },
     "language": {
       "title": "Nyelv",
@@ -112,8 +128,8 @@
       "off": "Ki",
       "inherit": "Alapértelmezett ({{state}})",
       "inheritTooltip": "Az általános beállításokból örökölve",
-      "stateOn": "be",
-      "stateOff": "ki"
+      "stateOn": "Be",
+      "stateOff": "Ki"
     },
     "accessibility": {
       "title": "Akadálymentesítés",
@@ -185,14 +201,15 @@
       "subtitle": "Szín, betűtípus, sűrűség. A hangulat, amelyet az alkalmazásnak meg kell teremtenie.",
       "comingSoonBody": "Válogatott témapalettákat, kiemelési színt és sűrűséget. A jelenlegi témaváltó a world sín gyorsbeállításaiban van.",
       "themeLabel": "Téma",
+      "themeActive": "Be",
       "themeHint": "Három válogatott paletta. Mindent hangolnak — a blokk-színeket, a vonalakat, még a szemcsézettséget is.",
       "themes": {
         "linen": "Linen",
-        "linenSub": "alapértelmezett",
+        "linenSub": "Alapértelmezett",
         "studio": "Studio",
-        "studioSub": "semleges",
+        "studioSub": "Semleges",
         "midnight": "Midnight",
-        "midnightSub": "sötét"
+        "midnightSub": "Sötét"
       },
       "accentLabel": "Kiemelés",
       "accentHint": "Hover, fókusz, aktív szerkesztési gyűrűhöz használva.",
@@ -229,8 +246,8 @@
         "quote": "Idézet",
         "loose": "Lógó szál"
       },
-      "rename": "átnevezés",
-      "tune": "hangolás"
+      "rename": "Átnevezés",
+      "tune": "Hangolás"
     },
     "citations": {
       "title": "Hivatkozási stílus",
@@ -279,11 +296,16 @@
       "importSpaceLabel": "Tér importálása",
       "importSpaceHint": "Tér importálása ebbe a böngészőbe egy Writer archívumból (.zip) — letöltött pillanatkép vagy mappaszinkronizációs export egy másik eszközről.",
       "importChooseFile": "Archívum kiválasztása…",
-      "importing": "importálás…",
+      "importing": "Importálás…",
       "importFailed": "Az import sikertelen: {{message}}",
       "comingSoonLabel": "További formátumok",
       "comingSoonHint": "Tömeges export és import Markdown mappákból vagy Obsidian tárakból.",
-      "comingSoonTooltip": "Tervezett — még nem elérhető."
+      "comingSoonTooltip": "Tervezett — még nem elérhető.",
+      "storageLabel": "Tárhely védelme",
+      "storageHint": "Vállalta-e a böngésző, hogy megvédi az alkalmazás adatait az automatikus tárhelytisztítástól. A kérés automatikus; ha telepíti az alkalmazást, a böngészők sokkal nagyobb eséllyel fogadják el.",
+      "storagePersistent": "Védett",
+      "storageBestEffort": "Garancia nélkül",
+      "storageUnsupported": "Ez a böngésző nem támogatja"
     },
     "data": {
       "title": "Az adataid",
@@ -300,11 +322,10 @@
     "about": {
       "title": "Névjegy",
       "subtitle": "Verziószám és hivatkozások.",
-      "comingSoonBody": "Tekintse meg a /about oldalt a történetért; ez a lap az alkalmazás verziójának adatait, licencét és változásnaplóját fogja tartalmazni.",
       "versionLabel": "Verzió",
       "versionValue": "{{version}}",
-      "buildLabel": "Build",
-      "buildValue": "helyi",
+      "commitLabel": "Commit",
+      "builtLabel": "Összeállítva",
       "licenseLabel": "Licenc",
       "licenseValue": "PolyForm Noncommercial 1.0.0",
       "linksLabel": "Hivatkozások",
@@ -314,28 +335,45 @@
         "feedback": "Visszajelzés küldése"
       }
     },
-    "account": {
-      "title": "Fiók",
-      "subtitle": "Bejelentkezés, eszközök közötti szinkronizáció és megosztott munkaterületek.",
-      "comingSoonBody": "A felhőszinkronizáció ma nem elérhető — a Lotem csak helyileg működik. A fiók, a bejelentkezés és a megosztott munkaterületek a szinkronizáció megjelenésekor lesznek elérhetők.",
-      "signedOutLabel": "Bejelentkezés",
-      "signedOutHint": "A felhőszinkronizáció még nem elérhető. Ez itt a dizájn bemutatására szolgál.",
-      "signInButton": "Bejelentkezés e-maillel",
-      "syncLabel": "Az eszköz szinkronizálása",
-      "syncHint": "Bejelentkezés után a tereid más eszközökre is replikálódnak."
-    },
     "typography": {
       "title": "Tipográfia",
-      "subtitle": "Alapértelmezések az összes világban. Az egyes világok felülírhatják.",
+      "subtitle": "A szerkesztő szövegének alapértékei minden dokumentumhoz. Az egyes dokumentumok felülírhatják őket a dokumentumvizsgálóban.",
       "comingSoonBody": "Válassza ki a próza betűtípusát, a felület betűtípusát, az alapértelmezett olvasási méretet, a sormagasságot és a mértéket az új világokhoz.",
       "proseFontLabel": "Próza betűtípus",
       "uiFontLabel": "Felület betűtípus",
       "proseSizeLabel": "Próza mérete",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "Alapértelmezett az új világokhoz.",
       "lineHeightLabel": "Sormagasság",
       "measureLabel": "Mérték",
       "measureHint": "Maximális sorszélesség.",
-      "measureValue": "64 kar · ~620 px"
+      "measureValue": "64 kar · ~620 px",
+      "editorFontLabel": "A szerkesztő betűtípusa",
+      "editorFontHint": "A szerkesztő szövegének betűtípusa. A címsorok és a felület többi része nem változik.",
+      "editorFontOptions": {
+        "serif": "Talpas",
+        "sans": "Talpatlan",
+        "mono": "Rögzített szélességű"
+      },
+      "editorSizeLabel": "Szövegméret a szerkesztőben",
+      "editorSizeHint": "A szerkesztő szövegének mérete. Csak a szerkesztőre vonatkozik.",
+      "editorSizeOptions": {
+        "sm": "Kicsi",
+        "base": "Alapértelmezett",
+        "lg": "Nagy",
+        "xl": "Extra nagy"
+      },
+      "previewLabel": "Előnézet",
+      "previewBody": "Jó foxim és don Quijote húszwattos lámpánál ülve egy pár bűvös cipőt készít.",
+      "perDocLabel": "A szerkesztő tipográfiája",
+      "perDocHint": "Az általános alapérték felülírása ennél a dokumentumnál.",
+      "perDocFontLabel": "Betűtípus",
+      "perDocSizeLabel": "Szövegméret",
+      "perDocUseDefault": "Alapértelmezett használata",
+      "perDocInheritedSuffix": "(alapértelmezett)",
+      "followA11yLabel": "Az Akadálymentesítés szövegméretének követése",
+      "followA11yHint": "Bekapcsolva a szerkesztő szövege az Akadálymentesítés lap szövegméretéhez is igazodik. Kapcsolja ki, ha a szerkesztő szövegmérete ettől független legyen."
     },
     "shortcuts": {
       "title": "Parancsikonok",
@@ -353,8 +391,8 @@
         "bold": "Félkövér",
         "italic": "Dőlt",
         "underline": "Aláhúzott",
-        "heading1": "1. fejléc",
-        "heading2": "2. fejléc",
+        "heading1": "1. Fejléc",
+        "heading2": "2. Fejléc",
         "write": "Írás mód",
         "read": "Olvasás mód",
         "split": "Osztott mód"
@@ -382,7 +420,7 @@
       "latestValue": "12 perce · 1 190 szó"
     },
     "sync": {
-      "title": "Szinkronizáció",
+      "title": "Helyi szinkronizálás",
       "subtitle": "Tereid egy választott mappába küldése. Mutass egy Google Drive, Dropbox vagy iCloud mappára az eszközök közötti szinkronizációhoz.",
       "unsupportedTitle": "Ebben a böngészőben nem elérhető",
       "unsupportedBody": "A mappaszinkronizációhoz szükséges a File System Access API, amely Chrome, Edge és más Chromium-alapú asztali böngészőkben érhető el. Váltson egy támogatott böngészőre a funkció használatához.",
@@ -410,8 +448,8 @@
       "neverSynced": "Még nem szinkronizált",
       "justNow": "imént",
       "resultsTitle": "Legutóbbi futás",
-      "spaceOk": "szinkronizálva",
-      "spaceFailed": "sikertelen",
+      "spaceOk": "Szinkronizálva",
+      "spaceFailed": "Sikertelen",
       "historyTitle": "Legutóbbi szinkronizációk",
       "historyEmpty": "Még nincs szinkronizáció.",
       "columns": {
@@ -422,12 +460,12 @@
         "status": "Állapot"
       },
       "kind": {
-        "auto": "automatikus",
-        "manual": "manuális"
+        "auto": "Automatikus",
+        "manual": "Manuális"
       },
       "status": {
-        "ok": "ok",
-        "error": "hiba"
+        "ok": "Ok",
+        "error": "Hiba"
       }
     },
     "space": {
@@ -467,8 +505,8 @@
           "quote": "Idézet",
           "loose": "Lógó szál"
         },
-        "rename": "átnevezés",
-        "tune": "hangolás"
+        "rename": "Átnevezés",
+        "tune": "Hangolás"
       },
       "export": {
         "title": "Export",
@@ -483,7 +521,7 @@
           "latex": "LaTeX"
         },
         "lastLabel": "Utolsó export",
-        "lastValue": "soha"
+        "lastValue": "Soha"
       },
       "general": {
         "title": "Általános",
@@ -506,7 +544,7 @@
         "linkLabel": "Megosztható hivatkozás",
         "linkHint": "Alapértelmezés szerint csak olvasható. A szerkesztési jogosultságok a Tagok beállításait követik.",
         "linkPlaceholder": "https://lipsum.app/s/hollowmere/share/…",
-        "copy": "másolás"
+        "copy": "Másolás"
       },
       "template": {
         "title": "Sablon",
@@ -526,24 +564,24 @@
         "inviteLabel": "Meghívás e-maillel",
         "inviteHint": "Küldünk nekik egy hivatkozást, amellyel csatlakozhatnak ehhez a térhez.",
         "invitePlaceholder": "nev@pelda.hu",
-        "inviteButton": "meghívó küldése",
+        "inviteButton": "Meghívó küldése",
         "membersLabel": "Tagok",
         "roles": {
-          "owner": "tulajdonos",
-          "editor": "szerkesztő",
-          "viewer": "megtekintő"
+          "owner": "Tulajdonos",
+          "editor": "Szerkesztő",
+          "viewer": "Megtekintő"
         },
-        "you": "te"
+        "you": "Te"
       },
       "backups": {
         "title": "Biztonsági mentések",
-        "subtitle": "Pillanatfelvétel készítése erről a térről .zip formátumban, amelyet letölthetsz, megőrizhetsz és visszaállíthatsz belőle.",
+        "subtitle": "Készítsen pillanatképet erről a térről .zip fájlként, amelyet letölthet, megőrizhet és visszaállíthat.",
         "retentionHint": "A(z) {{count}} legutóbbi pillanatkép megőrzése — a régebbiek automatikusan törlődnek.",
-        "snapshotNow": "+ pillanatkép most",
-        "snapshotting": "pillanatkép készítése…",
+        "snapshotNow": "Pillanatkép most",
+        "snapshotting": "Pillanatkép készítése…",
         "snapshotFailed": "A pillanatkép sikertelen: {{message}}",
         "historyTitle": "Előzmények",
-        "empty": "Még nincs pillanatkép — hozzon létre egyet a + pillanatkép most gombbal.",
+        "empty": "Még nincs pillanatkép — hozzon létre egyet a „pillanatkép most” gombbal.",
         "columns": {
           "when": "Mikor",
           "kind": "Típus",
@@ -551,22 +589,21 @@
           "actions": ""
         },
         "kind": {
-          "manual": "manuális",
-          "auto": "automatikus",
-          "snapshot": "pillanatkép"
+          "manual": "Manuális",
+          "auto": "Automatikus",
+          "snapshot": "Pillanatkép"
         },
-        "download": "↓ letöltés",
-        "delete": "törlés",
+        "download": "Letöltés",
+        "delete": "Törlés",
         "deleteConfirm": "Törli ezt a pillanatképet? Ez nem vonható vissza.",
         "deleted": "Pillanatkép törölve.",
-        "justNow": "imént",
-        "restore": "↺ visszaállítás",
-        "restoreUnavailable": "Ez a pillanatkép a visszaállítási támogatás előtti — csak letölthető.",
+        "justNow": "Imént",
+        "restore": "Visszaállítás",
         "restoreDialogTitle": "Visszaállítja ezt a pillanatképet?",
         "restoreDialogBody": "E tér jelenlegi tartalma a pillanatképpel lesz felváltva. Először a jelenlegi állapotból készül pillanatkép, így visszavonhatja ezt a visszaállítást.",
         "restoreConfirm": "Visszaállítás",
         "restoreCancel": "Mégse",
-        "restoring": "visszaállítás…",
+        "restoring": "Visszaállítás…",
         "restored": "Pillanatkép visszaállítva.",
         "restoreFailed": "A visszaállítás sikertelen: {{message}}",
         "fileRestoreTitle": "Visszaállítás letöltött .zip-ből?",
@@ -575,7 +612,7 @@
       "sync": {
         "title": "Szinkronizáció",
         "subtitle": "E tér küldése a csatlakoztatott mappába, manuálisan vagy ütemezetten. A szinkronizáció elkülönül a Biztonsági mentésektől.",
-        "folderHint": "Mappa csatlakoztatása az Általános beállítások → Szinkronizáció menüben. Ugyanaz a mappa szolgál minden térhez.",
+        "folderHint": "Csatlakoztasson egy mappát itt: Általános Beállítások → Helyi szinkronizálás. Minden tér ugyanazt a mappát használja.",
         "intervalHint": "Milyen gyakran szinkronizálódik automatikusan ez a tér. Válassza az Alapértelmezett lehetőséget az általános automatikus szinkronizáció beállításának követéséhez.",
         "syncNow": "Ez a tér szinkronizálása"
       },
@@ -591,6 +628,283 @@
         "cancel": "Mégse",
         "confirm": "Tér törlése"
       }
+    },
+    "pairing": {
+      "title": "Másik eszköz párosítása",
+      "subtitle": "Az egyik eszköz kódot mutat, a másik beolvassa. Bármelyiken kezdheti.",
+      "qrLabel": {
+        "offer": "Párosítási kód erről az eszközről",
+        "answer": "Válaszkód erről az eszközről"
+      },
+      "payloadLabel": "Vagy másolja ezt a szöveget a másik eszközre",
+      "tooLarge": "Ez a párosítási kód túl nagy a megjelenítéshez. Szakítsa meg, és próbálja újra.",
+      "symbolPosition": "{{index}}. szimbólum, összesen {{total}}",
+      "previousSymbol": "Előző",
+      "nextSymbol": "Tovább",
+      "creating": "Az eszköz kódjának előkészítése…",
+      "failed": "Ez az eszköz nem tudott párosítási kódot készíteni. Zárja be, és próbálja újra.",
+      "expired": "Ez a kód lejárt. Zárja be mindkét eszközön, és kezdje újra — egy új kód csak egy pillanat.",
+      "keyConfirmationFailed": "A párosítás leállt, mert az eszközök nem tudták megerősíteni ugyanazt a titkosítási kulcsot. Mindkét eszköz megtartotta a szövegeit. Ellenőrizze a kapcsolatot, és próbálja újra. A titkosítási beállítások módosítása előtt készítsen biztonsági mentést mindkét eszközről.",
+      "keyMismatch": "Ez az eszköz nem tudta ellenőrizni a másikat: korábban már párosította, de most más azonosságot mutatott. Ne párosítsa újra — távolítsa el az eszközlistáról, és ha ez váratlanul érte, figyeljen arra, milyen hálózaton van.",
+      "openLabel": "Másik eszköz párosítása",
+      "openHint": "Mutasson egy kódot, amelyet a másik eszköz beolvashat, hogy a kettő közvetlenül szinkronizáljon.",
+      "retention": {
+        "label": "Szinkronizálási előzmények megőrzése",
+        "hint": "A hosszabb ideig távol lévő eszközök az aktuális tartalomból épülnek újra, nem az előzmények visszajátszásával.",
+        "days": "{{count}} nap",
+        "oneYear": "1 év"
+      },
+      "scan": {
+        "title": "A másik eszköz kódjának beolvasása",
+        "cameraLabel": "Irányítsa a kamerát a kódra",
+        "cameraStartLabel": "Kamera használata",
+        "cameraStopLabel": "Kamera leállítása",
+        "cameraScanningLabel": "Kód keresése…",
+        "cameraDeniedLabel": "A kamera használatát elutasították. Továbbra is feltölthet egy fényképet, vagy beillesztheti a kódot alább.",
+        "cameraUnavailableLabel": "Ezen az eszközön nincs elérhető kamera. Továbbra is feltölthet egy fényképet, vagy beillesztheti a kódot alább.",
+        "fileLabel": "Fénykép feltöltése a kódról",
+        "pasteLabel": "Vagy illessze be a kód szövegét",
+        "submitLabel": "Kód használata",
+        "unreadableLabel": "A képről nem sikerült párosítási kódot beolvasni.",
+        "unrecognised": "Ez nem tűnik a másik eszköz párosítási kódjának.",
+        "wrongSession": "Ez a kód egy másik párosítási kísérlethez tartozik. A használatához kezdje újra.",
+        "progress_one": "Beolvasva: {{received}}/{{total}} szimbólum. Hátravan: {{missing}}. szimbólum.",
+        "progress_other": "Beolvasva: {{received}}/{{total}} szimbólum. Hátralévő szimbólumok: {{missing}}.",
+        "complete": "Minden szimbólum beolvasva."
+      },
+      "authenticating": "A másik eszköz kódjának ellenőrzése…",
+      "confirm": {
+        "title": "Ellenőrizze, hogy egyeznek-e a kódok",
+        "body": "Mindkét eszközön ugyanannak a hat számjegynek kell látszania. Csak akkor folytassa, ha így van.",
+        "codeLabel": "Ellenőrző kód",
+        "action": "A kódok egyeznek",
+        "mismatch": "Ha eltérnek, zárja be, és kezdje újra."
+      },
+      "complete": {
+        "title": "Az eszközök párosítva",
+        "body": "Ez az eszköz és a másik eszköze mostantól megbízik egymásban."
+      },
+      "startStep": {
+        "body": "Az egyik eszköz kódot mutat, a másik beolvassa. Válassza ki, mit tegyen először ez az eszköz.",
+        "showAction": "Kód megjelenítése a párosításhoz",
+        "scanAction": "A másik eszköz kódjának beolvasása"
+      },
+      "offerStep": {
+        "body": "A másik eszközön nyissa meg a „Másik eszköz párosítása” lehetőséget, majd olvassa be ezt a kódot.",
+        "scanAction": "Beolvasva — a válasz beolvasása",
+        "showAction": "Kódom megjelenítése újra",
+        "ownCode": "Ez ennek az eszköznek a kódja. A másik eszközön láthatót olvassa be."
+      },
+      "replyStep": {
+        "body": "Majdnem kész. Olvassa be ezt a választ azzal az eszközzel, amelyen kezdte.",
+        "revealAction": "Kód megjelenítése a másik eszköznek",
+        "done": "A kód beolvasva",
+        "showAction": "Kód megjelenítése újra"
+      }
+    },
+    "devices": {
+      "title": "Eszközszinkronizálás",
+      "subtitle": "Tartsa azonosan a szövegeit minden eszközén. Az eszközök közvetlenül kapcsolódnak egymáshoz — semmi sem megy át kiszolgálón.",
+      "list": {
+        "empty": "Még nincs másik eszköz. Párosítson egyet, hogy mindkettőn azonosak legyenek a szövegei.",
+        "thisDevice": "Ez az eszköz",
+        "removed": "Eltávolítva",
+        "added": "Párosítva: {{date}}",
+        "lastConnected": "Utoljára csatlakozott: {{when}}",
+        "neverConnected": "A párosítás óta nem csatlakozott",
+        "remove": "Eltávolítás",
+        "linkConnected": "Csatlakozva",
+        "linkConnecting": "Csatlakozás",
+        "linkDropped": "Kapcsolat megszakadt",
+        "linkIdle": "Nincs csatlakozva",
+        "reconnect": "Újracsatlakozás",
+        "reconnectLabel": "{{name}} újracsatlakoztatása",
+        "reconnectUnnamed": "A párosított eszköz újracsatlakoztatása",
+        "removalLimitation": "Az eltávolított eszköz azonnal lecsatlakozik, és nem tud újra csatlakozni, de a rajta lévő szövegeket ez nem törli. Az elveszett eszközt kezelje úgy, mintha még minden rajta lenne. Az eltávolítás nem végleges: ha újra párosítja — és mindkét oldalon ismét megerősítik a számjegyeket — a szinkronizálás helyreáll."
+      }
+    },
+    "profile": {
+      "title": "Profil",
+      "subtitle": "Hogyan jelenik meg közös munka közben. Csak ezen az eszközön tárolódik.",
+      "nameLabel": "Megjelenített név",
+      "nameHint": "A kurzora mellett látható közös munka közben. Nem kötelező.",
+      "namePlaceholder": "Névtelen",
+      "hueLabel": "Jelenlét színe",
+      "hueHint": "A szín, amely másoknak jelzi a kurzorát és a kijelölését.",
+      "hues": {
+        "presence-1": "Terrakotta",
+        "presence-2": "Palakék",
+        "presence-3": "Moha",
+        "presence-4": "Szilva",
+        "presence-5": "Okker"
+      },
+      "privacyNotice": "A profilja soha nem hagyja el ezt az eszközt. A szövegeit és a kurzorát jelöli, amikor több lapon dolgozik."
+    },
+    "cloud": {
+      "title": "Felhőszinkronizálás (béta)",
+      "subtitle": "Szinkronizálja ezt a teret az eszközei között. A szövegeit ez az eszköz titkosítja feltöltés előtt — mi soha nem olvashatjuk őket.",
+      "signIn": "Bejelentkezés",
+      "signOut": "Kijelentkezés",
+      "signInHint": "Először állítson be jelmondatot — a szinkronizálás addig nem indulhat, amíg a szövegei nem titkosíthatók.",
+      "signInBlocked": "Titkosítatlan szövegek vannak ezen az eszközön. Először állítson be jelmondatot, hogy a szinkronizálás előtt titkosítva legyenek.",
+      "signInFailed": "A bejelentkezés nem sikerült. Próbálja újra.",
+      "ack": {
+        "title": "Bejelentkezés előtt",
+        "description": "A felhőszinkronizálás itt csak a szinkronizálás működését mutatja be.",
+        "noServer": "Az alkalmazásnak nincs saját kiszolgálója — helyben fut az Ön eszközén, és ott vannak a szövegei is. A szinkronizálás kipróbálásra érhető el a Dexie Cloudon keresztül.",
+        "evaluation": "A bejelentkezés automatikusan próbafiókot hoz létre, ha még nincs fiókja. A próbafiókok csak 3 napig érvényesek — utána a fiók és a szinkronizált adatok elveszhetnek.",
+        "confirmLabel": "Megértettem, hogy ez ideiglenes próbafiók, és a szinkronizált adatok 3 nap után elveszhetnek",
+        "backupLabel": "Bekapcsoltam a helyi eszközszinkronizálást és/vagy a biztonsági mentést (nem kötelező)",
+        "continue": "Folytatás",
+        "cancel": "Mégse"
+      },
+      "keyless": {
+        "checkingTitle": "Fiók lekérése…",
+        "checkingBody": "Ellenőrizzük, hogy a fiókjának van-e már titkosítási kulcsa. Ez csak egy pillanat.",
+        "fetchFailedTitle": "Nem sikerült lekérni a fiókját",
+        "fetchFailedBody": "Nem értük el a szinkronizálási szolgáltatást a fiókja ellenőrzéséhez. A szövegei ezen az eszközön biztonságban vannak.",
+        "fetchRetry": "Próbálja újra",
+        "offlineTitle": "Nincs internetkapcsolat",
+        "offlineBody": "Befejezzük a fiókja lekérését, amint újra online lesz.",
+        "lockedTitle": "A szövegei zárolva vannak ezen az eszközön",
+        "lockedBody": "Ennek a fióknak már van titkosítási kulcsa. Írja be a másik eszközön létrehozott jelmondatot, hogy itt is feloldja.",
+        "lockedAction": "Feloldás most",
+        "noKeyTitle": "Ennek a fióknak még nincs titkosítási kulcsa",
+        "noKeyBody": "Állítson be jelmondatot, hogy a szövegei szinkronizálás előtt titkosítva legyenek. Ezzel oldja fel a többi eszközét is.",
+        "noKeyAction": "Titkosítás beállítása"
+      },
+      "forgetDevice": "Titkosítás elfelejtése ezen az eszközön",
+      "forgetDeviceHint": "Eltávolítja a kulcsot ebből a böngészőből. A szinkronizált adatok és a többi eszköz nem változik.",
+      "setUp": "Titkosítás beállítása",
+      "unlock": "Feloldás ezen az eszközön",
+      "email": {
+        "label": "E-mail",
+        "placeholder": "on@example.com",
+        "submit": "Folytatás",
+        "cancel": "Mégse"
+      },
+      "otp": {
+        "label": "Egyszer használatos kód",
+        "submit": "Ellenőrzés",
+        "cancel": "Mégse"
+      },
+      "passphrase": {
+        "title": "Hozza létre a jelmondatát",
+        "description": "A jelmondat feltöltés előtt titkosítja a szövegeit. Válasszon valami hosszút, amire emlékezni fog — legalább 12 karaktert.",
+        "label": "Jelmondat",
+        "confirmLabel": "Jelmondat megerősítése",
+        "placeholder": "Legalább 12 karakter",
+        "tooShort": "Használjon legalább 12 karaktert.",
+        "mismatch": "A jelmondatok nem egyeznek.",
+        "strength": "Erősség",
+        "hintWeak": "Gyenge",
+        "hintFair": "Megfelelő",
+        "hintStrong": "Erős",
+        "submit": "Létrehozás",
+        "cancel": "Mégse"
+      },
+      "unlockDialog": {
+        "title": "Eszköz feloldása",
+        "description": "Írja be a jelmondatát, hogy ezen az eszközön visszafejtse a szövegeit.",
+        "label": "Jelmondat",
+        "submit": "Feloldás",
+        "cancel": "Mégse",
+        "wrong": "Ez a jelmondat nem egyezik. Próbálja újra, vagy használja a helyreállítási kódot.",
+        "useRecovery": "Helyreállítási kód használata",
+        "recoveryLabel": "Helyreállítási kód",
+        "recoverySubmit": "Helyreállítás",
+        "recoveryWrong": "Ez a helyreállítási kód nem ehhez a fiókhoz tartozik.",
+        "noEscrow": "Ezen az eszközön még nincs feloldható kulcs. Először jelentkezzen be — a titkosított kulcs a fiók adataival érkezik.",
+        "failed": "Hiba történt a feloldás közben. Próbálja újra."
+      },
+      "recovery": {
+        "title": "Mentse el a helyreállítási kódot",
+        "description": "Ez az egyetlen út vissza a titkosított szövegeihez, ha minden eszköz elfelejti a jelmondatot. Tartsa biztonságos helyen — nem tudjuk újra megmutatni.",
+        "passphraseNote": "A jelmondat megjegyzése ezen az eszközön kényelmes, és védi a kiszolgálóinkon tárolt másolatot — de nem segít, ha az eszköz elveszik vagy ellopják.",
+        "codeNote": "A helyreállítási kód az egyetlen út vissza, ha minden eszköz elfelejti a jelmondatot. Ha a jelmondatot és ezt a kódot is elveszíti, a szövegei nem állíthatók helyre.",
+        "confirmStored": "A helyreállítási kódot biztonságos helyre tettem",
+        "done": "Kész"
+      },
+      "status": {
+        "label": "Szinkronizáció",
+        "initial": "Indulás",
+        "notInSync": "Várakozás szinkronizálásra",
+        "pushing": "Módosítások feltöltése",
+        "pulling": "Módosítások letöltése",
+        "inSync": "Naprakész",
+        "offline": "Offline",
+        "error": "Szinkronizálási hiba"
+      },
+      "reconcile": {
+        "failedTitle": "A szinkronizálás nem fejeződött be",
+        "failedBody": "A többi eszközéről néhány módosítás még nem érvényesült. A szövegei biztonságban vannak — semmi sem veszett el.",
+        "retry": "Próbálja újra"
+      },
+      "disclosure": {
+        "title": "Mit láthat és mit nem a kiszolgáló",
+        "hiddenTitle": "Amit soha nem lát",
+        "visibleTitle": "Amit lát",
+        "encrypted": "A szövegeit. A dokumentumok és jegyzetek tartalmát, a címeket, annotációkat és hivatkozási adatokat ez az eszköz titkosítja feltöltés előtt, így a kiszolgáló csak titkosított szöveget tárol.",
+        "ids": "A rekordok azonosítói és kapcsolataik",
+        "timestamps": "Mikor hozták létre és módosították a rekordokat",
+        "kinds": "A jegyzetek típusai, valamint a hivatkozások kulcsai és évszámai",
+        "email": "A bejelentkezéshez használt e-mail-cím",
+        "network": "A szinkronizálás időpontjai és az IP-címe"
+      },
+      "conflict": {
+        "bannerTitle": "Ezeket a jegyzeteket egy másik eszközön zárolták",
+        "bannerBody": "Írja be az ott létrehozott jelmondatot a feloldásukhoz.",
+        "bannerAction": "Feloldás most",
+        "unlockTitle": "Oldja fel a jegyzeteit",
+        "unlockDescription": "Írja be a másik eszközén létrehozott jelmondatot. Mostantól azt fogja használni.",
+        "unlockLabel": "Jelmondat",
+        "unlockSubmit": "Feloldás",
+        "unlockWrong": "Ez a jelmondat nem egyezik. Próbálja újra.",
+        "noPassphrase": "Nincs meg ez a jelmondat",
+        "eraseTitle": "Törli a fiókban lévő másolatot?",
+        "eraseBody": "Amikor ez az eszköz szinkronizál, a Writer törli a fiók titkosított jegyzeteit és mellékleteit. Az ezen az eszközön megnyitható szövegek megmaradnak.",
+        "eraseWarningTitle": "Ez nem vonható vissza",
+        "eraseWarningBody": "A törölt másolatot nem tudja visszaállítani a fiókjából. Más eszközökön még lehetnek helyi másolatok és biztonsági mentések.",
+        "eraseFailed": "A Writer nem tudta törölni a fiókban lévő másolatot. Ellenőrizze, hogy a megfelelő fiókba jelentkezett-e be, és próbálja újra, vagy lépjen vissza a jegyzetek feloldásához.",
+        "eraseWord": "TÖRLÉS",
+        "eraseConfirmLabel": "A megerősítéshez írja be: {{word}}",
+        "eraseConfirm": "A fiókban lévő másolat törlése",
+        "eraseBack": "Vissza"
+      },
+      "deviceLimit": {
+        "title": "Ennek a fióknak már négy eszköze van",
+        "body": "A felhőszinkronizálás béta állapotú, és egyelőre négy eszközt támogat. Szabadítsa fel egy már nem használt eszköz helyét, vagy jelentkezzen ki az egyiken, majd próbálja újra itt.",
+        "betaNotice": "A felhőszinkronizálás béta állapotú: egyelőre fiókonként négy eszköz, később több. A fontos szövegekről legalább egy eszközön tartson helyi biztonsági mentést."
+      },
+      "devices": {
+        "title": "Az Ön eszközei",
+        "count": "{{used}}/{{limit}} eszköz használatban",
+        "thisDevice": "Ez az eszköz",
+        "deviceLabel": "{{number}}. eszköz",
+        "thisDeviceBadge": "Ez az eszköz",
+        "inactiveBadge": "Inaktív",
+        "joined": "Csatlakozott: {{date}}",
+        "lastSeen": "Utoljára látva: {{when}}",
+        "empty": "Még nincsenek eszközök. Ez az eszköz akkor kerül a listára, amikor a szövegei titkosítva lesznek.",
+        "signOut": "Kijelentkezés",
+        "signOutAria": "Kijelentkezés ezen az eszközön",
+        "revoke": "Hely felszabadítása",
+        "revokeAria": "{{name}} helyének felszabadítása",
+        "revokeTitle": "Felszabadítja ennek az eszköznek a helyét?",
+        "revokeBody": "A hely azonnal szabad, így egy másik eszköz elfoglalhatja. Az eszközt kijelentkezésre kérjük, de addig tovább szinkronizál.",
+        "revokeConfirm": "Hely felszabadítása",
+        "revokeCancel": "Mégse"
+      },
+      "revoked": {
+        "title": "Ennek az eszköznek a helyét felszabadították a fiókjában",
+        "body": "Már nem foglal helyet. A befejezéshez jelentkezzen ki — a szövegei ezen az eszközön maradnak."
+      },
+      "backupNudge": {
+        "title": "Ezek a jegyzetek csak ezen az eszközön vannak",
+        "body": "Jelentkezzen be a mentésükhöz. Addig a böngésző törlésével elvesznek."
+      },
+      "tabTitle": "Felhőszinkronizálás",
+      "tabSubtitle": "Jelentkezzen be, hogy a felhőn keresztül szinkronizálja szövegeit az eszközök között, titkosítva, hogy a kiszolgáló ne olvashassa őket."
     }
   },
   "notFound": {
@@ -605,55 +919,96 @@
     "headingAccent": "hozol létre?",
     "chooseLegend": "Válassz sablont",
     "stage": {
-      "pre-alpha": "kísérleti",
-      "alpha": "korai",
-      "beta": "béta"
+      "pre-alpha": "Kísérleti",
+      "alpha": "Korai",
+      "beta": "Béta"
     },
     "nameLabel": "Név",
     "tagLabel": "Címke",
-    "syncLabel": "felhőszinkronizáció —",
-    "syncValue": "ki, helyi",
+    "syncLabel": "Felhőszinkronizáció —",
+    "syncValue": "Ki, helyi",
     "syncTooltip": "A felhőszinkronizáció nem elérhető — az alkalmazás egyelőre csak helyi.",
-    "creating": "létrehozás…",
-    "submitLabel": "belépés: {{name}} →",
-    "newSpace": "új tér",
-    "back": "vissza"
+    "creating": "Létrehozás…",
+    "submitLabel": "Belépés: {{name}}",
+    "newSpace": "Új tér",
+    "back": "Vissza",
+    "lock": {
+      "mismatchTitle": "A fiókja titkosítási kulcsa megváltozott",
+      "mismatchBody": "Ezen az eszközön más kulcs van, ezért a terek létrehozása szünetel. Oldja fel a kulcsütközést a fiókbeállításokban.",
+      "keylessTitle": "A szövegei zárolva vannak ezen az eszközön",
+      "keylessBody": "Titkosítási kulcs nélkül van bejelentkezve, ezért a terek létrehozása szünetel. Oldja fel vagy állítsa be a titkosítást a fiókbeállításokban.",
+      "lockedTitle": "A szövegei zárolva vannak",
+      "lockedBody": "A teret nem sikerült létrehozni, mert a titkosítás zárolva van ezen az eszközön. Rendezze ezt a fiókbeállításokban, majd próbálja újra.",
+      "failedTitle": "Hiba történt",
+      "failedBody": "A teret nem sikerült létrehozni. Próbálja újra.",
+      "action": "Felhőszinkronizálási beállítások megnyitása"
+    }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} rendezetlen",
-    "title": "Brain space",
-    "mobileWarning": "A Brain space nagyobb képernyőn működik a legjobban.",
-    "mobileNote": "A vászonhoz egér vagy érintőpad szükséges.",
-    "openInWrite": "Megnyitás Írásban →"
+    "headerCount": "Brain space · {{count}} rendezetlen"
+  },
+  "notebook": {
+    "choosePhotos": "Fényképek kiválasztása",
+    "takePhoto": "Fénykép készítése",
+    "emptyTitle": "Még nincsenek oldalak",
+    "emptyBody": "Adjon hozzá egy fényképet, vagy válasszon több képet a jegyzetfüzet elkezdéséhez.",
+    "processing": "A jegyzetfüzet oldalainak előkészítése…",
+    "importError": "A kiválasztott fényképet nem sikerült hozzáadni",
+    "remainingPhotos_zero": "Ez a jegyzetfüzet megtelt. Töröljön egy oldalt, vagy válasszon másik jegyzetfüzetet.",
+    "remainingPhotos_one": "Még 1 fényképet adhat ehhez a jegyzetfüzethez. Válasszon egyetlen fényképet, és próbálja újra.",
+    "remainingPhotos_other": "Még legfeljebb {{count}} fényképet adhat ehhez a jegyzetfüzethez. Válasszon kevesebb fényképet, és próbálja újra.",
+    "pageUnavailable": "A jegyzetfüzetoldal képe nem érhető el.",
+    "loading": "Jegyzetfüzet betöltése…",
+    "pageRail": "A jegyzetfüzet oldalai",
+    "pageLabel": "{{page}}. oldal",
+    "pagePosition": "{{current}}. oldal, összesen {{total}}",
+    "previousPage": "Előző oldal",
+    "nextPage": "Következő oldal",
+    "pageActions": "Oldalműveletek",
+    "rotateClockwise": "Forgatás jobbra",
+    "moveEarlier": "Áthelyezés előrébb",
+    "moveLater": "Áthelyezés hátrébb",
+    "deletePage": "Oldal törlése",
+    "deletePageTitle": "Törli az oldalt?",
+    "deletePageDescription": "Az oldal és a tárolt képei véglegesen törlődnek.",
+    "cancel": "Mégse",
+    "originalView": "Eredeti",
+    "vectorView": "Vektor",
+    "vectorPage": "{{page}}. oldal vektorként",
+    "vectorInvalid": "A tárolt vektoros oldalt nem sikerült ellenőrizni. Az eredeti kép továbbra is elérhető.",
+    "pageActionError": "A jegyzetfüzetoldalt nem sikerült frissíteni"
   },
   "brainSpace": {
     "canvas": {
-      "emptyTitle": "kezdj el ötleteket lerakni",
-      "emptyHint": "válassz kártyatípust alul",
-      "pendingHint": "shift-kattints egy másik jegyzetre a kapcsolódáshoz · esc a megszakításhoz"
+      "pdfFailed": "A PDF-et nem sikerült hozzáadni a BrainSpace-hez. Ellenőrizze, hogy a fájl a tér könyvtárában van-e, és próbálja újra.",
+      "emptyTitle": "Kezdj el ötleteket lerakni",
+      "emptyHint": "Válassz kártyatípust alul",
+      "pendingHint": "Shift-kattints egy másik jegyzetre a kapcsolódáshoz · esc a megszakításhoz"
     },
     "note": {
       "deleteNote": "Jegyzet törlése",
       "addPicture": "Kép hozzáadása",
-      "addPictureCta": "kép hozzáadása",
+      "addPictureCta": "Kép hozzáadása",
       "openLinkedDoc": "Kapcsolt dokumentum megnyitása",
+      "openLinkedPdf": "Csatolt PDF megnyitása",
+      "pdfUnavailable": "A PDF nem érhető el",
       "fetchedContent": "Lekért tartalom",
       "openDetailsLabel": "Részletek megnyitása",
       "openDetailsTitle": "Részletek panel megnyitása",
-      "titlePlaceholder": "cím",
-      "addTitleCta": "+ cím",
-      "bodyEmpty": "(kattints az íráshoz)",
+      "titlePlaceholder": "Cím",
+      "addTitleCta": "Cím",
+      "bodyEmpty": "(Kattints az íráshoz)",
       "viewImage": "{{name}} megtekintése",
       "removeImage": "{{name}} eltávolítása",
       "resize": "Jegyzet átméretezése",
       "days": {
-        "sun": "vas",
-        "mon": "hét",
-        "tue": "kedd",
-        "wed": "sze",
-        "thu": "csüt",
-        "fri": "pén",
-        "sat": "szo"
+        "sun": "Vas",
+        "mon": "Hét",
+        "tue": "Kedd",
+        "wed": "Sze",
+        "thu": "Csüt",
+        "fri": "Pén",
+        "sat": "Szo"
       }
     },
     "drawer": {
@@ -674,10 +1029,25 @@
       "incomingConnection": "Bejövő kapcsolat",
       "outgoingConnection": "Kimenő kapcsolat",
       "connectionsHeading": "Kapcsolatok ({{count}})",
-      "connectionsEmpty": "shift-kattints egy másik jegyzetre a vásznon a kapcsolódáshoz.",
+      "connectionsEmpty": "Shift-kattints egy másik jegyzetre a vásznon a kapcsolódáshoz.",
       "untitledNote": "(cím nélkül)",
       "removeConnection": "Kapcsolat eltávolítása",
       "deleteNote": "Jegyzet törlése"
+    },
+    "kinds": {
+      "note": "Gondolat",
+      "char": "Személy",
+      "place": "Hely",
+      "lore": "Háttértörténet",
+      "question": "Kérdés",
+      "source": "Forrás",
+      "claim": "Állítás",
+      "figure": "Ábra",
+      "todo": "Teendő",
+      "loose-end": "Elvarratlan szál",
+      "blank": "Üres",
+      "image": "Kép",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -711,10 +1081,10 @@
     "title": "Hivatkozások",
     "breadcrumb": "Források / ",
     "entries": "{{count}} bejegyzés",
-    "searchPlaceholder": "szerzők, címkék, év…",
-    "upload": "↑ .bib / .ris feltöltése",
-    "add": "+ hozzáadás",
-    "cancel": "× mégse",
+    "searchPlaceholder": "Szerzők, címkék, év…",
+    "upload": ".Bib / .ris feltöltése",
+    "add": "Hozzáadás",
+    "cancel": "Mégse",
     "columns": {
       "tag": "Címke",
       "authors": "Szerzők",
@@ -728,48 +1098,48 @@
     "summary": "{{filtered}} megjelenítve · {{shown}} ezen az oldalon",
     "prevPage": "Előző oldal",
     "nextPage": "Következő oldal",
-    "empty": "még nincs hivatkozás",
-    "noMatch": "egyetlen sor sem egyezik a kereséseddel.",
-    "importHint": "importálj .bib fájlt vagy adj hozzá manuálisan.",
+    "empty": "Még nincs hivatkozás",
+    "noMatch": "Egyetlen sor sem egyezik a kereséseddel.",
+    "importHint": "Importálj .bib fájlt vagy adj hozzá manuálisan.",
     "pasteHeader": "BibTeX vagy cím beillesztése",
-    "addCitation": "hivatkozás hozzáadása",
-    "manualCancel": "mégse",
-    "adding": "hozzáadás…",
+    "addCitation": "Hivatkozás hozzáadása",
+    "manualCancel": "Mégse",
+    "adding": "Hozzáadás…",
     "parsing": "{{name}} feldolgozása…",
     "imported": "{{added}} hivatkozás{{addedPlural}} importálva{{skippedSuffix}}.",
     "skippedSuffix": ", {{skipped}} duplikát{{skippedPlural}} kihagyva",
     "skippedSuffixShort": ", {{skipped}} kihagyva",
     "failed": "Feldolgozás sikertelen: {{message}}",
     "failedManual": "Sikertelen: {{message}}",
-    "addedOne": "1 hivatkozás hozzáadva.",
+    "addedOne": "1 Hivatkozás hozzáadva.",
     "unknownAuthor": "(ismeretlen)",
     "unknownError": "ismeretlen hiba",
     "edit": {
-      "save": "mentés",
-      "saving": "mentés…",
-      "cancel": "mégse",
-      "delete": "törlés",
-      "edit": "szerkesztés",
+      "save": "Mentés",
+      "saving": "Mentés…",
+      "cancel": "Mégse",
+      "delete": "Törlés",
+      "edit": "Szerkesztés",
       "tagLabel": "Címke",
       "authorsLabel": "Szerzők",
       "titleLabel": "Cím",
       "yearLabel": "Év",
       "typeLabel": "Típus",
       "duplicateKey": "A(z) „{{key}}” címke már használatban van ebben a térben.",
-      "updated": "1 hivatkozás frissítve.",
-      "deleteOne": "1 hivatkozás törölve.",
+      "updated": "1 Hivatkozás frissítve.",
+      "deleteOne": "1 Hivatkozás törölve.",
       "confirmDeleteUsed": "Ez a hivatkozás {{count}}× szerepel a dokumentumaidban. Mégis törli?",
       "confirmDeleteSingle": "Törli a(z) „{{key}}” hivatkozást? Ez nem vonható vissza.",
       "untitled": "(cím nélkül)"
     },
     "bulk": {
       "selectedSummary": "{{count}} kijelölve",
-      "deleteSelected": "törlés",
-      "setTypePrompt": "típus beállítása",
+      "deleteSelected": "Törlés",
+      "setTypePrompt": "Típus beállítása",
       "setTypeAria": "Típus beállítása a kijelölt hivatkozásokhoz",
-      "chooseOption": "válassz…",
+      "chooseOption": "Válassz…",
       "ariaLabel": "Tömeges műveletek",
-      "clearSelection": "törlés",
+      "clearSelection": "Törlés",
       "deleted": "{{count}} hivatkozás törölve.",
       "typeApplied": "{{count}} hivatkozásnál a típus beállítva erre: {{type}}.",
       "confirmDelete": "Törli a(z) {{count}} hivatkozást? Ez nem vonható vissza."
@@ -780,7 +1150,7 @@
       "selectCitationAria": "{{key}} hivatkozás kijelölése",
       "collapseCitationAria": "{{key}} hivatkozás összecsukása",
       "usedCount": "{{count}}× használva",
-      "unused": "nem használt",
+      "unused": "Nem használt",
       "copyTag": "Címke másolása",
       "copyTagAria": "{{value}} címke másolása",
       "copiedTitle": "Másolva",
@@ -788,6 +1158,157 @@
     },
     "manualAdd": {
       "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "Könyvtár",
+    "heading": "Könyvtár",
+    "emptyCaption": "Töltsön fel egy PDF-et, hogy a szövege mellett olvassa és kiemelje.",
+    "upload": {
+      "action": "PDF hozzáadása",
+      "busy": "PDF hozzáadása…",
+      "reason": {
+        "failed": "{{name}} feltöltése nem sikerült.",
+        "mime": "{{name}} nem PDF.",
+        "size": "{{name}} nagyobb az 50 MB-os korlátnál.",
+        "not-pdf": "{{name}} nem érvényes PDF.",
+        "corrupt": "{{name}} nem olvasható — lehet, hogy sérült."
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} oldal",
+      "pages_other": "{{count}} oldal",
+      "openAria": "{{name}} megnyitása",
+      "deleteAria": "{{name}} törlése",
+      "deleteTitle": "Törli ezt a PDF-et?",
+      "deleteDescription": "A kiemelései törlődnek. A jegyzetek szövege megmarad, de elveszítik a forrást.",
+      "deleteConfirm": "Törlés",
+      "deleteCancel": "Mégse"
+    },
+    "row": {
+      "highlights_one": "{{count}} kiemelés",
+      "highlights_other": "{{count}} kiemelés",
+      "noHighlights": "—",
+      "menuAria": "{{name}} műveletei",
+      "menuOpen": "Megnyitás",
+      "menuDelete": "Törlés…"
+    },
+    "list": {
+      "counts": "{{pdfs}} PDF · {{annotations}} annotáció",
+      "searchPlaceholder": "Keresés: cím, szerző, címke…",
+      "searchLabel": "Keresés a könyvtárban",
+      "filtersLabel": "Könyvtár szűrése",
+      "filterAll": "Mind",
+      "filterUnread": "Olvasatlan",
+      "filterAnnotated": "Annotált",
+      "filterCited": "Hivatkozott",
+      "citedUnavailable": "Hivatkozási kapcsolatok kellenek hozzá — még nem érhető el.",
+      "sortValue": "Rendezés: {{value}}",
+      "sortRecent": "Legutóbbiak",
+      "sortName": "Név",
+      "sortPages": "Oldalak",
+      "groupToday": "Ma hozzáadva",
+      "groupThisWeek": "Korábban ezen a héten",
+      "empty": "Nincs megfelelő PDF.",
+      "footerShowing": "{{shown}}/{{total}} látható · Húzza a fájlokat bárhová az oldalon",
+      "footerBrainSpace": "A <strong>brain space</strong>-hez adás nem kötelező — az olvasóból, vagy húzzon egy sort a vászonra",
+      "dropHint": "Húzza ide a PDF-eket a hozzáadáshoz"
+    },
+    "viewer": {
+      "prevPage": "Előző oldal",
+      "nextPage": "Következő oldal",
+      "pageReadout": "{{page}}. oldal / {{total}}",
+      "pageLabel": "{{page}}. oldal, összesen {{total}}",
+      "loading": "Oldal megjelenítése…",
+      "errorTitle": "Ezt a PDF-et nem sikerült megjeleníteni.",
+      "errorBody": "Lehet, hogy a fájl sérült, vagy az olvasó nem tudott elindulni.",
+      "retry": "Próbálja újra"
+    }
+  },
+  "mediaViewer": {
+    "back": "Vissza a könyvtárhoz",
+    "missingTitle": "A PDF nem található",
+    "missingCaption": "Ez a PDF már nincs a könyvtárban."
+  },
+  "mediaPicker": {
+    "title": "PDF kiválasztása",
+    "description": "Csatoljon egy PDF-et a könyvtárából, vagy töltsön fel újat.",
+    "empty": "Még nincs PDF — töltsön fel egyet a csatoláshoz.",
+    "choose": "Kiválasztás"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "Sárga",
+      "pink": "Rózsaszín",
+      "blue": "Kék",
+      "green": "Zöld",
+      "ash": "Levendula"
+    },
+    "markAria": "Kiemelés, {{color}}: {{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "Kijelölés annotálása",
+    "underline": "Aláhúzott",
+    "strikethrough": "Áthúzás",
+    "note": "Jegyzet",
+    "cite": "Hivatkozás",
+    "noteEyebrow": "{{page}}. o. · Kiemelés + jegyzet",
+    "noteCancelHint": "Esc: mégse",
+    "noteSaveHint": "↵ Mentés",
+    "noteSaving": "Mentés…",
+    "noteSaveFailed": "A jegyzetet nem sikerült menteni. Nyomja meg az Entert az újrapróbáláshoz.",
+    "notePlaceholder": "Írjon jegyzetet…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "Jegyzet hozzáadása…",
+    "editNote": "Jegyzet szerkesztése…",
+    "remove": "{{kind}} eltávolítása",
+    "kinds": {
+      "highlight": "kiemelés",
+      "underline": "aláhúzás",
+      "strikethrough": "áthúzás"
+    }
+  },
+  "pdfHighlights": {
+    "title": "Kiemelések és jegyzetek",
+    "pageLabel": "{{page}}. o.",
+    "emptyCaption": "Jelöljön ki szöveget a PDF-ben a kiemeléshez.",
+    "timestampWithNote": "{{time}} · jegyzet"
+  },
+  "pdfReader": {
+    "thumbsToggle": "Oldalak bélyegképei",
+    "railToggle": "Olvasópanelek",
+    "info": "Dokumentumadatok",
+    "overflow": "Több",
+    "focus": {
+      "enter": "Fókuszmód",
+      "exit": "Kilépés a fókuszmódból"
+    },
+    "tick": "Kiemelés a(z) {{page}}. oldalon",
+    "crumbSuffix": " · {{page}}. oldal, összesen {{total}}",
+    "thumbs": {
+      "region": "Oldalak bélyegképei",
+      "page": "{{page}}. oldal"
+    },
+    "rows": {
+      "name": "Név",
+      "pages": "Oldalak",
+      "size": "Méret",
+      "added": "Hozzáadva",
+      "highlights": "Kiemelések"
+    },
+    "menu": {
+      "zoomIn": "Nagyítás",
+      "zoomOut": "Kicsinyítés",
+      "resetZoom": "Nagyítás visszaállítása",
+      "addToBrainSpace": "Hozzáadás a BrainSpace-hez",
+      "openLibrary": "Könyvtár megnyitása"
+    },
+    "zoom": {
+      "zoomIn": "Nagyítás",
+      "zoomOut": "Kicsinyítés",
+      "reset": "Nagyítás visszaállítása, jelenleg {{pct}}%"
     }
   }
 }

@@ -42,9 +42,7 @@ chochote; hii pia ndiyo njia ya kuhamisha nafasi kati ya vifaa.
 - Unda **picha** kutoka kwenye eneo la nakala rudufu za nafasi; kila moja inaongeza safu unayoweza
   kupakua, kurejesha, au kufuta.
 - **Rejesha** picha kurudisha nafasi nzima nyuma wakati huo. Hali ya sasa
-  inahifadhiwa kama picha mpya kwanza, hivyo urejesho unaweza kufanywa kinyume chake pia. Picha
-  zilizoandaliwa kabla ya usaidizi wa urejesho kuwepo (markdown peke yake)
-  zinaweza tu kupakiwa.
+  inahifadhiwa kama picha mpya kwanza, hivyo urejesho unaweza kufanywa kinyume chake pia.
 - Kurejesha kutoka kwa .zip **iliyopakiwa** kunafanya kazi kupitia kuagiza — kumbukumbu
   inarudi kama nafasi mpya, na nafasi iliyopo haibadiliki.
 - Unganisha **folda ya usawazishaji** kunaakili nafasi kwenye hifadhi ya ndani, weka

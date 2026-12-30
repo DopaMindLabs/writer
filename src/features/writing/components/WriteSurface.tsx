@@ -1,5 +1,6 @@
 import { useCallback, useRef } from 'react';
-import { Editor, type EditorMode } from '@/editor/EditorFacade';
+import { useTranslation } from 'react-i18next';
+import { Editor, type EditorMode } from '@/editor/Editor';
 import { updateDocBody } from '@/features/documents/services';
 import type { Doc } from '@/core/database/schema';
 import { useUI, type ReadingWidth } from '@/core/state/ui';
@@ -30,6 +31,7 @@ const READING_WIDTH_MAX: Record<ReadingWidth, string> = {
 };
 
 export const WriteSurface = ({ doc, mode, locked = false }: WriteSurfaceProps) => {
+  const { t } = useTranslation('screens');
   const readingWidth = useUI((s) => s.readingWidth);
   const typography = useEffectiveEditorTypography(doc);
   const collab = useCollab();
@@ -95,7 +97,7 @@ export const WriteSurface = ({ doc, mode, locked = false }: WriteSurfaceProps) =
             wordLimit={wordLimit}
             charLimit={charLimit}
             {...typography}
-            placeholder="Start writing…"
+            placeholder={t('editor.placeholder')}
           />
         )}
       </div>

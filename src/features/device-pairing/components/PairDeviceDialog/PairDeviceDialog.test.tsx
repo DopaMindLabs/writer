@@ -13,7 +13,7 @@ import {
   type PairingOffer,
 } from 'writer-sync/pairing';
 import type { PairingSignaller } from '@/core/sync/adapters/createPairingSignaller';
-import type { PeerCatchUp } from '@/core/sync/coordination/peerCatchUp';
+import type { PeerCatchUp } from '@/core/sync/coordination/createPeerCatchUp';
 import { PeerCatchUpContext } from '@/core/sync/coordination/peerCatchUpContext';
 import { initialExchangeState, pairingExchangeReducer, type PairingExchangeAction } from './pairingExchangeReducer';
 import { startPairingExchange } from './startPairingExchange';

@@ -7,5 +7,5 @@ export {
   type ProcessedRasterImage,
   type SupportedPageImageMime,
 } from './image.types';
-export { processPageImage } from './pageProcessor';
-export { createPageThumbnail } from './thumbnail';
+export { processPageImage } from './processPageImage';
+export { createPageThumbnail } from './createPageThumbnail';

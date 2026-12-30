@@ -2,7 +2,7 @@ import { db } from '@/core/database/db';
 import type { Doc } from '@/core/database/schema';
 import type { SyncState, UserLogin } from 'dexie-cloud-addon';
 import { collabStore } from '@/core/collaboration/collabStore';
-import { serializeDocSnapshot } from '@/core/collaboration/yjs/snapshot';
+import { serializeDocSnapshot } from '@/core/collaboration/yjs/serializeDocSnapshot';
 import { getEditorHandle, mountedDocIds } from '@/core/collaboration/editorRegistry';
 import {
   applyPulledBody,
@@ -19,7 +19,7 @@ import {
   sanitiseReconcileError,
   type ReconcileTrigger,
 } from './reconcileStatus';
-import type { CloudObservable } from './cloudObservable';
+import type { CloudObservable } from './useCloudObservable';
 
 export type { ReconcileTrigger } from './reconcileStatus';
 

@@ -1,4 +1,17 @@
 {
+  "close": "Katia",
+  "dismiss": "Whakakāhoretia",
+  "skipToContent": "Peke ki te ihirangi",
+  "settingsSections": "Ngā wāhanga tautuhinga",
+  "clearSearch": "Ūkuia te rapu",
+  "image": {
+    "open": "Tirohia {{name}}",
+    "remove": "Tangohia {{name}}",
+    "close": "Katia te whakaahua",
+    "next": "Whakaahua o muri",
+    "previous": "Whakaahua o mua",
+    "description": "Arokite whakaahua rahi katoa."
+  },
   "untitled": "Kāore he taitara",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -6,7 +19,7 @@
   "about": "Mō",
   "settings": "Tautuhinga",
   "help": "Āwhina",
-  "back": "hoki",
+  "back": "Hoki",
   "comingSoon": {
     "tooltip": "Kei te haere mai",
     "defaultHint": "Kāore anō kia wātea — kei te haere mai."

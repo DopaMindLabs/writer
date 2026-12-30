@@ -3,6 +3,10 @@ import { useTranslation } from 'react-i18next';
 
 type Step = 'unlock' | 'erase';
 
+/** Keyboards compose accents differently, so the typed word is compared in one form. */
+const normaliseWord = (word: string): string =>
+  word.trim().normalize('NFC').toUpperCase();
+
 export interface KeyConflictResolutionArgs {
   onAdopt: (passphrase: string) => Promise<void>;
   onErase: () => Promise<void>;
@@ -29,7 +33,7 @@ export const useKeyConflictResolution = ({
   // delete it), so it can never fire on a single accidental click.
   const eraseWord = t('settings.cloud.conflict.eraseWord');
   const canErase =
-    eraseConfirm.trim().toUpperCase() === eraseWord.toUpperCase() && !busy;
+    normaliseWord(eraseConfirm) === normaliseWord(eraseWord) && !busy;
 
   const finish = (): void => {
     onResolved();

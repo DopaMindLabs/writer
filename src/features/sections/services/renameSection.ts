@@ -1,5 +1,5 @@
 import { db } from '@/core/database/db';
-import { updateReplicatedRow } from '@/core/sync/metadata/replicatedRowUpdate';
+import { updateReplicatedRow } from '@/core/sync/metadata/updateReplicatedRow';
 import { invariant } from '@/shared/utils/invariant';
 import { isWorkshopLabel } from './workshop';
 

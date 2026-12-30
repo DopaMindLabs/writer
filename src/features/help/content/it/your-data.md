@@ -44,8 +44,7 @@ nulla; è anche il modo per spostare uno spazio tra dispositivi.
   scaricare, ripristinare o eliminare.
 - **Ripristina** uno snapshot per riportare l'intero spazio a quel momento. Lo stato
   corrente viene salvato prima come nuovo snapshot, così un ripristino può a sua volta
-  essere annullato. Gli snapshot creati prima che il supporto al ripristino esistesse
-  (solo markdown) possono essere solo scaricati.
+  essere annullato.
 - Il ripristino da un `.zip` scaricato funziona tramite importazione — l'archivio
   torna come nuovo spazio, e lo spazio esistente rimane intatto.
 - Collega una **cartella di sincronizzazione** per rispecchiare uno spazio

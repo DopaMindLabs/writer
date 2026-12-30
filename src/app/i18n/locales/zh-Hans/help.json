@@ -32,7 +32,10 @@
     "shortcutsHeading": "键盘快捷键",
     "hint": "按 Esc 关闭"
   },
-  "shortcuts": { "help": "打开帮助", "focus": "切换专注模式" },
+  "shortcuts": {
+    "help": "打开帮助",
+    "focus": "切换专注模式"
+  },
   "categories": {
     "getting-started": "入门",
     "writing": "写作和编辑",
@@ -44,5 +47,6 @@
     "customization": "自定义和设置",
     "data": "您的数据",
     "mobile": "移动端"
-  }
+  },
+  "topicsLabel": "帮助主题"
 }

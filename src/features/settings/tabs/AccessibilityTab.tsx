@@ -6,7 +6,7 @@ import { ChipGroup } from '@dopamindlabs/writer-ui/ChipGroup';
 import { PillToggle } from '@dopamindlabs/writer-ui/PillToggle';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { useUI, type Theme } from '@/core/state/ui';
-import { useA11y } from '@/core/state/accessibility';
+import { useA11y } from '@/core/state/useA11y';
 import {
   MOTION_PREFS,
   TEXT_SCALES,

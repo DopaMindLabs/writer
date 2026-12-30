@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { SyncCoordinator } from 'writer-sync/core';
 import { startWriterSync } from '@/core/sync/coordination/startWriterSync';
-import { applyDevBootParams } from '@/app/bootstrap/devBootParams';
+import { applyDevBootParams } from './applyDevBootParams';
 import { requestPersistentStorage } from '@/core/pwa/persistentStorage';
 import { resetAndReseed } from '@/core/database/seed';
 

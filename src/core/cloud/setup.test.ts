@@ -3,10 +3,10 @@ import Dexie from 'dexie';
 import dexieCloud from 'dexie-cloud-addon';
 import { asDeviceId, asOperationId, asPrincipalId } from 'writer-sync/core';
 import { journalledTables, localOnlyTables } from '@/core/sync/metadata/writerTablePolicy';
-import { prepareFramePayload } from '@/core/sync/materialisation/attachmentFramePayload';
+import { prepareFramePayload } from '@/core/sync/materialisation/prepareFramePayload';
 import { makePutFrame } from '@/core/sync/materialisation/writerOperationFactory';
 import { LoremDB } from '@/core/database/LoremDB';
-import { createEncryptionMiddleware } from './crypto/middleware';
+import { createEncryptionMiddleware } from './crypto/createEncryptionMiddleware';
 import {
   deviceKeyProvider,
   saveDeviceKeyRing,
@@ -24,7 +24,7 @@ import {
   ESCROW_ID,
 } from './crypto/keys';
 import { EscrowMissingError } from './crypto/errors';
-import { keyMismatchState } from './crypto/keyMismatch';
+import { keyMismatchState } from './crypto/keyMismatchState';
 import { encodeRecoveryCode } from './crypto/recoveryCode';
 import { EnvelopeIntegrityError } from './crypto/envelope';
 import {

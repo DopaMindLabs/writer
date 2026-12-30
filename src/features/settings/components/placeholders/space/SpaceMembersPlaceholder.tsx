@@ -5,7 +5,7 @@ import { TabHeader } from '@/features/settings/components/TabHeader';
 export const SpaceMembersPlaceholder = () => {
   const { t } = useTranslation('screens');
   const members: [string, string, string][] = [
-    ['You', 'you@example.com', t('settings.space.members.roles.owner')],
+    [t('settings.space.members.you'), 'you@example.com', t('settings.space.members.roles.owner')],
     ['Mira K.', 'mira@example.com', t('settings.space.members.roles.editor')],
     ['Sam J.', 'sam@example.com', t('settings.space.members.roles.viewer')],
   ];

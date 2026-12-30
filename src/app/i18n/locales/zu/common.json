@@ -1,4 +1,17 @@
 {
+  "close": "Vala",
+  "dismiss": "Chitha",
+  "skipToContent": "Yeqela kokuqukethwe",
+  "settingsSections": "Izigaba zezilungiselelo",
+  "clearSearch": "Sula usesho",
+  "image": {
+    "open": "Buka {{name}}",
+    "remove": "Susa {{name}}",
+    "close": "Vala isithombe",
+    "next": "Isithombe esilandelayo",
+    "previous": "Isithombe esedlule",
+    "description": "Ukubuka isithombe ngosayizi ogcwele."
+  },
   "untitled": "Akunasihloko",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -6,7 +19,7 @@
   "about": "Mayelana",
   "settings": "Izilungiselelo",
   "help": "Usizo",
-  "back": "emuva",
+  "back": "Emuva",
   "comingSoon": {
     "tooltip": "Kuyeza maduze",
     "defaultHint": "Akukatholakali — kuyeza maduze."

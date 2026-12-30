@@ -17,7 +17,7 @@ exports[`BackupsHistoryTable > snapshot > should match the snapshot for the empt
         <p
           class="text-note-lg text-ink-2"
         >
-          No snapshots yet — create one with + snapshot now.
+          No snapshots yet — create one with “Snapshot now”.
         </p>
       </div>
     </div>
@@ -88,7 +88,20 @@ exports[`BackupsHistoryTable > snapshot > should match the snapshot for the empt
                   data-testid="backup-row-b1-download"
                   type="button"
                 >
-                  ↓ Download
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-download h-3 w-3"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  />
+                  Download
                 </button>
                 <button
                   aria-label="Delete"
@@ -131,7 +144,20 @@ exports[`BackupsHistoryTable > snapshot > should match the snapshot for the empt
                   data-testid="backup-row-b2-download"
                   type="button"
                 >
-                  ↓ Download
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-download h-3 w-3"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  />
+                  Download
                 </button>
                 <button
                   aria-label="Delete"

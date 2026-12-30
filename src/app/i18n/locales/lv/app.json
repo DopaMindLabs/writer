@@ -1,4 +1,5 @@
 {
+  "exportError": "Neizdevās saglabāt eksportu. Pārbaudiet faila paplašinājumu un mēģiniet citu mapi.",
   "bootErrorLabel": "Palaišanas kļūda",
   "bootErrorResetHint": "Ja tas atkārtojas, vari izdzēst lietotnes vietējos datus un sākt no jauna.",
   "bootErrorResetAction": "Atiestatīt vietējos datus…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Tas neatgriezeniski izdzēsīs visu, ko lietotne saglabājusi šajā pārlūkā — dokumentus, piezīmes, atsauces un dublējumus. To nevar atsaukt.",
   "bootErrorResetConfirm": "Dzēst visu",
   "bootErrorResetCancel": "Atcelt",
+  "cloudKeyErrorLabel": "Nevar atvērt jūsu piezīmes",
+  "cloudKeyErrorTitle": "Šīs piezīmes tika bloķētas citā ierīcē",
+  "cloudKeyErrorBody": "Ievadiet tur izveidoto paroles frāzi, lai tās atbloķētu. Šī ierīce ir pierakstījusies, bet vēl nevar tās izlasīt.",
+  "cloudKeyErrorUnlockAction": "Atbloķēt iestatījumos",
+  "cloudKeyErrorResetAction": "Tā vietā atiestatīt šo ierīci",
+  "cloudKeyErrorResetTitle": "Atiestatīt šo ierīci?",
+  "cloudKeyErrorResetBody": "Tas izdzēsīs šajā pārlūkā saglabātās piezīmes un sāks no jauna. Citās ierīcēs saglabātās piezīmes paliks.",
+  "cloudKeyErrorResetConfirm": "Atiestatīt šo ierīci",
+  "cloudKeyErrorResetCancel": "Atcelt",
+  "cloudKeyErrorResetFailedTitle": "Neizdevās atiestatīt šo ierīci",
+  "cloudKeyErrorResetFailedBody": "Dzēšot šīs ierīces datus, radās kļūda. Nekas netika mainīts.",
+  "cloudKeyErrorResetRetry": "Mēģināt vēlreiz",
+  "routeErrorLabel": "Radās kļūda",
+  "routeErrorHint": "Parasti palīdz pārlādēšana.",
+  "routeErrorReload": "Pārlādēt",
   "booting": "Palaiž…"
 }

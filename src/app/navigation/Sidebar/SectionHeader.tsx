@@ -3,7 +3,7 @@ import { renameSection, isWorkshopLabel, isWorkshopSection } from '@/features/se
 import type { Section } from '@/core/database/schema';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { DragActivator } from './Sidebar.types';
-import { surfaceDragProps } from './dragListeners';
+import { surfaceDragProps } from './surfaceDragProps';
 import { useInlineRename } from './useInlineRename';
 import { SectionLabel } from './SectionLabel';
 import { SectionRowMenu } from './SectionRowMenu';

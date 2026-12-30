@@ -43,8 +43,7 @@ det är också sättet att flytta ett utrymme mellan enheter.
   lägger till en rad du kan ladda ner, återställa eller radera.
 - **Återställ** en ögonblicksbild för att rulla tillbaka hela utrymmet till det
   ögonblicket. Det nuvarande tillståndet sparas först som en ny ögonblicksbild, så
-  en återställning kan i sin tur ångras. Ögonblicksbilder skapade innan stöd för
-  återställning fanns (markdown-only) kan bara laddas ner.
+  en återställning kan i sin tur ångras.
 - Återställning från en nedladdad .zip fungerar via import — arkivet kommer tillbaka
   som ett nytt utrymme och det befintliga utrymmet lämnas orört.
 - Anslut en **synkroniseringsmapp** för att spegla ett utrymme till lokal lagring,

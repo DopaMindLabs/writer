@@ -4,26 +4,17 @@ import { db } from '@/core/database/db';
 import type { Backup } from '@/core/database/schema';
 import { createSpaceBackup } from '@/features/backups/services/createSpaceBackup';
 import { sampleSpace, seedRichSpace, serializedBody } from '@/shared/testing/fixtures/fixtures';
-import { isRestorableBackup, useRestoreBackup } from './useRestoreBackup';
+import { useRestoreBackup } from './useRestoreBackup';
 
-const mdZipBackup = {
-  id: 'b-md',
+const unreadableBackup = {
+  id: 'b-unreadable',
   when: 1,
   scope: 's1',
   kind: 'manual',
-  format: 'md-zip',
+  format: 'archive-v3',
   size: 1,
   payload: new Blob(['x']),
 } as Backup;
-
-describe('isRestorableBackup', () => {
-  it('accepts archive-v3 and rejects markdown-only backups', async () => {
-    await seedRichSpace();
-    const { backup } = await createSpaceBackup('s1');
-    expect(isRestorableBackup(backup)).toBe(true);
-    expect(isRestorableBackup(mdZipBackup)).toBe(false);
-  });
-});
 
 describe('useRestoreBackup', () => {
   beforeEach(async () => {
@@ -50,14 +41,6 @@ describe('useRestoreBackup', () => {
     expect(result.current.error).toBeNull();
     const doc = await db.docs.get('d1');
     expect(doc?.body).not.toContain('Changed.');
-  });
-
-  it('ignores requests for non-restorable backups', () => {
-    const { result } = renderHook(() => useRestoreBackup(sampleSpace));
-    act(() => {
-      result.current.request(mdZipBackup);
-    });
-    expect(result.current.pending).toBeNull();
   });
 
   it('confirm is a no-op without a pending backup', async () => {
@@ -97,7 +80,7 @@ describe('useRestoreBackup', () => {
   it('captures parse failures as an error message', async () => {
     const { result } = renderHook(() => useRestoreBackup(sampleSpace));
     act(() => {
-      result.current.request({ ...mdZipBackup, format: 'archive-v3' });
+      result.current.request(unreadableBackup);
     });
     await act(async () => {
       await result.current.handleConfirm();

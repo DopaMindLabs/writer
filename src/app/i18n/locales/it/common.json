@@ -1,4 +1,17 @@
 {
+  "close": "Chiudi",
+  "dismiss": "Ignora",
+  "skipToContent": "Vai al contenuto",
+  "settingsSections": "Sezioni delle impostazioni",
+  "clearSearch": "Cancella ricerca",
+  "image": {
+    "open": "Visualizza {{name}}",
+    "remove": "Rimuovi {{name}}",
+    "close": "Chiudi immagine",
+    "next": "Immagine successiva",
+    "previous": "Immagine precedente",
+    "description": "Anteprima dell'immagine a grandezza intera."
+  },
   "untitled": "Senza titolo",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -6,7 +19,7 @@
   "about": "Informazioni",
   "settings": "Impostazioni",
   "help": "Aiuto",
-  "back": "indietro",
+  "back": "Indietro",
   "comingSoon": {
     "tooltip": "Prossimamente",
     "defaultHint": "Non ancora disponibile — prossimamente."

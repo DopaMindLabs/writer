@@ -332,8 +332,7 @@ const loadZip = async (blob: Blob): Promise<JSZip> => {
 
 /**
  * Parses an untrusted space archive blob into validated records. Throws with
- * a descriptive message on any malformed, missing, or inconsistent content —
- * including v1 markdown-only zips, which have no manifest.
+ * a descriptive message on any malformed, missing, or inconsistent content.
  */
 export const parseSpaceArchive = async (
   blob: Blob,
@@ -341,7 +340,7 @@ export const parseSpaceArchive = async (
   const zip = await loadZip(blob);
   invariant(
     zip.file(MANIFEST_FILENAME),
-    'Not a Writer space archive — no manifest found (markdown-only exports cannot be restored)',
+    'Not a Writer space archive — no manifest found',
   );
   const manifest = parseManifest(await readJsonEntry(zip, MANIFEST_FILENAME));
   const space = parseSpaceRecord(

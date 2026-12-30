@@ -123,8 +123,8 @@ crypto middleware/vault.
 | Risk | Guard |
 |---|---|
 | Escrow mismatch | `src/core/cloud/escrowReconcile.ts` |
-| Keyless sign-in | `src/core/cloud/keylessGuard.ts` |
-| Key mismatch | `src/core/cloud/crypto/keyMismatch.ts` |
+| Keyless sign-in | `src/core/cloud/startKeylessLockMonitor.ts` |
+| Key mismatch | `src/core/cloud/crypto/keyMismatchState.ts` |
 | Plain synced rows | pre-encryption/plaintext detection in cloud setup |
 | Sync feedback loop | never write a synced row merely because a sync/read settled |
 

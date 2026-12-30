@@ -7,7 +7,7 @@ import type {
 } from '@dopamindlabs/writer-ui/dnd';
 import type { Doc, Section } from '@/core/database/schema';
 import { resolveSidebarDrop } from './resolveSidebarDrop';
-import { dropMessage, type DragLabels } from './dragAnnounceText';
+import { dropMessage, type DragLabels } from './dropMessage';
 
 const buildLabels = (
   topSections: Section[],

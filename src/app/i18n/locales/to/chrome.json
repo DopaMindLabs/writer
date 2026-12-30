@@ -1,6 +1,20 @@
 {
+  "formatting": {
+    "label": "Fakafotunga",
+    "heading": "Kaveinga {{level}}",
+    "bullets": "Lisi fakatotí",
+    "numbers": "Lisi fakafika",
+    "quote": "Konga lea ʻo ha taha",
+    "bold": "Mālohi",
+    "italic": "Fakafata"
+  },
+  "navShell": {
+    "home": "ʻApi",
+    "openSpace": "Fakaava {{tag}} — {{name}}"
+  },
   "spaceRail": {
-    "landmarkLabel": "Ngaahi vāhā"
+    "landmarkLabel": "Ngaahi vāhā",
+    "createSpace": "Faʻu ha vāhā foʻou"
   },
   "sidebar": {
     "landmarkLabel": "Vāhā",
@@ -13,19 +27,74 @@
     "ageMonths": "{{count}}m",
     "ageYears": "{{count}}t",
     "workshop": "Falengāue",
+    "mediaLibrary": "Laipeli",
+    "mediaLibraryHint": "Laipeli PDF",
     "empty": "(ʻikai ha meʻa)",
     "addDocAria": "Tānaki tohi ki {{label}}",
+    "addDocInputAria": "Hingoa ʻo e tohi foʻou",
     "docNamePlaceholder": "Hingoa tohi (Enter ke fakatupu)",
+    "addSection": "Tānaki konga",
+    "addSectionAria": "Tānaki ha konga ki he vāhā ni",
+    "sectionNamePlaceholder": "Hingoa ʻo e konga (Enter ke faʻu)",
     "renameSpace": "Toe fakahingoa ʻa e vāhā",
     "openSpaceSettings": "Ngaahi fokotuʻutuʻu vāhā",
     "openSpaceMenu": "Fakaʻata ʻa e meinū vāhā",
     "docMenuAria": "Ngaahi fili ki he {{name}}",
-    "renameDoc": "Toe fakahingoa"
+    "renameDoc": "Toe fakahingoa",
+    "renameDocHint": "Liliu hingoa (lomiʻi tuʻo ua)",
+    "renameDocAria": "Liliu ʻa e hingoa ʻo e tohi {{name}}",
+    "moveDocToSection": "ʻAve ki ha konga",
+    "moveDocSearch": "Kumi konga…",
+    "moveDocSearchAria": "Kumi konga",
+    "moveDocNoSections": "ʻOku ʻikai ha konga kuo maʻu",
+    "renameSection": "Liliu hingoa (lomiʻi tuʻo ua)",
+    "renameSectionAria": "Liliu ʻa e hingoa ʻo e konga {{label}}",
+    "renameSectionReserved": "Ko e “Falengāue” ko e hingoa konga kuo tauhi",
+    "sectionMenuAria": "Ngaahi fili ki he konga {{label}}",
+    "sectionAddDoc": "Tānaki tohi",
+    "sectionAddWorkspace": "Tānaki ngāueʻanga",
+    "sectionAddNotebook": "Tohi nouti foʻou",
+    "notebookUntitled": "Tohi nouti taʻehingoa",
+    "notebookMenuAria": "Ngaahi fili ki he {{name}}",
+    "notebookRenameAria": "Liliu ʻa e hingoa ʻo {{name}}",
+    "notebookPageCount": "Peesi ʻe {{count}}",
+    "notebookPageCount_other": "Peesi ʻe {{count}}",
+    "notebookCreateError": "Naʻe ʻikai lava ʻo faʻu ʻa e tohi nouti",
+    "notebookDelete": "Fakaʻauha",
+    "deleteNotebookDialog": {
+      "title": "Tāmateʻi ʻa e tohi nouti",
+      "description": "ʻE tāmateʻi ʻo taʻengata ʻa “{{name}}” mo hono ngaahi peesi kotoa. ʻOku ʻikai lava ke toe fakafoki.",
+      "cancel": "Fakaʻikai",
+      "confirm": "Tāmateʻi ʻa e tohi nouti"
+    },
+    "sectionRename": "Toe fakahingoa",
+    "sectionDelete": "Fakaʻauha",
+    "dragAnnouncePickedUp": "Kuo toʻo hake ʻa {{label}}.",
+    "dragAnnounceReordered": "Kuo ueʻi ʻa {{label}}.",
+    "dragAnnounceMovedToSection": "Kuo ʻave ʻa {{label}} ki {{section}}.",
+    "dragAnnounceDropped": "Kuo tuku hifo ʻa {{label}}.",
+    "dragAnnounceCancelled": "Kuo kaniseli hono ʻave ʻo {{label}}.",
+    "dragInstructions": "Ke toʻo hake ha konga pe tohi, lomiʻi ʻa e Space pe Enter. ʻI hoʻo toho, ngāueʻaki ʻa e ngaahi kī ngahau ke ueʻi, toe lomiʻi ʻa e Space pe Enter ke tuku hifo, pe Escape ke kaniseli.",
+    "deleteSectionDialog": {
+      "title": "Tāmateʻi ʻa e konga",
+      "descriptionEmpty": "ʻE tāmateʻi ʻo taʻengata ʻa “{{label}}”. ʻOku ʻikai lava ke toe fakafoki.",
+      "description": "ʻE tāmateʻi ʻo taʻengata ʻa “{{label}}” mo e tohi ʻe {{count}} ʻi loto, fakataha mo e kakano mo e hisitōlia. ʻOku ʻikai lava ke toe fakafoki.",
+      "description_other": "ʻE tāmateʻi ʻo taʻengata ʻa “{{label}}” mo e ngaahi tohi ʻe {{count}} ʻi loto, fakataha mo e kakano mo e hisitōlia. ʻOku ʻikai lava ke toe fakafoki.",
+      "cancel": "Fakaʻikai",
+      "confirm": "Tāmateʻi ʻa e konga"
+    },
+    "deleteDoc": "Fakaʻauha",
+    "deleteDialog": {
+      "title": "Tāmateʻi ʻa e tohi",
+      "description": "ʻE tāmateʻi ʻo taʻengata ʻa “{{name}}” mo e hisitōlia ʻo hono ngaahi vēsoni. ʻOku ʻikai lava ke toe fakafoki.",
+      "cancel": "Fakaʻikai",
+      "confirm": "Fakaʻauha"
+    }
   },
   "topbar": {
     "openNav": "Fakaʻata ʻa e folau",
     "citations": "Ngaahi lave",
-    "cite": "lave",
+    "cite": "Lave",
     "renameDoc": "Toe fakahingoa ʻa e tohi (lomiʻi tuʻo ua)",
     "theme": "Kaveinga",
     "exitFocus": "Mavahe mei he founga fakatokangaʻi",
@@ -44,22 +113,22 @@
     }
   },
   "modeToggle": {
-    "write": "tohi",
-    "read": "lau",
-    "split": "vaeua",
-    "space": "vāhā"
+    "write": "Tohi",
+    "read": "Lau",
+    "split": "Vaeua",
+    "space": "Vāhā"
   },
   "mobileNav": {
     "title": "Folau",
     "close": "Tāpuni folau"
   },
   "mobileTabs": {
-    "write": "tohi",
-    "read": "lau",
-    "split": "vahevahe",
-    "brain": "brain",
-    "cite": "lave",
-    "more": "lahi"
+    "write": "Tohi",
+    "read": "Lau",
+    "split": "Vahevahe",
+    "brain": "Brain",
+    "cite": "Lave",
+    "more": "Lahi"
   },
   "mobileMore": {
     "title": "Lahi",
@@ -67,14 +136,13 @@
     "groupDoc": "Ko e tohi ko 'eni",
     "groupSpace": "Ko e feʻaluaki ko 'eni",
     "groupApp": "App",
-    "modeLabel": "Founga",
-    "menuLabel": "Meinū",
-    "settings": "Fokotuʻutuʻu",
+    "settings": "Ngaahi Sētingi Kotoa",
     "spaceSettings": "Ngaahi fokotuʻutuʻu vāhā",
     "about": "Fekauʻaki",
     "help": "Tokoni mo e ngaahi hala fakanounou",
     "whatsNew": "Ko e hā ʻa e foʻou",
-    "feedback": "ʻOmai fakamatala…",
+    "accessibility": "Hū ki ai",
+    "profile": "Fakamatala fakafoʻituitui",
     "contact": "Fetuʻutaki"
   },
   "quickSettings": {
@@ -82,6 +150,7 @@
     "title": "Fokotuʻutuʻu vave",
     "appearanceLabel": "Fōtunga",
     "writingLabel": "Tohi",
+    "settingsLabel": "Fokotuʻutuʻu",
     "themeLabel": "Kaveinga",
     "focusLabel": "Founga fakatokangaʻi",
     "floatingToolbarLabel": "Peniti meʻangāue tāpula",
@@ -103,10 +172,11 @@
     },
     "whatsNew": "Ko e hā ʻa e foʻou",
     "feedback": "ʻOmai fakamatala…",
+    "profile": "Fakamatala fakafoʻituitui",
     "accessibility": "Hū ki ai",
     "about": "Fekauʻaki",
-    "helpLink": "senita tokoni →",
-    "fullSettings": "fokotuʻutuʻu kotoa →",
+    "helpLink": "Senita tokoni",
+    "fullSettings": "Ngaahi Sētingi Kotoa",
     "off": "Tāpuni",
     "on": "Fakaʻata",
     "tourCheckmark": "ʻosi"
@@ -164,7 +234,7 @@
     "history": {
       "title": "Ngaahi Hiki",
       "now": "Taimi Ni",
-      "full": "hisitōlia kakato ʻo e ngaahi hiki →",
+      "full": "Hisitōlia kakato ʻo e ngaahi hiki",
       "empty": "ʻIkai ha hiki he taimi ni. ʻOku tauhi fakaʻate ʻa e ngaahi hiki ʻi hoʻo tohi.",
       "summary": "{{count}} hiki",
       "summary_other": "{{count}} ngaahi hiki",
@@ -173,11 +243,11 @@
       "unpin": "Veteʻi fakamaʻu",
       "restore": "Toe fakafoki",
       "kind": {
-        "auto": "auto",
-        "manual": "nima",
-        "baseline": "kamata"
+        "auto": "Auto",
+        "manual": "Nima",
+        "baseline": "Kamata"
       },
-      "ageNow": "taimi ni",
+      "ageNow": "He taimi ni pē",
       "ageMinutes": "{{count}}m kuoʻosi",
       "ageHours": "{{count}}h kuoʻosi",
       "ageDays": "{{count}}ʻa kuoʻosi"
@@ -190,6 +260,23 @@
       "print": "Pulusi…",
       "wordCount": "Fakamatala lau ʻo e foʻi lea",
       "trash": "Hiki ki he ʻotu veve"
+    },
+    "typography": {
+      "title": "Faʻahinga mataʻitohi ʻo e fakatohi",
+      "fontLabel": "Faʻahinga mataʻitohi",
+      "sizeLabel": "Lahi ʻo e mataʻitohi",
+      "useDefault": "Ngāueʻaki ʻa e tuʻunga angamaheni",
+      "fontOptions": {
+        "serif": "Serif",
+        "sans": "Sans-serif",
+        "mono": "Mono"
+      },
+      "sizeOptions": {
+        "sm": "Siʻisiʻi",
+        "base": "Tuʻunga totonu",
+        "lg": "Lahi",
+        "xl": "Lahi taha"
+      }
     }
   },
   "versionModal": {
@@ -221,5 +308,18 @@
     "placeholder": "Fakahingoa ʻa e hiki ni (filifili)",
     "save": "Tauhi hiki",
     "cancel": "Fakaʻikai"
+  },
+  "pwaUpdate": {
+    "title": "Kuo ʻi ai ha vēsoni foʻou",
+    "body": "Toe uta ke maʻu ʻa e vēsoni fakamuimui taha. ʻE nofo pē hoʻo tohi ʻi he mīsini ni pea ʻikai uesia.",
+    "action": "Toe uta"
+  },
+  "peerLink": {
+    "droppedTitle": "Kuo ʻikai toe fehokotaki ha mīsini naʻe fakahoa",
+    "droppedBody": "ʻOku malu hoʻo tohi ʻi he mīsini ni. ʻOku fehokotaki hangatonu ʻa e ngaahi mīsini, ko ia ʻoku toe fiemaʻu ha kouti ʻi he ongo sikilini ke fakafoki mai — ʻoku ʻikai toe fetongi ʻa e ngaahi kī.",
+    "droppedAction": "Fakaava ʻa e fakahoko mīsini"
+  },
+  "pageNav": {
+    "landmarkLabel": "Fakafolau tefito"
   }
 }

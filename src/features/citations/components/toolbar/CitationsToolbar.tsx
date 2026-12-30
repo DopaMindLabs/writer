@@ -1,4 +1,14 @@
-import { Button, ButtonBase, cn, FileInputTrigger, SearchField } from '@dopamindlabs/writer-ui';
+import {
+  Button,
+  ButtonBase,
+  CloseIcon,
+  cn,
+  FileInputTrigger,
+  Icon,
+  PlusIcon,
+  SearchField,
+  UploadIcon,
+} from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 
 interface CitationsToolbarProps {
@@ -45,15 +55,17 @@ export const CitationsToolbar = ({
         >
           {(open) => (
             <Button kind="ghost" size="sm" onClick={open} data-testid="citations-upload">
+              <Icon icon={UploadIcon} size="xs" />
               {t('citations.upload')}
             </Button>
           )}
         </FileInputTrigger>
         <ButtonBase
           onClick={onToggleAdding}
-          className="text-ink-3 hover:text-ink"
+          className="inline-flex items-center gap-1 text-ink-3 hover:text-ink"
           data-testid="citations-add-toggle"
         >
+          <Icon icon={adding ? CloseIcon : PlusIcon} size="xs" />
           {adding ? t('citations.cancel') : t('citations.add')}
         </ButtonBase>
       </div>

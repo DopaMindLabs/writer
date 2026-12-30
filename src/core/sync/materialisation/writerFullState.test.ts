@@ -21,7 +21,7 @@ import {
   type AttachmentChunkManifest,
 } from 'writer-sync/operations';
 import { compactJournal } from './compactJournal';
-import { applyInboundFrame } from './writerOperationMaterialiser';
+import { applyInboundFrame } from './applyInboundFrame';
 import { journalledDelete, journalledPut, makePutFrame, signAuthoredFrames } from './writerOperationFactory';
 import {
   MissingRetainedDeleteError,

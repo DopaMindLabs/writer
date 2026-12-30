@@ -42,8 +42,7 @@ telpu pārcelšanas metode starp ierīcēm.
   rindu, kuru varat lejupielādēt, atjaunot vai dzēst.
 - **Atjaunojiet** momentuzņēmumu, lai atritinātu visu telpu atpakaļ uz to brīdi.
   Pašreizējais stāvoklis tiek saglabāts kā jauns momentuzņēmums vispirms, tāpēc
-  atjaunošanu pašu var atsaukt. Momentuzņēmumi, kas izveidoti pirms atjaunošanas
-  atbalsta (tikai markdown), var tikai tikt lejupielādēti.
+  atjaunošanu pašu var atsaukt.
 - Atjaunošana no **lejupielādēta** .zip darbojas caur importēšanu — arhīvs atgriežas
   kā jauna telpa, un esošā telpa paliek neskartas.
 - Pievienojiet **sinhronizācijas mapi**, lai spoguļotu telpu lokālajā krātuvē, iestatiet

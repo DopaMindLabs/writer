@@ -1,7 +1,7 @@
 import { useDeferredValue, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
-import { searchHelp } from '@/features/help/search';
+import { searchHelp } from '@/features/help/searchHelp';
 import { Eyebrow } from '@dopamindlabs/writer-ui/Eyebrow';
 import { HelpResultList } from './HelpSearch/HelpResultList';
 

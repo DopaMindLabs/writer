@@ -1,13 +1,13 @@
 import { invariant } from '@/shared/utils/invariant';
-import { newId } from '@/shared/utils/ids';
+import { newId } from '@/shared/utils/newId';
 import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 import { chunkedBlobFieldFor, journalledTables } from '@/core/sync/metadata/writerTablePolicy';
 import { asOperationId } from 'writer-sync/core';
 import { MAX_ATTACHMENT_BYTES } from 'writer-sync/operations';
-import { prepareFramePayload } from './attachmentFramePayload';
+import { prepareFramePayload } from './prepareFramePayload';
 import { scopeStateTime } from './scopeRebindingAdmission';
 import { makeDeleteFrame, makePutFrame, signAuthoredFrames } from './writerOperationFactory';
-import type { JournalIdentity } from './operationJournalMiddleware';
+import type { JournalIdentity } from './createOperationJournalMiddleware';
 import type {
   PreparedScopeEntity, RebindingSnapshot, ScopeEntityState, ScopeRebindingOptions,
 } from './scopeRebinding.types';

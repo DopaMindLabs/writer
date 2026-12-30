@@ -5,7 +5,7 @@ import { db } from '@/core/database/db';
 import * as cloudClient from '@/core/cloud/cloudClient';
 import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
 import { CloudKeyMismatchError } from '@/core/cloud/crypto/errors';
-import { keyMismatchState } from '@/core/cloud/crypto/keyMismatch';
+import { keyMismatchState } from '@/core/cloud/crypto/keyMismatchState';
 import { deriveKeyRing, generateRootSecret } from '@/core/cloud/crypto/keys';
 import {
   deviceKeyProvider,
@@ -16,7 +16,7 @@ import {
 import { updateDocBody } from '@/features/documents/services';
 import { sampleDoc, serializedBody } from '@/shared/testing/fixtures/fixtures';
 import { createWriterSyncCoordinator } from './createWriterSyncCoordinator';
-import * as livePeerSync from '@/core/sync/adapters/livePeerSync';
+import * as livePeerSync from '@/core/sync/adapters/startLivePeerSync';
 import { startWriterSync } from './startWriterSync';
 import { writerClock } from '@/core/sync/metadata/writerLogicalClock';
 

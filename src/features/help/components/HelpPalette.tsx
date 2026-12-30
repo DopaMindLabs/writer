@@ -13,8 +13,8 @@ import { useDeferredValue, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from '@dopamindlabs/writer-ui/Link';
 import { routes } from '@/app/routes/routes';
-import { useHelp } from '@/features/help/state/help';
-import { searchHelp } from '@/features/help/search';
+import { useHelp } from '@/features/help/state/useHelp';
+import { searchHelp } from '@/features/help/searchHelp';
 import { PaletteBody } from './HelpPalette/PaletteBody';
 
 export const HelpPalette = () => {

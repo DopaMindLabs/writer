@@ -2,7 +2,8 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { db } from '@/core/database/db';
 import type { WriterNotebook, WriterNotebookAsset, WriterNotebookPage } from '@/core/database/schema';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
-import { useWriterNotebookAssets, useWriterNotebookPages } from './useWriterNotebookPages';
+import { useWriterNotebookAssets } from './useWriterNotebookAssets';
+import { useWriterNotebookPages } from './useWriterNotebookPages';
 
 const notebook: WriterNotebook = {
   ...sampleMetadata('s1'), id: 'n1', spaceId: 's1', title: 'Field notebook', createdAt: 1, updatedAt: 1,

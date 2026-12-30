@@ -45,8 +45,8 @@ export interface Doc extends ReplicatedEntityMetadata {
   editorFont?: EditorFont;
   editorSize?: EditorSize;
   /**
-   * Position within its section, ascending. Optional and unindexed: legacy rows
-   * without it sort after ordered ones in insertion order, and it is assigned
+   * Position within its section, ascending. Optional and unindexed: a new document
+   * has none and sorts after ordered ones in insertion order; it is assigned
    * densely (0..n-1) whenever the section is reordered. Not an index, so it
    * needs no schema version bump and syncs encrypted like the rest of the row.
    */
@@ -203,7 +203,7 @@ export interface Revision extends ReplicatedEntityMetadata {
   meta?: Record<string, unknown>;
 }
 
-export type BackupFormat = 'md-zip' | 'archive-v3';
+export type BackupFormat = 'archive-v3';
 
 export interface Backup {
   id: string;

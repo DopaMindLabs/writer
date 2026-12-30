@@ -1,6 +1,6 @@
 import { deviceKeyProvider } from '@/core/cloud/crypto/keyStore';
 import { deviceIdentityStore } from '@/core/cloud/crypto/deviceIdentityStore';
-import type { JournalIdentity } from './operationJournalMiddleware';
+import type { JournalIdentity } from './createOperationJournalMiddleware';
 
 /**
  * What this device signs and seals frames with: its key resolver and its

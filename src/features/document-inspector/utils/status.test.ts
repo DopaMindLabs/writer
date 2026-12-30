@@ -45,9 +45,8 @@ describe('isDocStatus', () => {
 });
 
 describe('resolveStatus', () => {
-  it('returns the default for undefined or legacy values', () => {
+  it('returns the default when unset or unknown', () => {
     expect(resolveStatus(undefined)).toBe(DEFAULT_STATUS);
-    expect(resolveStatus('Draft')).toBe('draft');
     expect(resolveStatus('whatever')).toBe('draft');
   });
 

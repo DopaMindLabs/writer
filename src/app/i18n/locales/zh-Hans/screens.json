@@ -1,4 +1,13 @@
 {
+  "editor": {
+    "crdtErrorTitle": "无法打开此文档",
+    "crdtErrorBody": "准备编辑此文档时出了问题。你已保存的内容是安全的。",
+    "crdtErrorRetry": "重试",
+    "bodyLabel": "文档正文",
+    "emptyTitle": "空白空间",
+    "emptyBody": "从侧边栏选择一个文档，开始写作。",
+    "placeholder": "开始写作…"
+  },
   "home": {
     "subtitle": "自由写作多元宇宙",
     "titleMain": "LIpsum",
@@ -7,12 +16,17 @@
     "tagline": "为长文写作打造的简洁空间——小说、研究、随笔、日记。",
     "continueWriting": "继续写作",
     "startNewSpace": "新建空间",
+    "deviceSync": "设备同步",
+    "releaseTitle": "下一版本：{{date}}",
+    "releaseBody": "请在下一版本之前设置本地同步文件夹或备份 — 仅存于此浏览器的数据可能会丢失。",
+    "releaseCountdown_one": "还剩 {{count}} 天",
+    "releaseCountdown_other": "还剩 {{count}} 天",
     "syncOffChip": "同步/备份未启用 · 数据可能丢失",
     "syncOnChip": "文件夹同步已开启",
     "syncOnTitle": "文件夹同步已启用",
     "syncOnBody": "你的工作将同步到此设备上的“{{folder}}”文件夹。",
     "warningTitle": "预发布版本",
-    "warningBody": "暂无数据同步。所有内容保存在浏览器中，清除缓存将丢失数据。可在通用设置 → 同步中启用本地文件夹同步。",
+    "warningBody": "没有数据同步。所有内容都在你的浏览器中，清除缓存会清除你的作品。你可以在 通用设置 → 本地同步 中启用同步到本地文件夹。",
     "versionLine": "版本 {{version}}"
   },
   "about": {
@@ -27,7 +41,7 @@
     "licenseLinkText": "PolyForm Noncommercial License 1.0.0",
     "statusLabel": "状态",
     "statusValueStrong": "{{version}}",
-    "statusValueRest": " — 暂无数据同步。所有数据保存在本地浏览器的 IndexedDB 中。清除浏览器缓存将导致数据丢失。",
+    "statusValueRest": " — 你的内容保存在本地浏览器的 IndexedDB 中。配对可在你的设备之间直接同步，加密云同步处于测试阶段。清除浏览器数据会丢失所有未同步到其他地方的内容。",
     "feedbackBefore": "我仍在开发中，有很多想法",
     "feedbackAfter": "。很想听听哪些有用、哪些没用，以及你希望有什么功能。欢迎反馈。",
     "sourceLabel": "源码"
@@ -43,7 +57,7 @@
       "preferences": "偏好设置",
       "writing": "写作",
       "data": "数据",
-      "account": "账户"
+      "profile": "账户"
     },
     "tabs": {
       "general": "通用",
@@ -58,12 +72,14 @@
       "citations": "引用样式",
       "annotation": "批注",
       "backups": "备份",
-      "sync": "同步",
+      "sync": "文件夹同步",
+      "deviceSync": "设备同步",
       "export": "导出 / 导入",
       "data": "我的数据",
-      "account": "账户",
+      "profile": "个人资料",
       "about": "关于",
-      "language": "语言"
+      "language": "语言",
+      "cloudSync": "云同步"
     },
     "language": {
       "title": "语言",
@@ -185,6 +201,7 @@
       "subtitle": "颜色、字体、密度。你希望这个应用呈现的氛围。",
       "comingSoonBody": "精选主题调色板、强调色和密度。当前主题切换位于世界轨道的快速设置中。",
       "themeLabel": "主题",
+      "themeActive": "开启",
       "themeHint": "三款精选调色板，调整一切——色块、发丝线，甚至纹理。",
       "themes": {
         "linen": "亚麻",
@@ -283,7 +300,12 @@
       "importFailed": "导入失败：{{message}}",
       "comingSoonLabel": "更多格式",
       "comingSoonHint": "从 Markdown 文件夹或 Obsidian vault 批量导出和导入。",
-      "comingSoonTooltip": "计划中——暂不可用。"
+      "comingSoonTooltip": "计划中——暂不可用。",
+      "storageLabel": "存储保护",
+      "storageHint": "浏览器是否同意保护此应用的数据不被自动清理。应用会自动请求；安装应用后，浏览器更有可能同意。",
+      "storagePersistent": "已保护",
+      "storageBestEffort": "无保证",
+      "storageUnsupported": "此浏览器不支持"
     },
     "data": {
       "title": "我的数据",
@@ -300,11 +322,10 @@
     "about": {
       "title": "关于",
       "subtitle": "构建信息和链接。",
-      "comingSoonBody": "故事请访问 /about 页面；此标签页将显示构建信息、许可证和更新日志。",
       "versionLabel": "版本",
       "versionValue": "{{version}}",
-      "buildLabel": "构建",
-      "buildValue": "本地",
+      "commitLabel": "提交",
+      "builtLabel": "构建时间",
       "licenseLabel": "许可证",
       "licenseValue": "PolyForm Noncommercial 1.0.0",
       "linksLabel": "链接",
@@ -314,28 +335,45 @@
         "feedback": "发送反馈"
       }
     },
-    "account": {
-      "title": "账户",
-      "subtitle": "登录、跨设备同步和共享工作区。",
-      "comingSoonBody": "云同步目前不可用——Lotem 仅限本地使用。账户、登录和共享工作区将在同步功能上线时推出。",
-      "signedOutLabel": "登录",
-      "signedOutHint": "云同步尚不可用。此处仅用于展示设计。",
-      "signInButton": "用邮箱登录",
-      "syncLabel": "同步此设备",
-      "syncHint": "登录后，你的空间将同步到其他设备。"
-    },
     "typography": {
       "title": "排版",
-      "subtitle": "所有世界的默认设置。各个世界可以覆盖。",
+      "subtitle": "所有文档的编辑器文字默认值。单个文档可在文档检查器中覆盖这些设置。",
       "comingSoonBody": "为新世界选择正文字体、界面字体、默认阅读大小、行高和行宽。",
       "proseFontLabel": "正文字体",
       "uiFontLabel": "界面字体",
       "proseSizeLabel": "正文大小",
+      "sizeSmall": "S",
+      "sizeLarge": "L",
       "proseSizeHint": "新世界的默认值。",
       "lineHeightLabel": "行高",
       "measureLabel": "行宽",
       "measureHint": "最大行宽。",
-      "measureValue": "64 ch · ~620 px"
+      "measureValue": "64 ch · ~620 px",
+      "editorFontLabel": "编辑器字体",
+      "editorFontHint": "编辑器正文使用的字体。标题和界面其他部分不变。",
+      "editorFontOptions": {
+        "serif": "衬线",
+        "sans": "无衬线",
+        "mono": "等宽"
+      },
+      "editorSizeLabel": "编辑器文字大小",
+      "editorSizeHint": "编辑器正文的大小。只影响编辑器。",
+      "editorSizeOptions": {
+        "sm": "小",
+        "base": "默认",
+        "lg": "大",
+        "xl": "超大"
+      },
+      "previewLabel": "预览",
+      "previewBody": "天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。",
+      "perDocLabel": "编辑器排版",
+      "perDocHint": "为此文档覆盖通用默认值。",
+      "perDocFontLabel": "字体",
+      "perDocSizeLabel": "文字大小",
+      "perDocUseDefault": "使用默认值",
+      "perDocInheritedSuffix": "（默认）",
+      "followA11yLabel": "跟随“无障碍”的文字大小",
+      "followA11yHint": "开启后，编辑器文字也会随“无障碍”标签页中的文字大小缩放。关闭后，编辑器文字大小不受其影响。"
     },
     "shortcuts": {
       "title": "快捷键",
@@ -382,7 +420,7 @@
       "latestValue": "12 分钟前 · 1,190 字"
     },
     "sync": {
-      "title": "同步",
+      "title": "本地同步",
       "subtitle": "将你的空间推送到所选文件夹。指向 Google Drive、Dropbox 或 iCloud 文件夹以跨设备同步。",
       "unsupportedTitle": "此浏览器不支持",
       "unsupportedBody": "文件夹同步需要 File System Access API，可在桌面端 Chrome、Edge 及其他 Chromium 浏览器中使用。请切换到支持的浏览器。",
@@ -537,13 +575,13 @@
       },
       "backups": {
         "title": "备份",
-        "subtitle": "将此空间快照为可下载、保存和恢复的 .zip 文件。",
+        "subtitle": "将此空间保存为 .zip 快照，你可以下载、保留并从中恢复。",
         "retentionHint": "保留最近 {{count}} 个快照——旧快照将自动删除。",
-        "snapshotNow": "+ 立即快照",
+        "snapshotNow": "立即快照",
         "snapshotting": "快照中…",
         "snapshotFailed": "快照失败：{{message}}",
         "historyTitle": "历史记录",
-        "empty": "暂无快照——点击 + 立即快照创建一个。",
+        "empty": "暂无快照——点击“立即快照”创建一个。",
         "columns": {
           "when": "时间",
           "kind": "类型",
@@ -555,13 +593,12 @@
           "auto": "自动",
           "snapshot": "快照"
         },
-        "download": "↓ 下载",
+        "download": "下载",
         "delete": "删除",
         "deleteConfirm": "删除此快照？此操作无法撤销。",
         "deleted": "快照已删除。",
         "justNow": "刚刚",
-        "restore": "↺ 恢复",
-        "restoreUnavailable": "此快照早于恢复功能支持时期——只能下载。",
+        "restore": "恢复",
         "restoreDialogTitle": "恢复此快照？",
         "restoreDialogBody": "此空间的当前内容将被快照替换。当前状态的快照会先保存，因此你可以撤销此次恢复。",
         "restoreConfirm": "恢复",
@@ -575,7 +612,7 @@
       "sync": {
         "title": "同步",
         "subtitle": "手动或按计划将此空间推送到已连接的文件夹。同步与备份相互独立。",
-        "folderHint": "在通用设置 → 同步中连接文件夹。所有空间使用同一文件夹。",
+        "folderHint": "在 通用设置 → 本地同步 中连接文件夹。所有空间使用同一个文件夹。",
         "intervalHint": "此空间自动同步的频率。选择默认以遵循通用自动同步设置。",
         "syncNow": "同步此空间"
       },
@@ -591,6 +628,283 @@
         "cancel": "取消",
         "confirm": "删除空间"
       }
+    },
+    "pairing": {
+      "title": "配对另一台设备",
+      "subtitle": "一台设备显示代码，另一台扫描。从哪台开始都可以。",
+      "qrLabel": {
+        "offer": "此设备的配对码",
+        "answer": "此设备的应答码"
+      },
+      "payloadLabel": "或将此文本复制到另一台设备",
+      "tooLarge": "此配对码太大，无法显示。请取消后重试。",
+      "symbolPosition": "第 {{index}} 个符号，共 {{total}} 个",
+      "previousSymbol": "上一个",
+      "nextSymbol": "下一步",
+      "creating": "正在准备此设备的代码…",
+      "failed": "此设备无法准备配对码。请关闭后重试。",
+      "expired": "此代码已过期。请在两台设备上关闭并重新开始 — 新代码很快就能生成。",
+      "keyConfirmationFailed": "配对已停止，因为两台设备无法确认使用同一个加密密钥。每台设备都保留了各自的文字。请检查连接后重试。更改加密设置前，请备份两台设备。",
+      "keyMismatch": "此设备无法验证另一台设备：你以前配对过它，但它出示了不同的身份。请不要再次配对 — 将它从设备列表中移除。如果这出乎你的意料，请留意你所在的网络。",
+      "openLabel": "配对另一台设备",
+      "openHint": "显示一个代码供另一台设备扫描，让两台设备直接同步。",
+      "retention": {
+        "label": "同步历史保留时长",
+        "hint": "离开更久的设备会根据当前内容重建，而不是重放历史。",
+        "days": "{{count}} 天",
+        "oneYear": "1 年"
+      },
+      "scan": {
+        "title": "读取另一台设备上的代码",
+        "cameraLabel": "将摄像头对准代码",
+        "cameraStartLabel": "使用摄像头",
+        "cameraStopLabel": "停止摄像头",
+        "cameraScanningLabel": "正在查找代码…",
+        "cameraDeniedLabel": "摄像头权限被拒绝。你仍可以上传照片，或在下方粘贴代码。",
+        "cameraUnavailableLabel": "此设备没有可用的摄像头。你仍可以上传照片，或在下方粘贴代码。",
+        "fileLabel": "上传代码照片",
+        "pasteLabel": "或粘贴代码文本",
+        "submitLabel": "使用此代码",
+        "unreadableLabel": "无法从该图片中读取配对码。",
+        "unrecognised": "这看起来不是另一台设备的配对码。",
+        "wrongSession": "此代码属于另一次配对。要使用它，请重新开始。",
+        "progress_one": "已读取 {{received}}/{{total}} 个符号。还需扫描：符号 {{missing}}。",
+        "progress_other": "已读取 {{received}}/{{total}} 个符号。还需扫描：符号 {{missing}}。",
+        "complete": "所有符号均已读取。"
+      },
+      "authenticating": "正在检查另一台设备的代码…",
+      "confirm": {
+        "title": "检查代码是否一致",
+        "body": "两台设备应显示相同的六位数字。确认一致后再继续。",
+        "codeLabel": "验证码",
+        "action": "代码一致",
+        "mismatch": "如果不同，请关闭并重新开始。"
+      },
+      "complete": {
+        "title": "设备已配对",
+        "body": "此设备和你的另一台设备现在互相信任。"
+      },
+      "startStep": {
+        "body": "一台设备显示代码，另一台扫描。请选择此设备先做什么。",
+        "showAction": "显示代码以开始配对",
+        "scanAction": "扫描另一台设备上的代码"
+      },
+      "offerStep": {
+        "body": "在另一台设备上打开“配对另一台设备”，然后扫描此代码。",
+        "scanAction": "已扫描 — 扫描它的应答",
+        "showAction": "再次显示我的代码",
+        "ownCode": "这是此设备自己的代码。请扫描另一台设备上显示的代码。"
+      },
+      "replyStep": {
+        "body": "快完成了。请用最初的那台设备扫描此应答。",
+        "revealAction": "显示供另一台设备扫描的代码",
+        "done": "代码已被扫描",
+        "showAction": "再次显示代码"
+      }
+    },
+    "devices": {
+      "title": "设备同步",
+      "subtitle": "让所有设备上的文字保持一致。设备之间直接连接，不经过任何服务器。",
+      "list": {
+        "empty": "还没有其他设备。配对一台，让两边的文字保持一致。",
+        "thisDevice": "此设备",
+        "removed": "已移除",
+        "added": "配对于 {{date}}",
+        "lastConnected": "上次连接：{{when}}",
+        "neverConnected": "配对后尚未连接",
+        "remove": "移除",
+        "linkConnected": "已连接",
+        "linkConnecting": "正在连接",
+        "linkDropped": "已断开",
+        "linkIdle": "未连接",
+        "reconnect": "重新连接",
+        "reconnectLabel": "重新连接 {{name}}",
+        "reconnectUnnamed": "重新连接这台已配对的设备",
+        "removalLimitation": "移除设备会立即断开连接并阻止它重新连接，但无法删除设备上已有的文字。请假定丢失的设备仍保有原来的全部内容。移除并非永久：重新配对 — 并在两边再次确认数字 — 即可恢复同步。"
+      }
+    },
+    "profile": {
+      "title": "个人资料",
+      "subtitle": "协作时你的显示方式。仅保存在此设备上。",
+      "nameLabel": "显示名称",
+      "nameHint": "协作时显示在你的光标旁。可选。",
+      "namePlaceholder": "匿名",
+      "hueLabel": "在线状态颜色",
+      "hueHint": "向他人标示你的光标和选区的颜色。",
+      "hues": {
+        "presence-1": "陶土色",
+        "presence-2": "石板蓝",
+        "presence-3": "苔藓绿",
+        "presence-4": "梅子色",
+        "presence-5": "赭石色"
+      },
+      "privacyNotice": "你的个人资料绝不会离开此设备。当你在多个标签页中工作时，它用来标示你的文字和光标。"
+    },
+    "cloud": {
+      "title": "云同步（测试版）",
+      "subtitle": "在你的设备之间同步此空间。文字在上传前会在此设备上加密 — 我们永远无法读取。",
+      "signIn": "登录",
+      "signOut": "退出登录",
+      "signInHint": "请先设置密码短语 — 在你的文字可以加密之前，同步无法开始。",
+      "signInBlocked": "此设备上有未加密的文字。请先设置密码短语，使其在同步前加密。",
+      "signInFailed": "登录未成功。请重试。",
+      "ack": {
+        "title": "登录之前",
+        "description": "这里的云同步仅用于展示同步的工作方式。",
+        "noServer": "此应用没有自己的服务器 — 它是运行在你设备上的本地应用，你的文字也保存在那里。同步功能通过 Dexie Cloud 试用提供。",
+        "evaluation": "如果你还没有账户，登录时会自动创建试用账户。试用账户有效期仅 3 天 — 之后账户和已同步的数据可能会丢失。",
+        "confirmLabel": "我了解这是临时试用账户，已同步的数据可能在 3 天后丢失",
+        "backupLabel": "我已启用本地设备同步和/或备份（可选）",
+        "continue": "继续",
+        "cancel": "取消"
+      },
+      "keyless": {
+        "checkingTitle": "正在获取你的账户…",
+        "checkingBody": "正在检查你的账户是否已有加密密钥。很快就好。",
+        "fetchFailedTitle": "无法获取你的账户",
+        "fetchFailedBody": "我们无法连接同步服务来检查你的账户。此设备上的文字是安全的。",
+        "fetchRetry": "重试",
+        "offlineTitle": "你处于离线状态",
+        "offlineBody": "一旦恢复在线，我们会继续获取你的账户。",
+        "lockedTitle": "你的文字在此设备上已锁定",
+        "lockedBody": "此账户已有加密密钥。输入你在另一台设备上创建的密码短语，在这里解锁。",
+        "lockedAction": "立即解锁",
+        "noKeyTitle": "此账户还没有加密密钥",
+        "noKeyBody": "设置密码短语，在同步前加密你的文字。你也会用它解锁其他设备。",
+        "noKeyAction": "设置加密"
+      },
+      "forgetDevice": "在此设备上忘记加密密钥",
+      "forgetDeviceHint": "从此浏览器中移除密钥。已同步的数据和其他设备不受影响。",
+      "setUp": "设置加密",
+      "unlock": "在此设备上解锁",
+      "email": {
+        "label": "电子邮件",
+        "placeholder": "you@example.com",
+        "submit": "继续",
+        "cancel": "取消"
+      },
+      "otp": {
+        "label": "一次性代码",
+        "submit": "验证",
+        "cancel": "取消"
+      },
+      "passphrase": {
+        "title": "创建密码短语",
+        "description": "密码短语会在上传前加密你的文字。请选择一个较长且你能记住的短语 — 至少 12 个字符。",
+        "label": "密码短语",
+        "confirmLabel": "确认密码短语",
+        "placeholder": "至少 12 个字符",
+        "tooShort": "请使用至少 12 个字符。",
+        "mismatch": "两次输入的密码短语不一致。",
+        "strength": "强度",
+        "hintWeak": "弱",
+        "hintFair": "一般",
+        "hintStrong": "强",
+        "submit": "创建",
+        "cancel": "取消"
+      },
+      "unlockDialog": {
+        "title": "解锁此设备",
+        "description": "输入密码短语，在此设备上解密你的文字。",
+        "label": "密码短语",
+        "submit": "解锁",
+        "cancel": "取消",
+        "wrong": "密码短语不匹配。请重试，或使用恢复码。",
+        "useRecovery": "改用恢复码",
+        "recoveryLabel": "恢复码",
+        "recoverySubmit": "恢复",
+        "recoveryWrong": "该恢复码与此账户不匹配。",
+        "noEscrow": "此设备上还没有可解锁的密钥。请先登录 — 加密的密钥会随你的账户数据一起到达。",
+        "failed": "解锁时出了问题。请重试。"
+      },
+      "recovery": {
+        "title": "保存恢复码",
+        "description": "如果所有设备都忘记了密码短语，这是找回加密文字的唯一途径。请妥善保管 — 我们无法再次显示它。",
+        "passphraseNote": "在此设备上记住密码短语很方便，也能保护我们服务器上的副本 — 但如果设备丢失或被盗，它帮不上忙。",
+        "codeNote": "如果所有设备都忘记了密码短语，恢复码是唯一的找回途径。如果密码短语和恢复码都丢失，你的文字将无法恢复。",
+        "confirmStored": "我已将恢复码存放在安全的地方",
+        "done": "完成"
+      },
+      "status": {
+        "label": "同步",
+        "initial": "正在启动",
+        "notInSync": "等待同步",
+        "pushing": "正在上传更改",
+        "pulling": "正在下载更改",
+        "inSync": "已是最新",
+        "offline": "离线",
+        "error": "同步问题"
+      },
+      "reconcile": {
+        "failedTitle": "同步未能完成",
+        "failedBody": "其他设备上的部分更改尚未应用。你的文字是安全的 — 没有丢失任何内容。",
+        "retry": "重试"
+      },
+      "disclosure": {
+        "title": "服务器能看到什么、看不到什么",
+        "hiddenTitle": "永远看不到的",
+        "visibleTitle": "能看到的",
+        "encrypted": "你的文字。文档和笔记内容、标题、批注以及引用详情都会在上传前于此设备上加密，因此服务器只存储密文。",
+        "ids": "记录标识符及其相互关联",
+        "timestamps": "记录的创建和更改时间",
+        "kinds": "笔记的类型，以及引用的键和年份",
+        "email": "你用来登录的电子邮件地址",
+        "network": "同步时间和你的 IP 地址"
+      },
+      "conflict": {
+        "bannerTitle": "这些笔记是在另一台设备上锁定的",
+        "bannerBody": "输入在那台设备上创建的密码短语即可解锁。",
+        "bannerAction": "立即解锁",
+        "unlockTitle": "解锁你的笔记",
+        "unlockDescription": "输入你在另一台设备上创建的密码短语。从现在起你将使用它。",
+        "unlockLabel": "密码短语",
+        "unlockSubmit": "解锁",
+        "unlockWrong": "密码短语不匹配。请重试。",
+        "noPassphrase": "我没有那个密码短语",
+        "eraseTitle": "删除账户中的副本？",
+        "eraseBody": "此设备同步时，Writer 会删除账户中的加密笔记和附件。你能在此设备上打开的文字会保留。",
+        "eraseWarningTitle": "此操作无法撤销",
+        "eraseWarningBody": "你无法从账户中恢复已删除的副本。其他设备可能仍有本地副本和备份。",
+        "eraseFailed": "Writer 无法删除账户中的副本。请确认你登录了正确的账户并重试，或返回以解锁你的笔记。",
+        "eraseWord": "删除",
+        "eraseConfirmLabel": "输入 {{word}} 以确认",
+        "eraseConfirm": "删除账户中的副本",
+        "eraseBack": "返回"
+      },
+      "deviceLimit": {
+        "title": "此账户已有四台设备",
+        "body": "云同步处于测试阶段，目前支持四台设备。请释放一台不再使用的设备的名额，或在其中一台上退出登录，然后在这里重试。",
+        "betaNotice": "云同步处于测试阶段：目前每个账户四台设备，以后会更多。请至少在一台设备上保留重要文字的本地备份。"
+      },
+      "devices": {
+        "title": "你的设备",
+        "count": "已使用 {{used}}/{{limit}} 台设备",
+        "thisDevice": "此设备",
+        "deviceLabel": "设备 {{number}}",
+        "thisDeviceBadge": "此设备",
+        "inactiveBadge": "闲置",
+        "joined": "加入于 {{date}}",
+        "lastSeen": "上次出现：{{when}}",
+        "empty": "还没有设备。你的文字加密后，此设备就会出现在列表中。",
+        "signOut": "退出登录",
+        "signOutAria": "在此设备上退出登录",
+        "revoke": "释放名额",
+        "revokeAria": "释放 {{name}} 的名额",
+        "revokeTitle": "释放此设备的名额？",
+        "revokeBody": "名额会立即释放，另一台设备可以使用。系统会要求该设备退出登录，但在此之前它会继续同步。",
+        "revokeConfirm": "释放名额",
+        "revokeCancel": "取消"
+      },
+      "revoked": {
+        "title": "此设备在你账户中的名额已被释放",
+        "body": "它不再占用名额。退出登录即可完成 — 你的文字会保留在此设备上。"
+      },
+      "backupNudge": {
+        "title": "这些笔记只在此设备上",
+        "body": "登录以备份它们。在此之前，清除浏览器数据会丢失这些笔记。"
+      },
+      "tabTitle": "云同步",
+      "tabSubtitle": "登录后可通过云端在设备之间同步文字，内容经过加密，服务器无法读取。"
     }
   },
   "notFound": {
@@ -615,19 +929,58 @@
     "syncValue": "关闭，本地",
     "syncTooltip": "云同步不可用——此应用目前仅限本地使用。",
     "creating": "创建中…",
-    "submitLabel": "进入 {{name}} →",
+    "submitLabel": "进入 {{name}}",
     "newSpace": "新空间",
-    "back": "返回"
+    "back": "返回",
+    "lock": {
+      "mismatchTitle": "你账户的加密密钥已更改",
+      "mismatchBody": "此设备的密钥不同，因此已暂停创建空间。请在账户设置中解决密钥冲突。",
+      "keylessTitle": "你的文字在此设备上已锁定",
+      "keylessBody": "你登录时没有加密密钥，因此已暂停创建空间。请在账户设置中解锁或设置加密。",
+      "lockedTitle": "你的文字已锁定",
+      "lockedBody": "无法创建空间，因为此设备上的加密已锁定。请在账户设置中解决后重试。",
+      "failedTitle": "出了点问题",
+      "failedBody": "无法创建空间。请重试。",
+      "action": "打开云同步设置"
+    }
   },
   "dump": {
-    "headerCount": "Brain space · {{count}} 条未整理",
-    "title": "Brain space",
-    "mobileWarning": "Brain space 在较大屏幕上效果最佳。",
-    "mobileNote": "画布需要鼠标或触控板。",
-    "openInWrite": "在写作模式中打开 →"
+    "headerCount": "Brain space · {{count}} 条未整理"
+  },
+  "notebook": {
+    "choosePhotos": "选择照片",
+    "takePhoto": "拍照",
+    "emptyTitle": "还没有页面",
+    "emptyBody": "添加一张照片或选择多张图片，开始这个笔记本。",
+    "processing": "正在准备笔记本页面…",
+    "importError": "无法添加所选照片",
+    "remainingPhotos_zero": "此笔记本已满。请删除一页或选择另一个笔记本。",
+    "remainingPhotos_one": "此笔记本还能添加 1 张照片。请只选择一张照片后重试。",
+    "remainingPhotos_other": "此笔记本最多还能添加 {{count}} 张照片。请减少照片数量后重试。",
+    "pageUnavailable": "此笔记本页面的图片不可用。",
+    "loading": "正在加载笔记本…",
+    "pageRail": "笔记本页面",
+    "pageLabel": "第 {{page}} 页",
+    "pagePosition": "第 {{current}} 页，共 {{total}} 页",
+    "previousPage": "上一页",
+    "nextPage": "下一页",
+    "pageActions": "页面操作",
+    "rotateClockwise": "顺时针旋转",
+    "moveEarlier": "向前移动",
+    "moveLater": "向后移动",
+    "deletePage": "删除页面",
+    "deletePageTitle": "删除页面？",
+    "deletePageDescription": "此页面及其保存的图片将被永久删除。",
+    "cancel": "取消",
+    "originalView": "原图",
+    "vectorView": "矢量",
+    "vectorPage": "第 {{page}} 页（矢量）",
+    "vectorInvalid": "无法验证已保存的矢量页面。原图仍然可用。",
+    "pageActionError": "无法更新此笔记本页面"
   },
   "brainSpace": {
     "canvas": {
+      "pdfFailed": "无法将此 PDF 添加到 BrainSpace。请检查文件是否在此空间的库中，然后重试。",
       "emptyTitle": "开始倾倒",
       "emptyHint": "从下方选择卡片类型",
       "pendingHint": "Shift+点击另一张笔记以连接 · Esc 取消"
@@ -637,11 +990,13 @@
       "addPicture": "添加图片",
       "addPictureCta": "添加图片",
       "openLinkedDoc": "打开关联文档",
+      "openLinkedPdf": "打开关联的 PDF",
+      "pdfUnavailable": "PDF 不可用",
       "fetchedContent": "已获取的内容",
       "openDetailsLabel": "打开详情",
       "openDetailsTitle": "打开详情面板",
       "titlePlaceholder": "标题",
-      "addTitleCta": "+ 标题",
+      "addTitleCta": "标题",
       "bodyEmpty": "（点击以写作）",
       "viewImage": "查看 {{name}}",
       "removeImage": "移除 {{name}}",
@@ -678,6 +1033,21 @@
       "untitledNote": "（无标题）",
       "removeConnection": "移除连接",
       "deleteNote": "删除笔记"
+    },
+    "kinds": {
+      "note": "想法",
+      "char": "人物",
+      "place": "地点",
+      "lore": "设定",
+      "question": "问题",
+      "source": "来源",
+      "claim": "论点",
+      "figure": "图表",
+      "todo": "待办",
+      "loose-end": "未解之处",
+      "blank": "空白",
+      "image": "图片",
+      "pdf": "PDF"
     }
   },
   "split": {
@@ -712,9 +1082,9 @@
     "breadcrumb": "资料 / ",
     "entries": "{{count}} 条",
     "searchPlaceholder": "作者、标签、年份…",
-    "upload": "↑ 上传 .bib / .ris",
-    "add": "+ 添加",
-    "cancel": "× 取消",
+    "upload": "上传 .bib / .ris",
+    "add": "添加",
+    "cancel": "取消",
     "columns": {
       "tag": "标签",
       "authors": "作者",
@@ -788,6 +1158,157 @@
     },
     "manualAdd": {
       "bibtexPlaceholder": "@article{smith2024,\n  author = {Smith, J.},\n  title  = {…},\n  year   = {2024},\n}"
+    }
+  },
+  "mediaLibrary": {
+    "title": "资料库",
+    "heading": "资料库",
+    "emptyCaption": "上传 PDF，即可在你的文字旁阅读和高亮。",
+    "upload": {
+      "action": "添加 PDF",
+      "busy": "正在添加 PDF…",
+      "reason": {
+        "failed": "无法上传 {{name}}。",
+        "mime": "{{name}} 不是 PDF。",
+        "size": "{{name}} 超过 50 MB 的限制。",
+        "not-pdf": "{{name}} 不是有效的 PDF。",
+        "corrupt": "无法读取 {{name}} — 文件可能已损坏。"
+      }
+    },
+    "card": {
+      "meta": "{{pages}} · {{size}}",
+      "pages_one": "{{count}} 页",
+      "pages_other": "{{count}} 页",
+      "openAria": "打开 {{name}}",
+      "deleteAria": "删除 {{name}}",
+      "deleteTitle": "删除此 PDF？",
+      "deleteDescription": "它的高亮将被删除。笔记会保留文字，但会失去来源。",
+      "deleteConfirm": "删除",
+      "deleteCancel": "取消"
+    },
+    "row": {
+      "highlights_one": "{{count}} 处高亮",
+      "highlights_other": "{{count}} 处高亮",
+      "noHighlights": "—",
+      "menuAria": "{{name}} 的操作",
+      "menuOpen": "打开",
+      "menuDelete": "删除…"
+    },
+    "list": {
+      "counts": "{{pdfs}} 个 PDF · {{annotations}} 条批注",
+      "searchPlaceholder": "搜索标题、作者、标签…",
+      "searchLabel": "搜索库",
+      "filtersLabel": "筛选库",
+      "filterAll": "全部",
+      "filterUnread": "未读",
+      "filterAnnotated": "有批注",
+      "filterCited": "已引用",
+      "citedUnavailable": "需要引用关联 — 尚不可用。",
+      "sortValue": "排序：{{value}}",
+      "sortRecent": "最近",
+      "sortName": "名称",
+      "sortPages": "页数",
+      "groupToday": "今天添加",
+      "groupThisWeek": "本周早些时候",
+      "empty": "没有匹配的 PDF。",
+      "footerShowing": "显示 {{shown}}/{{total}} 个 · 可将文件拖放到此页面任意位置",
+      "footerBrainSpace": "添加到 <strong>brain space</strong> 是可选的 — 可从阅读器添加，或将一行拖到画布上",
+      "dropHint": "拖放 PDF 以添加"
+    },
+    "viewer": {
+      "prevPage": "上一页",
+      "nextPage": "下一页",
+      "pageReadout": "第 {{page}} / {{total}} 页",
+      "pageLabel": "第 {{page}} 页，共 {{total}} 页",
+      "loading": "正在显示页面…",
+      "errorTitle": "无法显示此 PDF。",
+      "errorBody": "文件可能已损坏，或阅读器无法启动。",
+      "retry": "重试"
+    }
+  },
+  "mediaViewer": {
+    "back": "返回库",
+    "missingTitle": "未找到 PDF",
+    "missingCaption": "此 PDF 已不在库中。"
+  },
+  "mediaPicker": {
+    "title": "选择 PDF",
+    "description": "从你的库中附加 PDF，或上传新的。",
+    "empty": "还没有 PDF — 上传一个即可附加。",
+    "choose": "选择"
+  },
+  "pdfHighlight": {
+    "colors": {
+      "yellow": "黄色",
+      "pink": "粉色",
+      "blue": "蓝色",
+      "green": "绿色",
+      "ash": "薰衣草紫"
+    },
+    "markAria": "高亮，{{color}}：{{quote}}"
+  },
+  "pdfStrip": {
+    "toolbar": "为所选内容添加批注",
+    "underline": "下划线",
+    "strikethrough": "删除线",
+    "note": "附注",
+    "cite": "引用",
+    "noteEyebrow": "第 {{page}} 页 · 高亮 + 附注",
+    "noteCancelHint": "按 Esc 取消",
+    "noteSaveHint": "↵ 保存",
+    "noteSaving": "保存中…",
+    "noteSaveFailed": "无法保存附注。按 Enter 键重试。",
+    "notePlaceholder": "写一条附注…"
+  },
+  "pdfMarkMenu": {
+    "addNote": "添加附注…",
+    "editNote": "编辑附注…",
+    "remove": "移除{{kind}}",
+    "kinds": {
+      "highlight": "高亮",
+      "underline": "下划线",
+      "strikethrough": "删除线"
+    }
+  },
+  "pdfHighlights": {
+    "title": "高亮和笔记",
+    "pageLabel": "第 {{page}} 页",
+    "emptyCaption": "选中 PDF 中的文字即可高亮。",
+    "timestampWithNote": "{{time}} · 附注"
+  },
+  "pdfReader": {
+    "thumbsToggle": "页面缩略图",
+    "railToggle": "阅读器面板",
+    "info": "文档信息",
+    "overflow": "更多",
+    "focus": {
+      "enter": "专注模式",
+      "exit": "退出专注模式"
+    },
+    "tick": "第 {{page}} 页上的高亮",
+    "crumbSuffix": " · 第 {{page}} 页，共 {{total}} 页",
+    "thumbs": {
+      "region": "页面缩略图",
+      "page": "第 {{page}} 页"
+    },
+    "rows": {
+      "name": "名称",
+      "pages": "页数",
+      "size": "大小",
+      "added": "添加时间",
+      "highlights": "高亮"
+    },
+    "menu": {
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "resetZoom": "重置缩放",
+      "addToBrainSpace": "添加到 BrainSpace",
+      "openLibrary": "打开库"
+    },
+    "zoom": {
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "reset": "重置缩放，当前为 {{pct}}%"
     }
   }
 }

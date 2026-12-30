@@ -91,37 +91,4 @@ describe('seenOperations', () => {
     ]);
     expect(await seenOperations(db)).toEqual([]);
   });
-
-  it('drops an inbox row that cannot order its operation', async () => {
-    // A row persisted before the inbox carried ordering fields: it can protect
-    // against replay but cannot stand in for its compacted frame.
-    const legacy = {
-      operationId: asOperationId('op-legacy'),
-      accessScopeId: 'scope-1',
-      entityTable: 'notes',
-      entityId: 'entity-op-legacy',
-      result: 'applied',
-      receivedAt: 50,
-    } as SyncInboxEntry;
-    await db.syncInbox.put(legacy);
-
-    expect(await seenOperations(db)).toEqual([]);
-  });
-
-  it('lets the journal still vouch for an operation whose inbox row cannot', async () => {
-    const legacy = {
-      operationId: asOperationId('op-legacy'),
-      accessScopeId: 'scope-1',
-      entityTable: 'notes',
-      entityId: 'entity-op-legacy',
-      result: 'applied',
-      receivedAt: 50,
-    } as SyncInboxEntry;
-    await db.syncInbox.put(legacy);
-    await db.syncOperations.put(await frameOf({ id: 'op-legacy', millis: 50 }));
-
-    const seen = await seenOperations(db);
-
-    expect(seen.map((one) => String(one.operationId))).toEqual(['op-legacy']);
-  });
 });

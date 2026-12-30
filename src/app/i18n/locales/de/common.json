@@ -1,4 +1,17 @@
 {
+  "close": "Schließen",
+  "dismiss": "Ausblenden",
+  "skipToContent": "Zum Inhalt springen",
+  "settingsSections": "Einstellungsbereiche",
+  "clearSearch": "Suche leeren",
+  "image": {
+    "open": "{{name}} anzeigen",
+    "remove": "{{name}} entfernen",
+    "close": "Bild schließen",
+    "next": "Nächstes Bild",
+    "previous": "Vorheriges Bild",
+    "description": "Bildvorschau in voller Größe."
+  },
   "untitled": "Unbenannt",
   "brainSpace": "Brain Space",
   "github": "GitHub",
@@ -6,7 +19,7 @@
   "about": "Über",
   "settings": "Einstellungen",
   "help": "Hilfe",
-  "back": "zurück",
+  "back": "Zurück",
   "comingSoon": {
     "tooltip": "Demnächst",
     "defaultHint": "Noch nicht verfügbar — bald."

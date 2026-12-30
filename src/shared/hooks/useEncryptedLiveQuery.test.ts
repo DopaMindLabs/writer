@@ -4,10 +4,8 @@ import {
   forgetDeviceKeyRing,
   saveDeviceKeyRing,
 } from '@/core/cloud/crypto/keyStore';
-import {
-  useEncryptedLiveQuery,
-  useKeyedEncryptedLiveQuery,
-} from './useEncryptedLiveQuery';
+import { useEncryptedLiveQuery } from './useEncryptedLiveQuery';
+import { useKeyedEncryptedLiveQuery } from './useKeyedEncryptedLiveQuery';
 
 const acquireKey = async () =>
   saveDeviceKeyRing({ accountId: null, ring: await deriveKeyRing(generateRootSecret(), 1) });

@@ -28,7 +28,7 @@ const sampleDoc: Doc = {
 const meta = {
   title: 'Surfaces/WriteSurface',
   component: WriteSurface,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', seed: 'basicSpace' },
   decorators: [
     (Story) => (
       <div className="h-[600px] w-full border border-rule">

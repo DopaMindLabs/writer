@@ -10,6 +10,9 @@
   "noResults": "Níl aon alt a fhreagraíonn do «{{query}}».",
   "resultsCount_one": "{{count}} toradh",
   "resultsCount_other": "{{count}} thoradh",
+  "resultsCount_two": "{{count}} thoradh",
+  "resultsCount_few": "{{count}} thoradh",
+  "resultsCount_many": "{{count}} dtoradh",
   "browseAll": "Brabhsáil gach ábhar",
   "languagePickerLabel": "Teanga na cabhrach",
   "allFeatures": {
@@ -32,7 +35,10 @@
     "shortcutsHeading": "Aicearraí méarchláir",
     "hint": "Brúigh Esc chun dúnadh"
   },
-  "shortcuts": { "help": "Oscail an chabhair", "focus": "Scoránaigh mód fócais" },
+  "shortcuts": {
+    "help": "Oscail an chabhair",
+    "focus": "Scoránaigh mód fócais"
+  },
   "categories": {
     "getting-started": "Tús",
     "writing": "Scríbhneoireacht agus eagarthóireacht",
@@ -44,5 +50,6 @@
     "customization": "Saincheaptha agus socruithe",
     "data": "Do shonraí",
     "mobile": "Soghluaiste"
-  }
+  },
+  "topicsLabel": "Ábhair chabhrach"
 }

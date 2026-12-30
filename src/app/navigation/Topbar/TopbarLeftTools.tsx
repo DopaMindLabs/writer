@@ -1,7 +1,7 @@
 import { Icon, SearchIcon } from '@dopamindlabs/writer-ui';
 import { useTranslation } from 'react-i18next';
 import { ComingSoon } from '@/features/settings';
-import { ModeTabs } from '@/app/navigation/ModeToggle';
+import { ModeTabs } from '@/app/navigation/ModeToggle/ModeTabs';
 import type { TopbarToolsProps } from './Topbar.types';
 
 export const TopbarLeftTools = ({

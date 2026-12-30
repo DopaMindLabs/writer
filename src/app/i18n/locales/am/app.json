@@ -1,4 +1,5 @@
 {
+  "exportError": "ወደ ውጭ የተላከውን ማስቀመጥ አልተቻለም። የፋይሉን ቅጥያ አረጋግጠው ሌላ አቃፊ ይሞክሩ።",
   "bootErrorLabel": "የጅማሬ ስህተት",
   "bootErrorResetHint": "ይህ ከቀጠለ የመተግበሪያውን አካባቢያዊ ውሂብ አጥፍተው እንደገና መጀመር ይችላሉ።",
   "bootErrorResetAction": "አካባቢያዊ ውሂብ ዳግም አስጀምር…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "ይህ መተግበሪያው በዚህ አሳሽ ውስጥ ያስቀመጠውን ሁሉ — ሰነዶች፣ ማስታወሻዎች፣ ጥቅሶች እና መጠባበቂያዎች — እስከመጨረሻው ይሰርዛል። መመለስ አይቻልም።",
   "bootErrorResetConfirm": "ሁሉንም አጥፋ",
   "bootErrorResetCancel": "ሰርዝ",
+  "cloudKeyErrorLabel": "ማስታወሻዎችዎን መክፈት አይቻልም",
+  "cloudKeyErrorTitle": "እነዚህ ማስታወሻዎች በሌላ መሣሪያ ላይ ተቆልፈዋል",
+  "cloudKeyErrorBody": "ለመክፈት እዚያ የፈጠሩትን የይለፍ ሐረግ ያስገቡ። ይህ መሣሪያ ገብቷል፣ ግን እስካሁን ሊያነባቸው አይችልም።",
+  "cloudKeyErrorUnlockAction": "በቅንብሮች ውስጥ ይክፈቱ",
+  "cloudKeyErrorResetAction": "በምትኩ ይህን መሣሪያ ዳግም ያስጀምሩ",
+  "cloudKeyErrorResetTitle": "ይህ መሣሪያ ዳግም ይጀመር?",
+  "cloudKeyErrorResetBody": "ይህ በዚህ አሳሽ ውስጥ የተቀመጡትን ማስታወሻዎች አጥፍቶ እንደገና ይጀምራል። በሌሎች መሣሪያዎችዎ ላይ ያሉ ማስታወሻዎች ይቆያሉ።",
+  "cloudKeyErrorResetConfirm": "ይህን መሣሪያ ዳግም ያስጀምሩ",
+  "cloudKeyErrorResetCancel": "ሰርዝ",
+  "cloudKeyErrorResetFailedTitle": "ይህን መሣሪያ ዳግም ማስጀመር አልተቻለም",
+  "cloudKeyErrorResetFailedBody": "መሣሪያውን ሲያጸዳ ችግር ተፈጥሯል። ምንም አልተቀየረም።",
+  "cloudKeyErrorResetRetry": "እንደገና ይሞክሩ",
+  "routeErrorLabel": "ችግር ተፈጥሯል",
+  "routeErrorHint": "ብዙውን ጊዜ እንደገና መጫን ይረዳል።",
+  "routeErrorReload": "እንደገና ጫን",
   "booting": "በመጀመር ላይ…"
 }

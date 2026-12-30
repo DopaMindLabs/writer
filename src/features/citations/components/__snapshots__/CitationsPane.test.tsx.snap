@@ -80,14 +80,40 @@ exports[`CitationsPane > snapshot > should match the snapshot across all variant
         data-testid="citations-upload"
         type="button"
       >
-        ↑ Upload .bib / .ris
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-upload h-3 w-3"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        />
+        Upload .bib / .ris
       </button>
       <button
-        class="writer-focus-ring text-ink-3 hover:text-ink"
+        class="writer-focus-ring inline-flex items-center gap-1 text-ink-3 hover:text-ink"
         data-testid="citations-add-toggle"
         type="button"
       >
-        + Add
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-plus h-3 w-3"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        />
+        Add
       </button>
     </div>
   </div>

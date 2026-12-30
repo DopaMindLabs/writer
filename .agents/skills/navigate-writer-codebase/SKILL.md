@@ -78,9 +78,9 @@ Return only evidence; never return guesses or "probably".
 
 ## Boundaries
 
-- **`src/editor/EditorFacade.tsx`** — public facade over Lexical.
+- **`src/editor/Editor.tsx`** — public facade over Lexical.
   `WriteSurface.tsx` (`src/features/writing/components/WriteSurface.tsx`) is the **sole
-  production direct importer and caller** of `<Editor>` from `EditorFacade.tsx`.
+  production direct importer and caller** of `<Editor>` from `Editor.tsx`.
   `Write`, `Read`, and `Split` screens use `<WriteSurface>` and are therefore
   indirect callers of `EditorFacade`. `FocusScreen` is a client-side redirect
   to the Write route with `?focus=1` — it mounts no editor of its own.
@@ -95,14 +95,14 @@ Return only evidence; never return guesses or "probably".
 | Document write path | `src/features/documents/repositories/docRepository.ts` |
 | Document read | `useDocument` in `src/features/documents/hooks/useDocuments.ts` |
 | Editor surface | `src/features/writing/components/WriteSurface.tsx` |
-| Editor facade | `src/editor/EditorFacade.tsx` |
+| Editor facade | `src/editor/Editor.tsx` |
 | Collab config | `src/core/collaboration/hooks/useCollab.ts` |
 | Cloud facade | `src/core/cloud/cloudClient.ts` |
 | DB schema | `src/core/database/stores.ts`, `src/core/database/schema.ts` |
 | Help registry | `src/features/help/registry.ts` |
 | Routes | `src/app/routes/routes.ts` |
 | UI store | `src/core/state/ui.ts` |
-| A11y store | `src/core/state/accessibility.ts` |
+| A11y store | `src/core/state/useA11y.ts` |
 
 ## Track this work as a todo list
 

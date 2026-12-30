@@ -1,4 +1,5 @@
 {
+  "exportError": "Ifayela elikhishiwe alikwazanga ukugcinwa. Hlola isandiso sefayela bese uzama enye ifolda.",
   "bootErrorLabel": "Iphutha lokuqalisa",
   "bootErrorResetHint": "Uma lokhu kuqhubeka, ungasula idatha yendawo ye-app uqale kabusha.",
   "bootErrorResetAction": "Setha kabusha idatha yendawo…",
@@ -6,5 +7,20 @@
   "bootErrorResetBody": "Lokhu kususa unomphela konke okugcinwe yi-app kulesi siphequluli — amadokhumenti, amanothi, izicaphuno nezipele. Akunakuhlehliswa.",
   "bootErrorResetConfirm": "Sula konke",
   "bootErrorResetCancel": "Khansela",
+  "cloudKeyErrorLabel": "Amanothi akho awakwazi ukuvuleka",
+  "cloudKeyErrorTitle": "La manothi akhiywe kwenye idivayisi",
+  "cloudKeyErrorBody": "Faka umushwana wokungena owawenza lapho ukuze uwavule. Le divayisi ingenile, kodwa ayikakwazi ukuwafunda.",
+  "cloudKeyErrorUnlockAction": "Vula ezilungiselelweni",
+  "cloudKeyErrorResetAction": "Esikhundleni salokho, setha kabusha le divayisi",
+  "cloudKeyErrorResetTitle": "Setha kabusha le divayisi?",
+  "cloudKeyErrorResetBody": "Lokhu kusula amanothi agcinwe kulesi siphequluli bese kuqala phansi. Amanothi akwamanye amadivayisi akho ayagcinwa.",
+  "cloudKeyErrorResetConfirm": "Setha kabusha le divayisi",
+  "cloudKeyErrorResetCancel": "Khansela",
+  "cloudKeyErrorResetFailedTitle": "Le divayisi ayikwazanga ukusethwa kabusha",
+  "cloudKeyErrorResetFailedBody": "Kukhona okungahambanga kahle ngesikhathi kusulwa le divayisi. Akukho okushintshile.",
+  "cloudKeyErrorResetRetry": "Zama futhi",
+  "routeErrorLabel": "Kukhona okungahambanga kahle",
+  "routeErrorHint": "Ngokuvamile ukulayisha kabusha kuyasiza.",
+  "routeErrorReload": "Layisha kabusha",
   "booting": "Iyaqalisa…"
 }

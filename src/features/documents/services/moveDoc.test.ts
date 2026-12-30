@@ -1,6 +1,6 @@
 import { db } from '@/core/database/db';
 import { sampleMetadata } from '@/shared/testing/fixtures/fixtures';
-import { EMPTY_LEXICAL_JSON } from './emptyBody';
+import { EMPTY_LEXICAL_JSON } from './emptyLexicalJson';
 import { moveDoc } from '@/features/documents/repositories/docRepository';
 
 const putDoc = (id: string, sectionId: string, order?: number) =>
