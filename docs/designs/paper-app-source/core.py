@@ -1,8 +1,8 @@
 import re,json,os,glob
-ROOT='/home/claude/paper/out/project';LOC='/home/claude/paper/out/local'
+ROOT='/tmp/paper-app/out/project';LOC='/tmp/paper-app/out/local'
 for d in(ROOT,LOC):os.makedirs(d,exist_ok=True)
-IDS=dict(l.split() for l in open('/home/claude/paper/gen/ids.txt'))
-LU='/home/claude/paper/npm/x_lucide-static-1.94.0/package/icons/'
+IDS=dict(l.split() for l in open('/tmp/paper-app/gen/ids.txt'))
+LU='/tmp/paper-app/npm/x_lucide-static-1.94.0/package/icons/'
 CSS='''body{margin:0}
 .tk{--paper:#fff;--paper-2:#fafafa;--ink:#111;--ink-2:#404040;--ink-3:#737373;--rule:#e5e5e5;--rule-s:#f0f0f0;--desk:#f4f4f4;--warn:#e65c00;--success:#1b9a52;--success-deep:#17695a;font-family:'Geist',system-ui,sans-serif;color:var(--ink);position:relative;overflow:hidden;background:var(--paper);box-sizing:border-box}
 .tk.dark{--paper:#111;--paper-2:#1a1a1a;--ink:#f5f5f5;--ink-2:#c8c8c8;--ink-3:#9a9a9a;--rule:#2c2c2c;--rule-s:#1f1f1f;--desk:#0a0a0a}
@@ -150,10 +150,12 @@ srsw=lambda l,on:setrow(l,swb(l,on))
 srsel=lambda l,v,w=168:setrow(l,select(l,v,f'{w}px',False))
 def sgrp(n,rows,first=False):return f'<section aria-label="{n}"><h3 class="cap sgrp">{n}</h3>{rows}</section>'
 BOARDS={}
+SWO='.sw{border-color:var(--rule);background:var(--rule)}.sw span{box-shadow:none}'   # a switch that is off: pale grey, no outline, as in the design system (SP, 30 Dec 2026)
 LNK='''.lnk{height:32px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;flex-shrink:0;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:4px}.lg .lnk,.lnk.big{height:44px;font-size:14px}'''   # an action that stands alone: underlined words, no box. Only boards that use it carry the style
 def board(path,title,w,h,body,cls='',inter=False,ptitle=None,css='',live=None,script='renderVals() {{ return {{}}; }}'.replace('{{','{').replace('}}','}')):
     """live = what each {{hole}} shows before anyone touches it, used for the local picture only"""
     if 'class="lnk' in body:css=LNK+css
+    if 'class="sw"' in body:css=SWO+css
     names=sorted(set(re.findall(r'href="#i-([\w-]+)"',body)))
     syms='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+''.join(sym(n) for n in names)+'</defs></svg>'
     src=f'''<!doctype html>
@@ -186,9 +188,9 @@ class Component extends DCLogic {{
 '''
     miss=[n for n in re.findall(r'@@([\w-]+)@@',src) if n not in IDS]; assert not miss,miss
     open(f'{ROOT}/{path}.dc.html','w').write(re.sub(r'@@([\w-]+)@@',lambda m:'/_blob/'+IDS[m[1]],src))
-    F='file:///home/claude/paper/npm/'
+    F='file:///tmp/paper-app/npm/'
     ff=''.join(f"@font-face{{font-family:'{n}';font-weight:{wt};src:url({F}{p}-{wt}-normal.woff2)}}" for n,p,ws in(('Geist','x_fontsource-geist-5.3.1/package/files/geist-latin',(400,500,600)),('Source Serif 4','x_fontsource-source-serif-4-5.3.2/package/files/source-serif-4-latin',(400,500)),('Caveat','x_fontsource-caveat-5.3.1/package/files/caveat-latin',(400,600))) for wt in ws)
-    loc=re.sub(r'@@([\w-]+)@@',lambda m:f'file:///home/claude/paper/art/{m[1]}.{"jpg" if m[1]=="micro" else "svg"}',src).replace('<script src="./support.js"></script>',f'<style>{ff}</style>')
+    loc=re.sub(r'@@([\w-]+)@@',lambda m:f'file:///tmp/paper-app/art/{m[1]}.{"jpg" if m[1]=="micro" else "svg"}',src).replace('<script src="./support.js"></script>',f'<style>{ff}</style>')
     loc=re.sub(r'<link href="https://fonts[^>]*>','',loc)
     loc=re.sub(r' (?:on[A-Z]\w+|ref)="\{\{[^}]*\}\}"','',loc);loc=re.sub(r'\{\{\s*(\w+)\s*\}\}',lambda m:str((live or {})[m[1]]),loc)
     open(f'{LOC}/{path}.html','w').write(loc)
