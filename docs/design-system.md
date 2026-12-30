@@ -32,7 +32,8 @@ The design system is built around these rules. Most decisions downstream are der
 them.
 
 1. **Hairline grammar, no ornament.** Two rule weights (1 px `#e5e5e5` and 1 px `#f0f0f0`);
-   nothing thicker. No shadows except on the desktop window chrome. No gradients. No rounded
+   nothing thicker. No shadows except on the desktop window and, in Paper, on the panel a tool
+   opens. No gradients. No rounded
    corners except the 8 px on the desktop window itself and 16 px on mobile bottom-sheet tops.
 2. **Pure grayscale palette; a few typed colour exceptions.** The ink scale is strict
    black-to-white. The only typed colour exceptions are the **status palette** (error · warning ·
@@ -42,8 +43,9 @@ them.
 3. **Three families, no more.** Source Serif 4 is editorial (titles, prose, blurbs). Geist
    is UI (buttons, nav labels) and captions (labels, dates, counts, shortcuts). Geist Mono is
    for code and file names only.
-4. **Borderless icons.** Lucide icons sit in 28 px hit zones with transparent backgrounds at
-   rest; "on" inverts colour. Hover paints a faint background, never a stroke.
+4. **Borderless icons.** Lucide icons sit in 28 px hit zones with transparent
+   backgrounds. Rest is `ink3`; "on" is `ink`, with no fill. Black fill is an alternative theme
+   variant (§3.2), never the default. Hover paints a faint background, never a stroke.
 5. **Affordances are explicit, not algorithmic.** Reading-time pills, continue-bars, a
    length+mood filter. Nothing is hidden behind a rank.
 
@@ -57,8 +59,9 @@ them.
 
 ### 1.2 Avoid
 
-- **Drop shadows on cards.** The system uses hairlines, never elevation. Only the desktop
-  window has a shadow.
+- **Drop shadows on cards.** The system uses hairlines, never elevation. Notices,
+  tooltips, menus and dialogs have a pale grey 1 px border instead. Only the desktop window and
+  the panel a tool opens in Paper have a shadow.
 - **A brand accent colour for hierarchy.** If a primary CTA needs emphasis, flip it to a solid
   ink fill. Never introduce a brand accent. The status palette (§5), annotation highlights
   (§7.4), presence hues (§7.6), and pen colours (§7.7, proposed) are the only typed colour
@@ -225,8 +228,11 @@ Borderless icon in a 28 px hit-zone.
 | State | Colour | Weight |
 |---|---|---|
 | **Rest** | `Color.ink3` | 400 |
-| **On** | `Color.ink` | 600 |
+| **On** | `Color.ink`, no fill | 500 |
 | **Italic** | as above but family = serif italic; used for the `?` help glyph. |
+
+**Theme variant · Filled.** An alternative look for **On**: `Color.white` on a `Color.ink` fill.
+It applies to every icon button at once, never to a single one. Plain is the default.
 
 | Prop | Type | Default |
 |---|---|---|
@@ -882,7 +888,7 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 |---|---|
 | **Rest** | Title only; ⚙ hidden. |
 | **Hover** | Title gets white ground; borderless ⚙ fades in; right-side tooltip "Space settings". |
-| **Open** | ⚙ inverts to ink fill; popover below the title row with rename/settings/backups/etc. |
+| **Open** | ⚙ turns `ink`, no fill; popover below the title row with rename/settings/backups/etc. |
 
 | Prop | Type | Default |
 |---|---|---|
@@ -906,7 +912,7 @@ holds documents, and a notebook folder holds pages.
 | **Open** | `ChevronDown`, label, no count. Its contents sit below, indented. |
 | **Closed** | `ChevronRight`, label, count on the right. |
 | **Hover / focus** | `rule-s` ground, label darkens to `ink`, and `+` and `⋮` replace the count. Always shown on touch. |
-| **Menu open** | `⋮` inverts to ink fill, with the menu (§3.8) below it. |
+| **Menu open** | `⋮` turns `ink`, no fill, with the menu (§3.8) below it. |
 | **Renaming** | The label becomes a text field in the same row, with a 1 px `ink` underline. Enter saves, Escape cancels. |
 
 - **Label.** Sans 12, weight 500, `ink-3`.
@@ -927,8 +933,8 @@ search · `cite` · ⤢ focus · ⋯ inspector.
 | State | Behaviour |
 |---|---|
 | **Default** | Write mode active. |
-| **Focus on** | The ⤢ glyph inverts. |
-| **Inspector open** | The ⋯ glyph inverts. |
+| **Focus on** | The ⤢ glyph turns `ink`, no fill. |
+| **Inspector open** | The ⋯ glyph turns `ink`, no fill. |
 
 | Prop | Type | Default |
 |---|---|---|

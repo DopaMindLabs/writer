@@ -3976,7 +3976,6 @@ function FormatPopover(_ref29) {
       background: BW.white,
       border: "1px solid ".concat(BW.rule),
       display: 'flex',
-      boxShadow: '0 6px 14px rgba(0,0,0,0.12)',
       zIndex: 20
     }
   }, /*#__PURE__*/React.createElement("span", {
@@ -6057,9 +6056,9 @@ function MobileTopbar(_ref2) {
     style: {
       width: 28,
       height: 28,
-      border: "1px solid ".concat(menuOpen ? v2BWm.ink : v2BWm.rule),
-      background: menuOpen ? v2BWm.ink : v2BWm.white,
-      color: menuOpen ? v2BWm.white : v2BWm.ink2,
+      border: "1px solid ".concat(v2BWm.rule),
+      background: v2BWm.white,
+      color: menuOpen ? v2BWm.ink : v2BWm.ink3,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -6076,8 +6075,7 @@ function MobileTopbar(_ref2) {
       zIndex: 50,
       background: v2BWm.white,
       border: "1px solid ".concat(v2BWm.rule),
-      width: 200,
-      boxShadow: '0 14px 28px -10px rgba(0,0,0,0.2)'
+      width: 200
     }
   }, ['Switch mode →', 'Citations', 'Version history', 'Export…', 'Doc settings', '— ', 'Send feedback'].map(function (l, i) {
     return /*#__PURE__*/React.createElement("div", {
@@ -10440,7 +10438,8 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 // VISUAL RULES
 //   • No visible borders around navigation / menu icons at rest.
 //   • Hover paints a faint background, never a stroke.
-//   • Open / pressed state inverts ink (white glyph on ink ground).
+//   • Open / pressed state turns the icon ink, with no fill. The "Filled" theme
+//     variant (BW.iconFill) puts it white on ink instead.
 
 var FBW = window.BW;
 var FS = window.SERIF;
@@ -10450,7 +10449,7 @@ var FM = window.MONO;
 // ═══════ 0. PRIMITIVES ════════════════════════════════════════════════
 
 // Borderless icon — glyph that sits in a 28px hit-zone.
-// Rest = ink3 (grey), Selected = ink (full black). Background stays transparent always.
+// Rest = ink3 (grey), on = ink. The ground stays clear, except in the "Filled" variant.
 function Glyph(_ref) {
   var children = _ref.children,
     _ref$on = _ref.on,
@@ -10468,8 +10467,8 @@ function Glyph(_ref) {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: 'transparent',
-      color: on ? FBW.ink : FBW.ink3,
+      background: on && FBW.iconFill || 'transparent',
+      color: on ? FBW.iconFill ? FBW.white : FBW.ink : FBW.ink3,
       fontFamily: italic ? FS : FU,
       fontStyle: italic ? 'italic' : 'normal',
       fontSize: size === 28 ? 14 : 13,
@@ -10495,8 +10494,8 @@ function VDots(_ref2) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: 3,
-      background: 'transparent',
-      color: on ? FBW.ink : FBW.ink3,
+      background: on && FBW.iconFill || 'transparent',
+      color: on ? FBW.iconFill ? FBW.white : FBW.ink : FBW.ink3,
       cursor: 'pointer'
     }
   }, [0, 1, 2].map(function (i) {
@@ -10524,8 +10523,8 @@ function HDots(_ref3) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: 3,
-      background: 'transparent',
-      color: on ? FBW.ink : FBW.ink3,
+      background: on && FBW.iconFill || 'transparent',
+      color: on ? FBW.iconFill ? FBW.white : FBW.ink : FBW.ink3,
       cursor: 'pointer'
     }
   }, [0, 1, 2].map(function (i) {
@@ -10612,7 +10611,6 @@ function FPop(_ref5) {
       width: width,
       background: FBW.white,
       border: "1px solid ".concat(FBW.rule),
-      boxShadow: '0 18px 36px -14px rgba(0,0,0,0.22)',
       fontFamily: FU,
       paddingBottom: 4
     }
@@ -10829,7 +10827,6 @@ function QuickSettingsPop() {
       width: 280,
       background: FBW.white,
       border: "1px solid ".concat(FBW.rule),
-      boxShadow: '0 18px 36px -14px rgba(0,0,0,0.22)',
       fontFamily: FU
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -10946,8 +10943,8 @@ function FSidebar(_ref0) {
     style: {
       fontFamily: FS,
       fontSize: 13,
-      color: isPressed ? FBW.white : FBW.ink3,
-      background: isPressed ? FBW.ink : 'transparent',
+      color: isPressed ? FBW.iconFill ? FBW.white : FBW.ink : FBW.ink3,
+      background: isPressed && FBW.iconFill || 'transparent',
       width: 20,
       height: 20,
       display: 'flex',
@@ -12337,7 +12334,7 @@ function FinalBrief() {
       maxWidth: 620,
       lineHeight: 1.55
     }
-  }, "Every menu icon is borderless. Hover paints a tint; open inverts the glyph. Global lives at the bottom of the world rail, space lives on the title, doc lives in a right-hand inspector \u2014 and full settings borrow Discord's anatomy (sectioned, numbered, italic-serif headers, instant-save)."), /*#__PURE__*/React.createElement("div", {
+  }, "Every menu icon is borderless. Hover paints a tint; open turns the icon black. Global lives at the bottom of the world rail, space lives on the title, doc lives in a right-hand inspector \u2014 and full settings borrow Discord's anatomy (sectioned, numbered, italic-serif headers, instant-save)."), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: '220px 1fr',
@@ -12452,7 +12449,7 @@ function FinalApp() {
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(DesignCanvas, null, /*#__PURE__*/React.createElement(DCSection, {
     id: "intro",
     title: "LIpsum Writer \xB7 final direction",
-    subtitle: "Three doors, no boxes. Borderless icons; hover tints, open inverts. Inspired by Discord's settings anatomy."
+    subtitle: "Three doors, no boxes. Borderless icons; hover tints, open turns black. Inspired by Discord's settings anatomy."
   }, /*#__PURE__*/React.createElement(DCArtboard, {
     id: "brief",
     label: "the system at a glance",
@@ -12781,9 +12778,11 @@ var DS_THEMES = {
     ink: '#f5f5f5'
   }
 };
-function dsApplyTheme(dark) {
+// Theme variant: black fill behind an icon button that is on. Off by default.
+function dsApplyTheme(dark, filled) {
   var name = dark ? 'dark' : 'light';
   Object.assign(C, DS_THEMES[name]);
+  C.iconFill = filled ? C.ink : null;
   document.documentElement.dataset.theme = name;
 }
 function dsIsDark() {
@@ -12839,28 +12838,30 @@ window.pic = function (seed, w, h) {
 
 // Cards whose colours have no agreed dark values. Tagged in the dark theme.
 var DS_NO_DARK_CARDS = ['Semantic palette', 'Status palette', 'StatusGlyph', 'StatusBadge', 'FieldError', 'InlineBanner', 'Toast', 'OpenCallCard'];
-function DSThemeSwitch(_ref) {
-  var dark = _ref.dark,
-    onDark = _ref.onDark;
+function DSSwitch(_ref) {
+  var name = _ref.name,
+    options = _ref.options,
+    current = _ref.value,
+    onPick = _ref.onPick;
   return /*#__PURE__*/React.createElement("div", {
     className: "ds-theme",
     role: "group",
-    "aria-label": "Theme",
+    "aria-label": name,
     style: {
       display: 'flex',
       gap: 6
     }
-  }, [['Light', false], ['Dark', true]].map(function (_ref2) {
+  }, options.map(function (_ref2) {
     var _ref3 = _slicedToArray(_ref2, 2),
       label = _ref3[0],
       value = _ref3[1];
-    var on = dark === value;
+    var on = current === value;
     return /*#__PURE__*/React.createElement("button", {
       key: label,
       type: "button",
       "aria-pressed": on,
       onClick: function onClick() {
-        return onDark(value);
+        return onPick(value);
       },
       style: {
         fontFamily: SS,
@@ -12876,6 +12877,37 @@ function DSThemeSwitch(_ref) {
     }, label);
   }));
 }
+function DSThemeSwitch(_ref4) {
+  var dark = _ref4.dark,
+    onDark = _ref4.onDark;
+  return /*#__PURE__*/React.createElement(DSSwitch, {
+    name: "Theme",
+    options: [['Light', false], ['Dark', true]],
+    value: dark,
+    onPick: onDark
+  });
+}
+function DSIconSwitch(_ref5) {
+  var filled = _ref5.filled,
+    onFilled = _ref5.onFilled;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 14
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: SS,
+      fontSize: 12,
+      color: C.ink3,
+      marginBottom: 6
+    }
+  }, "Icon that is on"), /*#__PURE__*/React.createElement(DSSwitch, {
+    name: "Icon that is on",
+    options: [['Plain', false], ['Filled', true]],
+    value: filled,
+    onPick: onFilled
+  }));
+}
 
 // ── layout constants ────────────────────────────────────────────────
 var PAGE_W = 1240; // max-width column for the spec
@@ -12889,8 +12921,8 @@ var CONTENT_LEFT = TOC_LEFT + TOC_W + TOC_GAP; // 308 px
 var TOC_BREAKPOINT = 1080;
 
 // ─── page wrapper ───────────────────────────────────────────────────
-function DSPage(_ref4) {
-  var children = _ref4.children;
+function DSPage(_ref6) {
+  var children = _ref6.children;
   var _React$useState = React.useState(typeof window !== 'undefined' ? window.innerWidth >= TOC_BREAKPOINT : true),
     _React$useState2 = _slicedToArray(_React$useState, 2),
     wide = _React$useState2[0],
@@ -13010,11 +13042,13 @@ function DSHeader() {
 }
 
 // ─── floating TOC ───────────────────────────────────────────────────
-function DSToc(_ref5) {
-  var items = _ref5.items,
-    active = _ref5.active,
-    dark = _ref5.dark,
-    onDark = _ref5.onDark;
+function DSToc(_ref7) {
+  var items = _ref7.items,
+    active = _ref7.active,
+    dark = _ref7.dark,
+    onDark = _ref7.onDark,
+    filled = _ref7.filled,
+    onFilled = _ref7.onFilled;
   var _React$useState3 = React.useState(typeof window !== 'undefined' ? window.innerWidth >= TOC_BREAKPOINT : true),
     _React$useState4 = _slicedToArray(_React$useState3, 2),
     show = _React$useState4[0],
@@ -13061,6 +13095,9 @@ function DSToc(_ref5) {
   }, /*#__PURE__*/React.createElement(DSThemeSwitch, {
     dark: dark,
     onDark: onDark
+  }), /*#__PURE__*/React.createElement(DSIconSwitch, {
+    filled: filled,
+    onFilled: onFilled
   })), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SS,
@@ -13069,10 +13106,10 @@ function DSToc(_ref5) {
       letterSpacing: 0,
       marginBottom: 10
     }
-  }, "Contents"), items.map(function (_ref6, i) {
-    var _ref7 = _slicedToArray(_ref6, 2),
-      id = _ref7[0],
-      label = _ref7[1];
+  }, "Contents"), items.map(function (_ref8, i) {
+    var _ref9 = _slicedToArray(_ref8, 2),
+      id = _ref9[0],
+      label = _ref9[1];
     var on = id === active;
     return /*#__PURE__*/React.createElement("a", {
       key: id,
@@ -13111,8 +13148,8 @@ function dsCardSide(name) {
   if (DS_SOCIAL_CARDS.includes(name)) return DS_SOCIAL;
   return DS_WRITER_CARDS.includes(name) ? 'Writer' : null;
 }
-function DSSideTag(_ref8) {
-  var side = _ref8.side;
+function DSSideTag(_ref0) {
+  var side = _ref0.side;
   var social = side === DS_SOCIAL;
   return /*#__PURE__*/React.createElement("span", {
     style: {
@@ -13147,13 +13184,13 @@ function DSGapTag() {
 // ─── section heading ────────────────────────────────────────────────
 // The number comes from the section's place in the contents list (TOC in
 // ds-app.jsx), so adding a section never means renumbering the others.
-function DSSection(_ref9) {
-  var n = _ref9.n,
-    id = _ref9.id,
-    title = _ref9.title,
-    intro = _ref9.intro,
-    side = _ref9.side,
-    children = _ref9.children;
+function DSSection(_ref1) {
+  var n = _ref1.n,
+    id = _ref1.id,
+    title = _ref1.title,
+    intro = _ref1.intro,
+    side = _ref1.side,
+    children = _ref1.children;
   var place = (window.DS_TOC || []).findIndex(function (item) {
     return item[0] === id;
   }) + 1;
@@ -13209,9 +13246,9 @@ function DSSection(_ref9) {
 }
 
 // ─── sub-group inside a section ─────────────────────────────────────
-function DSGroup(_ref0) {
-  var label = _ref0.label,
-    children = _ref0.children;
+function DSGroup(_ref10) {
+  var label = _ref10.label,
+    children = _ref10.children;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       marginBottom: 36
@@ -13234,18 +13271,18 @@ function DSGroup(_ref0) {
 // Wraps a single component example. Headline = normalized name; small mono
 // caption underneath = the source-file name. Description is one italic line.
 // The example slot has a neutral off-white ground that can be overridden.
-function DSCard(_ref1) {
-  var name = _ref1.name,
-    source = _ref1.source,
-    desc = _ref1.desc,
-    _ref1$bg = _ref1.bg,
-    bg = _ref1$bg === void 0 ? C.white : _ref1$bg,
-    _ref1$pad = _ref1.pad,
-    pad = _ref1$pad === void 0 ? 24 : _ref1$pad,
-    _ref1$full = _ref1.full,
-    full = _ref1$full === void 0 ? false : _ref1$full,
-    minHeight = _ref1.minHeight,
-    children = _ref1.children;
+function DSCard(_ref11) {
+  var name = _ref11.name,
+    source = _ref11.source,
+    desc = _ref11.desc,
+    _ref11$bg = _ref11.bg,
+    bg = _ref11$bg === void 0 ? C.white : _ref11$bg,
+    _ref11$pad = _ref11.pad,
+    pad = _ref11$pad === void 0 ? 24 : _ref11$pad,
+    _ref11$full = _ref11.full,
+    full = _ref11$full === void 0 ? false : _ref11$full,
+    minHeight = _ref11.minHeight,
+    children = _ref11.children;
   var side = dsCardSide(name);
   return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -13314,11 +13351,11 @@ function DSCard(_ref1) {
 }
 
 // ─── horizontal scroll row (for wide components) ────────────────────
-function DSRow(_ref10) {
-  var children = _ref10.children,
-    _ref10$bg = _ref10.bg,
-    bg = _ref10$bg === void 0 ? C.off : _ref10$bg,
-    height = _ref10.height;
+function DSRow(_ref12) {
+  var children = _ref12.children,
+    _ref12$bg = _ref12.bg,
+    bg = _ref12$bg === void 0 ? C.off : _ref12$bg,
+    height = _ref12.height;
   return /*#__PURE__*/React.createElement("div", {
     className: "ds-hrow",
     style: {
@@ -13341,12 +13378,12 @@ function DSRow(_ref10) {
 }
 
 // ─── responsive grid ────────────────────────────────────────────────
-function DSGrid(_ref11) {
-  var _ref11$cols = _ref11.cols,
-    cols = _ref11$cols === void 0 ? 3 : _ref11$cols,
-    _ref11$gap = _ref11.gap,
-    gap = _ref11$gap === void 0 ? 16 : _ref11$gap,
-    children = _ref11.children;
+function DSGrid(_ref13) {
+  var _ref13$cols = _ref13.cols,
+    cols = _ref13$cols === void 0 ? 3 : _ref13$cols,
+    _ref13$gap = _ref13.gap,
+    gap = _ref13$gap === void 0 ? 16 : _ref13$gap,
+    children = _ref13.children;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
@@ -13358,8 +13395,8 @@ function DSGrid(_ref11) {
 }
 
 // ─── state label (tiny mono caption above a state demo) ─────────────
-function DSStateLabel(_ref12) {
-  var children = _ref12.children;
+function DSStateLabel(_ref14) {
+  var children = _ref14.children;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SS,
@@ -13373,15 +13410,15 @@ function DSStateLabel(_ref12) {
 }
 
 // ─── stand-alone label + caption (used inside Foundations) ──────────
-function DSSwatch(_ref13) {
-  var name = _ref13.name,
-    value = _ref13.value,
-    _ref13$contrast = _ref13.contrast,
-    contrast = _ref13$contrast === void 0 ? false : _ref13$contrast,
-    _ref13$w = _ref13.w,
-    w = _ref13$w === void 0 ? 140 : _ref13$w,
-    _ref13$h = _ref13.h,
-    h = _ref13$h === void 0 ? 96 : _ref13$h;
+function DSSwatch(_ref15) {
+  var name = _ref15.name,
+    value = _ref15.value,
+    _ref15$contrast = _ref15.contrast,
+    contrast = _ref15$contrast === void 0 ? false : _ref15$contrast,
+    _ref15$w = _ref15.w,
+    w = _ref15$w === void 0 ? 140 : _ref15$w,
+    _ref15$h = _ref15.h,
+    h = _ref15$h === void 0 ? 96 : _ref15$h;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       width: w
@@ -13526,7 +13563,7 @@ function DoDont(_ref2) {
 
 // ═══════ Six principles ═════════════════════════════════════════════
 function PrinciplesSix() {
-  var rules = [['Hairline grammar', 'Two rule weights (1 px), nothing thicker. No shadows except the desktop window chrome. No gradients. Corners are square; the only radii are 8 px on the desktop window and 16 px on mobile bottom sheets.'], ['Imagery is the chroma · status is the one exception', 'The ink scale is pure grayscale. Colour enters mainly through photography, dampened via saturate(0.92) contrast(1.02). The single typed exception is the status palette (error · warning · success · info) — and it earns its place only in toasts, banners, field errors, badges, and inline glyphs. Never in branding, layout, or hierarchy.'], ['Three families, no more', 'Source Serif 4 = editorial (titles, prose, captions). Geist = UI (buttons, nav, mode tabs) and captions (labels, dates, counts, shortcuts). Geist Mono = code and file names only.'], ['Borderless icons', 'Lucide icons live in 28 px hit zones with transparent backgrounds. Rest = ink3; On = ink + weight 600. Hover paints a faint background, never a stroke. The Dice keeps its hairline frame so it reads as a discrete object.'], ['Mixed card grammar', 'Lists are not feeds. Pages mix card shapes (covers, letters, poems, field notes, journal plates, open-calls) by design. Variety is rhythm. Lengths and moods read as small chips so a reader can scan a row in a glance.'], ['Affordances over algorithms', 'Reading-time pills, continue-bars, a dice for "surprise me", a Tonight queue, a length + mood filter. ADHD readers get explicit shape; nothing is hidden behind a rank.']];
+  var rules = [['Hairline grammar', 'Two rule weights (1 px), nothing thicker. No shadows except the desktop window and, in Paper, the panel a tool opens. No gradients. Corners are square; the only radii are 8 px on the desktop window and 16 px on mobile bottom sheets.'], ['Imagery is the chroma · status is the one exception', 'The ink scale is pure grayscale. Colour enters mainly through photography, dampened via saturate(0.92) contrast(1.02). The single typed exception is the status palette (error · warning · success · info) — and it earns its place only in toasts, banners, field errors, badges, and inline glyphs. Never in branding, layout, or hierarchy.'], ['Three families, no more', 'Source Serif 4 = editorial (titles, prose, captions). Geist = UI (buttons, nav, mode tabs) and captions (labels, dates, counts, shortcuts). Geist Mono = code and file names only.'], ['Borderless icons', 'Lucide icons live in 28 px hit zones with transparent backgrounds. Rest = ink3; On = ink, with no fill. Black fill is an alternative theme variant, never the default. Hover paints a faint background, never a stroke. The Dice keeps its hairline frame so it reads as a discrete object.'], ['Mixed card grammar', 'Lists are not feeds. Pages mix card shapes (covers, letters, poems, field notes, journal plates, open-calls) by design. Variety is rhythm. Lengths and moods read as small chips so a reader can scan a row in a glance.'], ['Affordances over algorithms', 'Reading-time pills, continue-bars, a dice for "surprise me", a Tonight queue, a length + mood filter. ADHD readers get explicit shape; nothing is hidden behind a rank.']];
   return /*#__PURE__*/React.createElement(DSCard, {
     name: "Six principles",
     source: "the design guide",
@@ -13553,7 +13590,7 @@ function PrinciplesSix() {
 // ═══════ Things to avoid ═══════════════════════════════════════════
 function PrinciplesAvoid() {
   var dos = [['Inverted ink fill', 'For the most important call to action on a surface (Follow · Continue · Save). White text on Color.ink.'], ['Hairline-underlined sans', 'For secondary actions (cite · mark · share). Geist 500 with 1 px underline.'], ['Ghost link', 'For everything else (clear · sort · "see all →"). Geist 400, Color.ink3, no underline.']];
-  var donts = [['Drop shadows on cards', 'The system uses hairlines, never elevation. Only the desktop window has a shadow.'], ['A brand accent colour for hierarchy', 'If a primary CTA needs emphasis, flip it to a solid ink fill. Never introduce a brand accent. The status palette (error/warning/success/info) is the single exception, and only for feedback.'], ['Emoji or typed symbols as icons', 'Icons are Lucide line icons on transparent grounds. The typed symbols (⌕ ⤢ ⋯ ⋮ ◐ §) in the examples on this page stand in for them.'], ['More than two type sizes per block', 'Eyebrow + title + body — that\'s the upper bound. If you need a third size, you\'re building a new block.'], ['Soft tints for status', 'Status is text + glyph, not a coloured pill. The single exception is the highlight-colour palette inside annotations.']];
+  var donts = [['Drop shadows on cards', 'The system uses hairlines, never elevation. Notices, tooltips, menus and dialogs have a pale grey 1 px border instead. Only the desktop window and the panel a tool opens in Paper have a shadow.'], ['A brand accent colour for hierarchy', 'If a primary CTA needs emphasis, flip it to a solid ink fill. Never introduce a brand accent. The status palette (error/warning/success/info) is the single exception, and only for feedback.'], ['Emoji or typed symbols as icons', 'Icons are Lucide line icons on transparent grounds. The typed symbols (⌕ ⤢ ⋯ ⋮ ◐ §) in the examples on this page stand in for them.'], ['More than two type sizes per block', 'Eyebrow + title + body — that\'s the upper bound. If you need a third size, you\'re building a new block.'], ['Soft tints for status', 'Status is text + glyph, not a coloured pill. The single exception is the highlight-colour palette inside annotations.']];
   return /*#__PURE__*/React.createElement(DSCard, {
     name: "Do / Avoid",
     source: "the design guide",
@@ -14905,7 +14942,10 @@ function Glyph(_ref) {
     _ref$size = _ref.size,
     size = _ref$size === void 0 ? 28 : _ref$size,
     _ref$italic = _ref.italic,
-    italic = _ref$italic === void 0 ? false : _ref$italic;
+    italic = _ref$italic === void 0 ? false : _ref$italic,
+    filled = _ref.filled;
+  // filled: undefined follows the page's theme, true or false pins the look.
+  var fill = on && (filled === undefined ? A_C.iconFill : filled && A_C.ink);
   return /*#__PURE__*/React.createElement("div", {
     style: {
       width: size,
@@ -14913,7 +14953,8 @@ function Glyph(_ref) {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      color: on ? A_C.ink : A_C.ink3,
+      background: fill || 'transparent',
+      color: fill ? A_C.white : on ? A_C.ink : A_C.ink3,
       fontFamily: italic ? A_SF : A_SS,
       fontStyle: italic ? 'italic' : 'normal',
       fontSize: size === 28 ? 14 : 13,
@@ -15194,24 +15235,31 @@ function AtomGlyph() {
   return /*#__PURE__*/React.createElement(DSCard, {
     name: "Glyph",
     source: "final.jsx \xB7 Glyph",
-    desc: "Borderless icon in a 28-px hit-zone. Rest = ink3 (grey). On = ink (full black, weight 600). Background stays transparent always."
+    desc: "Borderless icon in a 28-px hit-zone. Rest = ink3 (grey). On = ink, with no fill. Black fill is an alternative theme variant, Filled: switch the whole page to it under Icon that is on."
   }, /*#__PURE__*/React.createElement(States, null, /*#__PURE__*/React.createElement(State, {
     label: "Rest"
   }, /*#__PURE__*/React.createElement(Glyph, null, "\u2315")), /*#__PURE__*/React.createElement(State, {
     label: "On"
   }, /*#__PURE__*/React.createElement(Glyph, {
-    on: true
+    on: true,
+    filled: false
   }, "\u2315")), /*#__PURE__*/React.createElement(State, {
     label: "Rest \xB7 \u2922"
   }, /*#__PURE__*/React.createElement(Glyph, null, "\u2922")), /*#__PURE__*/React.createElement(State, {
     label: "On \xB7 \u2922"
   }, /*#__PURE__*/React.createElement(Glyph, {
-    on: true
+    on: true,
+    filled: false
   }, "\u2922")), /*#__PURE__*/React.createElement(State, {
     label: "Italic"
   }, /*#__PURE__*/React.createElement(Glyph, {
     italic: true
-  }, "?"))));
+  }, "?")), /*#__PURE__*/React.createElement(State, {
+    label: "Alternative \xB7 Filled"
+  }, /*#__PURE__*/React.createElement(Glyph, {
+    on: true,
+    filled: true
+  }, "\u2922"))));
 }
 
 // ═══════ AtomPillToggle ════════════════════════════════════════════
@@ -16985,15 +17033,15 @@ window.CardsSection = CardsSection;
 //   4. Collapse         — the whole space nav folds away (⌘\)
 //
 // Grammar rules carried over: borderless glyphs, hover paints a faint
-// background never a stroke, pressed inverts ink, menus are FPop-shaped
-// (ink hairline + deep soft shadow), destructive items sit last after a divider.
+// background never a stroke, pressed turns the icon ink, menus are FPop-shaped
+// (pale grey hairline, no shadow), destructive items sit last after a divider.
 
 var SN_C = window.BW;
 var SN_SF = window.SERIF;
 var SN_SS = window.SANS;
 var SN_MN = window.MONO;
 
-// ─── menu envelope (WS1 v2 ruling: soft hairline + diffuse shadow, ─────
+// ─── menu envelope (WS1 v2 ruling: soft hairline, no shadow, ───────────
 // white ground, no caret — never an ink outline)
 function SNPop(_ref) {
   var _ref$width = _ref.width,
@@ -17005,7 +17053,6 @@ function SNPop(_ref) {
       width: width,
       background: SN_C.white,
       border: "1px solid ".concat(SN_C.rule),
-      boxShadow: '0 8px 28px rgba(17,17,17,0.09), 0 1px 3px rgba(17,17,17,0.05)',
       fontFamily: SN_SS,
       padding: '6px 0'
     }
@@ -17286,8 +17333,8 @@ function SNSec(_ref5) {
       alignItems: 'center',
       justifyContent: 'center',
       cursor: 'pointer',
-      color: pressed ? SN_C.white : SN_C.ink3,
-      background: pressed ? SN_C.ink : 'transparent'
+      color: pressed ? SN_C.iconFill ? SN_C.white : SN_C.ink : SN_C.ink3,
+      background: pressed && SN_C.iconFill || 'transparent'
     }
   }, "\u22EE"))), renaming && /*#__PURE__*/React.createElement("div", {
     style: {
@@ -17375,8 +17422,8 @@ function SNDoc(_ref6) {
       alignItems: 'center',
       justifyContent: 'center',
       cursor: 'pointer',
-      color: pressed ? SN_C.white : SN_C.ink3,
-      background: pressed ? SN_C.ink : 'transparent'
+      color: pressed ? SN_C.iconFill ? SN_C.white : SN_C.ink : SN_C.ink3,
+      background: pressed && SN_C.iconFill || 'transparent'
     }
   }, "\u22EE")), children);
 }
@@ -17463,8 +17510,8 @@ function SNSub(_ref7) {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      color: pressed ? SN_C.white : SN_C.ink3,
-      background: pressed ? SN_C.ink : 'transparent'
+      color: pressed ? SN_C.iconFill ? SN_C.white : SN_C.ink : SN_C.ink3,
+      background: pressed && SN_C.iconFill || 'transparent'
     }
   }, "\u22EE")));
 }
@@ -17636,7 +17683,7 @@ function NavSidebarDocMenu() {
   return /*#__PURE__*/React.createElement(DSCard, {
     name: "SidebarDocMenu",
     source: "ds-nav-spacenav.jsx \xB7 SNDoc",
-    desc: "The refined per-document \u22EE menu \u2014 replaces the shipped two-item Rename/Delete. Hover swaps the word-count meta for the \u22EE glyph; pressed inverts ink. Move to\u2026 lists sections and subsections, current home checked and inert. Delete\u2026 names the action in the ConfirmDialog title, never the doc. Rename opens the same inline editor as double-click.",
+    desc: "The refined per-document \u22EE menu \u2014 replaces the shipped two-item Rename/Delete. Hover swaps the word-count meta for the \u22EE glyph; pressed turns the icon ink. Move to\u2026 lists sections and subsections, current home checked and inert. Delete\u2026 names the action in the ConfirmDialog title, never the doc. Rename opens the same inline editor as double-click.",
     full: true,
     pad: 0,
     bg: SN_C.off
@@ -17925,7 +17972,6 @@ function NavSidebarCollapse() {
       right: -102,
       background: SN_C.white,
       border: "1px solid ".concat(SN_C.rule),
-      boxShadow: '0 4px 14px rgba(17,17,17,0.10), 0 1px 2px rgba(17,17,17,0.05)',
       padding: '4px 8px',
       display: 'inline-flex',
       alignItems: 'center',
@@ -19316,7 +19362,8 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 var APP_DEFAULTS = /*EDITMODE-BEGIN*/{
   "images": true,
   "color": true,
-  "dark": false
+  "dark": false,
+  "filled": false
 } /*EDITMODE-END*/;
 var TOC = [['principles', 'Principles'], ['palette', 'Colour palette'], ['colours', 'Using colours'], ['foundations', 'Foundations'], ['atoms', 'Atoms'], ['forms', 'Forms'], ['status', 'Status & feedback'], ['cards', 'Cards'], ['navigation', 'Navigation'], ['writer', 'Writer chrome'], ['patterns', 'Patterns'], ['in-app', 'In the app only'], ['app-icons', 'App icons']];
 window.DS_TOC = TOC;
@@ -19382,9 +19429,12 @@ function DSApp() {
     active = _React$useState2[0],
     setActive = _React$useState2[1];
   // Set the greys before anything below draws.
-  window.dsApplyTheme(t.dark);
+  window.dsApplyTheme(t.dark, t.filled);
   var onDark = function onDark(v) {
     return setTweak('dark', v);
+  };
+  var onFilled = function onFilled(v) {
+    return setTweak('filled', v);
   };
 
   // Scroll-spy — set active to whichever section's heading sits closest to
@@ -19425,9 +19475,11 @@ function DSApp() {
     items: TOC,
     active: active,
     dark: t.dark,
-    onDark: onDark
+    onDark: onDark,
+    filled: t.filled,
+    onFilled: onFilled
   }), /*#__PURE__*/React.createElement(window.DSPage, {
-    key: t.dark ? 'dark' : 'light'
+    key: (t.dark ? 'dark' : 'light') + (t.filled ? '-filled' : '')
   }, /*#__PURE__*/React.createElement(window.DSHeader, null), /*#__PURE__*/React.createElement(window.PrinciplesSection, null), /*#__PURE__*/React.createElement(window.PaletteSection, null), /*#__PURE__*/React.createElement(window.ColoursSection, null), /*#__PURE__*/React.createElement(window.FoundationsSection, null), /*#__PURE__*/React.createElement(window.AtomsSection, null), /*#__PURE__*/React.createElement(window.FormsSection, null), /*#__PURE__*/React.createElement(window.StatusSection, null), /*#__PURE__*/React.createElement(window.CardsSection, null), /*#__PURE__*/React.createElement(window.NavigationSection, null), /*#__PURE__*/React.createElement(window.WriterChromeSection, null), /*#__PURE__*/React.createElement(window.PatternsSection, null), /*#__PURE__*/React.createElement(InAppOnlySection, null), /*#__PURE__*/React.createElement(window.AppIconsSection, null), /*#__PURE__*/React.createElement("footer", {
     style: {
       marginTop: 80,
@@ -19453,6 +19505,10 @@ function DSApp() {
     label: "Dark",
     value: t.dark,
     onChange: onDark
+  }), /*#__PURE__*/React.createElement(TweakToggle, {
+    label: "Black fill on icons that are on",
+    value: t.filled,
+    onChange: onFilled
   })), /*#__PURE__*/React.createElement(TweakSection, {
     label: "Imagery"
   }, /*#__PURE__*/React.createElement(TweakToggle, {

@@ -47,7 +47,7 @@
   .wp-st i{display:flex;gap:5px;align-items:center}
   .wp-top{height:52px;flex:none;display:flex;align-items:center;padding:0 4px;border-bottom:1px solid var(--rule)}
   .wp .wp-ib{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink)}
-  .wp .wp-ib.on{background:var(--ink);color:#fff}
+  .wp .wp-fmt .wp-ib:not(.on){color:var(--ink3)}
   .wp-tt{flex:1;min-width:0;font:400 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
   .wp-tt small{font:400 12px/1 'Geist',system-ui,sans-serif;color:var(--ink3);margin-left:8px}
   .wp-body{flex:1;min-height:0;overflow:hidden;position:relative}
@@ -5834,7 +5834,6 @@ function FormatPopover(_ref29) {
       background: BW.white,
       border: "1px solid ".concat(BW.rule),
       display: 'flex',
-      boxShadow: '0 6px 14px rgba(0,0,0,0.12)',
       zIndex: 20
     }
   }, /*#__PURE__*/React.createElement("span", {
@@ -7915,9 +7914,9 @@ function MobileTopbar(_ref2) {
     style: {
       width: 28,
       height: 28,
-      border: "1px solid ".concat(menuOpen ? v2BWm.ink : v2BWm.rule),
-      background: menuOpen ? v2BWm.ink : v2BWm.white,
-      color: menuOpen ? v2BWm.white : v2BWm.ink2,
+      border: "1px solid ".concat(v2BWm.rule),
+      background: v2BWm.white,
+      color: menuOpen ? v2BWm.ink : v2BWm.ink3,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -7934,8 +7933,7 @@ function MobileTopbar(_ref2) {
       zIndex: 50,
       background: v2BWm.white,
       border: "1px solid ".concat(v2BWm.rule),
-      width: 200,
-      boxShadow: '0 14px 28px -10px rgba(0,0,0,0.2)'
+      width: 200
     }
   }, ['Switch mode →', 'Citations', 'Version history', 'Export…', 'Doc settings', '— ', 'Send feedback'].map(function (l, i) {
     return /*#__PURE__*/React.createElement("div", {
@@ -8710,7 +8708,8 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 // VISUAL RULES
 //   • No visible borders around navigation / menu icons at rest.
 //   • Hover paints a faint background, never a stroke.
-//   • Open / pressed state inverts ink (white glyph on ink ground).
+//   • Open / pressed state turns the icon ink, with no fill. The "Filled" theme
+//     variant (BW.iconFill) puts it white on ink instead.
 
 var FBW = window.BW;
 var FS = window.SERIF;
@@ -8720,7 +8719,7 @@ var FM = window.MONO;
 // ═══════ 0. PRIMITIVES ════════════════════════════════════════════════
 
 // Borderless icon — glyph that sits in a 28px hit-zone.
-// Rest = ink3 (grey), Selected = ink (full black). Background stays transparent always.
+// Rest = ink3 (grey), on = ink. The ground stays clear, except in the "Filled" variant.
 function Glyph(_ref) {
   var children = _ref.children,
     _ref$on = _ref.on,
@@ -8738,8 +8737,8 @@ function Glyph(_ref) {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: 'transparent',
-      color: on ? FBW.ink : FBW.ink3,
+      background: on && FBW.iconFill || 'transparent',
+      color: on ? FBW.iconFill ? FBW.white : FBW.ink : FBW.ink3,
       fontFamily: italic ? FS : FU,
       fontStyle: italic ? 'italic' : 'normal',
       fontSize: size === 28 ? 14 : 13,
@@ -8765,8 +8764,8 @@ function VDots(_ref2) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: 3,
-      background: 'transparent',
-      color: on ? FBW.ink : FBW.ink3,
+      background: on && FBW.iconFill || 'transparent',
+      color: on ? FBW.iconFill ? FBW.white : FBW.ink : FBW.ink3,
       cursor: 'pointer'
     }
   }, [0, 1, 2].map(function (i) {
@@ -8794,8 +8793,8 @@ function HDots(_ref3) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: 3,
-      background: 'transparent',
-      color: on ? FBW.ink : FBW.ink3,
+      background: on && FBW.iconFill || 'transparent',
+      color: on ? FBW.iconFill ? FBW.white : FBW.ink : FBW.ink3,
       cursor: 'pointer'
     }
   }, [0, 1, 2].map(function (i) {
@@ -8882,7 +8881,6 @@ function FPop(_ref5) {
       width: width,
       background: FBW.white,
       border: "1px solid ".concat(FBW.rule),
-      boxShadow: '0 18px 36px -14px rgba(0,0,0,0.22)',
       fontFamily: FU,
       paddingBottom: 4
     }
@@ -9099,7 +9097,6 @@ function QuickSettingsPop() {
       width: 280,
       background: FBW.white,
       border: "1px solid ".concat(FBW.rule),
-      boxShadow: '0 18px 36px -14px rgba(0,0,0,0.22)',
       fontFamily: FU
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -9216,8 +9213,8 @@ function FSidebar(_ref0) {
     style: {
       fontFamily: FS,
       fontSize: 13,
-      color: isPressed ? FBW.white : FBW.ink3,
-      background: isPressed ? FBW.ink : 'transparent',
+      color: isPressed ? FBW.iconFill ? FBW.white : FBW.ink : FBW.ink3,
+      background: isPressed && FBW.iconFill || 'transparent',
       width: 20,
       height: 20,
       display: 'flex',
@@ -10607,7 +10604,7 @@ function FinalBrief() {
       maxWidth: 620,
       lineHeight: 1.55
     }
-  }, "Every menu icon is borderless. Hover paints a tint; open inverts the glyph. Global lives at the bottom of the world rail, space lives on the title, doc lives in a right-hand inspector \u2014 and full settings borrow Discord's anatomy (sectioned, numbered, italic-serif headers, instant-save)."), /*#__PURE__*/React.createElement("div", {
+  }, "Every menu icon is borderless. Hover paints a tint; open turns the icon black. Global lives at the bottom of the world rail, space lives on the title, doc lives in a right-hand inspector \u2014 and full settings borrow Discord's anatomy (sectioned, numbered, italic-serif headers, instant-save)."), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: '220px 1fr',
@@ -10722,7 +10719,7 @@ function FinalApp() {
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(DesignCanvas, null, /*#__PURE__*/React.createElement(DCSection, {
     id: "intro",
     title: "LIpsum Writer \xB7 final direction",
-    subtitle: "Three doors, no boxes. Borderless icons; hover tints, open inverts. Inspired by Discord's settings anatomy."
+    subtitle: "Three doors, no boxes. Borderless icons; hover tints, open turns black. Inspired by Discord's settings anatomy."
   }, /*#__PURE__*/React.createElement(DCArtboard, {
     id: "brief",
     label: "the system at a glance",

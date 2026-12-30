@@ -47,7 +47,7 @@
   .wp-st i{display:flex;gap:5px;align-items:center}
   .wp-top{height:52px;flex:none;display:flex;align-items:center;padding:0 4px;border-bottom:1px solid var(--rule)}
   .wp .wp-ib{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink)}
-  .wp .wp-ib.on{background:var(--ink);color:#fff}
+  .wp .wp-fmt .wp-ib:not(.on){color:var(--ink3)}
   .wp-tt{flex:1;min-width:0;font:400 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
   .wp-tt small{font:400 12px/1 'Geist',system-ui,sans-serif;color:var(--ink3);margin-left:8px}
   .wp-body{flex:1;min-height:0;overflow:hidden;position:relative}
@@ -5834,7 +5834,6 @@ function FormatPopover(_ref29) {
       background: BW.white,
       border: "1px solid ".concat(BW.rule),
       display: 'flex',
-      boxShadow: '0 6px 14px rgba(0,0,0,0.12)',
       zIndex: 20
     }
   }, /*#__PURE__*/React.createElement("span", {
@@ -7849,7 +7848,6 @@ function Menu(_ref3) {
       width: width,
       background: v2BW.white,
       border: "1px solid ".concat(v2BW.rule),
-      boxShadow: '0 14px 28px -10px rgba(0,0,0,0.18)',
       fontFamily: v2SANS,
       paddingBottom: 4
     }
@@ -8258,9 +8256,9 @@ function TopbarV2(_ref5) {
     style: {
       width: 22,
       height: 22,
-      border: "1px solid ".concat(showHelp ? v2BW.ink : v2BW.rule),
-      background: showHelp ? v2BW.ink : v2BW.white,
-      color: showHelp ? v2BW.white : v2BW.ink2,
+      border: "1px solid ".concat(v2BW.rule),
+      background: v2BW.white,
+      color: showHelp ? v2BW.ink : v2BW.ink3,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -8295,7 +8293,6 @@ function CommandPalette(_ref6) {
       width: 520,
       background: v2BW.white,
       border: "1px solid ".concat(v2BW.rule),
-      boxShadow: '0 24px 60px -16px rgba(0,0,0,0.22)',
       fontFamily: v2SANS
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -9863,9 +9860,9 @@ function MobileTopbar(_ref2) {
     style: {
       width: 28,
       height: 28,
-      border: "1px solid ".concat(menuOpen ? v2BWm.ink : v2BWm.rule),
-      background: menuOpen ? v2BWm.ink : v2BWm.white,
-      color: menuOpen ? v2BWm.white : v2BWm.ink2,
+      border: "1px solid ".concat(v2BWm.rule),
+      background: v2BWm.white,
+      color: menuOpen ? v2BWm.ink : v2BWm.ink3,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -9882,8 +9879,7 @@ function MobileTopbar(_ref2) {
       zIndex: 50,
       background: v2BWm.white,
       border: "1px solid ".concat(v2BWm.rule),
-      width: 200,
-      boxShadow: '0 14px 28px -10px rgba(0,0,0,0.2)'
+      width: 200
     }
   }, ['Switch mode →', 'Citations', 'Version history', 'Export…', 'Doc settings', '— ', 'Send feedback'].map(function (l, i) {
     return /*#__PURE__*/React.createElement("div", {
