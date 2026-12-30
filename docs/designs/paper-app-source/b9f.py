@@ -21,11 +21,10 @@ LINES=(('#b4bcc6','Grey'),('#8fb0d6','Blue'),('#9cc3a5','Green'),('#e3a79b','Red
 def canvasbody(w,m='d'):
     """m: d computer, t tablet, p phone. On a phone a slider sits under its name"""
     lg=m!='d';ph=m=='p';gp=12 if ph else 16;t=(w-3*gp)//4 if ph else min(150,(w-3*gp)//4)
-    big=lambda s:s.replace('class="chip','style="height:44px;padding:0 16px" class="chip') if lg else s
     sl_=lambda n,v,p:f'<div class="srow" style="display:block;padding:12px 0 2px"><div class="r" style="justify-content:space-between"><span class="sl">{n}</span><span class="cap">{v}</span></div>{taper(n,v,p,w,False,"line",lg=True)}</div>' if ph else setrow(n,f'<span class="cap" style="margin-right:8px">{v}</span>{taper(n,v,p,240,False,"line",lg=lg)}')
     sq=lambda c,i,n:f'<span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center">{swatch(c,28,i==0,n)}</span>' if lg else swatch(c,24,i==0,n)
     cols=''.join(sq(c,i,n) for i,(c,n) in enumerate(LINES))
-    return sgrp('Paper for new canvases',f'<div style="padding:8px 0 12px">{pk(t,round(t*(.86 if ph else .68)),16 if ph else 18,gp)}</div><div style="opacity:{{{{ dm }}}}">{sl_("Spacing","7.5 mm",38)}{sl_("Strength","45%",45)}'+setrow('Line colour',f'<span class="r" style="gap:{0 if lg else 10}px;margin-right:{-12 if lg else -6}px">{cols}{g("palette","Choose a colour")}</span>')+srsw('Scale with the canvas',True)+srsw('Snap to the lines',False)+srsw('Show in exports',False)+'</div>')+sgrp('New canvas opens with',f'<div style="padding-top:8px">{big(chips("New canvas opens with",["Last one used","Squiggle","Blot","Other half","Nothing"],0))}</div>')
+    return sgrp('Paper for new canvases',f'<div style="padding:8px 0 12px">{pk(t,round(t*(.86 if ph else .68)),16 if ph else 18,gp)}</div><div style="opacity:{{{{ dm }}}}">{sl_("Spacing","7.5 mm",38)}{sl_("Strength","45%",45)}'+setrow('Line colour',f'<span class="r" style="gap:{0 if lg else 10}px;margin-right:{-12 if lg else -6}px">{cols}{g("palette","Choose a colour")}</span>')+srsw('Scale with the canvas',True)+srsw('Snap to the lines',False)+srsw('Show in exports',False)+'</div>')
 board('PaperPref','X8 · Settings, canvas',1440,880,setpage('Canvas','Canvas',f'<div style="{SW_}">{canvasbody(800)}</div>'),inter=True,css=PKCSS,live={**PK0,'p0':'pk on','p1':'pk','dm':'.35'},script=PSET%0)
 # tablet: panel opens from the top row
 trules=(sep+gm2.split(sep,1)[1].rsplit('</section>',1)[0]).replace('padding:6px 14px','padding:13px 14px')
