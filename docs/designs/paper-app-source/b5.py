@@ -26,7 +26,7 @@ layrow=lambda lg=False:setrow('Layout',f'<a href="Layouts.dc.html" class="r" sty
 def colA(sel):
     return f'''<div style="width:465px;flex-shrink:0;box-sizing:border-box;border-right:1px solid var(--rule);padding:8px 32px 0 40px">{layrow()}{hand()}<div style="margin-top:16px">{preview(sel)}</div>{sgrp("Bars",pick(BARS,sel))}{sgrp("Menus",pick(MENUS,sel))}</div>'''
 def shell(path,title,sel,colB):
-    board(path,title,1440,880,setpage('Buttons','Buttons',f'<div style="display:flex;height:824px">{colA(sel)}<div style="flex:1;min-width:0;padding:14px 40px 0;box-sizing:border-box">{colB}</div></div>',f'<a class="lnk" href="Arrange.dc.html">{ic("move",16)}Arrange buttons</a>'),inter=True)
+    board(path,title,1440,880,setpage('Buttons','Buttons',f'<div style="display:flex;height:824px">{colA(sel)}<div style="flex:1;min-width:0;padding:14px 40px 0;box-sizing:border-box">{colB}</div></div>',f'<a class="sec" href="Arrange.dc.html">{ic("move",16)}Arrange buttons</a>'),inter=True)
 RST=g("rotate-ccw","Reset")
 SWA='<span style="width:14px;height:14px;margin:1px;background:#a85c44"></span>'
 def lrow(i,n,act,h=34):
@@ -65,7 +65,7 @@ topg=grip('top bar')+g('ruler','Guides')+g('sliders-horizontal','Adjust')+g('lay
 zm=grip('zoom')+g('minus','Zoom out')+'<span class="cap" style="width:38px;text-align:center">100%</span>'+g('plus','Zoom in')+VR+g('scan','Fit canvas')
 OFF2=[o for o in OFF if o[1] not in('Guides','Layers')]+[('asterisk','Symmetry'),('scan-line','Scan a sketch'),('clapperboard','Time-lapse'),('swatch-book','Colour strip')]
 tray=''.join(f'<button title="{n}" style="width:88px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink);cursor:grab">{ic(i,18)}<span class="cap">{n}</span></button>' for i,n in OFF2)
-board('Arrange','O5 · Arrange buttons',1440,880,f'''<header class="r" style="height:44px;border-bottom:1px solid var(--rule);padding:0 12px 0 20px;gap:8px;box-sizing:border-box"><h1 class="ttl" style="font-size:15px">Arrange buttons</h1><span style="flex:1"></span>{g("arrow-left-right","Swap sides for the other hand")}{g("undo-2","Undo last move")}{g("rotate-ccw","Reset")}{VR}<a class="sec" href="Main.dc.html" style="height:28px">Cancel</a><a class="pri" href="Main.dc.html" style="height:28px">Done</a></header>
+board('Arrange','O5 · Arrange buttons',1440,880,f'''<header class="r" style="height:44px;border-bottom:1px solid var(--rule);padding:0 12px 0 20px;gap:8px;box-sizing:border-box"><h1 class="ttl" style="font-size:15px">Arrange buttons</h1><span style="flex:1"></span>{g("arrow-left-right","Swap sides for the other hand")}{g("undo-2","Undo last move")}{g("rotate-ccw","Reset")}{VR}<a class="lnk" href="Main.dc.html" style="height:28px;margin:0 8px">Cancel</a><a class="pri" href="Main.dc.html" style="height:28px">Done</a></header>
 <main style="position:relative;height:724px;background:var(--desk);overflow:hidden"><div style="opacity:.32">{sheet(260,68,860)}</div>
 {zone("left:50%;top:16px;width:338px;height:38px;margin-left:-169px")}{zone("left:50%;bottom:16px;width:338px;height:38px;margin-left:-169px")}{zone("left:16px;bottom:16px;width:152px;height:38px")}{zone("right:16px;top:50%;width:38px;height:364px;margin-top:-182px",True)}
 <div class="bar" style="right:16px;top:16px;padding-left:0">{topg}</div><div class="bar" style="right:16px;bottom:16px;padding-left:0">{zm}</div>

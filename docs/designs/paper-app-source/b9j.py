@@ -95,7 +95,7 @@ def gd_acts(K,x,k,lg=False,qv=False,phone=False):
     gr='' if qv and not phone else 'flex:1;'
     if K=='c':return sq+gd_word('Open','pri',h+gr,op(x['open']),ex=o)
     if K=='e':return sq+gd_word('Place on a canvas','pri',h+gr+'padding:0 12px!important;white-space:nowrap',('PhoneElements' if phone else 'Elements')+'.dc.html')
-    return gd_word('Delete for good','sec',h+'padding:0 12px!important;white-space:nowrap')+gd_word('Restore','pri',h+gr,fn='bin')
+    return gd_word('Delete for good','lnk big' if lg else 'lnk','margin-right:10px')+gd_word('Restore','pri',h+gr,fn='bin')
 def gd_meta(K,x,lg=False,phone=False):
     m='<dl class="mt">'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in x['meta'])+'</dl>'
     sl=lambda l,v:f'<div><div class="cap" style="margin-bottom:2px">{l}</div>{select(l,v)}</div>'
