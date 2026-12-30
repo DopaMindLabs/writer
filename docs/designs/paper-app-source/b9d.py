@@ -37,13 +37,12 @@ HALF=lambda w,h:"state = { h: 0, go: false };"+DRAW%(w,h)+"""
 HV0=dict(h0='block',h1='none',h2='none',before='block',after='none')
 shuf=lambda l='Another drawing':f'<button class="g" aria-label="{l}" title="{l}" onClick="{{{{ next }}}}">{ic("shuffle")}</button>'
 def firstopen(w,h,pic,ty,fs,bar_,head_,lg):
-    bh=44 if lg else 36
-    alts=''.join(f'<a class="sec" href="{l}" style="height:{bh}px;background:var(--paper);{"font-size:14px!important" if lg else ""}">{n}</a>' for n,l in(('Blank canvas','BlankCanvas.dc.html'),('Trace a picture','AddPicture.dc.html'),('Scan a sketch','AddPicture.dc.html'),('See a sample','Main.dc.html')))
+    alts=''.join(f'<a class="lnk{" big" if lg else ""}" href="{l}">{n}</a>' for n,l in(('Blank canvas','BlankCanvas.dc.html'),('Trace a picture','AddPicture.dc.html'),('Scan a sketch','AddPicture.dc.html'),('See a sample','Main.dc.html')))
     c="lg" if lg else ""
     return f"""<main style="position:absolute;inset:0;background:#fff;overflow:hidden">{halves(*pic)}{pad(w,h)}
 <div style="display:{{{{ before }}}}"><div class="ttl" style="position:absolute;left:20px;top:20px;font-size:24px;pointer-events:none">Paper</div><div class="r {c}" style="position:absolute;right:{8 if lg else 12}px;top:{13 if lg else 21}px">{g("import","Import")}{g("settings","Settings",False,"PaperPref.dc.html")}</div>
 <div class="r {c}" style="position:absolute;left:0;right:0;top:{ty}px;justify-content:center;gap:10px;pointer-events:none"><h1 class="ttl" style="font-size:{fs}px;line-height:{fs+8}px">Draw the other half</h1><span style="pointer-events:auto;display:flex">{shuf()}</span></div>
-<div class="r" style="position:absolute;left:0;right:0;top:{ty+fs+28}px;justify-content:center;gap:10px;pointer-events:none"><span class="r" style="gap:10px;pointer-events:auto">{alts}</span></div></div>
+<div class="r" style="position:absolute;left:0;right:0;top:{ty+fs+28}px;justify-content:center;gap:10px;pointer-events:none"><span class="r" style="gap:24px;pointer-events:auto">{alts}</span></div></div>
 <div style="display:{{{{ after }}}}"><div style="position:absolute;left:0;right:0;top:0">{head_}</div>{bar_}</div></main>"""
 board('FirstOpen','X1 · First open, draw straight away',1440,880,firstopen(1440,880,(240,20,960,646),686,40,liveundo(toolbar(colour='#161616')+zoom('100%')),top('Untitled'),False),inter=True,live=HV0,script=HALF(1440,880))
 tboard('TabletFirst','R16 · Tablet, first open',firstopen(1194,834,(157,22,880,592),640,36,liveundo(tleft(colour='#161616',y=170)),tt('Untitled'),True),live=HV0,script=HALF(1194,834))

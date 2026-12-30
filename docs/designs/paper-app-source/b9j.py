@@ -33,7 +33,7 @@ GCSS='''.lr{display:grid;align-items:center;column-gap:16px;margin:0 -16px;paddi
 .tl.gone,.lr.gone{display:none}.sc{overflow:auto;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
 .mt{display:grid;grid-template-columns:96px 1fr;row-gap:8px;font-size:13px;line-height:18px;margin:0}.mt dt{color:var(--ink-3)}.mt dd{margin:0;color:var(--ink)}
 .touch .mt,.touch .lr{font-size:14px;line-height:20px}.phone .mt{font-size:16px;line-height:22px;grid-template-columns:120px 1fr}.phone .lr{font-size:16px;line-height:22px}
-.eyeb{position:absolute;right:8px;bottom:8px;background:var(--paper);border:1px solid var(--rule);display:flex}.eyeb .g{color:var(--ink)}
+.eyeb{position:absolute;right:8px;bottom:8px;background:var(--paper);display:flex}.eyeb .g{color:var(--ink)}
 .phone .sc [aria-haspopup=listbox],.phone .sc .t{font-size:16px!important}'''
 GDJS='''state = { i: %(i)d, q: %(q)d, g: %(g)d, h: %(h)d, x: -1, b: %(b)d, z: 0 };
   renderVals() {
@@ -90,11 +90,11 @@ def gd_word(t,c,st='',href=None,fn=None,ex=''):
 def gd_acts(K,x,k,lg=False,qv=False,phone=False):
     """the same buttons in the panel and in quick view. Bin first and apart, the main one black"""
     h='height:44px;font-size:14px!important;' if lg else '';o=f' data-open="{k}"' if not qv else ''
-    sq=f'<button class="sec" aria-label="Move to bin" title="Move to bin" onClick="{H_("bin")}" style="{h}width:{44 if lg else 32}px;padding:0!important;flex-shrink:0">{ic("trash-2",20 if lg else 16)}</button>'
+    sq=f'<span class="r{" lg" if lg else ""}" style="flex-shrink:0;margin-left:{0 if qv else -12 if lg else -6}px">{gd_btn("trash-2","Move to bin","bin")}{f"""<a class="g" aria-label="Edit" title="Edit" href="{"PhoneDraw" if phone else "Main"}.dc.html"{o}>{ic("square-pen")}</a>""" if K=="e" else ""}</span>'
     op=lambda b:('PhoneDraw' if phone else b)+'.dc.html'
     gr='' if qv and not phone else 'flex:1;'
     if K=='c':return sq+gd_word('Open','pri',h+gr,op(x['open']),ex=o)
-    if K=='e':return sq+gd_word('Edit','sec',h,op('Main'),ex=o)+gd_word('Place on a canvas','pri',h+gr+'padding:0 12px!important;white-space:nowrap',('PhoneElements' if phone else 'Elements')+'.dc.html')
+    if K=='e':return sq+gd_word('Place on a canvas','pri',h+gr+'padding:0 12px!important;white-space:nowrap',('PhoneElements' if phone else 'Elements')+'.dc.html')
     return gd_word('Delete for good','sec',h+'padding:0 12px!important;white-space:nowrap')+gd_word('Restore','pri',h+gr,fn='bin')
 def gd_meta(K,x,lg=False,phone=False):
     m='<dl class="mt">'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in x['meta'])+'</dl>'
@@ -140,7 +140,7 @@ def gd_list(K,items,mode):
 def gd_grid(K,items,mode):
     lg=mode!='d';out=''
     for k,x in enumerate(items):
-        eye='' if lg else f'<span class="q" style="position:absolute;right:8px;top:8px;background:var(--paper);border:1px solid var(--rule);display:flex"><button class="g" aria-label="Quick view of {x["n"]}" title="Quick view" onClick="{H_(f"e{k}")}" style="color:var(--ink)">{ic("eye")}</button></span>'
+        eye='' if lg else f'<span class="q" style="position:absolute;right:8px;top:8px;background:var(--paper);display:flex"><button class="g" aria-label="Quick view of {x["n"]}" title="Quick view" onClick="{H_(f"e{k}")}" style="color:var(--ink)">{ic("eye")}</button></span>'
         if K=='e':
             w={'d':150,'t':130,'p':110}[mode]
             b=f'<span class="p" style="display:block;outline:1px solid var(--rule);background:#fff">{el(x["n"],w)}</span><span class="r t nm" style="height:34px;color:var(--ink)">{x["n"]}</span>'
@@ -176,7 +176,7 @@ def gd_icons(K,lg):
     sel=g("circle-check","Select several",False,None if K!='c' or lg else "GallerySelect.dc.html");so=g("arrow-up-down","Sort")
     if K=='c':return gd_tog()+so+g("import","Import")+sel
     if K=='e':return gd_tog()+g("folder-plus","New collection")+so+g("import","Import elements")+g("share","Share a collection")+sel
-    return GD_KEEP(lg)+gd_tog()+so+sel+f'<button class="sec" onClick="{H_("asks")}" style="margin-left:8px;{"height:44px;font-size:14px!important" if lg else ""}">Empty bin</button>'
+    return GD_KEEP(lg)+gd_tog()+so+sel+f'<button class="lnk{" big" if lg else ""}" onClick="{H_("asks")}" style="margin-left:12px">Empty bin</button>'
 def gd_ask(lg):
     h='height:44px;font-size:14px!important' if lg else ''
     return f'<div style="display:{H_("ask")}"><div style="position:absolute;inset:0;background:rgb(17 17 17/.28)"></div><section role="alertdialog" aria-label="Empty the bin?" class="pop c" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:{358 if lg else 400}px"><div class="{"lg" if lg else ""}" style="padding:{"6px 6px 6px" if lg else "14px 16px 14px"} 20px;border-bottom:1px solid var(--rule)">{hd("Empty the bin?",gd_btn("x","Close","noask"))}</div><div class="t" style="padding:20px;font-size:{16 if lg else 14}px;line-height:22px">4 canvases and 1 element go for good.</div><div class="r" style="padding:14px 20px;border-top:1px solid var(--rule)"><span style="flex:1"></span>{gd_word("Empty bin","pri",h,fn="empty")}</div></section></div>'
@@ -217,8 +217,8 @@ DAYJS='''state = { n: 30 };
 def gd_days(lg):
     z=44 if lg else 32;f=16 if lg else 13
     b=lambda i,l,fn:f'<button aria-label="{l}" title="{l}" onClick="{H_(fn)}" style="width:{z}px;height:{z}px;display:flex;align-items:center;justify-content:center">{ic(i,20 if lg else 16)}</button>'
-    return f'<span class="r" style="border:1px solid var(--rule)">{b("minus","Fewer days","less")}<input aria-label="Days before the bin clears" inputmode="numeric" value="{H_("n")}" onChange="{H_("type")}" onBlur="{H_("done")}" style="width:{52 if lg else 44}px;height:{z}px;box-sizing:border-box;text-align:center;font-size:{f}px;border-left:1px solid var(--rule);border-right:1px solid var(--rule)">{b("plus","More days","more")}</span><span class="t" style="width:36px;margin-left:6px;font-size:{14 if lg else 13}px">{H_("word")}</span>'
-gd_set=lambda lg,ph=False:sgrp('Bin',setrow('Clear things after',gd_days(lg),f'min-height:{60 if lg else 52}px')+setrow('5 things in the bin',gd_word('Empty bin','sec','height:44px;font-size:14px!important' if lg else '','PhoneBin.dc.html' if ph else 'BinEmpty.dc.html'),f'min-height:{60 if lg else 52}px'),True)
+    return f'<span class="r">{b("minus","Fewer days","less")}<input aria-label="Days before the bin clears" inputmode="numeric" value="{H_("n")}" onChange="{H_("type")}" onBlur="{H_("done")}" style="width:{52 if lg else 44}px;height:{32 if lg else 28}px;box-sizing:border-box;text-align:center;font-size:{f}px;border-bottom:1px solid var(--rule)">{b("plus","More days","more")}</span><span class="t" style="width:36px;margin-left:6px;font-size:{14 if lg else 13}px">{H_("word")}</span>'
+gd_set=lambda lg,ph=False:sgrp('Bin',setrow('Clear things after',gd_days(lg),f'min-height:{60 if lg else 52}px')+setrow('5 things in the bin',gd_word('Empty bin','lnk big' if lg else 'lnk','','PhoneBin.dc.html' if ph else 'BinEmpty.dc.html'),f'min-height:{60 if lg else 52}px'),True)
 DK=dict(live=dict(n=30,word='days'),script=DAYJS)
 board('BinDays','AA8 · Settings, storage, days in the bin',1440,880,setpage('Storage','Storage',f'<div style="width:640px;padding:0 40px">{gd_set(False)}</div>',back='Bin.dc.html'),inter=True,**DK)
 # tablet: nothing to hover, so the eye sits on the picture in the panel
@@ -241,9 +241,9 @@ def gd_phone(path,title,K,i,q=0,g_=0):
     its=GD[K];N=len(its)
     kw=dict(css=GCSS,live=gd_live(N,i,q,g_,-1),script=GDJS%dict(b=0,i=i,q=q,g=g_,h=-1,N=N,names=json.dumps([x['n'] for x in its],ensure_ascii=False)))
     hd_=pt({'c':'Paper','e':'Elements','b':'Bin'}[K],'',g('panel-left','Albums and tags',False,'PhoneSide.dc.html')+gd_tog()+g('ellipsis','More'))
-    sr=f'<div style="padding:12px 16px 0"><a href="PhoneSearch.dc.html" class="r" style="height:44px;gap:10px;border-bottom:1px solid var(--rule);color:var(--ink-3);font-size:16px">{ic("search",18)}Search</a></div>' if K!='b' else f'<div class="r" style="padding:8px 16px;border-bottom:1px solid var(--rule);justify-content:space-between"><a href="PhoneBinDays.dc.html" class="r" style="gap:6px;height:44px;font-size:16px;color:var(--ink-2)">Clears after 30 days{ic("chevron-right",18)}</a>{gd_word("Empty bin","sec","height:44px;font-size:14px!important",fn="asks")}</div>'
+    sr=f'<div style="padding:12px 16px 0"><a href="PhoneSearch.dc.html" class="r" style="height:44px;gap:10px;border-bottom:1px solid var(--rule);color:var(--ink-3);font-size:16px">{ic("search",18)}Search</a></div>' if K!='b' else f'<div class="r" style="padding:8px 16px;border-bottom:1px solid var(--rule);justify-content:space-between"><a href="PhoneBinDays.dc.html" class="r" style="gap:6px;height:44px;font-size:16px;color:var(--ink-2)">Clears after 30 days{ic("chevron-right",18)}</a>{gd_word("Empty bin","lnk big",fn="asks")}</div>'
     ch=f'<div style="overflow:hidden;padding:12px 0 0 16px">{tch(cchips(0,False)).replace("flex-wrap:wrap","")}</div>' if K=='e' else ''
-    ft=f'<div class="r" style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 20px;gap:10px;background:var(--paper);border-top:1px solid var(--rule)"><a class="pri" href="PhoneDraw.dc.html" style="height:44px;flex:1">{ic("plus",16)}New canvas</a><a class="sec" href="PhoneScan.dc.html" aria-label="Scan a sketch" title="Scan a sketch" style="height:44px;width:52px;padding:0!important">{ic("scan-line",18)}</a></div>' if K=='c' else ''
+    ft=f'<div class="r" style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 20px;gap:10px;background:var(--paper);border-top:1px solid var(--rule)"><a class="pri" href="PhoneDraw.dc.html" style="height:44px;flex:1">{ic("plus",16)}New canvas</a><span class="lg" style="display:flex;margin-right:-12px">{g("scan-line","Scan a sketch",False,"PhoneScan.dc.html")}</span></div>' if K=='c' else ''
     nt=f'<div style="display:{H_("say")};justify-content:center;padding:8px 0;border-bottom:1px solid var(--rule)">{say(f"“{H_(chr(110)+chr(109))}” "+("restored" if K=="b" else "moved to bin"),"Undo",True,False,"").replace("<button ",f"""<button onClick="{H_("undo")}" """)}</div>'
     b=f'<div class="gdk" onKeyDown="{H_("key")}" style="position:relative;height:100%">{hd_}{nt}<div class="sc" style="position:absolute;top:52px;left:0;right:0;bottom:{77 if K=="c" else 0}px">{sr}{ch}<div style="display:{H_("lst")};padding:4px 16px 0">{gd_list(K,its,"p")}</div><div style="display:{H_("grd")};padding:16px">{gd_grid(K,its,"p")}</div>{f'<div style="padding:0 16px">{GD_NONE()}</div>' if K=="b" else ""}</div>{ft}{gd_sheet(K,its)}{gd_look(K,its,390,844,"p")}{gd_ask(True) if K=="b" else ""}</div>'
     board(path,title,390,844,b,inter=True,**kw)

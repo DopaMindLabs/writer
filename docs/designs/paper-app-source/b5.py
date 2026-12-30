@@ -26,7 +26,7 @@ layrow=lambda lg=False:setrow('Layout',f'<a href="Layouts.dc.html" class="r" sty
 def colA(sel):
     return f'''<div style="width:465px;flex-shrink:0;box-sizing:border-box;border-right:1px solid var(--rule);padding:8px 32px 0 40px">{layrow()}{hand()}<div style="margin-top:16px">{preview(sel)}</div>{sgrp("Bars",pick(BARS,sel))}{sgrp("Menus",pick(MENUS,sel))}</div>'''
 def shell(path,title,sel,colB):
-    board(path,title,1440,880,setpage('Buttons','Buttons',f'<div style="display:flex;height:824px">{colA(sel)}<div style="flex:1;min-width:0;padding:14px 40px 0;box-sizing:border-box">{colB}</div></div>',f'<a class="sec" href="Arrange.dc.html">{ic("move",14)}Arrange buttons</a>'),inter=True)
+    board(path,title,1440,880,setpage('Buttons','Buttons',f'<div style="display:flex;height:824px">{colA(sel)}<div style="flex:1;min-width:0;padding:14px 40px 0;box-sizing:border-box">{colB}</div></div>',f'<a class="lnk" href="Arrange.dc.html">{ic("move",16)}Arrange buttons</a>'),inter=True)
 RST=g("rotate-ccw","Reset")
 SWA='<span style="width:14px;height:14px;margin:1px;background:#a85c44"></span>'
 def lrow(i,n,act,h=34):

@@ -33,6 +33,8 @@ original design, not in these copies.
 - Search starts in the box on the left and shows its results in the gallery.
 - One click in the gallery opens details beside the list, the eye or Space opens quick view, and Open opens the canvas.
 - Deleting moves canvases and elements to a bin. It clears after 30 days, and the number of days is a setting.
+- Buttons follow the Lorem ipsum design system: one black button, an outlined one only beside it, underlined words when a
+  button stands alone. An icon never has a box.
 - Handwriting and freehand notes stay as drawn. There is no AI and no handwriting recognition.
 - Traced pictures are left out of exports unless the person turns that off.
 - The 3D stack is for a later version. Its boards are marked "(later)", and

@@ -130,7 +130,7 @@ def rowbtn(t,c='pri',st='',href=None):
     return f'<{a} style="height:44px;display:flex;align-items:center;flex-shrink:0;{st}"><span class="{c}" style="height:36px;padding:0 14px!important">{t}</span></{a[0] if href else "button"}>'
 def say(text,act,lg=False,fail=True,st='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)'):
     """the only kind of notice: sits in the top row, plain words, one button. Saving that works says nothing"""
-    return f'<div role="{"alert" if fail else "status"}" class="r" style="gap:{10 if lg else 8}px;white-space:nowrap;{st}">{f"""<span style="display:flex;color:var(--warn)">{ic("triangle-alert",20 if lg else 16)}</span>""" if fail else ""}<span style="font-size:{14 if lg else 13}px;line-height:18px;color:var(--ink)">{text}</span>{rowbtn(act,"sec","margin-left:4px") if lg else f'<button class="sec" style="height:28px;padding:0 12px!important;margin-left:4px">{act}</button>'}</div>'
+    return f'<div role="{"alert" if fail else "status"}" class="r" style="gap:{10 if lg else 8}px;white-space:nowrap;{st}">{f"""<span style="display:flex;color:var(--warn)">{ic("triangle-alert",20 if lg else 16)}</span>""" if fail else ""}<span style="font-size:{14 if lg else 13}px;line-height:18px;color:var(--ink)">{text}</span><button class="lnk{" big" if lg else ""}" style="margin-left:4px">{act}</button></div>'
 EL=['Pyramidal cell','Interneuron','Astrocyte','Synapse','Axon','Mitochondrion','Curved arrow','Bracket','Scale bar','Asterisk','Number','Pipette','Slide','Blood vessel','Fir tree','Leaf','Cloud','Sun']
 def cut(name,cols,rows,i,w,h,st='',alt=''):
     """one cell of a picture that holds many"""
@@ -149,8 +149,10 @@ srsw=lambda l,on:setrow(l,swb(l,on))
 srsel=lambda l,v,w=168:setrow(l,select(l,v,f'{w}px',False))
 def sgrp(n,rows,first=False):return f'<section aria-label="{n}"><h3 class="cap sgrp">{n}</h3>{rows}</section>'
 BOARDS={}
+LNK='''.lnk{height:32px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;flex-shrink:0;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:4px}.lg .lnk,.lnk.big{height:44px;font-size:14px}'''   # an action that stands alone: underlined words, no box. Only boards that use it carry the style
 def board(path,title,w,h,body,cls='',inter=False,ptitle=None,css='',live=None,script='renderVals() {{ return {{}}; }}'.replace('{{','{').replace('}}','}')):
     """live = what each {{hole}} shows before anyone touches it, used for the local picture only"""
+    if 'class="lnk' in body:css=LNK+css
     names=sorted(set(re.findall(r'href="#i-([\w-]+)"',body)))
     syms='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+''.join(sym(n) for n in names)+'</defs></svg>'
     src=f'''<!doctype html>
