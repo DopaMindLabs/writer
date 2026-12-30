@@ -28,8 +28,8 @@
   /* ── doc header ─────────────────────────────────────────────── */
   .doc-header { position:absolute; top:80px; left:80px; max-width:680px; }
   .doc-header .eyebrow {
-    font-family:var(--mono); font-size:10px; letter-spacing:2px; color:var(--ink3);
-    text-transform:uppercase; margin-bottom:12px;
+    font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--ink3);
+    text-transform:none; margin-bottom:12px;
   }
   .doc-header h1 {
     font-family:var(--serif); font-size:44px; font-weight:400; margin:0 0 8px;
@@ -52,8 +52,8 @@
   }
   .frame-label {
     position:absolute; top:-26px; left:0;
-    font-family:var(--mono); font-size:10px; letter-spacing:1.2px;
-    color:#555; text-transform:uppercase;
+    font-family:var(--sans); font-size:12px; letter-spacing:0;
+    color:#555; text-transform:none;
   }
   .frame-label b { color:#111; font-weight:500; }
 
@@ -68,15 +68,15 @@
   .world-rail .brand { font-family:var(--serif); font-size:22px; color:var(--ink); letter-spacing:-.5px; }
   .world-rail .world {
     width:32px; height:32px; background:var(--ink); color:#fff;
-    font-size:11px; font-weight:500; display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:500; display:flex; align-items:center; justify-content:center;
   }
   .world-rail .add {
     width:32px; height:32px; border:1px dashed var(--ink4); color:var(--ink4);
     font-size:16px; display:flex; align-items:center; justify-content:center;
   }
   .world-rail .ver {
-    margin-top:auto; font-family:var(--mono); font-size:9px; color:var(--ink4);
-    writing-mode:vertical-rl; transform:rotate(180deg); letter-spacing:1px;
+    margin-top:auto; font-family:var(--sans); font-size:12px; color:var(--ink3);
+    writing-mode:vertical-rl; transform:rotate(180deg); letter-spacing:0;
   }
 
   /* ── sidebar ────────────────────────────────────────────────── */
@@ -87,17 +87,17 @@
     display:flex; flex-direction:column; gap:2px;
   }
   .space-title { font-family:var(--serif); font-size:18px; font-weight:400; letter-spacing:-.3px; margin:0; }
-  .space-meta { font-family:var(--mono); font-size:9px; letter-spacing:1.2px; color:var(--ink4); margin:4px 0 22px; }
+  .space-meta { font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--ink3); margin:4px 0 22px; }
   .sec-label {
-    font-family:var(--mono); font-size:9px; letter-spacing:1.5px;
-    color:var(--ink4); text-transform:uppercase; margin:16px 0 8px; font-style:italic;
+    font-family:var(--sans); font-size:12px; letter-spacing:0;
+    color:var(--ink3); text-transform:none; margin:16px 0 8px; font-style:italic;
   }
   .nav-item {
     display:flex; align-items:center; padding:6px 22px 6px 22px; margin-left:-22px;
-    font-size:13px; color:var(--ink2); border-left:2px solid transparent;
+    font-size:13px; color:var(--ink2); border-left:1px solid transparent;
   }
   .nav-item .dot { margin-left:auto; width:5px; height:5px; border-radius:50%; border:1px solid var(--rule); }
-  .nav-item .num { margin-left:auto; font-family:var(--mono); font-size:10px; color:var(--ink4); }
+  .nav-item .num { margin-left:auto; font-family:var(--sans); font-size:12px; color:var(--ink3); }
   .nav-item.active { color:var(--ink); font-weight:500; border-left-color:var(--ink); background:var(--off); }
 
   /* ── main / topbar ──────────────────────────────────────────── */
@@ -128,7 +128,7 @@
     display:flex; align-items:center; justify-content:space-between;
     padding:12px 16px; border-bottom:1px solid var(--ruleS); flex-shrink:0;
   }
-  .d-title { font-family:var(--mono); font-size:10px; letter-spacing:1.5px; color:var(--ink); text-transform:uppercase; }
+  .d-title { font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--ink); text-transform:none; }
   .d-title span { color:var(--ink4); }
   .d-icons { display:flex; gap:14px; font-size:12px; color:var(--ink3); }
 
@@ -146,7 +146,7 @@
   .d-cols {
     display:grid; grid-template-columns:24px 1fr 1.3fr 44px; gap:14px; align-items:center;
     padding:9px 16px; border-bottom:1px solid var(--rule); flex-shrink:0;
-    font-family:var(--mono); font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink3);
+    font-family:var(--sans); font-size:12px; letter-spacing:0; text-transform:none; color:var(--ink3);
   }
   .d-cols .yr { text-align:right; }
   .cbx { width:12px; height:12px; border:1px solid var(--ink4); flex-shrink:0; }
@@ -156,18 +156,18 @@
     display:grid; grid-template-columns:24px 1fr 1.3fr 44px; gap:14px; align-items:center;
     padding:13px 16px; border-bottom:1px solid var(--ruleS);
   }
-  .d-row.hot { background:var(--off); box-shadow:inset 2px 0 0 var(--ink); }
+  .d-row.hot { background:var(--off); box-shadow:inset 1px 0 0 var(--ink); }
   .d-row .au { font-family:var(--serif); font-style:italic; font-size:15px; color:var(--ink);
                white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .d-row .ti { font-family:var(--serif); font-size:14px; color:var(--ink2);
                white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .d-row .unk { color:var(--ink4); }
-  .d-row .yr { font-family:var(--mono); font-size:10px; color:var(--ink3); text-align:right; letter-spacing:.5px; }
+  .d-row .yr { font-family:var(--sans); font-size:12px; color:var(--ink3); text-align:right; letter-spacing:0; }
 
   .d-foot {
     display:flex; align-items:center; justify-content:space-between;
     padding:10px 16px; border-top:1px solid var(--ruleS); flex-shrink:0;
-    font-family:var(--mono); font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink4);
+    font-family:var(--sans); font-size:12px; letter-spacing:0; text-transform:none; color:var(--ink3);
   }
 
   /* ── annotations ────────────────────────────────────────────── */
@@ -177,47 +177,48 @@
   }
   .delta .rule { height:1px; background:var(--ink3); width:36px; margin-bottom:10px; }
   .delta .tag {
-    font-family:var(--mono); font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
+    font-family:var(--sans); font-size:12px; letter-spacing:0; text-transform:none;
     color:var(--ink3); margin-bottom:6px;
   }
   .delta .tag b { color:var(--ink); font-weight:500; }
   .delta b { font-weight:500; color:var(--ink); }
 
   .measure {
-    position:absolute; font-family:var(--mono); font-size:9px; letter-spacing:1px;
+    position:absolute; font-family:var(--sans); font-size:12px; letter-spacing:0;
     color:var(--ink3); display:flex; align-items:center; gap:8px;
   }
   .measure .tick { width:20px; height:1px; background:var(--ink3); }
+  strong, b { font-weight: 500; }
 </style>
 </head>
 <body>
 
 <!-- ═══════ HEADER ══════════════════════════════════════════════ -->
 <div class="doc-header">
-  <div class="eyebrow">SIDE PANELS · CITATIONS · WRITE MODE</div>
+  <div class="eyebrow">Side panels · Citations · Write mode</div>
   <h1>The citations drawer, in place.</h1>
   <div class="lede">
     The drawer opens against the writing surface with <b>two strips of chrome</b>
     before the list: a titlebar that names the surface and carries the count —
-    <b>CITATIONS · 92</b> — and one slim row where search, upload and add share
+    <b>Citations · 92</b> — and one slim row where search, upload and add share
     the width. Everything below is entries.
   </div>
 </div>
 
 <!-- ═══════ FRAME · Methods + citations drawer ═════════════════ -->
 <div class="frame" style="left:80px; top:360px; width:1360px; height:780px;">
-  <div class="frame-label">FRAME · <b>Write mode</b> — Methods open, citations drawer docked right</div>
+  <div class="frame-label">Frame · <b>Write mode</b> — Methods open, citations drawer docked right</div>
 
   <div class="world-rail">
     <div class="brand">L</div>
-    <div class="world">TX</div>
+    <div class="world">Tx</div>
     <div class="add">+</div>
     <div class="ver">0.6.0</div>
   </div>
 
   <div class="sidebar">
     <h2 class="space-title">Technical · Scien…</h2>
-    <div class="space-meta">PRIVATE · LOCAL · NEW</div>
+    <div class="space-meta">Private · Local · New</div>
     <div class="sec-label">Report</div>
     <div class="nav-item active">Methods</div>
     <div class="nav-item">Scientific report<span class="num">1</span></div>
@@ -276,7 +277,7 @@
           <div class="d-row"><span class="cbx"></span><span class="au">Merleau-Ponty</span><span class="ti">Phénoménologie de la perception</span><span class="yr">1945</span></div>
         </div>
 
-        <div class="d-foot"><span>SHOWING 12 OF 92</span><span>← →</span></div>
+        <div class="d-foot"><span>Showing 12 of 92</span><span>← →</span></div>
       </div>
     </div>
   </div>
@@ -285,15 +286,15 @@
 <!-- annotations -->
 <div class="delta" style="left:1500px; top:420px;">
   <div class="rule"></div>
-  <div class="tag"><b>TITLEBAR</b> · NAME + COUNT</div>
+  <div class="tag"><b>Titlebar</b> · Name + count</div>
   One strip names the surface and carries the count:
-  <b>CITATIONS · 92</b>. No second header below it — the drawer
+  <b>Citations · 92</b>. No second header below it — the drawer
   never says its own name twice.
 </div>
 
 <div class="delta" style="left:1500px; top:560px;">
   <div class="rule"></div>
-  <div class="tag"><b>TOOLBAR</b> · ONE SLIM ROW</div>
+  <div class="tag"><b>Toolbar</b> · One slim row</div>
   Search stretches; <b>↑ .bib / .ris</b> and <b>+ add</b> sit flush right.
   The search underline appears only on focus, so at rest the row reads
   as a single quiet line. Never wraps at the drawer's minimum width.
@@ -301,15 +302,15 @@
 
 <div class="delta" style="left:1500px; top:730px;">
   <div class="rule"></div>
-  <div class="tag"><b>THE LIST</b> · EVERYTHING ELSE</div>
+  <div class="tag"><b>The list</b> · Everything else</div>
   Columns then entries — authors italic serif, titles roman,
-  years mono, right-aligned. Unknown fields render dim,
+  years right-aligned. Unknown fields render dim,
   never invented. The footer keeps the running count.
 </div>
 
 <!-- ═══════ DETAIL · the two strips, measured ═══════════════════ -->
 <div class="frame" style="left:80px; top:1260px; width:560px; height:155px; flex-direction:column;">
-  <div class="frame-label">DETAIL · <b>The chrome</b> — everything above the list, measured</div>
+  <div class="frame-label">Detail · <b>The chrome</b> — everything above the list, measured</div>
 
   <div class="d-titlebar">
     <div class="d-title">Citations <span>· 92</span></div>
@@ -330,9 +331,9 @@
   </div>
 </div>
 
-<div class="measure" style="left:660px; top:1278px;"><span class="tick"></span>TITLEBAR · 40PX · NAME + COUNT + ⤢ ×</div>
-<div class="measure" style="left:660px; top:1318px;"><span class="tick"></span>TOOLBAR · 36PX · SEARCH + ↑ .BIB/.RIS + ADD</div>
-<div class="measure" style="left:660px; top:1352px;"><span class="tick"></span>COLUMNS · 30PX · THEN THE LIST</div>
+<div class="measure" style="left:660px; top:1278px;"><span class="tick"></span>Titlebar · 40px · Name + count + ⤢ ×</div>
+<div class="measure" style="left:660px; top:1318px;"><span class="tick"></span>Toolbar · 36px · Search + ↑ .bib/.ris + add</div>
+<div class="measure" style="left:660px; top:1352px;"><span class="tick"></span>Columns · 30px · Then the list</div>
 
 <!-- ON A PHONE -->
 <section style="position:absolute; left:80px; top:1520px; width:1750px; padding-bottom:80px;">
@@ -365,12 +366,12 @@
     font:400 15px/1.4 'Geist',system-ui,sans-serif;letter-spacing:0;display:flex;flex-direction:column}
   .wp button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;text-align:left;cursor:pointer;letter-spacing:0}
   .wp h3,.wp h4,.wp p{margin:0;letter-spacing:0} .wp svg{display:block;flex:none}
-  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:600;font-size:15px;line-height:1.2}
+  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:500;font-size:15px;line-height:1.2}
   .wp-st i{display:flex;gap:5px;align-items:center}
   .wp-top{height:52px;flex:none;display:flex;align-items:center;padding:0 4px;border-bottom:1px solid var(--rule)}
   .wp .wp-ib{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink)}
   .wp .wp-ib.on{background:var(--ink);color:#fff}
-  .wp-tt{flex:1;min-width:0;font:500 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  .wp-tt{flex:1;min-width:0;font:400 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
   .wp-tt small{font:400 12px/1 'Geist',system-ui,sans-serif;color:var(--ink3);margin-left:8px}
   .wp-body{flex:1;min-height:0;overflow:hidden;position:relative}
   .wp-tabs{flex:none;display:flex;height:90px;padding-bottom:34px;border-top:1px solid var(--rule);background:#fff}
@@ -398,7 +399,7 @@
   .wp-sheet.k{padding-bottom:0}
   .wp-grab{width:36px;height:4px;border-radius:2px;background:#d4d4d4;margin:8px auto 0;flex:none}
   .wp-sh{display:flex;align-items:center;min-height:52px;padding:0 4px 0 20px;flex:none}
-  .wp-sh h4{flex:1;font:500 17px/1.2 'Source Serif 4',Georgia,serif}
+  .wp-sh h4{flex:1;font:400 17px/1.2 'Source Serif 4',Georgia,serif}
   .wp-row{display:flex;align-items:center;gap:14px;min-height:52px;width:100%;padding:0 20px;border-bottom:1px solid var(--ruleS);font-size:16px}
   .wp .wp-row{padding:0 20px} .wp .wp-row.last{border-bottom:0}
   .wp-row>span:not(.wp-tg){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wp-row>em{font:400 14px/1.3 'Geist',system-ui,sans-serif;color:var(--ink3);flex:none}
@@ -416,7 +417,7 @@
   .wp-tg.on{background:var(--ink);border-color:var(--ink)} .wp-tg.on::after{left:22px;background:#fff}
   .wp-nav{position:absolute;z-index:3;top:0;bottom:0;left:0;width:326px;background:var(--off);display:flex;flex-direction:column}
   .wp-two{padding:14px 20px;border-bottom:1px solid var(--ruleS);display:block;width:100%}
-  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:500 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
+  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:400 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
   .wp-card{position:absolute;background:#fff;border:1px solid var(--rule);padding:12px 14px} .wp-card p{font:400 16px/1.4 'Source Serif 4',Georgia,serif;margin-top:4px}
   .wp-dlg{position:absolute;z-index:3;left:24px;right:24px;background:#fff;border:1px solid var(--rule);padding:24px}
   .wp-dlg h4{font:400 24px/1.2 'Source Serif 4',Georgia,serif} .wp-dlg p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink2)} .wp-act{display:flex;gap:10px;margin-top:24px}
@@ -478,7 +479,7 @@
       ${grp('Your spaces', 'padding:20px 24px 6px')}<div style="padding:0 4px">${row('Hollowmere', { v: '12 documents', e: 'chevron-right' })}${row('Thesis research', { v: '31 documents', e: 'chevron-right' })}${row('Journal', { v: '94 documents', e: 'chevron-right' })}${row('New space', { i: 'plus', last: 1 })}</div>`) + `<div style="flex:none;display:flex;justify-content:space-between;padding:0 24px 40px">${lk('Settings')}${lk('Sync a device')}${lk('Help')}</div>`],
     write: ['Writing, at rest', 'Text starts at 18 px. Every button is at least 44 px.', () => under() + tabs('Write')],
     typing: ['Writing, keyboard open', 'The tabs step aside and a format bar takes their place. Today a phone has no formatting buttons at all.', () => st() + top(bell) + body(`<div class="wp-doc" style="margin-top:-52px">${P(b1)}${P(b2)}${P('Mira walked the long way around the square. She did not look at the tower<span class="wp-caret"></span>')}</div>`) + fmt() + kb()],
-    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:500 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
+    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:400 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
       ${[['Manuscript', [['The bell-keeper', 1], ['Chapter 2, Tollhouse'], ['Untitled, Tuesday']]], ['World', [['Characters'], ['Places'], ['Lore and rules']]]].map(([g, r]) => `<div style="display:flex;align-items:flex-end;padding-right:4px"><div class="wp-grp" style="flex:1;padding-bottom:12px">${g}</div>${ib('plus', 'Add to ' + g)}</div>${r.map(([n, on]) => `<div style="display:flex;align-items:center;padding-right:4px;${on ? 'background:#fff;box-shadow:inset 2px 0 0 #111' : ''}"><button style="flex:1;height:48px;padding:0 20px;font-size:16px;${on ? 'font-weight:500' : 'color:var(--ink2)'}">${n}</button>${ib('ellipsis-vertical', n + ' menu').replace('var(--ink)', 'inherit')}</div>`).join('')}`).join('')}</div>
       <div style="border-top:1px solid var(--rule);padding-bottom:34px">${row('Library', { i: 'library', v: '18' })}${row('Notebooks', { i: 'notebook-pen', v: '3' })}${row('Home', { i: 'house', last: 1 })}</div></div>`],
     more: ['More', 'Space and app settings only. Anything about the open document sits under its own menu.', () => under() + tabs('More') + sheet(0, sh('More') + grp('Hollowmere', 'padding:4px 20px 6px') + row('Space settings', { i: 'settings' }) + row('Backups', { i: 'history' }) + grp('LIpsum Writer') + row('Settings', { i: 'sliders-horizontal' }) + row('Sync a device', { i: 'smartphone' }) + row('Help', { i: 'circle-help' }) + row('What\u2019s new', { i: 'info', last: 1 }))],

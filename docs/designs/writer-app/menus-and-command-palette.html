@@ -13,6 +13,7 @@
   * { box-sizing: border-box; }
   ::selection { background: #111; color: #fff; }
   button { font-family: inherit; }
+  strong, b { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -42,12 +43,12 @@
     font:400 15px/1.4 'Geist',system-ui,sans-serif;letter-spacing:0;display:flex;flex-direction:column}
   .wp button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;text-align:left;cursor:pointer;letter-spacing:0}
   .wp h3,.wp h4,.wp p{margin:0;letter-spacing:0} .wp svg{display:block;flex:none}
-  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:600;font-size:15px;line-height:1.2}
+  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:500;font-size:15px;line-height:1.2}
   .wp-st i{display:flex;gap:5px;align-items:center}
   .wp-top{height:52px;flex:none;display:flex;align-items:center;padding:0 4px;border-bottom:1px solid var(--rule)}
   .wp .wp-ib{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink)}
   .wp .wp-ib.on{background:var(--ink);color:#fff}
-  .wp-tt{flex:1;min-width:0;font:500 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  .wp-tt{flex:1;min-width:0;font:400 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
   .wp-tt small{font:400 12px/1 'Geist',system-ui,sans-serif;color:var(--ink3);margin-left:8px}
   .wp-body{flex:1;min-height:0;overflow:hidden;position:relative}
   .wp-tabs{flex:none;display:flex;height:90px;padding-bottom:34px;border-top:1px solid var(--rule);background:#fff}
@@ -75,7 +76,7 @@
   .wp-sheet.k{padding-bottom:0}
   .wp-grab{width:36px;height:4px;border-radius:2px;background:#d4d4d4;margin:8px auto 0;flex:none}
   .wp-sh{display:flex;align-items:center;min-height:52px;padding:0 4px 0 20px;flex:none}
-  .wp-sh h4{flex:1;font:500 17px/1.2 'Source Serif 4',Georgia,serif}
+  .wp-sh h4{flex:1;font:400 17px/1.2 'Source Serif 4',Georgia,serif}
   .wp-row{display:flex;align-items:center;gap:14px;min-height:52px;width:100%;padding:0 20px;border-bottom:1px solid var(--ruleS);font-size:16px}
   .wp .wp-row{padding:0 20px} .wp .wp-row.last{border-bottom:0}
   .wp-row>span:not(.wp-tg){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wp-row>em{font:400 14px/1.3 'Geist',system-ui,sans-serif;color:var(--ink3);flex:none}
@@ -93,7 +94,7 @@
   .wp-tg.on{background:var(--ink);border-color:var(--ink)} .wp-tg.on::after{left:22px;background:#fff}
   .wp-nav{position:absolute;z-index:3;top:0;bottom:0;left:0;width:326px;background:var(--off);display:flex;flex-direction:column}
   .wp-two{padding:14px 20px;border-bottom:1px solid var(--ruleS);display:block;width:100%}
-  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:500 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
+  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:400 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
   .wp-card{position:absolute;background:#fff;border:1px solid var(--rule);padding:12px 14px} .wp-card p{font:400 16px/1.4 'Source Serif 4',Georgia,serif;margin-top:4px}
   .wp-dlg{position:absolute;z-index:3;left:24px;right:24px;background:#fff;border:1px solid var(--rule);padding:24px}
   .wp-dlg h4{font:400 24px/1.2 'Source Serif 4',Georgia,serif} .wp-dlg p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink2)} .wp-act{display:flex;gap:10px;margin-top:24px}
@@ -155,7 +156,7 @@
       ${grp('Your spaces', 'padding:20px 24px 6px')}<div style="padding:0 4px">${row('Hollowmere', { v: '12 documents', e: 'chevron-right' })}${row('Thesis research', { v: '31 documents', e: 'chevron-right' })}${row('Journal', { v: '94 documents', e: 'chevron-right' })}${row('New space', { i: 'plus', last: 1 })}</div>`) + `<div style="flex:none;display:flex;justify-content:space-between;padding:0 24px 40px">${lk('Settings')}${lk('Sync a device')}${lk('Help')}</div>`],
     write: ['Writing, at rest', 'Text starts at 18 px. Every button is at least 44 px.', () => under() + tabs('Write')],
     typing: ['Writing, keyboard open', 'The tabs step aside and a format bar takes their place. Today a phone has no formatting buttons at all.', () => st() + top(bell) + body(`<div class="wp-doc" style="margin-top:-52px">${P(b1)}${P(b2)}${P('Mira walked the long way around the square. She did not look at the tower<span class="wp-caret"></span>')}</div>`) + fmt() + kb()],
-    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:500 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
+    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:400 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
       ${[['Manuscript', [['The bell-keeper', 1], ['Chapter 2, Tollhouse'], ['Untitled, Tuesday']]], ['World', [['Characters'], ['Places'], ['Lore and rules']]]].map(([g, r]) => `<div style="display:flex;align-items:flex-end;padding-right:4px"><div class="wp-grp" style="flex:1;padding-bottom:12px">${g}</div>${ib('plus', 'Add to ' + g)}</div>${r.map(([n, on]) => `<div style="display:flex;align-items:center;padding-right:4px;${on ? 'background:#fff;box-shadow:inset 2px 0 0 #111' : ''}"><button style="flex:1;height:48px;padding:0 20px;font-size:16px;${on ? 'font-weight:500' : 'color:var(--ink2)'}">${n}</button>${ib('ellipsis-vertical', n + ' menu').replace('var(--ink)', 'inherit')}</div>`).join('')}`).join('')}</div>
       <div style="border-top:1px solid var(--rule);padding-bottom:34px">${row('Library', { i: 'library', v: '18' })}${row('Notebooks', { i: 'notebook-pen', v: '3' })}${row('Home', { i: 'house', last: 1 })}</div></div>`],
     more: ['More', 'Space and app settings only. Anything about the open document sits under its own menu.', () => under() + tabs('More') + sheet(0, sh('More') + grp('Hollowmere', 'padding:4px 20px 6px') + row('Space settings', { i: 'settings' }) + row('Backups', { i: 'history' }) + grp('LIpsum Writer') + row('Settings', { i: 'sliders-horizontal' }) + row('Sync a device', { i: 'smartphone' }) + row('Help', { i: 'circle-help' }) + row('What\u2019s new', { i: 'info', last: 1 }))],
@@ -522,6 +523,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <script>
 "use strict";
 
+/* design-canvas.jsx */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
@@ -543,8 +545,6 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* design-canvas.jsx */
-
 // DesignCanvas.jsx — Figma-ish design canvas wrapper
 // Warm gray grid bg + Sections + Artboards + PostIt notes.
 // Artboards are reorderable (grip-drag), deletable, labels/titles are
@@ -2258,6 +2258,7 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* tweaks-panel.jsx */
 function _toArray(r) { return _arrayWithHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableRest(); }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
@@ -2272,8 +2273,6 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* tweaks-panel.jsx */
-
 // tweaks-panel.jsx
 // Reusable Tweaks shell + form-control helpers.
 //
@@ -2927,6 +2926,7 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* lotem-bw-v2.jsx */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
@@ -2937,7 +2937,6 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* lotem-bw-v2.jsx */
 // Lotem · B&W. Rams-influenced. No color, no ornament, hairline rules only.
 
 var BW = {
@@ -3005,10 +3004,10 @@ function Win(_ref) {
     style: {
       flex: 1,
       textAlign: 'center',
-      fontFamily: MONO,
-      fontSize: 11,
-      color: BW.ink4,
-      letterSpacing: 0.4
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
   }, title), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3075,17 +3074,17 @@ function WorldRail(_ref2) {
       style: {
         width: 36,
         height: 36,
-        borderRadius: 6,
+        borderRadius: 0,
         background: isActive ? BW.ink : 'transparent',
         border: "1px solid ".concat(isActive ? BW.ink : BW.rule),
         color: isActive ? BW.white : BW.ink2,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         fontWeight: 500,
-        letterSpacing: 0.4,
+        letterSpacing: 0,
         position: 'relative'
       }
     }, w.tag, w.shared && /*#__PURE__*/React.createElement("div", {
@@ -3095,7 +3094,7 @@ function WorldRail(_ref2) {
         right: 2,
         width: 4,
         height: 4,
-        borderRadius: 4,
+        borderRadius: 0,
         background: isActive ? BW.white : BW.ink
       }
     }));
@@ -3107,7 +3106,7 @@ function WorldRail(_ref2) {
     style: {
       width: 36,
       height: 36,
-      borderRadius: 6,
+      borderRadius: 0,
       border: "1px dashed ".concat(BW.rule),
       color: BW.ink4,
       display: 'flex',
@@ -3319,19 +3318,19 @@ function Sidebar(_ref3) {
     style: {
       fontFamily: SERIF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.2
     }
   }, worldName), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       marginTop: 4
     }
-  }, shared ? 'SHARED · 3 WRITERS' : 'PRIVATE · LOCAL')), /*#__PURE__*/React.createElement("div", {
+  }, shared ? 'Shared · 3 writers' : 'Private · Local')), /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1,
       overflow: 'auto',
@@ -3346,11 +3345,11 @@ function Sidebar(_ref3) {
     }, /*#__PURE__*/React.createElement("div", {
       style: {
         padding: '8px 20px 4px',
-        fontFamily: MONO,
-        fontSize: 9,
-        color: BW.ink4,
-        letterSpacing: 0.8,
-        textTransform: 'uppercase'
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3,
+        letterSpacing: 0,
+        textTransform: 'none'
       }
     }, sec.label), sec.items.map(function (it, j) {
       var isActive = activeOverride ? activeOverride === "".concat(i, ".").concat(j) : it.active;
@@ -3362,7 +3361,7 @@ function Sidebar(_ref3) {
           padding: '6px 20px',
           gap: 8,
           background: isActive ? BW.white : 'transparent',
-          borderLeft: "2px solid ".concat(isActive ? BW.ink : 'transparent'),
+          borderLeft: "1px solid ".concat(isActive ? BW.ink : 'transparent'),
           marginLeft: -1
         }
       }, /*#__PURE__*/React.createElement("span", {
@@ -3375,9 +3374,9 @@ function Sidebar(_ref3) {
         }
       }, it.name), /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: MONO,
-          fontSize: 10,
-          color: BW.ink4
+          fontFamily: SANS,
+          fontSize: 12,
+          color: BW.ink3
         }
       }, it.meta));
     }));
@@ -3391,10 +3390,10 @@ function Sidebar(_ref3) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "22:14"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -3404,10 +3403,10 @@ function Sidebar(_ref3) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "14d"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -3415,10 +3414,10 @@ function Sidebar(_ref3) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "\u2318K")));
 }
@@ -3456,7 +3455,7 @@ function FocusRail(_ref4) {
       style: {
         width: 4,
         height: 4,
-        borderRadius: 4,
+        borderRadius: 0,
         background: w.id === active ? BW.ink : BW.rule
       }
     });
@@ -3473,12 +3472,12 @@ function ModeToggle(_ref5) {
   if (focus) {
     return /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
-    }, "\u2922 FOCUS");
+    }, "\u2922 Focus");
   }
   return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3493,8 +3492,8 @@ function ModeToggle(_ref5) {
       style: {
         fontFamily: SANS,
         fontSize: 12,
-        fontWeight: 500,
-        color: active ? BW.ink : BW.ink4,
+        fontWeight: active ? 500 : 400,
+        color: active ? BW.ink : BW.ink3,
         borderBottom: "1px solid ".concat(active ? BW.ink : 'transparent'),
         paddingBottom: 2,
         letterSpacing: 0.2
@@ -3522,7 +3521,7 @@ function Avatar(_ref6) {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      fontFamily: MONO,
+      fontFamily: SANS,
       fontSize: size * 0.4,
       fontWeight: 500
     }
@@ -3561,10 +3560,10 @@ function WriteSurface(_ref7) {
     }
   }, !focus && breadcrumb && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginBottom: 20
     }
   }, breadcrumb), /*#__PURE__*/React.createElement("h1", {
@@ -3613,10 +3612,10 @@ function WriteSurface(_ref7) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "1,204 / 1,500"), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3632,10 +3631,10 @@ function WriteSurface(_ref7) {
     }
   })), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "22:14"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -3643,10 +3642,10 @@ function WriteSurface(_ref7) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
   }, "\u2318K"), /*#__PURE__*/React.createElement("button", {
     style: {
@@ -3658,7 +3657,7 @@ function WriteSurface(_ref7) {
       fontSize: 12,
       fontWeight: 500,
       cursor: 'pointer',
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "publish \u2192")));
 }
@@ -3690,7 +3689,7 @@ var DUMP_NODES = [{
   body: 'priest\'s coat smells of pepper. why? keep, even if unused.'
 }, {
   l: 236,
-  t: 130,
+  t: 146,
   w: 180,
   h: 82,
   kind: 'place',
@@ -3706,15 +3705,15 @@ var DUMP_NODES = [{
   body: '"she was already late" — opener?'
 }, {
   l: 32,
-  t: 200,
-  w: 260,
+  t: 212,
+  w: 190,
   h: 60,
   kind: 'lore',
   title: 'The Long Quiet',
   body: 'year 0 of the calendar. nobody remembers it. that\'s the rule.'
 }, {
   l: 312,
-  t: 226,
+  t: 268,
   w: 152,
   h: 64,
   kind: 'char',
@@ -3766,8 +3765,6 @@ function DumpCanvas(_ref8) {
         minHeight: n.h,
         background: BW.white,
         border: "1px solid ".concat(selected ? BW.ink : BW.rule),
-        outline: selected ? "2px solid ".concat(BW.ink) : 'none',
-        outlineOffset: 2,
         padding: '8px 10px'
       }
     }, /*#__PURE__*/React.createElement("div", {
@@ -3779,11 +3776,11 @@ function DumpCanvas(_ref8) {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 8,
-        color: BW.ink4,
-        letterSpacing: 1,
-        textTransform: 'uppercase'
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3,
+        letterSpacing: 0,
+        textTransform: 'none'
       }
     }, n.kind), /*#__PURE__*/React.createElement("span", {
       style: {
@@ -3791,15 +3788,15 @@ function DumpCanvas(_ref8) {
       }
     }), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 8,
-        color: BW.ink4
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3
       }
     }, ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][i] || 'now')), n.title && /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: SERIF,
         fontSize: 13,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         marginBottom: 2
       }
@@ -3822,7 +3819,8 @@ function DumpCanvas(_ref8) {
       border: "1px solid ".concat(BW.rule),
       padding: '6px 4px',
       display: 'flex',
-      gap: 0
+      gap: 0,
+      whiteSpace: 'nowrap'
     }
   }, ['thought', 'person', 'place', 'lore'].map(function (l, i) {
     return /*#__PURE__*/React.createElement("span", {
@@ -3830,7 +3828,7 @@ function DumpCanvas(_ref8) {
       style: {
         padding: '4px 12px',
         fontFamily: SANS,
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: i === 0 ? 500 : 400,
         color: i === 0 ? BW.ink : BW.ink3,
         borderRight: i < 3 ? "1px solid ".concat(BW.ruleS) : 'none'
@@ -3860,13 +3858,13 @@ function S_Templates() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       marginBottom: 12
     }
-  }, "01 \u2014 A KIND OF ROOM"), /*#__PURE__*/React.createElement("h1", {
+  }, "01 \u2014 A kind of room"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 44,
@@ -3904,25 +3902,25 @@ function S_Templates() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
-        color: BW.ink4,
-        letterSpacing: 0.4
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3,
+        letterSpacing: 0
       }
     }, "0", i + 1), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: SERIF,
         fontSize: 22,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         letterSpacing: -0.2
       }
     }, name), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.4,
+        letterSpacing: 0,
         marginTop: 4
       }
     }, sub)), /*#__PURE__*/React.createElement("div", {
@@ -3967,12 +3965,12 @@ function S_Templates() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1.2
+      letterSpacing: 0
     }
-  }, "02 \u2014 NAME IT"), /*#__PURE__*/React.createElement("input", {
+  }, "02 \u2014 Name it"), /*#__PURE__*/React.createElement("input", {
     defaultValue: "Hollowmere",
     style: {
       border: 'none',
@@ -3980,7 +3978,7 @@ function S_Templates() {
       outline: 'none',
       fontFamily: SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       borderBottom: "1px solid ".concat(BW.ink),
       padding: '4px 2px',
@@ -4033,7 +4031,7 @@ function S_Templates() {
       fontSize: 12,
       fontWeight: 500,
       cursor: 'pointer',
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "enter Hollowmere \u2192"))));
 }
@@ -4093,7 +4091,7 @@ function S_Write(_ref1) {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "The bell-keeper"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -4110,13 +4108,13 @@ function S_Write(_ref1) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
-  }, "LOCAL")), /*#__PURE__*/React.createElement(WriteSurface, {
-    breadcrumb: "HOLLOWMERE / MANUSCRIPT / CH 1"
+  }, "Local")), /*#__PURE__*/React.createElement(WriteSurface, {
+    breadcrumb: "Hollowmere / manuscript / ch 1"
   })));
 }
 
@@ -4157,16 +4155,16 @@ function S_Dump() {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "Brain dump"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "23 UNSORTED"), /*#__PURE__*/React.createElement("span", {
+  }, "23 unsorted"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -4181,7 +4179,7 @@ function S_Dump() {
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink2,
       borderBottom: "1px solid ".concat(BW.ink),
       paddingBottom: 1
@@ -4227,7 +4225,7 @@ function S_Split() {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "The bell-keeper"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -4290,7 +4288,7 @@ function S_CoWriting() {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "My door \u2014 fifth"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -4313,13 +4311,13 @@ function S_CoWriting() {
     offset: true
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       marginLeft: 4
     }
-  }, "3 HERE")), /*#__PURE__*/React.createElement("span", {
+  }, "3 here")), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 1,
       height: 14,
@@ -4362,45 +4360,45 @@ function S_CoWriting() {
     }
   }, "\"I love the pepper detail. mind if I add a note to Lore?\""), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.4
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "KIT \xB7 2m"), /*#__PURE__*/React.createElement("span", {
+  }, "Kit \xB7 2m"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
-  }, "KIT EDITING LORE"))));
+  }, "Kit editing lore"))));
 }
 
 // ─── SCREEN: FEED ─────────────────────────────────────────────────────
 var FEED_POSTS = [{
-  world: 'THE LAMP INDEX',
+  world: 'The lamp index',
   writer: 'R. Maren',
   title: 'On the bell-keepers of Hollowmere',
   lede: 'A long one. Folk-horror set in a town that worships silence.',
-  time: '18 MIN',
+  time: '18 min',
   cont: '2 min in'
 }, {
-  world: 'SALTVANE',
+  world: 'Saltvane',
   writer: 'A. Field',
   title: 'Tide notes, third',
   lede: 'Brackish at the second sluice. A heron that wasn\'t there yesterday.',
-  time: '2 HRS'
+  time: '2 hrs'
 }, {
-  world: 'SIX DOORS',
+  world: 'Six doors',
   writer: 'a shared world',
   title: 'Why I keep two notebooks',
   lede: 'One for what happens, one for what I wish would.',
-  time: 'YESTERDAY'
+  time: 'Yesterday'
 }];
 function S_Feed() {
   return /*#__PURE__*/React.createElement(Win, {
@@ -4417,12 +4415,12 @@ function S_Feed() {
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '8px 20px',
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "FOLLOWING"), [['The Lamp Index', 2, true], ['Saltvane', 1, false], ['Six Doors', 0, false], ['Cinder & Marrow', 0, false], ['a salt letter', 1, false]].map(function (_ref10, i) {
+  }, "Following"), [['The Lamp Index', 2, true], ['Saltvane', 1, false], ['Six Doors', 0, false], ['Cinder & Marrow', 0, false], ['a salt letter', 1, false]].map(function (_ref10, i) {
     var _ref11 = _slicedToArray(_ref10, 3),
       n = _ref11[0],
       c = _ref11[1],
@@ -4434,7 +4432,7 @@ function S_Feed() {
         alignItems: 'center',
         padding: '8px 20px',
         gap: 8,
-        borderLeft: "2px solid ".concat(a ? BW.ink : 'transparent'),
+        borderLeft: "1px solid ".concat(a ? BW.ink : 'transparent'),
         marginLeft: -1,
         background: a ? BW.white : 'transparent'
       }
@@ -4448,8 +4446,8 @@ function S_Feed() {
       }
     }, n), c > 0 && /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink
       }
     }, c));
@@ -4467,13 +4465,13 @@ function S_Feed() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       marginBottom: 8
     }
-  }, "TUESDAY \xB7 MAY 12"), /*#__PURE__*/React.createElement("h1", {
+  }, "Tuesday \xB7 May 12"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 36,
@@ -4505,10 +4503,10 @@ function S_Feed() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink,
-        letterSpacing: 1
+        letterSpacing: 0
       }
     }, p.world), /*#__PURE__*/React.createElement("span", {
       style: {
@@ -4523,16 +4521,16 @@ function S_Feed() {
       }
     }), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
-        color: BW.ink4,
-        letterSpacing: 0.6
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3,
+        letterSpacing: 0
       }
     }, p.time)), /*#__PURE__*/React.createElement("h2", {
       style: {
         fontFamily: SERIF,
         fontSize: 26,
-        fontWeight: 500,
+        fontWeight: 400,
         margin: '0 0 10px',
         letterSpacing: -0.4,
         lineHeight: 1.15,
@@ -4550,12 +4548,12 @@ function S_Feed() {
     }, p.lede), p.cont && /*#__PURE__*/React.createElement("div", {
       style: {
         marginTop: 14,
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink,
-        letterSpacing: 0.6
+        letterSpacing: 0
       }
-    }, "\u21BA CONTINUE \u2014 ", p.cont));
+    }, "\u21BA Continue \u2014 ", p.cont));
   }))));
 }
 
@@ -4637,13 +4635,13 @@ function S_Discover() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 12
     }
-  }, "A WRITER TO KNOW"), /*#__PURE__*/React.createElement("div", {
+  }, "A writer to know"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 16
@@ -4660,7 +4658,7 @@ function S_Discover() {
     style: {
       fontFamily: SERIF,
       fontSize: 24,
-      fontWeight: 500,
+      fontWeight: 400,
       marginBottom: 6,
       letterSpacing: -0.4,
       color: BW.ink
@@ -4706,21 +4704,21 @@ function S_Discover() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "A WORLD TO ENTER"), /*#__PURE__*/React.createElement("span", {
+  }, "A world to enter"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       border: "1px solid ".concat(BW.ink),
       padding: '1px 6px'
     }
-  }, "CO-WRITING OPEN")), /*#__PURE__*/React.createElement("div", {
+  }, "Co-writing open")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 16
@@ -4745,7 +4743,7 @@ function S_Discover() {
     style: {
       fontFamily: SERIF,
       fontSize: 24,
-      fontWeight: 500,
+      fontWeight: 400,
       marginBottom: 6,
       letterSpacing: -0.4,
       color: BW.ink
@@ -4780,13 +4778,13 @@ function S_Discover() {
     }
   }, "follow as reader \u2192")))))), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "BROWSE BY SHAPE"), /*#__PURE__*/React.createElement("div", {
+  }, "Browse by shape"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(4, 1fr)',
@@ -4808,16 +4806,16 @@ function S_Discover() {
       style: {
         fontFamily: SERIF,
         fontSize: 17,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         letterSpacing: -0.2
       }
     }, s), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
-        color: BW.ink4,
-        letterSpacing: 0.4,
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3,
+        letterSpacing: 0,
         marginTop: 4
       }
     }, n, " worlds"));
@@ -4849,15 +4847,15 @@ function CmtMark(_ref15) {
   if (!show) return null;
   return /*#__PURE__*/React.createElement("sup", {
     style: {
-      fontFamily: MONO,
-      fontSize: 8,
+      fontFamily: SANS,
+      fontSize: 12,
       fontWeight: 500,
       background: BW.ink,
       color: BW.white,
       padding: '1px 4px',
       margin: '0 2px',
       verticalAlign: '0.4em',
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, n);
 }
@@ -4885,27 +4883,27 @@ function SideCmt(_ref16) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 8,
+      fontFamily: SANS,
+      fontSize: 12,
       fontWeight: 500,
       color: BW.white,
       background: BW.ink,
       padding: '1px 5px',
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, n), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink,
       fontWeight: 500
     }
   }, author), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.4,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginLeft: 'auto'
     }
   }, time)), /*#__PURE__*/React.createElement("div", {
@@ -4948,12 +4946,12 @@ function AnnoPanel(_ref17) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      letterSpacing: 0,
       color: BW.ink
     }
-  }, "ANNOTATIONS"), /*#__PURE__*/React.createElement("span", {
+  }, "Annotations"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -5004,13 +5002,13 @@ function AnnoPanel(_ref17) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      letterSpacing: 0,
       color: BW.ink3,
       marginBottom: 8
     }
-  }, "FILTER"), [['me', 3, true], ['supervisor', 7, true], ['peer review', 12, false]].map(function (_ref20) {
+  }, "Filter"), [['me', 3, true], ['supervisor', 7, true], ['peer review', 12, false]].map(function (_ref20) {
     var _ref21 = _slicedToArray(_ref20, 3),
       n = _ref21[0],
       c = _ref21[1],
@@ -5030,8 +5028,8 @@ function AnnoPanel(_ref17) {
         border: "1px solid ".concat(BW.ink),
         background: on ? BW.ink : 'transparent',
         color: BW.white,
-        fontSize: 9,
-        fontWeight: 600,
+        fontSize: 12,
+        fontWeight: 500,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center'
@@ -5044,9 +5042,9 @@ function AnnoPanel(_ref17) {
       }
     }, n), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
-        color: BW.ink4
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3
       }
     }, c));
   })));
@@ -5080,13 +5078,13 @@ function HumanitiesSurface(_ref22) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginBottom: 18
     }
-  }, "THESIS / MANUSCRIPT / CH 2"), /*#__PURE__*/React.createElement("h1", {
+  }, "Thesis / manuscript / ch 2"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 34,
@@ -5120,8 +5118,8 @@ function HumanitiesSurface(_ref22) {
     anno: anno
   }), " \u2014 the office, organized around the production of copies, cannot metabolize a worker who copies nothing, asks for nothing, complains of nothing.", /*#__PURE__*/React.createElement("sup", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "1")), /*#__PURE__*/React.createElement("blockquote", {
@@ -5131,20 +5129,20 @@ function HumanitiesSurface(_ref22) {
       color: BW.ink,
       fontStyle: 'italic',
       lineHeight: 1.5,
-      borderLeft: "2px solid ".concat(BW.ink),
+      borderLeft: "1px solid ".concat(BW.ink),
       padding: '4px 20px',
       margin: '24px 0'
     }
   }, "The clerk's refusal \u2014 neither yes nor no \u2014 is the purest form of authority delegated to silence. We hear ourselves repeating it.", /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.4,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginTop: 10,
       fontStyle: 'normal'
     }
-  }, "\u2014 ANON., A PAMPHLET ON THE OFFICE \xB7 1854")), /*#__PURE__*/React.createElement("p", {
+  }, "\u2014 Anon., A pamphlet on the office \xB7 1854")), /*#__PURE__*/React.createElement("p", {
     style: {
       fontFamily: SERIF,
       fontSize: 17,
@@ -5155,8 +5153,8 @@ function HumanitiesSurface(_ref22) {
     }
   }, "What this scene names, well before Foucault", /*#__PURE__*/React.createElement("sup", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "2"), ", is the ", /*#__PURE__*/React.createElement(HL, {
@@ -5172,13 +5170,13 @@ function HumanitiesSurface(_ref22) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 10
     }
-  }, "NOTES"), /*#__PURE__*/React.createElement("ol", {
+  }, "Notes"), /*#__PURE__*/React.createElement("ol", {
     style: {
       fontFamily: SERIF,
       fontSize: 13,
@@ -5209,10 +5207,10 @@ function HumanitiesSurface(_ref22) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "8,402 / 10,000"), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -5228,10 +5226,10 @@ function HumanitiesSurface(_ref22) {
     }
   })), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "21:08"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -5239,10 +5237,10 @@ function HumanitiesSurface(_ref22) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       borderBottom: "1px solid ".concat(BW.ink),
       paddingBottom: 1
     }
@@ -5287,17 +5285,17 @@ function TechnicalSurface(_ref24) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginBottom: 18
     }
-  }, "CS 562 / REPORT / \xA73 RESULTS"), /*#__PURE__*/React.createElement("h1", {
+  }, "CS 562 / report / \xA73 results"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 30,
-      fontWeight: 500,
+      fontWeight: 400,
       lineHeight: 1.15,
       margin: '0 0 6px',
       letterSpacing: -0.4,
@@ -5305,13 +5303,13 @@ function TechnicalSurface(_ref24) {
     }
   }, "Detecting cell-state transitions in single-cell RNA-seq data"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       marginBottom: 28
     }
-  }, "Y. KIM \xB7 BIOINFORMATICS 470 \xB7 4,218 WORDS \xB7 DRAFT 03"), /*#__PURE__*/React.createElement("p", {
+  }, "Y. Kim \xB7 Bioinformatics 470 \xB7 4,218 words \xB7 Draft 03"), /*#__PURE__*/React.createElement("p", {
     style: {
       fontFamily: SERIF,
       fontSize: 16,
@@ -5321,14 +5319,14 @@ function TechnicalSurface(_ref24) {
     }
   }, "We applied ", /*#__PURE__*/React.createElement("code", {
     style: {
-      fontFamily: MONO,
-      fontSize: 13,
+      fontFamily: SANS,
+      fontSize: 12,
       background: BW.off,
       padding: '1px 4px'
     }
   }, "scVelo"), "'s dynamical model ", /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
+      fontFamily: SANS,
       fontSize: 12,
       color: BW.ink
     }
@@ -5377,10 +5375,10 @@ function TechnicalSurface(_ref24) {
     style: {
       padding: '8px 12px',
       borderTop: "1px solid ".concat(BW.rule),
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       display: 'flex',
       alignItems: 'baseline',
       gap: 10
@@ -5390,7 +5388,7 @@ function TechnicalSurface(_ref24) {
       color: BW.ink,
       fontWeight: 500
     }
-  }, "FIG. 3"), /*#__PURE__*/React.createElement("span", {
+  }, "Fig. 3"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SERIF,
       fontSize: 12,
@@ -5453,21 +5451,21 @@ function TechnicalSurface(_ref24) {
     }
   }, "j"))), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "(2)")), /*#__PURE__*/React.createElement("div", {
     style: {
       textAlign: 'center',
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       marginBottom: 24
     }
-  }, "EQ. 2 \u2014 RNA VELOCITY FOR GENE ", /*#__PURE__*/React.createElement("span", {
+  }, "Eq. 2 \u2014 RNA velocity for gene ", /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SERIF,
       fontStyle: 'italic'
@@ -5491,8 +5489,8 @@ function TechnicalSurface(_ref24) {
     anno: anno
   }), " and we filter at ", /*#__PURE__*/React.createElement("code", {
     style: {
-      fontFamily: MONO,
-      fontSize: 13,
+      fontFamily: SANS,
+      fontSize: 12,
       background: BW.off,
       padding: '1px 4px'
     }
@@ -5502,7 +5500,7 @@ function TechnicalSurface(_ref24) {
       border: "1px solid ".concat(BW.rule),
       padding: '14px 16px',
       margin: '14px 0 4px',
-      fontFamily: MONO,
+      fontFamily: SANS,
       fontSize: 12,
       color: BW.ink,
       lineHeight: 1.55,
@@ -5510,13 +5508,13 @@ function TechnicalSurface(_ref24) {
     }
   }, "import scvelo as scv\n\nadata = scv.datasets.dentategyrus()\nscv.pp.filter_and_normalize(adata, min_shared_counts=20)\nscv.tl.recover_dynamics(adata)\nscv.tl.velocity(adata, mode=\"dynamical\")\nscv.pl.velocity_embedding_stream(adata, basis=\"umap\")"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       marginBottom: 20
     }
-  }, "LISTING 1 \xB7 methods/velocity.py"), showSide && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(SideCmt, {
+  }, "Listing 1 \xB7 methods/velocity.py"), showSide && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(SideCmt, {
     n: "1",
     author: "supervisor",
     time: "1d",
@@ -5538,10 +5536,10 @@ function TechnicalSurface(_ref24) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "4,218 / 5,000"), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -5557,10 +5555,10 @@ function TechnicalSurface(_ref24) {
     }
   })), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "14:32"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -5568,10 +5566,10 @@ function TechnicalSurface(_ref24) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       borderBottom: "1px solid ".concat(BW.ink),
       paddingBottom: 1
     }
@@ -5623,7 +5621,7 @@ function S_HumanitiesRoom(_ref25) {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "Silence as governance"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -5632,7 +5630,7 @@ function S_HumanitiesRoom(_ref25) {
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink2,
       borderBottom: "1px solid ".concat(BW.ink),
       paddingBottom: 1
@@ -5692,23 +5690,23 @@ function S_TechnicalRoom(_ref26) {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "scRNA-seq report"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "\xA73 RESULTS"), /*#__PURE__*/React.createElement("span", {
+  }, "\xA73 results"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink2,
       borderBottom: "1px solid ".concat(BW.ink),
       paddingBottom: 1
@@ -5745,17 +5743,17 @@ function AnnoSample(_ref27) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "MODE \u2014 ", anno.toUpperCase()), /*#__PURE__*/React.createElement("h2", {
+  }, "Mode \u2014 ", anno.charAt(0).toUpperCase() + anno.slice(1)), /*#__PURE__*/React.createElement("h2", {
     style: {
       fontFamily: SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       margin: '0 0 18px',
       letterSpacing: -0.3,
       color: BW.ink,
@@ -5869,8 +5867,8 @@ function FormatPopover(_ref29) {
   }, "U"), /*#__PURE__*/React.createElement("span", {
     style: {
       padding: '8px 10px',
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2,
       borderRight: "1px solid ".concat(BW.ruleS),
       cursor: 'pointer'
@@ -5890,9 +5888,7 @@ function FormatPopover(_ref29) {
         width: 16,
         height: 16,
         background: HL_COLORS[n],
-        border: "1px solid ".concat(n === activeColor ? BW.ink : BW.rule),
-        outline: n === activeColor ? "1px solid ".concat(BW.ink) : 'none',
-        outlineOffset: 1
+        border: "1px solid ".concat(n === activeColor ? BW.ink : BW.rule)
       }
     });
   }), /*#__PURE__*/React.createElement("span", {
@@ -5910,7 +5906,7 @@ function FormatPopover(_ref29) {
     style: {
       padding: '8px 12px',
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: 500,
       color: BW.ink,
       cursor: 'pointer'
@@ -5945,12 +5941,12 @@ function S_Read() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
-  }, "READ"), /*#__PURE__*/React.createElement("span", {
+  }, "Read"), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 1,
       height: 12,
@@ -5958,17 +5954,17 @@ function S_Read() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, "Aa"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, "esc \u2922")), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -6015,10 +6011,10 @@ function S_Read() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, "\u2190 prev"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -6028,10 +6024,10 @@ function S_Read() {
     }
   }, "page 2 of 14"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, "next \u2192"))));
 }
@@ -6065,13 +6061,13 @@ function S_Review() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: _defineProperty(_defineProperty({
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       background: BW.ink
     }, "color", BW.white), "padding", '2px 8px')
-  }, "REVIEWING"), /*#__PURE__*/React.createElement("span", {
+  }, "Reviewing"), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 1,
       height: 14,
@@ -6080,7 +6076,7 @@ function S_Review() {
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink2
     }
   }, "highlight"), /*#__PURE__*/React.createElement("div", {
@@ -6097,8 +6093,6 @@ function S_Review() {
         height: 22,
         background: HL_COLORS[n],
         border: "1px solid ".concat(i === 1 ? BW.ink : BW.rule),
-        outline: i === 1 ? "1px solid ".concat(BW.ink) : 'none',
-        outlineOffset: 2,
         cursor: 'pointer'
       }
     });
@@ -6112,7 +6106,7 @@ function S_Review() {
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink2,
       borderBottom: "1px solid ".concat(BW.ink),
       paddingBottom: 1
@@ -6120,13 +6114,13 @@ function S_Review() {
   }, "+ comment"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "strike"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "suggest"), /*#__PURE__*/React.createElement("span", {
@@ -6135,10 +6129,10 @@ function S_Review() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, "4 \u270E \xB7 7 \u2605"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -6149,7 +6143,7 @@ function S_Review() {
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink,
       fontWeight: 500,
       borderBottom: "1px solid ".concat(BW.ink),
@@ -6169,13 +6163,13 @@ function S_Review() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginBottom: 18
     }
-  }, "HOLLOWMERE / MANUSCRIPT / CH 1 \xB7 REVIEW"), /*#__PURE__*/React.createElement("h1", {
+  }, "Hollowmere / manuscript / ch 1 \xB7 Review"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 32,
@@ -6265,7 +6259,7 @@ function SettingsTabs(_ref31) {
         color: t === active ? BW.ink : BW.ink2,
         fontWeight: t === active ? 500 : 400,
         background: t === active ? BW.white : 'transparent',
-        borderLeft: "2px solid ".concat(t === active ? BW.ink : 'transparent'),
+        borderLeft: "1px solid ".concat(t === active ? BW.ink : 'transparent'),
         marginLeft: -1
       }
     }, t);
@@ -6336,13 +6330,13 @@ function S_GlobalSettings() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 4
     }
-  }, "SETTINGS"), /*#__PURE__*/React.createElement("h1", {
+  }, "Settings"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 32,
@@ -6436,8 +6430,8 @@ function S_GlobalSettings() {
     }
   }, "L"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
       marginLeft: 6
     }
@@ -6490,13 +6484,13 @@ function S_WorldSettings() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 4
     }
-  }, "HOLLOWMERE"), /*#__PURE__*/React.createElement("h1", {
+  }, "Hollowmere"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 32,
@@ -6536,9 +6530,9 @@ function S_WorldSettings() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
-        color: BW.ink4
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3
       }
     }, "0", i + 1), /*#__PURE__*/React.createElement("div", {
       style: {
@@ -6556,32 +6550,32 @@ function S_WorldSettings() {
         fontFamily: SERIF,
         fontSize: 17,
         color: BW.ink,
-        fontWeight: 500,
+        fontWeight: 400,
         letterSpacing: -0.2
       }
     }, name), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.4
+        letterSpacing: 0
       }
-    }, color.toUpperCase(), " \xB7 ", uses, " uses")), /*#__PURE__*/React.createElement("span", {
+    }, color.charAt(0).toUpperCase() + color.slice(1), " \xB7 ", uses, " uses")), /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: SANS,
-        fontSize: 11,
+        fontSize: 12,
         color: BW.ink3
       }
     }, "rename"), /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: SANS,
-        fontSize: 11,
+        fontSize: 12,
         color: BW.ink3
       }
     }, "tune"), /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: SANS,
-        fontSize: 11,
+        fontSize: 12,
         color: BW.ink3
       }
     }, "clear"));
@@ -6613,13 +6607,13 @@ function S_ExportDialog() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "HOLLOWMERE / MANUSCRIPT"), /*#__PURE__*/React.createElement("h1", {
+  }, "Hollowmere / manuscript"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 30,
@@ -6630,13 +6624,13 @@ function S_ExportDialog() {
     }
   }, "Export"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 8
     }
-  }, "FORMAT"), /*#__PURE__*/React.createElement("div", {
+  }, "Format"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(4, 1fr)',
@@ -6661,16 +6655,16 @@ function S_ExportDialog() {
       style: {
         fontFamily: SERIF,
         fontSize: 20,
-        fontWeight: 500,
+        fontWeight: 400,
         letterSpacing: -0.3
       }
     }, n), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         opacity: 0.7,
         marginTop: 4,
-        letterSpacing: 0.4
+        letterSpacing: 0
       }
     }, ext), active && /*#__PURE__*/React.createElement("span", {
       style: {
@@ -6682,13 +6676,13 @@ function S_ExportDialog() {
     }, "\u2713"));
   })), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 4
     }
-  }, "INCLUDE"), /*#__PURE__*/React.createElement("div", {
+  }, "Include"), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: "1px solid ".concat(BW.rule)
     }
@@ -6713,8 +6707,8 @@ function S_ExportDialog() {
         border: "1px solid ".concat(BW.ink),
         background: on ? BW.ink : 'transparent',
         color: BW.white,
-        fontSize: 9,
-        fontWeight: 600,
+        fontSize: 12,
+        fontWeight: 500,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center'
@@ -6728,9 +6722,9 @@ function S_ExportDialog() {
       }
     }, n), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
-        color: BW.ink4
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3
       }
     }, m));
   })), /*#__PURE__*/React.createElement("div", {
@@ -6746,7 +6740,7 @@ function S_ExportDialog() {
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: MONO,
-      fontSize: 10,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "\u2193 bell-keeper.md"), /*#__PURE__*/React.createElement("span", {
@@ -6775,7 +6769,7 @@ function S_ExportDialog() {
       fontSize: 12,
       fontWeight: 500,
       cursor: 'pointer',
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "export \u2192"))));
 }
@@ -6801,13 +6795,13 @@ function S_Backups() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 4
     }
-  }, "HOLLOWMERE"), /*#__PURE__*/React.createElement("h1", {
+  }, "Hollowmere"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 32,
@@ -6841,7 +6835,7 @@ function S_Backups() {
       fontSize: 12,
       fontWeight: 500,
       borderRadius: 0,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "+ snapshot now"), /*#__PURE__*/React.createElement("button", {
     style: {
@@ -6852,7 +6846,7 @@ function S_Backups() {
       fontSize: 12,
       fontWeight: 500,
       borderRadius: 0,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "\u2193 download .zip"), /*#__PURE__*/React.createElement("button", {
     style: {
@@ -6863,7 +6857,7 @@ function S_Backups() {
       fontSize: 12,
       fontWeight: 400,
       borderRadius: 0,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "\u2191 restore from file"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -6871,24 +6865,24 @@ function S_Backups() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
-  }, "CLOUD \xB7 ON \xB7 LAST SYNC 2 MIN")), /*#__PURE__*/React.createElement("div", {
+  }, "Cloud \xB7 On \xB7 Last sync 2 min")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: '140px 1fr 220px 120px 80px',
       gap: 16,
       padding: '10px 0',
       borderBottom: "1px solid ".concat(BW.ink),
-      fontFamily: MONO,
-      fontSize: 9,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      letterSpacing: 0,
       color: BW.ink3
     }
-  }, /*#__PURE__*/React.createElement("span", null, "WHEN"), /*#__PURE__*/React.createElement("span", null, "SCOPE"), /*#__PURE__*/React.createElement("span", null, "KIND"), /*#__PURE__*/React.createElement("span", null, "SIZE"), /*#__PURE__*/React.createElement("span", null)), rows.map(function (_ref40, i) {
+  }, /*#__PURE__*/React.createElement("span", null, "When"), /*#__PURE__*/React.createElement("span", null, "Scope"), /*#__PURE__*/React.createElement("span", null, "Kind"), /*#__PURE__*/React.createElement("span", null, "Size"), /*#__PURE__*/React.createElement("span", null)), rows.map(function (_ref40, i) {
     var _ref41 = _slicedToArray(_ref40, 5),
       when = _ref41[0],
       scope = _ref41[1],
@@ -6907,8 +6901,8 @@ function S_Backups() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 11,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink
       }
     }, when), /*#__PURE__*/React.createElement("span", {
@@ -6926,8 +6920,8 @@ function S_Backups() {
       }
     }, kind), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 11,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3
       }
     }, size), /*#__PURE__*/React.createElement("span", {
@@ -6936,17 +6930,17 @@ function S_Backups() {
       }
     }, current ? /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.white,
         background: BW.ink,
         padding: '2px 6px',
-        letterSpacing: 0.6
+        letterSpacing: 0
       }
-    }, "CURRENT") : /*#__PURE__*/React.createElement("span", {
+    }, "Current") : /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: SANS,
-        fontSize: 11,
+        fontSize: 12,
         color: BW.ink,
         borderBottom: "1px solid ".concat(BW.ink),
         paddingBottom: 1
@@ -6993,16 +6987,16 @@ function S_Citations() {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "Citations"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "83 ENTRIES"), /*#__PURE__*/React.createElement("span", {
+  }, "83 entries"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -7024,12 +7018,12 @@ function S_Citations() {
     style: {
       fontFamily: SANS,
       fontSize: 12,
-      color: BW.ink4
+      color: BW.ink3
     }
   }, "authors, tags, year\u2026")), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink,
       fontWeight: 500,
       borderBottom: "1px solid ".concat(BW.ink),
@@ -7038,7 +7032,7 @@ function S_Citations() {
   }, "\u2191 upload .bib / .ris"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "+ add")), /*#__PURE__*/React.createElement("div", {
@@ -7055,16 +7049,16 @@ function S_Citations() {
       gap: 16,
       padding: '10px 0',
       borderBottom: "1px solid ".concat(BW.ink),
-      fontFamily: MONO,
-      fontSize: 9,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      letterSpacing: 0,
       color: BW.ink3
     }
-  }, /*#__PURE__*/React.createElement("span", null, "TAG"), /*#__PURE__*/React.createElement("span", null, "AUTHORS"), /*#__PURE__*/React.createElement("span", null, "TITLE"), /*#__PURE__*/React.createElement("span", null, "YEAR"), /*#__PURE__*/React.createElement("span", null, "TYPE"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Tag"), /*#__PURE__*/React.createElement("span", null, "Authors"), /*#__PURE__*/React.createElement("span", null, "Title"), /*#__PURE__*/React.createElement("span", null, "Year"), /*#__PURE__*/React.createElement("span", null, "Type"), /*#__PURE__*/React.createElement("span", {
     style: {
       textAlign: 'right'
     }
-  }, "USED")), CITES.map(function (_ref42) {
+  }, "Used")), CITES.map(function (_ref42) {
     var _ref43 = _slicedToArray(_ref42, 6),
       tag = _ref43[0],
       authors = _ref43[1],
@@ -7084,8 +7078,8 @@ function S_Citations() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 11,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink
       }
     }, tag), /*#__PURE__*/React.createElement("span", {
@@ -7103,22 +7097,22 @@ function S_Citations() {
       }
     }, title), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 11,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3
       }
     }, year), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.6,
-        textTransform: 'uppercase'
+        letterSpacing: 0,
+        textTransform: 'none'
       }
     }, type), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 11,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink,
         textAlign: 'right'
       }
@@ -7127,25 +7121,25 @@ function S_Citations() {
     style: {
       borderTop: "1px solid ".concat(BW.ruleS),
       padding: '10px 24px',
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       display: 'flex',
       alignItems: 'center',
       gap: 16
     }
-  }, /*#__PURE__*/React.createElement("span", null, "STYLE \u2014 CHICAGO (AUTHOR-DATE)"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Style \u2014 Chicago (author-date)"), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 1,
       height: 12,
       background: BW.rule
     }
-  }), /*#__PURE__*/React.createElement("span", null, "EXPORT AS .BIB"), /*#__PURE__*/React.createElement("span", {
+  }), /*#__PURE__*/React.createElement("span", null, "Export as .bib"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement("span", null, "83 SHOWN \xB7 6 ON THIS PAGE"))));
+  }), /*#__PURE__*/React.createElement("span", null, "83 shown \xB7 6 on this page"))));
 }
 
 // ═══════ DESIGN SYSTEM REFERENCE ══════════════════════════════════════
@@ -7163,13 +7157,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "LOTEM \xB7 BUILDING BLOCKS"), /*#__PURE__*/React.createElement("h1", {
+  }, "Lotem \xB7 Building blocks"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 38,
@@ -7196,13 +7190,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "01 \u2014 TYPE"), /*#__PURE__*/React.createElement("div", {
+  }, "01 \u2014 Type"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: '180px 1fr',
@@ -7210,8 +7204,8 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2
     }
   }, "Display \xB7 38/1.05"), /*#__PURE__*/React.createElement("div", {
@@ -7224,21 +7218,21 @@ function S_DesignSystem() {
     }
   }, "The bell-keeper"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2
     }
   }, "Heading \xB7 22/1.2"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       letterSpacing: -0.2
     }
   }, "On the grammar of refusal."), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2
     }
   }, "Prose \xB7 17/1.65"), /*#__PURE__*/React.createElement("div", {
@@ -7251,8 +7245,8 @@ function S_DesignSystem() {
     }
   }, "Melville's scrivener does not refuse so much as withdraw."), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2
     }
   }, "UI \xB7 Geist 13"), /*#__PURE__*/React.createElement("div", {
@@ -7262,18 +7256,18 @@ function S_DesignSystem() {
     }
   }, "Manuscript / The bell-keeper"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2
     }
-  }, "Meta \xB7 Mono 10"), /*#__PURE__*/React.createElement("div", {
+  }, "Captions \xB7 Geist 12"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      letterSpacing: 0,
       color: BW.ink
     }
-  }, "HOLLOWMERE / MANUSCRIPT / CH 1"))), /*#__PURE__*/React.createElement("div", {
+  }, "Hollowmere / manuscript / ch 1"))), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: "1px solid ".concat(BW.rule),
       paddingTop: 16,
@@ -7281,13 +7275,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "02 \u2014 INK & HIGHLIGHTS"), /*#__PURE__*/React.createElement("div", {
+  }, "02 \u2014 Ink & highlights"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       border: "1px solid ".concat(BW.rule),
@@ -7313,17 +7307,17 @@ function S_DesignSystem() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         opacity: 0.7
       }
     }, n), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         fontWeight: 500
       }
-    }, c.toUpperCase()));
+    }, c.charAt(0).toUpperCase() + c.slice(1)));
   })), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -7344,19 +7338,19 @@ function S_DesignSystem() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink,
-        letterSpacing: 0.4
+        letterSpacing: 0
       }
     }, n), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink2,
         marginTop: 2
       }
-    }, c.toUpperCase()));
+    }, c.charAt(0).toUpperCase() + c.slice(1)));
   }))), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: "1px solid ".concat(BW.rule),
@@ -7365,13 +7359,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "03 \u2014 CONTROLS"), /*#__PURE__*/React.createElement("div", {
+  }, "03 \u2014 Controls"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 14,
@@ -7386,7 +7380,7 @@ function S_DesignSystem() {
       color: BW.white,
       fontSize: 12,
       fontWeight: 500,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       borderRadius: 0
     }
   }, "primary \u2192"), /*#__PURE__*/React.createElement("button", {
@@ -7397,7 +7391,7 @@ function S_DesignSystem() {
       color: BW.ink,
       fontSize: 12,
       fontWeight: 500,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       borderRadius: 0
     }
   }, "secondary"), /*#__PURE__*/React.createElement("span", {
@@ -7417,8 +7411,8 @@ function S_DesignSystem() {
       border: "1px solid ".concat(BW.ink),
       background: BW.ink,
       color: BW.white,
-      fontSize: 9,
-      fontWeight: 600,
+      fontSize: 12,
+      fontWeight: 500,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center'
@@ -7458,13 +7452,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "04 \u2014 ANNOTATION ELEMENTS"), /*#__PURE__*/React.createElement("div", {
+  }, "04 \u2014 Annotation elements"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 24,
@@ -7494,14 +7488,14 @@ function S_DesignSystem() {
     }
   }, "footnote", /*#__PURE__*/React.createElement("sup", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "1")), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
       border: "1px solid ".concat(BW.ink),
       padding: '2px 8px'
@@ -7516,7 +7510,7 @@ function S_DesignSystem() {
     }
   }, "strike"), /*#__PURE__*/React.createElement("code", {
     style: {
-      fontFamily: MONO,
+      fontFamily: SANS,
       fontSize: 12,
       background: BW.off,
       padding: '2px 6px',
@@ -7530,13 +7524,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "05 \u2014 CONTAINERS"), /*#__PURE__*/React.createElement("div", {
+  }, "05 \u2014 Containers"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(3, 1fr)',
@@ -7549,12 +7543,12 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "NOTE \xB7 MON"), /*#__PURE__*/React.createElement("div", {
+  }, "Note \xB7 Mon"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 13,
@@ -7565,18 +7559,16 @@ function S_DesignSystem() {
   }, "bell rings on the wrong morning.")), /*#__PURE__*/React.createElement("div", {
     style: {
       border: "1px solid ".concat(BW.ink),
-      outline: "1px solid ".concat(BW.ink),
-      outlineOffset: 2,
       padding: 16
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "SELECTED"), /*#__PURE__*/React.createElement("div", {
+  }, "Selected"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 13,
@@ -7602,13 +7594,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "06 \u2014 RHYTHM"), /*#__PURE__*/React.createElement("div", {
+  }, "06 \u2014 Rhythm"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 14,
@@ -7631,8 +7623,8 @@ function S_DesignSystem() {
       }
     }), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3
       }
     }, n));
@@ -7654,13 +7646,13 @@ function Brief() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 1.4,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "LOTEM \u2014 BLACK & WHITE"), /*#__PURE__*/React.createElement("div", {
+  }, "Lotem \u2014 Black & white"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 36,
@@ -7684,7 +7676,7 @@ function Brief() {
     style: {
       borderTop: "1px solid ".concat(BW.rule)
     }
-  }, [['Type', 'Source Serif 4 for prose. Geist for chrome. Geist Mono for metadata. No third weight when two will do.'], ['Palette', 'White, off-white, four greys, ink. No accent. The cursor is the only point of attention.'], ['Rule', 'No fills. No shadows. One-pixel hairlines for division. Inversion (black on white → white on black) for the only emphasis.'], ['Focus mode', 'A single toggle. The rail thins to four dots; sidebar disappears; the page lifts to centre. Word count and time soften to half-opacity.']].map(function (_ref48, i) {
+  }, [['Type', 'Source Serif 4 for prose. Geist for everything else. Geist Mono for code and file names. No third weight when two will do.'], ['Palette', 'White, off-white, four greys, ink. No accent. The cursor is the only point of attention.'], ['Rule', 'No fills. No shadows. One-pixel hairlines for division. Inversion (black on white → white on black) for the only emphasis.'], ['Focus mode', 'A single toggle. The rail thins to four dots; sidebar disappears; the page lifts to centre. Word count and time soften to half-opacity.']].map(function (_ref48, i) {
     var _ref49 = _slicedToArray(_ref48, 2),
       t = _ref49[0],
       d = _ref49[1];
@@ -7699,12 +7691,12 @@ function Brief() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
-    }, t.toUpperCase()), /*#__PURE__*/React.createElement("div", {
+    }, t.charAt(0).toUpperCase() + t.slice(1)), /*#__PURE__*/React.createElement("div", {
       style: {
         fontSize: 14,
         color: BW.ink2
@@ -7769,13 +7761,13 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* lotem-bw-v2-nav.jsx */
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* lotem-bw-v2-nav.jsx */
 // Lotem · b&w v2 — Navigation primitives
 // New: AppMenu (behind L mark), SpaceMenu (behind space title), TopbarV2 with ? button,
 // Sidebar v2 (no footer), and a Sitemap diagram showing how the IA collapses.
@@ -7817,19 +7809,19 @@ function MenuItem(_ref) {
     }
   }, children), badge && /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 9,
-      letterSpacing: 0.6,
+      fontFamily: v2SANS,
+      fontSize: 12,
+      letterSpacing: 0,
       border: "1px solid ".concat(v2BW.rule),
       color: v2BW.ink3,
       padding: '1px 5px'
     }
   }, badge), kbd && /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
-      color: v2BW.ink4,
-      letterSpacing: 0.4
+      fontFamily: v2SANS,
+      fontSize: 12,
+      color: v2BW.ink3,
+      letterSpacing: 0
     }
   }, kbd));
 }
@@ -7838,11 +7830,11 @@ function MenuLabel(_ref2) {
   return /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '10px 14px 4px',
-      fontFamily: v2MONO,
-      fontSize: 9,
-      letterSpacing: 0.8,
-      color: v2BW.ink4,
-      textTransform: 'uppercase'
+      fontFamily: v2SANS,
+      fontSize: 12,
+      letterSpacing: 0,
+      color: v2BW.ink3,
+      textTransform: 'none'
     }
   }, children);
 }
@@ -7873,16 +7865,16 @@ function Menu(_ref3) {
     style: {
       fontFamily: v2SERIF,
       fontSize: 16,
-      fontWeight: 500,
+      fontWeight: 400,
       color: v2BW.ink,
       letterSpacing: -0.2,
       flex: 1
     }
   }, title), kbd && /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
-      color: v2BW.ink4
+      fontFamily: v2SANS,
+      fontSize: 12,
+      color: v2BW.ink3
     }
   }, kbd)), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -8028,26 +8020,26 @@ function SidebarV2(_ref4) {
     style: {
       fontFamily: v2SERIF,
       fontSize: 17,
-      fontWeight: 500,
+      fontWeight: 400,
       color: v2BW.ink,
       letterSpacing: -0.2
     }
   }, worldName), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
+      fontFamily: v2SANS,
       fontSize: 9,
       color: v2BW.ink3,
       marginTop: 3
     }
   }, "\u25BE")), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 9,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       marginTop: 2
     }
-  }, shared ? 'SHARED · 3 WRITERS' : 'PRIVATE · LOCAL'))), /*#__PURE__*/React.createElement("div", {
+  }, shared ? 'Shared · 3 writers' : 'Private · Local'))), /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1,
       overflow: 'auto',
@@ -8068,15 +8060,15 @@ function SidebarV2(_ref4) {
     }, /*#__PURE__*/React.createElement("span", {
       style: {
         flex: 1,
-        fontFamily: v2MONO,
-        fontSize: 9,
-        color: v2BW.ink4,
-        letterSpacing: 0.8,
-        textTransform: 'uppercase'
+        fontFamily: v2SANS,
+        fontSize: 12,
+        color: v2BW.ink3,
+        letterSpacing: 0,
+        textTransform: 'none'
       }
     }, sec.label), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: v2MONO,
+        fontFamily: v2SANS,
         fontSize: 12,
         color: v2BW.ink4,
         cursor: 'pointer',
@@ -8092,7 +8084,7 @@ function SidebarV2(_ref4) {
           padding: '6px 18px',
           gap: 8,
           background: isActive ? v2BW.white : 'transparent',
-          borderLeft: "2px solid ".concat(isActive ? v2BW.ink : 'transparent'),
+          borderLeft: "1px solid ".concat(isActive ? v2BW.ink : 'transparent'),
           marginLeft: -1
         }
       }, /*#__PURE__*/React.createElement("span", {
@@ -8105,9 +8097,9 @@ function SidebarV2(_ref4) {
         }
       }, it.name), /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: v2MONO,
-          fontSize: 10,
-          color: v2BW.ink4
+          fontFamily: v2SANS,
+          fontSize: 12,
+          color: v2BW.ink3
         }
       }, it.meta));
     }));
@@ -8139,12 +8131,12 @@ function SidebarV2(_ref4) {
     }
   }, "Brain space"), unsorted > 0 && /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.white,
       background: v2BW.ink,
       padding: '1px 6px',
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, unsorted)), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -8155,8 +8147,8 @@ function SidebarV2(_ref4) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.ink3
     }
   }, "22:14"), /*#__PURE__*/React.createElement("span", {
@@ -8167,8 +8159,8 @@ function SidebarV2(_ref4) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.ink3
     }
   }, "14d"), /*#__PURE__*/React.createElement("span", {
@@ -8177,10 +8169,10 @@ function SidebarV2(_ref4) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.ink,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       border: "1px solid ".concat(v2BW.rule),
       padding: '2px 6px'
     }
@@ -8231,7 +8223,7 @@ function TopbarV2(_ref5) {
       fontFamily: v2SERIF,
       fontSize: 14,
       color: v2BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, breadcrumb[1]), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -8248,18 +8240,18 @@ function TopbarV2(_ref5) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
+      fontFamily: v2SANS,
       fontSize: 10,
       color: v2BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       cursor: 'pointer'
     }
   }, "\u2315"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       cursor: 'pointer'
     }
   }, "cite"), /*#__PURE__*/React.createElement("div", {
@@ -8339,10 +8331,10 @@ function CommandPalette(_ref6) {
     }
   })), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
-      color: v2BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: v2SANS,
+      fontSize: 12,
+      color: v2BW.ink3,
+      letterSpacing: 0
     }
   }, "esc")), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -8358,11 +8350,11 @@ function CommandPalette(_ref6) {
     }, /*#__PURE__*/React.createElement("div", {
       style: {
         padding: '10px 18px 4px',
-        fontFamily: v2MONO,
-        fontSize: 9,
-        color: v2BW.ink4,
-        letterSpacing: 0.8,
-        textTransform: 'uppercase'
+        fontFamily: v2SANS,
+        fontSize: 12,
+        color: v2BW.ink3,
+        letterSpacing: 0,
+        textTransform: 'none'
       }
     }, label), items.map(function (_ref9, i) {
       var _ref0 = _slicedToArray(_ref9, 3),
@@ -8378,15 +8370,15 @@ function CommandPalette(_ref6) {
           gap: 10,
           padding: '8px 18px',
           background: active ? v2BW.off : 'transparent',
-          borderLeft: "2px solid ".concat(active ? v2BW.ink : 'transparent'),
+          borderLeft: "1px solid ".concat(active ? v2BW.ink : 'transparent'),
           marginLeft: -1
         }
       }, /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: v2MONO,
-          fontSize: 9,
-          color: v2BW.ink4,
-          letterSpacing: 0.6,
+          fontFamily: v2SANS,
+          fontSize: 12,
+          color: v2BW.ink3,
+          letterSpacing: 0,
           width: 36
         }
       }, kind === 'doc' ? '◷' : kind === 'dump' ? '◆' : kind === 'mode' ? '◧' : kind === 'setting' ? '⚙' : '↗'), /*#__PURE__*/React.createElement("span", {
@@ -8399,9 +8391,9 @@ function CommandPalette(_ref6) {
         }
       }, name), /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: v2MONO,
-          fontSize: 10,
-          color: v2BW.ink4
+          fontFamily: v2SANS,
+          fontSize: 12,
+          color: v2BW.ink3
         }
       }, meta));
     }));
@@ -8412,10 +8404,10 @@ function CommandPalette(_ref6) {
       padding: '8px 18px',
       borderTop: "1px solid ".concat(v2BW.ruleS),
       gap: 12,
-      fontFamily: v2MONO,
-      fontSize: 9,
-      color: v2BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: v2SANS,
+      fontSize: 12,
+      color: v2BW.ink3,
+      letterSpacing: 0
     }
   }, /*#__PURE__*/React.createElement("span", null, "\u2191\u2193 navigate"), /*#__PURE__*/React.createElement("span", null, "\u21B5 open"), /*#__PURE__*/React.createElement("span", null, "\u2318\u21B5 open in split"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -8455,7 +8447,7 @@ function S_WriteV2(_ref1) {
     showHelp: showHelp,
     showCmdK: showCmdK
   }), /*#__PURE__*/React.createElement(window.WriteSurface, {
-    breadcrumb: "HOLLOWMERE / MANUSCRIPT / CH 1"
+    breadcrumb: "Hollowmere / manuscript / ch 1"
   })));
 }
 
@@ -8480,15 +8472,15 @@ function Sitemap() {
       style: {
         fontFamily: v2SERIF,
         fontSize: 14,
-        fontWeight: 500,
+        fontWeight: 400,
         letterSpacing: -0.2
       }
     }, title), sub && /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: v2MONO,
-        fontSize: 9,
+        fontFamily: v2SANS,
+        fontSize: 12,
         color: kind === 'menu' ? '#a3a3a3' : v2BW.ink3,
-        letterSpacing: 0.6,
+        letterSpacing: 0,
         marginTop: 3
       }
     }, sub), children && /*#__PURE__*/React.createElement("div", {
@@ -8514,13 +8506,13 @@ function Sitemap() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "V2 \xB7 INFORMATION ARCHITECTURE"), /*#__PURE__*/React.createElement("h1", {
+  }, "V2 \xB7 Information architecture"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: v2SERIF,
       fontSize: 36,
@@ -8574,21 +8566,21 @@ function Sitemap() {
     }
   }, "L")), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "CLICK THE BRAND \u2192")), /*#__PURE__*/React.createElement(Box, {
+  }, "Click the brand \u2192")), /*#__PURE__*/React.createElement(Box, {
     title: "App menu",
-    sub: "GLOBAL \xB7 ACCOUNT \xB7 APP"
+    sub: "Global \xB7 Account \xB7 App"
   }, "Home \xB7 All spaces \xB7 Account \xB7 Preferences \xB7 Help \xB7 About \xB7 Sign out"), /*#__PURE__*/React.createElement("div", {
     style: {
       height: 14
     }
   }), /*#__PURE__*/React.createElement(Box, {
     title: "Replaces",
-    sub: "THE SIDEBAR FOOTER",
+    sub: "The sidebar footer",
     kind: "soon"
   }, "Home, About, Settings, GitHub stop pretending to be a footer.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -8607,25 +8599,25 @@ function Sitemap() {
     style: {
       fontFamily: v2SERIF,
       fontSize: 14,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "Hollowmere \u25BE")), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "CLICK THE TITLE \u2192")), /*#__PURE__*/React.createElement(Box, {
+  }, "Click the title \u2192")), /*#__PURE__*/React.createElement(Box, {
     title: "Space menu",
-    sub: "THIS PROJECT"
+    sub: "This project"
   }, "Rename \xB7 Settings \xB7 Backups \xB7 Members \xB7 Export \xB7 Import \xB7 Duplicate \xB7 Archive \xB7 Delete"), /*#__PURE__*/React.createElement("div", {
     style: {
       height: 14
     }
   }), /*#__PURE__*/React.createElement(Box, {
     title: "Kills",
-    sub: "THE COG ICON",
+    sub: "The cog icon",
     kind: "soon"
   }, "One menu, not two competing settings entry points.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -8651,21 +8643,21 @@ function Sitemap() {
     }
   }, "?")), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "CLICK ? IN TOPBAR \u2192")), /*#__PURE__*/React.createElement(Box, {
+  }, "Click ? in topbar \u2192")), /*#__PURE__*/React.createElement(Box, {
     title: "Help popover",
-    sub: "CONTEXTUAL"
+    sub: "Contextual"
   }, "Replay tour \xB7 Shortcuts \xB7 What's new \xB7 Feedback \xB7 Help center"), /*#__PURE__*/React.createElement("div", {
     style: {
       height: 14
     }
   }), /*#__PURE__*/React.createElement(Box, {
     title: "Adds",
-    sub: "A /HELP ROUTE",
+    sub: "A /help route",
     kind: "soon"
   }, "First-class help center, searchable from \u2318K."))), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -8682,16 +8674,16 @@ function Sitemap() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.ink3,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "+ THE FOURTH DOOR"), /*#__PURE__*/React.createElement("span", {
+  }, "+ The fourth door"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: v2SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       letterSpacing: -0.3
     }
   }, "\u2318K command palette"), /*#__PURE__*/React.createElement("span", {
@@ -8721,7 +8713,7 @@ function Sitemap() {
       style: {
         fontFamily: v2SERIF,
         fontSize: 14,
-        fontWeight: 500,
+        fontWeight: 400,
         color: v2BW.ink,
         marginBottom: 4
       }
@@ -8741,13 +8733,13 @@ function Sitemap() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 10,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "BEFORE \u2192 AFTER"), /*#__PURE__*/React.createElement("div", {
+  }, "Before \u2192 after"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: '1fr 1fr',
@@ -8755,13 +8747,13 @@ function Sitemap() {
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 9,
-      color: v2BW.ink4,
-      letterSpacing: 0.8,
+      fontFamily: v2SANS,
+      fontSize: 12,
+      color: v2BW.ink3,
+      letterSpacing: 0,
       marginBottom: 8
     }
-  }, "v0.5 \u2014 TODAY"), ['Cog (per-space)', 'Sidebar footer · Home', 'Sidebar footer · About', 'Sidebar footer · Settings', 'Sidebar footer · GitHub', '— (no help anywhere)', '— (no command palette)'].map(function (l, i) {
+  }, "v0.5 \u2014 Today"), ['Cog (per-space)', 'Sidebar footer · Home', 'Sidebar footer · About', 'Sidebar footer · Settings', 'Sidebar footer · GitHub', '— (no help anywhere)', '— (no command palette)'].map(function (l, i) {
     return /*#__PURE__*/React.createElement("div", {
       key: i,
       style: {
@@ -8775,13 +8767,13 @@ function Sitemap() {
     }, l);
   })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONO,
-      fontSize: 9,
+      fontFamily: v2SANS,
+      fontSize: 12,
       color: v2BW.ink,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 8
     }
-  }, "V2 \u2014 PROPOSED"), [['App menu', 'L mark · top-left'], ['Space menu', 'Space title in sidebar'], ['Help popover', '? in topbar'], ['/help route', 'Searchable docs'], ['⌘K palette', 'Everywhere'], ['(removed)', 'Sidebar footer'], ['(removed)', 'Cog']].map(function (_ref13, i) {
+  }, "V2 \u2014 Proposed"), [['App menu', 'L mark · top-left'], ['Space menu', 'Space title in sidebar'], ['Help popover', '? in topbar'], ['/help route', 'Searchable docs'], ['⌘K palette', 'Everywhere'], ['(removed)', 'Sidebar footer'], ['(removed)', 'Cog']].map(function (_ref13, i) {
     var _ref14 = _slicedToArray(_ref13, 2),
       l = _ref14[0],
       sub = _ref14[1];
@@ -8798,7 +8790,7 @@ function Sitemap() {
       style: {
         fontFamily: v2SERIF,
         fontSize: 14,
-        fontWeight: 500,
+        fontWeight: 400,
         color: l.startsWith('(') ? v2BW.ink4 : v2BW.ink,
         fontStyle: l.startsWith('(') ? 'italic' : 'normal'
       }
@@ -8808,10 +8800,10 @@ function Sitemap() {
       }
     }), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: v2MONO,
-        fontSize: 10,
+        fontFamily: v2SANS,
+        fontSize: 12,
         color: v2BW.ink3,
-        letterSpacing: 0.6
+        letterSpacing: 0
       }
     }, sub));
   })))));
@@ -8833,13 +8825,13 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* lotem-bw-v2-help.jsx */
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* lotem-bw-v2-help.jsx */
 // Lotem · b&w v2 — Help center, in-editor restore, roadmap visualization
 
 var v2BWh = window.BW;
@@ -8889,17 +8881,17 @@ function S_HelpCenter() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONOh,
-      fontSize: 10,
+      fontFamily: v2SANSh,
+      fontSize: 12,
       color: v2BWh.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 4
     }
-  }, "HELP"), /*#__PURE__*/React.createElement("div", {
+  }, "Help"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: v2SERIFh,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       letterSpacing: -0.3
     }
   }, "Topics")), HELP_TOPICS.map(function (s, i) {
@@ -8911,11 +8903,11 @@ function S_HelpCenter() {
     }, /*#__PURE__*/React.createElement("div", {
       style: {
         padding: '6px 22px 4px',
-        fontFamily: v2MONOh,
-        fontSize: 9,
-        color: v2BWh.ink4,
-        letterSpacing: 0.8,
-        textTransform: 'uppercase'
+        fontFamily: v2SANSh,
+        fontSize: 12,
+        color: v2BWh.ink3,
+        letterSpacing: 0,
+        textTransform: 'none'
       }
     }, s.sec), s.items.map(function (_ref, j) {
       var _ref2 = _slicedToArray(_ref, 1),
@@ -8926,7 +8918,7 @@ function S_HelpCenter() {
         style: {
           padding: '5px 22px',
           background: active ? v2BWh.white : 'transparent',
-          borderLeft: "2px solid ".concat(active ? v2BWh.ink : 'transparent'),
+          borderLeft: "1px solid ".concat(active ? v2BWh.ink : 'transparent'),
           marginLeft: -1,
           fontFamily: v2SANSh,
           fontSize: 13,
@@ -8966,20 +8958,20 @@ function S_HelpCenter() {
     }
   }, "search help\u2026"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONOh,
-      fontSize: 10,
-      color: v2BWh.ink4,
-      letterSpacing: 0.6
+      fontFamily: v2SANSh,
+      fontSize: 12,
+      color: v2BWh.ink3,
+      letterSpacing: 0
     }
   }, "\u2318K")), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONOh,
-      fontSize: 10,
+      fontFamily: v2SANSh,
+      fontSize: 12,
       color: v2BWh.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "HELP / THE EDITOR"), /*#__PURE__*/React.createElement("h1", {
+  }, "Help / the editor"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: v2SERIFh,
       fontSize: 38,
@@ -8998,7 +8990,7 @@ function S_HelpCenter() {
       margin: '0 0 28px',
       maxWidth: 580
     }
-  }, "Same doc, four chromes. Switch between them in the top-right of the editor \u2014 or with \u2318. (cycle), \u23181 / 2 / 3 / 4 (direct)."), [['WRITE', 'The default. Full chrome: SpaceRail on the left edge, sidebar with your sections, topbar with mode tabs and citations.', 'Use when you need to navigate while you write.'], ['FOCUS', 'Sidebar collapses to a compact rail of four dots. Topbar dims. The page lifts to centre.', 'Use when the only thing that should exist is the next sentence.'], ['READ', 'The editor goes contenteditable=false. No cursor, no toolbar. Larger leading.', 'Use when you want to read your own work as a stranger would.'], ['SPLIT', 'Two panes. Right pane can show another doc, the Brain Space, or your Citations. Resize with arrow keys, snap with Home / End / Space.', 'Use when you\'re juggling source and target.']].map(function (_ref3, i) {
+  }, "Same doc, four chromes. Switch between them in the top-right of the editor \u2014 or with \u2318. (cycle), \u23181 / 2 / 3 / 4 (direct)."), [['Write', 'The default. Full chrome: SpaceRail on the left edge, sidebar with your sections, topbar with mode tabs and citations.', 'Use when you need to navigate while you write.'], ['Focus', 'Sidebar collapses to a compact rail of four dots. Topbar dims. The page lifts to centre.', 'Use when the only thing that should exist is the next sentence.'], ['Read', 'The editor goes contenteditable=false. No cursor, no toolbar. Larger leading.', 'Use when you want to read your own work as a stranger would.'], ['Split', 'Two panes. Right pane can show another doc, the Brain Space, or your Citations. Resize with arrow keys, snap with Home / End / Space.', 'Use when you\'re juggling source and target.']].map(function (_ref3, i) {
     var _ref4 = _slicedToArray(_ref3, 3),
       name = _ref4[0],
       body = _ref4[1],
@@ -9018,9 +9010,9 @@ function S_HelpCenter() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: v2MONOh,
-        fontSize: 10,
-        letterSpacing: 1.2,
+        fontFamily: v2SANSh,
+        fontSize: 12,
+        letterSpacing: 0,
         color: v2BWh.ink
       }
     }, name), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
@@ -9046,13 +9038,13 @@ function S_HelpCenter() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONOh,
-      fontSize: 10,
+      fontFamily: v2SANSh,
+      fontSize: 12,
       color: v2BWh.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 12
     }
-  }, "SEE ALSO"), /*#__PURE__*/React.createElement("div", {
+  }, "See also"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 10,
@@ -9088,13 +9080,13 @@ function S_Shortcuts() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONOh,
-      fontSize: 10,
+      fontFamily: v2SANSh,
+      fontSize: 12,
       color: v2BWh.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "REFERENCE"), /*#__PURE__*/React.createElement("h1", {
+  }, "Reference"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: v2SERIFh,
       fontSize: 36,
@@ -9126,15 +9118,15 @@ function S_Shortcuts() {
       key: i
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: v2MONOh,
-        fontSize: 10,
+        fontFamily: v2SANSh,
+        fontSize: 12,
         color: v2BWh.ink,
-        letterSpacing: 1,
+        letterSpacing: 0,
         marginBottom: 8,
         borderBottom: "1px solid ".concat(v2BWh.ink),
         paddingBottom: 6
       }
-    }, label.toUpperCase()), rows.map(function (_ref7) {
+    }, label.charAt(0).toUpperCase() + label.slice(1)), rows.map(function (_ref7) {
       var _ref8 = _slicedToArray(_ref7, 2),
         k = _ref8[0],
         d = _ref8[1];
@@ -9149,10 +9141,10 @@ function S_Shortcuts() {
         }
       }, /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: v2MONOh,
-          fontSize: 11,
+          fontFamily: v2SANSh,
+          fontSize: 12,
           color: v2BWh.ink,
-          letterSpacing: 0.3
+          letterSpacing: 0
         }
       }, k), /*#__PURE__*/React.createElement("span", {
         style: {
@@ -9202,7 +9194,7 @@ function S_EditorWithDocMenu() {
       fontFamily: v2SERIFh,
       fontSize: 14,
       color: v2BWh.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "The bell-keeper"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -9219,7 +9211,7 @@ function S_EditorWithDocMenu() {
       fontWeight: 600,
       marginLeft: 4,
       cursor: 'pointer',
-      letterSpacing: 1
+      letterSpacing: 0
     }
   }, "\u22EF"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -9228,7 +9220,7 @@ function S_EditorWithDocMenu() {
   }), /*#__PURE__*/React.createElement(window.ModeToggle, {
     value: "write"
   })), /*#__PURE__*/React.createElement(window.WriteSurface, {
-    breadcrumb: "HOLLOWMERE / MANUSCRIPT / CH 1"
+    breadcrumb: "Hollowmere / manuscript / ch 1"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
@@ -9278,14 +9270,14 @@ function S_VersionHistory() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONOh,
-      fontSize: 10,
+      fontFamily: v2SANSh,
+      fontSize: 12,
       color: v2BWh.white,
       background: v2BWh.ink,
       padding: '2px 8px',
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "HISTORY"), /*#__PURE__*/React.createElement("span", {
+  }, "History"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: v2SERIFh,
       fontSize: 14,
@@ -9293,18 +9285,18 @@ function S_VersionHistory() {
     }
   }, "The bell-keeper"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONOh,
-      fontSize: 10,
+      fontFamily: v2SANSh,
+      fontSize: 12,
       color: v2BWh.ink3
     }
-  }, "\xB7 12 SNAPSHOTS \xB7 14d"), /*#__PURE__*/React.createElement("span", {
+  }, "\xB7 12 snapshots \xB7 14d"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: v2SANSh,
-      fontSize: 11,
+      fontSize: 12,
       color: v2BWh.ink3,
       cursor: 'pointer'
     }
@@ -9336,9 +9328,9 @@ function S_VersionHistory() {
       background: v2BWh.ink,
       color: v2BWh.white,
       fontFamily: v2SANSh,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: 500,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "+ pin now"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -9346,10 +9338,10 @@ function S_VersionHistory() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONOh,
-      fontSize: 9,
+      fontFamily: v2SANSh,
+      fontSize: 12,
       color: v2BWh.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, "auto every 10 min")), versions.map(function (_ref9, i) {
     var _ref0 = _slicedToArray(_ref9, 5),
@@ -9366,7 +9358,7 @@ function S_VersionHistory() {
         gap: 10,
         padding: '10px 16px',
         background: i === 2 ? v2BWh.off : 'transparent',
-        borderLeft: "2px solid ".concat(i === 2 ? v2BWh.ink : 'transparent'),
+        borderLeft: "1px solid ".concat(i === 2 ? v2BWh.ink : 'transparent'),
         marginLeft: -1,
         borderBottom: "1px solid ".concat(v2BWh.ruleS)
       }
@@ -9398,14 +9390,14 @@ function S_VersionHistory() {
       }
     }, when), current && /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: v2MONOh,
-        fontSize: 9,
+        fontFamily: v2SANSh,
+        fontSize: 12,
         color: v2BWh.white,
         background: v2BWh.ink,
         padding: '1px 5px',
-        letterSpacing: 0.4
+        letterSpacing: 0
       }
-    }, "CURRENT")), /*#__PURE__*/React.createElement("div", {
+    }, "Current")), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: v2SERIFh,
         fontSize: 12,
@@ -9415,8 +9407,8 @@ function S_VersionHistory() {
       }
     }, kind)), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: v2MONOh,
-        fontSize: 10,
+        fontFamily: v2SANSh,
+        fontSize: 12,
         color: v2BWh.ink3
       }
     }, size));
@@ -9429,13 +9421,13 @@ function S_VersionHistory() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONOh,
-      fontSize: 10,
+      fontFamily: v2SANSh,
+      fontSize: 12,
       color: v2BWh.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 10
     }
-  }, "VIEWING \u2014 41 MIN AGO \xB7 \"FIRST DRAFT\""), /*#__PURE__*/React.createElement("h1", {
+  }, "Viewing \u2014 41 min ago \xB7 \"First draft\""), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: v2SERIFh,
       fontSize: 28,
@@ -9500,12 +9492,12 @@ function S_VersionHistory() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONOh,
-      fontSize: 10,
+      fontFamily: v2SANSh,
+      fontSize: 12,
       color: v2BWh.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
-  }, "+ 222 WORDS \xB7 14 EDITS"), /*#__PURE__*/React.createElement("span", {
+  }, "+ 222 words \xB7 14 edits"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -9530,7 +9522,7 @@ function S_VersionHistory() {
       fontSize: 12,
       fontWeight: 500,
       cursor: 'pointer',
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       borderRadius: 0
     }
   }, "restore this version \u2192")), /*#__PURE__*/React.createElement("div", {
@@ -9589,13 +9581,13 @@ function S_Roadmap() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONOh,
-      fontSize: 10,
+      fontFamily: v2SANSh,
+      fontSize: 12,
       color: v2BWh.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "V2 \xB7 ROADMAP"), /*#__PURE__*/React.createElement("h1", {
+  }, "V2 \xB7 Roadmap"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: v2SERIFh,
       fontSize: 38,
@@ -9640,19 +9632,19 @@ function S_Roadmap() {
       style: {
         fontFamily: v2SERIFh,
         fontSize: 22,
-        fontWeight: 500,
+        fontWeight: 400,
         color: v2BWh.ink,
         letterSpacing: -0.3
       }
     }, t.name), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: v2MONOh,
-        fontSize: 10,
+        fontFamily: v2SANSh,
+        fontSize: 12,
         color: v2BWh.ink3,
-        letterSpacing: 0.6,
+        letterSpacing: 0,
         marginTop: 4
       }
-    }, t.when.toUpperCase()), /*#__PURE__*/React.createElement("div", {
+    }, t.when.charAt(0).toUpperCase() + t.when.slice(1)), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: v2SERIFh,
         fontSize: 13,
@@ -9697,10 +9689,10 @@ function S_Roadmap() {
         }
       }, name), /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: v2MONOh,
-          fontSize: 10,
+          fontFamily: v2SANSh,
+          fontSize: 12,
           color: v2BWh.ink3,
-          letterSpacing: 0.4
+          letterSpacing: 0
         }
       }, sub));
     }))));
@@ -9717,13 +9709,13 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* lotem-bw-v2-mobile.jsx */
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* lotem-bw-v2-mobile.jsx */
 // Lotem · b&w v2 — Mobile patterns
 
 var v2BWm = window.BW;
@@ -9762,10 +9754,10 @@ function Phone(_ref) {
       display: 'flex',
       alignItems: 'center',
       padding: '14px 22px 6px',
-      fontFamily: v2MONOm,
-      fontSize: 11,
+      fontFamily: v2SANSm,
+      fontSize: 12,
       color: v2BWm.ink,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, /*#__PURE__*/React.createElement("span", null, "9:41"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -9773,7 +9765,7 @@ function Phone(_ref) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      letterSpacing: 1
+      letterSpacing: 0
     }
   }, "\u25CF\u25CF\u25CF"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -9783,10 +9775,10 @@ function Phone(_ref) {
     style: {
       marginTop: 14,
       textAlign: 'center',
-      fontFamily: v2MONOm,
-      fontSize: 10,
+      fontFamily: v2SANSm,
+      fontSize: 12,
       color: v2BWm.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
   }, label));
 }
@@ -9840,16 +9832,16 @@ function MobileTopbar(_ref2) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONOm,
-      fontSize: 8,
+      fontFamily: v2SANSm,
+      fontSize: 12,
       color: v2BWm.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
-  }, "HOLLOWMERE"), /*#__PURE__*/React.createElement("div", {
+  }, "Hollowmere"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: v2SERIFm,
       fontSize: 15,
-      fontWeight: 500,
+      fontWeight: 400,
       color: v2BWm.ink,
       whiteSpace: 'nowrap',
       overflow: 'hidden',
@@ -9880,7 +9872,7 @@ function MobileTopbar(_ref2) {
       fontFamily: v2SANSm,
       fontSize: 14,
       fontWeight: 700,
-      letterSpacing: 1
+      letterSpacing: 0
     }
   }, "\u22EF"), menuOpen && /*#__PURE__*/React.createElement("div", {
     style: {
@@ -9936,7 +9928,7 @@ function MobileTabs(_ref3) {
         flexDirection: 'column',
         alignItems: 'center',
         gap: 4,
-        borderTop: "2px solid ".concat(on ? v2BWm.ink : 'transparent'),
+        borderTop: "1px solid ".concat(on ? v2BWm.ink : 'transparent'),
         marginTop: -1
       }
     }, /*#__PURE__*/React.createElement("span", {
@@ -9947,9 +9939,9 @@ function MobileTabs(_ref3) {
       }
     }, icon), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: v2MONOm,
-        fontSize: 9,
-        letterSpacing: 0.6,
+        fontFamily: v2SANSm,
+        fontSize: 12,
+        letterSpacing: 0,
         color: on ? v2BWm.ink : v2BWm.ink3,
         fontWeight: on ? 500 : 400
       }
@@ -9960,7 +9952,7 @@ function MobileTabs(_ref3) {
 // ─── M1 — Editor on mobile ───────────────────────────────────────────
 function M_Write() {
   return /*#__PURE__*/React.createElement(Phone, {
-    label: "WRITE \u2014 DEFAULT"
+    label: "Write \u2014 Default"
   }, /*#__PURE__*/React.createElement(MobileTopbar, null), /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1,
@@ -9969,13 +9961,13 @@ function M_Write() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONOm,
-      fontSize: 9,
+      fontFamily: v2SANSm,
+      fontSize: 12,
       color: v2BWm.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 8
     }
-  }, "MANUSCRIPT / CH 1"), /*#__PURE__*/React.createElement("h1", {
+  }, "Manuscript / ch 1"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: v2SERIFm,
       fontSize: 26,
@@ -10005,7 +9997,7 @@ function M_Write() {
 // ─── M2 — Drawer open (left nav) ─────────────────────────────────────
 function M_Drawer() {
   return /*#__PURE__*/React.createElement(Phone, {
-    label: "HAMBURGER \xB7 DRAWER"
+    label: "Hamburger \xB7 Drawer"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1,
@@ -10060,16 +10052,16 @@ function M_Drawer() {
     style: {
       fontFamily: v2SERIFm,
       fontSize: 16,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "Hollowmere \u25BE"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONOm,
-      fontSize: 9,
+      fontFamily: v2SANSm,
+      fontSize: 12,
       color: v2BWm.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
-  }, "PRIVATE \xB7 LOCAL"))), /*#__PURE__*/React.createElement("div", {
+  }, "Private \xB7 Local"))), /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1,
       overflow: 'auto',
@@ -10084,11 +10076,11 @@ function M_Drawer() {
     }, /*#__PURE__*/React.createElement("div", {
       style: {
         padding: '8px 18px 4px',
-        fontFamily: v2MONOm,
-        fontSize: 9,
-        color: v2BWm.ink4,
-        letterSpacing: 0.8,
-        textTransform: 'uppercase'
+        fontFamily: v2SANSm,
+        fontSize: 12,
+        color: v2BWm.ink3,
+        letterSpacing: 0,
+        textTransform: 'none'
       }
     }, sec.label), sec.items.map(function (it, j) {
       return /*#__PURE__*/React.createElement("div", {
@@ -10098,7 +10090,7 @@ function M_Drawer() {
           alignItems: 'center',
           padding: '8px 18px',
           background: it.active ? v2BWm.white : 'transparent',
-          borderLeft: "2px solid ".concat(it.active ? v2BWm.ink : 'transparent'),
+          borderLeft: "1px solid ".concat(it.active ? v2BWm.ink : 'transparent'),
           marginLeft: -1
         }
       }, /*#__PURE__*/React.createElement("span", {
@@ -10111,9 +10103,9 @@ function M_Drawer() {
         }
       }, it.name), /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: v2MONOm,
-          fontSize: 10,
-          color: v2BWm.ink4
+          fontFamily: v2SANSm,
+          fontSize: 12,
+          color: v2BWm.ink3
         }
       }, it.meta));
     }));
@@ -10140,8 +10132,8 @@ function M_Drawer() {
     }
   }, "Brain space"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: v2MONOm,
-      fontSize: 10,
+      fontFamily: v2SANSm,
+      fontSize: 12,
       color: v2BWm.white,
       background: v2BWm.ink,
       padding: '1px 6px'
@@ -10152,7 +10144,7 @@ function M_Drawer() {
 // ─── M3 — Brain Space mobile ────────────────────────────────────────
 function M_Brain() {
   return /*#__PURE__*/React.createElement(Phone, {
-    label: "BRAIN \u2014 TOUCH GESTURES"
+    label: "Brain \u2014 Touch gestures"
   }, /*#__PURE__*/React.createElement(MobileTopbar, {
     docName: "Brain space \xB7 7 unsorted"
   }), /*#__PURE__*/React.createElement("div", {
@@ -10216,24 +10208,24 @@ function M_Brain() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: v2MONOm,
-        fontSize: 7,
-        color: v2BWm.ink4,
-        letterSpacing: 0.8,
-        textTransform: 'uppercase'
+        fontFamily: v2SANSm,
+        fontSize: 12,
+        color: v2BWm.ink3,
+        letterSpacing: 0,
+        textTransform: 'none'
       }
     }, n.kind), n.title && /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: v2SERIFm,
         fontSize: 12,
-        fontWeight: 500,
+        fontWeight: 400,
         color: v2BWm.ink,
         marginTop: 2
       }
     }, n.title), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: v2SERIFm,
-        fontSize: 11,
+        fontSize: 12,
         color: v2BWm.ink2,
         lineHeight: 1.3,
         fontStyle: n.kind === 'note' ? 'italic' : 'normal'
@@ -10249,9 +10241,9 @@ function M_Brain() {
       color: v2BWm.white,
       padding: '8px 16px',
       fontFamily: v2SANSm,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: 500,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "long-press \u2192 new note"), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -10271,7 +10263,7 @@ function M_Brain() {
         padding: '8px 0',
         textAlign: 'center',
         fontFamily: v2SANSm,
-        fontSize: 10,
+        fontSize: 12,
         fontWeight: i === 0 ? 500 : 400,
         color: i === 0 ? v2BWm.ink : v2BWm.ink3,
         borderRight: i < 3 ? "1px solid ".concat(v2BWm.ruleS) : 'none'
@@ -10285,7 +10277,7 @@ function M_Brain() {
 // ─── M4 — Split fallback notice ─────────────────────────────────────
 function M_SplitFallback() {
   return /*#__PURE__*/React.createElement(Phone, {
-    label: "SPLIT \u2014 NEEDS LARGER SCREEN"
+    label: "Split \u2014 Needs larger screen"
   }, /*#__PURE__*/React.createElement(MobileTopbar, {
     docName: "Split view"
   }), /*#__PURE__*/React.createElement("div", {
@@ -10317,17 +10309,17 @@ function M_SplitFallback() {
     }
   })), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONOm,
-      fontSize: 10,
+      fontFamily: v2SANSm,
+      fontSize: 12,
       color: v2BWm.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 8
     }
-  }, "SPLIT VIEW"), /*#__PURE__*/React.createElement("div", {
+  }, "Split view"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: v2SERIFm,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       letterSpacing: -0.3,
       textAlign: 'center',
       marginBottom: 10
@@ -10351,7 +10343,7 @@ function M_SplitFallback() {
       color: v2BWm.white,
       fontSize: 12,
       fontWeight: 500,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       borderRadius: 0
     }
   }, "open in Write \u2192")), /*#__PURE__*/React.createElement(MobileTabs, {
@@ -10363,7 +10355,7 @@ function M_SplitFallback() {
 function M_Citations() {
   var rows = [['agamben1999', 'Agamben, G.', 'Potentialities', '7×'], ['foucault1975', 'Foucault, M.', 'Discipline and Punish', '4×'], ['melville1853', 'Melville, H.', 'Bartleby, the Scrivener', '12×'], ['scott1998', 'Scott, J. C.', 'Seeing Like a State', '3×']];
   return /*#__PURE__*/React.createElement(Phone, {
-    label: "CITATIONS \u2014 FULL-SCREEN"
+    label: "Citations \u2014 Full-screen"
   }, /*#__PURE__*/React.createElement(MobileTopbar, {
     docName: "Citations \xB7 83"
   }), /*#__PURE__*/React.createElement("div", {
@@ -10379,14 +10371,14 @@ function M_Citations() {
       flex: 1,
       fontFamily: v2SANSm,
       fontSize: 13,
-      color: v2BWm.ink4,
+      color: v2BWm.ink3,
       border: "1px solid ".concat(v2BWm.rule),
       padding: '6px 10px'
     }
   }, "\u2315 author, tag, year\u2026"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: v2SANSm,
-      fontSize: 11,
+      fontSize: 12,
       color: v2BWm.ink,
       fontWeight: 500,
       borderBottom: "1px solid ".concat(v2BWm.ink),
@@ -10419,14 +10411,14 @@ function M_Citations() {
       style: {
         fontFamily: v2SERIFm,
         fontSize: 14,
-        fontWeight: 500,
+        fontWeight: 400,
         color: v2BWm.ink,
         flex: 1
       }
     }, title), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: v2MONOm,
-        fontSize: 10,
+        fontFamily: v2SANSm,
+        fontSize: 12,
         color: v2BWm.ink3
       }
     }, used)), /*#__PURE__*/React.createElement("div", {
@@ -10449,10 +10441,10 @@ function M_Citations() {
       }
     }), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: v2MONOm,
-        fontSize: 9,
-        color: v2BWm.ink4,
-        letterSpacing: 0.4
+        fontFamily: v2SANSm,
+        fontSize: 12,
+        color: v2BWm.ink3,
+        letterSpacing: 0
       }
     }, tag)));
   })), /*#__PURE__*/React.createElement(MobileTabs, {
@@ -10463,7 +10455,7 @@ function M_Citations() {
 // ─── M6 — More sheet ─────────────────────────────────────────────────
 function M_More() {
   return /*#__PURE__*/React.createElement(Phone, {
-    label: "MORE \u2014 BOTTOM SHEET"
+    label: "More \u2014 Bottom sheet"
   }, /*#__PURE__*/React.createElement(MobileTopbar, null), /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1,
@@ -10487,18 +10479,18 @@ function M_More() {
       width: 36,
       height: 4,
       background: v2BWm.rule,
-      borderRadius: 4,
+      borderRadius: 0,
       margin: '0 auto 14px'
     }
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '6px 16px 12px',
-      fontFamily: v2MONOm,
-      fontSize: 9,
-      color: v2BWm.ink4,
-      letterSpacing: 0.8
+      fontFamily: v2SANSm,
+      fontSize: 12,
+      color: v2BWm.ink3,
+      letterSpacing: 0
     }
-  }, "VIEW MODE"), /*#__PURE__*/React.createElement("div", {
+  }, "View mode"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 8,
@@ -10553,13 +10545,13 @@ function M_TopbarVariants() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: v2MONOm,
-      fontSize: 10,
+      fontFamily: v2SANSm,
+      fontSize: 12,
       color: v2BWm.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "MOBILE \xB7 TOPBAR RULES"), /*#__PURE__*/React.createElement("h1", {
+  }, "Mobile \xB7 Topbar rules"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: v2SERIFm,
       fontSize: 32,
@@ -10577,7 +10569,7 @@ function M_TopbarVariants() {
       margin: '0 0 28px',
       maxWidth: 580
     }
-  }, "At each breakpoint we lose one thing. Title and the doc name are sacred; everything else is negotiable."), [['≥1024 px · DESKTOP', '— space — / doc · search · cite · ? · ⋯ · mode tabs', 'all visible'], ['≥640 px · TABLET', '☰ · doc · ⌕ cite · ? · ⋯  — mode tabs hide into ⋯', 'mode tabs hide'], ['<640 px · PHONE', '☰ · doc · ? · ⋯  — search & cite hide into ⋯', 'compact']].map(function (_ref0, i) {
+  }, "At each breakpoint we lose one thing. Title and the doc name are sacred; everything else is negotiable."), [['≥1024 px · Desktop', '— space — / doc · search · cite · ? · ⋯ · mode tabs', 'all visible'], ['≥640 px · Tablet', '☰ · doc · ⌕ cite · ? · ⋯  — mode tabs hide into ⋯', 'mode tabs hide'], ['<640 px · Phone', '☰ · doc · ? · ⋯  — search & cite hide into ⋯', 'compact']].map(function (_ref0, i) {
     var _ref1 = _slicedToArray(_ref0, 3),
       label = _ref1[0],
       bar = _ref1[1],
@@ -10590,10 +10582,10 @@ function M_TopbarVariants() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: v2MONOm,
-        fontSize: 10,
+        fontFamily: v2SANSm,
+        fontSize: 12,
         color: v2BWm.ink2,
-        letterSpacing: 0.8,
+        letterSpacing: 0,
         marginBottom: 10
       }
     }, label), /*#__PURE__*/React.createElement("div", {
@@ -10607,10 +10599,10 @@ function M_TopbarVariants() {
         flex: 1,
         padding: '14px 18px',
         border: "1px solid ".concat(v2BWm.rule),
-        fontFamily: v2MONOm,
+        fontFamily: v2SANSm,
         fontSize: 12,
         color: v2BWm.ink,
-        letterSpacing: 0.4
+        letterSpacing: 0
       }
     }, bar), /*#__PURE__*/React.createElement("div", {
       style: {
@@ -10639,13 +10631,13 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* lotem-bw-v2-app.jsx */
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* lotem-bw-v2-app.jsx */
 // Lotem · b&w v2 — App wrapper with extended canvas
 
 var TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
@@ -11194,13 +11186,13 @@ function BriefV2() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: window.SANS || '"Geist", -apple-system, system-ui, sans-serif',
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 1.4,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "LIPSUM WRITER \u2014 V2 \xB7 NAVIGATION REFRESH"), /*#__PURE__*/React.createElement("div", {
+  }, "LIpsum Writer \u2014 V2 \xB7 Navigation refresh"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 32,
@@ -11239,12 +11231,12 @@ function BriefV2() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: window.SANS || '"Geist", -apple-system, system-ui, sans-serif',
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
-    }, t.toUpperCase()), /*#__PURE__*/React.createElement("div", {
+    }, t.charAt(0).toUpperCase() + t.slice(1)), /*#__PURE__*/React.createElement("div", {
       style: {
         fontSize: 14,
         color: BW.ink2
@@ -11263,7 +11255,7 @@ function BriefV2() {
   }, "Notes & roadmap: ", /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: MONO,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "LIpsum Writer \u2014 features & roadmap.md")));
 }
@@ -11286,13 +11278,13 @@ function V1Brief() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: window.SANS || '"Geist", -apple-system, system-ui, sans-serif',
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 1.4,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "LOTEM \u2014 BLACK & WHITE (V1)"), /*#__PURE__*/React.createElement("div", {
+  }, "Lotem \u2014 Black & white (V1)"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 36,
@@ -11316,7 +11308,7 @@ function V1Brief() {
     style: {
       borderTop: "1px solid ".concat(BW.rule)
     }
-  }, [['Type', 'Source Serif 4 for prose. Geist for chrome. Geist Mono for metadata.'], ['Palette', 'White, off-white, four greys, ink. No accent.'], ['Rule', 'No fills. No shadows. One-pixel hairlines for division.'], ['Focus mode', 'A single toggle. The page lifts to centre.']].map(function (_ref4, i) {
+  }, [['Type', 'Source Serif 4 for prose. Geist for everything else. Geist Mono for code and file names.'], ['Palette', 'White, off-white, four greys, ink. No accent.'], ['Rule', 'No fills. No shadows. One-pixel hairlines for division.'], ['Focus mode', 'A single toggle. The page lifts to centre.']].map(function (_ref4, i) {
     var _ref5 = _slicedToArray(_ref4, 2),
       t = _ref5[0],
       d = _ref5[1];
@@ -11331,12 +11323,12 @@ function V1Brief() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: window.SANS || '"Geist", -apple-system, system-ui, sans-serif',
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
-    }, t.toUpperCase()), /*#__PURE__*/React.createElement("div", {
+    }, t.charAt(0).toUpperCase() + t.slice(1)), /*#__PURE__*/React.createElement("div", {
       style: {
         fontSize: 14,
         color: BW.ink2

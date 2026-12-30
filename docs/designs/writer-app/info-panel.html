@@ -13,6 +13,7 @@
   * { box-sizing: border-box; }
   ::selection { background: #111; color: #fff; }
   button { font-family: inherit; }
+  strong, b { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -42,12 +43,12 @@
     font:400 15px/1.4 'Geist',system-ui,sans-serif;letter-spacing:0;display:flex;flex-direction:column}
   .wp button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;text-align:left;cursor:pointer;letter-spacing:0}
   .wp h3,.wp h4,.wp p{margin:0;letter-spacing:0} .wp svg{display:block;flex:none}
-  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:600;font-size:15px;line-height:1.2}
+  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:500;font-size:15px;line-height:1.2}
   .wp-st i{display:flex;gap:5px;align-items:center}
   .wp-top{height:52px;flex:none;display:flex;align-items:center;padding:0 4px;border-bottom:1px solid var(--rule)}
   .wp .wp-ib{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink)}
   .wp .wp-ib.on{background:var(--ink);color:#fff}
-  .wp-tt{flex:1;min-width:0;font:500 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  .wp-tt{flex:1;min-width:0;font:400 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
   .wp-tt small{font:400 12px/1 'Geist',system-ui,sans-serif;color:var(--ink3);margin-left:8px}
   .wp-body{flex:1;min-height:0;overflow:hidden;position:relative}
   .wp-tabs{flex:none;display:flex;height:90px;padding-bottom:34px;border-top:1px solid var(--rule);background:#fff}
@@ -75,7 +76,7 @@
   .wp-sheet.k{padding-bottom:0}
   .wp-grab{width:36px;height:4px;border-radius:2px;background:#d4d4d4;margin:8px auto 0;flex:none}
   .wp-sh{display:flex;align-items:center;min-height:52px;padding:0 4px 0 20px;flex:none}
-  .wp-sh h4{flex:1;font:500 17px/1.2 'Source Serif 4',Georgia,serif}
+  .wp-sh h4{flex:1;font:400 17px/1.2 'Source Serif 4',Georgia,serif}
   .wp-row{display:flex;align-items:center;gap:14px;min-height:52px;width:100%;padding:0 20px;border-bottom:1px solid var(--ruleS);font-size:16px}
   .wp .wp-row{padding:0 20px} .wp .wp-row.last{border-bottom:0}
   .wp-row>span:not(.wp-tg){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wp-row>em{font:400 14px/1.3 'Geist',system-ui,sans-serif;color:var(--ink3);flex:none}
@@ -93,7 +94,7 @@
   .wp-tg.on{background:var(--ink);border-color:var(--ink)} .wp-tg.on::after{left:22px;background:#fff}
   .wp-nav{position:absolute;z-index:3;top:0;bottom:0;left:0;width:326px;background:var(--off);display:flex;flex-direction:column}
   .wp-two{padding:14px 20px;border-bottom:1px solid var(--ruleS);display:block;width:100%}
-  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:500 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
+  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:400 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
   .wp-card{position:absolute;background:#fff;border:1px solid var(--rule);padding:12px 14px} .wp-card p{font:400 16px/1.4 'Source Serif 4',Georgia,serif;margin-top:4px}
   .wp-dlg{position:absolute;z-index:3;left:24px;right:24px;background:#fff;border:1px solid var(--rule);padding:24px}
   .wp-dlg h4{font:400 24px/1.2 'Source Serif 4',Georgia,serif} .wp-dlg p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink2)} .wp-act{display:flex;gap:10px;margin-top:24px}
@@ -155,7 +156,7 @@
       ${grp('Your spaces', 'padding:20px 24px 6px')}<div style="padding:0 4px">${row('Hollowmere', { v: '12 documents', e: 'chevron-right' })}${row('Thesis research', { v: '31 documents', e: 'chevron-right' })}${row('Journal', { v: '94 documents', e: 'chevron-right' })}${row('New space', { i: 'plus', last: 1 })}</div>`) + `<div style="flex:none;display:flex;justify-content:space-between;padding:0 24px 40px">${lk('Settings')}${lk('Sync a device')}${lk('Help')}</div>`],
     write: ['Writing, at rest', 'Text starts at 18 px. Every button is at least 44 px.', () => under() + tabs('Write')],
     typing: ['Writing, keyboard open', 'The tabs step aside and a format bar takes their place. Today a phone has no formatting buttons at all.', () => st() + top(bell) + body(`<div class="wp-doc" style="margin-top:-52px">${P(b1)}${P(b2)}${P('Mira walked the long way around the square. She did not look at the tower<span class="wp-caret"></span>')}</div>`) + fmt() + kb()],
-    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:500 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
+    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:400 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
       ${[['Manuscript', [['The bell-keeper', 1], ['Chapter 2, Tollhouse'], ['Untitled, Tuesday']]], ['World', [['Characters'], ['Places'], ['Lore and rules']]]].map(([g, r]) => `<div style="display:flex;align-items:flex-end;padding-right:4px"><div class="wp-grp" style="flex:1;padding-bottom:12px">${g}</div>${ib('plus', 'Add to ' + g)}</div>${r.map(([n, on]) => `<div style="display:flex;align-items:center;padding-right:4px;${on ? 'background:#fff;box-shadow:inset 2px 0 0 #111' : ''}"><button style="flex:1;height:48px;padding:0 20px;font-size:16px;${on ? 'font-weight:500' : 'color:var(--ink2)'}">${n}</button>${ib('ellipsis-vertical', n + ' menu').replace('var(--ink)', 'inherit')}</div>`).join('')}`).join('')}</div>
       <div style="border-top:1px solid var(--rule);padding-bottom:34px">${row('Library', { i: 'library', v: '18' })}${row('Notebooks', { i: 'notebook-pen', v: '3' })}${row('Home', { i: 'house', last: 1 })}</div></div>`],
     more: ['More', 'Space and app settings only. Anything about the open document sits under its own menu.', () => under() + tabs('More') + sheet(0, sh('More') + grp('Hollowmere', 'padding:4px 20px 6px') + row('Space settings', { i: 'settings' }) + row('Backups', { i: 'history' }) + grp('LIpsum Writer') + row('Settings', { i: 'sliders-horizontal' }) + row('Sync a device', { i: 'smartphone' }) + row('Help', { i: 'circle-help' }) + row('What\u2019s new', { i: 'info', last: 1 }))],
@@ -523,6 +524,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <script>
 "use strict";
 
+/* wsv2-shell.jsx */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -535,7 +537,6 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-/* wsv2-shell.jsx */
 // wsv2-shell.jsx — SHARED shell for all v2 workstreams.
 //
 // One implementation of the page chrome, used by WS1–4 v2. Each workstream
@@ -585,7 +586,7 @@ function V2Header(_ref2) {
     lede = _ref2.lede,
     note = _ref2.note,
     _ref2$status = _ref2.status,
-    status = _ref2$status === void 0 ? 'DRAFT' : _ref2$status;
+    status = _ref2$status === void 0 ? 'Draft' : _ref2$status;
   return /*#__PURE__*/React.createElement("header", {
     style: {
       borderBottom: "1px solid ".concat(V2_BW.ink),
@@ -597,16 +598,16 @@ function V2Header(_ref2) {
       display: 'flex',
       alignItems: 'baseline',
       gap: 16,
-      fontFamily: V2_MN,
-      fontSize: 10,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1.4
+      letterSpacing: 0
     }
-  }, /*#__PURE__*/React.createElement("span", null, "LIPSUM \xB7 DESIGN SYSTEM"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "WORKSTREAM ", String(n).padStart(2, '0'), " \xB7 v2"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "ANSWERS THE POSTURES CONTRACT"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "LIpsum \xB7 Design system"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "Workstream ", String(n).padStart(2, '0'), " \xB7 v2"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "Answers the postures contract"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement("span", null, status, " \xB7 JUN 2026")), /*#__PURE__*/React.createElement("h1", {
+  }), /*#__PURE__*/React.createElement("span", null, status, " \xB7 Jun 2026")), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: V2_SF,
       fontSize: 64,
@@ -675,10 +676,10 @@ function V2Section(_ref3) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
+      fontFamily: V2_SS,
       fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       lineHeight: 1,
       minWidth: 36
     }
@@ -741,38 +742,38 @@ function V2Card(_ref4) {
     style: {
       fontFamily: V2_SF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       color: V2_BW.ink,
       letterSpacing: -0.2,
       lineHeight: 1.1
     }
   }, name), source && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
-      color: V2_BW.ink4,
-      letterSpacing: 0.6,
+      fontFamily: V2_SS,
+      fontSize: 12,
+      color: V2_BW.ink3,
+      letterSpacing: 0,
       marginTop: 4
     }
   }, source), floor && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       marginTop: 8,
       paddingTop: 8,
       borderTop: "1px solid ".concat(V2_BW.ruleS)
     }
-  }, "FLOOR \xB7 ", floor), posture && /*#__PURE__*/React.createElement("div", {
+  }, "Floor \xB7 ", floor), posture && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       marginTop: 4
     }
-  }, "POSTURE \xB7 ", posture), desc && /*#__PURE__*/React.createElement("div", {
+  }, "Posture \xB7 ", posture), desc && /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: V2_SF,
       fontStyle: 'italic',
@@ -798,11 +799,11 @@ function V2StateLabel(_ref5) {
   var children = _ref5.children;
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
+      letterSpacing: 0,
+      textTransform: 'none',
       marginBottom: 8
     }
   }, children);
@@ -816,11 +817,11 @@ function V2Group(_ref6) {
     }
   }, label && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 10,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
+      letterSpacing: 0,
+      textTransform: 'none',
       borderBottom: "1px solid ".concat(V2_BW.rule),
       paddingBottom: 8,
       marginBottom: 16
@@ -843,7 +844,7 @@ function V2Glyph(_ref7) {
       color: on ? V2_BW.ink : V2_BW.ink3,
       fontFamily: V2_SS,
       fontSize: size === 28 ? 14 : 13,
-      fontWeight: on ? 600 : 400
+      fontWeight: on ? 500 : 400
     }
   }, children);
 }
@@ -1006,16 +1007,16 @@ function V2Locks(_ref11) {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: V2_MN,
-        fontSize: 10,
+        fontFamily: V2_SS,
+        fontSize: 12,
         color: V2_BW.ink3,
-        letterSpacing: 1
+        letterSpacing: 0
       }
     }, n), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: V2_SF,
         fontSize: 17,
-        fontWeight: 500,
+        fontWeight: 400,
         color: V2_BW.ink,
         letterSpacing: -0.2,
         lineHeight: 1.25
@@ -1038,15 +1039,15 @@ function V2Changes(_ref14) {
   var rows = _ref14.rows;
   var tagStyle = function tagStyle(tag) {
     return {
-      fontFamily: V2_MN,
-      fontSize: 9,
-      letterSpacing: 1,
+      fontFamily: V2_SS,
+      fontSize: 12,
+      letterSpacing: 0,
       padding: '2px 8px',
       alignSelf: 'start',
       marginTop: 2,
-      background: tag === 'CUT' ? V2_BW.ink : 'transparent',
-      color: tag === 'CUT' ? V2_BW.white : V2_BW.ink2,
-      border: "1px solid ".concat(tag === 'CUT' ? V2_BW.ink : V2_BW.rule),
+      background: tag === 'Cut' ? V2_BW.ink : 'transparent',
+      color: tag === 'Cut' ? V2_BW.white : V2_BW.ink2,
+      border: "1px solid ".concat(tag === 'Cut' ? V2_BW.ink : V2_BW.rule),
       whiteSpace: 'nowrap',
       justifySelf: 'start'
     };
@@ -1097,17 +1098,17 @@ function V2Footer(_ref17) {
       borderTop: "1px solid ".concat(V2_BW.ink),
       paddingTop: 18,
       marginTop: 24,
-      fontFamily: V2_MN,
-      fontSize: 10,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       display: 'flex'
     }
   }, /*#__PURE__*/React.createElement("span", null, left), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement("span", null, "LIPSUM \xB7 JUN 2026"));
+  }), /*#__PURE__*/React.createElement("span", null, "LIpsum \xB7 Jun 2026"));
 }
 Object.assign(window, {
   V2_BW: V2_BW,
@@ -1181,11 +1182,11 @@ function V2RailTooltip(_ref) {
       border: "1px solid ".concat(W4_BW.rule),
       padding: '4px 10px',
       whiteSpace: 'nowrap',
-      fontFamily: W4_MN,
-      fontSize: 9,
+      fontFamily: W4_SS,
+      fontSize: 12,
       color: W4_BW.ink2,
-      letterSpacing: 0.8,
-      textTransform: 'uppercase'
+      letterSpacing: 0,
+      textTransform: 'none'
     }
   }, children);
 }
@@ -1227,7 +1228,7 @@ function V2DockRail(_ref2) {
         color: on ? W4_BW.white : W4_BW.ink3,
         fontFamily: W4_SS,
         fontSize: 14,
-        fontWeight: on ? 600 : 400,
+        fontWeight: on ? 500 : 400,
         cursor: 'pointer'
       }
     }, glyph, tooltipFor === id && /*#__PURE__*/React.createElement(V2RailTooltip, null, label));
@@ -1261,10 +1262,10 @@ function V2Dock(_ref4) {
   }, gripVisible && /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
-      left: -2,
+      left: -1,
       top: 0,
       bottom: 0,
-      width: 3,
+      width: 1,
       background: W4_BW.ink,
       cursor: 'col-resize'
     }
@@ -1278,11 +1279,11 @@ function V2Dock(_ref4) {
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
-      fontFamily: W4_MN,
-      fontSize: 9,
+      fontFamily: W4_SS,
+      fontSize: 12,
       color: W4_BW.ink3,
-      letterSpacing: 1.2,
-      textTransform: 'uppercase'
+      letterSpacing: 0,
+      textTransform: 'none'
     }
   }, eyebrow), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -1330,12 +1331,13 @@ function V2DockTabs(_ref5) {
         flex: 1,
         textAlign: 'center',
         padding: '8px 0 7px',
-        fontFamily: W4_MN,
-        fontSize: 9,
-        letterSpacing: 1,
-        textTransform: 'uppercase',
-        color: on ? W4_BW.ink : W4_BW.ink4,
-        borderBottom: "2px solid ".concat(on ? W4_BW.ink : 'transparent'),
+        fontFamily: W4_SS,
+        fontSize: 12,
+        letterSpacing: 0,
+        textTransform: 'none',
+        color: on ? W4_BW.ink : W4_BW.ink3,
+        fontWeight: on ? 500 : 400,
+        borderBottom: "1px solid ".concat(on ? W4_BW.ink : 'transparent'),
         marginBottom: -1,
         cursor: 'pointer'
       }
@@ -1363,9 +1365,9 @@ function V2MetaPill(_ref7) {
     strong = _ref7$strong === void 0 ? false : _ref7$strong;
   return /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: W4_MN,
-      fontSize: 9,
-      letterSpacing: 0.8,
+      fontFamily: W4_SS,
+      fontSize: 12,
+      letterSpacing: 0,
       padding: '2px 8px',
       background: strong ? W4_BW.ink : 'transparent',
       color: strong ? W4_BW.white : W4_BW.ink3,
@@ -1380,7 +1382,7 @@ function V2TagChip(_ref8) {
   return /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: W4_SS,
-      fontSize: 11,
+      fontSize: 12,
       color: W4_BW.ink2,
       border: "1px solid ".concat(W4_BW.rule),
       padding: '2px 8px',
@@ -1413,9 +1415,9 @@ function V2AuthorAvatar(_ref9) {
       border: "1px solid ".concat(W4_BW.rule),
       background: ink ? W4_BW.ink : W4_BW.white,
       color: ink ? W4_BW.white : W4_BW.ink2,
-      fontFamily: W4_MN,
-      fontSize: 9,
-      letterSpacing: 0.6
+      fontFamily: W4_SS,
+      fontSize: 12,
+      letterSpacing: 0
     }
   }, initial);
 }
@@ -1448,7 +1450,7 @@ function V2RadioRow(_ref0) {
     style: {
       width: 6,
       height: 6,
-      borderRadius: 6,
+      borderRadius: 0,
       background: W4_BW.ink
     }
   })), /*#__PURE__*/React.createElement("span", {
@@ -1468,7 +1470,7 @@ function V2RadioRow(_ref0) {
     style: {
       fontFamily: W4_SF,
       fontStyle: 'italic',
-      fontSize: 11,
+      fontSize: 12,
       color: W4_BW.ink3,
       lineHeight: 1.45,
       marginTop: 1,
@@ -1512,8 +1514,8 @@ function V2FakeWorldRail(_ref1) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: W4_MN,
-        fontSize: 10,
+        fontFamily: W4_SS,
+        fontSize: 12,
         fontWeight: 500
       }
     }, c);
@@ -1532,19 +1534,19 @@ function V2FakeWorldRail(_ref1) {
 function V2FakeSidebar(_ref10) {
   var h = _ref10.h;
   var items = [{
-    section: 'CHAPTERS'
+    section: 'Chapters'
   }, {
-    label: 'CH. 7 · last morning',
+    label: 'Ch. 7 · last morning',
     meta: '32%',
     active: true
   }, {
-    label: 'CH. 8',
+    label: 'Ch. 8',
     meta: '—'
   }, {
-    label: 'CH. 9',
+    label: 'Ch. 9',
     meta: '—'
   }, {
-    section: 'CHARACTERS'
+    section: 'Characters'
   }, {
     label: 'Mira'
   }, {
@@ -1570,19 +1572,19 @@ function V2FakeSidebar(_ref10) {
     style: {
       fontFamily: W4_SF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       color: W4_BW.ink,
       letterSpacing: -0.2
     }
   }, "Hollowmere"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: W4_MN,
-      fontSize: 9,
+      fontFamily: W4_SS,
+      fontSize: 12,
       color: W4_BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       marginTop: 3
     }
-  }, "PRIVATE \xB7 LOCAL \xB7 14d")), /*#__PURE__*/React.createElement("div", {
+  }, "Private \xB7 Local \xB7 14d")), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '10px 0'
     }
@@ -1592,10 +1594,10 @@ function V2FakeSidebar(_ref10) {
         key: i,
         style: {
           padding: '10px 18px 4px',
-          fontFamily: W4_MN,
-          fontSize: 9,
-          color: W4_BW.ink4,
-          letterSpacing: 0.8
+          fontFamily: W4_SS,
+          fontSize: 12,
+          color: W4_BW.ink3,
+          letterSpacing: 0
         }
       }, it.section);
     }
@@ -1606,7 +1608,7 @@ function V2FakeSidebar(_ref10) {
         display: 'flex',
         gap: 8,
         background: it.active ? W4_BW.white : 'transparent',
-        borderLeft: "2px solid ".concat(it.active ? W4_BW.ink : 'transparent'),
+        borderLeft: "1px solid ".concat(it.active ? W4_BW.ink : 'transparent'),
         marginLeft: -1
       }
     }, /*#__PURE__*/React.createElement("span", {
@@ -1619,9 +1621,9 @@ function V2FakeSidebar(_ref10) {
       }
     }, it.label), it.meta && /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: W4_MN,
-        fontSize: 9,
-        color: W4_BW.ink4
+        fontFamily: W4_SS,
+        fontSize: 12,
+        color: W4_BW.ink3
       }
     }, it.meta));
   })));
@@ -1636,12 +1638,12 @@ function V2FakeWritingColumn(_ref11) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: W4_MN,
-      fontSize: 9,
+      fontFamily: W4_SS,
+      fontSize: 12,
       color: W4_BW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "HOLLOWMERE \xB7 CH. 7"), /*#__PURE__*/React.createElement("h1", {
+  }, "Hollowmere \xB7 Ch. 7"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: W4_SF,
       fontSize: 28,
@@ -1699,13 +1701,13 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* sidepanels-sections.jsx */
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* sidepanels-sections.jsx */
 // sidepanels-sections.jsx — Side panels spec: the Info dock, ADHD-first.
 // Uses wsv2-shell.jsx (V2*) and ws4v2-primitives.jsx (V2Dock, fixtures).
 //
@@ -1741,11 +1743,11 @@ function SPRow(_ref) {
     style: {
       width: 84,
       flexShrink: 0,
-      fontFamily: SP_MN,
-      fontSize: 9,
-      color: SP_BW.ink4,
-      letterSpacing: 0.8,
-      textTransform: 'uppercase'
+      fontFamily: SP_SS,
+      fontSize: 12,
+      color: SP_BW.ink3,
+      letterSpacing: 0,
+      textTransform: 'none'
     }
   }, label), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -1764,10 +1766,10 @@ function SPRow(_ref) {
   }, value), trailing && /*#__PURE__*/React.createElement("span", {
     style: {
       flexShrink: 0,
-      fontFamily: SP_MN,
-      fontSize: 9,
-      color: SP_BW.ink4,
-      letterSpacing: 0.4
+      fontFamily: SP_SS,
+      fontSize: 12,
+      color: SP_BW.ink3,
+      letterSpacing: 0
     }
   }, trailing));
 }
@@ -1794,19 +1796,19 @@ function SPStats(_ref2) {
       style: {
         fontFamily: SP_SF,
         fontSize: quiet ? 16 : 19,
-        fontWeight: quiet ? 400 : 500,
+        fontWeight: 400,
         color: quiet ? SP_BW.ink2 : SP_BW.ink,
         letterSpacing: -0.3,
         lineHeight: 1
       }
     }, n), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: SP_MN,
-        fontSize: 8,
-        color: SP_BW.ink4,
-        letterSpacing: 1,
+        fontFamily: SP_SS,
+        fontSize: 12,
+        color: SP_BW.ink3,
+        letterSpacing: 0,
         marginTop: 6,
-        textTransform: 'uppercase'
+        textTransform: 'none'
       }
     }, l));
   };
@@ -1841,9 +1843,9 @@ function SPChips(_ref3) {
         key: o,
         style: {
           fontFamily: SP_SS,
-          fontSize: 11.5,
+          fontSize: 12,
           fontWeight: on ? 500 : 400,
-          color: on ? SP_BW.ink : SP_BW.ink4,
+          color: on ? SP_BW.ink : SP_BW.ink3,
           borderBottom: "1px solid ".concat(on ? SP_BW.ink : 'transparent'),
           paddingBottom: 2,
           cursor: 'pointer',
@@ -1864,7 +1866,7 @@ function SPChips(_ref3) {
       key: o,
       style: {
         fontFamily: SP_SS,
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: on ? 500 : 400,
         padding: '4px 10px',
         cursor: 'pointer',
@@ -1884,25 +1886,25 @@ function SPChoiceRow(_ref4) {
     options = _ref4.options,
     active = _ref4.active,
     _ref4$labelW = _ref4.labelW,
-    labelW = _ref4$labelW === void 0 ? 84 : _ref4$labelW,
+    labelW = _ref4$labelW === void 0 ? 56 : _ref4$labelW,
     _ref4$quiet = _ref4.quiet,
     quiet = _ref4$quiet === void 0 ? false : _ref4$quiet;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       alignItems: 'center',
-      gap: 12,
+      gap: 8,
       padding: '8px 0'
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       width: labelW,
       flexShrink: 0,
-      fontFamily: SP_MN,
-      fontSize: 9,
-      color: SP_BW.ink4,
-      letterSpacing: 0.8,
-      textTransform: 'uppercase'
+      fontFamily: SP_SS,
+      fontSize: 12,
+      color: SP_BW.ink3,
+      letterSpacing: 0,
+      textTransform: 'none'
     }
   }, label), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -1941,11 +1943,11 @@ function SPTarget(_ref5) {
     style: {
       width: 84,
       flexShrink: 0,
-      fontFamily: SP_MN,
-      fontSize: 9,
-      color: SP_BW.ink4,
-      letterSpacing: 0.8,
-      textTransform: 'uppercase'
+      fontFamily: SP_SS,
+      fontSize: 12,
+      color: SP_BW.ink3,
+      letterSpacing: 0,
+      textTransform: 'none'
     }
   }, label), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -1953,7 +1955,7 @@ function SPTarget(_ref5) {
       textAlign: 'right',
       fontFamily: SP_SS,
       fontSize: 13,
-      fontWeight: quiet ? 400 : 500,
+      fontWeight: 400,
       color: quiet ? SP_BW.ink2 : SP_BW.ink,
       whiteSpace: 'nowrap'
     }
@@ -1976,14 +1978,14 @@ function SPTarget(_ref5) {
   })), /*#__PURE__*/React.createElement("div", {
     style: {
       textAlign: 'right',
-      fontFamily: SP_MN,
-      fontSize: 9,
-      color: SP_BW.ink4,
-      letterSpacing: 0.6,
+      fontFamily: SP_SS,
+      fontSize: 12,
+      color: SP_BW.ink3,
+      letterSpacing: 0,
       marginTop: 6,
       whiteSpace: 'nowrap'
     }
-  }, left > 0 ? "".concat(left.toLocaleString(), " TO GO") : 'MET ✓'));
+  }, left > 0 ? "".concat(left.toLocaleString(), " to go") : 'Met ✓'));
 }
 
 // Live preview line — shows the chosen face/size so the writer never has
@@ -2008,14 +2010,14 @@ function SPPreview(_ref6) {
     }
   }, "The bell-keeper rang on the wrong morning."), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: SP_MN,
-      fontSize: 8,
-      color: SP_BW.ink4,
-      letterSpacing: 1,
+      fontFamily: SP_SS,
+      fontSize: 12,
+      color: SP_BW.ink3,
+      letterSpacing: 0,
       marginTop: 7,
-      textTransform: 'uppercase'
+      textTransform: 'none'
     }
-  }, "preview"));
+  }, "Preview"));
 }
 
 // Group divider: one rule + optional eyebrow, generous air above and below.
@@ -2030,11 +2032,11 @@ function SPGroup(_ref7) {
     }
   }, label && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: SP_MN,
-      fontSize: 8,
-      color: SP_BW.ink4,
-      letterSpacing: 1.2,
-      textTransform: 'uppercase',
+      fontFamily: SP_SS,
+      fontSize: 12,
+      color: SP_BW.ink3,
+      letterSpacing: 0,
+      textTransform: 'none',
       paddingBottom: 6
     }
   }, label), children);
@@ -2045,7 +2047,7 @@ function SPInfoDock(_ref8) {
   var _ref8$w = _ref8.w,
     w = _ref8$w === void 0 ? 280 : _ref8$w,
     _ref8$h = _ref8.h,
-    h = _ref8$h === void 0 ? 560 : _ref8$h,
+    h = _ref8$h === void 0 ? 600 : _ref8$h,
     _ref8$face = _ref8.face,
     face = _ref8$face === void 0 ? 0 : _ref8$face,
     _ref8$size = _ref8.size,
@@ -2075,13 +2077,13 @@ function SPInfoDock(_ref8) {
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
-      fontFamily: SP_MN,
-      fontSize: 9,
-      color: SP_BW.ink4,
-      letterSpacing: 1.2,
-      textTransform: 'uppercase'
+      fontFamily: SP_SS,
+      fontSize: 12,
+      color: SP_BW.ink3,
+      letterSpacing: 0,
+      textTransform: 'none'
     }
-  }, "DOC \xB7 INFO"), /*#__PURE__*/React.createElement("span", {
+  }, "Doc \xB7 Info"), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 24,
       height: 24,
@@ -2118,7 +2120,7 @@ function SPInfoDock(_ref8) {
   }), /*#__PURE__*/React.createElement(SPRow, {
     label: "due",
     value: "Fri \xB7 Jul 10",
-    trailing: "IN 4 DAYS",
+    trailing: "In 4 days",
     quiet: quiet
   })), /*#__PURE__*/React.createElement(SPGroup, {
     label: "editor type"
@@ -2142,12 +2144,12 @@ function SPInfoDock(_ref8) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: SP_MN,
-      fontSize: 9,
-      color: SP_BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: SP_SS,
+      fontSize: 12,
+      color: SP_BW.ink3,
+      letterSpacing: 0
     }
-  }, "SAVED \xB7 NOW \xB7 LOCAL")));
+  }, "Saved \xB7 Now \xB7 Local")));
 }
 
 // ═══════ sections ════════════════════════════════════════════════════
@@ -2157,7 +2159,7 @@ function SPAnatomySection() {
     V2Section = _window.V2Section,
     V2Card = _window.V2Card,
     V2StateLabel = _window.V2StateLabel;
-  var notes = [['01', 'Stat strip', 'Words · chars · reading time in one glance-block. Numbers first; captions beneath at 8px.'], ['02', 'Fact rows', 'One line per fact. Rows inside a group separate by whitespace; hairlines mark group boundaries, never individual rows.'], ['03', 'Status chips', 'All three states visible at rest. No dropdown — the current state and its alternatives are the same glance, one tap apart.'], ['04', 'Target row', "The word count rendered against its goal: fill bar plus \"796 TO GO\". Progress motivates where a bare number doesn\u2019t."], ['05', 'Due row', 'The date plus the distance ("IN 4 DAYS") — computed so the writer never does calendar math.'], ['06', 'Editor type', 'One group, one rule above it. Typeface and size as single chip-rows; a live preview line shows the result.'], ['07', 'Footer', 'Save state lives in the footer, mono, quiet. Routine saves never toast.']];
+  var notes = [['01', 'Stat strip', 'Words · chars · reading time in one glance-block. Numbers first; captions beneath at 12px.'], ['02', 'Fact rows', 'One line per fact. Rows inside a group separate by whitespace; hairlines mark group boundaries, never individual rows.'], ['03', 'Status chips', 'All three states visible at rest. No dropdown — the current state and its alternatives are the same glance, one tap apart.'], ['04', 'Target row', "The word count rendered against its goal: fill bar plus \"796 to go\". Progress motivates where a bare number doesn\u2019t."], ['05', 'Due row', 'The date plus the distance ("in 4 days") — computed so the writer never does calendar math.'], ['06', 'Editor type', 'One group, one rule above it. Typeface and size as single chip-rows; a live preview line shows the result.'], ['07', 'Footer', 'Save state lives in the footer, quiet. Routine saves never toast.']];
   return /*#__PURE__*/React.createElement(V2Section, {
     n: 2,
     id: "anatomy",
@@ -2177,7 +2179,7 @@ function SPAnatomySection() {
       alignItems: 'flex-start',
       flexWrap: 'wrap'
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "the dock \xB7 280 \xD7 560"), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "the dock \xB7 280 \xD7 600"), /*#__PURE__*/React.createElement("div", {
     style: {
       border: "1px solid ".concat(SP_BW.rule)
     }
@@ -2204,16 +2206,16 @@ function SPAnatomySection() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: SP_MN,
-        fontSize: 9,
-        color: SP_BW.ink4,
-        letterSpacing: 1
+        fontFamily: SP_SS,
+        fontSize: 12,
+        color: SP_BW.ink3,
+        letterSpacing: 0
       }
     }, n), /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: SP_SF,
         fontSize: 14,
-        fontWeight: 500,
+        fontWeight: 400,
         color: SP_BW.ink,
         letterSpacing: -0.1
       }
@@ -2250,7 +2252,7 @@ function SPRowSection() {
     n: 3,
     id: "row",
     title: "The row",
-    intro: "One primitive carries the panel: label 84px mono left, value right, optional trailing meta. Rows separate by rhythm, not rules."
+    intro: "One primitive carries the panel: label left, value right, optional trailing meta. Rows separate by rhythm, not rules."
   }, /*#__PURE__*/React.createElement(V2Card, {
     name: "InfoRow",
     source: "side panels \xB7 atom",
@@ -2274,7 +2276,7 @@ function SPRowSection() {
   })), box('with trailing meta', /*#__PURE__*/React.createElement(SPRow, {
     label: "due",
     value: "Fri \xB7 Jul 10",
-    trailing: "IN 4 DAYS"
+    trailing: "In 4 days"
   })), box('empty · quiet affordance', /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -2285,19 +2287,19 @@ function SPRowSection() {
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       width: 84,
-      fontFamily: SP_MN,
-      fontSize: 9,
-      color: SP_BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SP_SS,
+      fontSize: 12,
+      color: SP_BW.ink3,
+      letterSpacing: 0
     }
-  }, "DUE"), /*#__PURE__*/React.createElement("span", {
+  }, "Due"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
       textAlign: 'right',
       fontFamily: SP_SF,
       fontStyle: 'italic',
       fontSize: 13,
-      color: SP_BW.ink4,
+      color: SP_BW.ink3,
       cursor: 'pointer'
     }
   }, "set a date\u2026"))))), /*#__PURE__*/React.createElement(V2Card, {
@@ -2329,19 +2331,19 @@ function SPRowSection() {
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       width: 84,
-      fontFamily: SP_MN,
-      fontSize: 9,
-      color: SP_BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SP_SS,
+      fontSize: 12,
+      color: SP_BW.ink3,
+      letterSpacing: 0
     }
-  }, "TARGET"), /*#__PURE__*/React.createElement("span", {
+  }, "Target"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
       textAlign: 'right',
       fontFamily: SP_SF,
       fontStyle: 'italic',
       fontSize: 13,
-      color: SP_BW.ink4,
+      color: SP_BW.ink3,
       cursor: 'pointer'
     }
   }, "set a goal\u2026"))))));
@@ -2385,7 +2387,7 @@ function SPTypeSection() {
     source: "side panels \xB7 pattern",
     floor: "ChipGroup (DS \xA73.10)",
     posture: "04 \xB7 show, don't make them imagine",
-    desc: "DS ChipGroup grammar \u2014 11px sans, ink fill on active. Size labels compress to S / M / L / XL so four options hold one line.",
+    desc: "DS ChipGroup grammar \u2014 12px sans, ink fill on active. Size labels compress to S / M / L / XL so four options hold one line.",
     pad: 40
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2444,7 +2446,7 @@ function SPRail(_ref1) {
         color: on ? SP_BW.white : SP_BW.ink3,
         fontFamily: SP_SS,
         fontSize: 14,
-        fontWeight: on ? 600 : 400,
+        fontWeight: on ? 500 : 400,
         cursor: 'pointer'
       }
     }, glyph);
@@ -2595,14 +2597,14 @@ function SidePanelsApp() {
     SPTypeSection = _window.SPTypeSection,
     SPQuietSection = _window.SPQuietSection,
     SPCompositionSection = _window.SPCompositionSection;
-  var locks = [['01', 'One line, one fact', 'Label and value share a baseline. A row is 30px, never wraps; long values truncate and reveal on hover. Two-line label-over-value blocks are a denied pattern in docks.'], ['02', 'Everything visible at rest', "No dropdown hides the current state\u2019s alternatives; no control lives below a scroll. The whole panel fits one screenful. Hairlines mark group boundaries, never individual rows. If a new row doesn\u2019t fit, an old row must earn its place or leave."], ['03', 'Progress over numbers', "Any count with a target renders against it \u2014 fill bar, distance remaining, MET \u2713. A bare number asks the writer to do arithmetic; the panel does it instead. Same for dates: due date always carries \"in N days\"."], ['04', "Show, don\u2019t make them imagine", "Type controls carry a live preview line in the chosen face and size. No setting\u2019s effect is held in working memory, and changes apply to the editor behind the dock instantly."], ['05', "It\u2019s a dock, not a tab", 'InfoDock obeys every WS4 lock: invoked from the rail, pushes the page, one dock at a time, width and open-state remembered per space. Editor type is per-device; doc facts are per-doc.']];
+  var locks = [['01', 'One line, one fact', 'Label and value share a baseline. A row is 30px, never wraps; long values truncate and reveal on hover. Two-line label-over-value blocks are a denied pattern in docks.'], ['02', 'Everything visible at rest', "No dropdown hides the current state\u2019s alternatives; no control lives below a scroll. The whole panel fits one screenful. Hairlines mark group boundaries, never individual rows. If a new row doesn\u2019t fit, an old row must earn its place or leave."], ['03', 'Progress over numbers', "Any count with a target renders against it \u2014 fill bar, distance remaining, met \u2713. A bare number asks the writer to do arithmetic; the panel does it instead. Same for dates: due date always carries \"in N days\"."], ['04', "Show, don\u2019t make them imagine", "Type controls carry a live preview line in the chosen face and size. No setting\u2019s effect is held in working memory, and changes apply to the editor behind the dock instantly."], ['05', "It\u2019s a dock, not a tab", 'InfoDock obeys every WS4 lock: invoked from the rail, pushes the page, one dock at a time, width and open-state remembered per space. Editor type is per-device; doc facts are per-doc.']];
   return /*#__PURE__*/React.createElement(V2Page, null, /*#__PURE__*/React.createElement(V2Header, {
     n: 5,
     title: "Side panels",
     tail: "the Info dock, redrawn for attention.",
     lede: /*#__PURE__*/React.createElement("span", null, "The Info panel as a WS4-family dock, built for ADHD attention: ", /*#__PURE__*/React.createElement("strong", null, "one line per fact, every option visible at rest, progress instead of raw numbers, and a live preview instead of imagination"), ". One screenful. One hairline. The rest is air."),
     note: "Five locks, one dock in two volumes, three atoms, one composition. Read the locks and the anatomy card and you've reviewed this document.",
-    status: "DRAFT"
+    status: "Draft"
   }), /*#__PURE__*/React.createElement(V2Section, {
     n: 1,
     id: "locks",
@@ -2621,7 +2623,7 @@ function SidePanelsApp() {
     scale: "0.93",
     screens: "info,infopeek,infotarget"
   })), /*#__PURE__*/React.createElement(V2Footer, {
-    left: "SIDE PANELS \xB7 v1 \xB7 DRAFT \xB7 InfoDock \xB7 InfoRow \xB7 TargetRow \xB7 TypeControls"
+    left: "Side panels \xB7 v1 \xB7 draft \xB7 InfoDock \xB7 InfoRow \xB7 TargetRow \xB7 TypeControls"
   }));
 }
 window.__SidePanelsApp = SidePanelsApp;

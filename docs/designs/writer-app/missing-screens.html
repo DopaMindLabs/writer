@@ -13,6 +13,7 @@
   * { box-sizing: border-box; }
   ::selection { background: #111; color: #fff; }
   button { font-family: inherit; }
+  strong, b { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -27,7 +28,7 @@
     <line x1="220" y1="360" x2="440" y2="360" stroke="#a3a3a3" stroke-width="4"/>
     <line x1="660" y1="320" x2="940" y2="320" stroke="#111111" stroke-width="6"/>
     <line x1="660" y1="360" x2="880" y2="360" stroke="#a3a3a3" stroke-width="4"/>
-    <text x="200" y="650" font-family="monospace" font-size="30" fill="#737373" letter-spacing="4">WORKSTREAM 03 · v2</text>
+    <text x="200" y="650" font-family="monospace" font-size="30" fill="#737373" letter-spacing="4">Workstream 03 · v2</text>
   </svg>
 </template>
 <div id="root"></div>
@@ -56,12 +57,12 @@
     font:400 15px/1.4 'Geist',system-ui,sans-serif;letter-spacing:0;display:flex;flex-direction:column}
   .wp button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;text-align:left;cursor:pointer;letter-spacing:0}
   .wp h3,.wp h4,.wp p{margin:0;letter-spacing:0} .wp svg{display:block;flex:none}
-  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:600;font-size:15px;line-height:1.2}
+  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:500;font-size:15px;line-height:1.2}
   .wp-st i{display:flex;gap:5px;align-items:center}
   .wp-top{height:52px;flex:none;display:flex;align-items:center;padding:0 4px;border-bottom:1px solid var(--rule)}
   .wp .wp-ib{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink)}
   .wp .wp-ib.on{background:var(--ink);color:#fff}
-  .wp-tt{flex:1;min-width:0;font:500 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  .wp-tt{flex:1;min-width:0;font:400 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
   .wp-tt small{font:400 12px/1 'Geist',system-ui,sans-serif;color:var(--ink3);margin-left:8px}
   .wp-body{flex:1;min-height:0;overflow:hidden;position:relative}
   .wp-tabs{flex:none;display:flex;height:90px;padding-bottom:34px;border-top:1px solid var(--rule);background:#fff}
@@ -89,7 +90,7 @@
   .wp-sheet.k{padding-bottom:0}
   .wp-grab{width:36px;height:4px;border-radius:2px;background:#d4d4d4;margin:8px auto 0;flex:none}
   .wp-sh{display:flex;align-items:center;min-height:52px;padding:0 4px 0 20px;flex:none}
-  .wp-sh h4{flex:1;font:500 17px/1.2 'Source Serif 4',Georgia,serif}
+  .wp-sh h4{flex:1;font:400 17px/1.2 'Source Serif 4',Georgia,serif}
   .wp-row{display:flex;align-items:center;gap:14px;min-height:52px;width:100%;padding:0 20px;border-bottom:1px solid var(--ruleS);font-size:16px}
   .wp .wp-row{padding:0 20px} .wp .wp-row.last{border-bottom:0}
   .wp-row>span:not(.wp-tg){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wp-row>em{font:400 14px/1.3 'Geist',system-ui,sans-serif;color:var(--ink3);flex:none}
@@ -107,7 +108,7 @@
   .wp-tg.on{background:var(--ink);border-color:var(--ink)} .wp-tg.on::after{left:22px;background:#fff}
   .wp-nav{position:absolute;z-index:3;top:0;bottom:0;left:0;width:326px;background:var(--off);display:flex;flex-direction:column}
   .wp-two{padding:14px 20px;border-bottom:1px solid var(--ruleS);display:block;width:100%}
-  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:500 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
+  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:400 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
   .wp-card{position:absolute;background:#fff;border:1px solid var(--rule);padding:12px 14px} .wp-card p{font:400 16px/1.4 'Source Serif 4',Georgia,serif;margin-top:4px}
   .wp-dlg{position:absolute;z-index:3;left:24px;right:24px;background:#fff;border:1px solid var(--rule);padding:24px}
   .wp-dlg h4{font:400 24px/1.2 'Source Serif 4',Georgia,serif} .wp-dlg p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink2)} .wp-act{display:flex;gap:10px;margin-top:24px}
@@ -169,7 +170,7 @@
       ${grp('Your spaces', 'padding:20px 24px 6px')}<div style="padding:0 4px">${row('Hollowmere', { v: '12 documents', e: 'chevron-right' })}${row('Thesis research', { v: '31 documents', e: 'chevron-right' })}${row('Journal', { v: '94 documents', e: 'chevron-right' })}${row('New space', { i: 'plus', last: 1 })}</div>`) + `<div style="flex:none;display:flex;justify-content:space-between;padding:0 24px 40px">${lk('Settings')}${lk('Sync a device')}${lk('Help')}</div>`],
     write: ['Writing, at rest', 'Text starts at 18 px. Every button is at least 44 px.', () => under() + tabs('Write')],
     typing: ['Writing, keyboard open', 'The tabs step aside and a format bar takes their place. Today a phone has no formatting buttons at all.', () => st() + top(bell) + body(`<div class="wp-doc" style="margin-top:-52px">${P(b1)}${P(b2)}${P('Mira walked the long way around the square. She did not look at the tower<span class="wp-caret"></span>')}</div>`) + fmt() + kb()],
-    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:500 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
+    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:400 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
       ${[['Manuscript', [['The bell-keeper', 1], ['Chapter 2, Tollhouse'], ['Untitled, Tuesday']]], ['World', [['Characters'], ['Places'], ['Lore and rules']]]].map(([g, r]) => `<div style="display:flex;align-items:flex-end;padding-right:4px"><div class="wp-grp" style="flex:1;padding-bottom:12px">${g}</div>${ib('plus', 'Add to ' + g)}</div>${r.map(([n, on]) => `<div style="display:flex;align-items:center;padding-right:4px;${on ? 'background:#fff;box-shadow:inset 2px 0 0 #111' : ''}"><button style="flex:1;height:48px;padding:0 20px;font-size:16px;${on ? 'font-weight:500' : 'color:var(--ink2)'}">${n}</button>${ib('ellipsis-vertical', n + ' menu').replace('var(--ink)', 'inherit')}</div>`).join('')}`).join('')}</div>
       <div style="border-top:1px solid var(--rule);padding-bottom:34px">${row('Library', { i: 'library', v: '18' })}${row('Notebooks', { i: 'notebook-pen', v: '3' })}${row('Home', { i: 'house', last: 1 })}</div></div>`],
     more: ['More', 'Space and app settings only. Anything about the open document sits under its own menu.', () => under() + tabs('More') + sheet(0, sh('More') + grp('Hollowmere', 'padding:4px 20px 6px') + row('Space settings', { i: 'settings' }) + row('Backups', { i: 'history' }) + grp('LIpsum Writer') + row('Settings', { i: 'sliders-horizontal' }) + row('Sync a device', { i: 'smartphone' }) + row('Help', { i: 'circle-help' }) + row('What\u2019s new', { i: 'info', last: 1 }))],
@@ -537,6 +538,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <script>
 "use strict";
 
+/* wsv2-shell.jsx */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -549,7 +551,6 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-/* wsv2-shell.jsx */
 // wsv2-shell.jsx — SHARED shell for all v2 workstreams.
 //
 // One implementation of the page chrome, used by WS1–4 v2. Each workstream
@@ -599,7 +600,7 @@ function V2Header(_ref2) {
     lede = _ref2.lede,
     note = _ref2.note,
     _ref2$status = _ref2.status,
-    status = _ref2$status === void 0 ? 'DRAFT' : _ref2$status;
+    status = _ref2$status === void 0 ? 'Draft' : _ref2$status;
   return /*#__PURE__*/React.createElement("header", {
     style: {
       borderBottom: "1px solid ".concat(V2_BW.ink),
@@ -611,16 +612,16 @@ function V2Header(_ref2) {
       display: 'flex',
       alignItems: 'baseline',
       gap: 16,
-      fontFamily: V2_MN,
-      fontSize: 10,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1.4
+      letterSpacing: 0
     }
-  }, /*#__PURE__*/React.createElement("span", null, "LIPSUM \xB7 DESIGN SYSTEM"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "WORKSTREAM ", String(n).padStart(2, '0'), " \xB7 v2"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "ANSWERS THE POSTURES CONTRACT"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "LIpsum \xB7 Design system"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "Workstream ", String(n).padStart(2, '0'), " \xB7 v2"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "Answers the postures contract"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement("span", null, status, " \xB7 JUN 2026")), /*#__PURE__*/React.createElement("h1", {
+  }), /*#__PURE__*/React.createElement("span", null, status, " \xB7 Jun 2026")), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: V2_SF,
       fontSize: 64,
@@ -689,10 +690,10 @@ function V2Section(_ref3) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
+      fontFamily: V2_SS,
       fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       lineHeight: 1,
       minWidth: 36
     }
@@ -755,38 +756,38 @@ function V2Card(_ref4) {
     style: {
       fontFamily: V2_SF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       color: V2_BW.ink,
       letterSpacing: -0.2,
       lineHeight: 1.1
     }
   }, name), source && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
-      color: V2_BW.ink4,
-      letterSpacing: 0.6,
+      fontFamily: V2_SS,
+      fontSize: 12,
+      color: V2_BW.ink3,
+      letterSpacing: 0,
       marginTop: 4
     }
   }, source), floor && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       marginTop: 8,
       paddingTop: 8,
       borderTop: "1px solid ".concat(V2_BW.ruleS)
     }
-  }, "FLOOR \xB7 ", floor), posture && /*#__PURE__*/React.createElement("div", {
+  }, "Floor \xB7 ", floor), posture && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       marginTop: 4
     }
-  }, "POSTURE \xB7 ", posture), desc && /*#__PURE__*/React.createElement("div", {
+  }, "Posture \xB7 ", posture), desc && /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: V2_SF,
       fontStyle: 'italic',
@@ -812,11 +813,11 @@ function V2StateLabel(_ref5) {
   var children = _ref5.children;
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
+      letterSpacing: 0,
+      textTransform: 'none',
       marginBottom: 8
     }
   }, children);
@@ -830,11 +831,11 @@ function V2Group(_ref6) {
     }
   }, label && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 10,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
+      letterSpacing: 0,
+      textTransform: 'none',
       borderBottom: "1px solid ".concat(V2_BW.rule),
       paddingBottom: 8,
       marginBottom: 16
@@ -857,7 +858,7 @@ function V2Glyph(_ref7) {
       color: on ? V2_BW.ink : V2_BW.ink3,
       fontFamily: V2_SS,
       fontSize: size === 28 ? 14 : 13,
-      fontWeight: on ? 600 : 400
+      fontWeight: on ? 500 : 400
     }
   }, children);
 }
@@ -1020,16 +1021,16 @@ function V2Locks(_ref11) {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: V2_MN,
-        fontSize: 10,
+        fontFamily: V2_SS,
+        fontSize: 12,
         color: V2_BW.ink3,
-        letterSpacing: 1
+        letterSpacing: 0
       }
     }, n), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: V2_SF,
         fontSize: 17,
-        fontWeight: 500,
+        fontWeight: 400,
         color: V2_BW.ink,
         letterSpacing: -0.2,
         lineHeight: 1.25
@@ -1052,15 +1053,15 @@ function V2Changes(_ref14) {
   var rows = _ref14.rows;
   var tagStyle = function tagStyle(tag) {
     return {
-      fontFamily: V2_MN,
-      fontSize: 9,
-      letterSpacing: 1,
+      fontFamily: V2_SS,
+      fontSize: 12,
+      letterSpacing: 0,
       padding: '2px 8px',
       alignSelf: 'start',
       marginTop: 2,
-      background: tag === 'CUT' ? V2_BW.ink : 'transparent',
-      color: tag === 'CUT' ? V2_BW.white : V2_BW.ink2,
-      border: "1px solid ".concat(tag === 'CUT' ? V2_BW.ink : V2_BW.rule),
+      background: tag === 'Cut' ? V2_BW.ink : 'transparent',
+      color: tag === 'Cut' ? V2_BW.white : V2_BW.ink2,
+      border: "1px solid ".concat(tag === 'Cut' ? V2_BW.ink : V2_BW.rule),
       whiteSpace: 'nowrap',
       justifySelf: 'start'
     };
@@ -1111,17 +1112,17 @@ function V2Footer(_ref17) {
       borderTop: "1px solid ".concat(V2_BW.ink),
       paddingTop: 18,
       marginTop: 24,
-      fontFamily: V2_MN,
-      fontSize: 10,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       display: 'flex'
     }
   }, /*#__PURE__*/React.createElement("span", null, left), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement("span", null, "LIPSUM \xB7 JUN 2026"));
+  }), /*#__PURE__*/React.createElement("span", null, "LIpsum \xB7 Jun 2026"));
 }
 Object.assign(window, {
   V2_BW: V2_BW,
@@ -1195,11 +1196,11 @@ function V2RailTooltip(_ref) {
       border: "1px solid ".concat(W4_BW.rule),
       padding: '4px 10px',
       whiteSpace: 'nowrap',
-      fontFamily: W4_MN,
-      fontSize: 9,
+      fontFamily: W4_SS,
+      fontSize: 12,
       color: W4_BW.ink2,
-      letterSpacing: 0.8,
-      textTransform: 'uppercase'
+      letterSpacing: 0,
+      textTransform: 'none'
     }
   }, children);
 }
@@ -1241,7 +1242,7 @@ function V2DockRail(_ref2) {
         color: on ? W4_BW.white : W4_BW.ink3,
         fontFamily: W4_SS,
         fontSize: 14,
-        fontWeight: on ? 600 : 400,
+        fontWeight: on ? 500 : 400,
         cursor: 'pointer'
       }
     }, glyph, tooltipFor === id && /*#__PURE__*/React.createElement(V2RailTooltip, null, label));
@@ -1275,10 +1276,10 @@ function V2Dock(_ref4) {
   }, gripVisible && /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
-      left: -2,
+      left: -1,
       top: 0,
       bottom: 0,
-      width: 3,
+      width: 1,
       background: W4_BW.ink,
       cursor: 'col-resize'
     }
@@ -1292,11 +1293,11 @@ function V2Dock(_ref4) {
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
-      fontFamily: W4_MN,
-      fontSize: 9,
+      fontFamily: W4_SS,
+      fontSize: 12,
       color: W4_BW.ink3,
-      letterSpacing: 1.2,
-      textTransform: 'uppercase'
+      letterSpacing: 0,
+      textTransform: 'none'
     }
   }, eyebrow), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -1344,12 +1345,13 @@ function V2DockTabs(_ref5) {
         flex: 1,
         textAlign: 'center',
         padding: '8px 0 7px',
-        fontFamily: W4_MN,
-        fontSize: 9,
-        letterSpacing: 1,
-        textTransform: 'uppercase',
-        color: on ? W4_BW.ink : W4_BW.ink4,
-        borderBottom: "2px solid ".concat(on ? W4_BW.ink : 'transparent'),
+        fontFamily: W4_SS,
+        fontSize: 12,
+        letterSpacing: 0,
+        textTransform: 'none',
+        color: on ? W4_BW.ink : W4_BW.ink3,
+        fontWeight: on ? 500 : 400,
+        borderBottom: "1px solid ".concat(on ? W4_BW.ink : 'transparent'),
         marginBottom: -1,
         cursor: 'pointer'
       }
@@ -1377,9 +1379,9 @@ function V2MetaPill(_ref7) {
     strong = _ref7$strong === void 0 ? false : _ref7$strong;
   return /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: W4_MN,
-      fontSize: 9,
-      letterSpacing: 0.8,
+      fontFamily: W4_SS,
+      fontSize: 12,
+      letterSpacing: 0,
       padding: '2px 8px',
       background: strong ? W4_BW.ink : 'transparent',
       color: strong ? W4_BW.white : W4_BW.ink3,
@@ -1394,7 +1396,7 @@ function V2TagChip(_ref8) {
   return /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: W4_SS,
-      fontSize: 11,
+      fontSize: 12,
       color: W4_BW.ink2,
       border: "1px solid ".concat(W4_BW.rule),
       padding: '2px 8px',
@@ -1427,9 +1429,9 @@ function V2AuthorAvatar(_ref9) {
       border: "1px solid ".concat(W4_BW.rule),
       background: ink ? W4_BW.ink : W4_BW.white,
       color: ink ? W4_BW.white : W4_BW.ink2,
-      fontFamily: W4_MN,
-      fontSize: 9,
-      letterSpacing: 0.6
+      fontFamily: W4_SS,
+      fontSize: 12,
+      letterSpacing: 0
     }
   }, initial);
 }
@@ -1462,7 +1464,7 @@ function V2RadioRow(_ref0) {
     style: {
       width: 6,
       height: 6,
-      borderRadius: 6,
+      borderRadius: 0,
       background: W4_BW.ink
     }
   })), /*#__PURE__*/React.createElement("span", {
@@ -1482,7 +1484,7 @@ function V2RadioRow(_ref0) {
     style: {
       fontFamily: W4_SF,
       fontStyle: 'italic',
-      fontSize: 11,
+      fontSize: 12,
       color: W4_BW.ink3,
       lineHeight: 1.45,
       marginTop: 1,
@@ -1526,8 +1528,8 @@ function V2FakeWorldRail(_ref1) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: W4_MN,
-        fontSize: 10,
+        fontFamily: W4_SS,
+        fontSize: 12,
         fontWeight: 500
       }
     }, c);
@@ -1546,19 +1548,19 @@ function V2FakeWorldRail(_ref1) {
 function V2FakeSidebar(_ref10) {
   var h = _ref10.h;
   var items = [{
-    section: 'CHAPTERS'
+    section: 'Chapters'
   }, {
-    label: 'CH. 7 · last morning',
+    label: 'Ch. 7 · last morning',
     meta: '32%',
     active: true
   }, {
-    label: 'CH. 8',
+    label: 'Ch. 8',
     meta: '—'
   }, {
-    label: 'CH. 9',
+    label: 'Ch. 9',
     meta: '—'
   }, {
-    section: 'CHARACTERS'
+    section: 'Characters'
   }, {
     label: 'Mira'
   }, {
@@ -1584,19 +1586,19 @@ function V2FakeSidebar(_ref10) {
     style: {
       fontFamily: W4_SF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       color: W4_BW.ink,
       letterSpacing: -0.2
     }
   }, "Hollowmere"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: W4_MN,
-      fontSize: 9,
+      fontFamily: W4_SS,
+      fontSize: 12,
       color: W4_BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       marginTop: 3
     }
-  }, "PRIVATE \xB7 LOCAL \xB7 14d")), /*#__PURE__*/React.createElement("div", {
+  }, "Private \xB7 Local \xB7 14d")), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '10px 0'
     }
@@ -1606,10 +1608,10 @@ function V2FakeSidebar(_ref10) {
         key: i,
         style: {
           padding: '10px 18px 4px',
-          fontFamily: W4_MN,
-          fontSize: 9,
-          color: W4_BW.ink4,
-          letterSpacing: 0.8
+          fontFamily: W4_SS,
+          fontSize: 12,
+          color: W4_BW.ink3,
+          letterSpacing: 0
         }
       }, it.section);
     }
@@ -1620,7 +1622,7 @@ function V2FakeSidebar(_ref10) {
         display: 'flex',
         gap: 8,
         background: it.active ? W4_BW.white : 'transparent',
-        borderLeft: "2px solid ".concat(it.active ? W4_BW.ink : 'transparent'),
+        borderLeft: "1px solid ".concat(it.active ? W4_BW.ink : 'transparent'),
         marginLeft: -1
       }
     }, /*#__PURE__*/React.createElement("span", {
@@ -1633,9 +1635,9 @@ function V2FakeSidebar(_ref10) {
       }
     }, it.label), it.meta && /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: W4_MN,
-        fontSize: 9,
-        color: W4_BW.ink4
+        fontFamily: W4_SS,
+        fontSize: 12,
+        color: W4_BW.ink3
       }
     }, it.meta));
   })));
@@ -1650,12 +1652,12 @@ function V2FakeWritingColumn(_ref11) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: W4_MN,
-      fontSize: 9,
+      fontFamily: W4_SS,
+      fontSize: 12,
       color: W4_BW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "HOLLOWMERE \xB7 CH. 7"), /*#__PURE__*/React.createElement("h1", {
+  }, "Hollowmere \xB7 Ch. 7"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: W4_SF,
       fontSize: 28,
@@ -1758,7 +1760,7 @@ function NavTabs(_ref) {
         color: on ? A3_BW.ink : A3_BW.ink3,
         paddingBottom: 10,
         marginBottom: -1,
-        borderBottom: "2px solid ".concat(on ? A3_BW.ink : 'transparent'),
+        borderBottom: "1px solid ".concat(on ? A3_BW.ink : 'transparent'),
         cursor: 'pointer',
         letterSpacing: 0.1
       }
@@ -1779,7 +1781,7 @@ function IllustrationGlyph(_ref2) {
       fontFamily: A3_SF,
       fontSize: size * 0.7,
       color: A3_BW.ink3,
-      fontWeight: 300,
+      fontWeight: 400,
       border: "1px solid ".concat(A3_BW.rule)
     }
   }, children);
@@ -1788,11 +1790,11 @@ function V3Eyebrow(_ref3) {
   var children = _ref3.children;
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: A3_MN,
-      fontSize: 9,
+      fontFamily: A3_SS,
+      fontSize: 12,
       color: A3_BW.ink3,
-      letterSpacing: 1,
-      textTransform: 'uppercase'
+      letterSpacing: 0,
+      textTransform: 'none'
     }
   }, children);
 }
@@ -1887,7 +1889,7 @@ function V3SettingRow(_ref6) {
     style: {
       fontFamily: A3_SF,
       fontSize: 14,
-      fontWeight: 500,
+      fontWeight: 400,
       color: A3_BW.ink,
       letterSpacing: -0.1
     }
@@ -1918,10 +1920,10 @@ function V3SettingsGroup(_ref7) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: A3_MN,
-      fontSize: 10,
+      fontFamily: A3_SS,
+      fontSize: 12,
       color: A3_BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
   }, label), helper && /*#__PURE__*/React.createElement("div", {
@@ -1942,8 +1944,8 @@ function V3Toggle(_ref8) {
     style: {
       width: 36,
       height: 18,
-      background: on ? A3_BW.ink : A3_BW.off,
-      border: "1px solid ".concat(on ? A3_BW.ink : A3_BW.ink3),
+      background: on ? A3_BW.ink : A3_BW.rule,
+      border: "1px solid ".concat(on ? A3_BW.ink : A3_BW.rule),
       borderRadius: 18,
       position: 'relative',
       display: 'inline-block'
@@ -2047,7 +2049,7 @@ function V3AtomsSection() {
     source: "ws3 v2 \xB7 atoms",
     floor: "settings tab strip \xB7 shipped v0.5 (as TabHeader)",
     posture: "02 \u2014 NavTabs is the WS2-ruled name; v1's 'TabHeader' is retired",
-    desc: "NavTabs is the page-spanning tab strip Preferences and Help use \u2014 distinct from the in-dock DockTabs (WS4). IllustrationGlyph is the mono-character empty-state hero; the DS doesn't permit illustrations.",
+    desc: "NavTabs is the page-spanning tab strip Preferences and Help use \u2014 distinct from the in-dock DockTabs (WS4). IllustrationGlyph is the single-character empty-state hero; the DS doesn't permit illustrations.",
     full: true,
     pad: 0
   }, /*#__PURE__*/React.createElement("div", {
@@ -2062,7 +2064,7 @@ function V3AtomsSection() {
     style: {
       fontFamily: A3_SF,
       fontSize: 15,
-      fontWeight: 500,
+      fontWeight: 400,
       color: A3_BW.ink,
       marginBottom: 4
     }
@@ -2082,7 +2084,7 @@ function V3AtomsSection() {
     style: {
       fontFamily: A3_SF,
       fontSize: 15,
-      fontWeight: 500,
+      fontWeight: 400,
       color: A3_BW.ink,
       marginBottom: 4
     }
@@ -2119,13 +2121,13 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* ws3v2-screens.jsx */
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* ws3v2-screens.jsx */
 // ws3v2-screens.jsx — Preferences · Backups & history · SplitView
 
 var C3_BW = window.V2_BW;
@@ -2173,7 +2175,7 @@ function V3SettingsRail(_ref) {
         color: on ? C3_BW.ink : C3_BW.ink2,
         fontWeight: on ? 500 : 400,
         background: on ? C3_BW.white : 'transparent',
-        borderLeft: "2px solid ".concat(on ? C3_BW.ink : 'transparent'),
+        borderLeft: "1px solid ".concat(on ? C3_BW.ink : 'transparent'),
         marginLeft: -1,
         cursor: 'pointer'
       }
@@ -2185,7 +2187,7 @@ function V3SettingsSection() {
     n: 3,
     id: "settings",
     title: "Preferences",
-    intro: "v2.1 \u2014 redrawn to the shipped anatomy: a vertical tab rail (SettingsTabs.tsx) and a per-tab header (TabHeader.tsx \u2192 renamed ScreenHeader per WS2). The first v2 drew horizontal underline tabs \u2014 a layout the app never had. The amendment is the tab SET (account and backups out, per the v2 IA), not the layout."
+    intro: "v2.1 \u2014 redrawn to the shipped anatomy: a vertical tab rail (SettingsTabs.tsx) and a per-tab header (TabHeader.tsx \u2192 renamed ScreenHeader per WS2). The first v2 drew horizontal underline tabs \u2014 a layout the app never had. The amendment is the tab set (account and backups out, per the v2 IA), not the layout."
   }, /*#__PURE__*/React.createElement(V2Card, {
     name: "Preferences \xB7 Editor tab",
     source: "ws3 v2.1 \xB7 pattern",
@@ -2217,14 +2219,14 @@ function V3SettingsSection() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: C3_MN,
-      fontSize: 9,
+      fontFamily: C3_SS,
+      fontSize: 12,
       color: C3_BW.ink3,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
+      letterSpacing: 0,
+      textTransform: 'none',
       marginBottom: 4
     }
-  }, "PREFERENCES"), /*#__PURE__*/React.createElement("h1", {
+  }, "Preferences"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: C3_SF,
       fontSize: 28,
@@ -2274,7 +2276,7 @@ function V3SettingsSection() {
 // ═══════ §4 Backups & history (rehomed) ══════════════════════════════
 function V3BackupsSection() {
   var groups = [{
-    group: 'TODAY',
+    group: 'Today',
     rows: [{
       time: '22:14',
       name: null,
@@ -2290,7 +2292,7 @@ function V3BackupsSection() {
       size: '3.1 MB'
     }]
   }, {
-    group: 'YESTERDAY',
+    group: 'Yesterday',
     rows: [{
       time: '22:11',
       name: null,
@@ -2306,14 +2308,14 @@ function V3BackupsSection() {
     name: "Backups & history \xB7 per space",
     source: "ws3 v2 \xB7 pattern",
     floor: "backups tab \xB7 shipped v0.5 (incomplete) \u2014 rehomed per v2 IA",
-    posture: "02 \u2014 STARRED not PINNED; copy states the real cadence, not an invented one",
+    posture: "02 \u2014 Starred not pinned; copy states the real cadence, not an invented one",
     desc: "Reached from Space menu \u2192 Backups & history. The toolbar states the true behaviour: typing is saved as it happens; a snapshot is kept every 10 minutes. Restore is non-destructive \u2014 it creates a new snapshot first, and the row action says so.",
     full: true,
     pad: 0
   }, /*#__PURE__*/React.createElement(V3AppShell, {
     h: 620
   }, /*#__PURE__*/React.createElement(V3ScreenHeader, {
-    eyebrow: "HOLLOWMERE \xB7 THIS SPACE",
+    eyebrow: "Hollowmere \xB7 This space",
     title: "Backups & history",
     subtitle: "Your typing is saved the moment it happens. A snapshot of the whole space is kept every 10 minutes while you work \u2014 restoring one never overwrites anything."
   }), /*#__PURE__*/React.createElement("div", {
@@ -2324,7 +2326,7 @@ function V3BackupsSection() {
       padding: '10px 0 14px',
       borderBottom: "1px solid ".concat(C3_BW.rule)
     }
-  }, /*#__PURE__*/React.createElement(V3Eyebrow, null, "LATEST SNAPSHOT"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement(V3Eyebrow, null, "Latest snapshot"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: C3_SS,
       fontSize: 13,
@@ -2336,7 +2338,7 @@ function V3BackupsSection() {
       height: 14,
       background: C3_BW.rule
     }
-  }), /*#__PURE__*/React.createElement(V3Eyebrow, null, "47 SNAPSHOTS \xB7 3.2 MB"), /*#__PURE__*/React.createElement("span", {
+  }), /*#__PURE__*/React.createElement(V3Eyebrow, null, "47 snapshots \xB7 3.2 MB"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -2346,17 +2348,18 @@ function V3BackupsSection() {
       gap: 6,
       padding: '14px 0 6px'
     }
-  }, ['ALL', 'STARRED', 'NAMED'].map(function (f, i) {
+  }, ['All', 'Starred', 'Named'].map(function (f, i) {
     var on = i === 0;
     return /*#__PURE__*/React.createElement("span", {
       key: f,
       style: {
-        fontFamily: C3_MN,
-        fontSize: 9,
-        letterSpacing: 0.8,
+        fontFamily: C3_SS,
+        fontSize: 12,
+        letterSpacing: 0,
         padding: '2px 8px',
         background: on ? C3_BW.ink : 'transparent',
         color: on ? C3_BW.white : C3_BW.ink3,
+        fontWeight: on ? 500 : 400,
         border: "1px solid ".concat(on ? C3_BW.ink : C3_BW.rule)
       }
     }, f);
@@ -2365,10 +2368,10 @@ function V3BackupsSection() {
       key: g.group
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: C3_MN,
-        fontSize: 9,
-        color: C3_BW.ink4,
-        letterSpacing: 1,
+        fontFamily: C3_SS,
+        fontSize: 12,
+        color: C3_BW.ink3,
+        letterSpacing: 0,
         padding: '10px 0 4px'
       }
     }, g.group), g.rows.map(function (v, i) {
@@ -2383,10 +2386,10 @@ function V3BackupsSection() {
         }
       }, /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: C3_MN,
-          fontSize: 10,
+          fontFamily: C3_SS,
+          fontSize: 12,
           color: C3_BW.ink3,
-          letterSpacing: 0.4,
+          letterSpacing: 0,
           width: 64
         }
       }, v.time), /*#__PURE__*/React.createElement("span", {
@@ -2396,7 +2399,7 @@ function V3BackupsSection() {
           fontStyle: 'italic',
           fontSize: 13,
           color: v.name ? C3_BW.ink : C3_BW.ink4,
-          fontWeight: v.name ? 500 : 400
+          fontWeight: 400
         }
       }, v.name || '—'), /*#__PURE__*/React.createElement("span", {
         style: {
@@ -2408,10 +2411,10 @@ function V3BackupsSection() {
         }
       }, v.starred ? '★' : '☆'), /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: C3_MN,
-          fontSize: 10,
-          color: C3_BW.ink4,
-          letterSpacing: 0.4,
+          fontFamily: C3_SS,
+          fontSize: 12,
+          color: C3_BW.ink3,
+          letterSpacing: 0,
           width: 60,
           textAlign: 'right'
         }
@@ -2496,7 +2499,7 @@ function V3SplitSection() {
     n: 5,
     id: "split",
     title: "SplitView",
-    intro: "The marquee fix of this v2. v1 gave Split a page header ('SPLIT VIEW \xB7 Two docs at once'), per-pane title strips, and a permanently visible ink grip on the gutter. All three restated or shouted. Split is a mode, not a screen: two docs, one hairline."
+    intro: "The marquee fix of this v2. v1 gave Split a page header ('split view \xB7 Two docs at once'), per-pane title strips, and a permanently visible ink grip on the gutter. All three restated or shouted. Split is a mode, not a screen: two docs, one hairline."
   }, /*#__PURE__*/React.createElement(V2Card, {
     name: "SplitView \xB7 at rest",
     source: "ws3 v2 \xB7 pattern",
@@ -2525,7 +2528,7 @@ function V3SplitSection() {
     source: "ws3 v2.1 \xB7 pattern",
     floor: "Split.tsx divider \xB7 w-1 rule, darkens on hover/focus, 16-px invisible hit zone",
     posture: "03 \u2014 the shipped divider already holds the posture; documented as-is",
-    desc: "The shipped spec, adopted over the first v2 proposal: a 4-px rule-grey divider that darkens on hover/focus, with an invisible widened hit zone. Keyboard: \u2190 \u2192 \xB12% (\u21E7 10), double-click snaps to 50. One correction from the repo: the right pane carries a functional mono strip \u2014 the pane-source picker (doc \xB7 Brain Space \xB7 Citations). It stays: it's a control, not a restatement. A left strip that only echoes the doc title stays cut.",
+    desc: "The shipped spec, adopted over the first v2 proposal: a 4-px rule-grey divider that darkens on hover/focus, with an invisible widened hit zone. Keyboard: \u2190 \u2192 \xB12% (\u21E7 10), double-click snaps to 50. One correction from the repo: the right pane carries a functional strip \u2014 the pane-source picker (doc \xB7 Brain Space \xB7 Citations). It stays: it's a control, not a restatement. A left strip that only echoes the doc title stays cut.",
     full: true,
     pad: 0
   }, /*#__PURE__*/React.createElement(V3AppShell, {
@@ -2553,7 +2556,7 @@ function V3SplitSection() {
     style: {
       width: '100%'
     }
-  }, [['Screen header — “SPLIT VIEW · Two docs at once”', 'Split is a mode, not a destination. The shipped app draws no such header; v1 invented it (posture 04).'], ['Per-pane title strips with eyebrow + ⤢', 'Each doc already opens with its own title. The strip restated it and added chrome between the writer and both texts (posture 01).'], ['Always-visible 6×32 ink grip on the gutter', 'A handle that announces itself to a still cursor. The eye finds a hairline when the hand reaches for it (posture 03).']].map(function (_ref3, i) {
+  }, [['Screen header — “Split view · Two docs at once”', 'Split is a mode, not a destination. The shipped app draws no such header; v1 invented it (posture 04).'], ['Per-pane title strips with eyebrow + ⤢', 'Each doc already opens with its own title. The strip restated it and added chrome between the writer and both texts (posture 01).'], ['Always-visible 6×32 ink grip on the gutter', 'A handle that announces itself to a still cursor. The eye finds a hairline when the hand reaches for it (posture 03).']].map(function (_ref3, i) {
     var _ref4 = _slicedToArray(_ref3, 2),
       was = _ref4[0],
       why = _ref4[1];
@@ -2569,10 +2572,10 @@ function V3SplitSection() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: C3_MN,
-        fontSize: 10,
+        fontFamily: C3_SS,
+        fontSize: 12,
         color: C3_BW.ink2,
-        letterSpacing: 0.4,
+        letterSpacing: 0,
         textDecoration: 'line-through',
         lineHeight: 1.5
       }
@@ -2597,13 +2600,13 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* ws3v2-screens2.jsx */
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* ws3v2-screens2.jsx */
 // ws3v2-screens2.jsx — EmptyState · Help · errors · the two denials
 
 var E3_BW = window.V2_BW;
@@ -2634,14 +2637,14 @@ function V3EmptySection() {
     source: "ws3 v2 \xB7 pattern",
     floor: "fresh-space state \xB7 shipped v0.5 (undesigned)",
     posture: "03 \u2014 empty is calm, not salesy; one primary action",
-    desc: "Hosted inside the regular chrome, same content column as the populated state. Mono glyph hero, eyebrow, serif title, italic body, one primary + one ghost action.",
+    desc: "Hosted inside the regular chrome, same content column as the populated state. Glyph hero, eyebrow, serif title, italic body, one primary + one ghost action.",
     full: true,
     pad: 0
   }, /*#__PURE__*/React.createElement(V3AppShell, {
     h: 480
   }, /*#__PURE__*/React.createElement(V3EmptyState, {
     glyph: "\xB7",
-    eyebrow: "HOLLOWMERE \xB7 EMPTY",
+    eyebrow: "Hollowmere \xB7 Empty",
     title: "Nothing written here yet.",
     body: "This space is yours. Start a document, or import what you've written elsewhere \u2014 .md and .docx both come in clean.",
     primary: "new document",
@@ -2656,11 +2659,11 @@ function V3EmptySection() {
   }, /*#__PURE__*/React.createElement(V3AppShell, {
     h: 440
   }, /*#__PURE__*/React.createElement(V3ScreenHeader, {
-    eyebrow: "HOLLOWMERE \xB7 LIBRARY",
+    eyebrow: "Hollowmere \xB7 Library",
     title: "Citations"
   }), /*#__PURE__*/React.createElement(V3EmptyState, {
     glyph: "\xA7",
-    eyebrow: "EMPTY \xB7 NO SOURCES",
+    eyebrow: "Empty \xB7 No sources",
     title: "The library is unshelved.",
     body: "Paste BibTeX, upload a .bib file, or add a source by hand. Anything here can be cited from the writer with \u2318 K.",
     primary: "add a source",
@@ -2671,7 +2674,7 @@ function V3EmptySection() {
 // ═══════ §7 HelpLayout ═══════════════════════════════════════════════
 function V3HelpSection() {
   var cats = ['Getting started', 'Spaces', 'Drafting', 'Split view', 'Citations', 'Backups', 'Keyboard'];
-  var articles = [['ARTICLE · 3 MIN', 'Two docs at once with Split', 'Opening a second pane, what can live in it — another doc, Brain Space, your citations — and the keyboard that moves the divider.'], ['ARTICLE · 4 MIN', 'How backups actually work', 'Typing is saved as it happens; snapshots are kept every ten minutes. What restore does (and never does) to your current draft.'], ['ARTICLE · 5 MIN', 'Citing as you write', 'Building a library from BibTeX, finding a source with ⌘ K, and inserting a citation without leaving the sentence.'], ['ARTICLE · 2 MIN', 'The four view modes', 'Write, Focus, Read, Split — what each one shows, what each one hides, and the shortcut that cycles them.']];
+  var articles = [['Article · 3 min', 'Two docs at once with Split', 'Opening a second pane, what can live in it — another doc, Brain Space, your citations — and the keyboard that moves the divider.'], ['Article · 4 min', 'How backups actually work', 'Typing is saved as it happens; snapshots are kept every ten minutes. What restore does (and never does) to your current draft.'], ['Article · 5 min', 'Citing as you write', 'Building a library from BibTeX, finding a source with ⌘ K, and inserting a citation without leaving the sentence.'], ['Article · 2 min', 'The four view modes', 'Write, Focus, Read, Split — what each one shows, what each one hides, and the shortcut that cycles them.']];
   return /*#__PURE__*/React.createElement(V2Section, {
     n: 7,
     id: "help",
@@ -2688,7 +2691,7 @@ function V3HelpSection() {
   }, /*#__PURE__*/React.createElement(V3AppShell, {
     h: 560
   }, /*#__PURE__*/React.createElement(V3ScreenHeader, {
-    eyebrow: "HELP & GUIDES",
+    eyebrow: "Help & guides",
     title: "How can we help?",
     subtitle: "Search articles, or pick a category. \u2318 K opens the same content as a palette anywhere in the app."
   }), /*#__PURE__*/React.createElement("div", {
@@ -2710,7 +2713,7 @@ function V3HelpSection() {
         fontSize: 13,
         color: i === 3 ? E3_BW.ink : E3_BW.ink2,
         fontWeight: i === 3 ? 500 : 400,
-        borderLeft: "2px solid ".concat(i === 3 ? E3_BW.ink : 'transparent')
+        borderLeft: "1px solid ".concat(i === 3 ? E3_BW.ink : 'transparent')
       }
     }, c);
   })), /*#__PURE__*/React.createElement("div", {
@@ -2742,9 +2745,9 @@ function V3HelpSection() {
     }
   }, "search the help"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: E3_MN,
-      fontSize: 10,
-      color: E3_BW.ink4
+      fontFamily: E3_SS,
+      fontSize: 12,
+      color: E3_BW.ink3
     }
   }, "\u2318 K")), articles.map(function (_ref, i) {
     var _ref2 = _slicedToArray(_ref, 3),
@@ -2761,7 +2764,7 @@ function V3HelpSection() {
       style: {
         fontFamily: E3_SF,
         fontSize: 16,
-        fontWeight: 500,
+        fontWeight: 400,
         color: E3_BW.ink,
         letterSpacing: -0.2,
         margin: '2px 0 4px'
@@ -2798,7 +2801,7 @@ function V3ErrorsSection() {
     h: 460
   }, /*#__PURE__*/React.createElement(V3EmptyState, {
     glyph: "?",
-    eyebrow: "ERROR \xB7 404",
+    eyebrow: "Error \xB7 404",
     title: "That page is somewhere else.",
     body: "We couldn't find what you asked for. It might have been moved, renamed, or never existed. The rest of the app still works.",
     primary: "back to writing",
@@ -2815,7 +2818,7 @@ function V3ErrorsSection() {
     h: 460
   }, /*#__PURE__*/React.createElement(V3EmptyState, {
     glyph: "\xB7",
-    eyebrow: "ERROR \xB7 STORAGE",
+    eyebrow: "Error \xB7 Storage",
     title: "This browser is refusing to keep your work.",
     body: "Storage is full or blocked, so nothing new can be saved. What's on screen is still yours \u2014 download a copy now, then free up space or try another browser.",
     primary: "download a copy",
@@ -2858,21 +2861,21 @@ function V3DenialsSection() {
       style: {
         fontFamily: E3_SF,
         fontSize: 16,
-        fontWeight: 500,
+        fontWeight: 400,
         color: E3_BW.ink,
         letterSpacing: -0.2
       }
     }, what), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: E3_MN,
-        fontSize: 9,
-        letterSpacing: 1,
+        fontFamily: E3_SS,
+        fontSize: 12,
+        letterSpacing: 0,
         padding: '2px 8px',
         justifySelf: 'start',
         background: E3_BW.ink,
         color: E3_BW.white
       }
-    }, "DENIED"), /*#__PURE__*/React.createElement("span", {
+    }, "Denied"), /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: E3_SF,
         fontSize: 14,
@@ -2911,14 +2914,14 @@ function WS3V2App() {
     V3ErrorsSection = _window.V3ErrorsSection,
     V3DenialsSection = _window.V3DenialsSection;
   var locks = [['01', 'Page title before tabs', 'Every screen carries a serif page title before any tab strip. The tabs are inside the page, not its primary identity.'], ['02', 'One toolbar, hairline-bracketed', 'At most one toolbar row per screen, bracketed by hairlines. Pushes the content down by exactly one measure.'], ['03', 'Empty states are content, not chrome', 'Empty states sit in the same content column as the populated state. Same widths, same paddings — only the cards change.'], ['04', 'Error pages keep the chrome', 'NotFound and error states still render the sidebar and world rail. The error is content; the app stays the app.'], ['05', 'Modes are not screens', 'New in v2, learned from the Split mistake: a view mode (Write · Focus · Read · Split) never gets a page header, an eyebrow, or a title of its own. Only destinations do.']];
-  var changes = [['REVISED', 'v2.1 — grounded in the real repo: Preferences redrawn to the shipped anatomy (vertical SettingsTabs rail + per-tab ScreenHeader + SettingRow grid). The horizontal underline tabs drawn first were a layout the app never had. TabHeader → ScreenHeader per WS2.'], ['REVISED', "v2.1 \u2014 Split corrected from Split.tsx: the shipped divider spec is adopted (4-px rule, darkens on hover/focus, invisible 16-px hit zone, \u2328 \xB12%/\u21E710, double-click snap). The right pane\u2019s mono strip returns \u2014 it\u2019s the pane-source picker, a control, not a restatement. The left echo-strip stays cut."], ['REVISED', 'SplitView — the marquee fix. Screen header cut, decorative pane title strips cut, gutter quiet by default.'], ['REVISED', 'Settings → Preferences, re-tabbed to the v2 IA: editor · typography · theme · shortcuts. Backups out of global settings; Account is an App-menu line, not a tab. Auto-save toggle cut — saving is not a preference.'], ['REVISED', 'BackupsScreen → Backups & history, rehomed behind the Space menu, scoped per space. Copy states the real cadence (~600 ms saves, 10-minute snapshots), filters read ALL · STARRED · NAMED, restore documented as non-destructive.'], ['REVISED', "EmptyState demos moved to real surfaces (fresh space, empty citations). HelpLayout article list rewritten to cover shipped features \u2014 v1\u2019s demo articles were all about annotations, which don\u2019t exist yet."], ['CUT', 'TemplatesGallery — invented feature; nowhere in v0.5 or Tiers 1–5. Parked as a concept (see §9).'], ['CUT', '503 server error — there is no server and no sync. Replaced by an honest storage-failure screen.'], ['CUT', 'SegmentedControl — its only consumer was the denied gallery.'], ['REVISED', 'TabHeader → NavTabs per the WS2 ruling. The fake app chrome is now the same fixture WS4 v2 uses — no more 200-vs-224-px sidebar drift between workstream demos.'], ['KEPT', 'The five locks (one new), the settings row grid, the empty-state anatomy, 404-keeps-the-chrome.']];
+  var changes = [['Revised', 'v2.1 — grounded in the real repo: Preferences redrawn to the shipped anatomy (vertical SettingsTabs rail + per-tab ScreenHeader + SettingRow grid). The horizontal underline tabs drawn first were a layout the app never had. TabHeader → ScreenHeader per WS2.'], ['Revised', "v2.1 \u2014 Split corrected from Split.tsx: the shipped divider spec is adopted (4-px rule, darkens on hover/focus, invisible 16-px hit zone, \u2328 \xB12%/\u21E710, double-click snap). The right pane\u2019s mono strip returns \u2014 it\u2019s the pane-source picker, a control, not a restatement. The left echo-strip stays cut."], ['Revised', 'SplitView — the marquee fix. Screen header cut, decorative pane title strips cut, gutter quiet by default.'], ['Revised', 'Settings → Preferences, re-tabbed to the v2 IA: editor · typography · theme · shortcuts. Backups out of global settings; Account is an App-menu line, not a tab. Auto-save toggle cut — saving is not a preference.'], ['Revised', 'BackupsScreen → Backups & history, rehomed behind the Space menu, scoped per space. Copy states the real cadence (~600 ms saves, 10-minute snapshots), filters read all · Starred · Named, restore documented as non-destructive.'], ['Revised', "EmptyState demos moved to real surfaces (fresh space, empty citations). HelpLayout article list rewritten to cover shipped features \u2014 v1\u2019s demo articles were all about annotations, which don\u2019t exist yet."], ['Cut', 'TemplatesGallery — invented feature; nowhere in v0.5 or Tiers 1–5. Parked as a concept (see §9).'], ['Cut', '503 server error — there is no server and no sync. Replaced by an honest storage-failure screen.'], ['Cut', 'SegmentedControl — its only consumer was the denied gallery.'], ['Revised', 'TabHeader → NavTabs per the WS2 ruling. The fake app chrome is now the same fixture WS4 v2 uses — no more 200-vs-224-px sidebar drift between workstream demos.'], ['Kept', 'The five locks (one new), the settings row grid, the empty-state anatomy, 404-keeps-the-chrome.']];
   return /*#__PURE__*/React.createElement(V2Page, null, /*#__PURE__*/React.createElement(V2Header, {
     n: 3,
     title: "Missing patterns",
     tail: "the screens the DS hasn't drawn yet.",
     lede: /*#__PURE__*/React.createElement("span", null, "Screen-level patterns, redrawn against the postures contract: ", /*#__PURE__*/React.createElement("strong", null, "Preferences \xB7 Backups & history \xB7 SplitView \xB7 EmptyState \xB7 Help \xB7 errors"), ". Two v1 proposals are denied outright and recorded so they don't quietly return."),
     note: "v1 is preserved unchanged for the record. Read the delta strip below and you've reviewed this document.",
-    status: "DRAFT"
+    status: "Draft"
   }), /*#__PURE__*/React.createElement(V2Changes, {
     rows: changes
   }), /*#__PURE__*/React.createElement(V2Section, {
@@ -2939,7 +2942,7 @@ function WS3V2App() {
     scale: "0.93",
     screens: "settings,settype,backups,split,empty,notfound"
   })), /*#__PURE__*/React.createElement(V2Footer, {
-    left: "WORKSTREAM 03 \xB7 v2 \xB7 DRAFT \xB7 6 patterns proposed \xB7 3 denied"
+    left: "Workstream 03 \xB7 v2 \xB7 draft \xB7 6 patterns proposed \xB7 3 denied"
   }));
 }
 window.__WS3V2App = WS3V2App;

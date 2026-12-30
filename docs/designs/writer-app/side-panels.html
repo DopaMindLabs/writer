@@ -13,6 +13,7 @@
   * { box-sizing: border-box; }
   ::selection { background: #111; color: #fff; }
   button { font-family: inherit; }
+  strong, b { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -42,12 +43,12 @@
     font:400 15px/1.4 'Geist',system-ui,sans-serif;letter-spacing:0;display:flex;flex-direction:column}
   .wp button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;text-align:left;cursor:pointer;letter-spacing:0}
   .wp h3,.wp h4,.wp p{margin:0;letter-spacing:0} .wp svg{display:block;flex:none}
-  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:600;font-size:15px;line-height:1.2}
+  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:500;font-size:15px;line-height:1.2}
   .wp-st i{display:flex;gap:5px;align-items:center}
   .wp-top{height:52px;flex:none;display:flex;align-items:center;padding:0 4px;border-bottom:1px solid var(--rule)}
   .wp .wp-ib{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink)}
   .wp .wp-ib.on{background:var(--ink);color:#fff}
-  .wp-tt{flex:1;min-width:0;font:500 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  .wp-tt{flex:1;min-width:0;font:400 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
   .wp-tt small{font:400 12px/1 'Geist',system-ui,sans-serif;color:var(--ink3);margin-left:8px}
   .wp-body{flex:1;min-height:0;overflow:hidden;position:relative}
   .wp-tabs{flex:none;display:flex;height:90px;padding-bottom:34px;border-top:1px solid var(--rule);background:#fff}
@@ -75,7 +76,7 @@
   .wp-sheet.k{padding-bottom:0}
   .wp-grab{width:36px;height:4px;border-radius:2px;background:#d4d4d4;margin:8px auto 0;flex:none}
   .wp-sh{display:flex;align-items:center;min-height:52px;padding:0 4px 0 20px;flex:none}
-  .wp-sh h4{flex:1;font:500 17px/1.2 'Source Serif 4',Georgia,serif}
+  .wp-sh h4{flex:1;font:400 17px/1.2 'Source Serif 4',Georgia,serif}
   .wp-row{display:flex;align-items:center;gap:14px;min-height:52px;width:100%;padding:0 20px;border-bottom:1px solid var(--ruleS);font-size:16px}
   .wp .wp-row{padding:0 20px} .wp .wp-row.last{border-bottom:0}
   .wp-row>span:not(.wp-tg){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wp-row>em{font:400 14px/1.3 'Geist',system-ui,sans-serif;color:var(--ink3);flex:none}
@@ -93,7 +94,7 @@
   .wp-tg.on{background:var(--ink);border-color:var(--ink)} .wp-tg.on::after{left:22px;background:#fff}
   .wp-nav{position:absolute;z-index:3;top:0;bottom:0;left:0;width:326px;background:var(--off);display:flex;flex-direction:column}
   .wp-two{padding:14px 20px;border-bottom:1px solid var(--ruleS);display:block;width:100%}
-  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:500 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
+  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:400 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
   .wp-card{position:absolute;background:#fff;border:1px solid var(--rule);padding:12px 14px} .wp-card p{font:400 16px/1.4 'Source Serif 4',Georgia,serif;margin-top:4px}
   .wp-dlg{position:absolute;z-index:3;left:24px;right:24px;background:#fff;border:1px solid var(--rule);padding:24px}
   .wp-dlg h4{font:400 24px/1.2 'Source Serif 4',Georgia,serif} .wp-dlg p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink2)} .wp-act{display:flex;gap:10px;margin-top:24px}
@@ -155,7 +156,7 @@
       ${grp('Your spaces', 'padding:20px 24px 6px')}<div style="padding:0 4px">${row('Hollowmere', { v: '12 documents', e: 'chevron-right' })}${row('Thesis research', { v: '31 documents', e: 'chevron-right' })}${row('Journal', { v: '94 documents', e: 'chevron-right' })}${row('New space', { i: 'plus', last: 1 })}</div>`) + `<div style="flex:none;display:flex;justify-content:space-between;padding:0 24px 40px">${lk('Settings')}${lk('Sync a device')}${lk('Help')}</div>`],
     write: ['Writing, at rest', 'Text starts at 18 px. Every button is at least 44 px.', () => under() + tabs('Write')],
     typing: ['Writing, keyboard open', 'The tabs step aside and a format bar takes their place. Today a phone has no formatting buttons at all.', () => st() + top(bell) + body(`<div class="wp-doc" style="margin-top:-52px">${P(b1)}${P(b2)}${P('Mira walked the long way around the square. She did not look at the tower<span class="wp-caret"></span>')}</div>`) + fmt() + kb()],
-    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:500 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
+    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:400 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
       ${[['Manuscript', [['The bell-keeper', 1], ['Chapter 2, Tollhouse'], ['Untitled, Tuesday']]], ['World', [['Characters'], ['Places'], ['Lore and rules']]]].map(([g, r]) => `<div style="display:flex;align-items:flex-end;padding-right:4px"><div class="wp-grp" style="flex:1;padding-bottom:12px">${g}</div>${ib('plus', 'Add to ' + g)}</div>${r.map(([n, on]) => `<div style="display:flex;align-items:center;padding-right:4px;${on ? 'background:#fff;box-shadow:inset 2px 0 0 #111' : ''}"><button style="flex:1;height:48px;padding:0 20px;font-size:16px;${on ? 'font-weight:500' : 'color:var(--ink2)'}">${n}</button>${ib('ellipsis-vertical', n + ' menu').replace('var(--ink)', 'inherit')}</div>`).join('')}`).join('')}</div>
       <div style="border-top:1px solid var(--rule);padding-bottom:34px">${row('Library', { i: 'library', v: '18' })}${row('Notebooks', { i: 'notebook-pen', v: '3' })}${row('Home', { i: 'house', last: 1 })}</div></div>`],
     more: ['More', 'Space and app settings only. Anything about the open document sits under its own menu.', () => under() + tabs('More') + sheet(0, sh('More') + grp('Hollowmere', 'padding:4px 20px 6px') + row('Space settings', { i: 'settings' }) + row('Backups', { i: 'history' }) + grp('LIpsum Writer') + row('Settings', { i: 'sliders-horizontal' }) + row('Sync a device', { i: 'smartphone' }) + row('Help', { i: 'circle-help' }) + row('What\u2019s new', { i: 'info', last: 1 }))],
@@ -523,6 +524,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <script>
 "use strict";
 
+/* wsv2-shell.jsx */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -535,7 +537,6 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-/* wsv2-shell.jsx */
 // wsv2-shell.jsx — SHARED shell for all v2 workstreams.
 //
 // One implementation of the page chrome, used by WS1–4 v2. Each workstream
@@ -585,7 +586,7 @@ function V2Header(_ref2) {
     lede = _ref2.lede,
     note = _ref2.note,
     _ref2$status = _ref2.status,
-    status = _ref2$status === void 0 ? 'DRAFT' : _ref2$status;
+    status = _ref2$status === void 0 ? 'Draft' : _ref2$status;
   return /*#__PURE__*/React.createElement("header", {
     style: {
       borderBottom: "1px solid ".concat(V2_BW.ink),
@@ -597,16 +598,16 @@ function V2Header(_ref2) {
       display: 'flex',
       alignItems: 'baseline',
       gap: 16,
-      fontFamily: V2_MN,
-      fontSize: 10,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1.4
+      letterSpacing: 0
     }
-  }, /*#__PURE__*/React.createElement("span", null, "LIPSUM \xB7 DESIGN SYSTEM"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "WORKSTREAM ", String(n).padStart(2, '0'), " \xB7 v2"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "ANSWERS THE POSTURES CONTRACT"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "LIpsum \xB7 Design system"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "Workstream ", String(n).padStart(2, '0'), " \xB7 v2"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "Answers the postures contract"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement("span", null, status, " \xB7 JUN 2026")), /*#__PURE__*/React.createElement("h1", {
+  }), /*#__PURE__*/React.createElement("span", null, status, " \xB7 Jun 2026")), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: V2_SF,
       fontSize: 64,
@@ -675,10 +676,10 @@ function V2Section(_ref3) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
+      fontFamily: V2_SS,
       fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       lineHeight: 1,
       minWidth: 36
     }
@@ -741,38 +742,38 @@ function V2Card(_ref4) {
     style: {
       fontFamily: V2_SF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       color: V2_BW.ink,
       letterSpacing: -0.2,
       lineHeight: 1.1
     }
   }, name), source && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
-      color: V2_BW.ink4,
-      letterSpacing: 0.6,
+      fontFamily: V2_SS,
+      fontSize: 12,
+      color: V2_BW.ink3,
+      letterSpacing: 0,
       marginTop: 4
     }
   }, source), floor && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       marginTop: 8,
       paddingTop: 8,
       borderTop: "1px solid ".concat(V2_BW.ruleS)
     }
-  }, "FLOOR \xB7 ", floor), posture && /*#__PURE__*/React.createElement("div", {
+  }, "Floor \xB7 ", floor), posture && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       marginTop: 4
     }
-  }, "POSTURE \xB7 ", posture), desc && /*#__PURE__*/React.createElement("div", {
+  }, "Posture \xB7 ", posture), desc && /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: V2_SF,
       fontStyle: 'italic',
@@ -798,11 +799,11 @@ function V2StateLabel(_ref5) {
   var children = _ref5.children;
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
+      letterSpacing: 0,
+      textTransform: 'none',
       marginBottom: 8
     }
   }, children);
@@ -816,11 +817,11 @@ function V2Group(_ref6) {
     }
   }, label && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 10,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
+      letterSpacing: 0,
+      textTransform: 'none',
       borderBottom: "1px solid ".concat(V2_BW.rule),
       paddingBottom: 8,
       marginBottom: 16
@@ -843,7 +844,7 @@ function V2Glyph(_ref7) {
       color: on ? V2_BW.ink : V2_BW.ink3,
       fontFamily: V2_SS,
       fontSize: size === 28 ? 14 : 13,
-      fontWeight: on ? 600 : 400
+      fontWeight: on ? 500 : 400
     }
   }, children);
 }
@@ -1006,16 +1007,16 @@ function V2Locks(_ref11) {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: V2_MN,
-        fontSize: 10,
+        fontFamily: V2_SS,
+        fontSize: 12,
         color: V2_BW.ink3,
-        letterSpacing: 1
+        letterSpacing: 0
       }
     }, n), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: V2_SF,
         fontSize: 17,
-        fontWeight: 500,
+        fontWeight: 400,
         color: V2_BW.ink,
         letterSpacing: -0.2,
         lineHeight: 1.25
@@ -1038,15 +1039,15 @@ function V2Changes(_ref14) {
   var rows = _ref14.rows;
   var tagStyle = function tagStyle(tag) {
     return {
-      fontFamily: V2_MN,
-      fontSize: 9,
-      letterSpacing: 1,
+      fontFamily: V2_SS,
+      fontSize: 12,
+      letterSpacing: 0,
       padding: '2px 8px',
       alignSelf: 'start',
       marginTop: 2,
-      background: tag === 'CUT' ? V2_BW.ink : 'transparent',
-      color: tag === 'CUT' ? V2_BW.white : V2_BW.ink2,
-      border: "1px solid ".concat(tag === 'CUT' ? V2_BW.ink : V2_BW.rule),
+      background: tag === 'Cut' ? V2_BW.ink : 'transparent',
+      color: tag === 'Cut' ? V2_BW.white : V2_BW.ink2,
+      border: "1px solid ".concat(tag === 'Cut' ? V2_BW.ink : V2_BW.rule),
       whiteSpace: 'nowrap',
       justifySelf: 'start'
     };
@@ -1097,17 +1098,17 @@ function V2Footer(_ref17) {
       borderTop: "1px solid ".concat(V2_BW.ink),
       paddingTop: 18,
       marginTop: 24,
-      fontFamily: V2_MN,
-      fontSize: 10,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       display: 'flex'
     }
   }, /*#__PURE__*/React.createElement("span", null, left), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement("span", null, "LIPSUM \xB7 JUN 2026"));
+  }), /*#__PURE__*/React.createElement("span", null, "LIpsum \xB7 Jun 2026"));
 }
 Object.assign(window, {
   V2_BW: V2_BW,
@@ -1181,11 +1182,11 @@ function V2RailTooltip(_ref) {
       border: "1px solid ".concat(W4_BW.rule),
       padding: '4px 10px',
       whiteSpace: 'nowrap',
-      fontFamily: W4_MN,
-      fontSize: 9,
+      fontFamily: W4_SS,
+      fontSize: 12,
       color: W4_BW.ink2,
-      letterSpacing: 0.8,
-      textTransform: 'uppercase'
+      letterSpacing: 0,
+      textTransform: 'none'
     }
   }, children);
 }
@@ -1227,7 +1228,7 @@ function V2DockRail(_ref2) {
         color: on ? W4_BW.white : W4_BW.ink3,
         fontFamily: W4_SS,
         fontSize: 14,
-        fontWeight: on ? 600 : 400,
+        fontWeight: on ? 500 : 400,
         cursor: 'pointer'
       }
     }, glyph, tooltipFor === id && /*#__PURE__*/React.createElement(V2RailTooltip, null, label));
@@ -1261,10 +1262,10 @@ function V2Dock(_ref4) {
   }, gripVisible && /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
-      left: -2,
+      left: -1,
       top: 0,
       bottom: 0,
-      width: 3,
+      width: 1,
       background: W4_BW.ink,
       cursor: 'col-resize'
     }
@@ -1278,11 +1279,11 @@ function V2Dock(_ref4) {
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1,
-      fontFamily: W4_MN,
-      fontSize: 9,
+      fontFamily: W4_SS,
+      fontSize: 12,
       color: W4_BW.ink3,
-      letterSpacing: 1.2,
-      textTransform: 'uppercase'
+      letterSpacing: 0,
+      textTransform: 'none'
     }
   }, eyebrow), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -1330,12 +1331,13 @@ function V2DockTabs(_ref5) {
         flex: 1,
         textAlign: 'center',
         padding: '8px 0 7px',
-        fontFamily: W4_MN,
-        fontSize: 9,
-        letterSpacing: 1,
-        textTransform: 'uppercase',
-        color: on ? W4_BW.ink : W4_BW.ink4,
-        borderBottom: "2px solid ".concat(on ? W4_BW.ink : 'transparent'),
+        fontFamily: W4_SS,
+        fontSize: 12,
+        letterSpacing: 0,
+        textTransform: 'none',
+        color: on ? W4_BW.ink : W4_BW.ink3,
+        fontWeight: on ? 500 : 400,
+        borderBottom: "1px solid ".concat(on ? W4_BW.ink : 'transparent'),
         marginBottom: -1,
         cursor: 'pointer'
       }
@@ -1363,9 +1365,9 @@ function V2MetaPill(_ref7) {
     strong = _ref7$strong === void 0 ? false : _ref7$strong;
   return /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: W4_MN,
-      fontSize: 9,
-      letterSpacing: 0.8,
+      fontFamily: W4_SS,
+      fontSize: 12,
+      letterSpacing: 0,
       padding: '2px 8px',
       background: strong ? W4_BW.ink : 'transparent',
       color: strong ? W4_BW.white : W4_BW.ink3,
@@ -1380,7 +1382,7 @@ function V2TagChip(_ref8) {
   return /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: W4_SS,
-      fontSize: 11,
+      fontSize: 12,
       color: W4_BW.ink2,
       border: "1px solid ".concat(W4_BW.rule),
       padding: '2px 8px',
@@ -1413,9 +1415,9 @@ function V2AuthorAvatar(_ref9) {
       border: "1px solid ".concat(W4_BW.rule),
       background: ink ? W4_BW.ink : W4_BW.white,
       color: ink ? W4_BW.white : W4_BW.ink2,
-      fontFamily: W4_MN,
-      fontSize: 9,
-      letterSpacing: 0.6
+      fontFamily: W4_SS,
+      fontSize: 12,
+      letterSpacing: 0
     }
   }, initial);
 }
@@ -1448,7 +1450,7 @@ function V2RadioRow(_ref0) {
     style: {
       width: 6,
       height: 6,
-      borderRadius: 6,
+      borderRadius: 0,
       background: W4_BW.ink
     }
   })), /*#__PURE__*/React.createElement("span", {
@@ -1468,7 +1470,7 @@ function V2RadioRow(_ref0) {
     style: {
       fontFamily: W4_SF,
       fontStyle: 'italic',
-      fontSize: 11,
+      fontSize: 12,
       color: W4_BW.ink3,
       lineHeight: 1.45,
       marginTop: 1,
@@ -1512,8 +1514,8 @@ function V2FakeWorldRail(_ref1) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: W4_MN,
-        fontSize: 10,
+        fontFamily: W4_SS,
+        fontSize: 12,
         fontWeight: 500
       }
     }, c);
@@ -1532,19 +1534,19 @@ function V2FakeWorldRail(_ref1) {
 function V2FakeSidebar(_ref10) {
   var h = _ref10.h;
   var items = [{
-    section: 'CHAPTERS'
+    section: 'Chapters'
   }, {
-    label: 'CH. 7 · last morning',
+    label: 'Ch. 7 · last morning',
     meta: '32%',
     active: true
   }, {
-    label: 'CH. 8',
+    label: 'Ch. 8',
     meta: '—'
   }, {
-    label: 'CH. 9',
+    label: 'Ch. 9',
     meta: '—'
   }, {
-    section: 'CHARACTERS'
+    section: 'Characters'
   }, {
     label: 'Mira'
   }, {
@@ -1570,19 +1572,19 @@ function V2FakeSidebar(_ref10) {
     style: {
       fontFamily: W4_SF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       color: W4_BW.ink,
       letterSpacing: -0.2
     }
   }, "Hollowmere"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: W4_MN,
-      fontSize: 9,
+      fontFamily: W4_SS,
+      fontSize: 12,
       color: W4_BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       marginTop: 3
     }
-  }, "PRIVATE \xB7 LOCAL \xB7 14d")), /*#__PURE__*/React.createElement("div", {
+  }, "Private \xB7 Local \xB7 14d")), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '10px 0'
     }
@@ -1592,10 +1594,10 @@ function V2FakeSidebar(_ref10) {
         key: i,
         style: {
           padding: '10px 18px 4px',
-          fontFamily: W4_MN,
-          fontSize: 9,
-          color: W4_BW.ink4,
-          letterSpacing: 0.8
+          fontFamily: W4_SS,
+          fontSize: 12,
+          color: W4_BW.ink3,
+          letterSpacing: 0
         }
       }, it.section);
     }
@@ -1606,7 +1608,7 @@ function V2FakeSidebar(_ref10) {
         display: 'flex',
         gap: 8,
         background: it.active ? W4_BW.white : 'transparent',
-        borderLeft: "2px solid ".concat(it.active ? W4_BW.ink : 'transparent'),
+        borderLeft: "1px solid ".concat(it.active ? W4_BW.ink : 'transparent'),
         marginLeft: -1
       }
     }, /*#__PURE__*/React.createElement("span", {
@@ -1619,9 +1621,9 @@ function V2FakeSidebar(_ref10) {
       }
     }, it.label), it.meta && /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: W4_MN,
-        fontSize: 9,
-        color: W4_BW.ink4
+        fontFamily: W4_SS,
+        fontSize: 12,
+        color: W4_BW.ink3
       }
     }, it.meta));
   })));
@@ -1636,12 +1638,12 @@ function V2FakeWritingColumn(_ref11) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: W4_MN,
-      fontSize: 9,
+      fontFamily: W4_SS,
+      fontSize: 12,
       color: W4_BW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "HOLLOWMERE \xB7 CH. 7"), /*#__PURE__*/React.createElement("h1", {
+  }, "Hollowmere \xB7 Ch. 7"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: W4_SF,
       fontSize: 28,
@@ -1699,13 +1701,13 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* ws4v2-docks.jsx */
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* ws4v2-docks.jsx */
 // ws4v2-docks.jsx — the three docks + teardown ruling + compositions
 //
 // Roster (v2): History · Citations · Annotations (gated Tier 5).
@@ -1737,7 +1739,7 @@ var _window2 = window,
 
 // ═══════ DocInspector teardown — the ruling ══════════════════════════
 function V2TeardownCard() {
-  var rows = [['Outline', 'CUT', 'No backing feature, no roadmap tier. An outline view must be sponsored as a roadmap item before it gets DS treatment.'], ['Info', 'CUT', 'Restates the doc (title, word count) and the topbar (save state). Posture 01 — chrome never restates the doc.'], ['Actions', 'CUT', 'An action list is not context — it is a menu that stays open. The topbar ⋯ Menu (WS1) already does this job. Persistent docks are for context that aids working memory; actions are transient by nature.'], ['History', 'KEPT', "The only true persistent context of the four: where am I in this doc\u2019s timeline. Becomes a single-purpose dock below."]];
+  var rows = [['Outline', 'Cut', 'No backing feature, no roadmap tier. An outline view must be sponsored as a roadmap item before it gets DS treatment.'], ['Info', 'Cut', 'Restates the doc (title, word count) and the topbar (save state). Posture 01 — chrome never restates the doc.'], ['Actions', 'Cut', 'An action list is not context — it is a menu that stays open. The topbar ⋯ Menu (WS1) already does this job. Persistent docks are for context that aids working memory; actions are transient by nature.'], ['History', 'Kept', "The only true persistent context of the four: where am I in this doc\u2019s timeline. Becomes a single-purpose dock below."]];
   return /*#__PURE__*/React.createElement(V2Card, {
     name: "DocInspector \u2192 HistoryDock",
     source: "v2 \xB7 ruling",
@@ -1768,20 +1770,20 @@ function V2TeardownCard() {
       style: {
         fontFamily: D2_SF,
         fontSize: 16,
-        fontWeight: 500,
+        fontWeight: 400,
         color: D2_BW.ink,
         letterSpacing: -0.2
       }
     }, tab), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: D2_MN,
-        fontSize: 9,
-        letterSpacing: 1,
+        fontFamily: D2_SS,
+        fontSize: 12,
+        letterSpacing: 0,
         padding: '2px 8px',
         justifySelf: 'start',
-        background: verdict === 'CUT' ? D2_BW.ink : 'transparent',
-        color: verdict === 'CUT' ? D2_BW.white : D2_BW.ink2,
-        border: "1px solid ".concat(verdict === 'CUT' ? D2_BW.ink : D2_BW.rule)
+        background: verdict === 'Cut' ? D2_BW.ink : 'transparent',
+        color: verdict === 'Cut' ? D2_BW.white : D2_BW.ink2,
+        border: "1px solid ".concat(verdict === 'Cut' ? D2_BW.ink : D2_BW.rule)
       }
     }, verdict), /*#__PURE__*/React.createElement("span", {
       style: {
@@ -1801,7 +1803,7 @@ function V2TeardownCard() {
 // megabytes mean nothing to a writer mid-session.
 function V2HistoryContent() {
   var groups = [{
-    label: 'TODAY',
+    label: 'Today',
     rows: [{
       time: '22:14',
       name: null,
@@ -1818,7 +1820,7 @@ function V2HistoryContent() {
       name: null
     }]
   }, {
-    label: 'YESTERDAY',
+    label: 'Yesterday',
     rows: [{
       time: '22:11',
       name: null
@@ -1827,7 +1829,7 @@ function V2HistoryContent() {
       name: null
     }]
   }, {
-    label: 'EARLIER',
+    label: 'Earlier',
     rows: [{
       time: '2 days',
       name: null
@@ -1837,7 +1839,7 @@ function V2HistoryContent() {
       starred: true
     }]
   }];
-  var filters = ['ALL', 'STARRED', 'NAMED'];
+  var filters = ['All', 'Starred', 'Named'];
   return /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'relative',
@@ -1856,12 +1858,13 @@ function V2HistoryContent() {
     return /*#__PURE__*/React.createElement("span", {
       key: f,
       style: {
-        fontFamily: D2_MN,
-        fontSize: 9,
-        letterSpacing: 0.8,
+        fontFamily: D2_SS,
+        fontSize: 12,
+        letterSpacing: 0,
         padding: '2px 8px',
         background: on ? D2_BW.ink : 'transparent',
         color: on ? D2_BW.white : D2_BW.ink3,
+        fontWeight: on ? 500 : 400,
         border: "1px solid ".concat(on ? D2_BW.ink : D2_BW.rule),
         cursor: 'pointer'
       }
@@ -1872,11 +1875,11 @@ function V2HistoryContent() {
     }, /*#__PURE__*/React.createElement("div", {
       style: {
         padding: '10px 18px 4px',
-        fontFamily: D2_MN,
-        fontSize: 9,
-        color: D2_BW.ink4,
-        letterSpacing: 1,
-        textTransform: 'uppercase'
+        fontFamily: D2_SS,
+        fontSize: 12,
+        color: D2_BW.ink3,
+        letterSpacing: 0,
+        textTransform: 'none'
       }
     }, g.label), g.rows.map(function (v, i) {
       return /*#__PURE__*/React.createElement("div", {
@@ -1887,15 +1890,15 @@ function V2HistoryContent() {
           gap: 10,
           padding: '7px 14px 7px 18px',
           background: v.selected ? D2_BW.off : 'transparent',
-          borderLeft: "2px solid ".concat(v.selected ? D2_BW.ink : 'transparent'),
+          borderLeft: "1px solid ".concat(v.selected ? D2_BW.ink : 'transparent'),
           marginLeft: -1
         }
       }, /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: D2_MN,
-          fontSize: 10,
+          fontFamily: D2_SS,
+          fontSize: 12,
           color: D2_BW.ink3,
-          letterSpacing: 0.4,
+          letterSpacing: 0,
           width: 48,
           flexShrink: 0
         }
@@ -1906,7 +1909,7 @@ function V2HistoryContent() {
           fontStyle: 'italic',
           fontSize: 12,
           color: v.name ? D2_BW.ink : D2_BW.ink4,
-          fontWeight: v.name ? 500 : 400,
+          fontWeight: 400,
           overflow: 'hidden',
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
@@ -1932,18 +1935,18 @@ function V2HistoryDock(_ref3) {
     _ref3$gripVisible = _ref3.gripVisible,
     gripVisible = _ref3$gripVisible === void 0 ? false : _ref3$gripVisible;
   return /*#__PURE__*/React.createElement(V2Dock, {
-    eyebrow: "HISTORY",
+    eyebrow: "History",
     h: h,
     w: 300,
     gripVisible: gripVisible,
     footer: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: D2_MN,
-        fontSize: 9,
+        fontFamily: D2_SS,
+        fontSize: 12,
         color: D2_BW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
-    }, "1 SELECTED"), /*#__PURE__*/React.createElement(V2Link, null, "restore"), /*#__PURE__*/React.createElement(V2Link, null, "compare \u25B8"), /*#__PURE__*/React.createElement(V2Link, null, "download \u25B8"))
+    }, "1 selected"), /*#__PURE__*/React.createElement(V2Link, null, "restore"), /*#__PURE__*/React.createElement(V2Link, null, "compare \u25B8"), /*#__PURE__*/React.createElement(V2Link, null, "download \u25B8"))
   }, /*#__PURE__*/React.createElement(V2HistoryContent, null));
 }
 function V2HistorySection() {
@@ -1956,7 +1959,7 @@ function V2HistorySection() {
     name: "HistoryDock",
     source: "v2 \xB7 HistoryDock",
     floor: "none \u2014 new surface \xB7 roadmap Tier 2 (doc-level restore)",
-    posture: "02 \u2014 no 'pin', \u2605 carries kept; STARRED \xB7 NAMED filters",
+    posture: "02 \u2014 no 'pin', \u2605 carries kept; starred \xB7 Named filters",
     desc: "Filter chips, day groups, three-column rows. Footer: selection count + restore \xB7 compare \xB7 download. 'Branch' is cut \u2014 version control vocabulary (posture 02).",
     full: true,
     pad: 0,
@@ -1968,7 +1971,7 @@ function V2HistorySection() {
       display: 'flex',
       gap: 32
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "DEFAULT"), /*#__PURE__*/React.createElement(V2Frame, {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "Default"), /*#__PURE__*/React.createElement(V2Frame, {
     w: 356,
     h: 460,
     bg: D2_BW.white
@@ -1989,7 +1992,7 @@ function V2HistorySection() {
     style: {
       maxWidth: 320
     }
-  }, /*#__PURE__*/React.createElement(V2StateLabel, null, "WHAT V1 HAD, AND WHY IT'S GONE"), [['[PIN] badge in header', 'Pinning concept cut — persistence is implicit.'], ['Serif doc title in header', 'The title is in the doc (posture 01).'], ['auto / manual column', 'A named version has a name. The column restated it.'], ['3.2 MB per row', 'Megabytes are not writer-context.'], ['"branch" footer action', 'Version-control vocabulary (posture 02).'], ['PINNED filter chip', "Now STARRED \u2014 the glyph\u2019s own name."]].map(function (_ref4) {
+  }, /*#__PURE__*/React.createElement(V2StateLabel, null, "What v1 had, and why it's gone"), [['[Pin] badge in header', 'Pinning concept cut — persistence is implicit.'], ['Serif doc title in header', 'The title is in the doc (posture 01).'], ['auto / manual column', 'A named version has a name. The column restated it.'], ['3.2 MB per row', 'Megabytes are not writer-context.'], ['"branch" footer action', 'Version-control vocabulary (posture 02).'], ['Pinned filter chip', "Now starred \u2014 the glyph\u2019s own name."]].map(function (_ref4) {
     var _ref5 = _slicedToArray(_ref4, 2),
       was = _ref5[0],
       why = _ref5[1];
@@ -2001,10 +2004,10 @@ function V2HistorySection() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: D2_MN,
-        fontSize: 10,
+        fontFamily: D2_SS,
+        fontSize: 12,
         color: D2_BW.ink2,
-        letterSpacing: 0.4,
+        letterSpacing: 0,
         textDecoration: 'line-through'
       }
     }, was), /*#__PURE__*/React.createElement("div", {
@@ -2033,7 +2036,7 @@ function V2CitationRow(_ref6) {
     style: {
       padding: '9px 18px',
       background: active || hovered ? D2_BW.off : 'transparent',
-      borderLeft: "2px solid ".concat(active ? D2_BW.ink : 'transparent'),
+      borderLeft: "1px solid ".concat(active ? D2_BW.ink : 'transparent'),
       marginLeft: -1,
       borderBottom: "1px solid ".concat(D2_BW.ruleS),
       display: 'flex',
@@ -2060,12 +2063,12 @@ function V2CitationRow(_ref6) {
   }, title), /*#__PURE__*/React.createElement("span", {
     style: {
       display: 'block',
-      fontFamily: D2_MN,
-      fontSize: 9,
-      color: D2_BW.ink4,
-      letterSpacing: 0.6,
+      fontFamily: D2_SS,
+      fontSize: 12,
+      color: D2_BW.ink3,
+      letterSpacing: 0,
       marginTop: 2,
-      textTransform: 'uppercase'
+      textTransform: 'none'
     }
   }, authors, " \xB7 ", year, used > 0 ? " \xB7 ".concat(used, "\xD7") : '')), hovered && /*#__PURE__*/React.createElement("span", {
     style: {
@@ -2078,7 +2081,7 @@ function V2CitationRow(_ref6) {
   }, "\u2295"));
 }
 function V2CitationsContent() {
-  var filters = ['ALL', 'USED', 'UNUSED'];
+  var filters = ['All', 'Used', 'Unused'];
   return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '10px 18px 8px',
@@ -2104,14 +2107,14 @@ function V2CitationsContent() {
       flex: 1,
       fontFamily: D2_SS,
       fontSize: 12,
-      color: D2_BW.ink4
+      color: D2_BW.ink3
     }
   }, "folk-horror \xB7 silence"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: D2_MN,
-      fontSize: 9,
-      color: D2_BW.ink4,
-      letterSpacing: 0.4
+      fontFamily: D2_SS,
+      fontSize: 12,
+      color: D2_BW.ink3,
+      letterSpacing: 0
     }
   }, "\u2318 K")), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2124,12 +2127,13 @@ function V2CitationsContent() {
     return /*#__PURE__*/React.createElement("span", {
       key: f,
       style: {
-        fontFamily: D2_MN,
-        fontSize: 9,
-        letterSpacing: 0.8,
+        fontFamily: D2_SS,
+        fontSize: 12,
+        letterSpacing: 0,
         padding: '2px 8px',
         background: on ? D2_BW.ink : 'transparent',
         color: on ? D2_BW.white : D2_BW.ink3,
+        fontWeight: on ? 500 : 400,
         border: "1px solid ".concat(on ? D2_BW.ink : D2_BW.rule),
         cursor: 'pointer'
       }
@@ -2164,18 +2168,18 @@ function V2CitationsDock(_ref7) {
     _ref7$gripVisible = _ref7.gripVisible,
     gripVisible = _ref7$gripVisible === void 0 ? false : _ref7$gripVisible;
   return /*#__PURE__*/React.createElement(V2Dock, {
-    eyebrow: "CITATIONS",
+    eyebrow: "Citations",
     h: h,
     w: 340,
     gripVisible: gripVisible,
     footer: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: D2_MN,
-        fontSize: 9,
+        fontFamily: D2_SS,
+        fontSize: 12,
         color: D2_BW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
-    }, "12 SOURCES"), /*#__PURE__*/React.createElement(V2Link, null, "import .bib"), /*#__PURE__*/React.createElement(V2Link, null, "new citation"))
+    }, "12 sources"), /*#__PURE__*/React.createElement(V2Link, null, "import .bib"), /*#__PURE__*/React.createElement(V2Link, null, "new citation"))
   }, /*#__PURE__*/React.createElement(V2CitationsContent, null));
 }
 function V2CitationsSection() {
@@ -2215,12 +2219,12 @@ function V2CitationsSection() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: D2_MN,
-      fontSize: 9,
+      fontFamily: D2_SS,
+      fontSize: 12,
       color: D2_BW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "CH. 7 \xB7 DRAFT"), /*#__PURE__*/React.createElement("h1", {
+  }, "Ch. 7 \xB7 Draft"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: D2_SF,
       fontSize: 26,
@@ -2237,8 +2241,8 @@ function V2CitationsSection() {
     }
   }, "The basin had once kept the salt, per the old rules", /*#__PURE__*/React.createElement("sup", {
     style: {
-      fontFamily: D2_MN,
-      fontSize: 10,
+      fontFamily: D2_SS,
+      fontSize: 12,
       color: D2_BW.ink3
     }
   }, " [Ellom 1908]"), ' ', "\u2014 and the rules, of course, had never been written down.")), /*#__PURE__*/React.createElement(V2CitationsDock, {
@@ -2267,7 +2271,7 @@ function V2AnnoComment(_ref8) {
     style: {
       padding: '10px 18px',
       background: active ? D2_BW.off : 'transparent',
-      borderLeft: "2px solid ".concat(active ? D2_BW.ink : 'transparent'),
+      borderLeft: "1px solid ".concat(active ? D2_BW.ink : 'transparent'),
       marginLeft: -1,
       borderBottom: "1px solid ".concat(D2_BW.ruleS),
       opacity: resolved ? 0.55 : 1
@@ -2295,10 +2299,10 @@ function V2AnnoComment(_ref8) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: D2_MN,
-      fontSize: 9,
-      color: D2_BW.ink4,
-      letterSpacing: 0.4
+      fontFamily: D2_SS,
+      fontSize: 12,
+      color: D2_BW.ink3,
+      letterSpacing: 0
     }
   }, ago)), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2329,12 +2333,12 @@ function V2AnnoComment(_ref8) {
     }
   }, replies > 0 && /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: D2_MN,
-      fontSize: 9,
+      fontFamily: D2_SS,
+      fontSize: 12,
       color: D2_BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
-  }, replies, " REPL", replies === 1 ? 'Y' : 'IES'), resolved && /*#__PURE__*/React.createElement(V2MetaPill, null, "RESOLVED"), /*#__PURE__*/React.createElement("span", {
+  }, replies, " repl", replies === 1 ? 'y' : 'ies'), resolved && /*#__PURE__*/React.createElement(V2MetaPill, null, "Resolved"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -2346,17 +2350,17 @@ function V2AnnoDock(_ref9) {
     _ref9$h = _ref9.h,
     h = _ref9$h === void 0 ? 500 : _ref9$h;
   return /*#__PURE__*/React.createElement(V2Dock, {
-    eyebrow: "ANNOTATIONS",
+    eyebrow: "Annotations",
     h: h,
     w: 340,
     footer: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: D2_MN,
-        fontSize: 9,
+        fontFamily: D2_SS,
+        fontSize: 12,
         color: D2_BW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
-    }, "3 \xB7 1 UNRESOLVED"), /*#__PURE__*/React.createElement(V2Link, null, "add comment"), /*#__PURE__*/React.createElement(V2Link, null, "resolve all"))
+    }, "3 \xB7 1 unresolved"), /*#__PURE__*/React.createElement(V2Link, null, "add comment"), /*#__PURE__*/React.createElement(V2Link, null, "resolve all"))
   }, /*#__PURE__*/React.createElement(V2DockTabs, {
     tabs: ['comments', 'mode'],
     active: tab
@@ -2399,13 +2403,13 @@ function V2AnnoDock(_ref9) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: D2_MN,
-      fontSize: 9,
-      color: D2_BW.ink4,
-      letterSpacing: 1,
+      fontFamily: D2_SS,
+      fontSize: 12,
+      color: D2_BW.ink3,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "ANNOTATION MODE"), /*#__PURE__*/React.createElement(V2RadioRow, {
+  }, "Annotation mode"), /*#__PURE__*/React.createElement(V2RadioRow, {
     label: "Off",
     helper: "Hide all annotations while drafting."
   }), /*#__PURE__*/React.createElement(V2RadioRow, {
@@ -2428,10 +2432,10 @@ function V2AnnotationSection() {
     intro: "Approved on design, blocked on build: annotations don't exist in the app yet (Tier 5). The gate is recorded here on the spec \u2014 not inside the dock. Process metadata never renders in the artifact."
   }, /*#__PURE__*/React.createElement(V2Card, {
     name: "AnnotationDock \xB7 comments + mode",
-    source: "v2.1 \xB7 AnnotationDock \xB7 STATUS: GATED \u2014 build when annotations ship (Tier 5)",
+    source: "v2.1 \xB7 AnnotationDock \xB7 Status: gated \u2014 build when annotations ship (Tier 5)",
     floor: "none \u2014 new surface \xB7 gated to roadmap Tier 5",
     posture: "01 \u2014 the gate lives on this card, not in the dock; chrome never carries process metadata",
-    desc: "Two tabs. The comment count lives in the footer with the actions. The first v2 drew a GATED banner inside the dock itself \u2014 struck: the writer doesn't need our roadmap in their chrome.",
+    desc: "Two tabs. The comment count lives in the footer with the actions. The first v2 drew a gated banner inside the dock itself \u2014 struck: the writer doesn't need our roadmap in their chrome.",
     full: true,
     pad: 0,
     bg: D2_BW.off
@@ -2442,7 +2446,7 @@ function V2AnnotationSection() {
       display: 'flex',
       gap: 32
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "COMMENTS"), /*#__PURE__*/React.createElement(V2Frame, {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "Comments"), /*#__PURE__*/React.createElement(V2Frame, {
     w: 396,
     h: 520,
     bg: D2_BW.white
@@ -2460,7 +2464,7 @@ function V2AnnotationSection() {
   }), /*#__PURE__*/React.createElement(V2DockRail, {
     h: 520,
     active: "anno"
-  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "MODE"), /*#__PURE__*/React.createElement(V2Frame, {
+  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "Mode"), /*#__PURE__*/React.createElement(V2Frame, {
     w: 396,
     h: 520,
     bg: D2_BW.white
@@ -2533,7 +2537,7 @@ function V2RailCard() {
       display: 'flex',
       gap: 32
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "REST"), /*#__PURE__*/React.createElement(V2Frame, {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "Rest"), /*#__PURE__*/React.createElement(V2Frame, {
     w: 140,
     h: 240,
     bg: S2_BW.white
@@ -2547,7 +2551,7 @@ function V2RailCard() {
     }
   }, /*#__PURE__*/React.createElement(V2DockRail, {
     h: 240
-  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "ACTIVE \xB7 HISTORY OPEN"), /*#__PURE__*/React.createElement(V2Frame, {
+  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "Active \xB7 History open"), /*#__PURE__*/React.createElement(V2Frame, {
     w: 140,
     h: 240,
     bg: S2_BW.white
@@ -2562,7 +2566,7 @@ function V2RailCard() {
   }, /*#__PURE__*/React.createElement(V2DockRail, {
     h: 240,
     active: "history"
-  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "HOVER \xB7 TOOLTIP ON THE GLYPH"), /*#__PURE__*/React.createElement(V2Frame, {
+  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "Hover \xB7 Tooltip on the glyph"), /*#__PURE__*/React.createElement(V2Frame, {
     w: 240,
     h: 240,
     bg: S2_BW.white
@@ -2584,7 +2588,7 @@ function V2EnvelopeCard() {
     name: "Dock \xB7 the envelope",
     source: "v2 \xB7 Dock",
     floor: "none \u2014 new surface",
-    posture: "01 \xB7 02 \u2014 eyebrow + \xD7. No title, no [PIN], no state in the header",
+    posture: "01 \xB7 02 \u2014 eyebrow + \xD7. No title, no [pin], no state in the header",
     desc: "The whole header anatomy: a mono eyebrow naming the dock's kind, and a close \xD7. Persistence is implicit \u2014 the dock you left open is open when you return, saved per dock per space. The resize grip is invisible at rest; it draws as an ink line only when the cursor is within \xB18px of the dock's left edge.",
     full: true,
     pad: 0,
@@ -2597,7 +2601,7 @@ function V2EnvelopeCard() {
       gap: 32,
       alignItems: 'flex-start'
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "REST \xB7 GRIP INVISIBLE"), /*#__PURE__*/React.createElement(V2Frame, {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "Rest \xB7 Grip invisible"), /*#__PURE__*/React.createElement(V2Frame, {
     w: 356,
     h: 300,
     bg: S2_BW.white
@@ -2610,7 +2614,7 @@ function V2EnvelopeCard() {
       display: 'flex'
     }
   }, /*#__PURE__*/React.createElement(V2Dock, {
-    eyebrow: "HISTORY",
+    eyebrow: "History",
     h: 300,
     w: 300
   }, /*#__PURE__*/React.createElement("div", {
@@ -2622,7 +2626,7 @@ function V2EnvelopeCard() {
       color: S2_BW.ink3,
       lineHeight: 1.55
     }
-  }, "content"))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "CURSOR NEAR EDGE \xB7 GRIP REVEALS"), /*#__PURE__*/React.createElement(V2Frame, {
+  }, "content"))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "Cursor near edge \xB7 Grip reveals"), /*#__PURE__*/React.createElement(V2Frame, {
     w: 356,
     h: 300,
     bg: S2_BW.white
@@ -2635,7 +2639,7 @@ function V2EnvelopeCard() {
       display: 'flex'
     }
   }, /*#__PURE__*/React.createElement(V2Dock, {
-    eyebrow: "HISTORY",
+    eyebrow: "History",
     h: 300,
     w: 300,
     gripVisible: true
@@ -2652,7 +2656,7 @@ function V2EnvelopeCard() {
     style: {
       maxWidth: 280
     }
-  }, /*#__PURE__*/React.createElement(V2StateLabel, null, "V1 HEADER, FOR THE RECORD"), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement(V2StateLabel, null, "V1 header, for the record"), /*#__PURE__*/React.createElement("div", {
     style: {
       border: "1px solid ".concat(S2_BW.rule),
       background: S2_BW.white
@@ -2672,32 +2676,32 @@ function V2EnvelopeCard() {
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       display: 'block',
-      fontFamily: S2_MN,
-      fontSize: 9,
+      fontFamily: S2_SS,
+      fontSize: 12,
       color: S2_BW.ink3,
-      letterSpacing: 1.2
+      letterSpacing: 0
     }
-  }, "DOC INSPECTOR"), /*#__PURE__*/React.createElement("span", {
+  }, "Doc inspector"), /*#__PURE__*/React.createElement("span", {
     style: {
       display: 'block',
       fontFamily: S2_SF,
       fontSize: 15,
-      fontWeight: 500,
+      fontWeight: 400,
       color: S2_BW.ink,
       textDecoration: 'line-through'
     }
   }, "The bell-keeper")), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: S2_MN,
-      fontSize: 9,
-      letterSpacing: 0.8,
+      fontFamily: S2_SS,
+      fontSize: 12,
+      letterSpacing: 0,
       padding: '2px 6px',
       border: "1px solid ".concat(S2_BW.ink),
       background: S2_BW.ink,
       color: S2_BW.white,
       textDecoration: 'line-through'
     }
-  }, "PINNED"), /*#__PURE__*/React.createElement("span", {
+  }, "Pinned"), /*#__PURE__*/React.createElement("span", {
     style: {
       color: S2_BW.ink3,
       fontFamily: S2_SS,
@@ -2713,7 +2717,7 @@ function V2EnvelopeCard() {
       marginTop: 10,
       textWrap: 'pretty'
     }
-  }, "Struck: the serif title restated the doc (posture 01); the PINNED badge was a word-as-button species the system doesn't have, for a state the app doesn't need (posture 02)."))));
+  }, "Struck: the serif title restated the doc (posture 01); the Pinned badge was a word-as-button species the system doesn't have, for a state the app doesn't need (posture 02)."))));
 }
 function V2EnvelopeSection() {
   return /*#__PURE__*/React.createElement(V2Section, {
@@ -2742,7 +2746,7 @@ function V2SwapComp() {
       gridTemplateColumns: '1fr 1fr',
       gap: 28
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "BEFORE \xB7 HISTORY HOLDS THE SLOT"), /*#__PURE__*/React.createElement(V2Frame, {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "Before \xB7 History holds the slot"), /*#__PURE__*/React.createElement(V2Frame, {
     w: '100%',
     h: 420,
     bg: S2_BW.white
@@ -2766,7 +2770,7 @@ function V2SwapComp() {
   }), /*#__PURE__*/React.createElement(V2DockRail, {
     h: 420,
     active: "history"
-  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "AFTER \xB7 TAP \xA7 \u2014 CITATIONS SWAPS IN"), /*#__PURE__*/React.createElement(V2Frame, {
+  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(V2StateLabel, null, "After \xB7 Tap \xA7 \u2014 Citations swaps in"), /*#__PURE__*/React.createElement(V2Frame, {
     w: '100%',
     h: 420,
     bg: S2_BW.white
@@ -2918,14 +2922,14 @@ function WS4V2App() {
     V2AnnotationSection = _window.V2AnnotationSection,
     V2CompositionsSection = _window.V2CompositionsSection;
   var locks = [['01', 'A rail is always visible', 'The 44-px right-edge glyph rail stays even when no dock is open. Glyphs only; the label arrives as a tooltip on hover or focus, never at rest.'], ['02', 'Persistence is implicit', 'No pin control anywhere. The dock you left open is open when you return — saved per dock, per space. Below 1280 px, nothing auto-opens regardless of remembered state.'], ['03', "The page narrows; the dock doesn\u2019t float", 'Opening a dock pushes the writing surface narrower — never overlaps it. If the writing column would drop below its minimum, the dock closes to the rail.'], ['04', 'One dock at a time', 'Invoking a second dock replaces the first in the same slot. Two simultaneous docks is a denied state, not a breakpoint-gated one. A modal over a dock collapses the dock first.'], ['05', 'Resize earns its visibility', "The grip at the dock\u2019s left edge is invisible at rest; it draws as an ink line when the cursor is within \xB18 px. Drag, or \u2318 [ / \u2318 ] steps by 40 px. Floor 240, ceiling 480, width remembered per dock."]];
-  var changes = [['CUT', 'v2.1 — the in-dock GATED banner. Process metadata never renders in the artifact; the gate lives on the spec card. (Your catch.)'], ['REVISED', 'v2.1 — citation rows redrawn against the real repo (CitationsPane compact): title + one quiet meta line. Avatars, tag chips and USED pills cut; detail is the shipped expand-on-click; ⊕ reveals on hover. Comment rows lose the at-rest ⋯.'], ['CUT', "PinBadge and the pinning concept. Persistence is implicit \u2014 local-first apps remember; they don\u2019t ask."], ['CUT', 'Serif doc titles in dock headers ("The bell-keeper"). The header is eyebrow + ×; identity lives in the doc.'], ['CUT', "DocInspector\u2019s Outline, Info, and Actions tabs \u2014 no backing feature; restates the doc; a menu in dock\u2019s clothing. History survives as its own dock."], ['CUT', 'Two docks side-by-side. Denied as a state at any viewport — a second invocation swaps.'], ['CUT', 'BrainSpace detail dock. Reverts to the shipped drawer (the floor wins). Rail has three glyphs, not four.'], ['CUT', 'The word "pin" everywhere: PINNED filter → STARRED, pin stars stay as ★/☆, "branch" action also cut.'], ['REVISED', 'Resize grip — was a visible 4-px hairline; now invisible at rest, revealed within ±8 px of the cursor.'], ['REVISED', "History rows \u2014 auto/manual column and per-row megabytes cut; a named version has a name, and that\u2019s the distinction."], ['KEPT', "Rail anatomy, push-don\u2019t-float, the dock atoms (MetaPill, TagChip, AuthorAvatar, RadioRow), Citations and Annotation content design."], ['NEW', 'Every card carries a FLOOR reference; AnnotationDock carries a GATED strip until Tier 5 ships.']];
+  var changes = [['Cut', 'v2.1 — the in-dock gated banner. Process metadata never renders in the artifact; the gate lives on the spec card. (Your catch.)'], ['Revised', 'v2.1 — citation rows redrawn against the real repo (CitationsPane compact): title + one quiet meta line. Avatars, tag chips and used pills cut; detail is the shipped expand-on-click; ⊕ reveals on hover. Comment rows lose the at-rest ⋯.'], ['Cut', "PinBadge and the pinning concept. Persistence is implicit \u2014 local-first apps remember; they don\u2019t ask."], ['Cut', 'Serif doc titles in dock headers ("The bell-keeper"). The header is eyebrow + ×; identity lives in the doc.'], ['Cut', "DocInspector\u2019s Outline, Info, and Actions tabs \u2014 no backing feature; restates the doc; a menu in dock\u2019s clothing. History survives as its own dock."], ['Cut', 'Two docks side-by-side. Denied as a state at any viewport — a second invocation swaps.'], ['Cut', 'BrainSpace detail dock. Reverts to the shipped drawer (the floor wins). Rail has three glyphs, not four.'], ['Cut', 'The word "pin" everywhere: pinned filter → starred, pin stars stay as ★/☆, "branch" action also cut.'], ['Revised', 'Resize grip — was a visible 4-px hairline; now invisible at rest, revealed within ±8 px of the cursor.'], ['Revised', "History rows \u2014 auto/manual column and per-row megabytes cut; a named version has a name, and that\u2019s the distinction."], ['Kept', "Rail anatomy, push-don\u2019t-float, the dock atoms (MetaPill, TagChip, AuthorAvatar, RadioRow), Citations and Annotation content design."], ['New', 'Every card carries a floor reference; AnnotationDock carries a gated strip until Tier 5 ships.']];
   return /*#__PURE__*/React.createElement(V2Page, null, /*#__PURE__*/React.createElement(V2Header, {
     n: 4,
     title: "Persistent panels",
     tail: "docks that stay open while you write.",
     lede: /*#__PURE__*/React.createElement("span", null, "The dock layer, redrawn against the postures contract. Three docks \u2014 ", /*#__PURE__*/React.createElement("strong", null, "History \xB7 Citations \xB7 Annotations"), " \u2014 one open at a time, headers that carry kind instead of identity, and no pinning anywhere because a local-first app remembers what you left open."),
     note: "v1 is preserved unchanged for the record. Read the delta strip below and you've reviewed this document.",
-    status: "DRAFT"
+    status: "Draft"
   }), /*#__PURE__*/React.createElement(V2Changes, {
     rows: changes
   }), /*#__PURE__*/React.createElement(V2Section, {
@@ -2946,7 +2950,7 @@ function WS4V2App() {
     scale: "0.93",
     screens: "history,version,comments"
   })), /*#__PURE__*/React.createElement(V2Footer, {
-    left: "WORKSTREAM 04 \xB7 v2 \xB7 DRAFT \xB7 HistoryDock \xB7 CitationsDock \xB7 AnnotationDock (GATED)"
+    left: "Workstream 04 \xB7 v2 \xB7 draft \xB7 HistoryDock \xB7 CitationsDock \xB7 AnnotationDock (gated)"
   }));
 }
 window.__WS4V2App = WS4V2App;

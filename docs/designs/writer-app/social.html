@@ -13,6 +13,7 @@
   * { box-sizing: border-box; }
   ::selection { background: #111; color: #fff; }
   button { font-family: inherit; }
+  strong, b { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -324,6 +325,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <script>
 "use strict";
 
+/* design-canvas.jsx */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
@@ -345,8 +347,6 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* design-canvas.jsx */
-
 // DesignCanvas.jsx — Figma-ish design canvas wrapper
 // Warm gray grid bg + Sections + Artboards + PostIt notes.
 // Artboards are reorderable (grip-drag), deletable, labels/titles are
@@ -2060,6 +2060,7 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* tweaks-panel.jsx */
 function _toArray(r) { return _arrayWithHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableRest(); }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
@@ -2074,8 +2075,6 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* tweaks-panel.jsx */
-
 // tweaks-panel.jsx
 // Reusable Tweaks shell + form-control helpers.
 //
@@ -2729,6 +2728,7 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* lotem-bw-v2.jsx */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
@@ -2739,7 +2739,6 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* lotem-bw-v2.jsx */
 // Lotem · B&W. Rams-influenced. No color, no ornament, hairline rules only.
 
 var BW = {
@@ -2807,10 +2806,10 @@ function Win(_ref) {
     style: {
       flex: 1,
       textAlign: 'center',
-      fontFamily: MONO,
-      fontSize: 11,
-      color: BW.ink4,
-      letterSpacing: 0.4
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
   }, title), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2877,17 +2876,17 @@ function WorldRail(_ref2) {
       style: {
         width: 36,
         height: 36,
-        borderRadius: 6,
+        borderRadius: 0,
         background: isActive ? BW.ink : 'transparent',
         border: "1px solid ".concat(isActive ? BW.ink : BW.rule),
         color: isActive ? BW.white : BW.ink2,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         fontWeight: 500,
-        letterSpacing: 0.4,
+        letterSpacing: 0,
         position: 'relative'
       }
     }, w.tag, w.shared && /*#__PURE__*/React.createElement("div", {
@@ -2897,7 +2896,7 @@ function WorldRail(_ref2) {
         right: 2,
         width: 4,
         height: 4,
-        borderRadius: 4,
+        borderRadius: 0,
         background: isActive ? BW.white : BW.ink
       }
     }));
@@ -2909,7 +2908,7 @@ function WorldRail(_ref2) {
     style: {
       width: 36,
       height: 36,
-      borderRadius: 6,
+      borderRadius: 0,
       border: "1px dashed ".concat(BW.rule),
       color: BW.ink4,
       display: 'flex',
@@ -3121,19 +3120,19 @@ function Sidebar(_ref3) {
     style: {
       fontFamily: SERIF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.2
     }
   }, worldName), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       marginTop: 4
     }
-  }, shared ? 'SHARED · 3 WRITERS' : 'PRIVATE · LOCAL')), /*#__PURE__*/React.createElement("div", {
+  }, shared ? 'Shared · 3 writers' : 'Private · Local')), /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1,
       overflow: 'auto',
@@ -3148,11 +3147,11 @@ function Sidebar(_ref3) {
     }, /*#__PURE__*/React.createElement("div", {
       style: {
         padding: '8px 20px 4px',
-        fontFamily: MONO,
-        fontSize: 9,
-        color: BW.ink4,
-        letterSpacing: 0.8,
-        textTransform: 'uppercase'
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3,
+        letterSpacing: 0,
+        textTransform: 'none'
       }
     }, sec.label), sec.items.map(function (it, j) {
       var isActive = activeOverride ? activeOverride === "".concat(i, ".").concat(j) : it.active;
@@ -3164,7 +3163,7 @@ function Sidebar(_ref3) {
           padding: '6px 20px',
           gap: 8,
           background: isActive ? BW.white : 'transparent',
-          borderLeft: "2px solid ".concat(isActive ? BW.ink : 'transparent'),
+          borderLeft: "1px solid ".concat(isActive ? BW.ink : 'transparent'),
           marginLeft: -1
         }
       }, /*#__PURE__*/React.createElement("span", {
@@ -3177,9 +3176,9 @@ function Sidebar(_ref3) {
         }
       }, it.name), /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: MONO,
-          fontSize: 10,
-          color: BW.ink4
+          fontFamily: SANS,
+          fontSize: 12,
+          color: BW.ink3
         }
       }, it.meta));
     }));
@@ -3193,10 +3192,10 @@ function Sidebar(_ref3) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "22:14"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -3206,10 +3205,10 @@ function Sidebar(_ref3) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "14d"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -3217,10 +3216,10 @@ function Sidebar(_ref3) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "\u2318K")));
 }
@@ -3258,7 +3257,7 @@ function FocusRail(_ref4) {
       style: {
         width: 4,
         height: 4,
-        borderRadius: 4,
+        borderRadius: 0,
         background: w.id === active ? BW.ink : BW.rule
       }
     });
@@ -3275,12 +3274,12 @@ function ModeToggle(_ref5) {
   if (focus) {
     return /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
-    }, "\u2922 FOCUS");
+    }, "\u2922 Focus");
   }
   return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3295,8 +3294,8 @@ function ModeToggle(_ref5) {
       style: {
         fontFamily: SANS,
         fontSize: 12,
-        fontWeight: 500,
-        color: active ? BW.ink : BW.ink4,
+        fontWeight: active ? 500 : 400,
+        color: active ? BW.ink : BW.ink3,
         borderBottom: "1px solid ".concat(active ? BW.ink : 'transparent'),
         paddingBottom: 2,
         letterSpacing: 0.2
@@ -3324,7 +3323,7 @@ function Avatar(_ref6) {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      fontFamily: MONO,
+      fontFamily: SANS,
       fontSize: size * 0.4,
       fontWeight: 500
     }
@@ -3363,10 +3362,10 @@ function WriteSurface(_ref7) {
     }
   }, !focus && breadcrumb && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginBottom: 20
     }
   }, breadcrumb), /*#__PURE__*/React.createElement("h1", {
@@ -3415,10 +3414,10 @@ function WriteSurface(_ref7) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "1,204 / 1,500"), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3434,10 +3433,10 @@ function WriteSurface(_ref7) {
     }
   })), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "22:14"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -3445,10 +3444,10 @@ function WriteSurface(_ref7) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
   }, "\u2318K"), /*#__PURE__*/React.createElement("button", {
     style: {
@@ -3460,7 +3459,7 @@ function WriteSurface(_ref7) {
       fontSize: 12,
       fontWeight: 500,
       cursor: 'pointer',
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "publish \u2192")));
 }
@@ -3492,7 +3491,7 @@ var DUMP_NODES = [{
   body: 'priest\'s coat smells of pepper. why? keep, even if unused.'
 }, {
   l: 236,
-  t: 130,
+  t: 146,
   w: 180,
   h: 82,
   kind: 'place',
@@ -3508,15 +3507,15 @@ var DUMP_NODES = [{
   body: '"she was already late" — opener?'
 }, {
   l: 32,
-  t: 200,
-  w: 260,
+  t: 212,
+  w: 190,
   h: 60,
   kind: 'lore',
   title: 'The Long Quiet',
   body: 'year 0 of the calendar. nobody remembers it. that\'s the rule.'
 }, {
   l: 312,
-  t: 226,
+  t: 268,
   w: 152,
   h: 64,
   kind: 'char',
@@ -3568,8 +3567,6 @@ function DumpCanvas(_ref8) {
         minHeight: n.h,
         background: BW.white,
         border: "1px solid ".concat(selected ? BW.ink : BW.rule),
-        outline: selected ? "2px solid ".concat(BW.ink) : 'none',
-        outlineOffset: 2,
         padding: '8px 10px'
       }
     }, /*#__PURE__*/React.createElement("div", {
@@ -3581,11 +3578,11 @@ function DumpCanvas(_ref8) {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 8,
-        color: BW.ink4,
-        letterSpacing: 1,
-        textTransform: 'uppercase'
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3,
+        letterSpacing: 0,
+        textTransform: 'none'
       }
     }, n.kind), /*#__PURE__*/React.createElement("span", {
       style: {
@@ -3593,15 +3590,15 @@ function DumpCanvas(_ref8) {
       }
     }), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 8,
-        color: BW.ink4
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3
       }
     }, ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][i] || 'now')), n.title && /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: SERIF,
         fontSize: 13,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         marginBottom: 2
       }
@@ -3624,7 +3621,8 @@ function DumpCanvas(_ref8) {
       border: "1px solid ".concat(BW.rule),
       padding: '6px 4px',
       display: 'flex',
-      gap: 0
+      gap: 0,
+      whiteSpace: 'nowrap'
     }
   }, ['thought', 'person', 'place', 'lore'].map(function (l, i) {
     return /*#__PURE__*/React.createElement("span", {
@@ -3632,7 +3630,7 @@ function DumpCanvas(_ref8) {
       style: {
         padding: '4px 12px',
         fontFamily: SANS,
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: i === 0 ? 500 : 400,
         color: i === 0 ? BW.ink : BW.ink3,
         borderRight: i < 3 ? "1px solid ".concat(BW.ruleS) : 'none'
@@ -3662,13 +3660,13 @@ function S_Templates() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       marginBottom: 12
     }
-  }, "01 \u2014 A KIND OF ROOM"), /*#__PURE__*/React.createElement("h1", {
+  }, "01 \u2014 A kind of room"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 44,
@@ -3706,25 +3704,25 @@ function S_Templates() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
-        color: BW.ink4,
-        letterSpacing: 0.4
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3,
+        letterSpacing: 0
       }
     }, "0", i + 1), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: SERIF,
         fontSize: 22,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         letterSpacing: -0.2
       }
     }, name), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.4,
+        letterSpacing: 0,
         marginTop: 4
       }
     }, sub)), /*#__PURE__*/React.createElement("div", {
@@ -3769,12 +3767,12 @@ function S_Templates() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1.2
+      letterSpacing: 0
     }
-  }, "02 \u2014 NAME IT"), /*#__PURE__*/React.createElement("input", {
+  }, "02 \u2014 Name it"), /*#__PURE__*/React.createElement("input", {
     defaultValue: "Hollowmere",
     style: {
       border: 'none',
@@ -3782,7 +3780,7 @@ function S_Templates() {
       outline: 'none',
       fontFamily: SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       borderBottom: "1px solid ".concat(BW.ink),
       padding: '4px 2px',
@@ -3835,7 +3833,7 @@ function S_Templates() {
       fontSize: 12,
       fontWeight: 500,
       cursor: 'pointer',
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "enter Hollowmere \u2192"))));
 }
@@ -3895,7 +3893,7 @@ function S_Write(_ref1) {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "The bell-keeper"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -3912,13 +3910,13 @@ function S_Write(_ref1) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
-  }, "LOCAL")), /*#__PURE__*/React.createElement(WriteSurface, {
-    breadcrumb: "HOLLOWMERE / MANUSCRIPT / CH 1"
+  }, "Local")), /*#__PURE__*/React.createElement(WriteSurface, {
+    breadcrumb: "Hollowmere / manuscript / ch 1"
   })));
 }
 
@@ -3959,16 +3957,16 @@ function S_Dump() {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "Brain dump"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "23 UNSORTED"), /*#__PURE__*/React.createElement("span", {
+  }, "23 unsorted"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -3983,7 +3981,7 @@ function S_Dump() {
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink2,
       borderBottom: "1px solid ".concat(BW.ink),
       paddingBottom: 1
@@ -4029,7 +4027,7 @@ function S_Split() {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "The bell-keeper"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -4092,7 +4090,7 @@ function S_CoWriting() {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "My door \u2014 fifth"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -4115,13 +4113,13 @@ function S_CoWriting() {
     offset: true
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       marginLeft: 4
     }
-  }, "3 HERE")), /*#__PURE__*/React.createElement("span", {
+  }, "3 here")), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 1,
       height: 14,
@@ -4164,45 +4162,45 @@ function S_CoWriting() {
     }
   }, "\"I love the pepper detail. mind if I add a note to Lore?\""), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.4
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "KIT \xB7 2m"), /*#__PURE__*/React.createElement("span", {
+  }, "Kit \xB7 2m"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
-  }, "KIT EDITING LORE"))));
+  }, "Kit editing lore"))));
 }
 
 // ─── SCREEN: FEED ─────────────────────────────────────────────────────
 var FEED_POSTS = [{
-  world: 'THE LAMP INDEX',
+  world: 'The lamp index',
   writer: 'R. Maren',
   title: 'On the bell-keepers of Hollowmere',
   lede: 'A long one. Folk-horror set in a town that worships silence.',
-  time: '18 MIN',
+  time: '18 min',
   cont: '2 min in'
 }, {
-  world: 'SALTVANE',
+  world: 'Saltvane',
   writer: 'A. Field',
   title: 'Tide notes, third',
   lede: 'Brackish at the second sluice. A heron that wasn\'t there yesterday.',
-  time: '2 HRS'
+  time: '2 hrs'
 }, {
-  world: 'SIX DOORS',
+  world: 'Six doors',
   writer: 'a shared world',
   title: 'Why I keep two notebooks',
   lede: 'One for what happens, one for what I wish would.',
-  time: 'YESTERDAY'
+  time: 'Yesterday'
 }];
 function S_Feed() {
   return /*#__PURE__*/React.createElement(Win, {
@@ -4219,12 +4217,12 @@ function S_Feed() {
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '8px 20px',
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "FOLLOWING"), [['The Lamp Index', 2, true], ['Saltvane', 1, false], ['Six Doors', 0, false], ['Cinder & Marrow', 0, false], ['a salt letter', 1, false]].map(function (_ref10, i) {
+  }, "Following"), [['The Lamp Index', 2, true], ['Saltvane', 1, false], ['Six Doors', 0, false], ['Cinder & Marrow', 0, false], ['a salt letter', 1, false]].map(function (_ref10, i) {
     var _ref11 = _slicedToArray(_ref10, 3),
       n = _ref11[0],
       c = _ref11[1],
@@ -4236,7 +4234,7 @@ function S_Feed() {
         alignItems: 'center',
         padding: '8px 20px',
         gap: 8,
-        borderLeft: "2px solid ".concat(a ? BW.ink : 'transparent'),
+        borderLeft: "1px solid ".concat(a ? BW.ink : 'transparent'),
         marginLeft: -1,
         background: a ? BW.white : 'transparent'
       }
@@ -4250,8 +4248,8 @@ function S_Feed() {
       }
     }, n), c > 0 && /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink
       }
     }, c));
@@ -4269,13 +4267,13 @@ function S_Feed() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       marginBottom: 8
     }
-  }, "TUESDAY \xB7 MAY 12"), /*#__PURE__*/React.createElement("h1", {
+  }, "Tuesday \xB7 May 12"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 36,
@@ -4307,10 +4305,10 @@ function S_Feed() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink,
-        letterSpacing: 1
+        letterSpacing: 0
       }
     }, p.world), /*#__PURE__*/React.createElement("span", {
       style: {
@@ -4325,16 +4323,16 @@ function S_Feed() {
       }
     }), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
-        color: BW.ink4,
-        letterSpacing: 0.6
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3,
+        letterSpacing: 0
       }
     }, p.time)), /*#__PURE__*/React.createElement("h2", {
       style: {
         fontFamily: SERIF,
         fontSize: 26,
-        fontWeight: 500,
+        fontWeight: 400,
         margin: '0 0 10px',
         letterSpacing: -0.4,
         lineHeight: 1.15,
@@ -4352,12 +4350,12 @@ function S_Feed() {
     }, p.lede), p.cont && /*#__PURE__*/React.createElement("div", {
       style: {
         marginTop: 14,
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink,
-        letterSpacing: 0.6
+        letterSpacing: 0
       }
-    }, "\u21BA CONTINUE \u2014 ", p.cont));
+    }, "\u21BA Continue \u2014 ", p.cont));
   }))));
 }
 
@@ -4439,13 +4437,13 @@ function S_Discover() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 12
     }
-  }, "A WRITER TO KNOW"), /*#__PURE__*/React.createElement("div", {
+  }, "A writer to know"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 16
@@ -4462,7 +4460,7 @@ function S_Discover() {
     style: {
       fontFamily: SERIF,
       fontSize: 24,
-      fontWeight: 500,
+      fontWeight: 400,
       marginBottom: 6,
       letterSpacing: -0.4,
       color: BW.ink
@@ -4508,21 +4506,21 @@ function S_Discover() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "A WORLD TO ENTER"), /*#__PURE__*/React.createElement("span", {
+  }, "A world to enter"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       border: "1px solid ".concat(BW.ink),
       padding: '1px 6px'
     }
-  }, "CO-WRITING OPEN")), /*#__PURE__*/React.createElement("div", {
+  }, "Co-writing open")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 16
@@ -4547,7 +4545,7 @@ function S_Discover() {
     style: {
       fontFamily: SERIF,
       fontSize: 24,
-      fontWeight: 500,
+      fontWeight: 400,
       marginBottom: 6,
       letterSpacing: -0.4,
       color: BW.ink
@@ -4582,13 +4580,13 @@ function S_Discover() {
     }
   }, "follow as reader \u2192")))))), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "BROWSE BY SHAPE"), /*#__PURE__*/React.createElement("div", {
+  }, "Browse by shape"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(4, 1fr)',
@@ -4610,16 +4608,16 @@ function S_Discover() {
       style: {
         fontFamily: SERIF,
         fontSize: 17,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         letterSpacing: -0.2
       }
     }, s), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
-        color: BW.ink4,
-        letterSpacing: 0.4,
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3,
+        letterSpacing: 0,
         marginTop: 4
       }
     }, n, " worlds"));
@@ -4651,15 +4649,15 @@ function CmtMark(_ref15) {
   if (!show) return null;
   return /*#__PURE__*/React.createElement("sup", {
     style: {
-      fontFamily: MONO,
-      fontSize: 8,
+      fontFamily: SANS,
+      fontSize: 12,
       fontWeight: 500,
       background: BW.ink,
       color: BW.white,
       padding: '1px 4px',
       margin: '0 2px',
       verticalAlign: '0.4em',
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, n);
 }
@@ -4687,27 +4685,27 @@ function SideCmt(_ref16) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 8,
+      fontFamily: SANS,
+      fontSize: 12,
       fontWeight: 500,
       color: BW.white,
       background: BW.ink,
       padding: '1px 5px',
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, n), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink,
       fontWeight: 500
     }
   }, author), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.4,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginLeft: 'auto'
     }
   }, time)), /*#__PURE__*/React.createElement("div", {
@@ -4750,12 +4748,12 @@ function AnnoPanel(_ref17) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      letterSpacing: 0,
       color: BW.ink
     }
-  }, "ANNOTATIONS"), /*#__PURE__*/React.createElement("span", {
+  }, "Annotations"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -4806,13 +4804,13 @@ function AnnoPanel(_ref17) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      letterSpacing: 0,
       color: BW.ink3,
       marginBottom: 8
     }
-  }, "FILTER"), [['me', 3, true], ['supervisor', 7, true], ['peer review', 12, false]].map(function (_ref20) {
+  }, "Filter"), [['me', 3, true], ['supervisor', 7, true], ['peer review', 12, false]].map(function (_ref20) {
     var _ref21 = _slicedToArray(_ref20, 3),
       n = _ref21[0],
       c = _ref21[1],
@@ -4832,8 +4830,8 @@ function AnnoPanel(_ref17) {
         border: "1px solid ".concat(BW.ink),
         background: on ? BW.ink : 'transparent',
         color: BW.white,
-        fontSize: 9,
-        fontWeight: 600,
+        fontSize: 12,
+        fontWeight: 500,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center'
@@ -4846,9 +4844,9 @@ function AnnoPanel(_ref17) {
       }
     }, n), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
-        color: BW.ink4
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3
       }
     }, c));
   })));
@@ -4882,13 +4880,13 @@ function HumanitiesSurface(_ref22) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginBottom: 18
     }
-  }, "THESIS / MANUSCRIPT / CH 2"), /*#__PURE__*/React.createElement("h1", {
+  }, "Thesis / manuscript / ch 2"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 34,
@@ -4922,8 +4920,8 @@ function HumanitiesSurface(_ref22) {
     anno: anno
   }), " \u2014 the office, organized around the production of copies, cannot metabolize a worker who copies nothing, asks for nothing, complains of nothing.", /*#__PURE__*/React.createElement("sup", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "1")), /*#__PURE__*/React.createElement("blockquote", {
@@ -4933,20 +4931,20 @@ function HumanitiesSurface(_ref22) {
       color: BW.ink,
       fontStyle: 'italic',
       lineHeight: 1.5,
-      borderLeft: "2px solid ".concat(BW.ink),
+      borderLeft: "1px solid ".concat(BW.ink),
       padding: '4px 20px',
       margin: '24px 0'
     }
   }, "The clerk's refusal \u2014 neither yes nor no \u2014 is the purest form of authority delegated to silence. We hear ourselves repeating it.", /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.4,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginTop: 10,
       fontStyle: 'normal'
     }
-  }, "\u2014 ANON., A PAMPHLET ON THE OFFICE \xB7 1854")), /*#__PURE__*/React.createElement("p", {
+  }, "\u2014 Anon., A pamphlet on the office \xB7 1854")), /*#__PURE__*/React.createElement("p", {
     style: {
       fontFamily: SERIF,
       fontSize: 17,
@@ -4957,8 +4955,8 @@ function HumanitiesSurface(_ref22) {
     }
   }, "What this scene names, well before Foucault", /*#__PURE__*/React.createElement("sup", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "2"), ", is the ", /*#__PURE__*/React.createElement(HL, {
@@ -4974,13 +4972,13 @@ function HumanitiesSurface(_ref22) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 10
     }
-  }, "NOTES"), /*#__PURE__*/React.createElement("ol", {
+  }, "Notes"), /*#__PURE__*/React.createElement("ol", {
     style: {
       fontFamily: SERIF,
       fontSize: 13,
@@ -5011,10 +5009,10 @@ function HumanitiesSurface(_ref22) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "8,402 / 10,000"), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -5030,10 +5028,10 @@ function HumanitiesSurface(_ref22) {
     }
   })), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "21:08"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -5041,10 +5039,10 @@ function HumanitiesSurface(_ref22) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       borderBottom: "1px solid ".concat(BW.ink),
       paddingBottom: 1
     }
@@ -5089,17 +5087,17 @@ function TechnicalSurface(_ref24) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginBottom: 18
     }
-  }, "CS 562 / REPORT / \xA73 RESULTS"), /*#__PURE__*/React.createElement("h1", {
+  }, "CS 562 / report / \xA73 results"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 30,
-      fontWeight: 500,
+      fontWeight: 400,
       lineHeight: 1.15,
       margin: '0 0 6px',
       letterSpacing: -0.4,
@@ -5107,13 +5105,13 @@ function TechnicalSurface(_ref24) {
     }
   }, "Detecting cell-state transitions in single-cell RNA-seq data"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       marginBottom: 28
     }
-  }, "Y. KIM \xB7 BIOINFORMATICS 470 \xB7 4,218 WORDS \xB7 DRAFT 03"), /*#__PURE__*/React.createElement("p", {
+  }, "Y. Kim \xB7 Bioinformatics 470 \xB7 4,218 words \xB7 Draft 03"), /*#__PURE__*/React.createElement("p", {
     style: {
       fontFamily: SERIF,
       fontSize: 16,
@@ -5123,14 +5121,14 @@ function TechnicalSurface(_ref24) {
     }
   }, "We applied ", /*#__PURE__*/React.createElement("code", {
     style: {
-      fontFamily: MONO,
-      fontSize: 13,
+      fontFamily: SANS,
+      fontSize: 12,
       background: BW.off,
       padding: '1px 4px'
     }
   }, "scVelo"), "'s dynamical model ", /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
+      fontFamily: SANS,
       fontSize: 12,
       color: BW.ink
     }
@@ -5179,10 +5177,10 @@ function TechnicalSurface(_ref24) {
     style: {
       padding: '8px 12px',
       borderTop: "1px solid ".concat(BW.rule),
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       display: 'flex',
       alignItems: 'baseline',
       gap: 10
@@ -5192,7 +5190,7 @@ function TechnicalSurface(_ref24) {
       color: BW.ink,
       fontWeight: 500
     }
-  }, "FIG. 3"), /*#__PURE__*/React.createElement("span", {
+  }, "Fig. 3"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SERIF,
       fontSize: 12,
@@ -5255,21 +5253,21 @@ function TechnicalSurface(_ref24) {
     }
   }, "j"))), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "(2)")), /*#__PURE__*/React.createElement("div", {
     style: {
       textAlign: 'center',
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       marginBottom: 24
     }
-  }, "EQ. 2 \u2014 RNA VELOCITY FOR GENE ", /*#__PURE__*/React.createElement("span", {
+  }, "Eq. 2 \u2014 RNA velocity for gene ", /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SERIF,
       fontStyle: 'italic'
@@ -5293,8 +5291,8 @@ function TechnicalSurface(_ref24) {
     anno: anno
   }), " and we filter at ", /*#__PURE__*/React.createElement("code", {
     style: {
-      fontFamily: MONO,
-      fontSize: 13,
+      fontFamily: SANS,
+      fontSize: 12,
       background: BW.off,
       padding: '1px 4px'
     }
@@ -5304,7 +5302,7 @@ function TechnicalSurface(_ref24) {
       border: "1px solid ".concat(BW.rule),
       padding: '14px 16px',
       margin: '14px 0 4px',
-      fontFamily: MONO,
+      fontFamily: SANS,
       fontSize: 12,
       color: BW.ink,
       lineHeight: 1.55,
@@ -5312,13 +5310,13 @@ function TechnicalSurface(_ref24) {
     }
   }, "import scvelo as scv\n\nadata = scv.datasets.dentategyrus()\nscv.pp.filter_and_normalize(adata, min_shared_counts=20)\nscv.tl.recover_dynamics(adata)\nscv.tl.velocity(adata, mode=\"dynamical\")\nscv.pl.velocity_embedding_stream(adata, basis=\"umap\")"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       marginBottom: 20
     }
-  }, "LISTING 1 \xB7 methods/velocity.py"), showSide && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(SideCmt, {
+  }, "Listing 1 \xB7 methods/velocity.py"), showSide && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(SideCmt, {
     n: "1",
     author: "supervisor",
     time: "1d",
@@ -5340,10 +5338,10 @@ function TechnicalSurface(_ref24) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "4,218 / 5,000"), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -5359,10 +5357,10 @@ function TechnicalSurface(_ref24) {
     }
   })), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "14:32"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -5370,10 +5368,10 @@ function TechnicalSurface(_ref24) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       borderBottom: "1px solid ".concat(BW.ink),
       paddingBottom: 1
     }
@@ -5425,7 +5423,7 @@ function S_HumanitiesRoom(_ref25) {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "Silence as governance"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -5434,7 +5432,7 @@ function S_HumanitiesRoom(_ref25) {
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink2,
       borderBottom: "1px solid ".concat(BW.ink),
       paddingBottom: 1
@@ -5494,23 +5492,23 @@ function S_TechnicalRoom(_ref26) {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "scRNA-seq report"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "\xA73 RESULTS"), /*#__PURE__*/React.createElement("span", {
+  }, "\xA73 results"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink2,
       borderBottom: "1px solid ".concat(BW.ink),
       paddingBottom: 1
@@ -5547,17 +5545,17 @@ function AnnoSample(_ref27) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "MODE \u2014 ", anno.toUpperCase()), /*#__PURE__*/React.createElement("h2", {
+  }, "Mode \u2014 ", anno.charAt(0).toUpperCase() + anno.slice(1)), /*#__PURE__*/React.createElement("h2", {
     style: {
       fontFamily: SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       margin: '0 0 18px',
       letterSpacing: -0.3,
       color: BW.ink,
@@ -5671,8 +5669,8 @@ function FormatPopover(_ref29) {
   }, "U"), /*#__PURE__*/React.createElement("span", {
     style: {
       padding: '8px 10px',
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2,
       borderRight: "1px solid ".concat(BW.ruleS),
       cursor: 'pointer'
@@ -5692,9 +5690,7 @@ function FormatPopover(_ref29) {
         width: 16,
         height: 16,
         background: HL_COLORS[n],
-        border: "1px solid ".concat(n === activeColor ? BW.ink : BW.rule),
-        outline: n === activeColor ? "1px solid ".concat(BW.ink) : 'none',
-        outlineOffset: 1
+        border: "1px solid ".concat(n === activeColor ? BW.ink : BW.rule)
       }
     });
   }), /*#__PURE__*/React.createElement("span", {
@@ -5712,7 +5708,7 @@ function FormatPopover(_ref29) {
     style: {
       padding: '8px 12px',
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: 500,
       color: BW.ink,
       cursor: 'pointer'
@@ -5747,12 +5743,12 @@ function S_Read() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
-  }, "READ"), /*#__PURE__*/React.createElement("span", {
+  }, "Read"), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 1,
       height: 12,
@@ -5760,17 +5756,17 @@ function S_Read() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, "Aa"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, "esc \u2922")), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -5817,10 +5813,10 @@ function S_Read() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, "\u2190 prev"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -5830,10 +5826,10 @@ function S_Read() {
     }
   }, "page 2 of 14"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, "next \u2192"))));
 }
@@ -5867,13 +5863,13 @@ function S_Review() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: _defineProperty(_defineProperty({
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       background: BW.ink
     }, "color", BW.white), "padding", '2px 8px')
-  }, "REVIEWING"), /*#__PURE__*/React.createElement("span", {
+  }, "Reviewing"), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 1,
       height: 14,
@@ -5882,7 +5878,7 @@ function S_Review() {
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink2
     }
   }, "highlight"), /*#__PURE__*/React.createElement("div", {
@@ -5899,8 +5895,6 @@ function S_Review() {
         height: 22,
         background: HL_COLORS[n],
         border: "1px solid ".concat(i === 1 ? BW.ink : BW.rule),
-        outline: i === 1 ? "1px solid ".concat(BW.ink) : 'none',
-        outlineOffset: 2,
         cursor: 'pointer'
       }
     });
@@ -5914,7 +5908,7 @@ function S_Review() {
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink2,
       borderBottom: "1px solid ".concat(BW.ink),
       paddingBottom: 1
@@ -5922,13 +5916,13 @@ function S_Review() {
   }, "+ comment"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "strike"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "suggest"), /*#__PURE__*/React.createElement("span", {
@@ -5937,10 +5931,10 @@ function S_Review() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, "4 \u270E \xB7 7 \u2605"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -5951,7 +5945,7 @@ function S_Review() {
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink,
       fontWeight: 500,
       borderBottom: "1px solid ".concat(BW.ink),
@@ -5971,13 +5965,13 @@ function S_Review() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginBottom: 18
     }
-  }, "HOLLOWMERE / MANUSCRIPT / CH 1 \xB7 REVIEW"), /*#__PURE__*/React.createElement("h1", {
+  }, "Hollowmere / manuscript / ch 1 \xB7 Review"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 32,
@@ -6067,7 +6061,7 @@ function SettingsTabs(_ref31) {
         color: t === active ? BW.ink : BW.ink2,
         fontWeight: t === active ? 500 : 400,
         background: t === active ? BW.white : 'transparent',
-        borderLeft: "2px solid ".concat(t === active ? BW.ink : 'transparent'),
+        borderLeft: "1px solid ".concat(t === active ? BW.ink : 'transparent'),
         marginLeft: -1
       }
     }, t);
@@ -6138,13 +6132,13 @@ function S_GlobalSettings() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 4
     }
-  }, "SETTINGS"), /*#__PURE__*/React.createElement("h1", {
+  }, "Settings"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 32,
@@ -6238,8 +6232,8 @@ function S_GlobalSettings() {
     }
   }, "L"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
       marginLeft: 6
     }
@@ -6292,13 +6286,13 @@ function S_WorldSettings() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 4
     }
-  }, "HOLLOWMERE"), /*#__PURE__*/React.createElement("h1", {
+  }, "Hollowmere"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 32,
@@ -6338,9 +6332,9 @@ function S_WorldSettings() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
-        color: BW.ink4
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3
       }
     }, "0", i + 1), /*#__PURE__*/React.createElement("div", {
       style: {
@@ -6358,32 +6352,32 @@ function S_WorldSettings() {
         fontFamily: SERIF,
         fontSize: 17,
         color: BW.ink,
-        fontWeight: 500,
+        fontWeight: 400,
         letterSpacing: -0.2
       }
     }, name), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.4
+        letterSpacing: 0
       }
-    }, color.toUpperCase(), " \xB7 ", uses, " uses")), /*#__PURE__*/React.createElement("span", {
+    }, color.charAt(0).toUpperCase() + color.slice(1), " \xB7 ", uses, " uses")), /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: SANS,
-        fontSize: 11,
+        fontSize: 12,
         color: BW.ink3
       }
     }, "rename"), /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: SANS,
-        fontSize: 11,
+        fontSize: 12,
         color: BW.ink3
       }
     }, "tune"), /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: SANS,
-        fontSize: 11,
+        fontSize: 12,
         color: BW.ink3
       }
     }, "clear"));
@@ -6415,13 +6409,13 @@ function S_ExportDialog() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "HOLLOWMERE / MANUSCRIPT"), /*#__PURE__*/React.createElement("h1", {
+  }, "Hollowmere / manuscript"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 30,
@@ -6432,13 +6426,13 @@ function S_ExportDialog() {
     }
   }, "Export"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 8
     }
-  }, "FORMAT"), /*#__PURE__*/React.createElement("div", {
+  }, "Format"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(4, 1fr)',
@@ -6463,16 +6457,16 @@ function S_ExportDialog() {
       style: {
         fontFamily: SERIF,
         fontSize: 20,
-        fontWeight: 500,
+        fontWeight: 400,
         letterSpacing: -0.3
       }
     }, n), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         opacity: 0.7,
         marginTop: 4,
-        letterSpacing: 0.4
+        letterSpacing: 0
       }
     }, ext), active && /*#__PURE__*/React.createElement("span", {
       style: {
@@ -6484,13 +6478,13 @@ function S_ExportDialog() {
     }, "\u2713"));
   })), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 4
     }
-  }, "INCLUDE"), /*#__PURE__*/React.createElement("div", {
+  }, "Include"), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: "1px solid ".concat(BW.rule)
     }
@@ -6515,8 +6509,8 @@ function S_ExportDialog() {
         border: "1px solid ".concat(BW.ink),
         background: on ? BW.ink : 'transparent',
         color: BW.white,
-        fontSize: 9,
-        fontWeight: 600,
+        fontSize: 12,
+        fontWeight: 500,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center'
@@ -6530,9 +6524,9 @@ function S_ExportDialog() {
       }
     }, n), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
-        color: BW.ink4
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3
       }
     }, m));
   })), /*#__PURE__*/React.createElement("div", {
@@ -6548,7 +6542,7 @@ function S_ExportDialog() {
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: MONO,
-      fontSize: 10,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "\u2193 bell-keeper.md"), /*#__PURE__*/React.createElement("span", {
@@ -6577,7 +6571,7 @@ function S_ExportDialog() {
       fontSize: 12,
       fontWeight: 500,
       cursor: 'pointer',
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "export \u2192"))));
 }
@@ -6603,13 +6597,13 @@ function S_Backups() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 4
     }
-  }, "HOLLOWMERE"), /*#__PURE__*/React.createElement("h1", {
+  }, "Hollowmere"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 32,
@@ -6643,7 +6637,7 @@ function S_Backups() {
       fontSize: 12,
       fontWeight: 500,
       borderRadius: 0,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "+ snapshot now"), /*#__PURE__*/React.createElement("button", {
     style: {
@@ -6654,7 +6648,7 @@ function S_Backups() {
       fontSize: 12,
       fontWeight: 500,
       borderRadius: 0,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "\u2193 download .zip"), /*#__PURE__*/React.createElement("button", {
     style: {
@@ -6665,7 +6659,7 @@ function S_Backups() {
       fontSize: 12,
       fontWeight: 400,
       borderRadius: 0,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, "\u2191 restore from file"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -6673,24 +6667,24 @@ function S_Backups() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
-  }, "CLOUD \xB7 ON \xB7 LAST SYNC 2 MIN")), /*#__PURE__*/React.createElement("div", {
+  }, "Cloud \xB7 On \xB7 Last sync 2 min")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: '140px 1fr 220px 120px 80px',
       gap: 16,
       padding: '10px 0',
       borderBottom: "1px solid ".concat(BW.ink),
-      fontFamily: MONO,
-      fontSize: 9,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      letterSpacing: 0,
       color: BW.ink3
     }
-  }, /*#__PURE__*/React.createElement("span", null, "WHEN"), /*#__PURE__*/React.createElement("span", null, "SCOPE"), /*#__PURE__*/React.createElement("span", null, "KIND"), /*#__PURE__*/React.createElement("span", null, "SIZE"), /*#__PURE__*/React.createElement("span", null)), rows.map(function (_ref40, i) {
+  }, /*#__PURE__*/React.createElement("span", null, "When"), /*#__PURE__*/React.createElement("span", null, "Scope"), /*#__PURE__*/React.createElement("span", null, "Kind"), /*#__PURE__*/React.createElement("span", null, "Size"), /*#__PURE__*/React.createElement("span", null)), rows.map(function (_ref40, i) {
     var _ref41 = _slicedToArray(_ref40, 5),
       when = _ref41[0],
       scope = _ref41[1],
@@ -6709,8 +6703,8 @@ function S_Backups() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 11,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink
       }
     }, when), /*#__PURE__*/React.createElement("span", {
@@ -6728,8 +6722,8 @@ function S_Backups() {
       }
     }, kind), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 11,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3
       }
     }, size), /*#__PURE__*/React.createElement("span", {
@@ -6738,17 +6732,17 @@ function S_Backups() {
       }
     }, current ? /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.white,
         background: BW.ink,
         padding: '2px 6px',
-        letterSpacing: 0.6
+        letterSpacing: 0
       }
-    }, "CURRENT") : /*#__PURE__*/React.createElement("span", {
+    }, "Current") : /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: SANS,
-        fontSize: 11,
+        fontSize: 12,
         color: BW.ink,
         borderBottom: "1px solid ".concat(BW.ink),
         paddingBottom: 1
@@ -6795,16 +6789,16 @@ function S_Citations() {
       fontFamily: SERIF,
       fontSize: 14,
       color: BW.ink,
-      fontWeight: 500
+      fontWeight: 400
     }
   }, "Citations"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      color: BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "83 ENTRIES"), /*#__PURE__*/React.createElement("span", {
+  }, "83 entries"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -6826,12 +6820,12 @@ function S_Citations() {
     style: {
       fontFamily: SANS,
       fontSize: 12,
-      color: BW.ink4
+      color: BW.ink3
     }
   }, "authors, tags, year\u2026")), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink,
       fontWeight: 500,
       borderBottom: "1px solid ".concat(BW.ink),
@@ -6840,7 +6834,7 @@ function S_Citations() {
   }, "\u2191 upload .bib / .ris"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "+ add")), /*#__PURE__*/React.createElement("div", {
@@ -6857,16 +6851,16 @@ function S_Citations() {
       gap: 16,
       padding: '10px 0',
       borderBottom: "1px solid ".concat(BW.ink),
-      fontFamily: MONO,
-      fontSize: 9,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      letterSpacing: 0,
       color: BW.ink3
     }
-  }, /*#__PURE__*/React.createElement("span", null, "TAG"), /*#__PURE__*/React.createElement("span", null, "AUTHORS"), /*#__PURE__*/React.createElement("span", null, "TITLE"), /*#__PURE__*/React.createElement("span", null, "YEAR"), /*#__PURE__*/React.createElement("span", null, "TYPE"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Tag"), /*#__PURE__*/React.createElement("span", null, "Authors"), /*#__PURE__*/React.createElement("span", null, "Title"), /*#__PURE__*/React.createElement("span", null, "Year"), /*#__PURE__*/React.createElement("span", null, "Type"), /*#__PURE__*/React.createElement("span", {
     style: {
       textAlign: 'right'
     }
-  }, "USED")), CITES.map(function (_ref42) {
+  }, "Used")), CITES.map(function (_ref42) {
     var _ref43 = _slicedToArray(_ref42, 6),
       tag = _ref43[0],
       authors = _ref43[1],
@@ -6886,8 +6880,8 @@ function S_Citations() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 11,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink
       }
     }, tag), /*#__PURE__*/React.createElement("span", {
@@ -6905,22 +6899,22 @@ function S_Citations() {
       }
     }, title), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 11,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3
       }
     }, year), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.6,
-        textTransform: 'uppercase'
+        letterSpacing: 0,
+        textTransform: 'none'
       }
     }, type), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 11,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink,
         textAlign: 'right'
       }
@@ -6929,25 +6923,25 @@ function S_Citations() {
     style: {
       borderTop: "1px solid ".concat(BW.ruleS),
       padding: '10px 24px',
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       display: 'flex',
       alignItems: 'center',
       gap: 16
     }
-  }, /*#__PURE__*/React.createElement("span", null, "STYLE \u2014 CHICAGO (AUTHOR-DATE)"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Style \u2014 Chicago (author-date)"), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 1,
       height: 12,
       background: BW.rule
     }
-  }), /*#__PURE__*/React.createElement("span", null, "EXPORT AS .BIB"), /*#__PURE__*/React.createElement("span", {
+  }), /*#__PURE__*/React.createElement("span", null, "Export as .bib"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement("span", null, "83 SHOWN \xB7 6 ON THIS PAGE"))));
+  }), /*#__PURE__*/React.createElement("span", null, "83 shown \xB7 6 on this page"))));
 }
 
 // ═══════ DESIGN SYSTEM REFERENCE ══════════════════════════════════════
@@ -6965,13 +6959,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "LOTEM \xB7 BUILDING BLOCKS"), /*#__PURE__*/React.createElement("h1", {
+  }, "Lotem \xB7 Building blocks"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 38,
@@ -6998,13 +6992,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "01 \u2014 TYPE"), /*#__PURE__*/React.createElement("div", {
+  }, "01 \u2014 Type"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: '180px 1fr',
@@ -7012,8 +7006,8 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2
     }
   }, "Display \xB7 38/1.05"), /*#__PURE__*/React.createElement("div", {
@@ -7026,21 +7020,21 @@ function S_DesignSystem() {
     }
   }, "The bell-keeper"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2
     }
   }, "Heading \xB7 22/1.2"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       letterSpacing: -0.2
     }
   }, "On the grammar of refusal."), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2
     }
   }, "Prose \xB7 17/1.65"), /*#__PURE__*/React.createElement("div", {
@@ -7053,8 +7047,8 @@ function S_DesignSystem() {
     }
   }, "Melville's scrivener does not refuse so much as withdraw."), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2
     }
   }, "UI \xB7 Geist 13"), /*#__PURE__*/React.createElement("div", {
@@ -7064,18 +7058,18 @@ function S_DesignSystem() {
     }
   }, "Manuscript / The bell-keeper"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2
     }
-  }, "Meta \xB7 Mono 10"), /*#__PURE__*/React.createElement("div", {
+  }, "Captions \xB7 Geist 12"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      letterSpacing: 0,
       color: BW.ink
     }
-  }, "HOLLOWMERE / MANUSCRIPT / CH 1"))), /*#__PURE__*/React.createElement("div", {
+  }, "Hollowmere / manuscript / ch 1"))), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: "1px solid ".concat(BW.rule),
       paddingTop: 16,
@@ -7083,13 +7077,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "02 \u2014 INK & HIGHLIGHTS"), /*#__PURE__*/React.createElement("div", {
+  }, "02 \u2014 Ink & highlights"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       border: "1px solid ".concat(BW.rule),
@@ -7115,17 +7109,17 @@ function S_DesignSystem() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         opacity: 0.7
       }
     }, n), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         fontWeight: 500
       }
-    }, c.toUpperCase()));
+    }, c.charAt(0).toUpperCase() + c.slice(1)));
   })), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -7146,19 +7140,19 @@ function S_DesignSystem() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink,
-        letterSpacing: 0.4
+        letterSpacing: 0
       }
     }, n), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink2,
         marginTop: 2
       }
-    }, c.toUpperCase()));
+    }, c.charAt(0).toUpperCase() + c.slice(1)));
   }))), /*#__PURE__*/React.createElement("div", {
     style: {
       borderTop: "1px solid ".concat(BW.rule),
@@ -7167,13 +7161,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "03 \u2014 CONTROLS"), /*#__PURE__*/React.createElement("div", {
+  }, "03 \u2014 Controls"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 14,
@@ -7188,7 +7182,7 @@ function S_DesignSystem() {
       color: BW.white,
       fontSize: 12,
       fontWeight: 500,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       borderRadius: 0
     }
   }, "primary \u2192"), /*#__PURE__*/React.createElement("button", {
@@ -7199,7 +7193,7 @@ function S_DesignSystem() {
       color: BW.ink,
       fontSize: 12,
       fontWeight: 500,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       borderRadius: 0
     }
   }, "secondary"), /*#__PURE__*/React.createElement("span", {
@@ -7219,8 +7213,8 @@ function S_DesignSystem() {
       border: "1px solid ".concat(BW.ink),
       background: BW.ink,
       color: BW.white,
-      fontSize: 9,
-      fontWeight: 600,
+      fontSize: 12,
+      fontWeight: 500,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center'
@@ -7260,13 +7254,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "04 \u2014 ANNOTATION ELEMENTS"), /*#__PURE__*/React.createElement("div", {
+  }, "04 \u2014 Annotation elements"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 24,
@@ -7296,14 +7290,14 @@ function S_DesignSystem() {
     }
   }, "footnote", /*#__PURE__*/React.createElement("sup", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "1")), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
       border: "1px solid ".concat(BW.ink),
       padding: '2px 8px'
@@ -7318,7 +7312,7 @@ function S_DesignSystem() {
     }
   }, "strike"), /*#__PURE__*/React.createElement("code", {
     style: {
-      fontFamily: MONO,
+      fontFamily: SANS,
       fontSize: 12,
       background: BW.off,
       padding: '2px 6px',
@@ -7332,13 +7326,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "05 \u2014 CONTAINERS"), /*#__PURE__*/React.createElement("div", {
+  }, "05 \u2014 Containers"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(3, 1fr)',
@@ -7351,12 +7345,12 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "NOTE \xB7 MON"), /*#__PURE__*/React.createElement("div", {
+  }, "Note \xB7 Mon"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 13,
@@ -7367,18 +7361,16 @@ function S_DesignSystem() {
   }, "bell rings on the wrong morning.")), /*#__PURE__*/React.createElement("div", {
     style: {
       border: "1px solid ".concat(BW.ink),
-      outline: "1px solid ".concat(BW.ink),
-      outlineOffset: 2,
       padding: 16
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "SELECTED"), /*#__PURE__*/React.createElement("div", {
+  }, "Selected"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 13,
@@ -7404,13 +7396,13 @@ function S_DesignSystem() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 14
     }
-  }, "06 \u2014 RHYTHM"), /*#__PURE__*/React.createElement("div", {
+  }, "06 \u2014 Rhythm"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 14,
@@ -7433,8 +7425,8 @@ function S_DesignSystem() {
       }
     }), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3
       }
     }, n));
@@ -7456,13 +7448,13 @@ function Brief() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 11,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 1.4,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "LOTEM \u2014 BLACK & WHITE"), /*#__PURE__*/React.createElement("div", {
+  }, "Lotem \u2014 Black & white"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 36,
@@ -7486,7 +7478,7 @@ function Brief() {
     style: {
       borderTop: "1px solid ".concat(BW.rule)
     }
-  }, [['Type', 'Source Serif 4 for prose. Geist for chrome. Geist Mono for metadata. No third weight when two will do.'], ['Palette', 'White, off-white, four greys, ink. No accent. The cursor is the only point of attention.'], ['Rule', 'No fills. No shadows. One-pixel hairlines for division. Inversion (black on white → white on black) for the only emphasis.'], ['Focus mode', 'A single toggle. The rail thins to four dots; sidebar disappears; the page lifts to centre. Word count and time soften to half-opacity.']].map(function (_ref48, i) {
+  }, [['Type', 'Source Serif 4 for prose. Geist for everything else. Geist Mono for code and file names. No third weight when two will do.'], ['Palette', 'White, off-white, four greys, ink. No accent. The cursor is the only point of attention.'], ['Rule', 'No fills. No shadows. One-pixel hairlines for division. Inversion (black on white → white on black) for the only emphasis.'], ['Focus mode', 'A single toggle. The rail thins to four dots; sidebar disappears; the page lifts to centre. Word count and time soften to half-opacity.']].map(function (_ref48, i) {
     var _ref49 = _slicedToArray(_ref48, 2),
       t = _ref49[0],
       d = _ref49[1];
@@ -7501,12 +7493,12 @@ function Brief() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
-    }, t.toUpperCase()), /*#__PURE__*/React.createElement("div", {
+    }, t.charAt(0).toUpperCase() + t.slice(1)), /*#__PURE__*/React.createElement("div", {
       style: {
         fontSize: 14,
         color: BW.ink2
@@ -7571,13 +7563,13 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* lotem-social-parts.jsx */
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* lotem-social-parts.jsx */
 // Lotem · social — primitives for The Periodical.
 //
 // CARD GRAMMAR (mixed by design — variety as rhythm for ADHD readers)
@@ -7649,16 +7641,16 @@ function Eyebrow(_ref2) {
     _ref2$tone = _ref2.tone,
     tone = _ref2$tone === void 0 ? 'ink3' : _ref2$tone,
     _ref2$size = _ref2.size,
-    size = _ref2$size === void 0 ? 10 : _ref2$size,
+    size = _ref2$size === void 0 ? 12 : _ref2$size,
     _ref2$mb = _ref2.mb,
     mb = _ref2$mb === void 0 ? 0 : _ref2$mb;
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
+      fontFamily: SANS,
       fontSize: size,
       color: BW[tone],
-      letterSpacing: 1.1,
-      textTransform: 'uppercase',
+      letterSpacing: 0,
+      textTransform: 'none',
       marginBottom: mb
     }
   }, children);
@@ -7685,13 +7677,16 @@ function LenChip(_ref3) {
   }
   return /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      letterSpacing: 0,
       color: on ? BW.white : BW.ink,
+      fontWeight: on ? 500 : 400,
       background: on ? BW.ink : 'transparent',
       border: "1px solid ".concat(BW.ink),
-      padding: '2px 6px'
+      padding: '2px 6px',
+      whiteSpace: 'nowrap',
+      flexShrink: 0
     }
   }, children);
 }
@@ -7717,12 +7712,12 @@ function ContinueBar(_ref5) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink2,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
-  }, "LEFT OFF"), /*#__PURE__*/React.createElement("div", {
+  }, "Left off"), /*#__PURE__*/React.createElement("div", {
     style: {
       width: 100,
       height: 2,
@@ -7746,10 +7741,10 @@ function ContinueBar(_ref5) {
     }
   })), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
   }, words));
 }
@@ -7772,7 +7767,7 @@ function Dice(_ref6) {
       key: i,
       style: {
         background: i === 0 || i === 4 || i === 8 ? BW.ink : 'transparent',
-        borderRadius: 4
+        borderRadius: 0
       }
     });
   }));
@@ -7795,10 +7790,10 @@ function AInit(_ref7) {
       display: 'inline-flex',
       alignItems: 'center',
       justifyContent: 'center',
-      fontFamily: MONO,
+      fontFamily: SANS,
       fontSize: size * 0.32,
       fontWeight: 500,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, initials);
 }
@@ -7834,6 +7829,7 @@ function Plate(_ref8) {
     style: {
       width: w,
       height: h,
+      flexShrink: 0,
       background: bg,
       color: fg,
       border: "1px solid ".concat(dark ? BW.ink : BW.rule),
@@ -7865,11 +7861,11 @@ function Plate(_ref8) {
       padding: showPhoto ? '2px 6px' : 0,
       background: showPhoto ? 'rgba(17,17,17,0.78)' : 'transparent',
       color: showPhoto ? BW.white : fg,
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       opacity: showPhoto ? 1 : 0.85,
-      letterSpacing: 0.8,
-      textTransform: 'uppercase'
+      letterSpacing: 0,
+      textTransform: 'none'
     }
   }, label));
 }
@@ -7908,6 +7904,7 @@ function PlateCover(_ref9) {
       style: {
         width: w,
         height: h,
+        flexShrink: 0,
         background: bg,
         color: fg,
         border: "1px solid ".concat(dark ? BW.ink : BW.rule),
@@ -7938,16 +7935,16 @@ function PlateCover(_ref9) {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: sub,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
     }, catNo)), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: SERIF,
         fontSize: big ? 24 : 18,
-        fontWeight: 500,
+        fontWeight: 400,
         lineHeight: 1.1,
         letterSpacing: -0.3,
         color: fg,
@@ -7990,6 +7987,7 @@ function PlateCover(_ref9) {
     style: {
       width: w,
       height: h,
+      flexShrink: 0,
       background: bg,
       color: fg,
       border: "1px solid ".concat(dark ? BW.ink : BW.rule),
@@ -8007,10 +8005,10 @@ function PlateCover(_ref9) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: sub,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
   }, catNo), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -8018,10 +8016,10 @@ function PlateCover(_ref9) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: sub,
-      letterSpacing: 1
+      letterSpacing: 0
     }
   }, world)), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -8040,7 +8038,7 @@ function PlateCover(_ref9) {
     style: {
       fontFamily: SERIF,
       fontSize: big ? 32 : 22,
-      fontWeight: 500,
+      fontWeight: 400,
       lineHeight: 1.08,
       letterSpacing: -0.4,
       color: fg,
@@ -8098,6 +8096,7 @@ function IndexCard(_ref0) {
     style: {
       width: w,
       height: h,
+      flexShrink: 0,
       background: BW.white,
       border: "1px solid ".concat(BW.rule),
       display: 'flex',
@@ -8113,6 +8112,7 @@ function IndexCard(_ref0) {
   }, /*#__PURE__*/React.createElement(Plate, {
     w: 92,
     h: '100%',
+    label: len,
     seed: seed,
     src: src
   })), /*#__PURE__*/React.createElement("div", {
@@ -8127,27 +8127,33 @@ function IndexCard(_ref0) {
     style: {
       display: 'flex',
       alignItems: 'baseline',
-      gap: 8
+      gap: showThumb ? 0 : 8,
+      flexDirection: showThumb ? 'column' : 'row'
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 0.8
+      letterSpacing: 0,
+      whiteSpace: 'nowrap'
     }
   }, catNo), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
+      whiteSpace: 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      maxWidth: '100%'
     }
-  }, "\xB7 ", kind), /*#__PURE__*/React.createElement("span", {
+  }, showThumb ? '' : '· ', kind), !showThumb && /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), len && /*#__PURE__*/React.createElement(LenChip, null, len)), /*#__PURE__*/React.createElement("div", {
+  }), len && !showThumb && /*#__PURE__*/React.createElement(LenChip, null, len)), /*#__PURE__*/React.createElement("div", {
     style: {
       height: 1,
       background: BW.ruleS,
@@ -8157,7 +8163,7 @@ function IndexCard(_ref0) {
     style: {
       fontFamily: SERIF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       letterSpacing: -0.3,
       color: BW.ink,
       lineHeight: 1.15,
@@ -8234,14 +8240,14 @@ function LetterTile(_ref1) {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      fontFamily: MONO,
-      fontSize: 8,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 0.4,
+      letterSpacing: 0,
       lineHeight: 1.1,
       textAlign: 'center'
     }
-  }, "POST", /*#__PURE__*/React.createElement("br", null), "MARK")), /*#__PURE__*/React.createElement("div", {
+  }, "Post", /*#__PURE__*/React.createElement("br", null), "Mark")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       alignItems: 'baseline',
@@ -8250,17 +8256,17 @@ function LetterTile(_ref1) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "LETTER"), /*#__PURE__*/React.createElement("span", {
+  }, "Letter"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 1
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
   }, "\xB7 ", world)), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -8272,10 +8278,10 @@ function LetterTile(_ref1) {
     }
   }, "To ", to, ","), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       marginTop: 2
     }
   }, dateline), /*#__PURE__*/React.createElement("p", {
@@ -8324,6 +8330,7 @@ function PoemTile(_ref10) {
     style: {
       width: w,
       height: h,
+      flexShrink: 0,
       background: BW.white,
       border: "1px solid ".concat(BW.rule),
       padding: '20px 22px',
@@ -8338,27 +8345,27 @@ function PoemTile(_ref10) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "POEM"), /*#__PURE__*/React.createElement("span", {
+  }, "Poem"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
   }, world)), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       fontStyle: 'italic',
       color: BW.ink,
       letterSpacing: -0.2,
@@ -8408,6 +8415,7 @@ function FieldNote(_ref11) {
     style: {
       width: w,
       height: h,
+      flexShrink: 0,
       background: BW.white,
       border: "1px solid ".concat(BW.rule),
       padding: '12px 14px',
@@ -8422,12 +8430,12 @@ function FieldNote(_ref11) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "FIELD \xB7 ", date), /*#__PURE__*/React.createElement("span", {
+  }, "Field \xB7 ", date), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -8435,7 +8443,7 @@ function FieldNote(_ref11) {
     style: {
       fontFamily: SERIF,
       fontStyle: 'italic',
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink3
     }
   }, where)), /*#__PURE__*/React.createElement("div", {
@@ -8459,7 +8467,7 @@ function FieldNote(_ref11) {
       marginTop: 6,
       fontFamily: SERIF,
       fontStyle: 'italic',
-      fontSize: 11,
+      fontSize: 12,
       color: BW.ink3
     }
   }, "\u2014 ", author));
@@ -8472,7 +8480,7 @@ function JournalPlate(_ref12) {
     author = _ref12.author,
     world = _ref12.world,
     _ref12$plateLabel = _ref12.plateLabel,
-    plateLabel = _ref12$plateLabel === void 0 ? 'PLATE' : _ref12$plateLabel,
+    plateLabel = _ref12$plateLabel === void 0 ? 'Plate' : _ref12$plateLabel,
     _ref12$tone = _ref12.tone,
     tone = _ref12$tone === void 0 ? 0 : _ref12$tone,
     _ref12$w = _ref12.w,
@@ -8485,6 +8493,7 @@ function JournalPlate(_ref12) {
     style: {
       width: w,
       height: h,
+      flexShrink: 0,
       background: BW.white,
       border: "1px solid ".concat(BW.rule),
       display: 'flex',
@@ -8513,27 +8522,27 @@ function JournalPlate(_ref12) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "VISUAL JOURNAL"), /*#__PURE__*/React.createElement("span", {
+  }, "Visual journal"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
   }, world)), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 15,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.2,
       textWrap: 'balance'
@@ -8588,29 +8597,29 @@ function OpenCall(_ref13) {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.white,
-      letterSpacing: 1,
+      letterSpacing: 0,
       border: "1px solid ".concat(BW.white),
       padding: '1px 6px'
     }
-  }, "CO-WRITING \xB7 OPEN"), /*#__PURE__*/React.createElement("span", {
+  }, "Co-writing \xB7 Open"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: '#a3a3a3',
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, slots, " SLOTS")), /*#__PURE__*/React.createElement("div", {
+  }, slots, " slots")), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.white,
       letterSpacing: -0.4,
       marginTop: 10,
@@ -8667,6 +8676,7 @@ function Spine(_ref14) {
     style: {
       width: w,
       height: h,
+      flexShrink: 0,
       background: bg,
       color: fg,
       border: "1px solid ".concat(dark ? BW.ink : BW.rule),
@@ -8678,6 +8688,8 @@ function Spine(_ref14) {
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1,
+      minHeight: 0,
+      overflow: 'hidden',
       writingMode: 'vertical-rl',
       transform: 'rotate(180deg)',
       display: 'flex',
@@ -8689,16 +8701,20 @@ function Spine(_ref14) {
     style: {
       fontFamily: SERIF,
       fontSize: 14,
-      fontWeight: 500,
+      fontWeight: 400,
       letterSpacing: -0.1,
-      textWrap: 'nowrap'
+      whiteSpace: 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis'
     }
   }, title), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SERIF,
       fontStyle: 'italic',
-      fontSize: 11,
-      color: sub
+      fontSize: 12,
+      color: sub,
+      whiteSpace: 'nowrap',
+      flexShrink: 0
     }
   }, author)), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -8708,10 +8724,10 @@ function Spine(_ref14) {
     }
   }), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 8,
+      fontFamily: SANS,
+      fontSize: 12,
       color: sub,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       textAlign: 'center'
     }
   }, "L\xB7W"));
@@ -8747,7 +8763,7 @@ function AuthorRow(_ref15) {
     style: {
       fontFamily: SERIF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.2
     }
@@ -8763,10 +8779,10 @@ function AuthorRow(_ref15) {
   }, blurb), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 6,
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6
+      letterSpacing: 0
     }
   }, worlds.map(function (w, i) {
     return /*#__PURE__*/React.createElement("span", {
@@ -8778,18 +8794,18 @@ function AuthorRow(_ref15) {
     }, " \xB7 "), w);
   }))), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       textAlign: 'right'
     }
   }, followers, /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
     style: {
-      color: BW.ink4,
-      fontSize: 8
+      color: BW.ink3,
+      fontSize: 12
     }
-  }, "READERS")), /*#__PURE__*/React.createElement("span", {
+  }, "readers")), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
       fontSize: 12,
@@ -8826,7 +8842,7 @@ function SocialRail(_ref16) {
     style: {
       fontFamily: SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.4,
       lineHeight: 1
@@ -8854,7 +8870,7 @@ function SocialRail(_ref16) {
       style: {
         padding: '7px 22px',
         background: on ? BW.white : 'transparent',
-        borderLeft: "2px solid ".concat(on ? BW.ink : 'transparent'),
+        borderLeft: "1px solid ".concat(on ? BW.ink : 'transparent'),
         marginLeft: -1,
         cursor: 'pointer',
         display: 'flex',
@@ -8872,10 +8888,10 @@ function SocialRail(_ref16) {
       }
     }, label), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
-        color: BW.ink4,
-        letterSpacing: 0.6
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3,
+        letterSpacing: 0
       }
     }, sub));
   })), /*#__PURE__*/React.createElement("div", {
@@ -8889,13 +8905,13 @@ function SocialRail(_ref16) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.8,
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "TONIGHT"), /*#__PURE__*/React.createElement("div", {
+  }, "Tonight"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 13,
@@ -8920,7 +8936,7 @@ function Masthead(_ref19) {
     _ref19$no = _ref19.no,
     no = _ref19$no === void 0 ? 47 : _ref19$no,
     _ref19$date = _ref19.date,
-    date = _ref19$date === void 0 ? 'TUE · MAY 12 · 2026' : _ref19$date,
+    date = _ref19$date === void 0 ? 'Tue · May 12 · 2026' : _ref19$date,
     tagline = _ref19.tagline,
     _ref19$compact = _ref19.compact,
     compact = _ref19$compact === void 0 ? false : _ref19$compact;
@@ -8937,7 +8953,7 @@ function Masthead(_ref19) {
       style: {
         fontFamily: SERIF,
         fontSize: 28,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         letterSpacing: -0.6,
         lineHeight: 1
@@ -8949,21 +8965,21 @@ function Masthead(_ref19) {
       }
     }, ".")), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 1
+        letterSpacing: 0
       }
-    }, "VOL. ", vol, " \xB7 NO. ", no), /*#__PURE__*/React.createElement("span", {
+    }, "Vol. ", vol, " \xB7 No. ", no), /*#__PURE__*/React.createElement("span", {
       style: {
         flex: 1
       }
     }), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 1
+        letterSpacing: 0
       }
     }, date));
   }
@@ -8980,21 +8996,21 @@ function Masthead(_ref19) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1.2
+      letterSpacing: 0
     }
-  }, "VOL. ", vol, " \xB7 NO. ", no), /*#__PURE__*/React.createElement("div", {
+  }, "Vol. ", vol, " \xB7 No. ", no), /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1
     }
   }), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1.2
+      letterSpacing: 0
     }
   }, date)), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -9007,7 +9023,7 @@ function Masthead(_ref19) {
     style: {
       fontFamily: SERIF,
       fontSize: 60,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -1.5,
       lineHeight: 0.95
@@ -9056,6 +9072,7 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* lotem-social-screens.jsx */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -9063,7 +9080,6 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* lotem-social-screens.jsx */
 // Lotem · social — screens.
 //
 // SCREENS
@@ -9118,13 +9134,13 @@ function S_Brief() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       marginBottom: 8
     }
-  }, "LIPSUM \xB7 SOCIAL LAYER \xB7 NEW DIRECTION"), /*#__PURE__*/React.createElement("div", {
+  }, "LIpsum \xB7 Social layer \xB7 New direction"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 56,
@@ -9162,12 +9178,12 @@ function S_Brief() {
       gap: 16,
       padding: '10px 0',
       borderBottom: "1px solid ".concat(BW.ink),
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, /*#__PURE__*/React.createElement("span", null, "SURFACE"), /*#__PURE__*/React.createElement("span", null, "WHAT IT DOES")), rows.map(function (_ref, i) {
+  }, /*#__PURE__*/React.createElement("span", null, "Surface"), /*#__PURE__*/React.createElement("span", null, "What it does")), rows.map(function (_ref, i) {
     var _ref2 = _slicedToArray(_ref, 2),
       w = _ref2[0],
       d = _ref2[1];
@@ -9185,7 +9201,7 @@ function S_Brief() {
       style: {
         fontFamily: SERIF,
         fontSize: 16,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         letterSpacing: -0.2
       }
@@ -9229,8 +9245,8 @@ function S_Daily() {
       background: BW.off
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9
-  }, "TONIGHT'S READING"), /*#__PURE__*/React.createElement("span", {
+    size: 12
+  }, "Tonight's reading"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SERIF,
       fontStyle: 'italic',
@@ -9278,12 +9294,12 @@ function S_Daily() {
       marginBottom: 8
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 10
-  }, "FILED \xB7 SERIAL FICTION \xB7 CH. 7 OF 14"), /*#__PURE__*/React.createElement("span", {
+    size: 12
+  }, "Filed \xB7 Serial fiction \xB7 Ch. 7 of 14"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement(LenChip, null, "22 MIN"), /*#__PURE__*/React.createElement(MoodChip, null, "folk-horror"), /*#__PURE__*/React.createElement(MoodChip, null, "slow")), /*#__PURE__*/React.createElement("h1", {
+  }), /*#__PURE__*/React.createElement(LenChip, null, "22 min"), /*#__PURE__*/React.createElement(MoodChip, null, "folk-horror"), /*#__PURE__*/React.createElement(MoodChip, null, "slow")), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 48,
@@ -9313,12 +9329,12 @@ function S_Daily() {
     }
   }, "by R. Maren"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "\xB7 HOLLOWMERE"), /*#__PURE__*/React.createElement("span", {
+  }, "\xB7 Hollowmere"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -9333,7 +9349,7 @@ function S_Daily() {
     w: '100%',
     h: 280,
     seed: "bellkeeper-hero",
-    label: "PLATE \xB7 A BELL, BEFORE"
+    label: "Plate \xB7 A bell, before"
   }), /*#__PURE__*/React.createElement("figcaption", {
     style: {
       marginTop: 8,
@@ -9356,7 +9372,7 @@ function S_Daily() {
     style: {
       fontFamily: SERIF,
       fontSize: 64,
-      fontWeight: 500,
+      fontWeight: 400,
       "float": 'left',
       lineHeight: 0.85,
       marginRight: 8,
@@ -9407,44 +9423,44 @@ function S_Daily() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.8
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "387 READERS \xB7 14 MARKS THIS WEEK"))), /*#__PURE__*/React.createElement("aside", {
+  }, "387 readers \xB7 14 marks this week"))), /*#__PURE__*/React.createElement("aside", {
     style: {
       paddingLeft: 32
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 12
-  }, "ALSO TONIGHT"), [{
-    kind: 'POEM',
+  }, "Also tonight"), [{
+    kind: 'Poem',
     title: 'Three things the heron taught me',
     author: 'A. Field',
-    world: 'SALTVANE',
-    len: '2 MIN',
+    world: 'Saltvane',
+    len: '2 min',
     seed: 'heron-poem'
   }, {
-    kind: 'LETTER',
+    kind: 'Letter',
     title: 'A letter to the boy who left the lamp on',
     author: 'J. Kember',
-    world: 'A SALT LETTER',
-    len: '6 MIN',
+    world: 'A Salt Letter',
+    len: '6 min',
     seed: 'lamp-letter'
   }, {
-    kind: 'NOTE',
+    kind: 'Note',
     title: 'On keeping two notebooks',
     author: 'shared world',
-    world: 'SIX DOORS',
-    len: '4 MIN',
+    world: 'Six doors',
+    len: '4 min',
     seed: 'two-notebooks'
   }, {
-    kind: 'ESSAY',
+    kind: 'Essay',
     title: 'Silence as governance',
     author: 'V. Holm',
-    world: 'THESIS',
-    len: '18 MIN',
+    world: 'Thesis',
+    len: '18 min',
     seed: 'silence-thesis'
   }].map(function (p, i) {
     return /*#__PURE__*/React.createElement("div", {
@@ -9472,7 +9488,7 @@ function S_Daily() {
         marginBottom: 4
       }
     }, /*#__PURE__*/React.createElement(Eyebrow, {
-      size: 9
+      size: 12
     }, p.kind), /*#__PURE__*/React.createElement("span", {
       style: {
         flex: 1
@@ -9481,7 +9497,7 @@ function S_Daily() {
       style: {
         fontFamily: SERIF,
         fontSize: 17,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         letterSpacing: -0.3,
         lineHeight: 1.15,
@@ -9511,7 +9527,7 @@ function S_Daily() {
       gap: 14,
       marginBottom: 14
     }
-  }, /*#__PURE__*/React.createElement(Eyebrow, null, "FROM YOUR SHELVES \xB7 NEW THIS WEEK"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement(Eyebrow, null, "From your shelves \xB7 New this week"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -9529,7 +9545,7 @@ function S_Daily() {
     }
   }, /*#__PURE__*/React.createElement(PlateCover, {
     catNo: "813.6 \xB7 M",
-    world: "HOLLOWMERE",
+    world: "Hollowmere",
     title: "The tollhouse",
     author: "R. Maren",
     byline: "A short story in which a coin is asked the wrong question.",
@@ -9539,7 +9555,7 @@ function S_Daily() {
     seed: "tollhouse-window"
   }), /*#__PURE__*/React.createElement(PlateCover, {
     catNo: "811 \xB7 F",
-    world: "SALTVANE",
+    world: "Saltvane",
     title: "Tide notes, third",
     author: "A. Field",
     byline: "Brackish at the second sluice. A heron that wasn't there yesterday.",
@@ -9548,7 +9564,7 @@ function S_Daily() {
     seed: "saltvane-tide"
   }), /*#__PURE__*/React.createElement(PlateCover, {
     catNo: "\u2014",
-    world: "A SALT LETTER",
+    world: "A Salt Letter",
     title: "On winter rooms",
     author: "J. Kember",
     byline: "Letter the fourth.",
@@ -9558,7 +9574,7 @@ function S_Daily() {
     seed: "winter-rooms"
   }), /*#__PURE__*/React.createElement(PlateCover, {
     catNo: "305.4 \xB7 H",
-    world: "THESIS",
+    world: "Thesis",
     title: "Silence as governance",
     author: "V. Holm",
     byline: "The argument continues. Footnotes 41\u201358 added.",
@@ -9576,12 +9592,12 @@ function S_Stacks() {
     initials: 'RM',
     following: true,
     blurb: 'Folk-horror, mostly, set in a town that worships silence.',
-    worlds: ['HOLLOWMERE', 'CINDER & MARROW'],
+    worlds: ['Hollowmere', 'Cinder & Marrow'],
     cards: [{
       type: 'cover',
       tone: 'tint',
-      catNo: 'CH. 07',
-      world: 'HOLLOWMERE',
+      catNo: 'Ch. 07',
+      world: 'Hollowmere',
       title: 'The bell-keeper\'s last morning',
       author: 'R. Maren',
       byline: 'Serial — 22 min. You are 32% in.',
@@ -9589,15 +9605,15 @@ function S_Stacks() {
     }, {
       type: 'cover',
       tone: 0,
-      catNo: 'CH. 06',
-      world: 'HOLLOWMERE',
+      catNo: 'Ch. 06',
+      world: 'Hollowmere',
       title: 'A coin asks the wrong question',
       author: 'R. Maren',
       byline: 'Tuesday. Short.',
       seed: 'pepper-coin'
     }, {
       type: 'note',
-      date: 'SUN',
+      date: 'Sun',
       where: 'Hollowmere',
       body: '"Pepper-coloured" felt right for the book. Will return to it. The salt should always be moving — never twice in the same place.',
       author: 'R. Maren'
@@ -9605,7 +9621,7 @@ function S_Stacks() {
       type: 'cover',
       tone: 'dark',
       catNo: '—',
-      world: 'CINDER & MARROW',
+      world: 'Cinder & Marrow',
       title: 'Bestiary, B.',
       author: 'R. Maren',
       byline: 'A child\'s book of animals that aren\'t.',
@@ -9616,13 +9632,13 @@ function S_Stacks() {
     initials: 'AF',
     following: true,
     blurb: 'A daily letter from a coastline that keeps shifting.',
-    worlds: ['SALTVANE'],
+    worlds: ['Saltvane'],
     cards: [{
       type: 'poem',
       title: 'Three things the heron taught me',
       lines: ['You can stand still', 'and not be still.', '', 'You can wait', '  for what you are waiting for', 'without naming it.', '', 'You can leave', '  and the leaving', 'is also a kind of staying.'],
       author: 'A. Field',
-      world: 'SALTVANE'
+      world: 'Saltvane'
     }, {
       type: 'note',
       date: '06:14',
@@ -9634,15 +9650,15 @@ function S_Stacks() {
       title: 'Tide line — third',
       caption: 'Plate 14. Brackish at low.',
       author: 'A. Field',
-      world: 'SALTVANE',
-      plateLabel: 'PLATE · 14',
+      world: 'Saltvane',
+      plateLabel: 'Plate · 14',
       tone: 1,
       seed: 'saltvane-plate-14'
     }, {
       type: 'cover',
       tone: 0,
       catNo: '—',
-      world: 'SALTVANE',
+      world: 'Saltvane',
       title: 'Tide notes, third',
       author: 'A. Field',
       byline: 'Field notes — the third of the month.',
@@ -9653,7 +9669,7 @@ function S_Stacks() {
     initials: 'SD',
     following: false,
     blurb: 'A shared world tended by six. Co-writing room currently open.',
-    worlds: ['SIX DOORS'],
+    worlds: ['Six doors'],
     cards: [{
       type: 'open',
       world: 'Six Doors',
@@ -9663,16 +9679,16 @@ function S_Stacks() {
     }, {
       type: 'letter',
       to: 'the next writer',
-      dateline: 'POSTED · YESTERDAY',
+      dateline: 'Posted · Yesterday',
       opening: 'Whoever you are, the south-facing room is yours. The notebook on the desk is the common book. Read first; write second.',
       signature: 'Kit',
-      world: 'SIX DOORS',
-      len: '4 MIN'
+      world: 'Six doors',
+      len: '4 min'
     }, {
       type: 'cover',
       tone: 'tint',
       catNo: '—',
-      world: 'SIX DOORS',
+      world: 'Six doors',
       title: 'On keeping two notebooks',
       author: 'shared',
       byline: 'One for what happens. One for what you wish would.',
@@ -9704,7 +9720,7 @@ function S_Stacks() {
     style: {
       fontFamily: SERIF,
       fontSize: 30,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.6,
       margin: 0
@@ -9721,12 +9737,12 @@ function S_Stacks() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "8 WRITERS \xB7 47 NEW PIECES")), /*#__PURE__*/React.createElement("div", {
+  }, "8 writers \xB7 47 new pieces")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       alignItems: 'center',
@@ -9738,10 +9754,10 @@ function S_Stacks() {
       flexWrap: 'wrap'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9
-  }, "SHOW"), /*#__PURE__*/React.createElement(LenChip, {
+    size: 12
+  }, "Show"), /*#__PURE__*/React.createElement(LenChip, {
     on: true
-  }, "2 MIN"), /*#__PURE__*/React.createElement(LenChip, null, "6 MIN"), /*#__PURE__*/React.createElement(LenChip, null, "22 MIN"), /*#__PURE__*/React.createElement(LenChip, null, "SERIAL"), /*#__PURE__*/React.createElement("span", {
+  }, "2 min"), /*#__PURE__*/React.createElement(LenChip, null, "6 min"), /*#__PURE__*/React.createElement(LenChip, null, "22 min"), /*#__PURE__*/React.createElement(LenChip, null, "Serial"), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 1,
       height: 14,
@@ -9749,8 +9765,8 @@ function S_Stacks() {
       margin: '0 4px'
     }
   }), /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9
-  }, "MOOD"), /*#__PURE__*/React.createElement(MoodChip, {
+    size: 12
+  }, "Mood"), /*#__PURE__*/React.createElement(MoodChip, {
     on: true
   }, "spare"), /*#__PURE__*/React.createElement(MoodChip, null, "warm"), /*#__PURE__*/React.createElement(MoodChip, null, "folk-horror"), /*#__PURE__*/React.createElement(MoodChip, null, "tidal"), /*#__PURE__*/React.createElement(MoodChip, null, "playful"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -9807,16 +9823,16 @@ function S_Stacks() {
       style: {
         fontFamily: SERIF,
         fontSize: 22,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         letterSpacing: -0.3
       }
     }, h.author), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
     }, h.worlds.map(function (w, j) {
       return /*#__PURE__*/React.createElement("span", {
@@ -9897,14 +9913,14 @@ function S_Stacks() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.8,
+        letterSpacing: 0,
         writingMode: 'vertical-rl',
-        textTransform: 'uppercase'
+        textTransform: 'none'
       }
-    }, "ALL FROM ", h.author, " \u2192")));
+    }, "All from ", h.author, " \u2192")));
   }))));
 }
 
@@ -9913,43 +9929,43 @@ function S_Library() {
   var SHAPES = [['serial fiction', 187, '813'], ['daily field notes', 92, '910'], ['long essays', 144, '824'], ['open / shared worlds', 38, '802'], ['poetry', 67, '811'], ['visual journals', 51, '741'], ['letters', 24, '826'], ['theses in progress', 19, '378']];
   var CARDS = [{
     catNo: '813.6 · M',
-    kind: 'SERIAL · FOLK-HORROR',
+    kind: 'Serial · Folk-horror',
     title: 'Hollowmere',
     author: 'R. Maren',
     world: 'cat. III · ongoing',
-    len: '14 CH',
+    len: '14 ch',
     note: 'A town that worships silence and the bell-keeper who breaks it.',
     seed: 'hollowmere-cat'
   }, {
     catNo: '910 · F',
-    kind: 'FIELD NOTES · DAILY',
+    kind: 'Field notes · Daily',
     title: 'Saltvane tide notes',
     author: 'A. Field',
     world: 'cat. II · daily',
-    len: '92 ENTRIES',
+    len: '92 entries',
     note: 'A coastline kept by someone who watches it more than she writes.',
     seed: 'saltvane-cat'
   }, {
     catNo: '826 · K',
-    kind: 'LETTERS · WEEKLY',
+    kind: 'Letters · Weekly',
     title: 'A salt letter',
     author: 'J. Kember',
     world: 'cat. I · 14 letters',
-    len: '6 MIN/EA',
+    len: '6 min/ea',
     note: 'Letters to a boy who has stopped writing back.',
     seed: 'salt-letter-cat'
   }, {
     catNo: '811 · O',
-    kind: 'POETRY · COLLECTIVE',
+    kind: 'Poetry · Collective',
     title: 'A common book',
     author: 'four writers',
     world: 'shared',
-    len: '38 POEMS',
+    len: '38 poems',
     note: 'Open to four writers; new poem on the night of the new moon.',
     seed: 'commonbook'
   }, {
     catNo: '802 · S',
-    kind: 'OPEN · SHARED WORLD',
+    kind: 'Open · Shared world',
     title: 'Six Doors',
     author: 'Kit, Rae + 4',
     world: '2 slots open',
@@ -9958,29 +9974,29 @@ function S_Library() {
     seed: 'sixdoors-cat'
   }, {
     catNo: '741 · D',
-    kind: 'VISUAL JOURNAL',
+    kind: 'Visual journal',
     title: 'A field of plates',
     author: 'D. Ueno',
     world: 'cat. I · weekly',
-    len: '23 PLATES',
+    len: '23 plates',
     note: 'Photographs and tide-tables. The plates are the writing.',
     seed: 'field-of-plates'
   }, {
     catNo: '305.4 · H',
-    kind: 'THESIS · IN PROGRESS',
+    kind: 'Thesis · In progress',
     title: 'Silence as governance',
     author: 'V. Holm',
     world: 'cat. I · 41 §§',
-    len: '18 MIN/§',
+    len: '18 min/§',
     note: 'A thesis being written in the open. Footnotes track the argument.',
     seed: 'silence-thesis'
   }, {
     catNo: '813.7 · O',
-    kind: 'SERIAL · BESTIARY',
+    kind: 'Serial · Bestiary',
     title: 'Cinder & Marrow',
     author: 'R. Maren',
     world: 'cat. II · 12 entries',
-    len: '4 MIN/EA',
+    len: '4 min/ea',
     note: 'A child\'s book of animals that aren\'t. New beast every Sunday.',
     seed: 'cinder-marrow'
   }];
@@ -10013,7 +10029,7 @@ function S_Library() {
     style: {
       fontFamily: SERIF,
       fontSize: 36,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.8,
       margin: 0
@@ -10054,7 +10070,7 @@ function S_Library() {
     style: {
       fontFamily: SANS,
       fontSize: 13,
-      color: BW.ink4
+      color: BW.ink3
     }
   }, "title, writer, or call number\u2026")))), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -10062,7 +10078,7 @@ function S_Library() {
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 10
-  }, "BROWSE BY SHAPE"), /*#__PURE__*/React.createElement("div", {
+  }, "Browse by shape"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(8, 1fr)',
@@ -10084,16 +10100,16 @@ function S_Library() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
     }, code, " \xB7"), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: SERIF,
         fontSize: 16,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         letterSpacing: -0.2,
         marginTop: 2,
@@ -10102,10 +10118,10 @@ function S_Library() {
     }, s), /*#__PURE__*/React.createElement("div", {
       style: {
         marginTop: 6,
-        fontFamily: MONO,
-        fontSize: 9,
-        color: BW.ink4,
-        letterSpacing: 0.6
+        fontFamily: SANS,
+        fontSize: 12,
+        color: BW.ink3,
+        letterSpacing: 0
       }
     }, n, " worlds"));
   }))), /*#__PURE__*/React.createElement("div", {
@@ -10119,7 +10135,7 @@ function S_Library() {
       gap: 14,
       marginBottom: 14
     }
-  }, /*#__PURE__*/React.createElement(Eyebrow, null, "FROM THE CATALOG \xB7 8 OF 622"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement(Eyebrow, null, "From the catalog \xB7 8 of 622"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -10163,7 +10179,7 @@ function S_Authors() {
     initials: 'RM',
     name: 'R. Maren',
     blurb: 'Three worlds. Folk-horror, a children\'s bestiary in progress, and the occasional letter sent without an address.',
-    worlds: ['HOLLOWMERE · serial', 'CINDER & MARROW · bestiary', 'tonight\'s letters'],
+    worlds: ['Hollowmere · serial', 'Cinder & Marrow · bestiary', 'tonight\'s letters'],
     followers: '2,184'
   };
   var ROWS = [{
@@ -10172,56 +10188,56 @@ function S_Authors() {
     following: true,
     followers: '1,062',
     blurb: 'A coastline kept daily. Plates, tide-tables, an occasional poem.',
-    worlds: ['SALTVANE · daily field notes', 'TIDE-TABLE BOOK · annual']
+    worlds: ['Saltvane · daily field notes', 'Tide-table book · annual']
   }, {
     initials: 'JK',
     name: 'J. Kember',
     following: true,
     followers: '418',
     blurb: 'Writes letters to people who have stopped writing back.',
-    worlds: ['A SALT LETTER · weekly', 'OPENING ROOMS · long letters']
+    worlds: ['A Salt Letter · weekly', 'Opening rooms · long letters']
   }, {
     initials: 'VH',
     name: 'V. Holm',
     following: true,
     followers: '903',
     blurb: 'A thesis in the open. The argument moves slowly, on purpose.',
-    worlds: ['THESIS · silence as governance']
+    worlds: ['Thesis · silence as governance']
   }, {
     initials: 'DU',
     name: 'D. Ueno',
     following: false,
     followers: '247',
     blurb: 'Plates and captions. The plates are the writing.',
-    worlds: ['A FIELD OF PLATES · weekly visual journal']
+    worlds: ['A field of plates · weekly visual journal']
   }, {
     initials: 'KK',
     name: 'Kit + Rae',
     following: false,
     followers: '684',
     blurb: 'Co-tend Six Doors. Two doors currently open to applicants.',
-    worlds: ['SIX DOORS · shared world · co-writing open']
+    worlds: ['Six doors · shared world · co-writing open']
   }, {
     initials: 'LB',
     name: 'L. Bray',
     following: false,
     followers: '156',
     blurb: 'Short poems on Mondays. Long silences the rest of the week.',
-    worlds: ['MONDAY POEMS · weekly']
+    worlds: ['Monday poems · weekly']
   }, {
-    initials: 'TO',
+    initials: 'To',
     name: 'T. Okafor',
     following: false,
     followers: '512',
     blurb: 'A common book of poems with three other writers.',
-    worlds: ['A COMMON BOOK · collective']
+    worlds: ['A common book · collective']
   }, {
     initials: 'NS',
     name: 'N. Stearn',
     following: false,
     followers: '88',
     blurb: 'New. A bestiary of insects nobody else has seen.',
-    worlds: ['THE WING INDEX · in progress']
+    worlds: ['The wing index · in progress']
   }];
   return /*#__PURE__*/React.createElement(Win, {
     width: 1340,
@@ -10252,7 +10268,7 @@ function S_Authors() {
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 14
-  }, "WRITER OF THE WEEK \xB7 ", FEATURED.followers, " READERS"), /*#__PURE__*/React.createElement("div", {
+  }, "Writer of the week \xB7 ", FEATURED.followers, " readers"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 18,
@@ -10271,7 +10287,7 @@ function S_Authors() {
     style: {
       fontFamily: SERIF,
       fontSize: 36,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.6,
       lineHeight: 1,
@@ -10297,10 +10313,10 @@ function S_Authors() {
     return /*#__PURE__*/React.createElement("div", {
       key: i,
       style: {
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink2,
-        letterSpacing: 0.6,
+        letterSpacing: 0,
         borderBottom: "1px solid ".concat(BW.ruleS),
         paddingBottom: 4
       }
@@ -10332,7 +10348,7 @@ function S_Authors() {
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 14
-  }, "FROM HER SHELF"), /*#__PURE__*/React.createElement("div", {
+  }, "From her shelf"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 6,
@@ -10382,13 +10398,13 @@ function S_Authors() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       paddingBottom: 4
     }
-  }, "14 WORKS")), /*#__PURE__*/React.createElement("div", {
+  }, "14 works")), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 14,
       fontFamily: SERIF,
@@ -10415,7 +10431,7 @@ function S_Authors() {
     style: {
       fontFamily: SERIF,
       fontSize: 26,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.4,
       margin: 0
@@ -10495,16 +10511,16 @@ function S_Reading() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "\u2190 BACK TO STACKS"), /*#__PURE__*/React.createElement("span", {
+  }, "\u2190 Back to stacks"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement(LenChip, null, "22 MIN \xB7 CH. 7"), /*#__PURE__*/React.createElement("span", {
+  }), /*#__PURE__*/React.createElement(LenChip, null, "22 min \xB7 Ch. 7"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: SANS,
       fontSize: 12,
@@ -10532,9 +10548,9 @@ function S_Reading() {
       padding: '48px 32px 80px'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 10,
+    size: 12,
     mb: 10
-  }, "HOLLOWMERE \xB7 CH. 7 OF 14 \xB7 SERIAL"), /*#__PURE__*/React.createElement("h1", {
+  }, "Hollowmere \xB7 Ch. 7 of 14 \xB7 Serial"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: SERIF,
       fontSize: 44,
@@ -10582,7 +10598,7 @@ function S_Reading() {
     style: {
       fontFamily: SERIF,
       fontSize: 64,
-      fontWeight: 500,
+      fontWeight: 400,
       "float": 'left',
       lineHeight: 0.85,
       marginRight: 8,
@@ -10618,7 +10634,7 @@ function S_Reading() {
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 10
-  }, "WHEN YOU FINISH"), /*#__PURE__*/React.createElement("div", {
+  }, "When you finish"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontStyle: 'italic',
@@ -10634,34 +10650,34 @@ function S_Reading() {
       gap: 12
     }
   }, /*#__PURE__*/React.createElement(IndexCard, {
-    catNo: "2 MIN",
-    kind: "POEM",
+    catNo: "2 min",
+    kind: "Poem",
     title: "Three things the heron taught me",
     author: "A. Field",
-    world: "SALTVANE",
-    len: "2 MIN",
+    world: "Saltvane",
+    len: "2 min",
     note: "A short tide-poem. Sits well after Hollowmere.",
     seed: "heron-poem",
     w: '100%',
     h: 170
   }), /*#__PURE__*/React.createElement(IndexCard, {
-    catNo: "6 MIN",
-    kind: "LETTER",
+    catNo: "6 min",
+    kind: "Letter",
     title: "A letter to the boy who left the lamp on",
     author: "J. Kember",
-    world: "A SALT LETTER",
-    len: "6 MIN",
+    world: "A Salt Letter",
+    len: "6 min",
     note: "Spare. The fourth letter \u2014 read the first if you haven't.",
     seed: "lamp-letter",
     w: '100%',
     h: 170
   }), /*#__PURE__*/React.createElement(IndexCard, {
-    catNo: "14 MIN",
-    kind: "ESSAY",
+    catNo: "14 min",
+    kind: "Essay",
     title: "On silence as governance, \xA711",
     author: "V. Holm",
-    world: "THESIS",
-    len: "14 MIN",
+    world: "Thesis",
+    len: "14 min",
     note: "If you liked Father Ellom's book of rules, V. Holm is your writer.",
     seed: "silence-thesis",
     w: '100%',
@@ -10691,12 +10707,12 @@ function S_Reading() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
-      color: BW.ink4,
-      letterSpacing: 0.6
+      fontFamily: SANS,
+      fontSize: 12,
+      color: BW.ink3,
+      letterSpacing: 0
     }
-  }, "22 MIN")))));
+  }, "22 min")))));
 }
 
 // ═══════ S_ADHD — affordances panel ════════════════════════════════
@@ -10712,11 +10728,11 @@ function S_ADHD() {
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 6
-  }, "AFFORDANCES \xB7 FOR READERS WHO BOUNCE"), /*#__PURE__*/React.createElement("h2", {
+  }, "Affordances \xB7 For readers who bounce"), /*#__PURE__*/React.createElement("h2", {
     style: {
       fontFamily: SERIF,
       fontSize: 40,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.8,
       margin: '0 0 8px'
@@ -10749,11 +10765,11 @@ function S_ADHD() {
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 10
-  }, "\u2460 TONIGHT'S QUEUE"), /*#__PURE__*/React.createElement("div", {
+  }, "\u2460 Tonight's queue"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.4,
       marginBottom: 4
@@ -10773,7 +10789,7 @@ function S_ADHD() {
       flexDirection: 'column',
       gap: 6
     }
-  }, [['2 MIN', 'POEM', 'Three things the heron taught me', 'A. Field'], ['6 MIN', 'LETTER', 'A letter to the boy who left the lamp on', 'J. Kember'], ['14 MIN', 'CHAP.', 'Hollowmere · ch. 7 (continue)', 'R. Maren']].map(function (_ref5, i) {
+  }, [['2 min', 'Poem', 'Three things the heron taught me', 'A. Field'], ['6 min', 'Letter', 'A letter to the boy who left the lamp on', 'J. Kember'], ['14 min', 'Chap.', 'Hollowmere · ch. 7 (continue)', 'R. Maren']].map(function (_ref5, i) {
     var _ref6 = _slicedToArray(_ref5, 4),
       len = _ref6[0],
       kind = _ref6[1],
@@ -10790,10 +10806,10 @@ function S_ADHD() {
       }
     }, /*#__PURE__*/React.createElement(LenChip, null, len), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.8,
+        letterSpacing: 0,
         width: 50
       }
     }, kind), /*#__PURE__*/React.createElement("div", {
@@ -10805,7 +10821,7 @@ function S_ADHD() {
       style: {
         fontFamily: SERIF,
         fontSize: 14,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         letterSpacing: -0.1
       }
@@ -10813,7 +10829,7 @@ function S_ADHD() {
       style: {
         fontFamily: SERIF,
         fontStyle: 'italic',
-        fontSize: 11,
+        fontSize: 12,
         color: BW.ink3
       }
     }, a)));
@@ -10824,11 +10840,11 @@ function S_ADHD() {
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 10
-  }, "\u2461 CONTINUE"), /*#__PURE__*/React.createElement("div", {
+  }, "\u2461 Continue"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.4,
       marginBottom: 4
@@ -10865,7 +10881,7 @@ function S_ADHD() {
         flex: 1,
         fontFamily: SERIF,
         fontSize: 14,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         letterSpacing: -0.1
       }
@@ -10891,11 +10907,11 @@ function S_ADHD() {
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 10
-  }, "\u2462 SURPRISE ME"), /*#__PURE__*/React.createElement("div", {
+  }, "\u2462 Surprise me"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.4,
       marginBottom: 8
@@ -10926,16 +10942,16 @@ function S_ADHD() {
     size: 20
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "ROLLED \xB7 2 MIN \xB7 POEM \xB7 A FIELD OF PLATES")), /*#__PURE__*/React.createElement("div", {
+  }, "Rolled \xB7 2 min \xB7 Poem \xB7 A field of plates")), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 20,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.3,
       marginTop: 4
@@ -10982,11 +10998,11 @@ function S_ADHD() {
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 10
-  }, "\u2463 FILTER \xB7 NEVER A FEED"), /*#__PURE__*/React.createElement("div", {
+  }, "\u2463 Filter \xB7 Never a feed"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.4,
       marginBottom: 8
@@ -11001,21 +11017,21 @@ function S_ADHD() {
       lineHeight: 1.5
     }
   }, "Pick a length you have, a mood you're in. The list reshapes; nothing is hidden by an algorithm."), /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+    size: 12,
     mb: 8
-  }, "YOU HAVE"), /*#__PURE__*/React.createElement("div", {
+  }, "You have"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 6,
       flexWrap: 'wrap',
       marginBottom: 14
     }
-  }, /*#__PURE__*/React.createElement(LenChip, null, "2 MIN"), /*#__PURE__*/React.createElement(LenChip, {
+  }, /*#__PURE__*/React.createElement(LenChip, null, "2 min"), /*#__PURE__*/React.createElement(LenChip, {
     on: true
-  }, "6 MIN"), /*#__PURE__*/React.createElement(LenChip, null, "14 MIN"), /*#__PURE__*/React.createElement(LenChip, null, "22 MIN"), /*#__PURE__*/React.createElement(LenChip, null, "OVER 30")), /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+  }, "6 min"), /*#__PURE__*/React.createElement(LenChip, null, "14 min"), /*#__PURE__*/React.createElement(LenChip, null, "22 min"), /*#__PURE__*/React.createElement(LenChip, null, "Over 30")), /*#__PURE__*/React.createElement(Eyebrow, {
+    size: 12,
     mb: 8
-  }, "YOU WANT"), /*#__PURE__*/React.createElement("div", {
+  }, "You want"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 10,
@@ -11028,14 +11044,14 @@ function S_ADHD() {
     on: true
   }, "folk-horror"), /*#__PURE__*/React.createElement(MoodChip, null, "tidal"), /*#__PURE__*/React.createElement(MoodChip, null, "slow"), /*#__PURE__*/React.createElement(MoodChip, null, "quick-witted")), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MONO,
-      fontSize: 9,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       paddingTop: 10,
       borderTop: "1px solid ".concat(BW.ruleS)
     }
-  }, "22 PIECES MATCH \xB7 SHORTEST FIRST"))));
+  }, "22 pieces match \xB7 Shortest first"))));
 }
 
 // ═══════ S_Journal — visual journal deep view ══════════════════════
@@ -11087,7 +11103,7 @@ function S_Journal() {
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 12
-  }, "VISUAL JOURNAL \xB7 SALTVANE \xB7 WEEKLY \xB7 PLATE 14 OF 23"), /*#__PURE__*/React.createElement("div", {
+  }, "Visual journal \xB7 Saltvane \xB7 Weekly \xB7 Plate 14 of 23"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: '1fr auto',
@@ -11133,7 +11149,7 @@ function S_Journal() {
     style: {
       fontFamily: SERIF,
       fontSize: 17,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.2
     }
@@ -11162,7 +11178,7 @@ function S_Journal() {
       gap: 16,
       marginTop: 18
     }
-  }, /*#__PURE__*/React.createElement(LenChip, null, "23 PLATES"), /*#__PURE__*/React.createElement(LenChip, null, "DROP-IN"), /*#__PURE__*/React.createElement(MoodChip, null, "tidal"), /*#__PURE__*/React.createElement(MoodChip, null, "spare"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement(LenChip, null, "23 plates"), /*#__PURE__*/React.createElement(LenChip, null, "Drop-in"), /*#__PURE__*/React.createElement(MoodChip, null, "tidal"), /*#__PURE__*/React.createElement(MoodChip, null, "spare"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -11205,7 +11221,7 @@ function S_Journal() {
     w: '100%',
     h: 420,
     seed: PLATES[0].seed,
-    label: "PLATE \xB7 14 \xB7 LEAD"
+    label: "Plate \xB7 14 \xB7 Lead"
   }), /*#__PURE__*/React.createElement("figcaption", {
     style: {
       marginTop: 12,
@@ -11216,16 +11232,16 @@ function S_Journal() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: MONO,
-      fontSize: 10,
+      fontFamily: SANS,
+      fontSize: 12,
       color: BW.ink,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "PL. 14"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  }, "Pl. 14"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.2
     }
@@ -11241,7 +11257,7 @@ function S_Journal() {
     }
   }, PLATES[0].caption)))), /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 14
-  }, "PLATES THIS WEEK \xB7 13 \u2192 11"), /*#__PURE__*/React.createElement("div", {
+  }, "Plates this week \xB7 13 \u2192 11"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(2, 1fr)',
@@ -11257,23 +11273,23 @@ function S_Journal() {
       w: '100%',
       h: 220,
       seed: p.seed,
-      label: "PLATE \xB7 ".concat(p.no)
+      label: "Plate \xB7 ".concat(p.no)
     }), /*#__PURE__*/React.createElement("figcaption", {
       style: {
         marginTop: 10
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
-    }, "PL. ", p.no), /*#__PURE__*/React.createElement("div", {
+    }, "Pl. ", p.no), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: SERIF,
         fontSize: 15,
-        fontWeight: 500,
+        fontWeight: 400,
         color: BW.ink,
         letterSpacing: -0.2,
         marginTop: 2
@@ -11298,7 +11314,7 @@ function S_Journal() {
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 8
-  }, "FROM THE NOTEBOOK \xB7 BY THE AUTHOR"), /*#__PURE__*/React.createElement("p", {
+  }, "From the notebook \xB7 By the author"), /*#__PURE__*/React.createElement("p", {
     style: {
       fontFamily: SERIF,
       fontSize: 15,
@@ -11324,7 +11340,7 @@ function S_Journal() {
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 10
-  }, "THE FIELD \xB7 ALL 23 PLATES"), /*#__PURE__*/React.createElement("div", {
+  }, "The field \xB7 All 23 plates"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(5, 1fr)',
@@ -11362,8 +11378,8 @@ function S_Journal() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: MONO,
-        fontSize: 9,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.ink3
       }
     }, n), on && /*#__PURE__*/React.createElement("div", {
@@ -11374,15 +11390,15 @@ function S_Journal() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: MONO,
-        fontSize: 10,
+        fontFamily: SANS,
+        fontSize: 12,
         color: BW.white,
-        letterSpacing: 0.6
+        letterSpacing: 0
       }
     }, n));
   })), /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 10
-  }, "FILED"), /*#__PURE__*/React.createElement("div", {
+  }, "Filed"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SERIF,
       fontSize: 13,
@@ -11397,7 +11413,7 @@ function S_Journal() {
     }
   }), /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 10
-  }, "READ NEXT"), /*#__PURE__*/React.createElement("div", {
+  }, "Read next"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       flexDirection: 'column',
@@ -11407,7 +11423,7 @@ function S_Journal() {
     style: {
       fontFamily: SERIF,
       fontSize: 14,
-      fontWeight: 500,
+      fontWeight: 400,
       color: BW.ink,
       letterSpacing: -0.2
     }
@@ -11445,6 +11461,7 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* lotem-social-mobile.jsx */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -11452,7 +11469,6 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* lotem-social-mobile.jsx */
 // Lotem · social — mobile screens for The Periodical.
 //
 // MOBILE SCREENS
@@ -11520,10 +11536,10 @@ function MPhone(_ref) {
       display: 'flex',
       alignItems: 'center',
       padding: '14px 22px 4px',
-      fontFamily: mMONO,
-      fontSize: 11,
+      fontFamily: mSANS,
+      fontSize: 12,
       color: mBW.ink,
-      letterSpacing: 0.4
+      letterSpacing: 0
     }
   }, /*#__PURE__*/React.createElement("span", null, "9:41"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -11531,7 +11547,7 @@ function MPhone(_ref) {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      letterSpacing: 1
+      letterSpacing: 0
     }
   }, "\u25CF\u25CF\u25CF"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -11541,10 +11557,10 @@ function MPhone(_ref) {
     style: {
       marginTop: 14,
       textAlign: 'center',
-      fontFamily: mMONO,
-      fontSize: 10,
+      fontFamily: mSANS,
+      fontSize: 12,
       color: mBW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
   }, label));
 }
@@ -11556,7 +11572,7 @@ function MHeader(_ref2) {
     _ref2$no = _ref2.no,
     no = _ref2$no === void 0 ? 47 : _ref2$no,
     _ref2$date = _ref2.date,
-    date = _ref2$date === void 0 ? 'TUE · MAY 12' : _ref2$date,
+    date = _ref2$date === void 0 ? 'Tue · May 12' : _ref2$date,
     _ref2$back = _ref2.back,
     back = _ref2$back === void 0 ? null : _ref2$back,
     _ref2$title = _ref2.title,
@@ -11574,10 +11590,10 @@ function MHeader(_ref2) {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: mMONO,
-        fontSize: 10,
+        fontFamily: mSANS,
+        fontSize: 12,
         color: mBW.ink2,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
     }, "\u2190 ", back), /*#__PURE__*/React.createElement("span", {
       style: {
@@ -11593,10 +11609,10 @@ function MHeader(_ref2) {
       }
     }, title), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: mMONO,
-        fontSize: 10,
+        fontFamily: mSANS,
+        fontSize: 12,
         color: mBW.ink,
-        letterSpacing: 0.8,
+        letterSpacing: 0,
         minWidth: 24,
         textAlign: 'right'
       }
@@ -11612,12 +11628,12 @@ function MHeader(_ref2) {
       display: 'flex',
       alignItems: 'baseline',
       gap: 8,
-      fontFamily: mMONO,
-      fontSize: 8.5,
+      fontFamily: mSANS,
+      fontSize: 12,
       color: mBW.ink3,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, /*#__PURE__*/React.createElement("span", null, "VOL. ", vol, " \xB7 NO. ", no), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Vol. ", vol, " \xB7 No. ", no), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -11625,7 +11641,7 @@ function MHeader(_ref2) {
     style: {
       fontFamily: mSERIF,
       fontSize: 36,
-      fontWeight: 500,
+      fontWeight: 400,
       color: mBW.ink,
       letterSpacing: -0.9,
       lineHeight: 1,
@@ -11666,7 +11682,7 @@ function MTabs(_ref3) {
         flexDirection: 'column',
         alignItems: 'center',
         gap: 4,
-        borderTop: "2px solid ".concat(on ? mBW.ink : 'transparent'),
+        borderTop: "1px solid ".concat(on ? mBW.ink : 'transparent'),
         marginTop: -1
       }
     }, /*#__PURE__*/React.createElement("span", {
@@ -11679,15 +11695,15 @@ function MTabs(_ref3) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: mMONO,
-        fontSize: 9,
+        fontFamily: mSANS,
+        fontSize: 12,
         fontWeight: 500
       }
     }, glyph), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: mMONO,
-        fontSize: 9,
-        letterSpacing: 0.6,
+        fontFamily: mSANS,
+        fontSize: 12,
+        letterSpacing: 0,
         color: on ? mBW.ink : mBW.ink3,
         fontWeight: on ? 500 : 400
       }
@@ -11699,7 +11715,7 @@ function MTabs(_ref3) {
 function MS_Daily() {
   var imagesOn = useImages();
   return /*#__PURE__*/React.createElement(MPhone, {
-    label: "DAILY \xB7 FRONT PAGE"
+    label: "Daily \xB7 Front page"
   }, /*#__PURE__*/React.createElement(MHeader, null), /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1,
@@ -11721,12 +11737,12 @@ function MS_Daily() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: mMONO,
-      fontSize: 8.5,
+      fontFamily: mSANS,
+      fontSize: 12,
       color: mBW.ink3,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "TONIGHT"), /*#__PURE__*/React.createElement("div", {
+  }, "Tonight"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: mSERIF,
       fontSize: 13,
@@ -11750,12 +11766,12 @@ function MS_Daily() {
       flexWrap: 'wrap'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 8.5
-  }, "SERIAL \xB7 CH. 7"), /*#__PURE__*/React.createElement("span", {
+    size: 12
+  }, "Serial \xB7 Ch. 7"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement(LenChip, null, "22 MIN")), /*#__PURE__*/React.createElement("h1", {
+  }), /*#__PURE__*/React.createElement(LenChip, null, "22 min")), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: mSERIF,
       fontSize: 26,
@@ -11770,7 +11786,7 @@ function MS_Daily() {
     w: '100%',
     h: 170,
     seed: "bellkeeper-hero",
-    label: "PLATE \xB7 A BELL, BEFORE"
+    label: "Plate \xB7 A bell, before"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -11791,12 +11807,12 @@ function MS_Daily() {
     }
   }, "R. Maren"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: mMONO,
-      fontSize: 8.5,
-      color: mBW.ink4,
-      letterSpacing: 0.6
+      fontFamily: mSANS,
+      fontSize: 12,
+      color: mBW.ink3,
+      letterSpacing: 0
     }
-  }, "\xB7 HOLLOWMERE")), /*#__PURE__*/React.createElement("p", {
+  }, "\xB7 Hollowmere")), /*#__PURE__*/React.createElement("p", {
     style: {
       fontFamily: mSERIF,
       fontSize: 14,
@@ -11809,7 +11825,7 @@ function MS_Daily() {
     style: {
       fontFamily: mSERIF,
       fontSize: 36,
-      fontWeight: 500,
+      fontWeight: 400,
       "float": 'left',
       lineHeight: 0.85,
       marginRight: 6,
@@ -11843,7 +11859,7 @@ function MS_Daily() {
   }, "continue \u2192"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: mSANS,
-      fontSize: 11,
+      fontSize: 12,
       color: mBW.ink3
     }
   }, "mark"), /*#__PURE__*/React.createElement("span", {
@@ -11852,37 +11868,37 @@ function MS_Daily() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: mMONO,
-      fontSize: 8.5,
-      color: mBW.ink4,
-      letterSpacing: 0.6
+      fontFamily: mSANS,
+      fontSize: 12,
+      color: mBW.ink3,
+      letterSpacing: 0
     }
-  }, "387 READERS"))), /*#__PURE__*/React.createElement("section", {
+  }, "387 readers"))), /*#__PURE__*/React.createElement("section", {
     style: {
       padding: '14px 18px 6px'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
     mb: 10
-  }, "ALSO TONIGHT"), [{
-    kind: 'POEM',
+  }, "Also tonight"), [{
+    kind: 'Poem',
     title: 'Three things the heron taught me',
     author: 'A. Field',
-    world: 'SALTVANE',
-    len: '2 MIN',
+    world: 'Saltvane',
+    len: '2 min',
     seed: 'heron-poem'
   }, {
-    kind: 'LETTER',
+    kind: 'Letter',
     title: 'A letter to the boy who left the lamp on',
     author: 'J. Kember',
-    world: 'A SALT LETTER',
-    len: '6 MIN',
+    world: 'A Salt Letter',
+    len: '6 min',
     seed: 'lamp-letter'
   }, {
-    kind: 'NOTE',
+    kind: 'Note',
     title: 'On keeping two notebooks',
     author: 'shared world',
-    world: 'SIX DOORS',
-    len: '4 MIN',
+    world: 'Six doors',
+    len: '4 min',
     seed: 'two-notebooks'
   }].map(function (p, i, arr) {
     return /*#__PURE__*/React.createElement("div", {
@@ -11910,7 +11926,7 @@ function MS_Daily() {
         marginBottom: 2
       }
     }, /*#__PURE__*/React.createElement(Eyebrow, {
-      size: 8.5
+      size: 12
     }, p.kind), /*#__PURE__*/React.createElement("span", {
       style: {
         flex: 1
@@ -11919,7 +11935,7 @@ function MS_Daily() {
       style: {
         fontFamily: mSERIF,
         fontSize: 14.5,
-        fontWeight: 500,
+        fontWeight: 400,
         color: mBW.ink,
         letterSpacing: -0.2,
         lineHeight: 1.2,
@@ -11930,7 +11946,7 @@ function MS_Daily() {
         marginTop: 2,
         fontFamily: mSERIF,
         fontStyle: 'italic',
-        fontSize: 11,
+        fontSize: 12,
         color: mBW.ink3
       }
     }, p.author, " ", /*#__PURE__*/React.createElement("span", {
@@ -11951,15 +11967,15 @@ function MS_Daily() {
       gap: 10
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9
-  }, "NEW \xB7 FROM YOUR SHELVES"), /*#__PURE__*/React.createElement("span", {
+    size: 12
+  }, "New \xB7 From your shelves"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: mSANS,
-      fontSize: 11,
+      fontSize: 12,
       color: mBW.ink3
     }
   }, "see all \u2192")), /*#__PURE__*/React.createElement("div", {
@@ -11972,41 +11988,41 @@ function MS_Daily() {
     }
   }, /*#__PURE__*/React.createElement(PlateCover, {
     catNo: "813.6 \xB7 M",
-    world: "HOLLOWMERE",
+    world: "Hollowmere",
     title: "The tollhouse",
     author: "R. Maren",
     byline: "A coin is asked the wrong question.",
     w: 150,
-    h: 200,
+    h: 230,
     tone: "tint",
     seed: "tollhouse-window"
   }), /*#__PURE__*/React.createElement(PlateCover, {
     catNo: "811 \xB7 F",
-    world: "SALTVANE",
+    world: "Saltvane",
     title: "Tide notes, third",
     author: "A. Field",
     byline: "Brackish at the second sluice.",
     w: 150,
-    h: 200,
+    h: 230,
     seed: "saltvane-tide"
   }), /*#__PURE__*/React.createElement(PlateCover, {
     catNo: "\u2014",
-    world: "A SALT LETTER",
+    world: "A Salt Letter",
     title: "On winter rooms",
     author: "J. Kember",
     byline: "Letter the fourth.",
     w: 150,
-    h: 200,
+    h: 230,
     tone: "dark",
     seed: "winter-rooms"
   }), /*#__PURE__*/React.createElement(PlateCover, {
     catNo: "305.4",
-    world: "THESIS",
+    world: "Thesis",
     title: "Silence as governance",
     author: "V. Holm",
     byline: "Footnotes 41\u201358 added.",
     w: 150,
-    h: 200,
+    h: 230,
     tone: "tint",
     seed: "silence-governance"
   })))), /*#__PURE__*/React.createElement(MTabs, {
@@ -12021,12 +12037,12 @@ function MS_Stacks() {
     name: 'R. Maren',
     following: true,
     blurb: 'Folk-horror, mostly.',
-    worlds: 'HOLLOWMERE · CINDER & MARROW',
+    worlds: 'Hollowmere · Cinder & Marrow',
     cards: [{
       type: 'cover',
       tone: 'tint',
-      catNo: 'CH. 07',
-      world: 'HOLLOWMERE',
+      catNo: 'Ch. 07',
+      world: 'Hollowmere',
       title: "The bell-keeper's last morning",
       author: 'R. Maren',
       byline: 'Serial — 22 min. You are 32% in.',
@@ -12034,15 +12050,15 @@ function MS_Stacks() {
     }, {
       type: 'cover',
       tone: 0,
-      catNo: 'CH. 06',
-      world: 'HOLLOWMERE',
+      catNo: 'Ch. 06',
+      world: 'Hollowmere',
       title: 'A coin asks the wrong question',
       author: 'R. Maren',
       byline: 'Tuesday. Short.',
       seed: 'pepper-coin'
     }, {
       type: 'note',
-      date: 'SUN',
+      date: 'Sun',
       where: 'Hollowmere',
       body: '"Pepper-coloured" felt right for the book. The salt should always be moving — never twice in the same place.',
       author: 'R. Maren'
@@ -12052,13 +12068,13 @@ function MS_Stacks() {
     name: 'A. Field',
     following: true,
     blurb: 'A daily letter from a shifting coastline.',
-    worlds: 'SALTVANE',
+    worlds: 'Saltvane',
     cards: [{
       type: 'poem',
       title: 'Three things the heron taught me',
       lines: ['You can stand still', 'and not be still.', '', 'You can wait', '  for what you are', 'waiting for', 'without naming it.'],
       author: 'A. Field',
-      world: 'SALTVANE'
+      world: 'Saltvane'
     }, {
       type: 'note',
       date: '06:14',
@@ -12070,8 +12086,8 @@ function MS_Stacks() {
       title: 'Tide line — third',
       caption: 'Plate 14. Brackish at low.',
       author: 'A. Field',
-      world: 'SALTVANE',
-      plateLabel: 'PL · 14',
+      world: 'Saltvane',
+      plateLabel: 'Pl · 14',
       tone: 1,
       seed: 'saltvane-plate-14'
     }]
@@ -12080,7 +12096,7 @@ function MS_Stacks() {
     name: 'six writers',
     following: false,
     blurb: 'A shared town. Co-writing open.',
-    worlds: 'SIX DOORS',
+    worlds: 'Six doors',
     cards: [{
       type: 'open',
       world: 'Six Doors',
@@ -12090,15 +12106,15 @@ function MS_Stacks() {
     }, {
       type: 'letter',
       to: 'the next writer',
-      dateline: 'POSTED · YESTERDAY',
+      dateline: 'Posted · Yesterday',
       opening: 'Whoever you are, the south-facing room is yours. The notebook on the desk is the common book.',
       signature: 'Kit',
-      world: 'SIX DOORS',
-      len: '4 MIN'
+      world: 'Six doors',
+      len: '4 min'
     }]
   }];
   return /*#__PURE__*/React.createElement(MPhone, {
-    label: "STACKS \xB7 YOU FOLLOW"
+    label: "Stacks \xB7 You follow"
   }, /*#__PURE__*/React.createElement(MHeader, null), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '14px 18px 6px',
@@ -12110,7 +12126,7 @@ function MS_Stacks() {
     style: {
       fontFamily: mSERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       color: mBW.ink,
       letterSpacing: -0.4,
       margin: 0
@@ -12121,12 +12137,12 @@ function MS_Stacks() {
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: mMONO,
-      fontSize: 9,
+      fontFamily: mSANS,
+      fontSize: 12,
       color: mBW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "8 \xB7 47 NEW")), /*#__PURE__*/React.createElement("div", {
+  }, "8 \xB7 47 new")), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '8px 18px',
       borderTop: "1px solid ".concat(mBW.ruleS),
@@ -12139,10 +12155,10 @@ function MS_Stacks() {
       whiteSpace: 'nowrap'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 8.5
-  }, "FILTER"), /*#__PURE__*/React.createElement(LenChip, {
+    size: 12
+  }, "Filter"), /*#__PURE__*/React.createElement(LenChip, {
     on: true
-  }, "2 MIN"), /*#__PURE__*/React.createElement(LenChip, null, "6 MIN"), /*#__PURE__*/React.createElement(LenChip, null, "22 MIN"), /*#__PURE__*/React.createElement("span", {
+  }, "2 min"), /*#__PURE__*/React.createElement(LenChip, null, "6 min"), /*#__PURE__*/React.createElement(LenChip, null, "22 min"), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 1,
       height: 12,
@@ -12184,22 +12200,22 @@ function MS_Stacks() {
       style: {
         fontFamily: mSERIF,
         fontSize: 15,
-        fontWeight: 500,
+        fontWeight: 400,
         color: mBW.ink,
         letterSpacing: -0.2
       }
     }, h.name), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: mMONO,
-        fontSize: 8.5,
+        fontFamily: mSANS,
+        fontSize: 12,
         color: mBW.ink3,
-        letterSpacing: 0.6,
+        letterSpacing: 0,
         marginTop: 1
       }
     }, h.worlds)), /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: mSANS,
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: 500,
         color: h.following ? mBW.ink3 : mBW.ink,
         borderBottom: "1px solid ".concat(h.following ? mBW.rule : mBW.ink),
@@ -12226,19 +12242,19 @@ function MS_Stacks() {
         key: j
       }, c, {
         w: 160,
-        h: 210
+        h: 240
       }));
       if (c.type === 'note') return /*#__PURE__*/React.createElement(FieldNote, _extends({
         key: j
       }, c, {
         w: 180,
-        h: 210
+        h: 240
       }));
       if (c.type === 'poem') return /*#__PURE__*/React.createElement(PoemTile, _extends({
         key: j
       }, c, {
         w: 180,
-        h: 210
+        h: 240
       }));
       if (c.type === 'journal') return /*#__PURE__*/React.createElement(JournalPlate, _extends({
         key: j
@@ -12270,43 +12286,43 @@ function MS_Library() {
   var SHAPES = [['serial fiction', '187', '813'], ['daily field notes', '92', '910'], ['long essays', '144', '824'], ['poetry', '67', '811'], ['visual journals', '51', '741'], ['letters', '24', '826']];
   var CARDS = [{
     catNo: '813.6 · M',
-    kind: 'SERIAL · FOLK-HORROR',
+    kind: 'Serial · Folk-horror',
     title: 'Hollowmere',
     author: 'R. Maren',
     world: 'cat. III · ongoing',
-    len: '14 CH',
+    len: '14 ch',
     note: 'A town that worships silence and the bell-keeper who breaks it.',
     seed: 'hollowmere-cat'
   }, {
     catNo: '910 · F',
-    kind: 'FIELD NOTES · DAILY',
+    kind: 'Field notes · Daily',
     title: 'Saltvane tide notes',
     author: 'A. Field',
     world: 'cat. II · daily',
-    len: '92 ENTRIES',
+    len: '92 entries',
     note: 'A coastline kept by someone who watches more than she writes.',
     seed: 'saltvane-cat'
   }, {
     catNo: '826 · K',
-    kind: 'LETTERS · WEEKLY',
+    kind: 'Letters · Weekly',
     title: 'A salt letter',
     author: 'J. Kember',
     world: 'cat. I · 14 letters',
-    len: '6 MIN/EA',
+    len: '6 min/ea',
     note: 'Letters to a boy who has stopped writing back.',
     seed: 'salt-letter-cat'
   }, {
     catNo: '741 · D',
-    kind: 'VISUAL JOURNAL',
+    kind: 'Visual journal',
     title: 'A field of plates',
     author: 'D. Ueno',
     world: 'cat. I · weekly',
-    len: '23 PLATES',
+    len: '23 plates',
     note: 'Photographs and tide-tables. The plates are the writing.',
     seed: 'field-of-plates'
   }, {
     catNo: '802 · S',
-    kind: 'OPEN · SHARED WORLD',
+    kind: 'Open · Shared world',
     title: 'Six Doors',
     author: 'Kit, Rae + 4',
     world: '2 slots open',
@@ -12315,7 +12331,7 @@ function MS_Library() {
     seed: 'sixdoors-cat'
   }];
   return /*#__PURE__*/React.createElement(MPhone, {
-    label: "LIBRARY \xB7 DISCOVER"
+    label: "Library \xB7 Discover"
   }, /*#__PURE__*/React.createElement(MHeader, null), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '14px 18px 8px'
@@ -12324,7 +12340,7 @@ function MS_Library() {
     style: {
       fontFamily: mSERIF,
       fontSize: 26,
-      fontWeight: 500,
+      fontWeight: 400,
       color: mBW.ink,
       letterSpacing: -0.5,
       margin: 0
@@ -12363,7 +12379,7 @@ function MS_Library() {
     style: {
       fontFamily: mSANS,
       fontSize: 12,
-      color: mBW.ink4
+      color: mBW.ink3
     }
   }, "title, writer, or call number\u2026"))), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -12375,9 +12391,9 @@ function MS_Library() {
       padding: '6px 18px 12px'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+    size: 12,
     mb: 8
-  }, "BROWSE BY SHAPE"), /*#__PURE__*/React.createElement("div", {
+  }, "Browse by shape"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(2, 1fr)',
@@ -12399,16 +12415,16 @@ function MS_Library() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: mMONO,
-        fontSize: 8.5,
+        fontFamily: mSANS,
+        fontSize: 12,
         color: mBW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
     }, code, " \xB7"), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: mSERIF,
         fontSize: 14,
-        fontWeight: 500,
+        fontWeight: 400,
         color: mBW.ink,
         letterSpacing: -0.2,
         marginTop: 1,
@@ -12417,10 +12433,10 @@ function MS_Library() {
     }, s), /*#__PURE__*/React.createElement("div", {
       style: {
         marginTop: 4,
-        fontFamily: mMONO,
-        fontSize: 8.5,
-        color: mBW.ink4,
-        letterSpacing: 0.6
+        fontFamily: mSANS,
+        fontSize: 12,
+        color: mBW.ink3,
+        letterSpacing: 0
       }
     }, n, " worlds"));
   }))), /*#__PURE__*/React.createElement("div", {
@@ -12436,15 +12452,15 @@ function MS_Library() {
       padding: '10px 0'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9
-  }, "FROM THE CATALOG"), /*#__PURE__*/React.createElement("span", {
+    size: 12
+  }, "From the catalog"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: mSANS,
-      fontSize: 11,
+      fontSize: 12,
       color: mBW.ink3
     }
   }, "sort \u2193")), /*#__PURE__*/React.createElement("div", {
@@ -12473,38 +12489,38 @@ function MS_Authors() {
     following: true,
     followers: '1,062',
     blurb: 'A coastline kept daily.',
-    worlds: ['SALTVANE · daily']
+    worlds: ['Saltvane · daily']
   }, {
     initials: 'JK',
     name: 'J. Kember',
     following: true,
     followers: '418',
     blurb: 'Writes letters to people who have stopped writing back.',
-    worlds: ['A SALT LETTER · weekly']
+    worlds: ['A Salt Letter · weekly']
   }, {
     initials: 'VH',
     name: 'V. Holm',
     following: true,
     followers: '903',
     blurb: 'A thesis in the open.',
-    worlds: ['THESIS · silence']
+    worlds: ['Thesis · silence']
   }, {
     initials: 'DU',
     name: 'D. Ueno',
     following: false,
     followers: '247',
     blurb: 'Plates and captions.',
-    worlds: ['A FIELD OF PLATES · weekly']
+    worlds: ['A field of plates · weekly']
   }, {
     initials: 'KK',
     name: 'Kit + Rae',
     following: false,
     followers: '684',
     blurb: 'Co-tend Six Doors. Two slots open.',
-    worlds: ['SIX DOORS · shared world']
+    worlds: ['Six doors · shared world']
   }];
   return /*#__PURE__*/React.createElement(MPhone, {
-    label: "WRITERS \xB7 DIRECTORY"
+    label: "Writers \xB7 Directory"
   }, /*#__PURE__*/React.createElement(MHeader, null), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '14px 18px 14px',
@@ -12512,9 +12528,9 @@ function MS_Authors() {
       borderBottom: "1px solid ".concat(mBW.rule)
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+    size: 12,
     mb: 10
-  }, "WRITER OF THE WEEK \xB7 2,184 READERS"), /*#__PURE__*/React.createElement("div", {
+  }, "Writer of the week \xB7 2,184 readers"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 12,
@@ -12533,7 +12549,7 @@ function MS_Authors() {
     style: {
       fontFamily: mSERIF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       color: mBW.ink,
       letterSpacing: -0.4,
       lineHeight: 1
@@ -12565,7 +12581,7 @@ function MS_Authors() {
   }, "follow"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: mSANS,
-      fontSize: 11,
+      fontSize: 12,
       color: mBW.ink3
     }
   }, "visit shelf \u2192"))))), /*#__PURE__*/React.createElement("div", {
@@ -12586,7 +12602,7 @@ function MS_Authors() {
         fontSize: 12,
         fontWeight: on ? 500 : 400,
         color: on ? mBW.ink : mBW.ink3,
-        borderBottom: "2px solid ".concat(on ? mBW.ink : 'transparent'),
+        borderBottom: "1px solid ".concat(on ? mBW.ink : 'transparent'),
         marginBottom: -1
       }
     }, l);
@@ -12619,7 +12635,7 @@ function MS_Authors() {
       style: {
         fontFamily: mSERIF,
         fontSize: 15,
-        fontWeight: 500,
+        fontWeight: 400,
         color: mBW.ink,
         letterSpacing: -0.2
       }
@@ -12636,10 +12652,10 @@ function MS_Authors() {
     }, r.blurb), /*#__PURE__*/React.createElement("div", {
       style: {
         marginTop: 4,
-        fontFamily: mMONO,
-        fontSize: 8.5,
+        fontFamily: mSANS,
+        fontSize: 12,
         color: mBW.ink3,
-        letterSpacing: 0.6
+        letterSpacing: 0
       }
     }, r.worlds.join(' · '), " ", /*#__PURE__*/React.createElement("span", {
       style: {
@@ -12648,7 +12664,7 @@ function MS_Authors() {
     }, "\xB7 ", r.followers))), /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: mSANS,
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: 500,
         color: r.following ? mBW.ink3 : mBW.ink,
         borderBottom: "1px solid ".concat(r.following ? mBW.rule : mBW.ink),
@@ -12665,10 +12681,10 @@ function MS_Authors() {
 function MS_Reading() {
   var imagesOn = useImages();
   return /*#__PURE__*/React.createElement(MPhone, {
-    label: "READING \xB7 ONE PIECE"
+    label: "Reading \xB7 One piece"
   }, /*#__PURE__*/React.createElement(MHeader, {
     back: "Stacks",
-    title: "HOLLOWMERE \xB7 CH. 7",
+    title: "Hollowmere \xB7 Ch. 7",
     action: "\u22EF"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -12680,9 +12696,9 @@ function MS_Reading() {
       padding: '20px 22px 8px'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+    size: 12,
     mb: 6
-  }, "SERIAL \xB7 CH. 7 OF 14"), /*#__PURE__*/React.createElement("h1", {
+  }, "Serial \xB7 Ch. 7 of 14"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: mSERIF,
       fontSize: 28,
@@ -12714,7 +12730,7 @@ function MS_Reading() {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement(LenChip, null, "22 MIN")), /*#__PURE__*/React.createElement("div", {
+  }), /*#__PURE__*/React.createElement(LenChip, null, "22 min")), /*#__PURE__*/React.createElement("div", {
     style: {
       marginBottom: 14
     }
@@ -12729,13 +12745,13 @@ function MS_Reading() {
     w: '100%',
     h: 160,
     seed: "bellkeeper-tower",
-    label: "PLATE"
+    label: "Plate"
   }), /*#__PURE__*/React.createElement("figcaption", {
     style: {
       marginTop: 6,
       fontFamily: mSERIF,
       fontStyle: 'italic',
-      fontSize: 11,
+      fontSize: 12,
       color: mBW.ink3
     }
   }, "Frontispiece \u2014 the bell-tower at Hollowmere, before the rules changed."))), /*#__PURE__*/React.createElement("div", {
@@ -12755,7 +12771,7 @@ function MS_Reading() {
     style: {
       fontFamily: mSERIF,
       fontSize: 44,
-      fontWeight: 500,
+      fontWeight: 400,
       "float": 'left',
       lineHeight: 0.85,
       marginRight: 6,
@@ -12786,8 +12802,8 @@ function MS_Reading() {
       marginBottom: 10
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9
-  }, "WHEN YOU FINISH \xB7 3 PICKED"), /*#__PURE__*/React.createElement("span", {
+    size: 12
+  }, "When you finish \xB7 3 picked"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
@@ -12800,34 +12816,34 @@ function MS_Reading() {
       overflowX: 'auto'
     }
   }, /*#__PURE__*/React.createElement(IndexCard, {
-    catNo: "2 MIN",
-    kind: "POEM",
+    catNo: "2 min",
+    kind: "Poem",
     title: "Three things the heron taught me",
     author: "A. Field",
-    world: "SALTVANE",
-    len: "2 MIN",
+    world: "Saltvane",
+    len: "2 min",
     note: "A short tide-poem. Sits well after Hollowmere.",
     seed: "heron-poem",
     w: 220,
     h: 148
   }), /*#__PURE__*/React.createElement(IndexCard, {
-    catNo: "6 MIN",
-    kind: "LETTER",
+    catNo: "6 min",
+    kind: "Letter",
     title: "A letter to the boy who left the lamp on",
     author: "J. Kember",
-    world: "A SALT LETTER",
-    len: "6 MIN",
+    world: "A Salt Letter",
+    len: "6 min",
     note: "Spare. Read the first letter first if you haven't.",
     seed: "lamp-letter",
     w: 220,
     h: 148
   }), /*#__PURE__*/React.createElement(IndexCard, {
-    catNo: "14 MIN",
-    kind: "ESSAY",
+    catNo: "14 min",
+    kind: "Essay",
     title: "On silence as governance, \xA711",
     author: "V. Holm",
-    world: "THESIS",
-    len: "14 MIN",
+    world: "Thesis",
+    len: "14 min",
     note: "If you liked Father Ellom's book of rules, V. Holm is your writer.",
     seed: "silence-thesis",
     w: 220,
@@ -12862,10 +12878,10 @@ function MS_Reading() {
       }
     }, g), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: mMONO,
-        fontSize: 9,
+        fontFamily: mSANS,
+        fontSize: 12,
         color: mBW.ink3,
-        letterSpacing: 0.6
+        letterSpacing: 0
       }
     }, l));
   })));
@@ -12876,10 +12892,10 @@ function MS_Journal() {
   var imagesOn = useImages();
   var colorOn = useColor();
   return /*#__PURE__*/React.createElement(MPhone, {
-    label: "JOURNAL \xB7 A FIELD OF PLATES"
+    label: "Journal \xB7 A field of plates"
   }, /*#__PURE__*/React.createElement(MHeader, {
     back: "Stacks",
-    title: "D. UENO",
+    title: "D. Ueno",
     action: "\u25C6"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -12891,9 +12907,9 @@ function MS_Journal() {
       padding: '18px 18px 10px'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+    size: 12,
     mb: 8
-  }, "VISUAL JOURNAL \xB7 WEEKLY \xB7 PL. 14 / 23"), /*#__PURE__*/React.createElement("h1", {
+  }, "Visual journal \xB7 Weekly \xB7 Pl. 14 / 23"), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: mSERIF,
       fontSize: 28,
@@ -12933,7 +12949,7 @@ function MS_Journal() {
   }), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: mSANS,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: 500,
       color: mBW.ink,
       borderBottom: "1px solid ".concat(mBW.ink),
@@ -12945,7 +12961,7 @@ function MS_Journal() {
       gap: 6,
       flexWrap: 'wrap'
     }
-  }, /*#__PURE__*/React.createElement(LenChip, null, "23 PLATES"), /*#__PURE__*/React.createElement(LenChip, null, "DROP-IN"), /*#__PURE__*/React.createElement(MoodChip, null, "tidal"), /*#__PURE__*/React.createElement(MoodChip, null, "spare"))), /*#__PURE__*/React.createElement("figure", {
+  }, /*#__PURE__*/React.createElement(LenChip, null, "23 plates"), /*#__PURE__*/React.createElement(LenChip, null, "Drop-in"), /*#__PURE__*/React.createElement(MoodChip, null, "tidal"), /*#__PURE__*/React.createElement(MoodChip, null, "spare"))), /*#__PURE__*/React.createElement("figure", {
     style: {
       margin: 0,
       padding: '8px 18px 12px'
@@ -12954,7 +12970,7 @@ function MS_Journal() {
     w: '100%',
     h: 220,
     seed: "plate-14-brackish",
-    label: "PLATE \xB7 14"
+    label: "Plate \xB7 14"
   }), /*#__PURE__*/React.createElement("figcaption", {
     style: {
       marginTop: 8,
@@ -12965,16 +12981,16 @@ function MS_Journal() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: mMONO,
-      fontSize: 9,
+      fontFamily: mSANS,
+      fontSize: 12,
       color: mBW.ink,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "PL. 14"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  }, "Pl. 14"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: mSERIF,
       fontSize: 14,
-      fontWeight: 500,
+      fontWeight: 400,
       color: mBW.ink,
       letterSpacing: -0.2
     }
@@ -12993,9 +13009,9 @@ function MS_Journal() {
       padding: '0 18px 14px'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+    size: 12,
     mb: 10
-  }, "PLATES THIS WEEK"), /*#__PURE__*/React.createElement("div", {
+  }, "Plates this week"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(2, 1fr)',
@@ -13021,20 +13037,20 @@ function MS_Journal() {
       w: '100%',
       h: 120,
       seed: p.seed,
-      label: "PL \xB7 ".concat(p.no)
+      label: "Pl \xB7 ".concat(p.no)
     }), /*#__PURE__*/React.createElement("div", {
       style: {
         marginTop: 6,
-        fontFamily: mMONO,
-        fontSize: 8.5,
+        fontFamily: mSANS,
+        fontSize: 12,
         color: mBW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
-    }, "PL. ", p.no), /*#__PURE__*/React.createElement("div", {
+    }, "Pl. ", p.no), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: mSERIF,
         fontSize: 12.5,
-        fontWeight: 500,
+        fontWeight: 400,
         color: mBW.ink,
         letterSpacing: -0.1,
         lineHeight: 1.2
@@ -13043,7 +13059,7 @@ function MS_Journal() {
       style: {
         fontFamily: mSERIF,
         fontStyle: 'italic',
-        fontSize: 10.5,
+        fontSize: 12,
         color: mBW.ink3,
         lineHeight: 1.4,
         marginTop: 2
@@ -13056,9 +13072,9 @@ function MS_Journal() {
       borderTop: "1px solid ".concat(mBW.ruleS)
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+    size: 12,
     mb: 8
-  }, "ALL 23 PLATES"), /*#__PURE__*/React.createElement("div", {
+  }, "All 23 plates"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(7, 1fr)',
@@ -13095,8 +13111,8 @@ function MS_Journal() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: mMONO,
-        fontSize: 8,
+        fontFamily: mSANS,
+        fontSize: 12,
         color: mBW.ink3
       }
     }, n), on && /*#__PURE__*/React.createElement("div", {
@@ -13107,8 +13123,8 @@ function MS_Journal() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: mMONO,
-        fontSize: 8,
+        fontFamily: mSANS,
+        fontSize: 12,
         color: mBW.white
       }
     }, n));
@@ -13120,10 +13136,10 @@ function MS_Journal() {
 // ═══════ MS_Tonight — affordances drawer ═══════════════════════════
 function MS_Tonight() {
   return /*#__PURE__*/React.createElement(MPhone, {
-    label: "TONIGHT \xB7 NIGHT QUEUE"
+    label: "Tonight \xB7 Night queue"
   }, /*#__PURE__*/React.createElement(MHeader, {
     back: "Daily",
-    title: "TONIGHT",
+    title: "Tonight",
     action: "\u22EF"
   }), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -13136,13 +13152,13 @@ function MS_Tonight() {
       borderBottom: "1px solid ".concat(mBW.rule)
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+    size: 12,
     mb: 8
-  }, "\u2460 TONIGHT'S QUEUE"), /*#__PURE__*/React.createElement("h2", {
+  }, "\u2460 Tonight's queue"), /*#__PURE__*/React.createElement("h2", {
     style: {
       fontFamily: mSERIF,
       fontSize: 24,
-      fontWeight: 500,
+      fontWeight: 400,
       color: mBW.ink,
       letterSpacing: -0.5,
       margin: '0 0 4px',
@@ -13157,7 +13173,7 @@ function MS_Tonight() {
       marginBottom: 12,
       lineHeight: 1.45
     }
-  }, "A short, a middle, a long. Stops between. Save the rest for tomorrow."), [['2 MIN', 'POEM', 'Three things the heron taught me', 'A. Field'], ['6 MIN', 'LETTER', 'A letter to the boy who left the lamp on', 'J. Kember'], ['14 MIN', 'CHAP.', 'Hollowmere · ch. 7 (continue)', 'R. Maren']].map(function (_ref10, i) {
+  }, "A short, a middle, a long. Stops between. Save the rest for tomorrow."), [['2 min', 'Poem', 'Three things the heron taught me', 'A. Field'], ['6 min', 'Letter', 'A letter to the boy who left the lamp on', 'J. Kember'], ['14 min', 'Chap.', 'Hollowmere · ch. 7 (continue)', 'R. Maren']].map(function (_ref10, i) {
     var _ref11 = _slicedToArray(_ref10, 4),
       len = _ref11[0],
       kind = _ref11[1],
@@ -13179,16 +13195,16 @@ function MS_Tonight() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: mMONO,
-        fontSize: 8.5,
+        fontFamily: mSANS,
+        fontSize: 12,
         color: mBW.ink3,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
     }, kind), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: mSERIF,
         fontSize: 13.5,
-        fontWeight: 500,
+        fontWeight: 400,
         color: mBW.ink,
         letterSpacing: -0.15
       }
@@ -13196,7 +13212,7 @@ function MS_Tonight() {
       style: {
         fontFamily: mSERIF,
         fontStyle: 'italic',
-        fontSize: 11,
+        fontSize: 12,
         color: mBW.ink3
       }
     }, a)));
@@ -13206,13 +13222,13 @@ function MS_Tonight() {
       borderBottom: "1px solid ".concat(mBW.rule)
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+    size: 12,
     mb: 8
-  }, "\u2461 CONTINUE"), /*#__PURE__*/React.createElement("h2", {
+  }, "\u2461 Continue"), /*#__PURE__*/React.createElement("h2", {
     style: {
       fontFamily: mSERIF,
       fontSize: 20,
-      fontWeight: 500,
+      fontWeight: 400,
       color: mBW.ink,
       letterSpacing: -0.4,
       margin: '0 0 10px'
@@ -13240,7 +13256,7 @@ function MS_Tonight() {
         flex: 1,
         fontFamily: mSERIF,
         fontSize: 13.5,
-        fontWeight: 500,
+        fontWeight: 400,
         color: mBW.ink,
         letterSpacing: -0.1
       }
@@ -13248,7 +13264,7 @@ function MS_Tonight() {
       style: {
         fontFamily: mSERIF,
         fontStyle: 'italic',
-        fontSize: 11,
+        fontSize: 12,
         color: mBW.ink3
       }
     }, a)), /*#__PURE__*/React.createElement("div", {
@@ -13264,9 +13280,9 @@ function MS_Tonight() {
       padding: '18px 18px'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+    size: 12,
     mb: 8
-  }, "\u2462 SURPRISE ME"), /*#__PURE__*/React.createElement("div", {
+  }, "\u2462 Surprise me"), /*#__PURE__*/React.createElement("div", {
     style: {
       background: mBW.off,
       border: "1px solid ".concat(mBW.rule),
@@ -13283,16 +13299,16 @@ function MS_Tonight() {
     size: 18
   }), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: mMONO,
-      fontSize: 8.5,
+      fontFamily: mSANS,
+      fontSize: 12,
       color: mBW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "ROLLED \xB7 2 MIN \xB7 POEM \xB7 A FIELD OF PLATES")), /*#__PURE__*/React.createElement("div", {
+  }, "Rolled \xB7 2 min \xB7 Poem \xB7 A field of plates")), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: mSERIF,
       fontSize: 17,
-      fontWeight: 500,
+      fontWeight: 400,
       color: mBW.ink,
       letterSpacing: -0.3,
       marginTop: 4
@@ -13301,7 +13317,7 @@ function MS_Tonight() {
     style: {
       fontFamily: mSERIF,
       fontStyle: 'italic',
-      fontSize: 11,
+      fontSize: 12,
       color: mBW.ink3,
       marginTop: 2
     }
@@ -13314,7 +13330,7 @@ function MS_Tonight() {
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: mSANS,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: 500,
       color: mBW.ink,
       borderBottom: "1px solid ".concat(mBW.ink),
@@ -13323,7 +13339,7 @@ function MS_Tonight() {
   }, "read it \u2192"), /*#__PURE__*/React.createElement("span", {
     style: {
       fontFamily: mSANS,
-      fontSize: 11,
+      fontSize: 12,
       color: mBW.ink3
     }
   }, "roll again"))))), /*#__PURE__*/React.createElement(MTabs, {
@@ -13335,7 +13351,7 @@ function MS_Tonight() {
 function MS_Profile() {
   var imagesOn = useImages();
   return /*#__PURE__*/React.createElement(MPhone, {
-    label: "WRITER \xB7 R. MAREN"
+    label: "Writer \xB7 R. Maren"
   }, /*#__PURE__*/React.createElement(MHeader, {
     back: "Writers",
     title: "",
@@ -13369,20 +13385,20 @@ function MS_Profile() {
     style: {
       fontFamily: mSERIF,
       fontSize: 24,
-      fontWeight: 500,
+      fontWeight: 400,
       color: mBW.ink,
       letterSpacing: -0.5,
       lineHeight: 1
     }
   }, "R. Maren"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: mMONO,
-      fontSize: 9,
+      fontFamily: mSANS,
+      fontSize: 12,
       color: mBW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       marginTop: 4
     }
-  }, "2,184 READERS \xB7 14 WORKS"), /*#__PURE__*/React.createElement("div", {
+  }, "2,184 readers \xB7 14 works"), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 10,
       display: 'flex',
@@ -13430,10 +13446,10 @@ function MS_Profile() {
       style: {
         padding: '10px 12px',
         fontFamily: mSANS,
-        fontSize: 11.5,
+        fontSize: 12,
         fontWeight: on ? 500 : 400,
         color: on ? mBW.ink : mBW.ink3,
-        borderBottom: "2px solid ".concat(on ? mBW.ink : 'transparent'),
+        borderBottom: "1px solid ".concat(on ? mBW.ink : 'transparent'),
         marginBottom: -1,
         whiteSpace: 'nowrap'
       }
@@ -13443,17 +13459,17 @@ function MS_Profile() {
       padding: '14px 18px 14px'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+    size: 12,
     mb: 10
-  }, "HOLLOWMERE \xB7 14 CHAPTERS"), /*#__PURE__*/React.createElement("div", {
+  }, "Hollowmere \xB7 14 chapters"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'repeat(2, 1fr)',
       gap: 12
     }
   }, /*#__PURE__*/React.createElement(PlateCover, {
-    catNo: "CH. 07",
-    world: "HOLLOWMERE",
+    catNo: "Ch. 07",
+    world: "Hollowmere",
     title: "The bell-keeper's last morning",
     author: "R. Maren",
     byline: "22 min. 32% in.",
@@ -13462,8 +13478,8 @@ function MS_Profile() {
     tone: "tint",
     seed: "bellkeeper-tower"
   }), /*#__PURE__*/React.createElement(PlateCover, {
-    catNo: "CH. 06",
-    world: "HOLLOWMERE",
+    catNo: "Ch. 06",
+    world: "Hollowmere",
     title: "A coin asks the wrong question",
     author: "R. Maren",
     byline: "8 min. Tuesday.",
@@ -13471,8 +13487,8 @@ function MS_Profile() {
     h: 210,
     seed: "pepper-coin"
   }), /*#__PURE__*/React.createElement(PlateCover, {
-    catNo: "CH. 05",
-    world: "HOLLOWMERE",
+    catNo: "Ch. 05",
+    world: "Hollowmere",
     title: "The tollhouse",
     author: "R. Maren",
     byline: "6 min.",
@@ -13481,8 +13497,8 @@ function MS_Profile() {
     tone: "dark",
     seed: "tollhouse-window"
   }), /*#__PURE__*/React.createElement(PlateCover, {
-    catNo: "CH. 04",
-    world: "HOLLOWMERE",
+    catNo: "Ch. 04",
+    world: "Hollowmere",
     title: "Mira",
     author: "R. Maren",
     byline: "14 min.",
@@ -13494,10 +13510,10 @@ function MS_Profile() {
       padding: '0 18px 22px'
     }
   }, /*#__PURE__*/React.createElement(Eyebrow, {
-    size: 9,
+    size: 12,
     mb: 8
-  }, "LATEST FIELD NOTE \xB7 SUN"), /*#__PURE__*/React.createElement(FieldNote, {
-    date: "SUN",
+  }, "Latest field note \xB7 Sun"), /*#__PURE__*/React.createElement(FieldNote, {
+    date: "Sun",
     where: "Hollowmere",
     body: "\"Pepper-coloured\" felt right for the book. Will return to it. The salt should always be moving \u2014 never twice in the same place.",
     author: "R. Maren",
@@ -13524,13 +13540,13 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* lotem-social-app.jsx */
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* lotem-social-app.jsx */
 // LIpsum · social — design canvas wiring + image/color tweaks.
 
 var TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
@@ -13623,7 +13639,7 @@ function SocialApp() {
     subtitle: "Three states of imagery. Colour is the default mood; grayscale is the b&w mode; off falls back to typographic placeholders with the same layout. Each artboard pins its own state so the comparison stays stable."
   }, /*#__PURE__*/React.createElement(DCArtboard, {
     id: "daily-color",
-    label: "The Daily \u2014 COLOUR",
+    label: "The Daily \u2014 Colour",
     width: 1360,
     height: 900
   }, /*#__PURE__*/React.createElement(CF, null, /*#__PURE__*/React.createElement(Imaged, {
@@ -13632,7 +13648,7 @@ function SocialApp() {
     on: true
   }, /*#__PURE__*/React.createElement(window.S_Daily, null))))), /*#__PURE__*/React.createElement(DCArtboard, {
     id: "daily-bw",
-    label: "The Daily \u2014 GRAYSCALE",
+    label: "The Daily \u2014 Grayscale",
     width: 1360,
     height: 900
   }, /*#__PURE__*/React.createElement(CF, null, /*#__PURE__*/React.createElement(Imaged, {
@@ -13641,7 +13657,7 @@ function SocialApp() {
     on: false
   }, /*#__PURE__*/React.createElement(window.S_Daily, null))))), /*#__PURE__*/React.createElement(DCArtboard, {
     id: "daily-off",
-    label: "The Daily \u2014 IMAGES OFF \xB7 pure typography",
+    label: "The Daily \u2014 Images off \xB7 pure typography",
     width: 1360,
     height: 900
   }, /*#__PURE__*/React.createElement(CF, null, /*#__PURE__*/React.createElement(Imaged, {
@@ -13652,7 +13668,7 @@ function SocialApp() {
     subtitle: "Horizontal rows of mixed cards per author. Covers gain photographic upper halves when images are on; field-notes, poems and letters stay typographic regardless."
   }, /*#__PURE__*/React.createElement(DCArtboard, {
     id: "stacks-color",
-    label: "Stacks \xB7 COLOUR",
+    label: "Stacks \xB7 Colour",
     width: 1360,
     height: 900
   }, /*#__PURE__*/React.createElement(CF, null, /*#__PURE__*/React.createElement(Imaged, {
@@ -13661,7 +13677,7 @@ function SocialApp() {
     on: true
   }, /*#__PURE__*/React.createElement(window.S_Stacks, null))))), /*#__PURE__*/React.createElement(DCArtboard, {
     id: "stacks-bw",
-    label: "Stacks \xB7 GRAYSCALE",
+    label: "Stacks \xB7 Grayscale",
     width: 1360,
     height: 900
   }, /*#__PURE__*/React.createElement(CF, null, /*#__PURE__*/React.createElement(Imaged, {
@@ -13674,14 +13690,14 @@ function SocialApp() {
     subtitle: "A whole publication shape where photography carries the work. Lead plate up top, captioned plates in a grid, a thumbnail index of all 23 plates in the side rail."
   }, /*#__PURE__*/React.createElement(DCArtboard, {
     id: "journal",
-    label: "A field of plates \xB7 D. Ueno \xB7 COLOUR",
+    label: "A field of plates \xB7 D. Ueno \xB7 Colour",
     width: 1360,
     height: 940
   }, /*#__PURE__*/React.createElement(CF, null, /*#__PURE__*/React.createElement(Colored, {
     on: true
   }, /*#__PURE__*/React.createElement(window.S_Journal, null)))), /*#__PURE__*/React.createElement(DCArtboard, {
     id: "journal-bw",
-    label: "The same publication \xB7 GRAYSCALE",
+    label: "The same publication \xB7 Grayscale",
     width: 1360,
     height: 940
   }, /*#__PURE__*/React.createElement(CF, null, /*#__PURE__*/React.createElement(Colored, {
@@ -13692,14 +13708,14 @@ function SocialApp() {
     subtitle: "A catalog of worlds with call numbers and classifications. Cards gain a small thumbnail strip when images are on."
   }, /*#__PURE__*/React.createElement(DCArtboard, {
     id: "library",
-    label: "The Library \xB7 COLOUR",
+    label: "The Library \xB7 Colour",
     width: 1360,
     height: 900
   }, /*#__PURE__*/React.createElement(CF, null, /*#__PURE__*/React.createElement(Colored, {
     on: true
   }, /*#__PURE__*/React.createElement(window.S_Library, null)))), /*#__PURE__*/React.createElement(DCArtboard, {
     id: "library-off",
-    label: "The Library \xB7 IMAGES OFF",
+    label: "The Library \xB7 Images off",
     width: 1360,
     height: 900
   }, /*#__PURE__*/React.createElement(CF, null, /*#__PURE__*/React.createElement(Imaged, {
@@ -13787,7 +13803,7 @@ function SocialApp() {
     subtitle: "The colour / grayscale / off triplet on the phone. Imagery is shown small and sparingly \u2014 but it still does real work in setting the mood of the piece."
   }, /*#__PURE__*/React.createElement(DCArtboard, {
     id: "m-daily-color",
-    label: "Daily \xB7 COLOUR",
+    label: "Daily \xB7 Colour",
     width: 460,
     height: 820
   }, /*#__PURE__*/React.createElement(CG, null, /*#__PURE__*/React.createElement(Imaged, {
@@ -13796,7 +13812,7 @@ function SocialApp() {
     on: true
   }, /*#__PURE__*/React.createElement(window.MS_Daily, null))))), /*#__PURE__*/React.createElement(DCArtboard, {
     id: "m-daily-bw",
-    label: "Daily \xB7 GRAYSCALE",
+    label: "Daily \xB7 Grayscale",
     width: 460,
     height: 820
   }, /*#__PURE__*/React.createElement(CG, null, /*#__PURE__*/React.createElement(Imaged, {
@@ -13805,7 +13821,7 @@ function SocialApp() {
     on: false
   }, /*#__PURE__*/React.createElement(window.MS_Daily, null))))), /*#__PURE__*/React.createElement(DCArtboard, {
     id: "m-daily-off",
-    label: "Daily \xB7 IMAGES OFF",
+    label: "Daily \xB7 Images off",
     width: 460,
     height: 820
   }, /*#__PURE__*/React.createElement(CG, null, /*#__PURE__*/React.createElement(Imaged, {
@@ -13837,12 +13853,12 @@ function SocialApp() {
     }
   }, /*#__PURE__*/React.createElement("strong", {
     style: {
-      fontWeight: 600,
+      fontWeight: 500,
       fontStyle: 'normal'
     }
   }, "Show images"), " off falls back to typographic placeholders across all covers, plates and side picks.", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("strong", {
     style: {
-      fontWeight: 600,
+      fontWeight: 500,
       fontStyle: 'normal'
     }
   }, "Colour photography"), " off desaturates everything via CSS \u2014 the b&w mood the original direction was set in. The dedicated comparison sections each pin their own state independently.")))));

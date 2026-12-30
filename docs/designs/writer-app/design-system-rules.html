@@ -31,8 +31,8 @@
   /* eyebrow */
   .eyebrow {
     display: flex; align-items: baseline; gap: 14px;
-    font-family: var(--mn); font-size: 10px; color: var(--bw-ink3);
-    letter-spacing: 1.4px; text-transform: uppercase;
+    font-family: var(--ss); font-size:12px; color: var(--bw-ink3);
+    letter-spacing:0; text-transform:none;
   }
   .eyebrow .spacer { flex: 1; }
 
@@ -65,14 +65,14 @@
     margin-bottom: 40px;
   }
   .contract-intro .label {
-    font-family: var(--mn); font-size: 10px; color: var(--bw-ink3);
-    letter-spacing: 1.2px;
+    font-family: var(--ss); font-size:12px; color: var(--bw-ink3);
+    letter-spacing:0;
   }
   .contract-intro .body {
     font-family: var(--sf); font-size: 17px; color: var(--bw-ink2);
     line-height: 1.55; max-width: 700px; text-wrap: pretty;
   }
-  .contract-intro .body strong { font-weight: 600; color: var(--bw-ink); }
+  .contract-intro .body strong { font-weight:500; color: var(--bw-ink); }
 
   /* a posture */
   .posture {
@@ -86,8 +86,8 @@
     align-items: baseline;
   }
   .posture-head .num {
-    font-family: var(--mn); font-size: 11px; color: var(--bw-ink3);
-    letter-spacing: 1.4px;
+    font-family: var(--ss); font-size:12px; color: var(--bw-ink3);
+    letter-spacing:0;
   }
   .posture-head .name {
     font-family: var(--sf); font-size: 28px; font-weight: 400;
@@ -98,8 +98,8 @@
     font-style: italic; color: var(--bw-ink3); font-weight: 400;
   }
   .posture-head .status {
-    font-family: var(--mn); font-size: 9px; color: var(--bw-ink3);
-    letter-spacing: 1px;
+    font-family: var(--ss); font-size:12px; color: var(--bw-ink3);
+    letter-spacing:0;
   }
 
   .posture-body {
@@ -107,15 +107,15 @@
     gap: 24px; padding: 24px 32px 28px;
   }
   .posture-body .col-label {
-    font-family: var(--mn); font-size: 9px; color: var(--bw-ink4);
-    letter-spacing: 1px; text-transform: uppercase;
+    font-family: var(--ss); font-size:12px; color:var(--bw-ink3);
+    letter-spacing:0; text-transform:none;
     margin-bottom: 8px;
   }
   .posture-body .col-text {
     font-family: var(--sf); font-size: 14px; color: var(--bw-ink2);
     line-height: 1.55; text-wrap: pretty;
   }
-  .posture-body .col-text strong { font-weight: 600; color: var(--bw-ink); }
+  .posture-body .col-text strong { font-weight:500; color: var(--bw-ink); }
   .posture-body .col-text em { color: var(--bw-ink3); }
 
   /* shape: rule | kills | preserves */
@@ -126,7 +126,7 @@
     font-family: var(--sf); font-size: 18px; color: var(--bw-ink);
     line-height: 1.4; font-weight: 400; letter-spacing: -0.1px;
     text-wrap: pretty;
-    border-left: 2px solid var(--bw-ink);
+    border-left: 1px solid var(--bw-ink);
     padding-left: 18px;
   }
   .posture-body .rule-text em { font-style: italic; color: var(--bw-ink3); }
@@ -147,11 +147,11 @@
     text-wrap: pretty;
   }
   .posture-body li::before {
-    content: '—'; position: absolute; left: 0; color: var(--bw-ink4);
-    font-family: var(--mn); font-size: 11px; top: 4px;
+    content: '—'; position: absolute; left: 0; color:var(--bw-ink3);
+    font-family: var(--ss); font-size:12px; top: 4px;
   }
   .posture-body li code {
-    font-family: var(--mn); font-size: 11.5px; color: var(--bw-ink);
+    font-family: var(--ss); font-size:12px; color: var(--bw-ink);
     background: var(--bw-off); padding: 1px 5px;
     border: 1px solid var(--bw-rules);
   }
@@ -161,14 +161,14 @@
     border-top: 1px solid var(--bw-rules);
     padding: 16px 32px;
     display: flex; gap: 24px; align-items: baseline;
-    font-family: var(--mn); font-size: 10px; color: var(--bw-ink3);
-    letter-spacing: 1px; text-transform: uppercase;
+    font-family: var(--ss); font-size:12px; color: var(--bw-ink3);
+    letter-spacing:0; text-transform:none;
   }
   .filing .label { color: var(--bw-ink4); }
   .filing .pill {
-    font-family: var(--mn); font-size: 10px; color: var(--bw-ink2);
+    font-family: var(--ss); font-size:12px; color: var(--bw-ink2);
     background: var(--bw-off); border: 1px solid var(--bw-rule);
-    padding: 3px 8px; letter-spacing: 1px;
+    padding: 3px 8px; letter-spacing:0;
   }
 
   /* section ─── divider */
@@ -178,8 +178,8 @@
     display: flex; align-items: baseline; gap: 14px;
   }
   .section .n {
-    font-family: var(--mn); font-size: 12px; color: var(--bw-ink3);
-    letter-spacing: 1.2px; min-width: 36px;
+    font-family: var(--ss); font-size:12px; color: var(--bw-ink3);
+    letter-spacing:0; min-width: 36px;
   }
   .section h2 {
     font-family: var(--sf); font-size: 36px; font-weight: 400;
@@ -210,15 +210,15 @@
   }
   .apply-row > div:last-child { border-right: none; }
   .apply-row.head > div {
-    font-family: var(--mn); font-size: 9px; color: var(--bw-ink3);
-    letter-spacing: 1px; text-transform: uppercase;
+    font-family: var(--ss); font-size:12px; color: var(--bw-ink3);
+    letter-spacing:0; text-transform:none;
   }
   .apply-row .ws {
-    font-family: var(--mn); font-size: 10px; color: var(--bw-ink2);
-    letter-spacing: 1.2px;
+    font-family: var(--ss); font-size:12px; color: var(--bw-ink2);
+    letter-spacing:0;
   }
   .apply-row code {
-    font-family: var(--mn); font-size: 11px; color: var(--bw-ink);
+    font-family: var(--ss); font-size:12px; color: var(--bw-ink);
     background: var(--bw-off); padding: 1px 5px;
     border: 1px solid var(--bw-rules);
   }
@@ -229,14 +229,15 @@
     margin-top: 80px; padding-top: 22px;
     border-top: 1px solid var(--bw-ink);
     display: flex; gap: 20px; align-items: baseline;
-    font-family: var(--mn); font-size: 10px; color: var(--bw-ink3);
-    letter-spacing: 1.2px; text-transform: uppercase;
+    font-family: var(--ss); font-size:12px; color: var(--bw-ink3);
+    letter-spacing:0; text-transform:none;
   }
   footer.colophon .spacer { flex: 1; }
   footer.colophon em {
     font-family: var(--sf); font-style: italic; text-transform: none;
     letter-spacing: 0; color: var(--bw-ink3); font-size: 13px;
   }
+  strong, b { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -244,11 +245,11 @@
 
     <header class="cover">
       <div class="eyebrow">
-        <span>LIPSUM · DESIGN SYSTEM</span>
+        <span>LIpsum · Design system</span>
         <span>·</span>
-        <span>CONTRACT</span>
+        <span>Contract</span>
         <span class="spacer"></span>
-        <span>v1 · JUN 2026</span>
+        <span>V1 · Jun 2026</span>
       </div>
       <h1>
         Five postures the product holds<span class="end">.</span>
@@ -270,7 +271,7 @@
     </header>
 
     <div class="contract-intro">
-      <div class="label">USE</div>
+      <div class="label">Use</div>
       <div class="body">
         Postures are <strong>not principles</strong>. Principles are aspirational; postures
         are <strong>load-bearing</strong>. Each one names something the writing surface
@@ -284,7 +285,7 @@
       <div class="posture-head">
         <div class="num">01</div>
         <h3 class="name">The doc is the UI <em>— chrome never restates the doc.</em></h3>
-        <div class="status">LOAD-BEARING</div>
+        <div class="status">Load-bearing</div>
       </div>
       <div class="posture-body">
         <div class="rule"><div class="col-label">Rule</div></div>
@@ -307,7 +308,7 @@
         <div class="preserves">
           <div class="col-label">Preserves</div>
           <ul>
-            <li>Eyebrow labels for the panel's <em>kind</em> &mdash; <code>HISTORY</code>, <code>CITATIONS</code></li>
+            <li>Eyebrow labels for the panel's <em>kind</em> &mdash; <code>History</code>, <code>Citations</code></li>
             <li>State counts &mdash; <code>3 comments · 1 unresolved</code></li>
             <li>The topbar word counter and save indicator</li>
           </ul>
@@ -326,7 +327,7 @@
       <div class="posture-head">
         <div class="num">02</div>
         <h3 class="name">No app jargon in the writing surface <em>— vocabulary stays inside settings.</em></h3>
-        <div class="status">LOAD-BEARING</div>
+        <div class="status">Load-bearing</div>
       </div>
       <div class="posture-body">
         <div class="rule"><div class="col-label">Rule</div></div>
@@ -340,7 +341,7 @@
         <div class="kills">
           <div class="col-label">Kills</div>
           <ul>
-            <li><code>[PIN]</code>/<code>[PINNED]</code> badge in dock headers, next to the ×</li>
+            <li><code>[Pin]</code>/<code>[Pinned]</code> badge in dock headers, next to the ×</li>
             <li>The pinning concept itself &mdash; docks just <em>remember</em> their state</li>
             <li>"Pinned" filter chip + "Pin this version" on History rows</li>
             <li>"Tag" applied to user notes (uses "label" if needed)</li>
@@ -351,7 +352,7 @@
           <ul>
             <li>Dock header reduces to eyebrow + × &mdash; persistence is implicit, remembered per dock</li>
             <li>★ glyph alone carries "kept" on versions &mdash; no word needed</li>
-            <li>Filter row reads <code>ALL · STARRED · NAMED</code></li>
+            <li>Filter row reads <code>All · Starred · Named</code></li>
             <li>Settings can use any technical word it needs internally</li>
           </ul>
         </div>
@@ -369,7 +370,7 @@
       <div class="posture-head">
         <div class="num">03</div>
         <h3 class="name">Calm beats discoverable <em>— the eye finds it when it's needed.</em></h3>
-        <div class="status">LOAD-BEARING</div>
+        <div class="status">Load-bearing</div>
       </div>
       <div class="posture-body">
         <div class="rule"><div class="col-label">Rule</div></div>
@@ -412,7 +413,7 @@
       <div class="posture-head">
         <div class="num">04</div>
         <h3 class="name">Match the floor, not the ceiling <em>— the DS documents what shipped.</em></h3>
-        <div class="status">LOAD-BEARING</div>
+        <div class="status">Load-bearing</div>
       </div>
       <div class="posture-body">
         <div class="rule"><div class="col-label">Rule</div></div>
@@ -455,7 +456,7 @@
       <div class="posture-head">
         <div class="num">05</div>
         <h3 class="name">One thing at a time <em>— a second invocation replaces, not stacks.</em></h3>
-        <div class="status">LOAD-BEARING</div>
+        <div class="status">Load-bearing</div>
       </div>
       <div class="posture-body">
         <div class="rule"><div class="col-label">Rule</div></div>
@@ -514,7 +515,7 @@
       </div>
 
       <div class="apply-row">
-        <div class="ws">01 · DOC IS UI</div>
+        <div class="ws">01 · Doc is UI</div>
         <div>Dialog header omits doc title</div>
         <div class="none">held</div>
         <div>SplitView loses per-pane title strips</div>
@@ -522,7 +523,7 @@
       </div>
 
       <div class="apply-row">
-        <div class="ws">02 · NO JARGON</div>
+        <div class="ws">02 · No jargon</div>
         <div>"Pin to top" cut from directory ContextMenu</div>
         <div>"NavTabs" approved; "Btn" → "Button"</div>
         <div>Backups: "version" not "snapshot"</div>
@@ -530,7 +531,7 @@
       </div>
 
       <div class="apply-row">
-        <div class="ws">03 · CALM &gt; DISCOVERABLE</div>
+        <div class="ws">03 · Calm &gt; discoverable</div>
         <div>Tooltip on focus/hover only, no delay-zero</div>
         <div class="none">held</div>
         <div>Split gutter: 1px rule, grip reveals within ±8px</div>
@@ -538,7 +539,7 @@
       </div>
 
       <div class="apply-row">
-        <div class="ws">04 · MATCH THE FLOOR</div>
+        <div class="ws">04 · Match the floor</div>
         <div>Editor selection context = <code>FormatPopover</code> strip, documented as-is; vertical ContextMenu reserved for non-editor surfaces</div>
         <div class="none">the exception</div>
         <div>Settings re-tabbed to v2 IA; TemplatesGallery cut; 503 cut</div>
@@ -546,7 +547,7 @@
       </div>
 
       <div class="apply-row">
-        <div class="ws">05 · ONE THING AT A TIME</div>
+        <div class="ws">05 · One thing at a time</div>
         <div>Modal-over-dock: dock collapses, named state</div>
         <div class="none">held</div>
         <div class="none">held</div>
@@ -565,38 +566,38 @@
 
     <div class="apply">
       <div class="apply-row">
-        <div class="ws">TYPE STACK</div>
+        <div class="ws">Type stack</div>
         <div style="grid-column: 2 / -1;">
           Source Serif 4 / Geist / Geist Mono &mdash; unchanged across the v2 pass.
         </div>
       </div>
       <div class="apply-row">
-        <div class="ws">INK PALETTE</div>
+        <div class="ws">Ink palette</div>
         <div style="grid-column: 2 / -1;">
           The 4-step ink scale + off-white page stay. No new colors introduced
           by this contract.
         </div>
       </div>
       <div class="apply-row">
-        <div class="ws">GRID &amp; RHYTHM</div>
+        <div class="ws">Grid &amp; rhythm</div>
         <div style="grid-column: 2 / -1;">
-          1240px measure, hairline rules, mono eyebrows, 2-digit section numbers
+          1240px measure, hairline rules, small captions, 2-digit section numbers
           &mdash; visual idiom is not on the table.
         </div>
       </div>
       <div class="apply-row">
-        <div class="ws">STATUS TAXONOMY</div>
+        <div class="ws">Status taxonomy</div>
         <div style="grid-column: 2 / -1;">
-          <code>DRAFT → IN REVIEW → APPROVED → FOLDED</code> &mdash; locked here,
+          <code>Draft → in review → approved → folded</code> &mdash; locked here,
           referenced everywhere.
         </div>
       </div>
     </div>
 
     <footer class="colophon">
-      <span>LIPSUM · DS · POSTURES v1</span>
+      <span>LIpsum · DS · Postures v1</span>
       <span>·</span>
-      <span>DRAFT · NEEDS YOUR REVIEW</span>
+      <span>Draft · Needs your review</span>
       <span class="spacer"></span>
       <em>Sign this, then the v2 workstreams get drawn against it.</em>
     </footer>

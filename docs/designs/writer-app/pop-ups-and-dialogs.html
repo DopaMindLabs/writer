@@ -13,6 +13,7 @@
   * { box-sizing: border-box; }
   ::selection { background: #111; color: #fff; }
   button { font-family: inherit; }
+  strong, b { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -29,7 +30,7 @@
     <line x1="200" y1="450" x2="900" y2="450" stroke="#d6cfba" stroke-width="1"/>
     <line x1="200" y1="520" x2="500" y2="520" stroke="#111111" stroke-width="4"/>
     <line x1="200" y1="565" x2="400" y2="565" stroke="#a3a3a3" stroke-width="3"/>
-    <text x="200" y="700" font-family="monospace" font-size="24" fill="#737373" letter-spacing="2">OVERLAYS · MENUS · MODALS</text>
+    <text x="200" y="700" font-family="monospace" font-size="24" fill="#737373" letter-spacing="2">Overlays · Menus · Modals</text>
   </svg>
 </template>
 <div id="root"></div>
@@ -58,12 +59,12 @@
     font:400 15px/1.4 'Geist',system-ui,sans-serif;letter-spacing:0;display:flex;flex-direction:column}
   .wp button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;text-align:left;cursor:pointer;letter-spacing:0}
   .wp h3,.wp h4,.wp p{margin:0;letter-spacing:0} .wp svg{display:block;flex:none}
-  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:600;font-size:15px;line-height:1.2}
+  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:500;font-size:15px;line-height:1.2}
   .wp-st i{display:flex;gap:5px;align-items:center}
   .wp-top{height:52px;flex:none;display:flex;align-items:center;padding:0 4px;border-bottom:1px solid var(--rule)}
   .wp .wp-ib{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink)}
   .wp .wp-ib.on{background:var(--ink);color:#fff}
-  .wp-tt{flex:1;min-width:0;font:500 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  .wp-tt{flex:1;min-width:0;font:400 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
   .wp-tt small{font:400 12px/1 'Geist',system-ui,sans-serif;color:var(--ink3);margin-left:8px}
   .wp-body{flex:1;min-height:0;overflow:hidden;position:relative}
   .wp-tabs{flex:none;display:flex;height:90px;padding-bottom:34px;border-top:1px solid var(--rule);background:#fff}
@@ -91,7 +92,7 @@
   .wp-sheet.k{padding-bottom:0}
   .wp-grab{width:36px;height:4px;border-radius:2px;background:#d4d4d4;margin:8px auto 0;flex:none}
   .wp-sh{display:flex;align-items:center;min-height:52px;padding:0 4px 0 20px;flex:none}
-  .wp-sh h4{flex:1;font:500 17px/1.2 'Source Serif 4',Georgia,serif}
+  .wp-sh h4{flex:1;font:400 17px/1.2 'Source Serif 4',Georgia,serif}
   .wp-row{display:flex;align-items:center;gap:14px;min-height:52px;width:100%;padding:0 20px;border-bottom:1px solid var(--ruleS);font-size:16px}
   .wp .wp-row{padding:0 20px} .wp .wp-row.last{border-bottom:0}
   .wp-row>span:not(.wp-tg){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wp-row>em{font:400 14px/1.3 'Geist',system-ui,sans-serif;color:var(--ink3);flex:none}
@@ -109,7 +110,7 @@
   .wp-tg.on{background:var(--ink);border-color:var(--ink)} .wp-tg.on::after{left:22px;background:#fff}
   .wp-nav{position:absolute;z-index:3;top:0;bottom:0;left:0;width:326px;background:var(--off);display:flex;flex-direction:column}
   .wp-two{padding:14px 20px;border-bottom:1px solid var(--ruleS);display:block;width:100%}
-  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:500 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
+  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:400 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
   .wp-card{position:absolute;background:#fff;border:1px solid var(--rule);padding:12px 14px} .wp-card p{font:400 16px/1.4 'Source Serif 4',Georgia,serif;margin-top:4px}
   .wp-dlg{position:absolute;z-index:3;left:24px;right:24px;background:#fff;border:1px solid var(--rule);padding:24px}
   .wp-dlg h4{font:400 24px/1.2 'Source Serif 4',Georgia,serif} .wp-dlg p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink2)} .wp-act{display:flex;gap:10px;margin-top:24px}
@@ -171,7 +172,7 @@
       ${grp('Your spaces', 'padding:20px 24px 6px')}<div style="padding:0 4px">${row('Hollowmere', { v: '12 documents', e: 'chevron-right' })}${row('Thesis research', { v: '31 documents', e: 'chevron-right' })}${row('Journal', { v: '94 documents', e: 'chevron-right' })}${row('New space', { i: 'plus', last: 1 })}</div>`) + `<div style="flex:none;display:flex;justify-content:space-between;padding:0 24px 40px">${lk('Settings')}${lk('Sync a device')}${lk('Help')}</div>`],
     write: ['Writing, at rest', 'Text starts at 18 px. Every button is at least 44 px.', () => under() + tabs('Write')],
     typing: ['Writing, keyboard open', 'The tabs step aside and a format bar takes their place. Today a phone has no formatting buttons at all.', () => st() + top(bell) + body(`<div class="wp-doc" style="margin-top:-52px">${P(b1)}${P(b2)}${P('Mira walked the long way around the square. She did not look at the tower<span class="wp-caret"></span>')}</div>`) + fmt() + kb()],
-    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:500 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
+    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:400 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
       ${[['Manuscript', [['The bell-keeper', 1], ['Chapter 2, Tollhouse'], ['Untitled, Tuesday']]], ['World', [['Characters'], ['Places'], ['Lore and rules']]]].map(([g, r]) => `<div style="display:flex;align-items:flex-end;padding-right:4px"><div class="wp-grp" style="flex:1;padding-bottom:12px">${g}</div>${ib('plus', 'Add to ' + g)}</div>${r.map(([n, on]) => `<div style="display:flex;align-items:center;padding-right:4px;${on ? 'background:#fff;box-shadow:inset 2px 0 0 #111' : ''}"><button style="flex:1;height:48px;padding:0 20px;font-size:16px;${on ? 'font-weight:500' : 'color:var(--ink2)'}">${n}</button>${ib('ellipsis-vertical', n + ' menu').replace('var(--ink)', 'inherit')}</div>`).join('')}`).join('')}</div>
       <div style="border-top:1px solid var(--rule);padding-bottom:34px">${row('Library', { i: 'library', v: '18' })}${row('Notebooks', { i: 'notebook-pen', v: '3' })}${row('Home', { i: 'house', last: 1 })}</div></div>`],
     more: ['More', 'Space and app settings only. Anything about the open document sits under its own menu.', () => under() + tabs('More') + sheet(0, sh('More') + grp('Hollowmere', 'padding:4px 20px 6px') + row('Space settings', { i: 'settings' }) + row('Backups', { i: 'history' }) + grp('LIpsum Writer') + row('Settings', { i: 'sliders-horizontal' }) + row('Sync a device', { i: 'smartphone' }) + row('Help', { i: 'circle-help' }) + row('What\u2019s new', { i: 'info', last: 1 }))],
@@ -539,6 +540,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <script>
 "use strict";
 
+/* wsv2-shell.jsx */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -551,7 +553,6 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-/* wsv2-shell.jsx */
 // wsv2-shell.jsx — SHARED shell for all v2 workstreams.
 //
 // One implementation of the page chrome, used by WS1–4 v2. Each workstream
@@ -601,7 +602,7 @@ function V2Header(_ref2) {
     lede = _ref2.lede,
     note = _ref2.note,
     _ref2$status = _ref2.status,
-    status = _ref2$status === void 0 ? 'DRAFT' : _ref2$status;
+    status = _ref2$status === void 0 ? 'Draft' : _ref2$status;
   return /*#__PURE__*/React.createElement("header", {
     style: {
       borderBottom: "1px solid ".concat(V2_BW.ink),
@@ -613,16 +614,16 @@ function V2Header(_ref2) {
       display: 'flex',
       alignItems: 'baseline',
       gap: 16,
-      fontFamily: V2_MN,
-      fontSize: 10,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1.4
+      letterSpacing: 0
     }
-  }, /*#__PURE__*/React.createElement("span", null, "LIPSUM \xB7 DESIGN SYSTEM"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "WORKSTREAM ", String(n).padStart(2, '0'), " \xB7 v2"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "ANSWERS THE POSTURES CONTRACT"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "LIpsum \xB7 Design system"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "Workstream ", String(n).padStart(2, '0'), " \xB7 v2"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "Answers the postures contract"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement("span", null, status, " \xB7 JUN 2026")), /*#__PURE__*/React.createElement("h1", {
+  }), /*#__PURE__*/React.createElement("span", null, status, " \xB7 Jun 2026")), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: V2_SF,
       fontSize: 64,
@@ -691,10 +692,10 @@ function V2Section(_ref3) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
+      fontFamily: V2_SS,
       fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       lineHeight: 1,
       minWidth: 36
     }
@@ -757,38 +758,38 @@ function V2Card(_ref4) {
     style: {
       fontFamily: V2_SF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       color: V2_BW.ink,
       letterSpacing: -0.2,
       lineHeight: 1.1
     }
   }, name), source && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
-      color: V2_BW.ink4,
-      letterSpacing: 0.6,
+      fontFamily: V2_SS,
+      fontSize: 12,
+      color: V2_BW.ink3,
+      letterSpacing: 0,
       marginTop: 4
     }
   }, source), floor && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       marginTop: 8,
       paddingTop: 8,
       borderTop: "1px solid ".concat(V2_BW.ruleS)
     }
-  }, "FLOOR \xB7 ", floor), posture && /*#__PURE__*/React.createElement("div", {
+  }, "Floor \xB7 ", floor), posture && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       marginTop: 4
     }
-  }, "POSTURE \xB7 ", posture), desc && /*#__PURE__*/React.createElement("div", {
+  }, "Posture \xB7 ", posture), desc && /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: V2_SF,
       fontStyle: 'italic',
@@ -814,11 +815,11 @@ function V2StateLabel(_ref5) {
   var children = _ref5.children;
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 9,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
+      letterSpacing: 0,
+      textTransform: 'none',
       marginBottom: 8
     }
   }, children);
@@ -832,11 +833,11 @@ function V2Group(_ref6) {
     }
   }, label && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: V2_MN,
-      fontSize: 10,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
+      letterSpacing: 0,
+      textTransform: 'none',
       borderBottom: "1px solid ".concat(V2_BW.rule),
       paddingBottom: 8,
       marginBottom: 16
@@ -859,7 +860,7 @@ function V2Glyph(_ref7) {
       color: on ? V2_BW.ink : V2_BW.ink3,
       fontFamily: V2_SS,
       fontSize: size === 28 ? 14 : 13,
-      fontWeight: on ? 600 : 400
+      fontWeight: on ? 500 : 400
     }
   }, children);
 }
@@ -1022,16 +1023,16 @@ function V2Locks(_ref11) {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: V2_MN,
-        fontSize: 10,
+        fontFamily: V2_SS,
+        fontSize: 12,
         color: V2_BW.ink3,
-        letterSpacing: 1
+        letterSpacing: 0
       }
     }, n), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: V2_SF,
         fontSize: 17,
-        fontWeight: 500,
+        fontWeight: 400,
         color: V2_BW.ink,
         letterSpacing: -0.2,
         lineHeight: 1.25
@@ -1054,15 +1055,15 @@ function V2Changes(_ref14) {
   var rows = _ref14.rows;
   var tagStyle = function tagStyle(tag) {
     return {
-      fontFamily: V2_MN,
-      fontSize: 9,
-      letterSpacing: 1,
+      fontFamily: V2_SS,
+      fontSize: 12,
+      letterSpacing: 0,
       padding: '2px 8px',
       alignSelf: 'start',
       marginTop: 2,
-      background: tag === 'CUT' ? V2_BW.ink : 'transparent',
-      color: tag === 'CUT' ? V2_BW.white : V2_BW.ink2,
-      border: "1px solid ".concat(tag === 'CUT' ? V2_BW.ink : V2_BW.rule),
+      background: tag === 'Cut' ? V2_BW.ink : 'transparent',
+      color: tag === 'Cut' ? V2_BW.white : V2_BW.ink2,
+      border: "1px solid ".concat(tag === 'Cut' ? V2_BW.ink : V2_BW.rule),
       whiteSpace: 'nowrap',
       justifySelf: 'start'
     };
@@ -1113,17 +1114,17 @@ function V2Footer(_ref17) {
       borderTop: "1px solid ".concat(V2_BW.ink),
       paddingTop: 18,
       marginTop: 24,
-      fontFamily: V2_MN,
-      fontSize: 10,
+      fontFamily: V2_SS,
+      fontSize: 12,
       color: V2_BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       display: 'flex'
     }
   }, /*#__PURE__*/React.createElement("span", null, left), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement("span", null, "LIPSUM \xB7 JUN 2026"));
+  }), /*#__PURE__*/React.createElement("span", null, "LIpsum \xB7 Jun 2026"));
 }
 Object.assign(window, {
   V2_BW: V2_BW,
@@ -1151,6 +1152,7 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* ws1-shell.jsx */
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -1163,7 +1165,6 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-/* ws1-shell.jsx */
 // ws1-shell.jsx — Workstream 1 chrome + shared helpers + design rules section
 //
 // Designed to stand alone from the main DS file. Re-defines the palette and
@@ -1219,16 +1220,16 @@ function WSHeader() {
       display: 'flex',
       alignItems: 'baseline',
       gap: 16,
-      fontFamily: WS_MN,
-      fontSize: 10,
+      fontFamily: WS_SS,
+      fontSize: 12,
       color: WS_BW.ink3,
-      letterSpacing: 1.4
+      letterSpacing: 0
     }
-  }, /*#__PURE__*/React.createElement("span", null, "LIPSUM \xB7 DESIGN SYSTEM"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "WORKSTREAM 01"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "LIpsum \xB7 Design system"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "Workstream 01"), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
     }
-  }), /*#__PURE__*/React.createElement("span", null, "DRAFT \xB7 JUN 2026")), /*#__PURE__*/React.createElement("h1", {
+  }), /*#__PURE__*/React.createElement("span", null, "Draft \xB7 Jun 2026")), /*#__PURE__*/React.createElement("h1", {
     style: {
       fontFamily: WS_SF,
       fontSize: 64,
@@ -1272,7 +1273,7 @@ function WSHeader() {
       maxWidth: 760,
       textWrap: 'pretty'
     }
-  }, "Designed from the existing language, not borrowed from the implementation. Hairline rules; no shadow (the toast exception holds); ink scale; mono micro-labels; serif body; ghost-underline default action; no carets; no rounded corners."));
+  }, "Designed from the existing language, not borrowed from the implementation. Hairline rules; no shadow (the toast exception holds); ink scale; small captions; serif body; ghost-underline default action; no carets; no rounded corners."));
 }
 
 // ─── section ────────────────────────────────────────────────────────
@@ -1299,10 +1300,10 @@ function WSSection(_ref2) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: WS_MN,
+      fontFamily: WS_SS,
       fontSize: 12,
       color: WS_BW.ink3,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       lineHeight: 1,
       minWidth: 36
     }
@@ -1363,17 +1364,17 @@ function WSCard(_ref3) {
     style: {
       fontFamily: WS_SF,
       fontSize: 18,
-      fontWeight: 500,
+      fontWeight: 400,
       color: WS_BW.ink,
       letterSpacing: -0.2,
       lineHeight: 1.1
     }
   }, name), source && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: WS_MN,
-      fontSize: 9,
-      color: WS_BW.ink4,
-      letterSpacing: 0.6,
+      fontFamily: WS_SS,
+      fontSize: 12,
+      color: WS_BW.ink3,
+      letterSpacing: 0,
       marginTop: 4
     }
   }, source), desc && /*#__PURE__*/React.createElement("div", {
@@ -1402,11 +1403,11 @@ function WSStateLabel(_ref4) {
   var children = _ref4.children;
   return /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: WS_MN,
-      fontSize: 9,
+      fontFamily: WS_SS,
+      fontSize: 12,
       color: WS_BW.ink3,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
+      letterSpacing: 0,
+      textTransform: 'none',
       marginBottom: 8
     }
   }, children);
@@ -1420,11 +1421,11 @@ function WSGroup(_ref5) {
     }
   }, label && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: WS_MN,
-      fontSize: 10,
+      fontFamily: WS_SS,
+      fontSize: 12,
       color: WS_BW.ink3,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
+      letterSpacing: 0,
+      textTransform: 'none',
       borderBottom: "1px solid ".concat(WS_BW.rule),
       paddingBottom: 8,
       marginBottom: 16
@@ -1451,7 +1452,7 @@ function WSGlyph(_ref6) {
       color: on ? WS_BW.ink : WS_BW.ink3,
       fontFamily: WS_SS,
       fontSize: size === 28 ? 14 : 13,
-      fontWeight: on ? 600 : 400
+      fontWeight: on ? 500 : 400
     }
   }, children);
 }
@@ -1570,7 +1571,7 @@ function WSScrim(_ref0) {
 
 // ═══════ Design rules section ═══════════════════════════════════════
 function WSDesignRules() {
-  var rules = [['01', 'No carets, no arrows', 'Popovers cling to their trigger with a 4-px gap. The hairline edge already says ‘floats above the page’ — a caret would compete with the rule grammar.'], ['02', 'Scrim is ink at 40 %, never blur', 'No filters anywhere in the system. A flat ink scrim is honest about what it is: a screen between you and the rest of the page.'], ['03', 'Menus are lists, not cards', 'No row background at rest. Hover darkens the text from ink3 to ink. Mono shortcuts on the right. Group dividers are hairlines. Diverges from rounded-floating-card menus — matches the rest of the system.'], ['04', 'Mobile sheets carry a masthead handle', 'The grab area is a compact mono eyebrow over a hairline rule — the periodical masthead treatment, downsized. No iOS drag pill; that visual belongs to a different language.'], ['05', 'One destructive convention', 'Destructive actions stay ghost-underline by default. The ink-fill “dangerous” Button appears in exactly one place: the footer of ConfirmDialog. Everywhere else, a danger menu-item is sans + a small ✕ glyph, sat under a hairline divider.']];
+  var rules = [['01', 'No carets, no arrows', 'Popovers cling to their trigger with a 4-px gap. The hairline edge already says ‘floats above the page’ — a caret would compete with the rule grammar.'], ['02', 'Scrim is ink at 40 %, never blur', 'No filters anywhere in the system. A flat ink scrim is honest about what it is: a screen between you and the rest of the page.'], ['03', 'Menus are lists, not cards', 'No row background at rest. Hover darkens the text from ink3 to ink. Shortcuts on the right. Group dividers are hairlines. Diverges from rounded-floating-card menus — matches the rest of the system.'], ['04', 'Mobile sheets carry a masthead handle', 'The grab area is a compact caption over a hairline rule — the periodical masthead treatment, downsized. No iOS drag pill; that visual belongs to a different language.'], ['05', 'One destructive convention', 'Destructive actions stay ghost-underline by default. The ink-fill “dangerous” Button appears in exactly one place: the footer of ConfirmDialog. Everywhere else, a danger menu-item is sans + a small ✕ glyph, sat under a hairline divider.']];
   return /*#__PURE__*/React.createElement(WSCard, {
     name: "Five locks",
     source: "ws1 \xB7 rules",
@@ -1598,16 +1599,16 @@ function WSDesignRules() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontFamily: WS_MN,
-        fontSize: 10,
+        fontFamily: WS_SS,
+        fontSize: 12,
         color: WS_BW.ink3,
-        letterSpacing: 1
+        letterSpacing: 0
       }
     }, n), /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: WS_SF,
         fontSize: 17,
-        fontWeight: 500,
+        fontWeight: 400,
         color: WS_BW.ink,
         letterSpacing: -0.2,
         lineHeight: 1.25
@@ -1648,7 +1649,7 @@ function WSPersistentContext() {
     }
   }, "Context that aids working memory \u2014 outlines, history, notes, annotation mode \u2014 defaults to a", ' ', /*#__PURE__*/React.createElement("strong", {
     style: {
-      fontWeight: 600,
+      fontWeight: 500,
       color: WS_BW.ink
     }
   }, "persistent docked panel"), ' ', "that stays visible while writing. An overlay covers the writing surface and erases the context the moment you let go of it."), /*#__PURE__*/React.createElement("p", {
@@ -1671,13 +1672,13 @@ function WSPersistentContext() {
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: WS_MN,
-      fontSize: 9,
+      fontFamily: WS_SS,
+      fontSize: 12,
       color: WS_BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "DOCK \xB7 PERSISTENT (\u2192 WS4)"), /*#__PURE__*/React.createElement("div", {
+  }, "Dock \xB7 Persistent (\u2192 WS4)"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: WS_SF,
       fontSize: 14,
@@ -1687,13 +1688,13 @@ function WSPersistentContext() {
     }
   }, "DocInspector \xB7 AnnotationPanel \xB7 Citations side panel \xB7 BrainSpace detail \u2014 anything you might want open for the whole session.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: WS_MN,
-      fontSize: 9,
+      fontFamily: WS_SS,
+      fontSize: 12,
       color: WS_BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "OVERLAY \xB7 TRANSIENT (THIS WS)"), /*#__PURE__*/React.createElement("div", {
+  }, "Overlay \xB7 Transient (this WS)"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: WS_SF,
       fontSize: 14,
@@ -1833,7 +1834,7 @@ function PopoverCard() {
       gap: 32
     }
   }, /*#__PURE__*/React.createElement(PVState, {
-    label: "ANCHOR \xB7 BELOW"
+    label: "Anchor \xB7 Below"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'relative'
@@ -1853,29 +1854,29 @@ function PopoverCard() {
       textWrap: 'pretty'
     }
   }, "The slot. Forms, lists, plates \u2014 the whole DS vocabulary composes here.")))), /*#__PURE__*/React.createElement(PVState, {
-    label: "ANCHOR \xB7 ABOVE"
+    label: "Anchor \xB7 Above"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'relative',
-      marginTop: 110
+      marginTop: 122
     }
   }, /*#__PURE__*/React.createElement(Popover, {
     x: 0,
-    y: -96,
+    y: -122,
     w: 220
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: PV_MN,
-      fontSize: 10,
+      fontFamily: PV_SS,
+      fontSize: 12,
       color: PV_BW.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "WORD COUNT"), /*#__PURE__*/React.createElement("div", {
+  }, "Word count"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: PV_SF,
       fontSize: 22,
-      fontWeight: 500,
+      fontWeight: 400,
       color: PV_BW.ink,
       letterSpacing: -0.3
     }
@@ -1891,7 +1892,7 @@ function PopoverCard() {
   }, "296 words from the next checkpoint.")), /*#__PURE__*/React.createElement(TriggerButton, {
     open: true
   }, "\u2315 count"))), /*#__PURE__*/React.createElement(PVState, {
-    label: "ANCHOR \xB7 RIGHT"
+    label: "Anchor \xB7 Right"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'relative'
@@ -1974,7 +1975,7 @@ function MenuItem(_ref5) {
     }
   }, label), checked && /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: PV_MN,
+      fontFamily: PV_SS,
       fontSize: 11,
       color: PV_BW.ink
     }
@@ -1986,10 +1987,10 @@ function MenuItem(_ref5) {
     }
   }, "\u25B8"), shortcut && !submenu && !checked && /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: PV_MN,
-      fontSize: 10,
-      color: PV_BW.ink4,
-      letterSpacing: 0.4
+      fontFamily: PV_SS,
+      fontSize: 12,
+      color: PV_BW.ink3,
+      letterSpacing: 0
     }
   }, shortcut));
 }
@@ -2003,11 +2004,11 @@ function MenuGroup(_ref6) {
   }, label && /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '8px 14px 4px',
-      fontFamily: PV_MN,
-      fontSize: 9,
-      color: PV_BW.ink4,
-      letterSpacing: 1,
-      textTransform: 'uppercase'
+      fontFamily: PV_SS,
+      fontSize: 12,
+      color: PV_BW.ink3,
+      letterSpacing: 0,
+      textTransform: 'none'
     }
   }, label), children);
 }
@@ -2026,7 +2027,7 @@ function MenuCard() {
   return /*#__PURE__*/React.createElement(WSCard, {
     name: "Menu",
     source: "ws1 \xB7 Menu \xB7 MenuItem \xB7 MenuGroup \xB7 MenuDivider",
-    desc: "A list inside a Popover. No row background at rest \u2014 hover darkens the text and lifts the leading glyph from ink3 to ink. Mono shortcuts on the right. Groups separate by hairline rule with an optional mono eyebrow. The destructive item lives under a divider, marked by a small \u2715 \u2014 never a coloured row.",
+    desc: "A list inside a Popover. No row background at rest \u2014 hover darkens the text and lifts the leading glyph from ink3 to ink. Shortcuts on the right. Groups separate by hairline rule with an optional caption. The destructive item lives under a divider, marked by a small \u2715 \u2014 never a coloured row.",
     full: true,
     pad: 0,
     bg: PV_BW.off
@@ -2039,7 +2040,7 @@ function MenuCard() {
       gap: 32
     }
   }, /*#__PURE__*/React.createElement(PVState, {
-    label: "DEFAULT \xB7 with shortcuts",
+    label: "Default \xB7 with shortcuts",
     h: 300
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2071,8 +2072,8 @@ function MenuCard() {
     label: "Delete document",
     danger: true
   }))))), /*#__PURE__*/React.createElement(PVState, {
-    label: "WITH GROUPS \xB7 checked \xB7 submenu",
-    h: 300
+    label: "With groups \xB7 checked \xB7 submenu",
+    h: 380
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'relative'
@@ -2106,7 +2107,7 @@ function MenuCard() {
     label: "Open Settings\u2026",
     submenu: true
   }))))), /*#__PURE__*/React.createElement(PVState, {
-    label: "WITH GLYPHS \xB7 disabled",
+    label: "With glyphs \xB7 disabled",
     h: 300
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2170,7 +2171,7 @@ function ContextMenuCard() {
       gridTemplateColumns: '1fr 1fr',
       gap: 32
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "RIGHT-CLICK \xB7 text selection"), /*#__PURE__*/React.createElement(WSFrame, {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "Right-click \xB7 text selection"), /*#__PURE__*/React.createElement(WSFrame, {
     h: 320,
     bg: PV_BW.white
   }, /*#__PURE__*/React.createElement("div", {
@@ -2239,7 +2240,7 @@ function ContextMenuCard() {
     shortcut: "\u2318C"
   }), /*#__PURE__*/React.createElement(MenuItem, {
     label: "Look up\u2026"
-  }))))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "RIGHT-CLICK \xB7 on a card"), /*#__PURE__*/React.createElement(WSFrame, {
+  }))))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "Right-click \xB7 on a card"), /*#__PURE__*/React.createElement(WSFrame, {
     h: 320,
     bg: PV_BW.white
   }, /*#__PURE__*/React.createElement("div", {
@@ -2255,12 +2256,12 @@ function ContextMenuCard() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: PV_MN,
-      fontSize: 9,
+      fontFamily: PV_SS,
+      fontSize: 12,
       color: PV_BW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "CH. 07 \xB7 HOLLOWMERE"), /*#__PURE__*/React.createElement("div", {
+  }, "Ch. 07 \xB7 Hollowmere"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: PV_SF,
       fontSize: 18,
@@ -2278,7 +2279,7 @@ function ContextMenuCard() {
       color: PV_BW.ink3,
       marginTop: 6
     }
-  }, "R. Maren \xB7 22 MIN")), /*#__PURE__*/React.createElement("div", {
+  }, "R. Maren \xB7 22 min")), /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
       left: 184,
@@ -2350,10 +2351,10 @@ function Tooltip(_ref7) {
       display: 'inline-flex',
       alignItems: 'center',
       gap: 10,
-      fontFamily: PV_MN,
-      fontSize: 10,
+      fontFamily: PV_SS,
+      fontSize: 12,
       color: PV_BW.ink2,
-      letterSpacing: 0.6,
+      letterSpacing: 0,
       whiteSpace: 'nowrap'
     }
   }, /*#__PURE__*/React.createElement("span", null, children), shortcut && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
@@ -2372,7 +2373,7 @@ function TooltipCard() {
   return /*#__PURE__*/React.createElement(WSCard, {
     name: "Tooltip",
     source: "ws1 \xB7 Tooltip",
-    desc: "A mono micro-label in a soft envelope \u2014 rule-grey hairline with a faint shadow. Reads as a continuation of the eyebrow grammar, not a hard-outlined chrome bubble. Optional trailing shortcut separated by a vertical hairline.",
+    desc: "A small caption in a soft envelope \u2014 rule-grey hairline with a faint shadow. Reads as a continuation of the eyebrow grammar, not a hard-outlined chrome bubble. Optional trailing shortcut separated by a vertical hairline.",
     full: true,
     pad: 0,
     bg: PV_BW.off
@@ -2384,7 +2385,7 @@ function TooltipCard() {
       gridTemplateColumns: 'repeat(3, 1fr)',
       gap: 32
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "ICON HOVER"), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "Icon hover"), /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'relative',
       height: 90
@@ -2397,7 +2398,7 @@ function TooltipCard() {
       left: 0,
       top: 36
     }
-  }, /*#__PURE__*/React.createElement(Tooltip, null, "FOCUS MODE")))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "WITH SHORTCUT"), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement(Tooltip, null, "Focus mode")))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "With shortcut"), /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'relative',
       height: 90
@@ -2412,7 +2413,7 @@ function TooltipCard() {
     }
   }, /*#__PURE__*/React.createElement(Tooltip, {
     shortcut: "\u2318K"
-  }, "SEARCH")))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "EXPLANATORY \xB7 row"), /*#__PURE__*/React.createElement("div", {
+  }, "Search")))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "Explanatory \xB7 row"), /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'relative',
       height: 90
@@ -2432,9 +2433,9 @@ function TooltipCard() {
     }
   }, "auto-saved"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontFamily: PV_MN,
-      fontSize: 10,
-      color: PV_BW.ink4
+      fontFamily: PV_SS,
+      fontSize: 12,
+      color: PV_BW.ink3
     }
   }, "22:14")), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2442,14 +2443,14 @@ function TooltipCard() {
       left: 0,
       top: 36
     }
-  }, /*#__PURE__*/React.createElement(Tooltip, null, "VERSIONS KEPT 30 DAYS"))))));
+  }, /*#__PURE__*/React.createElement(Tooltip, null, "Versions kept 30 days"))))));
 }
 function TooltipSection() {
   return /*#__PURE__*/React.createElement(WSSection, {
     n: 5,
     id: "tooltip",
     title: "Tooltip",
-    intro: "The quietest overlay. Same envelope as Popover, mono micro-label inside \u2014 never a body sentence. If you need a sentence you need a Popover."
+    intro: "The quietest overlay. Same envelope as Popover, a small caption inside \u2014 never a body sentence. If you need a sentence you need a Popover."
   }, /*#__PURE__*/React.createElement(TooltipCard, null));
 }
 
@@ -2471,13 +2472,13 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* ws1-modals.jsx */
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* ws1-modals.jsx */
 // ws1-modals.jsx — Dialog · ConfirmDialog · Drawer · Sheet
 //
 // The four "blocks-the-page" overlays. All share: soft rule-grey hairline edge
@@ -2530,10 +2531,10 @@ function PaperUnder(_ref) {
         }
       }, /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: MD_MN,
-          fontSize: 9,
+          fontFamily: MD_SS,
+          fontSize: 12,
           color: MD_BW.ink3,
-          letterSpacing: 0.6,
+          letterSpacing: 0,
           width: 60
         }
       }, "22:1", i), /*#__PURE__*/React.createElement("span", {
@@ -2545,10 +2546,10 @@ function PaperUnder(_ref) {
         }
       }, ['Auto-save', 'Manual', 'Auto-save', 'Auto-save', 'Manual · pinned', 'Auto-save'][i]), /*#__PURE__*/React.createElement("span", {
         style: {
-          fontFamily: MD_MN,
-          fontSize: 9,
-          color: MD_BW.ink4,
-          letterSpacing: 0.4
+          fontFamily: MD_SS,
+          fontSize: 12,
+          color: MD_BW.ink3,
+          letterSpacing: 0
         }
       }, 6 - i, " d ago"));
     }), children);
@@ -2561,12 +2562,12 @@ function PaperUnder(_ref) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MD_MN,
-      fontSize: 9,
+      fontFamily: MD_SS,
+      fontSize: 12,
       color: MD_BW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "HOLLOWMERE \xB7 CH. 7"), /*#__PURE__*/React.createElement("div", {
+  }, "Hollowmere \xB7 Ch. 7"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: MD_SF,
       fontSize: 22,
@@ -2615,10 +2616,10 @@ function Dialog(_ref2) {
     }
   }, eyebrow && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MD_MN,
-      fontSize: 9,
+      fontFamily: MD_SS,
+      fontSize: 12,
       color: MD_BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
   }, eyebrow), title && /*#__PURE__*/React.createElement("div", {
@@ -2667,7 +2668,7 @@ function DialogCard() {
       flexDirection: 'column',
       gap: 28
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "SIMPLE \xB7 open"), /*#__PURE__*/React.createElement(WSFrame, {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "Simple \xB7 open"), /*#__PURE__*/React.createElement(WSFrame, {
     h: 420,
     bg: MD_BW.white
   }, /*#__PURE__*/React.createElement(PaperUnder, null), /*#__PURE__*/React.createElement(WSScrim, null), /*#__PURE__*/React.createElement("div", {
@@ -2678,7 +2679,7 @@ function DialogCard() {
       transform: 'translate(-50%, -50%)'
     }
   }, /*#__PURE__*/React.createElement(Dialog, {
-    eyebrow: "SAVE VERSION",
+    eyebrow: "Save version",
     title: "Pin this draft as a named version?",
     footer: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(WSButton, {
       kind: "ghost"
@@ -2696,13 +2697,13 @@ function DialogCard() {
     }
   }, "We'll keep it forever \u2014 separately from the rolling 30-day auto-versions."), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MD_MN,
-      fontSize: 10,
+      fontFamily: MD_SS,
+      fontSize: 12,
       color: MD_BW.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "NAME"), /*#__PURE__*/React.createElement("div", {
+  }, "Name"), /*#__PURE__*/React.createElement("div", {
     style: {
       borderBottom: "1px solid ".concat(MD_BW.ink),
       padding: '6px 0',
@@ -2710,7 +2711,7 @@ function DialogCard() {
       fontSize: 14,
       color: MD_BW.ink
     }
-  }, "first draft, before Mira leaves"))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "WITH FORM \xB7 radios + checkbox"), /*#__PURE__*/React.createElement(WSFrame, {
+  }, "first draft, before Mira leaves"))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "With form \xB7 radios + checkbox"), /*#__PURE__*/React.createElement(WSFrame, {
     h: 420,
     bg: MD_BW.white
   }, /*#__PURE__*/React.createElement(PaperUnder, {
@@ -2723,7 +2724,7 @@ function DialogCard() {
       transform: 'translate(-50%, -50%)'
     }
   }, /*#__PURE__*/React.createElement(Dialog, {
-    eyebrow: "EXPORT BACKUP",
+    eyebrow: "Export backup",
     title: "Export your space",
     footer: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(WSButton, {
       kind: "ghost"
@@ -2771,7 +2772,7 @@ function DialogCard() {
       style: {
         width: 6,
         height: 6,
-        borderRadius: 6,
+        borderRadius: 0,
         background: MD_BW.ink
       }
     })), /*#__PURE__*/React.createElement("span", {
@@ -2819,7 +2820,7 @@ function DialogSection() {
 // ═══════ ConfirmDialog ═════════════════════════════════════════════
 function ConfirmDialog(_ref5) {
   var _ref5$eyebrow = _ref5.eyebrow,
-    eyebrow = _ref5$eyebrow === void 0 ? 'CONFIRM · DELETE' : _ref5$eyebrow,
+    eyebrow = _ref5$eyebrow === void 0 ? 'Confirm · Delete' : _ref5$eyebrow,
     title = _ref5.title,
     body = _ref5.body,
     confirmField = _ref5.confirmField,
@@ -2846,19 +2847,19 @@ function ConfirmDialog(_ref5) {
     }
   }, body), confirmField && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MD_MN,
-      fontSize: 10,
+      fontFamily: MD_SS,
+      fontSize: 12,
       color: MD_BW.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "TYPE THE TITLE TO CONFIRM"), /*#__PURE__*/React.createElement("div", {
+  }, "Type the title to confirm"), /*#__PURE__*/React.createElement("div", {
     style: {
       borderBottom: "1px solid ".concat(MD_BW.rule),
       padding: '6px 0',
       fontFamily: MD_SS,
       fontSize: 13,
-      color: MD_BW.ink4
+      color: MD_BW.ink3
     }
   }, confirmField)));
 }
@@ -2878,7 +2879,7 @@ function ConfirmDialogCard() {
       flexDirection: 'column',
       gap: 28
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "SIMPLE \xB7 low-risk"), /*#__PURE__*/React.createElement(WSFrame, {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "Simple \xB7 low-risk"), /*#__PURE__*/React.createElement(WSFrame, {
     h: 360,
     bg: MD_BW.white
   }, /*#__PURE__*/React.createElement(PaperUnder, null), /*#__PURE__*/React.createElement(WSScrim, null), /*#__PURE__*/React.createElement("div", {
@@ -2889,11 +2890,11 @@ function ConfirmDialogCard() {
       transform: 'translate(-50%, -50%)'
     }
   }, /*#__PURE__*/React.createElement(ConfirmDialog, {
-    eyebrow: "DISCARD DRAFT",
+    eyebrow: "Discard draft",
     title: "Discard this draft?",
     body: "You haven't saved a version in 18 minutes. Discarding rolls back to the last auto-saved version.",
     confirmLabel: "discard"
-  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "HIGH-RISK \xB7 type-to-confirm"), /*#__PURE__*/React.createElement(WSFrame, {
+  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "High-risk \xB7 type-to-confirm"), /*#__PURE__*/React.createElement(WSFrame, {
     h: 360,
     bg: MD_BW.white
   }, /*#__PURE__*/React.createElement(PaperUnder, {
@@ -2906,7 +2907,7 @@ function ConfirmDialogCard() {
       transform: 'translate(-50%, -50%)'
     }
   }, /*#__PURE__*/React.createElement(ConfirmDialog, {
-    eyebrow: "CONFIRM \xB7 DELETE SPACE",
+    eyebrow: "Confirm \xB7 Delete space",
     title: "Delete Hollowmere?",
     body: "14 chapters \xB7 32 brain-notes \xB7 47 versions across all docs. The export below will not run again \u2014 this is final.",
     confirmField: "hollowmere",
@@ -2957,17 +2958,17 @@ function Drawer(_ref6) {
     }
   }, eyebrow && /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MD_MN,
-      fontSize: 9,
+      fontFamily: MD_SS,
+      fontSize: 12,
       color: MD_BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 4
     }
   }, eyebrow), title && /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: MD_SF,
       fontSize: 19,
-      fontWeight: 500,
+      fontWeight: 400,
       color: MD_BW.ink,
       letterSpacing: -0.3,
       lineHeight: 1.2,
@@ -3011,7 +3012,7 @@ function DrawerCard() {
       gridTemplateColumns: '1fr 1fr',
       gap: 28
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "DETAIL \xB7 brain-note open"), /*#__PURE__*/React.createElement(WSFrame, {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "Detail \xB7 brain-note open"), /*#__PURE__*/React.createElement(WSFrame, {
     h: 460,
     bg: MD_BW.white
   }, /*#__PURE__*/React.createElement(PaperUnder, null), /*#__PURE__*/React.createElement("div", {
@@ -3022,7 +3023,7 @@ function DrawerCard() {
       background: 'rgba(17,17,17,0.30)'
     }
   }), /*#__PURE__*/React.createElement(Drawer, {
-    eyebrow: "BRAIN-NOTE \xB7 LORE",
+    eyebrow: "Brain-note \xB7 Lore",
     title: "Pepper-coloured book"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3035,13 +3036,13 @@ function DrawerCard() {
     }
   }, "The book lives on the second shelf above the basin. Bound in cloth the colour of pepper. Father Ellom keeps it; nobody else opens it. The salt rules are inside."), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MD_MN,
-      fontSize: 9,
+      fontFamily: MD_SS,
+      fontSize: 12,
       color: MD_BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 8
     }
-  }, "LINKED FROM"), ['CH. 1 · The first bell', 'CH. 7 · Last morning', 'CHARACTER · Father Ellom'].map(function (t) {
+  }, "Linked from"), ['Ch. 1 · The first bell', 'Ch. 7 · Last morning', 'Character · Father Ellom'].map(function (t) {
     return /*#__PURE__*/React.createElement("div", {
       key: t,
       style: {
@@ -3053,7 +3054,7 @@ function DrawerCard() {
         borderBottom: "1px solid ".concat(MD_BW.ruleS)
       }
     }, t);
-  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "WITH FOOTER ACTIONS \xB7 cite picker"), /*#__PURE__*/React.createElement(WSFrame, {
+  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "With footer actions \xB7 cite picker"), /*#__PURE__*/React.createElement(WSFrame, {
     h: 460,
     bg: MD_BW.white
   }, /*#__PURE__*/React.createElement(PaperUnder, null), /*#__PURE__*/React.createElement("div", {
@@ -3064,7 +3065,7 @@ function DrawerCard() {
       background: 'rgba(17,17,17,0.30)'
     }
   }), /*#__PURE__*/React.createElement(Drawer, {
-    eyebrow: "CITE A SOURCE",
+    eyebrow: "Cite a source",
     title: "Add a citation",
     footer: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(WSButton, {
       kind: "ghost"
@@ -3073,13 +3074,13 @@ function DrawerCard() {
     }, "add & insert"))
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MD_MN,
-      fontSize: 9,
+      fontFamily: MD_SS,
+      fontSize: 12,
       color: MD_BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 8
     }
-  }, "SEARCH YOUR LIBRARY"), /*#__PURE__*/React.createElement("div", {
+  }, "Search your library"), /*#__PURE__*/React.createElement("div", {
     style: {
       borderBottom: "1px solid ".concat(MD_BW.ink),
       padding: '6px 0',
@@ -3109,14 +3110,14 @@ function DrawerCard() {
       style: {
         fontFamily: MD_SF,
         fontSize: 14,
-        fontWeight: 500,
+        fontWeight: 400,
         color: MD_BW.ink
       }
     }, a), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: MD_MN,
-        fontSize: 9,
-        color: MD_BW.ink4
+        fontFamily: MD_SS,
+        fontSize: 12,
+        color: MD_BW.ink3
       }
     }, y)), /*#__PURE__*/React.createElement("div", {
       style: {
@@ -3164,10 +3165,10 @@ function Sheet(_ref9) {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MD_MN,
-      fontSize: 9,
+      fontFamily: MD_SS,
+      fontSize: 12,
       color: MD_BW.ink3,
-      letterSpacing: 1.4,
+      letterSpacing: 0,
       marginBottom: 8
     }
   }, eyebrow), /*#__PURE__*/React.createElement("div", {
@@ -3192,12 +3193,12 @@ function MobilePaperUnder() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MD_MN,
-      fontSize: 9,
+      fontFamily: MD_SS,
+      fontSize: 12,
       color: MD_BW.ink3,
-      letterSpacing: 0.8
+      letterSpacing: 0
     }
-  }, "HOLLOWMERE \xB7 CH. 7"), /*#__PURE__*/React.createElement("div", {
+  }, "Hollowmere \xB7 Ch. 7"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: MD_SF,
       fontSize: 22,
@@ -3215,7 +3216,7 @@ function MobilePaperUnder() {
       color: MD_BW.ink3,
       marginTop: 4
     }
-  }, "R. Maren \xB7 22 MIN"), /*#__PURE__*/React.createElement("div", {
+  }, "R. Maren \xB7 22 min"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: MD_SF,
       fontSize: 14,
@@ -3230,7 +3231,7 @@ function SheetCard() {
   return /*#__PURE__*/React.createElement(WSCard, {
     name: "Sheet",
     source: "ws1 \xB7 Sheet (mobile)",
-    desc: "The mobile sibling of Drawer + Dialog. Soft hairline top edge with a gentle upward shadow. The grab handle is the periodical's masthead-compact treatment \u2014 small mono eyebrow above a 36-px hairline \u2014 not an iOS drag pill. The pill belongs to a different language.",
+    desc: "The mobile sibling of Drawer + Dialog. Soft hairline top edge with a gentle upward shadow. The grab handle is the periodical's masthead-compact treatment \u2014 small caption above a 36-px hairline \u2014 not an iOS drag pill. The pill belongs to a different language.",
     full: true,
     pad: 0,
     bg: MD_BW.off
@@ -3242,8 +3243,8 @@ function SheetCard() {
       gap: 32,
       justifyContent: 'center'
     }
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "ACTION SHEET \xB7 doc menu"), /*#__PURE__*/React.createElement(WSPhone, null, /*#__PURE__*/React.createElement(MobilePaperUnder, null), /*#__PURE__*/React.createElement(WSScrim, null), /*#__PURE__*/React.createElement(Sheet, {
-    eyebrow: "ON THIS DOCUMENT",
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "Action sheet \xB7 doc menu"), /*#__PURE__*/React.createElement(WSPhone, null, /*#__PURE__*/React.createElement(MobilePaperUnder, null), /*#__PURE__*/React.createElement(WSScrim, null), /*#__PURE__*/React.createElement(Sheet, {
+    eyebrow: "On this document",
     h: 300
   }, /*#__PURE__*/React.createElement(Menu, null, /*#__PURE__*/React.createElement(MenuItem, {
     label: "Save version",
@@ -3259,8 +3260,8 @@ function SheetCard() {
   }), /*#__PURE__*/React.createElement(MenuDivider, null), /*#__PURE__*/React.createElement(MenuItem, {
     label: "Delete document",
     danger: true
-  }))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "FORM SHEET \xB7 pin version"), /*#__PURE__*/React.createElement(WSPhone, null, /*#__PURE__*/React.createElement(MobilePaperUnder, null), /*#__PURE__*/React.createElement(WSScrim, null), /*#__PURE__*/React.createElement(Sheet, {
-    eyebrow: "SAVE A NAMED VERSION",
+  }))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "Form sheet \xB7 pin version"), /*#__PURE__*/React.createElement(WSPhone, null, /*#__PURE__*/React.createElement(MobilePaperUnder, null), /*#__PURE__*/React.createElement(WSScrim, null), /*#__PURE__*/React.createElement(Sheet, {
+    eyebrow: "Save a named version",
     h: 300
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3268,13 +3269,13 @@ function SheetCard() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: MD_MN,
-      fontSize: 9,
+      fontFamily: MD_SS,
+      fontSize: 12,
       color: MD_BW.ink3,
-      letterSpacing: 0.8,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "NAME"), /*#__PURE__*/React.createElement("div", {
+  }, "Name"), /*#__PURE__*/React.createElement("div", {
     style: {
       borderBottom: "1px solid ".concat(MD_BW.ink),
       padding: '6px 0',
@@ -3303,8 +3304,8 @@ function SheetCard() {
     kind: "ghost"
   }, "cancel"), /*#__PURE__*/React.createElement(WSButton, {
     kind: "primary"
-  }, "save version")))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "SELECT SHEET \xB7 sort"), /*#__PURE__*/React.createElement(WSPhone, null, /*#__PURE__*/React.createElement(MobilePaperUnder, null), /*#__PURE__*/React.createElement(WSScrim, null), /*#__PURE__*/React.createElement(Sheet, {
-    eyebrow: "SORT YOUR DOCUMENTS BY",
+  }, "save version")))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(WSStateLabel, null, "Select sheet \xB7 sort"), /*#__PURE__*/React.createElement(WSPhone, null, /*#__PURE__*/React.createElement(MobilePaperUnder, null), /*#__PURE__*/React.createElement(WSScrim, null), /*#__PURE__*/React.createElement(Sheet, {
+    eyebrow: "Sort your documents by",
     h: 260
   }, /*#__PURE__*/React.createElement(Menu, null, /*#__PURE__*/React.createElement(MenuItem, {
     label: "Recently added",
@@ -3343,13 +3344,13 @@ Object.assign(window, {
 <script>
 "use strict";
 
+/* ws1v2-selection.jsx */
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-/* ws1v2-selection.jsx */
 // ws1v2-selection.jsx — WS1 v2: rules + floor map + selection context
 //
 // This file REPLACES two parts of WS1 v1 when composed into the v2 page:
@@ -3408,7 +3409,7 @@ function SelNorthStar() {
     }
   }, "Context that aids working memory defaults to a", ' ', /*#__PURE__*/React.createElement("strong", {
     style: {
-      fontWeight: 600,
+      fontWeight: 500,
       color: SEL_BW.ink
     }
   }, "persistent docked panel"), " (WS4 v2: History \xB7 Citations \xB7 Annotations). An overlay covers the writing surface and erases the context the moment you let go of it. When in doubt, dock; don't overlay."), /*#__PURE__*/React.createElement("div", {
@@ -3421,13 +3422,13 @@ function SelNorthStar() {
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: SEL_MN,
-      fontSize: 9,
+      fontFamily: SEL_SS,
+      fontSize: 12,
       color: SEL_BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "DOCK \xB7 PERSISTENT (\u2192 WS4 v2)"), /*#__PURE__*/React.createElement("div", {
+  }, "Dock \xB7 Persistent (\u2192 WS4 v2)"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SEL_SF,
       fontSize: 14,
@@ -3437,13 +3438,13 @@ function SelNorthStar() {
     }
   }, "History \xB7 Citations \xB7 Annotations (gated) \u2014 anything you might want open for the whole session. One at a time.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: SEL_MN,
-      fontSize: 9,
+      fontFamily: SEL_SS,
+      fontSize: 12,
       color: SEL_BW.ink3,
-      letterSpacing: 1,
+      letterSpacing: 0,
       marginBottom: 6
     }
-  }, "OVERLAY \xB7 TRANSIENT (THIS WS)"), /*#__PURE__*/React.createElement("div", {
+  }, "Overlay \xB7 Transient (this WS)"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SEL_SF,
       fontSize: 14,
@@ -3454,11 +3455,11 @@ function SelNorthStar() {
   }, "Format strip \xB7 menus \xB7 confirms \xB7 pickers \xB7 mobile sheets \u2014 anything that lives for one decision.")))));
 }
 function SelFloorMap() {
-  var rows = [['FloatingToolbar', 'src/editor/plugins/FloatingToolbar.tsx', 'THE FLOOR', 'Documented as shipped (v2.1); flatten amendment in WS2 §4.'], ['Popover · Menu · Tooltip', 'none — new primitives', 'FREE TO DESIGN', 'The code has no opinion; the envelope rules govern.'], ['ContextMenu', 'none — new on non-editor surfaces', 'RESTRICTED', 'Never on a text selection (§4). Directory cards, lists, app chrome only.'], ['Dialog · ConfirmDialog', 'delete-confirm · shipped v0.5', 'KEPT', 'Dialog titles name the action, never the doc (posture 01).'], ['Drawer', 'BrainSpace note drawer · shipped v0.5', 'KEPT', "WS4 v2 reverted the dock proposal; the drawer is canonical again. Its header title is the note\u2019s own heading \u2014 content, not restatement."], ['Sheet', 'none — mobile pattern, roadmap Tier 3', 'KEPT', 'Masthead handle, not an iOS pill. Unchanged from v1.']];
+  var rows = [['FloatingToolbar', 'src/editor/plugins/FloatingToolbar.tsx', 'The floor', 'Documented as shipped (v2.1); flatten amendment in WS2 §4.'], ['Popover · Menu · Tooltip', 'none — new primitives', 'Free to design', 'The code has no opinion; the envelope rules govern.'], ['ContextMenu', 'none — new on non-editor surfaces', 'Restricted', 'Never on a text selection (§4). Directory cards, lists, app chrome only.'], ['Dialog · ConfirmDialog', 'delete-confirm · shipped v0.5', 'Kept', 'Dialog titles name the action, never the doc (posture 01).'], ['Drawer', 'BrainSpace note drawer · shipped v0.5', 'Kept', "WS4 v2 reverted the dock proposal; the drawer is canonical again. Its header title is the note\u2019s own heading \u2014 content, not restatement."], ['Sheet', 'none — mobile pattern, roadmap Tier 3', 'Kept', 'Masthead handle, not an iOS pill. Unchanged from v1.']];
   return /*#__PURE__*/React.createElement(WSCard, {
     name: "Floor map",
     source: "ws1 v2 \xB7 posture 04",
-    desc: "Every primitive on this page, its shipped floor (or lack of one), and its v2 verdict. The card-level FLOOR line the other v2 workstreams carry is centralised here because most of this page is unchanged from v1.",
+    desc: "Every primitive on this page, its shipped floor (or lack of one), and its v2 verdict. The card-level floor line the other v2 workstreams carry is centralised here because most of this page is unchanged from v1.",
     full: true,
     pad: 0
   }, /*#__PURE__*/React.createElement("div", {
@@ -3485,24 +3486,24 @@ function SelFloorMap() {
       style: {
         fontFamily: SEL_SF,
         fontSize: 15,
-        fontWeight: 500,
+        fontWeight: 400,
         color: SEL_BW.ink,
         letterSpacing: -0.2
       }
     }, name), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: SEL_MN,
-        fontSize: 9,
+        fontFamily: SEL_SS,
+        fontSize: 12,
         color: SEL_BW.ink3,
-        letterSpacing: 0.6,
+        letterSpacing: 0,
         lineHeight: 1.6
       }
     }, floor), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontFamily: SEL_MN,
-        fontSize: 9,
+        fontFamily: SEL_SS,
+        fontSize: 12,
         color: SEL_BW.ink2,
-        letterSpacing: 0.8
+        letterSpacing: 0
       }
     }, verdict), /*#__PURE__*/React.createElement("span", {
       style: {
@@ -3544,10 +3545,11 @@ function SelFormatStrip(_ref3) {
         height: 28,
         minWidth: 28,
         padding: '0 6px',
-        fontFamily: serif ? SEL_SF : SEL_MN,
-        fontSize: serif ? 14 : 11,
-        letterSpacing: serif ? 0 : 0.8,
-        textTransform: 'uppercase',
+        fontWeight: active ? 500 : 400,
+        fontFamily: serif ? SEL_SF : SEL_SS,
+        fontSize: serif ? 14 : 12,
+        letterSpacing: 0,
+        textTransform: 'none',
         color: active ? SEL_BW.ink : SEL_BW.ink2,
         background: active ? SEL_BW.off : 'transparent',
         cursor: 'pointer'
@@ -3600,7 +3602,7 @@ function SelFormatCard() {
   return /*#__PURE__*/React.createElement(WSCard, {
     name: "FloatingToolbar",
     source: "ws1 v2.1 \xB7 floor: src/editor/plugins/FloatingToolbar.tsx",
-    desc: "The editor's selection context, documented from the shipped code: H1\u2013H4 \xB7 bullet \xB7 numbered \xB7 quote \xB7 B \xB7 I. Mono labels; active state is a paper-2 fill; toggleable in Settings. No underline, link, highlights or comments \u2014 those features don't exist in the editor yet; they join the strip when they ship. One flatten amendment: the shipped rounded-sm + shadow-md reconcile to the hairline envelope (WS2 \xA74).",
+    desc: "The editor's selection context, documented from the shipped code: H1\u2013H4 \xB7 bullet \xB7 numbered \xB7 quote \xB7 B \xB7 I. Medium weight when active; active state is a paper-2 fill; toggleable in Settings. No underline, link, highlights or comments \u2014 those features don't exist in the editor yet; they join the strip when they ship. One flatten amendment: the shipped rounded-sm + shadow-md reconcile to the hairline envelope (WS2 \xA74).",
     full: true,
     pad: 0,
     bg: SEL_BW.off
@@ -3609,7 +3611,7 @@ function SelFormatCard() {
       width: '100%',
       padding: '32px 28px'
     }
-  }, /*#__PURE__*/React.createElement(WSStateLabel, null, "HIGHLIGHT (OR RIGHT-CLICK) A SELECTION"), /*#__PURE__*/React.createElement(WSFrame, {
+  }, /*#__PURE__*/React.createElement(WSStateLabel, null, "Highlight (or right-click) a selection"), /*#__PURE__*/React.createElement(WSFrame, {
     h: 240,
     bg: SEL_BW.white
   }, /*#__PURE__*/React.createElement("div", {
@@ -3655,7 +3657,7 @@ function SelFormatCard() {
     }
   }, /*#__PURE__*/React.createElement("strong", {
     style: {
-      fontWeight: 600
+      fontWeight: 500
     }
   }, "Why a strip and not a menu:"), " a list must be read top-to-bottom every time; a strip is learned once and hit by position. For a selection \u2014 the highest-frequency context in the app \u2014 reading is the wrong cost."), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3682,7 +3684,7 @@ function SelContextMenuCard() {
       width: '100%',
       padding: '32px 28px'
     }
-  }, /*#__PURE__*/React.createElement(WSStateLabel, null, "RIGHT-CLICK ON A DIRECTORY CARD"), /*#__PURE__*/React.createElement(WSFrame, {
+  }, /*#__PURE__*/React.createElement(WSStateLabel, null, "Right-click on a directory card"), /*#__PURE__*/React.createElement(WSFrame, {
     h: 320,
     bg: SEL_BW.white
   }, /*#__PURE__*/React.createElement("div", {
@@ -3700,16 +3702,16 @@ function SelContextMenuCard() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: SEL_MN,
-      fontSize: 9,
+      fontFamily: SEL_SS,
+      fontSize: 12,
       color: SEL_BW.ink3,
-      letterSpacing: 1
+      letterSpacing: 0
     }
-  }, "CH. 7 \xB7 DRAFT"), /*#__PURE__*/React.createElement("div", {
+  }, "Ch. 7 \xB7 Draft"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: SEL_SF,
       fontSize: 15,
-      fontWeight: 500,
+      fontWeight: 400,
       color: SEL_BW.ink,
       letterSpacing: -0.2,
       margin: '6px 0 4px',
@@ -3732,7 +3734,7 @@ function SelContextMenuCard() {
     style: {
       width: 6,
       height: 6,
-      borderRadius: 6,
+      borderRadius: 0,
       background: SEL_BW.ink,
       position: 'absolute',
       left: -3,
@@ -3743,7 +3745,9 @@ function SelContextMenuCard() {
     y: 6,
     pad: 0,
     w: 210
-  }, /*#__PURE__*/React.createElement(Menu, null, /*#__PURE__*/React.createElement(MenuItem, {
+  }, /*#__PURE__*/React.createElement(Menu, {
+    w: 208
+  }, /*#__PURE__*/React.createElement(MenuItem, {
     label: "Open"
   }), /*#__PURE__*/React.createElement(MenuItem, {
     label: "Open in split",
@@ -3791,14 +3795,14 @@ function WS1V2App() {
     ConfirmDialogSection = _window.ConfirmDialogSection,
     DrawerSection = _window.DrawerSection,
     SheetSection = _window.SheetSection;
-  var changes = [['REVISED', 'v2.1 — grounded in the real repo: the selection-context floor is src/editor/plugins/FloatingToolbar.tsx (H1–H4 · lists · quote · B · I). The strip first drawn here came from the lotem FormatPopover mockup, which is not shipped code. Highlights/comments join the strip when their features ship.'], ['REVISED', "The ContextMenu section is replaced by a Selection-context ruling: right-click on a text selection is the shipped format strip \u2014 always. The vertical ContextMenu is restricted to non-editor surfaces. v1\u2019s 9-item list-for-a-selection is struck in full."], ['REVISED', "Highlight tokens corrected to the shipped values (#fff3a8 \xB7 #ffd6e0 \xB7 #cfe3fa \xB7 #d6ebcf \xB7 #e0cff0) \u2014 v1 demos had invented their own hexes. The shadcn flatten ruling (WS2 \xA74) covers the strip\u2019s rounded corners and shadow."], ['CUT', "\u201CPin to top\u201D from the directory ContextMenu (posture 02). \u201COpen in new pane\u201D \u2192 \u201COpen in split\u201D, the mode\u2019s real name."], ['REVISED', "North-star card corrected: the dock roster it points to is WS4 v2\u2019s three (History \xB7 Citations \xB7 Annotations), not v1\u2019s four. A floor map assigns every primitive its shipped floor or declares it new."], ['REVISED', "v1\u2019s in-context compositions are superseded: the Backups composition belongs to WS3 v2\u2019s rehomed screen; the format-menu composition is replaced by the FormatPopover ruling here."], ['KEPT', 'Popover, Menu grammar, Tooltip, Dialog, ConfirmDialog, Drawer, Sheet — reused from v1 unchanged. The envelope locks held. Dialog titles name the action, never the doc.']];
+  var changes = [['Revised', 'v2.1 — grounded in the real repo: the selection-context floor is src/editor/plugins/FloatingToolbar.tsx (H1–H4 · lists · quote · B · I). The strip first drawn here came from the lotem FormatPopover mockup, which is not shipped code. Highlights/comments join the strip when their features ship.'], ['Revised', "The ContextMenu section is replaced by a Selection-context ruling: right-click on a text selection is the shipped format strip \u2014 always. The vertical ContextMenu is restricted to non-editor surfaces. v1\u2019s 9-item list-for-a-selection is struck in full."], ['Revised', "Highlight tokens corrected to the shipped values (#fff3a8 \xB7 #ffd6e0 \xB7 #cfe3fa \xB7 #d6ebcf \xB7 #e0cff0) \u2014 v1 demos had invented their own hexes. The shadcn flatten ruling (WS2 \xA74) covers the strip\u2019s rounded corners and shadow."], ['Cut', "\u201CPin to top\u201D from the directory ContextMenu (posture 02). \u201COpen in new pane\u201D \u2192 \u201COpen in split\u201D, the mode\u2019s real name."], ['Revised', "North-star card corrected: the dock roster it points to is WS4 v2\u2019s three (History \xB7 Citations \xB7 Annotations), not v1\u2019s four. A floor map assigns every primitive its shipped floor or declares it new."], ['Revised', "v1\u2019s in-context compositions are superseded: the Backups composition belongs to WS3 v2\u2019s rehomed screen; the format-menu composition is replaced by the FormatPopover ruling here."], ['Kept', 'Popover, Menu grammar, Tooltip, Dialog, ConfirmDialog, Drawer, Sheet — reused from v1 unchanged. The envelope locks held. Dialog titles name the action, never the doc.']];
   return /*#__PURE__*/React.createElement(V2Page, null, /*#__PURE__*/React.createElement(V2Header, {
     n: 1,
     title: "The overlay layer",
     tail: "popovers, menus, dialogs, drawers, sheets.",
     lede: /*#__PURE__*/React.createElement("span", null, "The transient chrome, re-judged against the postures contract. Most of v1 survives \u2014 the envelope was right. What changes is jurisdiction: ", /*#__PURE__*/React.createElement("strong", null, "the editor's selection context belongs to the shipped FormatPopover strip,"), " and the vertical menu stays off the writing surface."),
     note: "v1 is preserved unchanged for the record. Read the delta strip below and you've reviewed this document.",
-    status: "DRAFT"
+    status: "Draft"
   }), /*#__PURE__*/React.createElement(V2Changes, {
     rows: changes
   }), /*#__PURE__*/React.createElement(SelRulesSection, null), /*#__PURE__*/React.createElement(PopoverSection, null), /*#__PURE__*/React.createElement(MenuSection, null), /*#__PURE__*/React.createElement(SelSection, null), /*#__PURE__*/React.createElement(TooltipSection, null), /*#__PURE__*/React.createElement(DialogSection, null), /*#__PURE__*/React.createElement(ConfirmDialogSection, null), /*#__PURE__*/React.createElement(DrawerSection, null), /*#__PURE__*/React.createElement(SheetSection, null), /*#__PURE__*/React.createElement(window.V2Section, {
@@ -3810,7 +3814,7 @@ function WS1V2App() {
     scale: "0.93",
     screens: "select,styles,sort,confirm,savever"
   })), /*#__PURE__*/React.createElement(V2Footer, {
-    left: "WORKSTREAM 01 \xB7 v2 \xB7 DRAFT \xB7 FormatPopover is the floor \xB7 ContextMenu off the editor"
+    left: "Workstream 01 \xB7 v2 \xB7 draft \xB7 FormatPopover is the floor \xB7 ContextMenu off the editor"
   }));
 }
 window.__WS1V2App = WS1V2App;

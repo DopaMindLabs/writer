@@ -31,8 +31,8 @@
   }
   .frame-label {
     position:absolute; top:-26px; left:0;
-    font-family:var(--mono); font-size:10px; letter-spacing:1.2px;
-    color:#555; text-transform:uppercase;
+    font-family:var(--sans); font-size:12px; letter-spacing:0;
+    color:#555; text-transform:none;
   }
   .frame-label b { color:#111; font-weight:500; }
 
@@ -44,7 +44,7 @@
   .world-rail .brand { font-family:var(--serif); font-size:22px; color:var(--ink); letter-spacing:-.5px; }
   .world-rail .world {
     width:32px; height:32px; background:var(--ink); color:#fff;
-    font-family:var(--sans); font-size:11px; font-weight:500;
+    font-family:var(--sans); font-size:12px; font-weight:500;
     display:flex; align-items:center; justify-content:center;
   }
   .world-rail .add {
@@ -52,8 +52,8 @@
     font-size:16px; display:flex; align-items:center; justify-content:center;
   }
   .world-rail .ver {
-    margin-top:auto; font-family:var(--mono); font-size:9px; color:var(--ink4);
-    writing-mode:vertical-rl; transform:rotate(180deg); letter-spacing:1px;
+    margin-top:auto; font-family:var(--sans); font-size:12px; color:var(--ink3);
+    writing-mode:vertical-rl; transform:rotate(180deg); letter-spacing:0;
   }
 
   /* main: full-width topbar on top; thumbs · content · panel · rail
@@ -68,12 +68,12 @@
   .crumb .sep { color:var(--ink4); margin:0 8px; }
   .crumb .here { color:var(--ink); }
   .modes { margin-left:auto; display:flex; gap:16px; align-items:center; font-family:var(--sans); font-size:12px; color:var(--ink3); }
-  .modes .m.active { color:var(--ink); font-weight:500; }
+  .modes .m.active { color:var(--ink); font-weight:500; text-decoration:underline; text-underline-offset:4px; }
   .modes .sep { color:var(--rule); }
 
   /* side-panel toggle icon — a tiny window with a filled half */
   .sbic {
-    width:16px; height:12px; border:1.5px solid var(--ink3); position:relative;
+    width:16px; height:12px; border:1px solid var(--ink3); position:relative;
     flex-shrink:0; cursor:pointer;
   }
   .sbic.r::after {
@@ -87,11 +87,11 @@
   .tbic { position:relative; width:13px; height:15px; flex-shrink:0; cursor:pointer; }
   .tbic::before {
     content:''; position:absolute; left:4px; top:0; width:8px; height:11px;
-    border:1.5px solid var(--ink4); background:var(--white);
+    border:1px solid var(--ink4); background:var(--white);
   }
   .tbic::after {
     content:''; position:absolute; left:0; top:3px; width:8px; height:11px;
-    border:1.5px solid var(--ink3); background:var(--white);
+    border:1px solid var(--ink3); background:var(--white);
   }
   .tbic.on::after { background:var(--ink); border-color:var(--ink); }
 
@@ -111,10 +111,10 @@
   }
   .r-rail .rg.on { background:var(--ink); color:var(--white); }
   .r-rail .rg .ct {
-    position:absolute; top:-1px; right:-3px; font-family:var(--mono); font-size:8px;
+    position:absolute; top:-1px; right:-3px; font-family:var(--sans); font-size:12px;
     color:var(--ink3); letter-spacing:0;
   }
-  .r-rail .more { margin-top:auto; letter-spacing:1px; }
+  .r-rail .more { margin-top:auto; letter-spacing:0; }
 
   /* ── panel — opens against the rail; head shares the topbar line ── */
   .r-panel {
@@ -126,13 +126,13 @@
     padding:0 20px; border-bottom:1px solid var(--ruleS);
   }
   .r-panel .head .ti { font-family:var(--sans); font-size:13px; font-weight:500; color:var(--ink); }
-  .r-panel .head .n { font-family:var(--mono); font-size:10px; color:var(--ink4); letter-spacing:.8px; }
+  .r-panel .head .n { font-family:var(--sans); font-size:12px; color:var(--ink3); letter-spacing:0; }
   .r-panel .tabs {
     display:flex; gap:0; border-bottom:1px solid var(--ruleS); flex-shrink:0;
   }
   .r-panel .tabs span {
-    flex:1; text-align:center; padding:9px 0; font-family:var(--mono); font-size:8.5px;
-    letter-spacing:1.2px; color:var(--ink4); cursor:pointer;
+    flex:1; text-align:center; padding:9px 0; font-family:var(--sans); font-size:12px;
+    letter-spacing:0; color:var(--ink3); cursor:pointer;
   }
   .r-panel .tabs span.on { color:var(--ink); border-bottom:1px solid var(--ink); margin-bottom:-1px; }
 
@@ -140,18 +140,18 @@
   .inforow {
     height:32px; display:flex; align-items:center; padding:0 20px; gap:12px;
   }
-  .inforow .k { width:88px; font-family:var(--mono); font-size:9px; letter-spacing:1.2px; color:var(--ink4); }
+  .inforow .k { width:88px; font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--ink3); }
   .inforow .v { font-family:var(--serif); font-size:13.5px; color:var(--ink); }
   .inforow .v.mut { color:var(--ink4); font-style:italic; font-size:12px; }
   .inforow .v.fld { border-bottom:1px solid var(--rule); min-width:90px; }
   .inforule { height:1px; background:var(--ruleS); margin:8px 20px; }
 
-  .hl-entry { padding:12px 20px 12px 14px; border-left:6px solid transparent; }
+  .hl-entry { padding:12px 20px 12px 14px; border-left:3px solid transparent; }
   .hl-entry .q { font-family:var(--serif); font-size:12.5px; color:var(--ink); line-height:1.55; }
-  .hl-entry .t { font-family:var(--mono); font-size:9px; letter-spacing:1px; color:var(--ink4); margin-top:6px; }
+  .hl-entry .t { font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--ink3); margin-top:6px; }
   .hl-group {
-    padding:14px 20px 4px; font-family:var(--mono); font-size:9px;
-    letter-spacing:1.5px; color:var(--ink4);
+    padding:14px 20px 4px; font-family:var(--sans); font-size:12px;
+    letter-spacing:0; color:var(--ink3);
   }
 
   /* thumbnails column — head shares the line, mirror of the rail */
@@ -164,16 +164,16 @@
     gap:12px; padding:16px 0 12px;
   }
   .t-col .foot {
-    padding:10px 0 16px; text-align:center; font-family:var(--mono); font-size:9px;
-    letter-spacing:1px; color:var(--ink4); border-top:1px solid var(--ruleS);
+    padding:10px 0 16px; text-align:center; font-family:var(--sans); font-size:12px;
+    letter-spacing:0; color:var(--ink3); border-top:1px solid var(--ruleS);
   }
   .thumb { display:flex; flex-direction:column; align-items:center; gap:5px; }
   .thumb .pg {
     width:64px; height:84px; background:var(--white); border:1px solid var(--rule);
     position:relative; padding:7px 8px; display:flex; flex-direction:column; gap:3px;
   }
-  .thumb.active .pg { border:1.5px solid var(--ink); }
-  .thumb .n { font-family:var(--mono); font-size:9px; letter-spacing:.8px; color:var(--ink4); }
+  .thumb.active .pg { border:1px solid var(--ink); }
+  .thumb .n { font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--ink3); }
   .thumb.active .n { color:var(--ink); }
   .thumb .ln { height:1px; background:var(--ruleS); }
   .thumb .hl { height:2.5px; }
@@ -183,16 +183,17 @@
   .doc-header h1 { font-family:var(--serif); font-size:44px; font-weight:400; margin:0 0 8px; letter-spacing:-1px; }
   .doc-header .lede { font-family:var(--serif); font-style:italic; font-size:16px; color:var(--ink3); line-height:1.55; max-width:60ch; }
   .doc-header .lede b { font-style:normal; font-weight:500; color:var(--ink); }
-  .doc-header .eyebrow { font-family:var(--mono); font-size:10px; letter-spacing:2px; color:var(--ink3); text-transform:uppercase; margin-bottom:12px; }
-  .anno { position:absolute; font-family:var(--mono); font-size:10px; color:var(--ink3); letter-spacing:1px; text-transform:uppercase; line-height:1.7; }
+  .doc-header .eyebrow { font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--ink3); text-transform:none; margin-bottom:12px; }
+  .anno { position:absolute; font-family:var(--sans); font-size:12px; color:var(--ink3); letter-spacing:0; text-transform:none; line-height:1.7; }
   .anno b { color:var(--ink); font-weight:500; }
+  strong, b { font-weight: 500; }
 </style>
 </head>
 <body>
 
 <!-- ═══════ HEADER ══════════════════════════════════════════════════ -->
 <div class="doc-header">
-  <div class="eyebrow">V3 · ONE MECHANISM FOR DOC AND PDF</div>
+  <div class="eyebrow">V3 · One mechanism for doc and PDF</div>
   <h1>Rail on by default. One icon hides it.</h1>
   <div class="lede">
     The rail is <b>on by default</b>; a <b>side-panel icon in the topbar</b> hides or shows it —
@@ -204,11 +205,11 @@
 
 <!-- ═══════ FRAME A · DOC — ⓘ open via rail ══════════════════════════ -->
 <div class="frame" style="left:80px; top:340px; width:1360px; height:820px;">
-  <div class="frame-label">FRAME A · <b>Doc</b> — rail on (default) · ⓘ glyph opened the info panel directly</div>
+  <div class="frame-label">Frame A · <b>Doc</b> — rail on (default) · ⓘ glyph opened the info panel directly</div>
 
   <div class="world-rail">
     <div class="brand">L</div>
-    <div class="world">TX</div>
+    <div class="world">Tx</div>
     <div class="add">+</div>
     <div class="ver">0.6.0</div>
   </div>
@@ -233,7 +234,7 @@
       <div style="flex:1; display:flex; justify-content:center; overflow:hidden; background:var(--white);">
         <div style="width:600px; padding-top:64px; display:flex; flex-direction:column; gap:16px;">
           <div style="font-family:var(--serif); font-size:30px; letter-spacing:-.5px;">Abstract</div>
-          <div style="font-family:var(--mono); font-size:9px; letter-spacing:1.5px; color:var(--ink4);">DRAFT · REPORT · UPDATED 25M AGO</div>
+          <div style="font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--ink3);">Draft · Report · Updated 25m ago</div>
           <div style="font-family:var(--serif); font-size:15px; color:var(--ink2); line-height:1.75; text-wrap:pretty;">
             We study how cognition unfolds as a trajectory rather than a sequence of
             discrete states, and ask what a dynamical vocabulary buys the working scientist.
@@ -252,28 +253,28 @@
     <div class="r-panel">
       <div class="head">
         <span class="ti">Info</span>
-        <span class="n">ABSTRACT</span>
+        <span class="n">Abstract</span>
       </div>
       <div class="tabs">
-        <span>OUTLINE</span><span class="on">INFO</span><span>HISTORY</span><span>ACTIONS</span>
+        <span>Outline</span><span class="on">Info</span><span>History</span><span>Actions</span>
       </div>
 
       <div style="flex:1; overflow:hidden; padding-top:10px;">
-        <div class="inforow"><span class="k">WORDS</span><span class="v">1,204</span></div>
-        <div class="inforow"><span class="k">CHARACTERS</span><span class="v">7,310</span></div>
-        <div class="inforow"><span class="k">UPDATED</span><span class="v">25m ago</span></div>
+        <div class="inforow"><span class="k">Words</span><span class="v">1,204</span></div>
+        <div class="inforow"><span class="k">Characters</span><span class="v">7,310</span></div>
+        <div class="inforow"><span class="k">Updated</span><span class="v">25m ago</span></div>
         <div class="inforule"></div>
-        <div class="inforow"><span class="k">SECTION</span><span class="v">Report</span></div>
-        <div class="inforow"><span class="k">STATUS</span><span class="v">Draft&nbsp;&nbsp;<span style="color:var(--ink4); font-family:var(--sans); font-size:11px;">⌄</span></span></div>
+        <div class="inforow"><span class="k">Section</span><span class="v">Report</span></div>
+        <div class="inforow"><span class="k">Status</span><span class="v">Draft&nbsp;&nbsp;<span style="color:var(--ink4); font-family:var(--sans); font-size:12px;">⌄</span></span></div>
         <div class="inforule"></div>
-        <div class="inforow"><span class="k">WORD LIMIT</span><span class="v fld mut">&nbsp;</span></div>
-        <div class="inforow"><span class="k">CHAR LIMIT</span><span class="v fld mut">&nbsp;</span></div>
-        <div class="inforow"><span class="k">DUE DATE</span><span class="v fld mut">dd / mm / yyyy</span></div>
+        <div class="inforow"><span class="k">Word limit</span><span class="v fld mut">&nbsp;</span></div>
+        <div class="inforow"><span class="k">Char limit</span><span class="v fld mut">&nbsp;</span></div>
+        <div class="inforow"><span class="k">Due date</span><span class="v fld mut">dd / mm / yyyy</span></div>
       </div>
 
       <div style="border-top:1px solid var(--ruleS); padding:10px 20px;
-                    font-family:var(--mono); font-size:9px; letter-spacing:1px; color:var(--ink4);">
-        PER-DOC · REMEMBERED
+                    font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--ink3);">
+        Per-doc · Remembered
       </div>
     </div>
 
@@ -292,11 +293,11 @@
 
 <!-- ═══════ FRAME B · DOC — rail hidden via the topbar icon ══════════ -->
 <div class="frame" style="left:80px; top:1280px; width:1360px; height:560px;">
-  <div class="frame-label">FRAME B · <b>Doc, rail hidden</b> — the side-panel icon is the only trace; state remembered per doc</div>
+  <div class="frame-label">Frame B · <b>Doc, rail hidden</b> — the side-panel icon is the only trace; state remembered per doc</div>
 
   <div class="world-rail">
     <div class="brand">L</div>
-    <div class="world">TX</div>
+    <div class="world">Tx</div>
     <div class="add">+</div>
     <div class="ver">0.6.0</div>
   </div>
@@ -336,11 +337,11 @@
 
 <!-- ═══════ FRAME C · PDF — at rest, white ground ════════════════════ -->
 <div class="frame" style="left:80px; top:1960px; width:1360px; height:940px;">
-  <div class="frame-label">FRAME C · <b>PDF at rest</b> — white ground · left icon for thumbnails · rail carries the ticks</div>
+  <div class="frame-label">Frame C · <b>PDF at rest</b> — white ground · left icon for thumbnails · rail carries the ticks</div>
 
   <div class="world-rail">
     <div class="brand">L</div>
-    <div class="world">TX</div>
+    <div class="world">Tx</div>
     <div class="add">+</div>
     <div class="ver">0.6.0</div>
   </div>
@@ -371,8 +372,8 @@
                       border:1px solid var(--rule); box-shadow:0 2px 14px rgba(0,0,0,.04);
                       padding:52px 56px; position:relative; display:flex; flex-direction:column; gap:15px;">
 
-          <div style="font-family:var(--mono); font-size:9px; color:var(--ink4); letter-spacing:1.5px; margin-bottom:6px;">
-            §2.3 · TRAJECTORIES OF CHANGE
+          <div style="font-family:var(--sans); font-size:12px; color:var(--ink3); letter-spacing:0; margin-bottom:6px;">
+            §2.3 · Trajectories of change
           </div>
 
           <div style="font-family:var(--serif); font-size:14.5px; color:var(--ink); line-height:1.7; text-wrap:pretty;">
@@ -405,8 +406,8 @@
           </div>
 
           <div style="margin-top:auto; display:flex; justify-content:space-between;
-                        font-family:var(--mono); font-size:9px; color:var(--ink4); letter-spacing:1px;">
-            <span>DYNAMIC SYSTEMS THEORY</span><span>12</span>
+                        font-family:var(--sans); font-size:12px; color:var(--ink3); letter-spacing:0;">
+            <span>Dynamic systems theory</span><span>12</span>
           </div>
         </div>
 
@@ -419,7 +420,7 @@
 
         <!-- pager -->
         <div style="position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
-                     font-family:var(--mono); font-size:11px; letter-spacing:2px; color:var(--ink3);">
+                     font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--ink3);">
           ‹&nbsp;&nbsp;&nbsp;12 / 55&nbsp;&nbsp;&nbsp;›
         </div>
       </div>
@@ -439,11 +440,11 @@
 
 <!-- ═══════ FRAME D · PDF — thumbnails + highlights open ═════════════ -->
 <div class="frame" style="left:80px; top:3020px; width:1360px; height:940px;">
-  <div class="frame-label">FRAME D · <b>PDF, both sides open</b> — ▤ thumbnails left · ¶ highlights right · all below the menu bar</div>
+  <div class="frame-label">Frame D · <b>PDF, both sides open</b> — ▤ thumbnails left · ¶ highlights right · all below the menu bar</div>
 
   <div class="world-rail">
     <div class="brand">L</div>
-    <div class="world">TX</div>
+    <div class="world">Tx</div>
     <div class="add">+</div>
     <div class="ver">0.6.0</div>
   </div>
@@ -482,7 +483,7 @@
             <div class="ln" style="width:80%;"></div>
           </div><div class="n">3</div>
         </div>
-        <div style="font-family:var(--mono); font-size:9px; color:var(--ink4); letter-spacing:2px;">···</div>
+        <div style="font-family:var(--sans); font-size:12px; color:var(--ink3); letter-spacing:0;">···</div>
         <div class="thumb">
           <div class="pg">
             <div class="ln"></div><div class="ln" style="width:85%;"></div>
@@ -516,8 +517,8 @@
                       border:1px solid var(--rule); box-shadow:0 2px 14px rgba(0,0,0,.04);
                       padding:48px 52px; position:relative; display:flex; flex-direction:column; gap:14px;">
 
-          <div style="font-family:var(--mono); font-size:9px; color:var(--ink4); letter-spacing:1.5px; margin-bottom:6px;">
-            §2.3 · TRAJECTORIES OF CHANGE
+          <div style="font-family:var(--sans); font-size:12px; color:var(--ink3); letter-spacing:0; margin-bottom:6px;">
+            §2.3 · Trajectories of change
           </div>
 
           <div style="font-family:var(--serif); font-size:14px; color:var(--ink); line-height:1.7; text-wrap:pretty;">
@@ -547,14 +548,14 @@
           </div>
 
           <div style="margin-top:auto; display:flex; justify-content:space-between;
-                        font-family:var(--mono); font-size:9px; color:var(--ink4); letter-spacing:1px;">
-            <span>DYNAMIC SYSTEMS THEORY</span><span>12</span>
+                        font-family:var(--sans); font-size:12px; color:var(--ink3); letter-spacing:0;">
+            <span>Dynamic systems theory</span><span>12</span>
           </div>
         </div>
 
         <!-- pager -->
         <div style="position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
-                     font-family:var(--mono); font-size:11px; letter-spacing:2px; color:var(--ink3);">
+                     font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--ink3);">
           ‹&nbsp;&nbsp;&nbsp;12 / 55&nbsp;&nbsp;&nbsp;›
         </div>
       </div>
@@ -570,29 +571,29 @@
         <div class="hl-group">P. 12</div>
         <div class="hl-entry" style="border-left-color:#fff3a8;">
           <div class="q">A dynamic system is one whose state changes over time according to a fixed rule.</div>
-          <div class="t">2:04 PM</div>
+          <div class="t">2:04 pm</div>
         </div>
         <div class="hl-entry" style="border-left-color:#cfe3fa; background:var(--off);">
           <div class="q">Initial conditions matter: nearby starting points may diverge without limit.</div>
           <div class="q" style="font-style:italic; color:var(--ink3); margin-top:6px;">↳ use this for the section on why my model needs a warm-up window.</div>
-          <div class="t">2:07 PM · NOTE</div>
+          <div class="t">2:07 pm · Note</div>
         </div>
         <div class="hl-entry" style="border-left-color:#d6ebcf;">
           <div class="q">The rule itself may depend on history, so the past shapes the response of the present…</div>
-          <div class="t">2:09 PM</div>
+          <div class="t">2:09 pm</div>
         </div>
         <div class="hl-group">P. 3</div>
         <div class="hl-entry" style="border-left-color:#ffd6e0;">
           <div class="q" style="color:var(--ink3);">Cognition is what the whole embodied system does over time…</div>
-          <div class="t">YESTERDAY</div>
+          <div class="t">Yesterday</div>
         </div>
       </div>
 
       <div style="border-top:1px solid var(--ruleS); padding:12px 20px;
                     display:flex; flex-direction:column; gap:6px;">
-        <span style="font-family:var(--mono); font-size:9px; letter-spacing:1.2px; color:var(--ink);
-                       border-bottom:1px solid var(--ink); padding-bottom:2px; align-self:flex-start;">+ ADD TO BRAIN SPACE</span>
-        <span style="font-family:var(--serif); font-style:italic; font-size:11px; color:var(--ink4);">
+        <span style="font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--ink);
+                       border-bottom:1px solid var(--ink); padding-bottom:2px; align-self:flex-start;">+ Add to brain space</span>
+        <span style="font-family:var(--serif); font-style:italic; font-size:12px; color:var(--ink4);">
           optional — files the pdf and these 4 as cards
         </span>
       </div>
@@ -613,9 +614,9 @@
 
 <!-- ═══════ side annotations ═════════════════════════════════════════ -->
 <div class="anno" style="left:1480px; top:340px; max-width:290px;">
-  <b>THE MECHANISM</b> · agreed<br/>
+  <b>The mechanism</b> · agreed<br/>
   <br/>
-  · rail ON by default; the side-panel<br/>
+  · rail on by default; the side-panel<br/>
   &nbsp;&nbsp;icon in the topbar hides / shows it<br/>
   · the menu bar keeps full width —<br/>
   &nbsp;&nbsp;rail + panels hang below its line<br/>
@@ -628,7 +629,7 @@
 </div>
 
 <div class="anno" style="left:1480px; top:1280px; max-width:290px;">
-  <b>HIDDEN, NOT LOST</b><br/>
+  <b>Hidden, not lost</b><br/>
   <br/>
   the icon stays in the topbar —<br/>
   the entry point never disappears;<br/>
@@ -636,7 +637,7 @@
 </div>
 
 <div class="anno" style="left:1480px; top:1960px; max-width:290px;">
-  <b>PDF ON WHITE</b><br/>
+  <b>PDF on white</b><br/>
   <br/>
   · reading ground is white; the page<br/>
   &nbsp;&nbsp;is held by a hairline + soft shadow<br/>
@@ -648,7 +649,7 @@
 </div>
 
 <div class="anno" style="left:1480px; top:3020px; max-width:290px;">
-  <b>BOTH SIDES OPEN</b><br/>
+  <b>Both sides open</b><br/>
   <br/>
   · topbar spans the whole window;<br/>
   &nbsp;&nbsp;thumbnails · panel · rail all<br/>
@@ -691,12 +692,12 @@
     font:400 15px/1.4 'Geist',system-ui,sans-serif;letter-spacing:0;display:flex;flex-direction:column}
   .wp button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;text-align:left;cursor:pointer;letter-spacing:0}
   .wp h3,.wp h4,.wp p{margin:0;letter-spacing:0} .wp svg{display:block;flex:none}
-  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:600;font-size:15px;line-height:1.2}
+  .wp-st{height:47px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-weight:500;font-size:15px;line-height:1.2}
   .wp-st i{display:flex;gap:5px;align-items:center}
   .wp-top{height:52px;flex:none;display:flex;align-items:center;padding:0 4px;border-bottom:1px solid var(--rule)}
   .wp .wp-ib{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink)}
   .wp .wp-ib.on{background:var(--ink);color:#fff}
-  .wp-tt{flex:1;min-width:0;font:500 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  .wp-tt{flex:1;min-width:0;font:400 17px/1.2 'Source Serif 4',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
   .wp-tt small{font:400 12px/1 'Geist',system-ui,sans-serif;color:var(--ink3);margin-left:8px}
   .wp-body{flex:1;min-height:0;overflow:hidden;position:relative}
   .wp-tabs{flex:none;display:flex;height:90px;padding-bottom:34px;border-top:1px solid var(--rule);background:#fff}
@@ -724,7 +725,7 @@
   .wp-sheet.k{padding-bottom:0}
   .wp-grab{width:36px;height:4px;border-radius:2px;background:#d4d4d4;margin:8px auto 0;flex:none}
   .wp-sh{display:flex;align-items:center;min-height:52px;padding:0 4px 0 20px;flex:none}
-  .wp-sh h4{flex:1;font:500 17px/1.2 'Source Serif 4',Georgia,serif}
+  .wp-sh h4{flex:1;font:400 17px/1.2 'Source Serif 4',Georgia,serif}
   .wp-row{display:flex;align-items:center;gap:14px;min-height:52px;width:100%;padding:0 20px;border-bottom:1px solid var(--ruleS);font-size:16px}
   .wp .wp-row{padding:0 20px} .wp .wp-row.last{border-bottom:0}
   .wp-row>span:not(.wp-tg){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wp-row>em{font:400 14px/1.3 'Geist',system-ui,sans-serif;color:var(--ink3);flex:none}
@@ -742,7 +743,7 @@
   .wp-tg.on{background:var(--ink);border-color:var(--ink)} .wp-tg.on::after{left:22px;background:#fff}
   .wp-nav{position:absolute;z-index:3;top:0;bottom:0;left:0;width:326px;background:var(--off);display:flex;flex-direction:column}
   .wp-two{padding:14px 20px;border-bottom:1px solid var(--ruleS);display:block;width:100%}
-  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:500 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
+  .wp .wp-two{padding:13px 20px} .wp-two strong{display:block;font:400 17px/1.3 'Source Serif 4',Georgia,serif} .wp-two span{display:block;margin-top:3px;font-size:14px;color:var(--ink3)}
   .wp-card{position:absolute;background:#fff;border:1px solid var(--rule);padding:12px 14px} .wp-card p{font:400 16px/1.4 'Source Serif 4',Georgia,serif;margin-top:4px}
   .wp-dlg{position:absolute;z-index:3;left:24px;right:24px;background:#fff;border:1px solid var(--rule);padding:24px}
   .wp-dlg h4{font:400 24px/1.2 'Source Serif 4',Georgia,serif} .wp-dlg p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink2)} .wp-act{display:flex;gap:10px;margin-top:24px}
@@ -804,7 +805,7 @@
       ${grp('Your spaces', 'padding:20px 24px 6px')}<div style="padding:0 4px">${row('Hollowmere', { v: '12 documents', e: 'chevron-right' })}${row('Thesis research', { v: '31 documents', e: 'chevron-right' })}${row('Journal', { v: '94 documents', e: 'chevron-right' })}${row('New space', { i: 'plus', last: 1 })}</div>`) + `<div style="flex:none;display:flex;justify-content:space-between;padding:0 24px 40px">${lk('Settings')}${lk('Sync a device')}${lk('Help')}</div>`],
     write: ['Writing, at rest', 'Text starts at 18 px. Every button is at least 44 px.', () => under() + tabs('Write')],
     typing: ['Writing, keyboard open', 'The tabs step aside and a format bar takes their place. Today a phone has no formatting buttons at all.', () => st() + top(bell) + body(`<div class="wp-doc" style="margin-top:-52px">${P(b1)}${P(b2)}${P('Mira walked the long way around the square. She did not look at the tower<span class="wp-caret"></span>')}</div>`) + fmt() + kb()],
-    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:500 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
+    nav: ['Navigation', 'Swipe from the left edge, or tap the menu. Row menus are always visible, since a phone has no hover.', () => under() + tabs('Write') + `<div class="wp-scrim"></div><div class="wp-nav">${st()}<button class="wp-row" style="min-height:60px;border-color:var(--rule)"><span style="font:400 20px/1.2 'Source Serif 4',Georgia,serif">Hollowmere</span>${ic('chevrons-up-down', 18)}</button><div style="flex:1;overflow:hidden">
       ${[['Manuscript', [['The bell-keeper', 1], ['Chapter 2, Tollhouse'], ['Untitled, Tuesday']]], ['World', [['Characters'], ['Places'], ['Lore and rules']]]].map(([g, r]) => `<div style="display:flex;align-items:flex-end;padding-right:4px"><div class="wp-grp" style="flex:1;padding-bottom:12px">${g}</div>${ib('plus', 'Add to ' + g)}</div>${r.map(([n, on]) => `<div style="display:flex;align-items:center;padding-right:4px;${on ? 'background:#fff;box-shadow:inset 2px 0 0 #111' : ''}"><button style="flex:1;height:48px;padding:0 20px;font-size:16px;${on ? 'font-weight:500' : 'color:var(--ink2)'}">${n}</button>${ib('ellipsis-vertical', n + ' menu').replace('var(--ink)', 'inherit')}</div>`).join('')}`).join('')}</div>
       <div style="border-top:1px solid var(--rule);padding-bottom:34px">${row('Library', { i: 'library', v: '18' })}${row('Notebooks', { i: 'notebook-pen', v: '3' })}${row('Home', { i: 'house', last: 1 })}</div></div>`],
     more: ['More', 'Space and app settings only. Anything about the open document sits under its own menu.', () => under() + tabs('More') + sheet(0, sh('More') + grp('Hollowmere', 'padding:4px 20px 6px') + row('Space settings', { i: 'settings' }) + row('Backups', { i: 'history' }) + grp('LIpsum Writer') + row('Settings', { i: 'sliders-horizontal' }) + row('Sync a device', { i: 'smartphone' }) + row('Help', { i: 'circle-help' }) + row('What\u2019s new', { i: 'info', last: 1 }))],
