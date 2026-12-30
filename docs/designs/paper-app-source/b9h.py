@@ -68,7 +68,7 @@ tpage('TabletLibrary','R33 · Tablet, palette library',phead('Palettes',g("searc
 # templates
 tpage('TabletTemplates','R34 · Tablet, templates',phead('Templates',rowbtn('Use four panels','pri','','TabletBlank.dc.html'),'TabletBlank.dc.html'),'',f'<div role="radiogroup" aria-label="Templates" style="padding:12px 64px 0"><div class="r" style="justify-content:space-between;margin-bottom:6px"><span class="cap">Ready-made</span><div style="width:230px">{sw("Leave lines out of exports",True,"min-height:44px")}</div></div>{g4("".join(tcell(k,n,k=="panels") for k,n in TPL)).replace("row-gap:8px","row-gap:14px")}<div class="cap" style="margin:18px 0 10px">Saved by you</div>{g4(tcell("two","Thesis, two panels")+tnew4)}</div>')
 # phone: the list first, then one page for each row
-PPREF=[('Drawing',[('Canvas','PhonePrefPaper.dc.html'),('Arrange buttons','PhoneLayout.dc.html'),('Pen and touch','PhonePrefPen.dc.html')]),('App',[('Appearance','#')]),('Your work',[('Backups','#'),('Storage','#')])]
+PPREF=[('Drawing',[('Canvas','PhonePrefPaper.dc.html'),('Arrange buttons','PhoneLayout.dc.html'),('Pen and touch','PhonePrefPen.dc.html')]),('App',[('Appearance','#')]),('Your work',[('Backups','#'),('Storage','PhoneBinDays.dc.html')])]
 def ppage(path,title,t,back,body,**k):
     k['css']=PGCSS+k.get('css','');board(path,title,390,844,pt(t,g('arrow-left','Back',False,back))+f'<main class="pg lg" style="height:792px;overflow:hidden">{body}</main>',inter=True,**k)
 ppage('PhonePref','S23 · Phone, settings','Settings','PhoneMore.dc.html','<div style="padding:0 16px">'+''.join(sgrp(t,''.join(f'<a href="{h}" class="srow"><span class="sl">{n}</span><span style="display:flex;color:var(--ink-3)">{ic("chevron-right",18)}</span></a>' for n,h in xs)) for t,xs in PPREF)+'</div>')

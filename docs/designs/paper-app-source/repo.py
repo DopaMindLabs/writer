@@ -2,12 +2,12 @@ import json,re,os,shutil,html
 from PIL import Image
 S='/tmp/paper-app/';W=os.environ['WRITER']+'/docs/designs/';D=W+'paper-app/'
 for d in('boards','images','previews'):os.makedirs(D+d,exist_ok=True)
-C=json.load(open(S+'out/project/canvas.json'));B=C['boards'];O=C['order'];assert len(O)==len(B)==149
+C=json.load(open(S+'out/project/canvas.json'));B=C['boards'];O=C['order'];assert len(O)==len(B)==173
 slug={}
 for k in O:
     n=k[:-8];code,name=B[k]['title'].split(' · ',1)
     slug[n]=re.sub(r'[^a-z0-9]+','-',(code+' '+name).lower()).strip('-')
-assert len(set(slug.values()))==149
+assert len(set(slug.values()))==173
 FONT='<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Geist:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">'
 used=set()
 for n,s in slug.items():
@@ -66,6 +66,8 @@ original design, not in these copies.
 - Blank, dots, grid and ruled are a paper setting that can change at any time, not templates.
   Line spacing scales with zoom and canvas size. New canvases start blank.
 - Search starts in the box on the left and shows its results in the gallery.
+- One click in the gallery opens details beside the list, the eye or Space opens quick view, and Open opens the canvas.
+- Deleting moves canvases and elements to a bin. It clears after 30 days, and the number of days is a setting.
 - Handwriting and freehand notes stay as drawn. There is no AI and no handwriting recognition.
 - Traced pictures are left out of exports unless the person turns that off.
 - The 3D stack is for a later version. Its boards are marked "(later)", and

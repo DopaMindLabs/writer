@@ -19,24 +19,24 @@ def tile(a,t,c,href='Main.dc.html'):
     if a=='micro' and href=='Main.dc.html':href='Annotate.dc.html'
     b=f'<span style="position:absolute;right:8px;bottom:8px;width:24px;height:24px;background:#fff;color:#111;display:flex;align-items:center;justify-content:center">{ic("film",14)}</span>' if a=='bird' else ''
     return f'<a href="{href}" style="display:block"><span style="display:block;position:relative;height:188px;border:1px solid var(--rule);background:#fff;overflow:hidden">{img(a,"width:100%;height:100%;object-fit:cover")}{b}</span><span class="ttl" style="display:block;font-size:16px;margin-top:10px">{t}</span><span class="cap" style="display:block;margin-top:2px">{c}</span></a>'
-HR_={'Elements':'ElementsLibrary.dc.html','All canvases':'Gallery.dc.html','field work':'GalleryTag.dc.html'}
+HR_={'Elements':'ElementsLibrary.dc.html','All canvases':'Gallery.dc.html','field work':'GalleryTag.dc.html','Bin':'Bin.dc.html'}
 def nav(items,on):
     return ''.join(f'<a href="{HR_.get(n,"#")}" class="r t" style="gap:10px;padding:6px 20px;{SELG if n==on else ""}">{ic(i,14)}<span style="flex:1">{n}</span><span class="cap">{k}</span></a>' for i,n,k in items)
 TAGS=[('anatomy',2),('field work',3),('thesis',2),('to finish',3)]
 KBD='<span class="cap">⌘K</span>'
 sbox=f'<div style="padding:0 20px 8px"><a href="SearchOpen.dc.html" class="r t" style="height:32px;box-sizing:border-box;gap:8px;padding:0;border-bottom:1px solid var(--rule);color:var(--ink-3)">{ic("search",14)}<span style="flex:1">Search</span>{KBD}</a></div>'
-side=lambda on='All canvases',n=10:f'''<nav aria-label="Albums and tags" class="c" style="width:224px;flex-shrink:0;border-right:1px solid var(--rule);background:var(--paper-2);box-sizing:border-box">
+side=lambda on='All canvases',n=10,b=5:f'''<nav aria-label="Albums and tags" class="c" style="width:224px;flex-shrink:0;border-right:1px solid var(--rule);background:var(--paper-2);box-sizing:border-box">
 <div class="ttl" style="font-size:24px;padding:20px 20px 18px">Paper</div>
 {sbox}
 <div style="padding:0 20px 20px"><a class="pri" href="NewCanvas.dc.html" style="width:100%">{ic("plus",14)}New canvas</a></div>
-{nav([("image","All canvases",n),("blocks","Elements",18)],on)}
+{nav([("image","All canvases",n),("blocks","Elements",18),("trash-2","Bin",b)],on)}
 <div class="cap r" style="padding:20px 12px 6px 20px;justify-content:space-between">Albums{g("folder-plus","New album")}</div>
 {nav([("folder","Thesis figures",3),("folder","Field sketches",3),("folder","Flipbooks",1)],on)}
 <div class="cap r" style="padding:20px 12px 6px 20px;justify-content:space-between">Tags{g("plus","New tag")}</div>
 {nav([("tag",t,k) for t,k in TAGS],on)}
 <span style="flex:1"></span>
 <div style="padding:12px">{g("settings","Settings",False,"PaperPref.dc.html")}</div></nav>'''
-GAL=f'<div style="display:flex;height:100%">{side()}<main style="flex:1;padding:20px 40px;min-width:0"><div class="r" style="height:32px;margin-bottom:24px"><h1 class="ttl" style="font-size:24px">All canvases</h1><span style="flex:1"></span><span class="r" style="margin-right:-6px">{g("arrow-up-down","Sort")}{g("import","Import")}{g("circle-check","Select several",False,"GallerySelect.dc.html")}</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px">{"".join(tile(*t) for t in tiles)}</div></main></div>'
+GAL=f'<div style="display:flex;height:100%">{side()}<main style="flex:1;padding:20px 40px;min-width:0"><div class="r" style="height:32px;margin-bottom:24px"><h1 class="ttl" style="font-size:24px">All canvases</h1><span style="flex:1"></span><span class="r" style="margin-right:-6px">{g("list","Show as a list",False,"GalleryList.dc.html")}{g("arrow-up-down","Sort")}{g("import","Import")}{g("circle-check","Select several",False,"GallerySelect.dc.html")}</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px">{"".join(tile(*t) for t in tiles)}</div></main></div>'
 board('Gallery','B · Gallery',1440,880,GAL,inter=True)
 
 def dk(p,w=288,st=''):

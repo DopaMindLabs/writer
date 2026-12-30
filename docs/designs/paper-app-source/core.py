@@ -131,7 +131,7 @@ def cut(name,cols,rows,i,w,h,st='',alt=''):
     """one cell of a picture that holds many"""
     return f'<span style="display:block;position:relative;width:{w}px;height:{h}px;overflow:hidden;flex-shrink:0;{st}"><img src="@@{name}@@" alt="{alt}" style="display:block;position:absolute;left:{-(i%cols)*w}px;top:{-(i//cols)*h}px;width:{cols*w}px;height:{rows*h}px;max-width:none"></span>'
 el=lambda n,w,st='',alt='':cut('elements',6,3,EL.index(n),w,round(w*.8),st,alt)
-SETS=[('Drawing',[('Canvas','PaperPref'),('Buttons','ToolLayout'),('Pen and touch','Preferences')]),('App',[('Appearance',''),('Shortcuts','')]),('Your work',[('Backups',''),('Storage','')])]
+SETS=[('Drawing',[('Canvas','PaperPref'),('Buttons','ToolLayout'),('Pen and touch','Preferences')]),('App',[('Appearance',''),('Shortcuts','')]),('Your work',[('Backups',''),('Storage','BinDays')])]
 def setpage(on,title,body,right='',lg=False,w=1440,h=880,nw=None,back='Main.dc.html'):
     """the whole window: sections at the left under Back and the word Settings, one section at the right. Same page on computers and tablets"""
     nw=nw or(216 if lg else 240);hh=52 if lg else 56;rh=44 if lg else 32;fs=22 if lg else 24
