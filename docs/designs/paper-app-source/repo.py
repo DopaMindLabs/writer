@@ -2,12 +2,12 @@ import json,re,os,shutil,html
 from PIL import Image
 S='/tmp/paper-app/';W=os.environ['WRITER']+'/docs/designs/';D=W+'paper-app/'
 for d in('boards','images','previews'):os.makedirs(D+d,exist_ok=True)
-C=json.load(open(S+'out/project/canvas.json'));B=C['boards'];O=C['order'];assert len(O)==len(B)==176
+C=json.load(open(S+'out/project/canvas.json'));B=C['boards'];O=C['order'];assert len(O)==len(B)==177
 slug={}
 for k in O:
     n=k[:-8];code,name=B[k]['title'].split(' · ',1)
     slug[n]=re.sub(r'[^a-z0-9]+','-',(code+' '+name).lower()).strip('-')
-assert len(set(slug.values()))==176
+assert len(set(slug.values()))==177
 FONT='<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Geist:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">'
 used=set()
 for n,s in slug.items():
@@ -60,7 +60,7 @@ original design, not in these copies.
   which buttons are on screen and where a tool's menu opens. The rest wait at the top of More, as
   icons with names.
 - The menu of a tool joins the tools as one box and opens towards the drawing. It has a soft shadow and no
-  border. Bars and every other pop-up keep a thin grey border.
+  border. Settings of one choice, such as Round corners for Rectangle, open under its row. Bars and every other pop-up keep a thin grey border.
   Minimal shows only size and opacity for its pen.
 - A tool picked from More joins the bar until another tool is chosen.
 - Paper pages inside Writer can use the same Minimal layout. Page buttons wait in the page menu.

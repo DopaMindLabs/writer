@@ -22,7 +22,7 @@ original design, not in these copies.
   which buttons are on screen and where a tool's menu opens. The rest wait at the top of More, as
   icons with names.
 - The menu of a tool joins the tools as one box and opens towards the drawing. It has a soft shadow and no
-  border. Bars and every other pop-up keep a thin grey border.
+  border. Settings of one choice, such as Round corners for Rectangle, open under its row. Bars and every other pop-up keep a thin grey border.
   Minimal shows only size and opacity for its pen.
 - A tool picked from More joins the bar until another tool is chosen.
 - Paper pages inside Writer can use the same Minimal layout. Page buttons wait in the page menu.
@@ -61,7 +61,7 @@ original design, not in these copies.
 | J · Symmetry | [HTML](./boards/j-symmetry.html) | [PNG](./previews/j-symmetry.png) | 1440 × 880 |
 | P · Full screen, dark | [HTML](./boards/p-full-screen-dark.html) | [PNG](./previews/p-full-screen-dark.png) | 1440 × 880 |
 | Q · Inside Writer | [HTML](./boards/q-inside-writer.html) | [PNG](./previews/q-inside-writer.png) | 1440 × 880 |
-| M · Menu of each tool | [HTML](./boards/m-menu-of-each-tool.html) | [PNG](./previews/m-menu-of-each-tool.png) | 1144 × 980 |
+| M · Menu of each tool | [HTML](./boards/m-menu-of-each-tool.html) | [PNG](./previews/m-menu-of-each-tool.png) | 1144 × 1100 |
 
 ### Gallery and search
 
@@ -77,6 +77,35 @@ original design, not in these copies.
 | W2 · Search, results in the gallery | [HTML](./boards/w2-search-results-in-the-gallery.html) | [PNG](./previews/w2-search-results-in-the-gallery.png) | 1440 × 880 |
 | W3 · Find by look, no typing | [HTML](./boards/w3-find-by-look-no-typing.html) | [PNG](./previews/w3-find-by-look-no-typing.png) | 1440 × 880 |
 | W5 · Search, misspelt | [HTML](./boards/w5-search-misspelt.html) | [PNG](./previews/w5-search-misspelt.png) | 1440 × 880 |
+
+### Gallery details and bin
+
+| Board | Open | Picture | Size |
+|---|---|---|---|
+| AA1 · Gallery as a list, details open | [HTML](./boards/aa1-gallery-as-a-list-details-open.html) | [PNG](./previews/aa1-gallery-as-a-list-details-open.png) | 1440 × 880 |
+| AA2 · Quick view of a canvas | [HTML](./boards/aa2-quick-view-of-a-canvas.html) | [PNG](./previews/aa2-quick-view-of-a-canvas.png) | 1440 × 880 |
+| AA5 · Gallery as pictures, details open | [HTML](./boards/aa5-gallery-as-pictures-details-open.html) | [PNG](./previews/aa5-gallery-as-pictures-details-open.png) | 1440 × 880 |
+| AA3 · Elements as a list, details open | [HTML](./boards/aa3-elements-as-a-list-details-open.html) | [PNG](./previews/aa3-elements-as-a-list-details-open.png) | 1440 × 880 |
+| AA4 · Quick view of an element | [HTML](./boards/aa4-quick-view-of-an-element.html) | [PNG](./previews/aa4-quick-view-of-an-element.png) | 1440 × 880 |
+| AA6 · Bin | [HTML](./boards/aa6-bin.html) | [PNG](./previews/aa6-bin.png) | 1440 × 880 |
+| AA7 · Empty the bin, asks first | [HTML](./boards/aa7-empty-the-bin-asks-first.html) | [PNG](./previews/aa7-empty-the-bin-asks-first.png) | 1440 × 880 |
+| AA8 · Settings, storage, days in the bin | [HTML](./boards/aa8-settings-storage-days-in-the-bin.html) | [PNG](./previews/aa8-settings-storage-days-in-the-bin.png) | 1440 × 880 |
+| R40 · Tablet, gallery as a list, details open | [HTML](./boards/r40-tablet-gallery-as-a-list-details-open.html) | [PNG](./previews/r40-tablet-gallery-as-a-list-details-open.png) | 1194 × 834 |
+| R41 · Tablet, quick view of a canvas | [HTML](./boards/r41-tablet-quick-view-of-a-canvas.html) | [PNG](./previews/r41-tablet-quick-view-of-a-canvas.png) | 1194 × 834 |
+| R42 · Tablet, elements as a list, details open | [HTML](./boards/r42-tablet-elements-as-a-list-details-open.html) | [PNG](./previews/r42-tablet-elements-as-a-list-details-open.png) | 1194 × 834 |
+| R43 · Tablet, quick view of an element | [HTML](./boards/r43-tablet-quick-view-of-an-element.html) | [PNG](./previews/r43-tablet-quick-view-of-an-element.png) | 1194 × 834 |
+| R44 · Tablet upright, details under the list | [HTML](./boards/r44-tablet-upright-details-under-the-list.html) | [PNG](./previews/r44-tablet-upright-details-under-the-list.png) | 834 × 1194 |
+| R45 · Tablet, bin | [HTML](./boards/r45-tablet-bin.html) | [PNG](./previews/r45-tablet-bin.png) | 1194 × 834 |
+| R46 · Tablet, settings, days in the bin | [HTML](./boards/r46-tablet-settings-days-in-the-bin.html) | [PNG](./previews/r46-tablet-settings-days-in-the-bin.png) | 1194 × 834 |
+| S41 · Phone, albums, tags and bin | [HTML](./boards/s41-phone-albums-tags-and-bin.html) | [PNG](./previews/s41-phone-albums-tags-and-bin.png) | 390 × 844 |
+| S33 · Phone, gallery as a list | [HTML](./boards/s33-phone-gallery-as-a-list.html) | [PNG](./previews/s33-phone-gallery-as-a-list.png) | 390 × 844 |
+| S34 · Phone, canvas details | [HTML](./boards/s34-phone-canvas-details.html) | [PNG](./previews/s34-phone-canvas-details.png) | 390 × 844 |
+| S35 · Phone, quick view of a canvas | [HTML](./boards/s35-phone-quick-view-of-a-canvas.html) | [PNG](./previews/s35-phone-quick-view-of-a-canvas.png) | 390 × 844 |
+| S36 · Phone, elements as a list | [HTML](./boards/s36-phone-elements-as-a-list.html) | [PNG](./previews/s36-phone-elements-as-a-list.png) | 390 × 844 |
+| S37 · Phone, element details | [HTML](./boards/s37-phone-element-details.html) | [PNG](./previews/s37-phone-element-details.png) | 390 × 844 |
+| S38 · Phone, quick view of an element | [HTML](./boards/s38-phone-quick-view-of-an-element.html) | [PNG](./previews/s38-phone-quick-view-of-an-element.png) | 390 × 844 |
+| S39 · Phone, bin | [HTML](./boards/s39-phone-bin.html) | [PNG](./previews/s39-phone-bin.png) | 390 × 844 |
+| S40 · Phone, settings, days in the bin | [HTML](./boards/s40-phone-settings-days-in-the-bin.html) | [PNG](./previews/s40-phone-settings-days-in-the-bin.png) | 390 × 844 |
 
 ### Starting and paper
 
@@ -178,6 +207,7 @@ original design, not in these copies.
 | O20 · Painting, Brush open | [HTML](./boards/o20-painting-brush-open.html) | [PNG](./previews/o20-painting-brush-open.png) | 1440 × 880 |
 | O21 · Minimal, Pen open | [HTML](./boards/o21-minimal-pen-open.html) | [PNG](./previews/o21-minimal-pen-open.png) | 1440 × 880 |
 | O19 · Minimal, Shapes picked from More | [HTML](./boards/o19-minimal-shapes-picked-from-more.html) | [PNG](./previews/o19-minimal-shapes-picked-from-more.png) | 1440 × 880 |
+| O22 · Settings of each shape | [HTML](./boards/o22-settings-of-each-shape.html) | [PNG](./previews/o22-settings-of-each-shape.png) | 784 × 1010 |
 | R35 · Tablet, Sketching, More menu | [HTML](./boards/r35-tablet-sketching-more-menu.html) | [PNG](./previews/r35-tablet-sketching-more-menu.png) | 1194 × 834 |
 | R36 · Tablet, Painting, More menu | [HTML](./boards/r36-tablet-painting-more-menu.html) | [PNG](./previews/r36-tablet-painting-more-menu.png) | 1194 × 834 |
 | R37 · Tablet, Diagrams, Shapes open | [HTML](./boards/r37-tablet-diagrams-shapes-open.html) | [PNG](./previews/r37-tablet-diagrams-shapes-open.png) | 1194 × 834 |
@@ -191,35 +221,6 @@ original design, not in these copies.
 | S32 · Phone, Diagrams, More tools open | [HTML](./boards/s32-phone-diagrams-more-tools-open.html) | [PNG](./previews/s32-phone-diagrams-more-tools-open.png) | 390 × 844 |
 | Q2 · Inside Writer, Minimal | [HTML](./boards/q2-inside-writer-minimal.html) | [PNG](./previews/q2-inside-writer-minimal.png) | 1440 × 880 |
 | Q3 · Inside Writer, Minimal, More menu | [HTML](./boards/q3-inside-writer-minimal-more-menu.html) | [PNG](./previews/q3-inside-writer-minimal-more-menu.png) | 1440 × 880 |
-
-### Gallery details and bin
-
-| Board | Open | Picture | Size |
-|---|---|---|---|
-| AA1 · Gallery as a list, details open | [HTML](./boards/aa1-gallery-as-a-list-details-open.html) | [PNG](./previews/aa1-gallery-as-a-list-details-open.png) | 1440 × 880 |
-| AA2 · Quick view of a canvas | [HTML](./boards/aa2-quick-view-of-a-canvas.html) | [PNG](./previews/aa2-quick-view-of-a-canvas.png) | 1440 × 880 |
-| AA5 · Gallery as pictures, details open | [HTML](./boards/aa5-gallery-as-pictures-details-open.html) | [PNG](./previews/aa5-gallery-as-pictures-details-open.png) | 1440 × 880 |
-| AA3 · Elements as a list, details open | [HTML](./boards/aa3-elements-as-a-list-details-open.html) | [PNG](./previews/aa3-elements-as-a-list-details-open.png) | 1440 × 880 |
-| AA4 · Quick view of an element | [HTML](./boards/aa4-quick-view-of-an-element.html) | [PNG](./previews/aa4-quick-view-of-an-element.png) | 1440 × 880 |
-| AA6 · Bin | [HTML](./boards/aa6-bin.html) | [PNG](./previews/aa6-bin.png) | 1440 × 880 |
-| AA7 · Empty the bin, asks first | [HTML](./boards/aa7-empty-the-bin-asks-first.html) | [PNG](./previews/aa7-empty-the-bin-asks-first.png) | 1440 × 880 |
-| AA8 · Settings, storage, days in the bin | [HTML](./boards/aa8-settings-storage-days-in-the-bin.html) | [PNG](./previews/aa8-settings-storage-days-in-the-bin.png) | 1440 × 880 |
-| R40 · Tablet, gallery as a list, details open | [HTML](./boards/r40-tablet-gallery-as-a-list-details-open.html) | [PNG](./previews/r40-tablet-gallery-as-a-list-details-open.png) | 1194 × 834 |
-| R41 · Tablet, quick view of a canvas | [HTML](./boards/r41-tablet-quick-view-of-a-canvas.html) | [PNG](./previews/r41-tablet-quick-view-of-a-canvas.png) | 1194 × 834 |
-| R42 · Tablet, elements as a list, details open | [HTML](./boards/r42-tablet-elements-as-a-list-details-open.html) | [PNG](./previews/r42-tablet-elements-as-a-list-details-open.png) | 1194 × 834 |
-| R43 · Tablet, quick view of an element | [HTML](./boards/r43-tablet-quick-view-of-an-element.html) | [PNG](./previews/r43-tablet-quick-view-of-an-element.png) | 1194 × 834 |
-| R44 · Tablet upright, details under the list | [HTML](./boards/r44-tablet-upright-details-under-the-list.html) | [PNG](./previews/r44-tablet-upright-details-under-the-list.png) | 834 × 1194 |
-| R45 · Tablet, bin | [HTML](./boards/r45-tablet-bin.html) | [PNG](./previews/r45-tablet-bin.png) | 1194 × 834 |
-| R46 · Tablet, settings, days in the bin | [HTML](./boards/r46-tablet-settings-days-in-the-bin.html) | [PNG](./previews/r46-tablet-settings-days-in-the-bin.png) | 1194 × 834 |
-| S41 · Phone, albums, tags and bin | [HTML](./boards/s41-phone-albums-tags-and-bin.html) | [PNG](./previews/s41-phone-albums-tags-and-bin.png) | 390 × 844 |
-| S33 · Phone, gallery as a list | [HTML](./boards/s33-phone-gallery-as-a-list.html) | [PNG](./previews/s33-phone-gallery-as-a-list.png) | 390 × 844 |
-| S34 · Phone, canvas details | [HTML](./boards/s34-phone-canvas-details.html) | [PNG](./previews/s34-phone-canvas-details.png) | 390 × 844 |
-| S35 · Phone, quick view of a canvas | [HTML](./boards/s35-phone-quick-view-of-a-canvas.html) | [PNG](./previews/s35-phone-quick-view-of-a-canvas.png) | 390 × 844 |
-| S36 · Phone, elements as a list | [HTML](./boards/s36-phone-elements-as-a-list.html) | [PNG](./previews/s36-phone-elements-as-a-list.png) | 390 × 844 |
-| S37 · Phone, element details | [HTML](./boards/s37-phone-element-details.html) | [PNG](./previews/s37-phone-element-details.png) | 390 × 844 |
-| S38 · Phone, quick view of an element | [HTML](./boards/s38-phone-quick-view-of-an-element.html) | [PNG](./previews/s38-phone-quick-view-of-an-element.png) | 390 × 844 |
-| S39 · Phone, bin | [HTML](./boards/s39-phone-bin.html) | [PNG](./previews/s39-phone-bin.png) | 390 × 844 |
-| S40 · Phone, settings, days in the bin | [HTML](./boards/s40-phone-settings-days-in-the-bin.html) | [PNG](./previews/s40-phone-settings-days-in-the-bin.png) | 390 × 844 |
 
 ### Tablet
 

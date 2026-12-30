@@ -9,7 +9,6 @@ def m_size(w,lg=False):
     p=_re.search(r'<svg.*?</svg>',sizepanel(w,'12 px',46,80,'#a85c44',lg),_re.S)[0]
     return mhd('Size and opacity',lg)+f'<div style="padding:4px 16px 0">{p}</div>'+msl(w,'12 px',46,80,'#a85c44',lg)
 GAP='<div style="height:14px"></div>'
-def two(rows):return f'<div style="display:grid;grid-template-columns:1fr 1fr">{rows}</div>'
 def msw(rows,lg=False):return f'<div class="{"lg" if lg else ""}" style="padding:0 16px">'+''.join(sw(n,o,'min-height:44px' if lg else '') for n,o in rows)+'</div>'
 def msl(w,size=None,pct=0,op=None,colour='#111',lg=False,first=None):
     iw=w-32;p=[]
@@ -17,16 +16,31 @@ def msl(w,size=None,pct=0,op=None,colour='#111',lg=False,first=None):
     if size:p.append(taper('Size',size,pct,iw,lg=lg))
     if op is not None:p.append(opac(colour,op,iw,lg))
     return f'<div style="padding:2px 16px 14px">'+f'<div style="height:{2 if lg else 8}px"></div>'.join(p)+'</div>'
+# third level: what belongs to the chosen row alone opens under it, in line with its word. The black line runs down beside it
+def own(on,w,lg=False):
+    x=48 if lg else 44;iw=w-x-16;h='min-height:44px' if lg else '';sl_=lambda n,v,p:taper(n,v,p,iw,kind='line',lg=lg);s=lambda n,o=False:sw(n,o,h)
+    val=lambda n,c:f'<div class="r t" style="min-height:{44 if lg else 32}px;justify-content:space-between;margin-right:{-12 if lg else -6}px"><span>{n}</span>{c}</div>'
+    gap=f'<div style="height:{0 if lg else 4}px"></div>'
+    c={'Line':s('Arrow at the start')+s('Arrow at the end',True),'Rectangle':s('Keep square')+gap+sl_('Round corners','8 px',30),'Ellipse':s('Keep round'),'Line by points':s('Curved',True)+s('Join the ends'),
+    'Soft edge':sl_('Softness','40%',40),'Flat colour':sl_('Match similar colours','10%',10),'Straight gradient':GRAD(iw),'Round gradient':GRAD(iw),'Similar colour':sl_('How similar','20%',20),
+    'Arrow':s('Arrow at the start')+s('Arrow at the end',True),'Number':val('Next number',step('Next number','4')),'Box':sl_('Round corners','0 px',0),'Scale bar':val('Real length',step('Real length','20 µm'))}.get(on)
+    return f'<div role="group" aria-label="{on} settings" class="{"lg" if lg else ""}" style="padding:{"0" if lg else "4px"} 16px {"4px" if lg else "8px"} {x}px;background:var(--paper-2);box-shadow:inset 1px 0 var(--ink)">{c}</div>' if c else ''
+def GRAD(iw):return f'<div style="padding:6px 0 4px">{swg.replace("width:120px",f"width:{iw}px").replace("margin:0 6px","margin:0")}</div>'
+def rows(L,on,w,lg=False,to={}):return ''.join(mrow(i,n,n==on,lg,to.get(n))+(own(n,w,lg) if n==on else '') for i,n in L)
+SHAPES=(('slash','Line'),('square','Rectangle'),('ellipse','Ellipse'),('waypoints','Line by points'))
 def m_brush(w,size,pct,op,c,on='Pencil',lg=False,n='Brush',all_='Brushes.dc.html'):
     return mhd(n,lg)+''.join(mrow(i,t,t==on,lg) for i,t in(('pen-tool','Ink pen'),('pencil','Pencil'),('brush','Watercolour')))+mrow('ellipsis','All brushes',False,lg,all_)+GAP+msl(w,size,pct,op,c,lg)
-def m_shapes(w,size,pct,op,c,lg=False,cols=1,few=False):
-    r=''.join(mrow(i,t,t=='Rectangle',lg) for i,t in(('slash','Line'),('square','Rectangle'),('ellipse','Ellipse'),('waypoints','Line by points')))
-    return mhd('Shapes',lg)+(two(r) if cols==2 else r)+('' if few else GAP+msw([('Outline',True),('Fill',False),('Keep square',False)],lg))+GAP+msl(w,size,pct,op,c,lg)
+def m_shapes(w,size,pct,op,c,lg=False,few=False,on='Rectangle',pair=False):
+    # few = Minimal: the shapes, size and opacity, nothing else. pair = Outline and Fill side by side, to keep a phone panel short
+    r=''.join(mrow(i,n,n==on,lg) for i,n in SHAPES) if few else rows(SHAPES,on,w,lg)
+    both=[('Outline',True),('Fill',False)]
+    sh='' if few or on not in('Rectangle','Ellipse') else GAP+(f'<div class="lg" style="padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:32px">{"".join(sw(n,o,"min-height:44px") for n,o in both)}</div>' if pair else msw(both,lg))
+    return mhd('Shapes',lg)+r+sh+GAP+msl(w,size,pct,op,c,lg)
 def m_pen(w,size,pct,op,c,lg=False):return mhd('Pen',lg)+msl(w,size,pct,op,c,lg)
 def m_annot(w,on,size,pct,op,c,lg=False,hand=None):
     n1=f'<span style="width:{20 if lg else 16}px;height:{20 if lg else 16}px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box;font-size:{12 if lg else 10}px;line-height:{17 if lg else 13}px;font-weight:600;text-align:center">1</span>'
-    r=''.join(mrow(i,t,t==on,lg,hand if t=='Freehand' else None) for i,t in(('signature','Freehand'),('tag','Label'),('move-up-right','Arrow'),(n1,'Number'),('square','Box'),('highlighter','Highlight'),('ruler-dimension-line','Scale bar')))
-    return mhd('Annotate',lg)+two(r)+GAP+msw([('Show annotations',True)],lg)+GAP+msl(w,size,pct,op,c,lg)
+    r=rows((('signature','Freehand'),('tag','Label'),('move-up-right','Arrow'),(n1,'Number'),('square','Box'),('highlighter','Highlight'),('ruler-dimension-line','Scale bar')),on,w,lg,{'Freehand':hand})
+    return mhd('Annotate',lg)+r+GAP+msw([('Show annotations',True)],lg)+GAP+msl(w,size,pct,op,c,lg)
 def joined(bar,menu,side,st,label,w):
     """side = where the menu opens, seen from the tools"""
     col=side in('above','below');v='' if col else 'flex-direction:column;'
@@ -53,20 +67,21 @@ def tstd(active,colour,tools=None,size=46):return _re.search(r'<div role="toolba
 tboard('TabletSizePanel','R19 · Tablet, size and opacity',tt()+tdesk(base+tj(szon(tstd('Size','#a85c44')),m_size(288,True),'Size and opacity')))
 tboard('TabletMinimalPen','R21 · Tablet, Minimal, Pen open',minpage(1194,834,TN,tj(mintools(True,True,'TabletMinimal.dc.html'),m_pen(288,'3 px',22,100,'#161616',True),'Pen',170),True,'TabletMinimalMore.dc.html'))
 tboard('TabletDiagrams','R37 · Tablet, Diagrams, Shapes open',topof('Diagrams','Corner building',dev='t')+tdesk(fig('street',150,24,900,STR)+tj(lbar('Diagrams','Shapes','',30,'t'),m_shapes(288,'3 px',14,100,'#0072b2',True),'Shapes')+cstrip(OK_,5,True)))
-tboard('TabletAnnotate','R7 · Tablet, annotate',tt('Cortex slide')+tdesk(tpaper(img('micro','width:980px;height:660px',ALT)+annotated(980,660,TAL,[sc(108,474),sc(150,112),sc(1010,300),sc(868,672)],sc(632,396,136,116),(*sc(40,656),132,'20 µm'),16))+tj(tstd('Annotate','#111',PT,22),m_annot(288,'Label','2 px',14,100,'#111',True,'TabletAnnotateHand.dc.html'),'Annotate')))
+tboard('TabletAnnotate','R7 · Tablet, annotate',tt('Cortex slide')+tdesk(tpaper(img('micro','width:980px;height:660px',ALT)+annotated(980,660,TAL,[sc(108,474),sc(150,112),sc(1010,300),sc(868,672)],sc(632,396,136,116),(*sc(40,656),132,'20 µm'),16))+tj(tstd('Annotate','#111',PT,22),m_annot(288,'Scale bar','2 px',14,100,'#111',True,'TabletAnnotateHand.dc.html'),'Annotate')))
 # phone: the menu opens above the tools
 def pj(l,b):return pabove(l,b).replace('border-top:1px solid var(--rule);','').replace('box-shadow:0 -8px 28px rgb(17 17 17/.07)','box-shadow:0 -8px 28px rgb(17 17 17/.1)')
 nob=lambda x:x.replace('border-top:1px solid var(--rule)','border-top:1px solid transparent')
 pb('PhoneSizePanel','S20 · Phone, size and opacity',ph+pd+'</main>'+pj('Size and opacity',m_size(390,True))+nob(pbar('Size')))
-pb('PhoneShapes','S42 · Phone, Diagrams, Shapes open',phead_('Corner building',['Guides','Layers'],'PhoneMore')+PSTR+pj('Shapes',m_shapes(390,'3 px',14,100,'#0072b2',True,2))+nob(pbar_('Diagrams','Shapes','',30).replace(g('shapes','Shapes',True),g('shapes','Shapes',True,'PhoneDiagrams.dc.html'))))
+pb('PhoneShapes','S42 · Phone, Diagrams, Shapes open',phead_('Corner building',['Guides','Layers'],'PhoneMore')+PSTR+pj('Shapes',m_shapes(390,'3 px',14,100,'#0072b2',True,pair=True))+nob(pbar_('Diagrams','Shapes','',30).replace(g('shapes','Shapes',True),g('shapes','Shapes',True,'PhoneDiagrams.dc.html'))))
 pb('PhoneAnnotate','S10 · Phone, annotate',ph2+fr(img('micro','position:absolute;'+PS,ALT)+annotated(360,470,PLB,[],(256,266,92,78),(20,444,84,'20 µm'),14))+'</main>'+pj('Annotate',m_annot(390,'Label','2 px',14,100,'#111',True,'PhoneAnnotateHand.dc.html'))+nob(pb2('Annotate')))
 # every tool menu, on the tool bar of the Standard layout
 W_=336
-_er=mhd('Eraser')+mrow('circle','Hard edge',True)+mrow('circle-dashed','Soft edge')+mrow('pen-line','Whole strokes')+GAP+msl(W_,'24 px',46,None,first=('Strength','100%',100))
-_fi=mhd('Fill')+mrow('paint-bucket','Flat colour')+mrow('move-right','Straight gradient',True)+mrow('circle-dot','Round gradient')+mrow('lasso','Fill a drawn area')+GAP+f'<div style="padding:4px 10px 10px">{swg.replace("width:120px","width:304px")}</div>'+msw([('Look at all layers',False)])+GAP
+_er=mhd('Eraser')+rows((('circle','Hard edge'),('circle-dashed','Soft edge'),('pen-line','Whole strokes')),'Soft edge',W_)+GAP+msl(W_,'24 px',46,None,first=('Strength','100%',100))
+_fi=mhd('Fill')+rows((('paint-bucket','Flat colour'),('move-right','Straight gradient'),('circle-dot','Round gradient'),('lasso','Fill a drawn area')),'Straight gradient',W_)+GAP+msw([('Look at all layers',False)])+GAP
 _tx=mhd('Text')+f'<div class="r t" style="padding:0 16px;height:32px;justify-content:space-between"><span>Font</span><button aria-haspopup="listbox" aria-label="Font: Caveat" class="r t" style="gap:8px;color:var(--ink)">Caveat{ic("chevron-down",14)}</button></div><div class="r t" style="padding:0 10px 0 16px;height:32px;justify-content:space-between"><span>Size</span>{step("Font size","34")}</div>'+GAP+msw([('Bold',False),('Italic',False),('Underline',False)])+GAP+mrow('image-down','Turn into drawing')+GAP
-_se=mhd('Select')+mrow('square-dashed','Rectangle',True)+mrow('circle-dashed','Ellipse')+mrow('lasso','Draw around')+mrow('waypoints','Point by point')+mrow('wand','Similar colour')+GAP+mrow('squares-unite','Add to selection')+mrow('squares-subtract','Take from selection')+mrow('squares-exclude','Invert selection')+GAP
+_se=mhd('Select')+rows((('square-dashed','Rectangle'),('circle-dashed','Ellipse'),('lasso','Draw around'),('waypoints','Point by point'),('wand','Similar colour')),'Similar colour',W_)+GAP+mrow('squares-unite','Add to selection')+mrow('squares-subtract','Take from selection')+mrow('squares-exclude','Invert selection')+GAP
 _all=[('Brush',m_brush(W_,'12 px',46,80,'#a85c44','Watercolour')),('Eraser',_er),('Shapes',m_shapes(W_,'3 px',14,100,'#a85c44')),('Fill',_fi),('Text',_tx),('Select',_se)]
-board('ToolOptions','M · Menu of each tool',1144,980,f'<div style="background:var(--desk);height:100%;box-sizing:border-box;padding:32px;display:grid;grid-template-columns:repeat(3,336px);gap:24px 36px;justify-content:center;align-items:end">{"".join(joined(toolbar(n),m,"above","position:relative",n,W_) for n,m in _all)}</div>',inter=True)
+board('ToolOptions','M · Menu of each tool',1144,1100,f'<div style="background:var(--desk);height:100%;box-sizing:border-box;padding:32px;display:grid;grid-template-columns:repeat(3,336px);gap:24px 36px;justify-content:center;align-items:end">{"".join(joined(toolbar(n),m,"above","position:relative",n,W_) for n,m in _all)}</div>',inter=True)
+board('ShapeSettings','O22 · Settings of each shape',784,1010,f'<div style="background:var(--desk);height:100%;box-sizing:border-box;padding:36px;display:grid;grid-template-columns:repeat(2,336px);gap:36px 40px;justify-content:center;align-items:start">{"".join(joined(lbar("Diagrams","Shapes","",30,v=False),m_shapes(336,"3 px",14,100,"#0072b2",on=n),"below","position:relative",f"Shapes, {n}",336) for n in("Rectangle","Ellipse","Line","Line by points"))}</div>',inter=True)
 def _to(b,h):return b.replace(g('shapes','Shapes',True),g('shapes','Shapes',True,h))
 pb('PhoneDiagrams','S31 · Phone, Diagrams layout',phead_('Corner building',['Guides','Layers'],'PhoneMore')+PSTR+pstrip(OK_,5)+_to(pbar_('Diagrams','Shapes','',30),'PhoneShapes.dc.html'))
