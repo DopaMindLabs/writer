@@ -5,6 +5,8 @@ is the design system shared across apps. It defines the tokens, themes, icons, c
 keyboard interactions and accessibility behaviour. This guide describes how Writer uses
 those components to build its screens.
 
+The approved mockups of every Writer screen are in [`docs/designs`](./designs/README.md).
+
 When a control needs a new variant or shared behaviour, add it to Writer UI and document
 it in the library's Storybook. Keep document state, translations, routes and commands in
 Writer. A restore button, for example, gets its appearance and activation behaviour from
