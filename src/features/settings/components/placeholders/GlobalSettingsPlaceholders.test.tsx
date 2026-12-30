@@ -10,7 +10,7 @@ import { AnnotationPlaceholder } from './global/AnnotationPlaceholder';
 import { ExportPlaceholder } from './global/ExportPlaceholder';
 import { DataPlaceholder } from './global/DataPlaceholder';
 import { BackupsPlaceholder } from './global/BackupsPlaceholder';
-import * as platform from '@dopamindlabs/writer-ui/platform';
+import { setTestPlatform } from '@/shared/testing/setTestPlatform';
 
 const COMPONENTS = {
   GeneralPlaceholder,
@@ -34,12 +34,8 @@ describe('GlobalSettingsPlaceholders', () => {
   });
 
   describe('shortcut chords', () => {
-    afterEach(() => {
-      vi.restoreAllMocks();
-    });
-
     it('shows Ctrl chords off Apple platforms instead of a fixed ⌘ glyph', () => {
-      vi.spyOn(platform, 'isApplePlatform').mockReturnValue(false);
+      setTestPlatform('Windows');
       renderWithProviders(<ShortcutsPlaceholder />);
       expect(screen.getByText('Ctrl+,')).toBeInTheDocument();
       expect(screen.getByText('Ctrl+K')).toBeInTheDocument();
@@ -48,14 +44,14 @@ describe('GlobalSettingsPlaceholders', () => {
     });
 
     it('shows the Command glyphs on Apple platforms', () => {
-      vi.spyOn(platform, 'isApplePlatform').mockReturnValue(true);
+      setTestPlatform('macOS');
       renderWithProviders(<ShortcutsPlaceholder />);
       expect(screen.getByText('⌘,')).toBeInTheDocument();
       expect(screen.getByText('⌘B')).toBeInTheDocument();
     });
 
     it('names the running platform\'s modifier in the keyboard hints setting', () => {
-      vi.spyOn(platform, 'isApplePlatform').mockReturnValue(false);
+      setTestPlatform('Windows');
       renderWithProviders(<GeneralPlaceholder />);
       expect(screen.getByText('Display Ctrl-key shortcuts in tooltips and the corner of buttons.'))
         .toBeInTheDocument();
@@ -63,14 +59,14 @@ describe('GlobalSettingsPlaceholders', () => {
     });
 
     it('names the Command key in the keyboard hints setting on Apple platforms', () => {
-      vi.spyOn(platform, 'isApplePlatform').mockReturnValue(true);
+      setTestPlatform('macOS');
       renderWithProviders(<GeneralPlaceholder />);
       expect(screen.getByText('Display ⌘-key shortcuts in tooltips and the corner of buttons.'))
         .toBeInTheDocument();
     });
 
     it('keeps non-chord hints such as markdown prefixes literal', () => {
-      vi.spyOn(platform, 'isApplePlatform').mockReturnValue(false);
+      setTestPlatform('Windows');
       renderWithProviders(<ShortcutsPlaceholder />);
       expect(screen.getByText('# →')).toBeInTheDocument();
       expect(screen.getByText('## →')).toBeInTheDocument();

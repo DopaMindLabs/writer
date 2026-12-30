@@ -64,6 +64,34 @@ test('the service worker activates and the app shell survives offline reloads', 
   await context.setOffline(false);
 });
 
+test('the offline shell can render light italics and semibold editor text at the requested weights', async ({
+  page, context,
+}) => {
+  await reseedAndGoHome(page);
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole('link', { name: /Continue writing/i })).toBeVisible();
+  const matches = await page.evaluate(async () => {
+    const samples = [
+      { font: 'Source Serif 4', style: 'italic', weight: 300 },
+      { font: 'Source Serif 4', style: 'italic', weight: 600 },
+      { font: 'Geist Mono', style: 'normal', weight: 600 },
+      { font: 'Geist', style: 'normal', weight: 600 },
+    ];
+    return Promise.all(samples.map(async ({ font, style, weight }) => {
+      const faces = await document.fonts.load(`${style} ${weight} 16px "${font}"`, 'Writer');
+      const exact = faces.some((face) => {
+        const [min, max = min] = face.weight.split(' ').map(Number);
+        return face.style === style && min <= weight && weight <= max;
+      });
+      return exact ? null : `${font} ${style} ${weight}`;
+    }));
+  });
+  await context.setOffline(false);
+  expect(matches.filter(Boolean)).toEqual([]);
+});
+
 test('settings reports how durably the browser holds local data', async ({ page }) => {
   await reseedAndGoHome(page);
   await page.goto('/#/settings?tab=export');

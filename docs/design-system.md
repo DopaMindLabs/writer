@@ -157,9 +157,12 @@ sans UI, and sans captions.
   depending on size. Use `text-wrap: balance`.
 - **Body prose** is serif, 14–18 px, `Color.ink2`, line-height 1.5–1.65, `text-wrap: pretty`.
 - **Italic-serif** is the "voice" treatment — used for blurbs, hints, pull-quotes.
-- **Mono italics don't exist.** Mono is always upright.
+- **Monospace UI text** stays upright. The editor supports italic and bold formatting in all three families.
 
-> **Writer UI** · Font families are wired in [`theme.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.scss)
+> **Writer UI** · The web app, desktop app and Storybook load the same variable fonts through
+> [`src/app/fonts`](../src/app/fonts/index.ts). Writer UI supplies the WOFF2 subsets for offline use
+> in `@dopamindlabs/writer-ui/fonts.css`. The table lists the weights used in the interface.
+> Font families are wired in [`theme.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/theme.scss)
 > (`font-sans` = Geist, `font-serif` = Source Serif 4, `font-mono` = Geist Mono). Heading and
 > body presets live in [`src/elements/typography/`](https://github.com/DopaMindLabs/writer-ui/tree/develop/src/elements/typography). The user-preference exception (editor
 > body typeface and size) is plumbed through `src/editor/theme/editorTypography.ts` and applied via the
