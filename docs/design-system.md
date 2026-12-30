@@ -32,7 +32,8 @@ Writer UI. Writer supplies the label, asks for confirmation and restores the sel
 Apply these Writer UI conventions when composing screens.
 
 1. **Hairline grammar, no ornament.** Two rule weights (1 px `#e5e5e5` and 1 px `#f0f0f0`);
-   nothing thicker. No shadows except on the desktop window chrome. No gradients. No rounded
+   nothing thicker. No shadows except on the desktop window and, in Paper, on the panel a tool
+   opens. No gradients. No rounded
    corners except the 8 px on the desktop window itself and 16 px on mobile bottom-sheet tops.
 2. **Pure grayscale palette; a few typed colour exceptions.** The ink scale is strict
    black-to-white. The only typed colour exceptions are the **status palette** (error · warning ·
@@ -42,8 +43,9 @@ Apply these Writer UI conventions when composing screens.
 3. **Three families, no more.** Source Serif 4 is editorial (titles, prose, blurbs). Geist
    is UI (buttons, nav labels) and captions (labels, dates, counts, shortcuts). Geist Mono is
    for code and file names only.
-4. **Borderless icons.** Writer UI icons sit in 28 px hit zones with transparent backgrounds at
-   rest; "on" inverts colour. Hover paints a faint background, never a stroke.
+4. **Borderless icons.** Writer UI icons sit in 28 px hit zones with transparent
+   backgrounds. Rest is `ink3`; "on" is `ink`, with no fill. Black fill is an alternative theme
+   variant (§3.2), never the default. Hover paints a faint background, never a stroke.
 5. **Affordances are explicit, not algorithmic.** Reading-time pills, continue-bars, a
    length+mood filter. Nothing is hidden behind a rank.
 
@@ -57,8 +59,9 @@ Apply these Writer UI conventions when composing screens.
 
 ### 1.2 Avoid
 
-- **Drop shadows on cards.** The system uses hairlines, never elevation. Only the desktop
-  window has a shadow.
+- **Drop shadows on cards.** The system uses hairlines, never elevation. Tooltips,
+  menus and dialogs have a pale grey 1 px border instead. A toast has only its tint and coloured left edge. Only the desktop window and
+  the panel a tool opens in Paper have a shadow.
 - **A brand accent colour for hierarchy.** If a primary CTA needs emphasis, flip it to a solid
   ink fill. Never introduce a brand accent. The status palette (§5), annotation highlights
   (§7.4), presence hues (§7.6), and pen colours (§7.7, proposed) are the only typed colour
@@ -99,7 +102,7 @@ Apply these Writer UI conventions when composing screens.
 - **Captions** (eyebrows, section labels, dates, counts, shortcuts) are 12 px, `ink3`, with no
   added letter-spacing, in sentence case. Casing comes from the string, not from
   `text-transform`.
-- Weight 400 at rest, 500 when active or interactive.
+- Two weights only, 400 and 500. See [Font weights](#font-weights).
 - Primary CTA: ink fill + white text. Secondary: 1 px underline.
 
 **`Type.mono` · Geist Mono** — code and file names.
@@ -145,8 +148,8 @@ sans UI, and sans captions.
 
 | Family | Weights | Italics | Used for |
 |---|---|---|---|
-| `Type.serif` — Source Serif 4 | 300 · 400 · 500 · 600 · 700 | yes | Headlines, prose, blurbs. |
-| `Type.sans` — Geist | 300 · 400 · 500 · 600 · 700 | — | Buttons, nav labels, mode tabs, all captions. |
+| `Type.serif` — Source Serif 4 | 400 | yes | Headlines, prose, blurbs. |
+| `Type.sans` — Geist | 400 · 500 | — | Buttons, nav labels, mode tabs, all captions. |
 | `Type.mono` — Geist Mono | 400 · 500 | — | Code and file names. |
 
 **Type rules**
@@ -158,6 +161,21 @@ sans UI, and sans captions.
 - **Body prose** is serif, 14–18 px, `Color.ink2`, line-height 1.5–1.65, `text-wrap: pretty`.
 - **Italic-serif** is the "voice" treatment — used for blurbs, hints, pull-quotes.
 - **Monospace UI text** stays upright. The editor supports italic and bold formatting in all three families.
+
+#### Font weights
+
+Two weights, in every app.
+
+| Weight | Use for |
+|---|---|
+| **400, regular** | All titles, at every size. Body text, captions, menu rows and links in grey. Any row, tab or tile that isn't chosen. |
+| **500, medium** | Buttons, both the black one and the outlined or underlined ones. The chosen row, tab or tile. Names of fields and settings. |
+
+- **Don't use** 300, 600 or 700 anywhere in the app itself.
+- **To make something stand out,** make it larger, set it in the serif, or make the text around it
+  greyer. Medium marks a button, a choice or a name, never importance.
+- **Not covered:** what people make themselves, such as bold text they add in a document, and
+  handwriting and number marks on a Paper canvas.
 
 > **Writer UI** · The web app, desktop app and Storybook load the same variable fonts through
 > [`src/app/fonts`](../src/app/fonts/index.ts). Writer UI supplies the WOFF2 subsets for offline use
@@ -176,9 +194,8 @@ sans UI, and sans captions.
 - **No 2 px rules.** When a stronger separator is needed, use `1px solid Color.ink`.
 - **Radius:** `0` everywhere by default. `8 px` on the desktop window frame only. `16 px` on
   the rounded scrim corners of mobile bottom sheets.
-- **Two exceptions, as drawn on the Design System page.** The marker on the active sidebar row or
-  tab is 2 px, and the space tiles in the rail keep a 6 px radius. Status banners also carry a
-  3 px rail (§5).
+- **One exception.** A banner or toast has a 3 px rail in its status colour (§5). The marker on the
+  active sidebar row or tab is 1 px `ink`, and the space tiles in the rail are square.
 
 ---
 
@@ -232,8 +249,11 @@ Borderless icon in a 28 px hit-zone.
 | State | Colour | Weight |
 |---|---|---|
 | **Rest** | `Color.ink3` | 400 |
-| **On** | `Color.ink` | 600 |
+| **On** | `Color.ink`, no fill | 500 |
 | **Italic** | as above but family = serif italic; used for the `?` help glyph. |
+
+**Theme variant · Filled.** An alternative look for **On**: `Color.white` on a `Color.ink` fill.
+It applies to every icon button at once, never to a single one. Plain is the default.
 
 | Prop | Type | Default |
 |---|---|---|
@@ -252,7 +272,7 @@ Borderless icon in a 28 px hit-zone.
 
 ### 3.3 `PillToggle` (source: `final.jsx · Toggle`)
 
-The familiar 28×16 pill switch. Rail is hairline at rest, ink at on. The `md` size
+The familiar 28×16 pill switch. Off is a `rule` rail with no outline. On is an `ink` rail. The `md` size
 (44×24) is for a touch row — a full-height mobile control where the compact `sm`
 default would be an undersized tap target.
 
@@ -566,13 +586,20 @@ Four styled kinds, plus a `bare` escape hatch. Square corners always.
 | Kind | Look | Use for |
 |---|---|---|
 | `primary` | Ink fill, white text. | The most important call to action on the surface. Never more than one per surface. |
-| `secondary` | Hairline outline, ink text, transparent ground. | Secondary CTA next to a primary (e.g. *cancel* next to *save*). |
+| `secondary` | 1 px `ink` outline, ink text, transparent ground. | Secondary CTA next to a primary (e.g. *cancel* next to *save*). |
 | `ghost` | Geist 500, ink, single 1-px underline. | Most actions: *continue reading →*, *peek inside*. |
 | `dangerous` | Same as primary — context, not colour, signals risk. | Delete / archive / destructive verbs. |
 | `bare` | No surface of its own — the button reset only (focus ring, disabled handling). | Bespoke inline text triggers that own their type and layout via `className` — an editable title, an eyebrow section label, an eyebrow *Add section* affordance. Never a raw `<button>`. Pair with `size="none"`. |
 
 **Sizes**: `sm` (12 px text, 6×12 padding), `md` default (13 px text, 9×16), `lg` (14 px text,
 12×22), `none` (no box — the caller sizes it, used with `bare`).
+
+**Which look to use**
+
+- **The main action** is one black button.
+- **An icon with words** has a 1 px `ink` outline. Never put an icon beside underlined words.
+- **Words only** are outlined or underlined, never both.
+- **An icon only** has no border.
 
 | Prop | Type | Default |
 |---|---|---|
@@ -720,7 +747,7 @@ colour for legibility on tint, and hover/active states).
 
 | Role | Tint | Base | Deep | Used for |
 |---|---|---|---|---|
-| **Error** | `#FBEBE7` | `#E8341A` (chili) | `#A11808` | Field errors, danger toasts, destructive confirms. |
+| **Error** | `#FBEBE7` | `#E11D2E` (chili) | `#A60321` | Field errors, danger toasts, destructive confirms. |
 | **Warning** | `#FFEBD6` (peach) | `#F4B41A` (saffron) | `#E65C00` (orange) | About-to-overwrite notices, quota nudges, "unsaved changes". |
 | **Success** | `#E8EFE6` | `#1B9A52` (emerald) | `#17695A` (viridis) | "Saved", "Sent", finished imports. |
 | **Info** | `#E7ECF4` | `#1F86D6` (electric blue) | `#14568F` | Tips, "what's new", neutral notices; alpha build status badge and banner. |
@@ -757,8 +784,13 @@ colour for legibility on tint, and hover/active states).
 > **Warning orange is for icons and borders only.** On the warning tint it reaches 3.1:1, which
 > passes the 3:1 minimum for non-text parts but not the 4.5:1 minimum for small text (§11.3).
 >
-> **Open: dark and high-contrast values.** These steps are for the light theme. `dark` and
-> `hc-*` have no agreed tint, base and deep yet, so they keep the shipped tokens (§5.2).
+> **Dark and high contrast.** Set in Writer UI (§5.2). Every value comes from the table above or the greys.
+>
+> | Theme | Box | Words and symbol in the box | Icons and edges on the page | Status words on the page |
+> |---|---|---|---|---|
+> | `dark` | Deep | `#F5F5F5`, or `#111111` on orange | Base | `#F5F5F5` |
+> | `hc-light` | Tint | `#000000` | Base, or `#E65C00` for warning | `#000000` |
+> | `hc-dark` | Tint | `#000000` | Base, or `#E65C00` for warning | `#FFFFFF` |
 
 ### 5.2 Implementation status in this repo
 
@@ -784,15 +816,23 @@ Both high-contrast themes require 7:1 for text and icons against their respectiv
 | `StatusGlyph` | Inline icon + label for status that reads as text (e.g. a failed-sync `role="alert"` line). |
 | `StatusBadge` | Tinted pill for state attached to a table row (e.g. a sync history row: success / error). |
 | `InlineBanner` | Full-width strip with a coloured left rail for a persistent notice (e.g. the sync reconnect prompt). |
-| `NoticeDock` | Fixed bottom-left host for a notice that must be visible from any screen without interrupting one (e.g. a peer link that dropped while writing). Holds a feedback component — typically `InlineBanner` — rather than styling anything itself. |
+| `Toast` | An `InlineBanner` 320 px wide, for a message that must be seen from any screen. |
+| `NoticeDock` | Fixed top-right host for a notice that must be visible from any screen without interrupting one (e.g. a peer link that dropped while writing). Holds a `Toast` rather than styling anything itself. |
 
 > **Where an app-wide notice goes.** `NoticeDock` is the only place for status that
 > outlives its screen. **Out of the flow** (an in-flow element would move the writing
-> surface as it appeared) and **bottom-left**, clear of the reading column and of the
-> bottom-right actions. The wrapper is `pointer-events-none` with an interactive child, so
+> surface as it appeared) and **top right**: 16 px from the right, 16 px under the top row and
+> left of an open side panel. On a phone it sits 12 px from each side, above the bottom bar or
+> an open sheet. The wrapper is `pointer-events-none` with an interactive child, so
 > it never swallows a press meant for the page beneath. It takes no focus and traps none;
 > what it holds announces itself politely (`role="status"`) or not at all. Anything that
 > must interrupt is a dialog, not a dock.
+
+> **What a toast looks like.** The tint, with a 3 px rail and an icon in the status colour. No other
+> border and no shadow. The title is Geist 13 at weight 500 and the words are serif 13.5. One
+> underlined action sits under the words, with no arrow, and a close button at the top right. Red
+> means failed, orange needs attention, blue is Undo or a tip, and green is finished work that can
+> be opened. Saving is silent. Deleting for good asks first and shows no toast.
 
 > **Semantic use: diff highlighting.** The version-history diff viewer
 > (`VersionHistoryModal`) reuses the success/danger text and tint tokens to mark
@@ -806,8 +846,9 @@ Both high-contrast themes require 7:1 for text and icons against their respectiv
 
 > **Gap → DS update.** `success` and `info` were added at the token level to close the
 > four-role gap; `StatusGlyph`/`StatusBadge`/`InlineBanner` are now implemented (above). The
-> remaining components (`FieldError`, `Toast`) are a **future extension**: build them when richer
-> status UI is needed, rather than hard-coding one-off status colours at the call site.
+> remaining component, `FieldError`, is a **future extension**: build it when richer
+> status UI is needed, rather than hard-coding one-off status colours at the call site. `Toast`
+> is on Writer UI's `style/match-design-system` branch and is not in this app yet.
 
 ---
 
@@ -827,6 +868,10 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 | **Bottom sheet** | `src/app/navigation/MobileMore/MobileMoreSheet.tsx` | The mobile-only slide-up menu. The one place radius is allowed (16 px scrim corners, per §1/§2.3). |
 
 **Rules**
+- **Every pop-up has a 1 px `rule` border, never `ink`.** This covers menus, popovers, dialogs, the
+  command palette and floating toolbars. An `ink` line marks a choice or focus, not a container.
+- **One exception, in the Paper app:** a second-level menu (the panel a tool opens) has a soft
+  shadow and no border.
 - **Never** use `window.alert` / `window.confirm` / `window.prompt`. For a confirm, use
   `ConfirmDialog`; for text entry, compose a `Dialog` with the `TextField` primitive (see
   `SaveVersionDialog`).
@@ -845,8 +890,8 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
   (`env(safe-area-inset-*)`) so content clears notches and home indicators.
 
 > **Gap → DS update.** `ConfirmDialog` was added to close the "destructive confirm" gap that
-> previously fell back to `window.confirm`. The native `Toast` notification remains a future
-> extension (§5); until it lands, surface action results as inline status text, not a popup.
+> previously fell back to `window.confirm`. Until `Toast` (§5) reaches this app, surface action
+> results as inline status text, not a popup.
 
 ---
 
@@ -879,7 +924,7 @@ corners (no radius), a 1 px `rule` border, `paper` ground, and a dimmed scrim. T
 |---|---|
 | **Rest** | Title only; ⚙ hidden. |
 | **Hover** | Title gets white ground; borderless ⚙ fades in; right-side tooltip "Space settings". |
-| **Open** | ⚙ inverts to ink fill; popover below the title row with rename/settings/backups/etc. |
+| **Open** | ⚙ turns `ink`, no fill; popover below the title row with rename/settings/backups/etc. |
 
 | Prop | Type | Default |
 |---|---|---|
@@ -903,7 +948,7 @@ holds documents, and a notebook folder holds pages.
 | **Open** | `ChevronDown`, label, no count. Its contents sit below, indented. |
 | **Closed** | `ChevronRight`, label, count on the right. |
 | **Hover / focus** | `rule-s` ground, label darkens to `ink`, and `+` and `⋮` replace the count. Always shown on touch. |
-| **Menu open** | `⋮` inverts to ink fill, with the menu (§3.8) below it. |
+| **Menu open** | `⋮` turns `ink`, no fill, with the menu (§3.8) below it. |
 | **Renaming** | The label becomes a text field in the same row, with a 1 px `ink` underline. Enter saves, Escape cancels. |
 
 - **Label.** Sans 12, weight 500, `ink-3`.
@@ -924,8 +969,8 @@ search · `cite` · ⤢ focus · ⋯ inspector.
 | State | Behaviour |
 |---|---|
 | **Default** | Write mode active. |
-| **Focus on** | The ⤢ glyph inverts. |
-| **Inspector open** | The ⋯ glyph inverts. |
+| **Focus on** | The ⤢ glyph turns `ink`, no fill. |
+| **Inspector open** | The ⋯ glyph turns `ink`, no fill. |
 
 | Prop | Type | Default |
 |---|---|---|
@@ -1089,23 +1134,25 @@ or handwriting, a pastel tint makes the words hard to read, and it glares on the
 highlighter tool on paper pages (§7.7) shows the problem most clearly, because it draws the tint
 under light handwriting.
 
-> **Gap → DS update (proposed, not yet in [`styles/tokens.scss`](https://github.com/DopaMindLabs/writer-ui/blob/develop/styles/tokens.scss)).** Add `hl-*` overrides to the
-> `dark` block: deep, low-lightness tints that keep `--ink` text readable on top. Proposed
-> values, with the contrast of dark-theme `--ink` (`#f5f5f5`) on each:
+> **Highlights in `dark`.** Writer UI keeps the same five pale values
+> in `dark`. Turn the text on a highlight near-black (`#111111`), instead of darkening the tints.
+> The earlier deep tints were dropped because they looked muddy. Contrast of `#111111` on each:
 >
-> | Token | Proposed dark value | `--ink` on it |
+> | Token | Light and dark | `#111111` on it |
 > |---|---|---|
-> | `--hl-yellow` | `#4a4318` | 9.1:1 |
-> | `--hl-pink` | `#4d2a34` | 11.4:1 |
-> | `--hl-blue` | `#1d3449` | 11.7:1 |
-> | `--hl-green` | `#23381e` | 11.6:1 |
-> | `--hl-ash` | `#3b2d4b` | 11.6:1 |
+> | `--hl-yellow` | `#fff3a8` | 16.8:1 |
+> | `--hl-pink` | `#ffd6e0` | 14.3:1 |
+> | `--hl-blue` | `#cfe3fa` | 14.4:1 |
+> | `--hl-green` | `#d6ebcf` | 15.0:1 |
+> | `--hl-ash` | `#e0cff0` | 12.9:1 |
 >
-> Every value clears the 4.5:1 AA floor for normal text with room to spare. Like the light
-> tints (about 1.1:1 against white), these are tints, not borders: each sits about 1.5–1.9:1
-> against the dark page, enough to read as a highlight without competing with the text. Ship
-> them with a `contrast.test.ts` case that asserts `--ink` on each `hl-*` token is at least
-> 4.5:1 in `dark`.
+> **High contrast.** `hc-dark` uses the
+> same five pale values. `hc-light` uses stronger steps of the same hues, because the pale ones hardly
+> show on white: yellow `#f4b41a`, pink `#ff8fab`, blue `#7db8f5`, green `#8fd07a`, ash `#c29fe6`. Words
+> on every highlight are near-black, at least 7:1. All but the yellow are new shades.
+>
+> Open: handwriting on paper pages. Strokes under the highlighter are light in `dark`, so they need
+> the same switch to near-black where the highlighter covers them.
 
 ---
 
@@ -1132,16 +1179,24 @@ SettingRows for choice fields.
 
 ### 7.6 Presence hues (`--presence-1 … --presence-5`)
 
-A small muted palette reserved exclusively for **collaboration presence** — remote carets,
+A small palette reserved exclusively for **collaboration presence** — remote carets,
 selections, and name flags. Not semantic, and never used for hierarchy, branding, or status.
 
-| Token | Light hue |
-|---|---|
-| `--presence-1` | terracotta |
-| `--presence-2` | slate blue |
-| `--presence-3` | moss |
-| `--presence-4` | plum |
-| `--presence-5` | ochre |
+Every light and dark value comes from the status (§5.1) or highlight (§7.4) palette. Writer UI sets
+them for all four themes.
+
+| Token | Hue | Light | Dark | `hc-light` | `hc-dark` |
+|---|---|---|---|---|---|
+| `--presence-1` | orange | `#e65c00` (warning deep) | `#e65c00` | `#5b2e91` | `#f4b41a` |
+| `--presence-2` | blue | `#1f86d6` (info base) | `#1f86d6` | `#14568f` | `#cfe3fa` |
+| `--presence-3` | emerald | `#1b9a52` (success base) | `#1b9a52` | `#0f5f50` | `#d6ebcf` |
+| `--presence-4` | red, pink in dark | `#a60321` (error deep) | `#ffd6e0` (highlight pink) | `#a60321` | `#ffd6e0` |
+| `--presence-5` | deep blue, pale blue in dark | `#14568f` (info deep) | `#cfe3fa` (highlight blue) | `#9b0a8a` | `#e0cff0` |
+
+Contrast against `--paper`, in token order: light 3.6 / 3.9 / 3.6 / 7.9 / 7.6 : 1; dark 5.3 / 4.9 /
+5.2 / 14.3 / 14.4 : 1; hc-light 9.4 / 7.6 / 7.6 / 7.9 / 7.5 : 1;
+hc-dark 11.4 / 16.0 / 16.6 / 15.9 / 14.4 : 1. In `hc-light`, violet, deep green and magenta are new shades: only the
+deep red and deep blue reach 7:1 on white.
 
 - **Assignment.** Each participant is given one hue (their `presenceHue` in their local identity
   profile); it labels their caret, selection tint, and name flag.
@@ -1174,8 +1229,8 @@ status, or selection.
 | Pencil | `--ink-3` (graphite) |
 | Highlighter | `hl-*` (§7.4), see-through |
 
-Four extra pen hues sit beside the default. The proposed values reuse the presence hues per
-theme, so they are already contrast-checked against each ground:
+Four extra pen hues sit beside the default. The proposed values reuse the older muted presence hues
+(§7.6) per theme, so they are already contrast-checked against each ground:
 
 | Token | Hue | Light | Dark | HC light | HC dark |
 |---|---|---|---|---|---|
