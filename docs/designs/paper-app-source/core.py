@@ -131,7 +131,7 @@ def rowbtn(t,c='pri',st='',href=None):
     a='a href="'+href+'"' if href else 'button'
     return f'<{a} style="height:44px;display:flex;align-items:center;flex-shrink:0;{st}"><span class="{c}" style="height:36px;padding:0 14px!important">{t}</span></{a[0] if href else "button"}>'
 def notice(t,body='',act='',href='',kind='info',close='',phone=False,at='right:16px;top:60px',touch=None,on='',shut='',show='flex'):
-    """Toast from the Design System page: the InlineBanner look, floating. Tint behind, 1 px grey border, no shadow, 3 px left edge in the status colour, title, serif words, action under the words, close at the top right.
+    """Toast from the Design System page: the InlineBanner look, floating. Tint behind, 3 px left edge in the status colour, no other border and no shadow, title, serif words, action under the words, close at the top right.
     16 px from the right and 16 px under the top row; on phones above the bottom bar. `on` and `shut` are the handlers of a live board, used in place of links"""
     tint,col,deep=dict(info=('#e7ecf4','#1f86d6','#14568f'),success=('#e8efe6','#1b9a52','#17695a'),error=('#fbebe7','#e11d2e','#a60321'))[kind]
     if phone and at=='right:16px;top:60px':at='left:12px;right:12px;bottom:88px'
@@ -140,7 +140,7 @@ def notice(t,body='',act='',href='',kind='info',close='',phone=False,at='right:1
     a=tag(on,href,f'class="r" style="{"height:44px;margin:-4px 0 -12px" if lg else "height:24px;margin-top:4px"};width:max-content"',f'<span style="font-size:{f if lg else 12}px;line-height:16px;font-weight:500;color:{deep};padding-bottom:1px;border-bottom:1px solid {col}">{act}</span>') if act else ''
     c=tag(shut,close,f'aria-label="Close" title="Close" class="r" style="width:44px;height:44px;margin:-13px -17px -20px 0;flex-shrink:0;justify-content:center;color:{deep}"',ic("x",14))
     w=f'<p class="ttl" style="margin:2px 0 0;letter-spacing:0;font-weight:400;font-size:{f+.5}px;line-height:20px;color:{deep}">{body}</p>' if body else ''
-    return f'<div role="{"alert" if kind=="error" else "status"}" style="position:absolute;z-index:5;{at};{"" if phone else "width:320px;"}box-sizing:border-box;display:{show};align-items:flex-start;gap:12px;padding:12px 16px;background:{tint};border:1px solid var(--rule);border-left:3px solid {col};color:{deep};white-space:normal;text-align:left"><span style="display:flex;margin-top:1px;flex-shrink:0;color:{col}">{ic(dict(info="info",success="check",error="x")[kind],16)}</span><div style="flex:1;min-width:0"><p style="margin:0;font-size:{f}px;line-height:{l}px;font-weight:500;letter-spacing:-.1px">{t}</p>{w}{a}</div>{c}</div>'
+    return f'<div role="{"alert" if kind=="error" else "status"}" style="position:absolute;z-index:5;{at};{"" if phone else "width:320px;"}box-sizing:border-box;display:{show};align-items:flex-start;gap:12px;padding:12px 16px;background:{tint};border-left:3px solid {col};color:{deep};white-space:normal;text-align:left"><span style="display:flex;margin-top:1px;flex-shrink:0;color:{col}">{ic(dict(info="info",success="check",error="x")[kind],16)}</span><div style="flex:1;min-width:0"><p style="margin:0;font-size:{f}px;line-height:{l}px;font-weight:500;letter-spacing:-.1px">{t}</p>{w}{a}</div>{c}</div>'
 KEPT='You can put it back for 30 days.'
 EL=['Pyramidal cell','Interneuron','Astrocyte','Synapse','Axon','Mitochondrion','Curved arrow','Bracket','Scale bar','Asterisk','Number','Pipette','Slide','Blood vessel','Fir tree','Leaf','Cloud','Sun']
 def cut(name,cols,rows,i,w,h,st='',alt=''):

@@ -13590,7 +13590,7 @@ function PrinciplesSix() {
 // ═══════ Things to avoid ═══════════════════════════════════════════
 function PrinciplesAvoid() {
   var dos = [['Inverted ink fill', 'For the most important call to action on a surface (Follow · Continue · Save). White text on Color.ink.'], ['Hairline-underlined sans', 'For secondary actions (cite · mark · share). Geist 500 with 1 px underline.'], ['Ghost link', 'For everything else (clear · sort · "see all →"). Geist 400, Color.ink3, no underline.']];
-  var donts = [['Drop shadows on cards', 'The system uses hairlines, never elevation. Notices, tooltips, menus and dialogs have a pale grey 1 px border instead. Only the desktop window and the panel a tool opens in Paper have a shadow.'], ['A brand accent colour for hierarchy', 'If a primary CTA needs emphasis, flip it to a solid ink fill. Never introduce a brand accent. The status palette (error/warning/success/info) is the single exception, and only for feedback.'], ['Emoji or typed symbols as icons', 'Icons are Lucide line icons on transparent grounds. The typed symbols (⌕ ⤢ ⋯ ⋮ ◐ §) in the examples on this page stand in for them.'], ['More than two type sizes per block', 'Eyebrow + title + body — that\'s the upper bound. If you need a third size, you\'re building a new block.'], ['Soft tints for status', 'Status is text + glyph, not a coloured pill. The single exception is the highlight-colour palette inside annotations.']];
+  var donts = [['Drop shadows on cards', 'The system uses hairlines, never elevation. Tooltips, menus and dialogs have a pale grey 1 px border instead. A toast has only its tint and coloured left edge. Only the desktop window and the panel a tool opens in Paper have a shadow.'], ['A brand accent colour for hierarchy', 'If a primary CTA needs emphasis, flip it to a solid ink fill. Never introduce a brand accent. The status palette (error/warning/success/info) is the single exception, and only for feedback.'], ['Emoji or typed symbols as icons', 'Icons are Lucide line icons on transparent grounds. The typed symbols (⌕ ⤢ ⋯ ⋮ ◐ §) in the examples on this page stand in for them.'], ['More than two type sizes per block', 'Eyebrow + title + body — that\'s the upper bound. If you need a third size, you\'re building a new block.'], ['Soft tints for status', 'Status is text + glyph, not a coloured pill. The single exception is the highlight-colour palette inside annotations.']];
   return /*#__PURE__*/React.createElement(DSCard, {
     name: "Do / Avoid",
     source: "the design guide",
@@ -16230,7 +16230,6 @@ function InlineBanner(_ref4) {
     dismissible = _ref4$dismissible === void 0 ? true : _ref4$dismissible,
     action = _ref4.action;
   var arrow = _ref4.arrow === void 0 ? true : _ref4.arrow;
-  var edge = _ref4.edge;
   var s = statusTone(kind);
   return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -16239,7 +16238,6 @@ function InlineBanner(_ref4) {
       gap: 12,
       padding: '12px 16px',
       background: s.tint,
-      border: "1px solid ".concat(edge || s.base + "26"),
       borderLeft: "3px solid ".concat(s.base)
     }
   }, /*#__PURE__*/React.createElement("span", {
@@ -16295,16 +16293,15 @@ function InlineBanner(_ref4) {
 }
 
 // Toast — InlineBanner, floating. Same tint, coloured edge, title, words,
-// action under the words and close. It has a fixed width (320 px)
-// and the 1 px grey border every pop-up has. No shadow.
+// action under the words and close. It only adds a fixed width (320 px).
+// No other border and no shadow.
 function Toast(props) {
   return /*#__PURE__*/React.createElement("div", {
     style: {
       width: 320
     }
   }, /*#__PURE__*/React.createElement(InlineBanner, Object.assign({
-    arrow: false,
-    edge: ST_C.rule
+    arrow: false
   }, props)));
 }
 
@@ -16540,7 +16537,7 @@ function StatusToastCard() {
   return /*#__PURE__*/React.createElement(DSCard, {
     name: "Toast",
     source: "ds-status \xB7 Toast",
-    desc: "InlineBanner, floating: the same tint, coloured edge, title, words, action under the words and close. 320 px wide, with the 1 px grey border of a pop-up and no shadow. Top right on desktop and tablet, above the bottom bar on phones.",
+    desc: "InlineBanner, floating: the same tint, coloured edge, title, words, action under the words and close. 320 px wide, with no other border and no shadow. Top right on desktop and tablet, above the bottom bar on phones.",
     full: true,
     pad: 32,
     bg: ST_C.off

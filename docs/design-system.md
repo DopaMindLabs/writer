@@ -59,8 +59,8 @@ them.
 
 ### 1.2 Avoid
 
-- **Drop shadows on cards.** The system uses hairlines, never elevation. Notices,
-  tooltips, menus and dialogs have a pale grey 1 px border instead. Only the desktop window and
+- **Drop shadows on cards.** The system uses hairlines, never elevation. Tooltips,
+  menus and dialogs have a pale grey 1 px border instead. A toast has only its tint and coloured left edge. Only the desktop window and
   the panel a tool opens in Paper have a shadow.
 - **A brand accent colour for hierarchy.** If a primary CTA needs emphasis, flip it to a solid
   ink fill. Never introduce a brand accent. The status palette (§5), annotation highlights
