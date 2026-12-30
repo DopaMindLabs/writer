@@ -23,7 +23,9 @@ Open **Universal settings → Typography**. Pick a typeface and a body size:
 - **Body size** — Small, Default, Large, or Extra large. The size affects only
   the editor body; the interface and headings stay the same.
 
-A live preview underneath the controls shows your selection.
+A live preview underneath the controls shows your selection. Once Writer is
+available offline, all three typefaces work offline too, including bold and
+italic text.
 
 ## Override for one document
 
