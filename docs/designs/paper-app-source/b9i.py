@@ -21,7 +21,7 @@ def where(L,n,ph=False):
     if n=='Annotate':return 'Add picture'
     if n in INP:return INP[n]
     return 'more'
-OPENS=[('Brush','Brushes'),('Pen','Pen, size and opacity'),('Eraser','Eraser options'),('Select','Selection options'),('Shapes','Shape options'),('Fill','Fill options'),('Text','Text options'),('Smudge','Brushes'),('Pick colour',''),('Annotate','Annotate options'),('Elements','Elements'),('Colour','Colour'),('Size and opacity','Size and opacity'),('Undo',''),('Redo',''),('Guides','Guides'),('Adjust','Adjust'),('Layers','Layers'),('Full screen',''),('Export','Export'),('Zoom',''),('Colour strip','Colour')]
+OPENS=[('Brush','Brush menu'),('Pen','Pen menu'),('Eraser','Eraser menu'),('Select','Select menu'),('Shapes','Shapes menu'),('Fill','Fill menu'),('Text','Text menu'),('Smudge','Smudge menu'),('Pick colour',''),('Annotate','Annotate menu'),('Elements','Elements'),('Colour','Colour'),('Size and opacity','Size and opacity'),('Undo',''),('Redo',''),('Guides','Guides'),('Adjust','Adjust'),('Layers','Layers'),('Full screen',''),('Export','Export'),('Zoom',''),('Colour strip','Colour')]
 LN=['Standard','Tracing','Minimal','Sketching','Painting','Diagrams']
 def lico(n,s=16):return szi(s) if n=='Size and opacity' else f'<span style="display:block;width:{s-2}px;height:{s-2}px;margin:1px;background:#a85c44"></span>' if n=='Colour' else ic(IC[n],s)
 def lcell(L,n,ph):
@@ -49,9 +49,8 @@ def left(L,dev):
 GO={'Brush':'Brushes','Select':'Selection','Guides':'PaperSwitch','Adjust':'Adjust','Layers':'Layers','Full screen':'FullScreen','Export':'Export'}
 PGO={'Brush':'PhoneBrushes','Guides':'PhonePaper'}
 def lgrid(L,dev,names=None):
-    s,pad=(28,'2px 9px') if dev=='d' else (44,'2px 10px') if dev=='t' else (44,'0 4px')
     to=PGO if dev=='p' else GO
-    return f'<div role="group" aria-label="More tools" class="{"" if dev=="d" else "lg"}" style="display:grid;grid-template-columns:repeat(6,{s}px);justify-content:{"start" if dev!="p" else "space-between"};gap:{"4px 18px" if dev=="d" else "0 8px" if dev=="t" else "0"};padding:{pad}">'+''.join(g(IC[n],n,False,to[n]+'.dc.html' if n in to else None).replace('class="g"','class="g" style="color:var(--ink)"') for n in names or left(L,dev))+'</div>'
+    return ngrid([(IC[n],n,to[n]+'.dc.html' if n in to else None) for n in names or left(L,dev)],dev)
 def moremenu(L,dev):
     if dev=='p':
         b=_re.search(r'<a href="PhoneSearch.*',PMB,_re.S)[0];i=b.index(psep);j=b.index(psep,i+5)
@@ -92,15 +91,10 @@ board('Sketching','O14 · Sketching layout in use',1440,880,topof('Sketching','K
 board('SketchingMore','O15 · Sketching, More menu',1440,880,topof('Sketching','Kitchen mug','More','Sketching')+dkpg(fig('mug',110,90,980,MUG)+lbar('Sketching','Brush',GR,22,st=LFT),moremenu('Sketching','d')),inter=True)
 board('PaintingMore','O16 · Painting, More menu',1440,880,topof('Painting','Hills at dusk','More','PaintingLayout')+dkpg(fig('hills',70,60,980,HIL)+lbar('Painting','Brush','',46,st=RGT)+cstrip(DUSK,2),moremenu('Painting','d')),inter=True)
 SHO=dict(grp)['Shapes']
-board('Diagrams','O17 · Diagrams layout in use',1440,880,topof('Diagrams','Corner building')+desk(fig('street',270,124,900,STR)+lbar('Diagrams','Shapes','',30,st='left:50%;transform:translateX(-50%);top:16px',v=False)+f'<div role="group" aria-label="Shape options" class="bar" style="left:50%;transform:translateX(-50%);top:64px;height:28px">{SHO}</div>'+cstrip(OK_,5)+zoom('87%')),inter=True)
-board('SketchingSize','O18 · Sketching, size and opacity open',1440,880,topof('Sketching','Kitchen mug',more='SketchingMore')+desk(fig('mug',170,46,1100,MUG)+lbar('Sketching','Brush',GR,22,st=LFT,pop=sizepanel(size='4 px',pct=22,op=70,colour=GR,px=4,st='position:absolute;left:43px;top:50%;transform:translateY(-50%)'))),inter=True)
-# a tool picked from More joins the bar until another tool is chosen
-board('MinimalPicked','O19 · Minimal, Shapes picked from More',1440,880,minpage(1440,880,INK_C.replace('top:44px','top:0').replace('scale(.8)','scale(1)'),bl_(mintools().replace(g('pen-tool','Pen',True,'#'),g('pen-tool','Pen',False,'MinimalLayout.dc.html')).replace(g('eraser','Eraser'),g('eraser','Eraser')+g('shapes','Shapes',True)),16)+f'<div role="group" aria-label="Shape options" class="bar" style="left:50%;transform:translateX(-50%);bottom:64px;height:28px">{SHO}</div>',more='MinimalMore.dc.html'),inter=True)
 # tablet
 TL='left:12px;top:118px'
 tboard('TabletSketchingMore','R35 · Tablet, Sketching, More menu',topof('Sketching','Kitchen mug','More','Tablet',dev='t')+dkpg(fig('mug',90,138,752,MUG)+lbar('Sketching','Brush',GR,22,'t',TL),moremenu('Sketching','t'),782,True,328))
 tboard('TabletPaintingMore','R36 · Tablet, Painting, More menu',topof('Painting','Hills at dusk','More','Tablet',dev='t')+dkpg(fig('hills',90,100,752,HIL)+lbar('Painting','Brush','',46,'t',TL)+cstrip(DUSK,2,True),moremenu('Painting','t'),782,True,328))
-tboard('TabletDiagrams','R37 · Tablet, Diagrams layout in use',topof('Diagrams','Corner building',dev='t')+tdesk(fig('street',150,24,900,STR)+lbar('Diagrams','Shapes','',30,'t',TL)+f'<div role="group" aria-label="Shape options" class="bar lg" style="left:50%;transform:translateX(-50%);bottom:76px">{SHO}</div>'+cstrip(OK_,5,True)))
 # phone
 def phead_(title,names,more,on=False):return pt(title,g('arrow-left','Gallery',False,'PhoneGallery.dc.html'),''.join(g(IC[n],n,False,PGO.get(n,'')+'.dc.html' if n in PGO else None) for n in names)+g('ellipsis','More',on,more+'.dc.html'))
 def pbar_(L,on,colour,size,tools=False):

@@ -13,8 +13,9 @@ a:hover{color:var(--ink)}
 .g svg{width:16px;height:16px}.lg .g{width:44px;height:44px}.lg .g svg{width:20px;height:20px}
 .g.on,.tk a.g.on{background:var(--ink);color:var(--paper)}
 .vr{width:1px;height:16px;background:var(--rule);margin:0 6px;flex-shrink:0}
-.bar{position:absolute;display:flex;align-items:center;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--rule)}
-.pop{background:var(--paper);border:1px solid var(--rule);box-shadow:0 8px 28px rgb(17 17 17/.09),0 1px 3px rgb(17 17 17/.05);box-sizing:border-box}
+.bar{position:absolute;display:flex;align-items:center;gap:2px;padding:4px;background:var(--paper);border:1px solid transparent;box-shadow:0 2px 14px rgb(17 17 17/.13)}
+.tm{position:absolute;display:flex;background:var(--paper);box-shadow:0 2px 14px rgb(17 17 17/.13)}.tm .bar{position:static;transform:none;box-shadow:none;justify-content:flex-start}
+.pop{background:var(--paper);border:1px solid transparent;box-shadow:0 8px 28px rgb(17 17 17/.09),0 1px 3px rgb(17 17 17/.05);box-sizing:border-box}
 .cap{font-size:12px;line-height:16px;color:var(--ink-3)}
 .t{font-size:13px;line-height:18px;color:var(--ink-2)}.t.b{font-weight:500;color:var(--ink)}
 .ttl{font-family:'Source Serif 4',serif;font-weight:400;letter-spacing:-.2px;margin:0}
@@ -101,11 +102,15 @@ def szi(px=20,pct=46):
 def sizebtn(pct=46,on=False,href='SizePanel.dc.html',lg=False):
     c='g on' if on else 'g'
     return f'<a class="{c}" href="{href}" aria-label="Size and opacity" title="Size and opacity" aria-expanded="{"true" if on else "false"}" style="{"" if on else "color:var(--ink)"}">{szi(24 if lg else 18,pct)}</a>'
+def opac(c,op,w,lg=False):
+    """opacity, from see-through to the colour in use"""
+    H,t,k=(44,20,14) if lg else (24,14,10);x=min(max(w*op/100-k/2,0),w-k)
+    return f'<div style="width:{w}px"><div class="r" style="justify-content:space-between;margin-bottom:{0 if lg else 4}px"><span class="cap" style="color:var(--ink-2)">Opacity</span><span class="cap" style="color:var(--ink)">{op}%</span></div><div role="slider" tabindex="0" aria-label="Opacity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{op}" aria-valuetext="{op}%" style="position:relative;height:{H}px"><span style="position:absolute;left:0;right:0;top:{(H-t)//2}px;height:{t}px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.25);background:linear-gradient(90deg,transparent,{c}),repeating-conic-gradient(#d9d9d9 0 25%,#fff 0 50%) 0 0/8px 8px"></span><span style="position:absolute;left:{x:.0f}px;top:{(H-t)//2-3}px;width:{k}px;height:{t+6}px;box-sizing:border-box;background:var(--paper);border:1px solid var(--ink)"></span></div></div>'
 def sizepanel(w=288,size='12 px',pct=46,op=80,colour='#a85c44',lg=False,head='',st='',px=12):
     """real stroke on top, then two sliders with their values"""
     p=16;iw=w-2*p-2;h=72 if lg else 60
     pic=f'<svg width="{iw}" height="{h}" role="img" aria-label="Stroke at this size and opacity" style="display:block;margin-bottom:{4 if lg else 12}px"><path d="M{px/2+4:.0f} {h*.66:.0f}C{iw*.2:.0f} {h*.08:.0f} {iw*.34:.0f} {h*.08:.0f} {iw*.5:.0f} {h*.5:.0f}S{iw*.8:.0f} {h*.92:.0f} {iw-px/2-4:.0f} {h*.34:.0f}" fill="none" stroke="{colour}" stroke-opacity="{op/100}" stroke-width="{px}" stroke-linecap="round"></path></svg>'
-    return f'<section role="dialog" aria-label="Size and opacity" class="pop{" lg" if lg else ""}" style="width:{w}px;padding:{p}px;{st}">{head}{pic}{taper("Size",size,pct,iw,lg=lg)}<div style="height:{4 if lg else 12}px"></div>{taper("Opacity",f"{op}%",op,iw,kind="line",lg=lg)}</section>'
+    return f'<section role="dialog" aria-label="Size and opacity" class="pop{" lg" if lg else ""}" style="width:{w}px;padding:{p}px;{st}">{head}{pic}{taper("Size",size,pct,iw,lg=lg)}<div style="height:{4 if lg else 12}px"></div>{opac(colour,op,iw,lg)}</section>'
 def top(title='Pyramidal cell',active=None,right=None,back='Gallery.dc.html',say=''):
     R=right or [('ruler','Guides','PaperSwitch.dc.html'),('sliders-horizontal','Adjust','Adjust.dc.html'),('layers','Layers','Layers.dc.html'),None,('maximize-2','Full screen','FullScreen.dc.html'),('share','Export','Export.dc.html'),('ellipsis','More','MoreMenu.dc.html')]
     r=''.join(VR if x is None else g(x[0],x[1],x[1]==active,x[2]) for x in R)

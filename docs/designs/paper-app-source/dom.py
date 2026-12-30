@@ -2,7 +2,7 @@
 import json,subprocess,re,sys,html
 from concurrent.futures import ThreadPoolExecutor
 O='/tmp/paper-app/out';C=json.load(open(O+'/project/canvas.json'))['boards'];names=sys.argv[1:] or [k[:-8] for k in C]
-CH='chrome-headless-shell'
+CH='/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell'
 JS=r"""<script>addEventListener('load',()=>setTimeout(()=>{const T=%s,W=%d,H=%d,o=[];const nm=e=>(e.getAttribute('aria-label')||e.textContent.trim().replace(/\s+/g,' ')||e.tagName).slice(0,40);
 const lum=c=>{const a=c.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*a[0]+.7152*a[1]+.0722*a[2]};const P=s=>{const m=s.match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]};
 const vis=e=>{for(let p=e;p&&p.nodeType==1;p=p.parentElement){const c=getComputedStyle(p);if(c.display=='none'||c.visibility=='hidden')return 0}return 1};

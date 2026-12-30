@@ -29,9 +29,14 @@ pens=lambda:f'<div role="radiogroup" aria-label="Pen" class="r" style="gap:6px;m
 tboard('TabletMinimalPen','R21 · Tablet, Minimal, pen pressed again',minpage(1194,834,TN,ll_(mintools(True,True,'TabletMinimal.dc.html',pop=sizepanel(328,'3 px',22,100,'#161616',True,pens(),'position:absolute;left:59px;top:-5px',3))),True,'TabletMinimalMore.dc.html'))
 # buttons a layout leaves out sit at the top of More, as icons
 HID=[('brush','Brush','TabletBrushes.dc.html'),('lasso','Select','#'),('shapes','Shapes','#'),('paint-bucket','Fill','#'),('type','Text','#'),('redo-2','Redo','#'),('ruler','Guides','TabletPaper.dc.html'),('sliders-horizontal','Adjust','Adjust.dc.html'),('layers','Layers','TabletLayers.dc.html'),('maximize-2','Full screen','FullScreen.dc.html'),('share','Export','Export.dc.html')]
-hidg='<div role="group" aria-label="More tools" class="lg" style="display:grid;grid-template-columns:repeat(6,44px);justify-content:space-between;padding:2px 10px">'+''.join(g(i,n,False,h) for i,n,h in HID)+'</div>'
+def ngrid(items,dev):
+    """buttons a layout leaves out: icon with its name under it. items = (icon, name, link)"""
+    c,h,z,f=dict(d=(3,52,16,12),t=(3,64,20,14),p=(4,60,20,13))[dev]
+    b=lambda i,n,to:(f'<a href="{to}"' if to else '<button')+f' class="c" style="height:{h}px;align-items:center;justify-content:center;gap:5px;color:var(--ink)">{ic(i,z)}<span style="font-size:{f}px;line-height:16px;color:var(--ink-2)">{n}</span>'+('</a>' if to else '</button>')
+    return f'<div role="group" aria-label="More tools" style="display:grid;grid-template-columns:repeat({c},1fr);padding:0 6px">'+''.join(b(*x) for x in items)+'</div>'
+hidg=ngrid(HID,'t')
 assert tmm.count(sep)==3
-mmm=tmm.replace(sep,sep+hidg.replace('class="g"','class="g" style="color:var(--ink)"')+sep,1)
+mmm=tmm.replace(sep,sep+hidg+sep,1)
 tboard('TabletMinimalMore','R22 · Tablet, Minimal, More menu',minpage(1194,834,f'<div style="position:absolute;left:0;top:60px;width:1194px;height:834px;transform:scale(.72);transform-origin:0 0">{TN}</div>',ll_(mintools(True,True,'TabletMinimalPen.dc.html')),True,'TabletMinimal.dc.html',mo=True,extra=dk(mmm,328,'position:absolute;right:0;top:52px;bottom:0;border-top:1px solid var(--rule);')))
 PN=[('Pyramidal cells',44,62),('one long dendrite up,',28,34),('many short ones round the base',28,34)]
 board('PhoneMinimal','S21 · Phone, Minimal layout',390,844,minpage(390,844,note(28,84,1,PN)+f'<div style="position:absolute;left:-116px;top:236px;width:640px;height:431px">{img("neuron-clear","width:100%;height:100%","Drawing of a nerve cell")}</div>'+note(248,262,1,[('apical tuft',26,0)])+note(216,640,1,[('axon',26,0)]),bl_(mintools(True),24),True,'PhoneMore.dc.html','PhoneGallery.dc.html'),inter=True)
